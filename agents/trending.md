@@ -1,13 +1,79 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-11-28 (c12) — el contador de agentes verticales se mueve por primera vez en diez mediciones
+
+Plano nuevo: **patología digital y laboratorio**. Es el primer plano de esta KB donde la capa
+agéntica **no está vacía** — y también el primero donde lo que bloquea el entregable no es el
+código ni el contenido, sino **los pesos del modelo**.
+
+### Nuevo esta semana — agentes del plano, con licencia leída por bytes
+
+| Agente | Repo | Licencia (bytes) | ★ / forks | Push |
+|---|---|---|---|---|
+| PathAgent (ECCV 2026) | [G14nTDo4/PathAgent](https://github.com/G14nTDo4/PathAgent) | Apache-2.0 (11357 B) | 58★ / 7f | 2026-11-21 |
+| STAMP | [KatherLab/STAMP](https://github.com/KatherLab/STAMP) | MIT (1071 B) | 134★ / 65f | 2026-08-21 |
+| HistoGPT | [marrlab/HistoGPT](https://github.com/marrlab/HistoGPT) | Apache-2.0 (11357 B) | 103★ / 19f | 2025-09-04 |
+| KEEP | [MAGIC-AI4Med/KEEP](https://github.com/MAGIC-AI4Med/KEEP) | MIT (1115 B) | 73★ / 6f | 2026-04-17 |
+| Quilt-LLaVA | [aldraus/quilt-llava](https://github.com/aldraus/quilt-llava) | MIT (1080 B) | 89★ / 13f | 2024-06-28 |
+| HistGen | [dddavid4real/HistGen](https://github.com/dddavid4real/HistGen) | Apache-2.0 (11357 B) | 86★ / 8f | 2024-12-23 |
+| wsi-mcp | [eliem08/wsi-mcp](https://github.com/eliem08/wsi-mcp) | Apache-2.0 (11358 B) | 0★ / 0f | 2026-10-10 |
+
+### El contador — décima medición
+
+| Pases | Agentes verticales adoptables | 
+|---|---|
+| c5 · c7 · c8 · c9 · c10 · c11 (y legal, financial) | **1**, nueve mediciones |
+| **c12 (patología)** | **3** (PathAgent, STAMP, wsi-mcp) |
+
+Lo que se movió **no es el sector**: es este plano. Y se movió por un motivo estructural
+identificable — la investigación académica en patología publica el **método** con Apache-2.0/MIT y
+se reserva los **pesos**. El código llega permisivo porque el valor se retuvo en otro sitio.
+
+### ⛔ La corrección de la semana: tres repos declaran licencia en el README y ninguno tiene fichero
+
+Y los READMEs dicen cosas **opuestas**, lo que convierte esto en una categoría nueva, no en un caso:
+
+| Repo | ★ | El README dice | El fichero |
+|---|---|---|---|
+| [mahmoodlab/TITAN](https://github.com/mahmoodlab/TITAN) | 380★ | CC-BY-NC-ND-4.0 + **prohíbe entrenar sobre sus salidas** | no existe (9 rutas probadas) |
+| [lilab-stanford/MUSK](https://github.com/lilab-stanford/MUSK) | 252★ | el **mismo texto** NC-ND y la misma cláusula anti-destilación | no existe |
+| [XinhengLyu/WSI-Agents](https://github.com/XinhengLyu/WSI-Agents) | 57★ | badge «License: MIT» y sección «## License» que enlaza a `LICENSE` | **no existe** |
+
+En TITAN y MUSK el README **restringe**; en WSI-Agents **libera**. Regla operativa: sin fichero, hay
+que leer el README, y el README nunca mejora la posición jurídica — sólo la informa. Que dos
+laboratorios distintos (Harvard y Stanford) usen **el mismo párrafo** sugiere que circula una
+plantilla de licencia entre los grupos de modelos fundacionales de patología.
+
+### La trampa nueva, y es de tipo inédito en esta KB: permisiva con cláusula de uso fuera de la licencia
+
+[prov-gigapath/prov-gigapath](https://github.com/prov-gigapath/prov-gigapath) (647★) **es**
+Apache-2.0 por bytes (`LICENSE`, 11356 B) y su tabla de modelos declara Apache-2.0 para los cuatro
+pesos. Pero el README §238 dice: «**Any** deployed use case of the model —commercial or otherwise—
+is out of scope […] intended for research use only», y la descarga exige aceptar términos en
+Hugging Face. **Una puerta de CI que sólo lea `LICENSE` lo aprueba y se equivoca.** La puerta pasa
+a buscar en el README: `deployed`, `research use only`, `out of scope`, y la verja de HF.
+
+### No-comercial medido, por si se busca atajo
+
+UNI (800★) CC-BY-NC-**ND** · CONCH (542★) CC-BY-NC-**ND** · HEST (453★) CC-BY-NC-SA ·
+PathoDuet (227★) CC-BY-NC. El `ND` es lo relevante: **impide el afinado**, no sólo la venta.
+
+### Advertencia de método: cuatro ceros falsos, y los produjo esta KB
+
+`topic:pathology+topic:mcp` → 0. Con espacio en vez de `+` → **4**.
+`topic:lims+topic:laboratory` → 0. Con espacio → **235**. El `+` viaja literal en `-f q=`. Cuatro
+huecos inventados en un solo pase, de origen propio y no de la API, detectados antes de escribirlos.
+
+---
 
 ## 2026-11-25 (c11) — la obligación legal no produce software libre; la licencia del contenido sí
 

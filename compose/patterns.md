@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -1105,3 +1105,166 @@ de activos · `NOASSERTION` no comercial o propietaria · **contenido envuelto p
 `e2b.dev` es una empresa de *sandboxes* de IA). Usar `ICSR` (468) o `adverse event reporting` (415).
 Simétrico del hallazgo del ciclo 6: si una consulta plausible da **0**, acortarla; si da un número
 **implausiblemente alto**, el término está capturado por otro sector.
+
+---
+
+## Pase 2026-11-28 (c12) — patrones P25 a P28
+
+### P25 · Agente de patología entregable: arnés permisivo con el modelo como dependencia inyectada
+
+**El problema que resuelve:** en este plano no existe ningún modelo fundacional desplegable
+comercialmente (6 de 6 cabezas con restricción). Si el modelo entra en el repositorio del
+entregable, el proyecto es indefendible. La solución es arquitectónica, no comercial: **el modelo
+nunca cruza la frontera del entregable.**
+
+**Cableado concreto, todas las piezas verificadas por bytes el 2026-11-28:**
+
+```
+┌─ ENTREGABLE (permisivo, se entrega entero) ──────────────────────────┐
+│                                                                      │
+│  Lectura         openslide/openslide        LGPL-2.1  ← enlace       │
+│                  openslide/openslide-python LGPL-2.1    DINÁMICO     │
+│                  rapidsai/cucim             Apache-2.0  (GPU)        │
+│                                                                      │
+│  Preproceso      histolab/histolab          Apache-2.0  teselado     │
+│                  EIDOSLAB/torchstain        MIT         tinción      │
+│                  PABannier/WSIStreamer      MIT         streaming    │
+│                                                                      │
+│  Analítica       okunator/cellseg_models    MIT         núcleos      │
+│                  computational-cell-...     MIT         micro-sam    │
+│                  KatherLab/STAMP            MIT         MIL + val.   │
+│                                                                      │
+│  Orquestación    G14nTDo4/PathAgent         Apache-2.0  agente       │
+│                  eliem08/wsi-mcp            Apache-2.0  MCP          │
+│                                                                      │
+│  Informe         marrlab/HistoGPT           Apache-2.0               │
+│                  dddavid4real/HistGen       Apache-2.0               │
+│                                                                      │
+│  Visor           camicroscope/caMicroscope  BSD-3  (razón ★/f 0,96)  │
+└──────────────────────────────┬───────────────────────────────────────┘
+                               │  interfaz estable: embeddings o
+                               │  logits por tesela. NUNCA pesos.
+┌──────────────────────────────▼───────────────────────────────────────┐
+│  MODELO — fuera del entregable, tres opciones y se eligen con el     │
+│  cliente ANTES de firmar el alcance:                                 │
+│   (a) pesos propios del cliente                                      │
+│   (b) licencia comercial directa (Mahmood Lab / MGB Innovation       │
+│       Office para UNI·CONCH·TITAN; Stanford para MUSK)               │
+│   (c) proveedor con autorización regulatoria vía API                 │
+│       (Paige, PathAI, Ibex — próstata/mama, autorizados en EE. UU.)  │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+**Las dos reglas que hacen que el patrón se sostenga:**
+
+1. **OpenSlide es LGPL-2.1, no GPL.** Es la única puerta del plano que permite enlazado dinámico
+   desde código cerrado, y todo lector de laminillas depende de ella. Se enlaza, **no se vendoriza
+   ni se modifica**: modificar OpenSlide activa el copyleft sobre el fichero modificado.
+2. **No entran en el entregable:** `qupath/qupath` (GPL-3.0), `mahmoodlab/CLAM` (GPL-3.0),
+   `Dana-Farber-AIOS/pathml` (GPL-2.0), `ome/bioformats` (GPL-2.0), `pharmai/plip` (GPL-2.0).
+   Sirven en el laboratorio del equipo; no en el repositorio del cliente.
+
+**Y una advertencia que ya rompió propuestas en otros planos:** QuPath publica sus extensiones
+oficiales con Apache-2.0 (`qupath-extension-stardist`, `-instanseg`, `-wsinfer`, `qubalab`). Eso
+hace cómodo **escribir** una extensión, pero distribuirla enlazada al núcleo GPL-3.0 la convierte
+en obra derivada. Si el cliente quiere QuPath, el agente vive **fuera**, sobre la salida de su modo
+script/headless — nunca dentro del proceso.
+
+### P26 · Puerta de licencia v7 — tres categorías nuevas, y una de ellas invalida la puerta anterior
+
+Las versiones anteriores (P8, P16, P24) leían el **fichero** de licencia. Este pase demuestra que
+no basta. Añadidos:
+
+```bash
+# licence-gate v7 — añade: (8) COPYING.LESSER/COPYING.LIB (convención LGPL);
+# (9) licencia declarada SOLO en README, que puede restringir O liberar;
+# (10) licencia permisiva CON cláusula de uso fuera de la licencia.
+#
+# (8) RUTAS. OpenSlide y openslide-python dan "sin licencia" si la lista de rutas
+#     no incluye COPYING.LESSER (26419 B en el caso de Python). Lista mínima:
+#     LICENSE LICENSE.md LICENSE.txt LICENCE COPYING COPYING.LESSER COPYING.LIB
+#     LICENSE-MODEL.md MODEL_LICENSE
+#
+# (9) SIN FICHERO ⇒ LEER EL README, y el README puede decir lo contrario de lo
+#     que uno espera. Medido hoy, mismo plano, mismo pase:
+#       mahmoodlab/TITAN      sin fichero → README §154: CC-BY-NC-ND + prohibe
+#                                           entrenar sobre sus salidas
+#       lilab-stanford/MUSK   sin fichero → README §232: MISMO texto
+#       XinhengLyu/WSI-Agents sin fichero → README + badge: "MIT"  (no otorgado)
+#     Regla: el README informa de la posición juridica, nunca la mejora.
+#
+# (10) PERMISIVA CON VETO DE USO. prov-gigapath/prov-gigapath tiene LICENSE
+#      Apache-2.0 de 11356 B (pasa cualquier puerta) y README §238:
+#      "Any deployed use case of the model --- commercial or otherwise --- is
+#       out of scope [...] intended for research use only".
+#      ⇒ Hay que grepear el README ADEMAS de leer la licencia.
+
+grep -nEi 'deployed use|research use only|out of scope|non-?commercial|\bND\b|no-derivatives' README.md
+# y comprobar si el peso exige aceptar terminos (verja de Hugging Face):
+#   huggingface.co/<modelo>  →  "You need to agree to share your contact
+#   information to access this model"  ⇒ NO es distribuible con el entregable.
+
+# (11) CUALIFICADORES CON ESPACIO, NUNCA CON '+'. Medido este pase:
+#   gh api -X GET search/repositories -f q='topic:pathology+topic:mcp'   → 0  (FALSO)
+#   gh api -X GET search/repositories -f q='topic:pathology topic:mcp'   → 4  (REAL)
+#   gh api -X GET search/repositories -f q='topic:lims+topic:laboratory' → 0  (FALSO)
+#   gh api -X GET search/repositories -f q='topic:lims topic:laboratory' → 235 (REAL)
+# El '+' viaja literal en el cuerpo de -f y GitHub lo busca como texto.
+# Un 0 no es un hueco hasta reproducirlo con espacio.
+```
+
+**Entregable de cliente:** esta puerta, como script de CI, es facturable por sí misma. Un cliente de
+patología que haya metido UNI o CONCH en un piloto tiene un problema de licencia **que no sabe que
+tiene**, y la cláusula anti-destilación de TITAN/MUSK significa que tampoco puede salir del paso
+afinando un modelo propio con sus salidas.
+
+### P27 · Red de ingesta multi-escáner con auditoría — el patrón NPIC, sobre base permisiva
+
+**Para qué:** el programa con más despliegue real del plano (NPIC, 15 sedes del NHS en vivo a julio
+de 2026) no resolvió el modelo: resolvió **la red**. Ese es el alcance que se puede vender hoy en
+EMEA y en LATAM sin tocar la capa bloqueada.
+
+**Cableado:**
+
+1. **Ingesta** — `openslide` (LGPL-2.1) como lector universal de formatos de escáner (SVS, MRXS,
+   NDPI, SCN) + `cgohlke/tifffile` (BSD-3) para OME-TIFF piramidal. La heterogeneidad de escáner es
+   el problema real: cada marca escribe su propio formato propietario.
+2. **Normalización** — `EIDOSLAB/torchstain` (MIT) con Macenko o Vahadane, **y el perfil de
+   normalización se versiona como artefacto del proyecto**. Sin esto el modelo aprende el escáner
+   en lugar de la biología, y el fallo aparece al añadir la segunda sede, no en el piloto.
+3. **Plataforma y cola de revisión** — `camicroscope/caMicroscope` (BSD-3, razón ★/forks **0,96**:
+   es sistema desplegado, no librería). Se extiende sin contaminar el entregable.
+4. **LIS / resultado** — `DIGI-UW/OpenELIS-Global-2` (MPL-2.0, razón **0,43**, el LIS más
+   desplegado del open source sanitario). MPL-2.0 es copyleft **por fichero**: **añadir** ficheros
+   nuevos es seguro, **modificar** los existentes obliga a publicar esos ficheros.
+5. **Auditoría por decisión** — traza de qué tesela, a qué magnificación y con qué versión de modelo
+   produjo cada salida. `G14nTDo4/PathAgent` (Apache-2.0) da esto por construcción: su Executor
+   registra el razonamiento multi-paso y la magnificación elegida. Es el único agente del plano que
+   produce la traza como subproducto en vez de requerir instrumentación añadida.
+
+**Por qué no choca con el regulador:** mientras el diagnóstico lo firme el patólogo, el sistema es
+soporte y no dispositivo autónomo — Clase II en NMPA, y fuera del Anexo III más duro en EMEA, donde
+la pierna firme sigue siendo MDR/IVDR más el Art. 50 ya aplicable desde agosto de 2026.
+
+### P28 · Cuando no hay nada que forkear, el presupuesto lo dice antes del proyecto
+
+**El caso medido:** un laboratorio clínico con decenas de analizadores y un LIS propietario. La
+tentación es prometer «integración con la plataforma abierta de laboratorio». **No existe.**
+
+| Lo que se busca | Lo que hay, medido el 2026-11-28 |
+|---|---|
+| Plataforma de laboratorio clínico | `topic:clinical-laboratory` = **34 repos**; fuera de OpenELIS ninguno pasa de 2★ |
+| LIMS genérico | `topic:lims` = 235, `topic:lims license:mit` = 62; casi todo de investigación, no clínico |
+| Interfaz de analizador (ASTM E1394 / LIS2-A2) | **un** repo permisivo mantenido: [pafirmin/go-astm](https://github.com/pafirmin/go-astm) (MIT, 1055 B, 2★, push 2026-10-18) |
+| Citología | `topic:cytology` = **19** |
+
+**El patrón:** declarar el hueco en la propuesta y presupuestar el *middleware* de instrumento como
+**desarrollo a medida**, con `go-astm` como punto de partida de la trama y no como dependencia de
+producción (2★ no sostiene un sistema clínico). Es el mismo movimiento que P22 («cuando no hay
+*fixture*, el *fixture* es el entregable»), aplicado una capa más abajo: **cuando no hay plataforma,
+el conector es el entregable**, y vale más dicho al principio que descubierto en la integración.
+
+**Piezas vivas y permisivas con las que sí se puede empezar:**
+[sanger/sequencescape](https://github.com/sanger/sequencescape) (MIT, 111★, push **2026-11-28**,
+LIMS en producción del Wellcome Sanger Institute) y
+[DIGI-UW/OpenELIS-Global-2](https://github.com/DIGI-UW/OpenELIS-Global-2) (MPL-2.0, 691 forks).

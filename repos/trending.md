@@ -1,12 +1,84 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-11-28 (c12) — 136 repos MIT en patología digital, y las cuatro cabezas son copyleft
+
+La medición de este pase separa **población** de **cabeza de lista**, y al separarlas invierte la
+lectura del plano. Quien ordena `topic:digital-pathology` por estrellas ve GPL. Quien cuenta la
+población ve MIT. Las dos cosas son ciertas.
+
+### El corte por licencia dentro de `topic:digital-pathology` (376 repos)
+
+| Licencia | Repos |
+|---|---|
+| MIT | **136** |
+| Apache-2.0 | 41 |
+| GPL-3.0 | 17 |
+
+Y las cuatro cabezas por estrellas: CLAM **GPL-3.0** (1779★) · QuPath **GPL-3.0** (1478★) ·
+pathml **GPL-2.0** (469★) · bioformats **GPL-2.0** (436★). El copyleft está arriba, lo permisivo
+está en la masa. Para un entregable eso significa: **hay con qué construir, pero no es lo que
+sale primero en la búsqueda.**
+
+### La cuarta banda de la razón ★/forks — y hoy aparece el valor más bajo de toda la KB
+
+| Repo | ★ / forks | Razón | Lectura |
+|---|---|---|---|
+| [DIGI-UW/OpenELIS-Global-2](https://github.com/DIGI-UW/OpenELIS-Global-2) | 297★ / 691f | **0,43** | **La razón más baja medida en esta KB.** Cada fork es un laboratorio con parches locales. |
+| [camicroscope/caMicroscope](https://github.com/camicroscope/caMicroscope) | 293★ / 304f | **0,96** | Plataforma web desplegada, y **BSD-3**. |
+| [KatherLab/STAMP](https://github.com/KatherLab/STAMP) | 134★ / 65f | 2,06 | La más baja de la capa agéntica: protocolo que otros grupos ejecutan. |
+| [ome/bioformats](https://github.com/ome/bioformats) | 436★ / 266f | 1,64 | Dependencia de laboratorio, no de producto. |
+| [oncologylab/histopia](https://github.com/oncologylab/histopia) | 772★ / 6f | **128,7** | Permisivo (BSD-3) y nuevo, pero sin despliegue: **vigilar, no apoyarse**. |
+
+### Trending real, por push reciente — la capa de lectura y preprocesado se movió esta semana
+
+| Repo | Licencia (bytes) | ★ | Push |
+|---|---|---|---|
+| [TissueImageAnalytics/tiatoolbox](https://github.com/TissueImageAnalytics/tiatoolbox) | BSD-3 (1683 B) | 568★ | **2026-11-28** |
+| [sanger/sequencescape](https://github.com/sanger/sequencescape) | MIT (1088 B) | 111★ | **2026-11-28** |
+| [qupath/qupath](https://github.com/qupath/qupath) | GPL-3.0 (35147 B) | 1478★ | 2026-11-27 |
+| [computational-cell-analytics/micro-sam](https://github.com/computational-cell-analytics/micro-sam) | MIT (1131 B) | 785★ | 2026-11-27 |
+| [FAST-Imaging/FAST](https://github.com/FAST-Imaging/FAST) | BSD-2 (1369 B) | 522★ | 2026-11-27 |
+| [histolab/histolab](https://github.com/histolab/histolab) | Apache-2.0 (10141 B) | 467★ | 2026-11-27 |
+| [cgohlke/tifffile](https://github.com/cgohlke/tifffile) | BSD-3 (1529 B) | 678★ | 2026-11-27 |
+| [rapidsai/cucim](https://github.com/rapidsai/cucim) | Apache-2.0 (11425 B) | 476★ | 2026-11-25 |
+| [ratschlab/DeepSpot](https://github.com/ratschlab/DeepSpot) | MIT (1070 B) | 108★ | 2026-11-23 |
+| [G14nTDo4/PathAgent](https://github.com/G14nTDo4/PathAgent) | Apache-2.0 (11357 B) | 58★ | 2026-11-21 |
+
+### Lo que la medición descarta de este mismo plano
+
+- [mahmoodlab/CLAM](https://github.com/mahmoodlab/CLAM) — 1779★, el más estrellado, **sin push
+  desde 2025-04-14** y GPL-3.0.
+- [computationalpathologygroup/ASAP](https://github.com/computationalpathologygroup/ASAP) — 689★,
+  parado en 2023-09-12 y con licencia **no verificable por bytes** en 14 rutas.
+- [Peter554/StainTools](https://github.com/Peter554/StainTools) — MIT, 348★, último push
+  **2021-05-08**. Sustituto vivo y también MIT:
+  [EIDOSLAB/torchstain](https://github.com/EIDOSLAB/torchstain).
+- [openmedlab/PathoDuet](https://github.com/openmedlab/PathoDuet) — 227★, CC-BY-NC-4.0 y parado en
+  2024-06-24.
+
+### El tamaño de la capa de laboratorio, medido — y es el hueco del pase
+
+`topic:clinical-laboratory` = **34 repos en todo GitHub**. Fuera de OpenELIS, ninguno pasa de 2★.
+La interfaz con el analizador (ASTM E1394 / LIS2-A2) tiene **un** repo permisivo mantenido:
+[pafirmin/go-astm](https://github.com/pafirmin/go-astm) (MIT, 2★, push 2026-10-18).
+`topic:cytology` = **19**. No es silencio: es un hueco medido, y es trabajo a medida.
+
+### Nota de canal — cuatro ceros falsos de origen propio, no de la API
+
+`topic:pathology+topic:mcp` → 0; con **espacio** → 4. `topic:lims+topic:laboratory` → 0; con
+espacio → 235. El `+` viaja literal dentro de `-f q=`. Esta KB llevaba doce falsos negativos
+atribuidos a `search`; **estos cuatro no son de `search`, son de la consulta**. Y una ruta nueva
+para la puerta de licencia: OpenSlide guarda la suya en **`COPYING.LESSER`**, no en `LICENSE`.
+
+---
 
 ## 2026-11-25 (c11) — 191 repos de CDS de medicamento y los diez primeros suman 42 estrellas
 

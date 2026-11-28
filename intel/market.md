@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -242,6 +242,23 @@ profesionalmente (recogido en la guía Chambers *Healthcare AI 2026*), NA concen
 del mercado global de IA sanitaria en 2025, y la política federal apunta a un estándar nacional
 «minimally burdensome» (orden ejecutiva de diciembre de 2025) mientras **los estados legislan por
 su cuenta** — es decir, el comprador necesita una arquitectura que sobreviva a 50 regímenes.
+
+**c12 · Patología digital — el arnés sin cerebro, y aquí el regulador dejó un hueco grande**
+- La regla de la FDA sobre **LDT** (*laboratory-developed tests*) fue **anulada judicialmente el
+  2025-03-31** y la FDA la retiró del reglamento con efecto **2025-09-19**: la mayoría de las
+  pruebas desarrolladas por el propio laboratorio **llegan al paciente sin revisión de la FDA**.
+  Para un laboratorio de patología eso significa que el límite práctico no es la autorización del
+  dispositivo sino **CLIA + su propia validación**. Quien entregue el **expediente de validación
+  analítica reproducible** (conjunto de laminillas, deriva de escáner, normalización de tinción,
+  trazabilidad por decisión) vende el artefacto que la regla habría exigido y que ahora nadie
+  obliga a producir pero todo acreditador pide.
+- La autorización de IA en patología está **concentrada en próstata**: Paige Prostate Detect (De
+  Novo 2021, el primero), Ibex Prostate Detect, ArteraAI Prostate (De Novo ago-2025), ArteraAI
+  Breast (may-2026), PathAI AISight Dx (510(k) jun-2025). El resto de órganos está sin cubrir: es
+  el mismo patrón «aprobación concentrada + substrato permisivo» del pase c5, un plano más abajo.
+- **El arnés es entregable y el modelo no.** Oferta defendible: tubería permisiva (OpenSlide LGPL +
+  cucim/tiatoolbox + torchstain + STAMP) con el modelo como dependencia inyectada —pesos del
+  cliente o API de proveedor autorizado—. Es un alcance que sobrevive a la revisión jurídica.
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -323,6 +340,24 @@ y la herramienta no — es el patrón «segunda pierna regulatoria» (P9) con el
 sanitarios usa o planea usar IA; el AI Act impone a los sistemas de alto riesgo supervisión
 humana, transparencia y documentación; y la OCDE pide explícitamente guía consolidada entre
 GDPR, MDR y AI Act — esa fragmentación es el argumento de venta de una arquitectura única.
+
+**c12 · Patología digital — la región con el despliegue público más avanzado del mundo**
+- **NPIC** (National Pathology Imaging Co-operative, Leeds) opera la **primera plataforma nacional
+  de patología digital del Reino Unido**: **15 centros del NHS en vivo** a julio de 2026, el
+  decimoquinto el National Hospital for Neurology and Neurosurgery (UCLH). Su herramienta **TANGO**
+  pasó a distribución internacional con **Epredia** (agosto de 2026), con integración en laminillas
+  de laboratorio desde finales de 2026. Es el único programa del plano con escala nacional
+  verificable, y es una referencia de licitación, no una promesa de mercado.
+- El estudio de la Comisión Europea (marzo de 2026) sitúa en **94 %** los proveedores sanitarios
+  que usan o planean usar IA, y señala el **diagnóstico** como la categoría más madura, con
+  adopción proyectada cerca del **80 % en 2029**. La pierna regulatoria firme sigue siendo
+  **MDR/IVDR** (sin cambios) más el Art. 50 del AI Act, ya aplicable desde agosto de 2026.
+- **La oportunidad concreta:** NPIC demuestra que el cuello de botella no es el modelo sino la
+  **red** —ingesta multi-escáner, identidad, cola de revisión, auditoría—. Eso es integración, es
+  exactamente lo que caMicroscope (BSD-3) y el arnés permisivo cubren, y no choca con MDR/IVDR
+  mientras el diagnóstico lo firme el patólogo. El substrato técnico del plano es además
+  mayoritariamente europeo: tiatoolbox (Warwick), FAST (NTNU+SINTEF), STAMP (Dresde/Aquisgrán),
+  torchstain (EIDOSLab, Italia), DeepSpot (ETH Zúrich), Sequencescape (Sanger).
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -402,6 +437,22 @@ el 75% de los proveedores de la región considera que la IA agéntica rinde más
 orientada a **asignar responsabilidad** más que a aprobar producto, y la *AI Basic Act* de Corea
 del Sur está en vigor desde enero de 2026 con obligaciones de gestión de riesgo para sistemas de
 alto impacto. Donde la norma asigna responsabilidad, el entregable es la evidencia.
+
+**c12 · Patología digital — el primer Clase III de IA generativa del mundo salió de aquí**
+- **NMPA (China):** el software de IA que sólo asiste al clínico es **Clase II**; el que emite
+  diagnóstico autónomo exige **Clase III** con ensayo clínico. En **mayo de 2026** Deshi Bio obtuvo
+  el **primer certificado NMPA Clase III para un software de diagnóstico de cariotipo cromosómico
+  basado en LLM**. Es el dato que rompe la narrativa de que lo generativo no cruza puertas
+  regulatorias: cruzó, en diagnóstico de laboratorio, y en esta región.
+- **India:** CDSCO publicó su guía vigente de *Medical Device Software* el **2026-07-21**.
+  **Corea del Sur:** la *AI Basic Act* está en vigor desde **enero de 2026**, con obligaciones de
+  gestión de riesgo para sistemas de alto impacto, sanidad incluida.
+- **El cuello de botella medido no es el modelo: es el paso a producción.** Roche sitúa en **~30 %**
+  los PoC de IA sanitaria de APAC que llegan a uso clínico real; HIMSS mide que el **46 %** de las
+  organizaciones arrancó su programa de IA en los últimos 12 meses y que el **67 %** señala el
+  coste como obstáculo principal; IDC reporta que el **75 %** de los proveedores de la región
+  atribuye más productividad a lo agéntico que a lo generativo. La oferta que encaja es **cruzar el
+  PoC**: validación, integración con el LIS y expediente Clase II/III, no otro piloto.
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -533,6 +584,26 @@ patrón P19 de este KB (*el mapeo terminológico como producto*).
 de salud de Argentina, Brasil, Chile y Colombia han lanzado iniciativas de IA; y el mercado
 regional de IA sanitaria se estimaba en USD 0,59 bn en 2025 (IMARC, previsión de *vendor*:
 **usar la dirección, no el punto**).
+
+**c12 · Patología digital — la región tiene por fin evidencia propia publicada, y el hueco es de infraestructura**
+- Existe un estudio nacional revisado por pares: **«Digital pathology in Brazil: preliminary
+  findings from a national pilot survey»**, *Surgical and Experimental Pathology* (Springer),
+  **DOI 10.1186/s42047-025-00215-2**, publicado en enero de 2026, con telepatología e IA entre sus
+  descriptores. ⚠️ **No se citan sus cifras**: `link.springer.com` no resuelve bajo la política de
+  red de esta sesión, así que el artículo se registra como **anclaje localizado y no leído**. Quien
+  retome este plano debe abrirlo primero: es la única evidencia primaria regional del plano.
+- Fuentes secundarias (informes de mercado, **no citables como dato duro**) apuntan a una inversión
+  brasileña de **BRL 120 M (~USD 24 M) en 2025 para equipar 50 centros oncológicos** y sitúan el
+  mercado de IA sanitaria de la región en **USD 0,59 MM (2025) → 4,43 MM (2034)**, con software al
+  **46 %**. En México la **NOM-024** sigue «en desarrollo» y la telepatología se rige por la norma
+  de telemedicina de cada país, no por una regla regional.
+- **Las barreras nombradas son fragmentación entre estados, desigualdad de infraestructura y
+  complejidad regulatoria de ANVISA** — y ninguna se resuelve con un modelo mejor. La oferta que
+  encaja es la **digitalización con coste conocido**: red de escáneres, ingesta, almacenamiento por
+  volumen y cola de revisión remota sobre plataforma permisiva (caMicroscope BSD-3 + OpenELIS
+  MPL-2.0, ambos ya con despliegue institucional medido). El margen está en el flujo, no en el
+  algoritmo, y en esta región eso es una ventaja: **no hace falta el modelo bloqueado para entregar
+  valor.**
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -1270,3 +1341,67 @@ Ver la lista completa en `intel/trends.md`, T7. En resumen: ninguna cifra única
 intención de inversión (61 % / 85 % / 18 %, sin metodología), el recuento de 1.430 dispositivos de
 la FDA (fuente secundaria), la fecha exacta de CFM 2.454/2026 (discrepancia sin resolver) y
 cualquier cifra de coste evitable por interacción medicamentosa (no localizada en fuente primaria).
+
+---
+
+## Pase 2026-11-28 (c12) — el plano del diagnóstico: cuando lo que está cerrado es el modelo, la arquitectura cambia de forma
+
+### El hallazgo central: la ley de los once pases anteriores necesita un tercer término
+
+Hasta ahora esta KB sostenía que **el código llega permisivo y el contenido llega gravado**
+(SNOMED, LOINC, X12, vademécums). La patología digital cumple la primera mitad y rompe la segunda:
+el contenido **es** abierto (TCGA, PANDA, CPTAC son públicos) y lo que está cerrado es **el modelo
+entrenado**. La formulación corregida, con la medición de este pase detrás:
+
+> En un plano sanitario, la capa bloqueada es **aquella en la que se concentró la inversión que
+> nadie quiere regalar**. En facturación fue el conjunto de códigos; en farmacia, la base de
+> conocimiento; en patología, **los pesos**, porque el dato era público y el código era académico, y
+> el único activo escaso era el entrenamiento.
+
+Esto es falsable y conviene dejarlo escrito: si en 2027 aparece un modelo fundacional de patología
+con licencia verdaderamente permisiva y sin cláusula de uso, la regla queda refutada en este plano.
+
+### La medición que lo sostiene
+
+| Capa del plano | Tamaño medido | Licencia dominante | ¿Entregable? |
+|---|---|---|---|
+| Substrato total | 509 repos (`topic:pathology`) | MIT **136** / Apache-2.0 41 / GPL-3.0 17 en `topic:digital-pathology` | mayoría sí |
+| Cabezas por estrellas | 4 de 4 | **GPL-2.0/3.0** (CLAM, QuPath, pathml, bioformats) | no |
+| Lectura de WSI | 6 piezas | **LGPL-2.1** (OpenSlide) + Apache/BSD/MIT | **sí** |
+| Capa agéntica | 4 MCP · 9 LLM · 40 en el registro del plano | Apache-2.0 / MIT (3 adoptables) | **sí** |
+| **Modelos fundacionales** | 6 cabezas medidas | **CC-BY-NC-ND · NC-SA · NC** (+1 Apache con veto de uso) | **no, ninguno** |
+| Laboratorio clínico | **34 repos** (`topic:clinical-laboratory`) | 1 permisivo mantenido | hueco |
+
+### Estructura de la oferta: quinta medición del patrón, y la primera que se desvía
+
+Las cuatro mediciones anteriores dieron «substrato enorme + capa agéntica vacía». Esta da
+**substrato enorme + capa agéntica pequeña pero real** (3 adoptables frente a 1 en nueve pases).
+El patrón no se rompe: se matiza. Y el mecanismo de la desviación es identificable y no se
+generaliza — la academia de patología publica el método permisivo porque retiene el valor en los
+pesos. Donde el valor está en el código (facturación, EDC), el código no se publica.
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase
+
+- Cualquier cifra del estudio brasileño **DOI 10.1186/s42047-025-00215-2**: el artículo existe y se
+  localizó, pero `link.springer.com` no resuelve bajo la política de red de esta sesión. Anclaje
+  registrado, **cifras no leídas**.
+- El recuento de «~7 algoritmos de patología autorizados por la FDA» (fuente de consultoría) y el
+  precio/fecha de la compra de Paige por Tempus (**fuentes en conflicto: 2024 vs ago-2025, USD
+  81,25 M**).
+- Las cifras de mercado de patología digital (USD 2,01 MM 2026 → 3,21 MM 2031) y de IA sanitaria en
+  LATAM (0,59 → 4,43 MM): informes de consultora sin metodología publicada.
+- La inversión brasileña de BRL 120 M / 50 centros oncológicos: fuente secundaria única.
+- Las afirmaciones de que PMDA limita la compresión de WSI a ≤3:1 y de que NMPA exige reentrenar con
+  datos domésticos: ambas provienen de páginas de mercado antiguas y **no se confirmaron en fuente
+  regulatoria**.
+
+### Huecos — estado al 2026-11-28 (c12)
+
+| Hueco | Estado |
+|---|---|
+| Modelo fundacional de patología desplegable comercialmente | **Abierto y medido: no existe en el conjunto abierto.** 6 de 6 cabezas con restricción. |
+| *Middleware* de instrumento de laboratorio (ASTM E1394 / LIS2-A2) | **Abierto.** Un repo permisivo mantenido (`pafirmin/go-astm`, 2★) en todo GitHub. |
+| Citología | **Abierto.** `topic:cytology` = 19 repos. |
+| Patología fuera de próstata (autorización regulatoria) | **Abierto.** La autorización de la FDA está concentrada en próstata y mama. |
+| Capa agéntica vertical adoptable | **Parcialmente cerrado por primera vez** (3 piezas, todas librerías por la regla ★/forks). |
+| Red de ingesta multi-escáner con auditoría | **Abierto**, y NPIC demuestra que es el cuello de botella real, no el modelo. |

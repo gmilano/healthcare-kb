@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -628,3 +628,110 @@ restricción sin consecuencia práctica, y hay que decirlo porque «copyleft» s
 
 Novena medición consecutiva (legal, financial, healthcare c5–c11) de que **no hay un boom de agentes
 verticales permisivos**. Lo que añade un pase es **deuda de descubrimiento**, no crecimiento del sector.
+
+---
+
+## Pase 2026-11-28 (c12) — el plano del diagnóstico: la tubería se puede adoptar, el cerebro no
+
+Sexto plano nuevo de la KB y el primero en el que **la capa que bloquea no es el código ni el
+contenido: son los pesos**. La patología digital tiene substrato grande (509 repos en
+`topic:pathology`), masa permisiva real (**136 repos MIT** sólo en `topic:digital-pathology`) y
+una capa agéntica que por primera vez **no está vacía**. Pero todos los modelos fundacionales que
+aportan la capacidad diagnóstica están licenciados para no-comercial, y el único que declara
+Apache-2.0 añade una cláusula de uso en el README que lo excluye de cualquier despliegue.
+
+### El hallazgo central: la línea de licencia cambió de sitio
+
+En los once pases anteriores la frontera caía entre **código** (permisivo) y **contenido**
+(gravado: SNOMED, LOINC, X12, vademécums). En este plano el código es adoptable y el contenido es
+público (TCGA, PANDA, CPTAC). Lo que no se puede usar es **el modelo entrenado**:
+
+| Capa | Qué aporta | Licencia medida | ¿Entregable a cliente comercial? |
+|---|---|---|---|
+| Lectura de la laminilla | abrir/recortar/teselar WSI | LGPL-2.1 · BSD · Apache-2.0 · MIT | **Sí** |
+| Tubería y orquestación | agente, MIL, pipeline, informe | Apache-2.0 · MIT | **Sí** |
+| Visor y plataforma | anotar, revisar, desplegar | BSD-3 (web) · GPL-3.0 (escritorio) | Sí el web, **no** el escritorio |
+| **Modelo fundacional** | **la capacidad diagnóstica** | **CC-BY-NC-ND · CC-BY-NC-SA · CC-BY-NC** | **No** |
+
+**Consecuencia, dicha sin adornos:** en patología digital se puede entregar el 100 % del arnés y
+el 0 % del cerebro. El modelo lo pone el cliente (pesos propios o licencia comercial del
+laboratorio) o un proveedor con autorización regulatoria por API. Un entregable «todo abierto» en
+este plano es técnicamente imposible hoy, y conviene decirlo en la propuesta antes de que lo diga
+el jurídico del cliente.
+
+### Agentes y orquestadores nuevos — verificados uno por uno
+
+Licencia leída **por bytes** en `raw.githubusercontent.com` y existencia por `git ls-remote`
+(ambas el 2026-11-28). El tamaño del fichero de licencia se incluye porque es lo que distingue una
+licencia real de un badge.
+
+| Agente | Repo | Licencia (bytes) | ★ / forks | Último push | Qué hace |
+|---|---|---|---|---|---|
+| PathAgent | [G14nTDo4/PathAgent](https://github.com/G14nTDo4/PathAgent) | Apache-2.0 (`LICENSE`, 11357 B) | 58★ / 7f | 2026-11-21 | **ECCV 2026.** Primer agente *training-free* para WSI: un Executor hace razonamiento multi-paso, un Navigator recupera evidencia y el agente **elige la magnificación** según el estado del análisis. Orquesta modelos de patología ya existentes en vez de entrenar uno. |
+| STAMP | [KatherLab/STAMP](https://github.com/KatherLab/STAMP) | MIT (`LICENSE`, 1071 B) | 134★ / 65f | 2026-08-21 | Protocolo de extremo a extremo (teselado → extracción de rasgos → MIL → métricas) para biomarcadores en tumor sólido. **La razón ★/forks más baja de la capa agéntica: 2,06.** Kather Lab (Dresde/Aquisgrán). |
+| HistoGPT | [marrlab/HistoGPT](https://github.com/marrlab/HistoGPT) | Apache-2.0 (`LICENSE`, 11357 B) | 103★ / 19f | 2025-09-04 | Genera el **informe patológico** a partir de la laminilla completa (Helmholtz Múnich). |
+| HistGen | [dddavid4real/HistGen](https://github.com/dddavid4real/HistGen) | Apache-2.0 (`LICENSE`, 11357 B) | 86★ / 8f | 2024-12-23 | Generación de informe WSI con alineamiento local-global. |
+| KEEP | [MAGIC-AI4Med/KEEP](https://github.com/MAGIC-AI4Med/KEEP) | MIT (`LICENSE`, 1115 B) | 73★ / 6f | 2026-04-17 | Modelo visión-lenguaje de patología **con grafo de conocimiento** acoplado; diagnóstico zero-shot. |
+| Quilt-LLaVA | [aldraus/quilt-llava](https://github.com/aldraus/quilt-llava) | MIT (`LICENSE`, 1080 B) | 89★ / 13f | 2024-06-28 | VLM de patología entrenado sobre vídeo educativo; razonamiento sobre región. |
+| wsi-mcp | [eliem08/wsi-mcp](https://github.com/eliem08/wsi-mcp) | Apache-2.0 (`LICENSE`, 11358 B) | 0★ / 0f | 2026-10-10 | **Servidor MCP para WSI.** Único MCP del plano con licencia permisiva verificada. Sin tracción (0★): sirve como punto de partida, no como dependencia. |
+
+Registro de descubrimiento del plano:
+[G14nTDo4/Awesome-Pathology-Agents](https://github.com/G14nTDo4/Awesome-Pathology-Agents) (95★,
+**sin fichero de licencia**, push 2026-09-02) — 40 repos únicos. Es el canal que produjo esta
+tabla; úsese como índice, no como dependencia.
+
+### El contador de agentes verticales — décima medición, y **por primera vez se mueve**
+
+La barra de esta KB (permisivo verificado por bytes + existe en canal primario + específico de la
+industria + **orquestación**, no sólo un modelo con código) daba 1 durante nueve pases
+consecutivos. En este plano da **3**:
+
+| | Agentes adoptables | Comentario |
+|---|---|---|
+| c5–c11 (9 mediciones) | **1** | clavado |
+| c12 (patología) | **3** | PathAgent + STAMP + wsi-mcp |
+
+Y si se baja la barra a «modelo vertical con licencia permisiva y código de inferencia» se suman
+**4 más** (HistoGPT, HistGen, KEEP, Quilt-LLaVA). Dicho con precisión: lo que se movió no es el
+sector, es **este plano concreto**, y se movió porque la investigación académica en patología
+publica con Apache-2.0/MIT el código del método mientras reserva los pesos. Ninguno de los siete
+tiene perfil de sistema desplegado: por la regla ★/forks del ciclo 6 todos son librerías
+(razón 2,06 el mejor; 8,9 la mediana).
+
+### ⛔ Capa de corrección — doce filas que un buscador pondría primero y **no son adoptables**
+
+| Repo | ★ | Lo que parece | Lo que dicen los bytes |
+|---|---|---|---|
+| [mahmoodlab/UNI](https://github.com/mahmoodlab/UNI) | 800★ | el modelo fundacional de referencia | **CC-BY-NC-ND-4.0** (`LICENSE`, 17529 B). No comercial **y sin derivados**: no se puede ni afinar. |
+| [mahmoodlab/CONCH](https://github.com/mahmoodlab/CONCH) | 542★ | VLM de patología | **CC-BY-NC-ND-4.0** (`LICENSE`, 17528 B). |
+| [mahmoodlab/TITAN](https://github.com/mahmoodlab/TITAN) | 380★ | GitHub muestra `NONE` | **No existe fichero de licencia** (probadas 9 rutas). El README §154 declara **CC-BY-NC-ND-4.0** y **prohíbe explícitamente los modelos entrenados sobre salidas de TITAN o los datasets creados con él**: la destilación está vetada por contrato. |
+| [lilab-stanford/MUSK](https://github.com/lilab-stanford/MUSK) | 252★ | *Nature*, Stanford | **Sin fichero de licencia**; README §232 con **el mismo texto** NC-ND y la misma cláusula anti-destilación. |
+| [mahmoodlab/HEST](https://github.com/mahmoodlab/HEST) | 453★ | dataset + librería | **CC-BY-NC-SA-4.0** (`LICENSE.md`, 19173 B). |
+| [openmedlab/PathoDuet](https://github.com/openmedlab/PathoDuet) | 227★ | GitHub muestra `NOASSERTION` | **CC-BY-NC-4.0** (`LICENSE`, 19334 B). |
+| [prov-gigapath/prov-gigapath](https://github.com/prov-gigapath/prov-gigapath) | 647★ | **Apache-2.0**, y lo es (`LICENSE`, 11356 B) | El README §238 dice: «**Any** deployed use case of the model —commercial or otherwise— is out of scope […] intended for research use only». Y los pesos exigen aceptar términos en Hugging Face. **Licencia permisiva + restricción de uso fuera de la licencia + descarga con verja.** |
+| [XinhengLyu/WSI-Agents](https://github.com/XinhengLyu/WSI-Agents) | 57★ | badge «License: MIT» + sección «## License» que remite a `LICENSE` | **Ese fichero no existe** (probadas 9 rutas, ninguna 200). El repo sí existe (`d3f9d749`). MIT declarado, MIT no otorgado. |
+| [Wenchuan-Zhang/Patho-R1](https://github.com/Wenchuan-Zhang/Patho-R1) | 110★ | agente de razonamiento | Sin licencia y sin mención en README. Todos los derechos reservados. |
+| [Wenchuan-Zhang/Patho-AgenticRAG](https://github.com/Wenchuan-Zhang/Patho-AgenticRAG) | 79★ | RAG agéntico de patología | Igual: sin licencia, sin mención. |
+| [mahmoodlab/CLAM](https://github.com/mahmoodlab/CLAM) | 1779★ | el repo más estrellado del plano | **GPL-3.0** (`LICENSE.md`, 34915 B). Usable, pero contamina el entregable. Último push 2025-04-14. |
+| [pharmai/plip](https://github.com/pharmai/plip) | 735★ | PLIP, el CLIP de patología | **GPL-2.0** (`LICENSE.txt`, 15140 B). |
+
+### Las dos trampas nuevas de este pase, nombradas para reutilizarlas
+
+1. **Licencia-en-README sin fichero** (TITAN, MUSK, WSI-Agents). La puerta de licencia por bytes
+   da «sin licencia» en los tres casos, pero el README dice cosas **opuestas**: en TITAN y MUSK
+   *restringe* (NC-ND + anti-destilación), en WSI-Agents *libera* (MIT). Conclusión operativa:
+   cuando no hay fichero, **hay que leer el README antes de clasificar**, y el README nunca mejora
+   la situación jurídica — sólo informa de ella.
+2. **Apache-2.0 con cláusula de uso fuera de la licencia** (prov-gigapath). Es la primera vez que
+   esta KB encuentra un repo cuya licencia **pasa** la puerta y cuyo uso previsto está vetado en
+   prosa. Una puerta de CI que sólo lea `LICENSE` lo aprueba. Hace falta leer también el README
+   buscando `deployed`, `research use only`, `out of scope` y la verja de Hugging Face.
+
+### Nota de método — el `+` entre cualificadores produce ceros falsos (corrección propia)
+
+Durante este mismo pase se midió `topic:pathology+topic:mcp` → **0** y
+`topic:lims+topic:laboratory` → **0**, y se estuvo a punto de escribirlos como huecos. Con espacio
+en lugar de `+` los mismos registros dan **4** y **235**. El `+` viaja literal en el cuerpo de
+`-f q=` y GitHub lo busca como texto. **Cuatro ceros falsos en un solo pase, de origen propio y no
+de la API.** Regla: en `search/repositories`, los cualificadores se separan con **espacio**, y un
+`0` sólo es un hueco después de repetir la consulta con espacio.

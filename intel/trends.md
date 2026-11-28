@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 📡 Tendencias — Healthcare
@@ -645,3 +645,93 @@ precisamente la condición de un encargo de automatización.
   y **está explícitamente fuera del alcance** del único proyecto permisivo que cubre el flujo
   (`Pharma-Intelligence-Os` lo dice en su propio README). No se localizó ninguna implementación abierta
   de la pasarela. **Hueco informado, no silencio.**
+
+---
+
+## Pase 2026-11-28 (c12) — el plano donde el dato es público, el código es libre y el modelo no
+
+### 1. La tendencia estructural del año, vista en el plano que la invierte
+
+En once pases esta KB midió lo mismo: código permisivo, contenido gravado. La patología digital
+invierte la segunda mitad —**el dato es público** (TCGA, PANDA, CPTAC) y el código es académico y
+permisivo (136 repos MIT en `topic:digital-pathology`)— y aun así no hay entregable completo,
+porque lo cerrado son **los pesos**. La tendencia real no es «lo abierto gana terreno»: es que
+**la capa bloqueada se mueve al sitio donde se concentró la inversión escasa**, y cambia de plano
+en plano. Quien planifique suponiendo que la frontera siempre cae entre código y contenido se
+equivoca en este plano por una capa entera.
+
+### 2. Los modelos fundacionales de patología convergieron en la misma licencia, y no por casualidad
+
+UNI y CONCH (Harvard/Mahmood Lab) son **CC-BY-NC-ND-4.0**. TITAN (mismo laboratorio) y MUSK
+(Stanford/Li Lab) declaran **el mismo texto en el README, sin fichero de licencia**, incluida la
+misma cláusula que prohíbe «modelos entrenados sobre salidas […] o datasets creados con» el modelo.
+Dos instituciones distintas, el mismo párrafo: **circula una plantilla** entre los grupos de
+modelos fundacionales de patología. Para una consultora esto es una tendencia operativa, no
+anecdótica: la cláusula anti-destilación cierra la vía de escape habitual (afinar un modelo propio
+con salidas del modelo cerrado) **por contrato, no por técnica**.
+
+### 3. El `ND` es la novedad, y es más restrictivo de lo que parece
+
+CC-BY-NC**-ND** no sólo prohíbe vender: prohíbe **derivados**, es decir **el afinado**. En un plano
+donde el ajuste al laboratorio concreto (escáner, tinción, población) es la mitad del trabajo, un
+modelo `ND` no es «gratis para investigar»: es inservible incluso en el piloto que pretende acabar
+en producción. Primera vez que esta KB encuentra el `ND` como la cláusula decisiva.
+
+### 4. Novedad de método con efecto inmediato: una licencia permisiva puede venir con el uso vetado fuera de la licencia
+
+Prov-GigaPath **es** Apache-2.0 por bytes y lo declara también para sus cuatro pesos; su README
+dice «**Any** deployed use case —commercial or otherwise— is out of scope […] research use only», y
+la descarga exige aceptar términos en Hugging Face. Es la **octava categoría** de la puerta de
+licencia de esta KB, y la primera en la que el fichero de licencia **no es el documento que
+decide**. La puerta pasa a leer el README buscando `deployed`, `research use only`, `out of scope`,
+y a comprobar si el peso está detrás de una verja.
+
+### 5. Autocorrección de canal: cuatro huecos inventados en un solo pase, y el culpable era la consulta
+
+`topic:pathology+topic:mcp` → 0 y `topic:lims+topic:laboratory` → 0 llevaban camino de escribirse
+como huecos del sector. Con **espacio** en lugar de `+`: **4** y **235**. El `+` viaja literal
+dentro de `-f q=`. Esta KB acumulaba doce falsos negativos atribuidos a `search/repositories`;
+conviene revisar cuántos de ellos eran en realidad de este mecanismo. Tendencia de método, dicha
+sin adornos: **un 0 no es un hallazgo hasta que se reproduce con otra sintaxis.**
+
+### 6. El despliegue público europeo va por delante del mercado, y eso reordena la oferta
+
+NPIC opera **15 centros del NHS en vivo** (julio de 2026) sobre la primera plataforma nacional de
+patología digital del Reino Unido, y su herramienta TANGO pasó a distribución internacional con
+Epredia en agosto de 2026. Lo relevante no es la escala: es **qué** resolvió. No un modelo mejor,
+sino la **red** —ingesta multi-escáner, identidad, cola de revisión, auditoría—. El cuello de
+botella del plano es de integración, y la integración sí se puede entregar permisiva.
+
+### 7. Lo generativo cruzó una puerta Clase III, y fue en diagnóstico de laboratorio y en APAC
+
+En **mayo de 2026** Deshi Bio obtuvo el **primer certificado NMPA Clase III para un software de
+diagnóstico de cariotipo cromosómico basado en LLM**. Contrapeso necesario a la narrativa de que lo
+generativo no pasa revisión regulatoria: pasó, con ensayo clínico, en el plano del laboratorio.
+Al lado, el dato que mide la distancia entre piloto y producción en la misma región: **~30 %** de
+los PoC de IA sanitaria de APAC llegan a uso clínico (Roche), con el **67 %** de las organizaciones
+señalando el coste como obstáculo principal (HIMSS).
+
+### 8. Asimetría regional de este plano, con las cuatro colocadas
+
+- **North America** — la regla de LDT **anulada** (2025-03-31, retirada del reglamento el
+  2025-09-19) deja la validación en manos del laboratorio: el expediente de validación es el
+  producto. Autorización de IA concentrada en próstata y mama.
+- **EMEA** — el despliegue nacional más avanzado (NPIC, 15 sedes) y la mayoría del substrato
+  técnico permisivo del plano (Warwick, NTNU/SINTEF, Dresde, EIDOSLab, ETH, Sanger). MDR/IVDR
+  sigue siendo la pierna firme.
+- **APAC** — la puerta regulatoria más dura (NMPA Clase III para diagnóstico autónomo) y la primera
+  cruzada por un LLM; el problema medido es cruzar del PoC a producción.
+- **LATAM** — por primera vez hay **evidencia primaria regional publicada** (estudio nacional de
+  patología digital en Brasil, *Surgical and Experimental Pathology*, enero de 2026), aunque sus
+  cifras no se pudieron leer en esta sesión. Las barreras nombradas son infraestructura y
+  fragmentación, no algoritmo — y eso hace que **el entregable que no necesita el modelo bloqueado
+  sea precisamente el que la región necesita**.
+
+### 9. Lo que NO está pasando en este plano
+
+- **No** hay un modelo fundacional de patología desplegable comercialmente en el conjunto abierto:
+  6 de 6 cabezas medidas tienen restricción de no-comercial o de uso.
+- **No** hay plataforma abierta de interfaz con analizador de laboratorio: `topic:clinical-laboratory`
+  son **34 repos** y la trama ASTM E1394 tiene **un** repo permisivo mantenido (2★).
+- **No** hay capa agéntica con perfil de sistema desplegado: los 3 agentes adoptables son librerías
+  por la regla ★/forks (la mejor razón es 2,06). **Hueco informado, no silencio.**

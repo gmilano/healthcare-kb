@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -342,3 +342,58 @@ Es el mismo encargo que el ciclo 7 identificó para India: no construir desde ce
 mantener** lo que ya existe y está licenciado — un alcance más pequeño y más defendible.
 Activo y diminuto a su lado: [`Diorgerb/dbulario`](https://github.com/Diorgerb/dbulario)
 (Apache-2.0, 4★/1f, push 2026-11-20).
+
+---
+
+## Pase 2026-11-28 (c12) — la vertical de patología: una plataforma web permisiva y un escritorio que no se puede tocar
+
+Este plano tiene por fin algo que se parece de verdad al patrón «Odoo»: **una plataforma desplegada,
+permisiva y personalizable**. Y tiene al lado la trampa inversa: la herramienta que todo patólogo
+conoce es GPL-3.0 de escritorio, es decir, exactamente lo que no se personaliza para un cliente.
+
+### Lo que sí es una vertical personalizable
+
+| Plataforma | Repo | Licencia (bytes) | ★ / forks | Push | Por qué sí |
+|---|---|---|---|---|---|
+| caMicroscope | [camicroscope/caMicroscope](https://github.com/camicroscope/caMicroscope) | **BSD-3** (`LICENSE`, 1517 B) | 293★ / **304f** | 2026-08-19 | Visor WSI + anotación + gestión, **web** y permisiva. Razón ★/f = 0,96 ⇒ sistema que instituciones despliegan. Permite entregable cerrado encima. |
+| OpenELIS Global 2 | [DIGI-UW/OpenELIS-Global-2](https://github.com/DIGI-UW/OpenELIS-Global-2) | MPL-2.0 | 297★ / **691f** | 2026-11-27 | LIS de laboratorio clínico. Razón **0,43**, la más baja de la KB. MPL-2.0 ⇒ copyleft **por fichero**: añadir ficheros nuevos es seguro. |
+| Sequencescape | [sanger/sequencescape](https://github.com/sanger/sequencescape) | MIT (`LICENSE`, 1088 B) | 111★ / 35f | **2026-11-28** | LIMS en producción del Wellcome Sanger Institute, MIT. Rails: personalizable sin fricción de licencia. |
+| Slideflow | [slideflow/slideflow](https://github.com/slideflow/slideflow) | Apache-2.0 (11357 B) | 376★ / 69f | 2026-10-05 | No es plataforma de usuario sino **tubería de producto**: entrenamiento, validación y despliegue de modelos WSI con licencia limpia. |
+| STAMP | [KatherLab/STAMP](https://github.com/KatherLab/STAMP) | MIT (1071 B) | 134★ / 65f | 2026-08-21 | Protocolo completo de biomarcador en tumor sólido. MIT y con adopción real (razón 2,06). |
+
+### Lo que NO es una vertical personalizable, por mucho que lo parezca
+
+| Pieza | Licencia | Por qué no |
+|---|---|---|
+| [qupath/qupath](https://github.com/qupath/qupath) | **GPL-3.0** (35147 B) | Es el estándar de facto y la tentación obvia. Forkearlo para un cliente obliga a publicar el fork completo bajo GPL-3.0. ⚠️ Ojo al detalle que confunde: **las extensiones oficiales sí son Apache-2.0** (`qupath-extension-stardist`, `-instanseg`, `-wsinfer`, `qubalab`). Eso facilita *escribir* una extensión, pero una extensión que se enlaza con el núcleo GPL-3.0 y se distribuye es obra derivada. **El código de la extensión puede ser Apache-2.0; su distribución junto a QuPath no se libera de la GPL.** |
+| [mahmoodlab/CLAM](https://github.com/mahmoodlab/CLAM) | GPL-3.0 | Igual, y sin mantenimiento desde 2025-04. |
+| [Dana-Farber-AIOS/pathml](https://github.com/Dana-Farber-AIOS/pathml) | GPL-2.0 | Igual. |
+| [ome/bioformats](https://github.com/ome/bioformats) | GPL-2.0 | Dependencia de laboratorio, no de producto. |
+| [senaite/senaite.core](https://github.com/senaite/senaite.core) | GPL-2.0 | Ya estaba en este fichero por el ciclo 9; se reconfirma. |
+
+### ⚠️ La advertencia que decide la propuesta en este plano: el modelo no se compra abierto
+
+En los planos anteriores el aviso era «el contenido no es libre» (SNOMED, LOINC, vademécums). Aquí
+el aviso es más duro porque afecta a la pieza que da la capacidad:
+
+- **No hay ningún modelo fundacional de patología que se pueda desplegar comercialmente desde el
+  conjunto abierto.** UNI y CONCH son CC-BY-NC-**ND** (el `ND` impide incluso afinarlos); TITAN y
+  MUSK declaran lo mismo en el README sin fichero de licencia y **prohíben entrenar sobre sus
+  salidas**; HEST es CC-BY-NC-SA; PathoDuet es CC-BY-NC. Prov-GigaPath **es** Apache-2.0 y aun así
+  su README excluye «any deployed use case —commercial or otherwise—».
+- **Consecuencia para la arquitectura:** el modelo es una **dependencia inyectada**, nunca parte del
+  entregable. Las tres salidas que existen: (a) pesos del propio cliente, (b) licencia comercial
+  directa con el laboratorio dueño del modelo, (c) proveedor con autorización regulatoria por API
+  (Paige, PathAI, Ibex). El arnés —lectura, teselado, normalización de tinción, MIL, agente,
+  informe, trazabilidad— sí se entrega entero y permisivo.
+- **Decirlo en la propuesta, no en la integración.** Es la diferencia entre un alcance defendible y
+  un hallazgo del jurídico del cliente a mitad de proyecto.
+
+### La vertical de laboratorio que falta, y es trabajo a medida
+
+`topic:clinical-laboratory` tiene **34 repos** en todo GitHub y `topic:cytology` **19**. La interfaz
+con el analizador (ASTM E1394 / LIS2-A2) tiene **un único** repo permisivo mantenido:
+[pafirmin/go-astm](https://github.com/pafirmin/go-astm) (MIT, 2★). Para un laboratorio con decenas
+de analizadores y un LIS propietario **no hay plataforma que personalizar**: el *middleware* de
+instrumento es desarrollo, y conviene presupuestarlo como tal en lugar de prometer una integración
+que no tiene base abierta.

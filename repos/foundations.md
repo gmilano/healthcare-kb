@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -674,3 +674,97 @@ el término está capturado por otro sector.**
 
 Sin falsos negativos nuevos de `search/repositories` medidos este pase. Todas las URLs nuevas
 resuelven por `ls-remote`.
+
+---
+
+## Pase 2026-11-28 (c12) — el substrato del diagnóstico: una puerta LGPL por la que entra todo el plano
+
+Las tres capas de este plano se midieron por separado y la conclusión arquitectónica cabe en una
+frase: **todo lector de laminillas del mundo depende de OpenSlide, y OpenSlide es LGPL-2.1**, que
+permite enlazado dinámico desde código cerrado. Es la única puerta permisiva-suficiente al plano, y
+está justo debajo de las piezas GPL que un buscador pone primero.
+
+### Capa de lectura de WSI — la puerta de entrada
+
+| Repo | Licencia (bytes) | ★ / forks | Push | Para qué |
+|---|---|---|---|---|
+| [openslide/openslide](https://github.com/openslide/openslide) | **LGPL-2.1** (`COPYING.LESSER`) | 525★ / 276f | 2026-11-02 | Lector C de los formatos propietarios de escáner (SVS, MRXS, NDPI, SCN…). Enlazado dinámico ⇒ no contamina el entregable. |
+| [openslide/openslide-python](https://github.com/openslide/openslide-python) | **LGPL-2.1** (`COPYING.LESSER`, 26419 B) | 436★ / 186f | 2026-11-02 | Enlace Python oficial. |
+| [rapidsai/cucim](https://github.com/rapidsai/cucim) | Apache-2.0 (`LICENSE`, 11425 B) | 476★ / 96f | 2026-11-25 | Lector y primitivas de imagen **en GPU** (NVIDIA/RAPIDS). La alternativa enteramente permisiva a OpenSlide. |
+| [cgohlke/tifffile](https://github.com/cgohlke/tifffile) | BSD-3 (`LICENSE`, 1529 B) | 678★ / 164f | 2026-11-27 | TIFF/OME-TIFF piramidal sin pasar por C. |
+| [PABannier/WSIStreamer](https://github.com/PABannier/WSIStreamer) | MIT (`LICENSE`, 1079 B) | 183★ / 6f | 2026-01-17 | Teselado en *streaming*; evita materializar la pirámide. |
+| [ome/bioformats](https://github.com/ome/bioformats) | **GPL-2.0** (`LICENSE.txt`, 17987 B) | 436★ / 266f | 2026-11-20 | Lee ~150 formatos. Copyleft fuerte: útil en el laboratorio, **no** en el entregable. |
+
+### Capa de tubería y análisis — permisiva y con push de esta semana
+
+| Repo | Licencia (bytes) | ★ / forks | Push | Para qué |
+|---|---|---|---|---|
+| [computational-cell-analytics/micro-sam](https://github.com/computational-cell-analytics/micro-sam) | MIT (`LICENSE`, 1131 B) | 785★ / 127f | 2026-11-27 | SAM afinado para microscopía; segmentación interactiva de célula y núcleo. |
+| [TissueImageAnalytics/tiatoolbox](https://github.com/TissueImageAnalytics/tiatoolbox) | **BSD-3** (`LICENSE`, 1683 B) | 568★ / 118f | **2026-11-28** | *Toolbox* de referencia (Universidad de Warwick). ⚠️ Su propio `LICENSE` advierte: «Model weights are provided under a different license». |
+| [FAST-Imaging/FAST](https://github.com/FAST-Imaging/FAST) | BSD-2 (`LICENSE`, 1369 B) | 522★ / 113f | 2026-11-27 | Procesamiento de imagen médica en tiempo real (NTNU + SINTEF). Incluye inferencia WSI en GPU. |
+| [histolab/histolab](https://github.com/histolab/histolab) | Apache-2.0 (`LICENSE.txt`, 10141 B) | 467★ / 68f | 2026-11-27 | Preprocesado reproducible: detección de tejido, teselado, filtros. |
+| [binli123/dsmil-wsi](https://github.com/binli123/dsmil-wsi) | MIT (`LICENSE`, 1063 B) | 466★ / 100f | 2024-04-29 | MIL de doble flujo; la referencia de clasificación débilmente supervisada. Parado. |
+| [slideflow/slideflow](https://github.com/slideflow/slideflow) | Apache-2.0 (`LICENSE`, 11357 B) | 376★ / 69f | 2026-10-05 | Pipeline completo de aprendizaje profundo en WSI, con validación y despliegue. |
+| [rendeirolab/LazySlide](https://github.com/rendeirolab/LazySlide) | MIT (`LICENSE`, 1069 B) | 333★ / 31f | 2026-10-06 | WSI como objeto `AnnData`/`scverse`: conecta patología con el ecosistema de *single-cell*. |
+| [EIDOSLAB/torchstain](https://github.com/EIDOSLAB/torchstain) | MIT (`LICENSE`, 1065 B) | 194★ / 31f | 2025-11-13 | Normalización de tinción (Macenko/Reinhard/Vahadane) en tensor. Pieza pequeña y decisiva: sin ella el modelo aprende el escáner, no la biología. |
+| [okunator/cellseg_models.pytorch](https://github.com/okunator/cellseg_models.pytorch) | MIT (`LICENSE`, 1072 B) | 110★ / 5f | 2026-11-01 | Modelos de segmentación de núcleo con cabezas intercambiables. |
+| [ratschlab/DeepSpot](https://github.com/ratschlab/DeepSpot) | MIT (`LICENSE`, 1070 B) | 108★ / 21f | 2026-11-23 | Predice expresión espacial desde H&E (ETH Zúrich). |
+| [andreped/NoCodeSeg](https://github.com/andreped/NoCodeSeg) | MIT (`LICENSE`, 1072 B) | 58★ / 17f | 2024-06-14 | Entrenamiento de segmentación sin código, acoplado a QuPath. |
+
+### Capa de visor y plataforma — y aquí la licencia decide la arquitectura
+
+| Repo | Licencia (bytes) | ★ / forks | Razón ★/f | Push | Lectura |
+|---|---|---|---|---|---|
+| [camicroscope/caMicroscope](https://github.com/camicroscope/caMicroscope) | **BSD-3** (`LICENSE`, 1517 B) | 293★ / 304f | **0,96** | 2026-08-19 | Visor y plataforma **web** permisiva. Razón < 1 ⇒ **sistema que instituciones despliegan**, no librería. La pieza más valiosa del plano para un entregable comercial. |
+| [qupath/qupath](https://github.com/qupath/qupath) | **GPL-3.0** (`LICENSE`, 35147 B) | 1478★ / 363f | 4,07 | 2026-11-27 | El estándar de facto en escritorio. Copyleft fuerte: **no se forkea para un cliente**. |
+| [mahmoodlab/CLAM](https://github.com/mahmoodlab/CLAM) | GPL-3.0 (`LICENSE.md`, 34915 B) | 1779★ / 524f | 3,39 | 2025-04-14 | El más estrellado y el más citado; GPL-3.0 y sin push en 19 meses. |
+| [Dana-Farber-AIOS/pathml](https://github.com/Dana-Farber-AIOS/pathml) | GPL-2.0 (`LICENSE`, 18092 B) | 469★ / 87f | 5,39 | 2026-08-14 | Toolkit de Dana-Farber. Copyleft. |
+| [oncologylab/histopia](https://github.com/oncologylab/histopia) | BSD-3 (`LICENSE`, 1534 B) | 772★ / 6f | **128,7** | 2026-11-22 | Nuevo (copyright 2025-2026) y permisivo, pero razón 128,7 ⇒ por la regla del ciclo 6, **promoción o librería joven**, no despliegue. Vigilar, no apoyarse. |
+| [computationalpathologygroup/ASAP](https://github.com/computationalpathologygroup/ASAP) | **no verificable por bytes** | 689★ / 179f | 3,85 | 2023-09-12 | El metadato de GitHub dice GPL-2.0; ninguna de las 14 rutas probadas respondió 200. Parado desde 2023. **No usar sin clonar y verificar.** |
+
+### Capa de laboratorio clínico — el hueco más limpio del pase, y es pequeño pero real
+
+Esta KB ya tenía el LIS (OpenELIS, SENAITE) por el lado de la *captura* del ciclo 9. Lo que faltaba
+medir es **el protocolo con el que habla el analizador**, que es a la patología lo que HL7 v2 es al
+hospital:
+
+| Repo | Licencia (bytes) | ★ / forks | Push | Para qué |
+|---|---|---|---|---|
+| [pafirmin/go-astm](https://github.com/pafirmin/go-astm) | MIT (`LICENSE`, 1055 B) | 2★ / 0f | 2026-10-18 | **ASTM E1394 / LIS2-A2** en Go: el protocolo que emiten los analizadores de laboratorio. Único repo permisivo del registro que implementa la trama. |
+| [sanger/sequencescape](https://github.com/sanger/sequencescape) | MIT (`LICENSE`, 1088 B) | 111★ / 35f | **2026-11-28** | LIMS en producción del Wellcome Sanger Institute. MIT y con push de hoy. |
+| [DIGI-UW/OpenELIS-Global-2](https://github.com/DIGI-UW/OpenELIS-Global-2) | MPL-2.0 | 297★ / **691f** | 2026-11-27 | Remedición de hoy: razón **0,43**, la más baja de toda la KB. Es el LIS más desplegado del open source sanitario. |
+
+**El hueco, medido y no supuesto:** `topic:clinical-laboratory` tiene **34** repos en total y, salvo
+OpenELIS, ninguno pasa de 2★. `laboratory information system in:name` da 127, casi todo abandonado.
+La capa de **interfaz con el analizador** tiene exactamente un repo permisivo mantenido en todo
+GitHub. Para un cliente con 40 analizadores y un LIS propietario, ese *middleware* es trabajo a
+medida: no hay nada que forkear.
+
+### Tamaño de cada capa, medido hoy (`search/repositories`, cualificadores separados por espacio)
+
+| Registro | Repos |
+|---|---|
+| `topic:pathology` | 509 |
+| `topic:histopathology` | 415 |
+| `topic:digital-pathology` | 376 |
+| `topic:computational-pathology` | 364 |
+| `topic:whole-slide-imaging` | 221 |
+| `topic:lims` | 235 |
+| `laboratory information system in:name` | 127 |
+| `topic:clinical-laboratory` | **34** |
+| `topic:cytology` | **19** |
+
+Y el corte por licencia dentro de `topic:digital-pathology`, que es el dato que cambia la lectura
+del plano: **MIT 136 · Apache-2.0 41 · GPL-3.0 17**. La masa del plano **es permisiva**; lo que es
+copyleft son las *cabezas* (QuPath, CLAM, pathml, bioformats). Quien ordena por estrellas ve un
+plano GPL; quien mide la población ve un plano MIT. Las dos cosas son verdad y la segunda es la
+que decide si hay entregable.
+
+### Nota de método — `COPYING.LESSER` entra en la puerta de licencia (versión 7)
+
+OpenSlide y openslide-python dieron «sin fichero de licencia» en la primera pasada: las 9 rutas
+probadas no incluían la convención LGPL. Ambos tienen la licencia en **`COPYING.LESSER`**
+(26419 B en el caso de Python). La lista de rutas de la puerta de licencia pasa a incluir
+`COPYING.LESSER` y `COPYING.LIB`. Es el segundo falso «sin licencia» de origen propio de este
+pase, y confirma por duodécima vez la regla P18: **la ausencia sólo está medida cuando un fichero
+de control responde 200.**
