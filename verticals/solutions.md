@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -397,3 +397,40 @@ con el analizador (ASTM E1394 / LIS2-A2) tiene **un único** repo permisivo mant
 de analizadores y un LIS propietario **no hay plataforma que personalizar**: el *middleware* de
 instrumento es desarrollo, y conviene presupuestarlo como tal en lugar de prometer una integración
 que no tiene base abierta.
+
+## Pase 2026-11-29 (c13) — verticales de vigilancia poblacional: tres plataformas reales, y la licencia decide cuál
+
+> El plano de la población tiene **plataformas de verdad, en producción nacional**, no
+> aceleradores. Es el equivalente a Odoo en ERP u OpenMRS en clínica: sistemas que ya corren
+> en ministerios y sobre los que se pone una capa agéntica. Licencia leída por bytes.
+
+| Plataforma | Repo | Licencia (bytes) | Señal | Dónde corre de verdad | Qué significa para un encargo |
+|---|---|---|---|---|---|
+| **DHIS2** | [dhis2/dhis2-core](https://github.com/dhis2/dhis2-core) | **BSD-3-Clause** (1.517 B) | 362★/410f · push 2026-11-28 | Sistema nacional de información sanitaria en ~80 países (África, Asia, LATAM) | **La única vertical PERMISIVA del plano.** Se extiende, se empaqueta y se revende sin carga copyleft. Punto de partida por defecto |
+| **SORMAS** | [SORMAS-Foundation/SORMAS-Project](https://github.com/SORMAS-Foundation/SORMAS-Project) | **GPL-3.0** (35.147 B) | 333★/165f · push 2026-11-27 | Gestión de brotes en Alemania y despliegues en África occidental | **El más completo funcionalmente** (caso, contacto, laboratorio, tareas) y **el más vivo**. GPL-3: el despliegue para un cliente es legítimo, la *derivada distribuida* obliga |
+| **Go.Data** | [WorldHealthOrganization/godata](https://github.com/WorldHealthOrganization/godata) | **GPL-3.0** (31.976 B) | 101★/53f · push 2026-06-03 | Herramienta de la OMS para investigación de brotes y rastreo de contactos (GOARN) | Respaldo institucional OMS = argumento de venta ante un ministerio. **Push semestral, no mensual** |
+| Go.Data (cliente R) | [WorldHealthOrganization/godataR](https://github.com/WorldHealthOrganization/godataR) | **MIT** (stub de 45 B + DESCRIPTION) | 13★/3f | — | **El núcleo es GPL-3 y su cliente R es MIT**: reparto de licencia DENTRO de un mismo producto OMS |
+| SORMAS↔DHIS2 | [SORMAS-Foundation/SORMAS-DHIS](https://github.com/SORMAS-Foundation/SORMAS-DHIS) | GPL-3.0 (35.149 B) | 3★/8f | — | **El puente entre las dos plataformas YA EXISTE** · parado 2023-04: es el punto de integración más obvio y el más abandonado |
+| Nextstrain | [nextstrain/auspice](https://github.com/nextstrain/auspice) | **AGPL-3.0** (32.387 B) | 312★/174f · push 2026-11-25 | Visor filogenético estándar de facto | **AGPL sobre app web**: alojarlo para el cliente activa la cesión de fuente. Usar `nextclade` (MIT) si hay que empaquetar |
+
+### La estructura de licencia de las verticales, en una frase
+
+`org:SORMAS-Foundation` → **6 repos, CERO permisivos** (4 GPL-3.0, 2 sin medir).
+`org:dhis2 stars:>=20` → **17 repos, BSD-3-Clause en todos**.
+La elección de vertical en este plano **es una elección de licencia antes que de función**:
+SORMAS hace más cosas, DHIS2 se puede empaquetar.
+
+### Paneles nacionales como referencia de arquitectura (no como dependencia)
+
+| Sistema | Repo | Licencia (bytes) | Señal | Nota |
+|---|---|---|---|---|
+| Panel COVID neerlandés | [minvws/nl-covid19-data-dashboard](https://github.com/minvws/nl-covid19-data-dashboard) | **EUPL-1.2** (13.826 B) | 174★/43f | **BANDA DE LICENCIA NUEVA EN ESTA KB**: la Licencia Pública de la Unión Europea. Copyleft con lista de compatibilidad |
+| Datos COVID Canadá | [ccodwg/Covid19Canada](https://github.com/ccodwg/Covid19Canada) | CC BY 4.0 | 319★/133f | Dato, no software · parado 2022-05 |
+| TCN (rastreo descentralizado) | [TCNCoalition/TCN](https://github.com/TCNCoalition/TCN) | MIT | 263★/31f | Protocolo de referencia · histórico |
+| SwissCovid | [SwissCovid/swisscovid-app-ios](https://github.com/SwissCovid/swisscovid-app-ios) | MPL-2.0 | 145★/41f | MPL-2.0 = copyleft **débil por fichero** |
+| Inspección alimentaria Chicago | [Chicago/food-inspections-evaluation](https://github.com/Chicago/food-inspections-evaluation) | **MIT** (1.198 B) | 470★/130f | **El repo más estrellado de `topic:public-health`** y está parado desde 2019-04. Modelo de priorización de inspecciones: el caso de uso municipal mejor documentado que existe |
+
+**EUPL-1.2 es la primera licencia que esta KB encuentra que ENUMERA OTRAS LICENCIAS en su
+propio texto** (su apéndice de compatibilidad nombra CC BY-SA 3.0, GPL-2, AGPL-3, EPL, MPL…).
+Consecuencia metodológica en `intel/trends.md`: **ninguna licencia de ese tipo puede
+identificarse por grep del cuerpo.**

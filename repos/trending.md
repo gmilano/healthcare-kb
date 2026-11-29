@@ -1,13 +1,50 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-11-29 (c13) — 2.028 repos en `topic:public-health`, y 7 en el mundo de vigilancia genómica ≥20★
+
+El plano de la población es **ancho en la base y estrechísimo arriba**. Recuentos de hoy:
+
+| Consulta | Total | Líder | Licencia del líder |
+|---|---|---|---|
+| `topic:public-health` | **2.028** | Chicago/food-inspections-evaluation 470★ | MIT — **parado desde 2019** |
+| `outbreak stars:>=10` | 163 | ExpDev07/coronavirus-tracker-api 1566★ | GPL-3.0 — parado 2023 |
+| `syndromic surveillance` | 92 | CDCgov/Rnssp 48★ | **Apache-2.0, vivo** |
+| `epidemic intelligence` | 70 | tapshyamangal567/Epiwatch- 13★ | **los 5 primeros sin licencia** |
+| `antimicrobial resistance stars:>=10` | **24** | sanger-pathogens/ariba 186★ | GPL-3.0 (parado 2023) |
+| `genomic surveillance stars:>=20` | **7 EN TODO EL MUNDO** | nf-core/pathogensurveillance 64★ | **MIT, vivo** |
+| `wastewater surveillance stars:>=5` | **7** | PHES-ODM 61★ | CC BY-SA 4.0 |
+| `epidemic forecasting stars:>=20` | **4** | YiranJing/Coronavirus… 243★ | sin licencia |
+| `notifiable disease reporting` | 6 | — | **los SEIS con 0 estrellas** |
+| `immunization registry stars:>=5` | **0** | — | — |
+| `outbreak detection stars:>=10 pushed:>2026-01-01` | **2** | — | — |
+
+**El dato más duro de la tabla:** `notifiable disease reporting` devuelve seis repos y
+**ninguno tiene una sola estrella** — incluido `liampearson/nndss` (el sistema australiano de
+enfermedades de notificación obligatoria, **sin fichero de licencia**). La notificación
+obligatoria es la función sanitaria más universalmente legislada del mundo y su población
+open source tiene techo cero.
+
+**Lo vivo esta semana** (push en los últimos 10 días, licencia por bytes):
+`dhis2/dhis2-core` BSD-3 (11-28) · `msberends/AMR` GPL-2.0 (11-28) ·
+`cyanheads/cdc-health-mcp-server` Apache-2.0 (11-28) · `SORMAS-Project` GPL-3.0 (11-27) ·
+`starsimhub/starsim` MIT (11-27) · `CDCgov/cdc-open-viz` Apache-2.0 (11-27) ·
+`nextclade` y `auspice` (11-25) · `INSaFLU` GPL-3.0 (11-26) ·
+`nf-core/pathogensurveillance` MIT (11-17) · `pha4ge/hAMRonization` LGPL-3.0 (11-19) ·
+`lindbrook/cholera` 142★ (11-29, **y sin fichero de licencia**).
+
+**Reparto de licencia del plano, medido:** el piso de captura/transporte es **permisivo**
+(DHIS2 BSD-3, CDC Apache-2.0 + CC0), el piso de bioinformática es **copyleft** (6 de 9 piezas
+AMR son GPL/LGPL; Nextstrain reparte MIT para build/datos y **AGPL para motor y visor**), y el
+piso de juicio **no existe**. Es la primera vez que esta KB mide un plano cuyo piso más bajo
+es el más permisivo.
 ## 2026-11-28 (c12) — 136 repos MIT en patología digital, y las cuatro cabezas son copyleft
 
 La medición de este pase separa **población** de **cabeza de lista**, y al separarlas invierte la

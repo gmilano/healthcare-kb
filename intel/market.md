@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -259,6 +259,39 @@ su cuenta** — es decir, el comprador necesita una arquitectura que sobreviva a
 - **El arnés es entregable y el modelo no.** Oferta defendible: tubería permisiva (OpenSlide LGPL +
   cucim/tiatoolbox + torchstain + STAMP) con el modelo como dependencia inyectada —pesos del
   cliente o API de proveedor autorizado—. Es un alcance que sobrevive a la revisión jurídica.
+#### c13 · Vigilancia poblacional — la mejor licencia del mundo y el menor alcance
+
+**La CDC es el mejor licenciador del plano, medido:** `org:CDCgov stars:>=30` → 16 repos, con
+**Apache-2.0 y CC0-1.0 verificados por bytes**. Esto **corrige** el patrón de c11 («agencia
+nacional que publica sin licenciar»: NHS, NHA, HHS/pillbox): la CDC es la segunda agencia que
+lo hace bien y la primera que lo hace a escala.
+
+| Activo | Licencia (bytes) | Señal | Oportunidad |
+|---|---|---|---|
+| [CDCgov/Rnssp](https://github.com/CDCgov/Rnssp) + [pynssp](https://github.com/CDCgov/pynssp) | Apache-2.0 (11.357 / 10.255 B) | 48★/19f · 11★/12f · push 11-03 y 11-04 | **El par R/Python del NSSP mantenido por la agencia**: envolver su detección de anomalías con una capa de narrativa es el encargo más corto del plano |
+| [CDCgov/prime-reportstream](https://github.com/CDCgov/prime-reportstream) | **CC0-1.0** (6.554 B) | 84★/43f | Transporte laboratorio→salud pública en dominio público: base de un conector sin ninguna carga de licencia |
+| [CDCgov/phoenix](https://github.com/CDCgov/phoenix) | Apache-2.0 | 113★/41f · push 11-24 | Pipeline de infección asociada a cuidados + AMR, permisivo y vivo |
+| [cyanheads/cdc-health-mcp-server](https://github.com/cyanheads/cdc-health-mcp-server) | Apache-2.0 (10.773 B) | 5★/0f · push 11-28 | **Único MCP permisivo, vivo y del plano en el mundo.** Cinco estrellas: adoptar temprano o reimplementar |
+| [MDHHS-Bioinformatics/corge](https://github.com/MDHHS-Bioinformatics/corge) | **MIT** (1.086 B) | 12★/1f · push 11-10 | Laboratorio estatal de Michigan: evidencia de que **el comprador real es el estado, no el federal** |
+| [PHES-ODM/PHES-ODM](https://github.com/PHES-ODM/PHES-ODM) | CC BY-SA 4.0 (20.198 B) | 61★/18f · push 11-02 | Canadá · modelo de datos de aguas residuales. **ShareAlike: un esquema derivado hereda** |
+| [Chicago/food-inspections-evaluation](https://github.com/Chicago/food-inspections-evaluation) | MIT (1.198 B) | 470★/130f | **El repo más estrellado de `topic:public-health`**, parado en 2019. Priorización de inspecciones: el caso municipal mejor documentado y sin sucesor |
+
+**El límite:** toda esta herramienta es **específica de EE. UU.** (NSSP, NNDSS, HL7 local).
+Sirve como referencia de arquitectura y es poco reutilizable fuera de NA.
+
+**Dónde está el pagador aquí, y es lo que distingue a NA del resto del mundo en este plano:**
+el departamento de salud **estatal o municipal** tiene presupuesto propio, a diferencia del
+ministerio financiado por donantes del resto de regiones. `corge` (Michigan) y el modelo de
+Chicago lo demuestran. **Es la única región donde este plano tiene comprador identificable.**
+
+**Regulación:** enfoque federal desregulador frente a acción estatal — plan de acción de IA de
+julio de 2025 y orden ejecutiva de diciembre de 2025 orientada a un marco nacional «mínimamente
+gravoso»; **14 estados** promulgaron legislación de IA sanitaria en 2025 (recuento de la AMA);
+la guía de la FDA sobre software de dispositivo con IA **sigue sin finalizar**; CMS actúa por
+modelos de pago, no por norma. Adopción: **81%** de médicos encuestados usa IA (AMA 2026);
+**22%** de organizaciones sanitarias con herramientas de dominio (Menlo 2025: sistemas 27%,
+ambulatorio 18%, pagadores 14%). NA = **44,5%** del mercado global de IA sanitaria en 2025.
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -358,6 +391,50 @@ GDPR, MDR y AI Act — esa fragmentación es el argumento de venta de una arquit
   mientras el diagnóstico lo firme el patólogo. El substrato técnico del plano es además
   mayoritariamente europeo: tiatoolbox (Warwick), FAST (NTNU+SINTEF), STAMP (Dresde/Aquisgrán),
   torchstain (EIDOSLab, Italia), DeepSpot (ETH Zúrich), Sequencescape (Sanger).
+#### c13 · Vigilancia poblacional — la región que escribió las plataformas, toda en copyleft
+
+EMEA es donde se **construyeron** las dos plataformas de brote del mundo, y **ninguna es
+permisiva**:
+
+| Activo | Licencia (bytes) | Señal | Procedencia / oportunidad |
+|---|---|---|---|
+| [SORMAS-Foundation/SORMAS-Project](https://github.com/SORMAS-Foundation/SORMAS-Project) | **GPL-3.0** (35.147 B) | 333★/165f · push 11-27 | Alemania (financiación pública) · despliegues en África occidental. **La vertical más completa y más viva del plano** |
+| [SORMAS-Foundation/SORMAS-DHIS](https://github.com/SORMAS-Foundation/SORMAS-DHIS) | GPL-3.0 (35.149 B) | 3★/8f | **El puente SORMAS↔DHIS2 ya existe y está abandonado desde 2023-04.** Es el hueco de integración más concreto de todo el pase |
+| [INSaFLU/INSaFLU](https://github.com/INSaFLU/INSaFLU) | GPL-3.0 (35.149 B) | 44★/13f · push 11-26 | INSA (Portugal) · plataforma web instalable de vigilancia genómica |
+| [genomicepidemiology/ARGprofiler](https://github.com/genomicepidemiology/ARGprofiler) | **Apache-2.0** | 33★/10f | DTU (Dinamarca) · **el permisivo del sub-plano AMR** |
+| [pha4ge/hAMRonization](https://github.com/pha4ge/hAMRonization) | LGPL-3.0 (7.653 B) | 183★/37f · push 11-19 | Alianza internacional · normaliza salidas de predictores AMR |
+| [sanger-pathogens/ariba](https://github.com/sanger-pathogens/ariba) | **GPL-3.0** (35.213 B) | 186★/61f | Wellcome Sanger (RU) · **parado 2023-10** · search decía NOASSERTION y es falso |
+| [minvws/nl-covid19-data-dashboard](https://github.com/minvws/nl-covid19-data-dashboard) | **EUPL-1.2** (13.826 B) | 174★/43f | Ministerio neerlandés · **banda de licencia nueva en esta KB** |
+| [cbg-ethz/cowwid](https://github.com/cbg-ethz/cowwid) | **CC BY-NC-SA 4.0** (19.128 B) | 9★/0f · push 11-16 | ETH Zúrich · **NonCommercial ⇒ NO adoptable**, y es el procedimiento, no el dato |
+| [IDAS-Durham/JUNE](https://github.com/IDAS-Durham/JUNE) | GPL-3.0 | 58★/18f | Durham (RU) · ABM epidemiológico |
+
+**Oportunidad principal de EMEA, y es de integración, no de modelo:** SORMAS es GPL-3 y la
+derivada distribuida obliga, pero **desplegar y operar SORMAS para un cliente es perfectamente
+legítimo**. El encargo con margen es el **puente SORMAS↔DHIS2** (abandonado hace tres años) y
+la capa de narrativa sobre él, porque los países que usan SORMAS para brote usan DHIS2 para
+rutina y hoy reconcilian a mano.
+
+**África (dentro de esta región por vocabulario cerrado) — hueco medido y con nombre:**
+`disease surveillance africa` → **15 repos**, el mejor con **3★**
+([Saronzeleke/Africa_AGT](https://github.com/Saronzeleke/Africa_AGT), MIT, offline-first) y
+[sarpong-md/africa-diseases-surveillance.github.io](https://github.com/sarpong-md/africa-diseases-surveillance.github.io)
+(MIT, 2★); el resto 0–1★ y sin licencia. **El substrato africano no son repos de autoría
+africana: son despliegues de DHIS2 y SORMAS.** La oportunidad es de implantación y
+localización, no de producto.
+
+**Regulación:** el **AI Act** es el ancla (alto riesgo: supervisión humana, transparencia,
+documentación) junto al **EHDS**; estudio de la Comisión de marzo de 2026 sitúa el diagnóstico
+como la tecnología más madura con adopción **hacia el 80% en 2029** y **94%** de proveedores
+usando o planeando IA; informe de **WHO/Europa 2026** sobre preparación de la UE; la **OCDE**
+recomienda vías de cumplimiento más claras entre GDPR, MDR y AI Act. **Consejo de venta
+sostenido por quinto pase: apoyarse en MDR/IVDR y en el RSI, no en el instrumento nuevo.**
+En el Golfo el estado es **piloto** («mucha experimentación», Mediclinic Middle East) y Egipto
+avanza por casos de uso.
+
+**No se localizó organización de GitHub del ECDC** (se probó `org:ECDC-Admin` y `org:EU-ECDC`,
+y la consulta con `OR` entre cualificadores devolvió HTTP 422). Se registra como no medido, no
+como ausencia.
+
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -453,6 +530,44 @@ alto impacto. Donde la norma asigna responsabilidad, el entregable es la evidenc
   coste como obstáculo principal; IDC reporta que el **75 %** de los proveedores de la región
   atribuye más productividad a lo agéntico que a lo generativo. La oferta que encaja es **cruzar el
   PoC**: validación, integración con el LIS y expediente Clase II/III, no otro piloto.
+#### c13 · Vigilancia poblacional — la herramienta AMR más usada del mundo es australiana
+
+| Activo | Licencia (bytes) | Señal | Procedencia / oportunidad |
+|---|---|---|---|
+| [tseemann/abricate](https://github.com/tseemann/abricate) | GPL-2.0 | **525★/106f** · push 11-17 | Melbourne (Australia) · **la pieza AMR más estrellada del mundo**, y es de un solo autor |
+| [tseemann/nullarbor](https://github.com/tseemann/nullarbor) | GPL-2.0 | 145★/38f · push 2025-12 | «Reads to report» para salud pública · mismo autor |
+| [liampearson/nndss](https://github.com/liampearson/nndss) | **SIN FICHERO DE LICENCIA** | **0★** | Sistema australiano de notificación obligatoria. **Cero estrellas y sin licencia** |
+| [docligot/aedesproject](https://github.com/docligot/aedesproject) | CC BY-SA 4.0 | 22★/7f | Filipinas · predicción temprana de dengue · parado 2020-10 |
+
+**El dato estructural de APAC en este plano:** la región tiene **la cabeza del sub-plano AMR**
+(abricate, 525★) y **nada institucional**. Es el espejo exacto de NA: allí la agencia licencia
+bien y la herramienta es local; aquí la herramienta es mundial y **el respaldo institucional no
+existe en GitHub**. El riesgo de concentración es real: abricate y nullarbor son del **mismo
+mantenedor individual**.
+
+**Oportunidad:** `abricate` es **GPL-2.0** — se ejecuta como herramienta externa sin contaminar
+nada (invocación por proceso, no enlazado), así que es seguro componerla bajo un orquestador
+propietario. Combinada con `hAMRonization` (LGPL-3.0) para normalizar salidas, da la **tubería
+AMR más barata del mundo**: dos piezas, ambas copyleft, ninguna de las dos contaminante por
+invocación.
+
+**Vietnam es el país vendible del plano en APAC:** su Ministerio de Salud ya publicó el **plan
+nacional de RAM 2026–2030** (fuente OMS), que incluye explícitamente **reforzar los sistemas de
+vigilancia de resistencia, uso y consumo de antimicrobianos** en salud humana. Es una
+obligación **fechada, nacional y con presupuesto de Estado**, es decir el caso más cercano a un
+comprador real que este plano ofrece fuera de NA.
+
+**Regulación:** no hay marco regional. **Ley Marco de IA de Corea del Sur en vigor desde enero
+de 2026** (obligaciones de gestión de riesgo para sistemas de alto impacto, salud incluida);
+**Singapur** actualizó sus guías de IA sanitaria centrándose en **asignar responsabilidad** más
+que en aprobar producto, y KPMG describe el paso de piloto a **despliegue sistémico para final
+de 2026**; **Japón añadió análisis de riesgo para agentes de IA a sus directrices empresariales
+en marzo de 2026** (ya registrado en c11, sigue siendo la única directriz APAC que menciona
+*agentes*); China codifica cada vez más IA médica y hace de la healthtech prioridad de su 15º
+plan quinquenal. Adopción (HIMSS, 200 respuestas en 13 mercados): **46%** inició programas en
+los últimos 12 meses y **67%** señala el coste como barrera principal; Roche estima que sólo
+**~30%** de las pruebas de concepto APAC llegan a producción clínica.
+
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -604,6 +719,47 @@ regional de IA sanitaria se estimaba en USD 0,59 bn en 2025 (IMARC, previsión d
   MPL-2.0, ambos ya con despliegue institucional medido). El margen está en el flujo, no en el
   algoritmo, y en esta región eso es una ventaja: **no hace falta el modelo bloqueado para entregar
   valor.**
+#### c13 · Vigilancia poblacional — el vacío mejor medido de las cuatro regiones, y con sistemas nacionales reales detrás
+
+**Medición en los dos idiomas de la región:** `vigilancia epidemiologica` → **108 resultados**,
+`vigilância epidemiológica` → **94**. Y el techo es brutal: el líder de ambas listas (5★) es
+**BrainHub, un ecosistema de aprendizaje personal** — **colisión, no hallazgo**. Lo que queda,
+ordenado por estrellas, es todo de 0 a 2★:
+
+| Activo | Licencia | Señal | Qué es realmente |
+|---|---|---|---|
+| [danicat/datasus](https://github.com/danicat/datasus) | GPL-3.0 | **117★/26f** | Interfaz al repositorio público brasileño DATASUS. **La pieza LATAM más estrellada del plano y está parada desde 2020-02** |
+| [feliperemondi/Arboviroses-Hotspots](https://github.com/feliperemondi/Arboviroses-Hotspots) | GPL-3.0 | 2★/0f · push 2026-01 | Automatización de vigilancia de dengue y arbovirosis (Brasil) · **vivo este año** |
+| [jufazenda/tabulacoes-sinan](https://github.com/jufazenda/tabulacoes-sinan) | sin medir (NOASSERTION) | 2★/0f | Tabulaciones del **SINAN** para el Centro de Vigilancia de Rio Grande do Sul |
+| [Sua7Dev/EPI-SYSTEM](https://github.com/Sua7Dev/EPI-SYSTEM) | GPL-3.0 | 2★/1f · push 2026-03 | Sistema web de vigilancia epidemiológica |
+| [ClaudioRibeiro2023/techdengue-mt](https://github.com/ClaudioRibeiro2023/techdengue-mt) | sin medir | 1★/0f | Vigilancia epidemiológica de Mato Grosso |
+
+**El contraste que define la oportunidad regional, y es el más limpio de los trece ciclos:**
+LATAM tiene los **sistemas nacionales de notificación más consolidados del Sur global**
+(SINAN y DATASUS en Brasil, con décadas de series históricas) y su representación en open
+source son **cinco repos de una o dos estrellas**. No es que falte el dato: **falta la capa de
+software sobre un dato que ya existe y ya es público**.
+
+**Oportunidad concreta, y no depende de ningún agente:** la tubería
+`DATASUS/SINAN → normalización → DHIS2 (BSD-3) → narrativa`. DHIS2 ya se despliega en la región,
+es **la única vertical permisiva del plano**, y la pieza que falta —el extractor mantenido de
+SINAN/DATASUS— hoy la cubre un repo GPL-3 parado hace seis años. **Es el hueco con el entregable
+más definido de todo el pase.**
+
+**Regulación — y aquí la postura de c11 SE MANTIENE, no se invierte:** Brasil tiene la
+**Resolución CFM 2.454/2026** sobre uso de IA por médicos, con **ANVISA y ANPD** supervisando
+los sistemas como tecnología (validación y puesta en mercado); los juristas siguen describiendo
+la **ausencia de un marco legal específico de IA** como fuente de incertidumbre. **Perú** es el
+país de la región con marco general de IA y reglamento aprobado en 2025 (registrado en c11).
+Para **vigilancia poblacional no hay normas específicas de IA en ninguna jurisdicción de la
+región**, igual que c11 encontró para farmacovigilancia ⇒ **la venta no puede apoyarse en
+cumplimiento; se apoya en coste por caso y en trazabilidad**.
+
+**Mercado:** IA sanitaria LATAM de **~0,59 mil M USD (2025) a ~4,43 mil M USD (2034)**, ~25%
+anual (informe de mercado, dirección defendible, punto no); telemedicina en Brasil, México,
+Perú y Colombia como motor. Adopción **individual** del clínico por delante de la
+**institucional** (análisis jurídico brasileño). Sin dato específico de vigilancia.
+
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -1405,3 +1561,58 @@ pesos. Donde el valor está en el código (facturación, EDC), el código no se 
 | Patología fuera de próstata (autorización regulatoria) | **Abierto.** La autorización de la FDA está concentrada en próstata y mama. |
 | Capa agéntica vertical adoptable | **Parcialmente cerrado por primera vez** (3 piezas, todas librerías por la regla ★/forks). |
 | Red de ingesta multi-escáner con auditoría | **Abierto**, y NPIC demuestra que es el cuello de botella real, no el modelo. |
+
+## Pase 2026-11-29 (c13) — el plano de la población: el único plano de esta KB sin comprador identificable
+
+### La estructura de la oferta, medida
+
+| Piso del plano | Licencia dominante | Estado | Ejemplo cabeza |
+|---|---|---|---|
+| Captura / transporte / notificación | **PERMISIVA** | viva | DHIS2 BSD-3 362★ · CDC Apache-2.0 + CC0 |
+| Bioinformática de patógeno y AMR | **COPYLEFT** (6 de 9 piezas AMR) | viva | abricate GPL-2.0 525★ · SORMAS GPL-3.0 333★ |
+| Simulación / modelado | **PERMISIVA** (todo MIT) | viva | covasim MIT 291★ · starsim MIT 45★ |
+| **Juicio agéntico (LLM)** | — | **INEXISTENTE** | `epidemiology agent LLM stars:>=10` = **0** |
+
+**Es el primer plano de esta KB cuyo piso más bajo es el más permisivo** y cuyo piso alto está
+vacío **sin que la licencia tenga la culpa**. En c11 el bloqueo era el contenido gravado; en c12
+los pesos del modelo; aquí el código es permisivo, el contenido es libre y **falta el pagador**.
+
+### Players del plano — y ninguno es una empresa
+
+| Actor | Qué aporta | Financiación |
+|---|---|---|
+| Universidad de Oslo / Norad | **DHIS2** (BSD-3), sistema nacional de ~80 países | Cooperación noruega |
+| Gobierno alemán / SORMAS Foundation | **SORMAS** (GPL-3), gestión de brote | Pública alemana |
+| **OMS** | **Go.Data** (GPL-3), GLASS, RSI, Acuerdo sobre Pandemias | Contribuciones de Estados |
+| **CDC (EE. UU.)** | NSSP, NNDSS, ReportStream — **Apache-2.0 y CC0** | Federal estadounidense |
+| Institute for Disease Modeling / starsimhub | **Covasim / Starsim / EMOD** (MIT) | Filantrópica |
+| PHA4GE | hAMRonization (LGPL-3.0), buenas prácticas | Alianza internacional |
+| Wellcome Sanger · DTU · ETH · INSA · Durham | Bioinformática (GPL/Apache/CC-NC) | Académica pública |
+
+**El mapa de players de este plano no tiene una sola empresa privada.** Esa es la observación
+de mercado del pase, y explica la estructura de licencia mejor que cualquier regla de licencia:
+*donde el proveedor es un donante, la licencia es permisiva o copyleft fuerte y no hay producto
+agéntico encima, porque no hay nadie cuyo ingreso dependa de que exista.*
+
+### Tamaño de mercado — y lo que NO se puede decir
+
+**No se localizó ninguna cifra de mercado específica de vigilancia en salud pública.** Se buscó
+en el canal global y en los cuatro regionales. Lo que existe es «IA en salud» agregada y **no
+es atribuible a este plano**. Se registra como **no citable**, porque es el segundo plano de
+esta KB (tras el DDI clínico de c11) **sin daño económico cuantificado en fuente primaria**, y
+por la regla 3 de P31 eso significa que **todavía no es una oportunidad, es un hueco**.
+
+Cifras disponibles, con su alcance declarado (todas de «IA en salud», no de vigilancia):
+inversión en salud digital **4 mil M USD en Q1 2026, +33%** interanual (índice de un banco);
+NA = **44,5%** del mercado global de IA sanitaria en 2025; LATAM **0,59 → 4,43 mil M USD
+(2025→2034)**; coste medio de brecha sanitaria **7,42 M USD** por incidente a nivel global.
+Encuestas de intención (81% de médicos con IA, 94% de proveedores UE, 46% APAC en 12 meses):
+**la dirección es defendible, los números no** — misma regla que c11.
+
+### El gap que debería cerrar un pase futuro
+
+**El puente SORMAS↔DHIS2.** `SORMAS-Foundation/SORMAS-DHIS` (GPL-3.0) existe, tiene **3★/8f** y
+**está parado desde 2023-04**. Los países que usan SORMAS para brote usan DHIS2 para rutina, y
+hoy reconcilian a mano. Es el único hueco de este plano que tiene: artefacto identificado,
+licencia conocida, dos plataformas vivas a ambos lados y un obligado con nombre. **Es el
+entregable más definido de los trece ciclos** y no requiere que exista capa agéntica alguna.

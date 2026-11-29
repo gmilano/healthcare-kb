@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📡 Tendencias — Healthcare
@@ -735,3 +735,166 @@ señalando el coste como obstáculo principal (HIMSS).
   son **34 repos** y la trama ASTM E1394 tiene **un** repo permisivo mantenido (2★).
 - **No** hay capa agéntica con perfil de sistema desplegado: los 3 agentes adoptables son librerías
   por la regla ★/forks (la mejor razón es 2,06). **Hueco informado, no silencio.**
+
+## Pase 2026-11-29 (c13) — el plano de la población: cuando lo que falta no es código, ni contenido, ni pesos, sino un comprador
+
+### Trend 34 — P31 necesita una tercera condición: QUIÉN está obligado y si puede comprar
+
+c11 estableció que el regulador crea la obligación y **la licencia del contenido** decide si el
+open source puede cumplirla. c12 añadió una tercera capa bloqueable: **los pesos del modelo**.
+Este plano **cumple las dos condiciones de P31 y sigue vacío arriba**, lo que obliga a corregir
+la regla, no a abandonarla:
+
+| Capa | c11 (medicamento) | c12 (diagnóstico) | **c13 (población)** |
+|---|---|---|---|
+| Código | permisivo | permisivo (136 MIT) | **permisivo** (DHIS2 BSD-3, CDC Apache/CC0) |
+| Contenido de conocimiento | **gravado** (MedDRA) | público (TCGA, PANDA) | **libre** (GLASS, NNDSS, GenEpiO CC BY 3.0) |
+| Pesos del modelo | n/a | **bloqueados** (CC-BY-NC-ND) | n/a |
+| **Obligado** | farmacéutica (compra) | laboratorio/hospital (compra) | **Estado (no compra, recibe donación)** |
+| Capa de juicio adoptable | ~0 | 3 | **0** |
+
+**P33: la obligación tiene que recaer sobre alguien que tenga presupuesto propio.** Una
+obligación de notificar que recae sobre un ministerio financiado por donantes **no genera
+mercado de agentes**, aunque el código y el contenido sean libres. Y produce el efecto
+observado: *oferta permisiva alta* (porque la financia la cooperación: Universidad de Oslo y
+Norad para DHIS2, gobierno alemán para SORMAS, OMS para Go.Data) y *oferta agéntica nula*.
+La pregunta que dimensiona un encargo en este plano **no es de licencia, es de pagador**.
+
+### Trend 35 — la obligación que generaría la demanda todavía no obliga
+
+Fuente primaria, y es el dato fresco del pase:
+
+- El **Acuerdo sobre Pandemias de la OMS** fue adoptado (WHA78, mayo de 2025) pero **NO está
+  en vigor**. Entra en vigor 30 días después de **60 ratificaciones**, y antes hay que
+  completar el **anexo PABS** (acceso a patógenos y reparto de beneficios). El propio Director
+  General declaró el **2026-11-02**, en la novena reunión del IGWG, que el anexo **sigue
+  pendiente**. Una fuente secundaria afirma que no se adoptó en la Asamblea de mayo de 2026 y
+  se aplazó; **no confirmado por fuente OMS, así que se cita la existencia del aplazamiento, no
+  su fecha**. Al menos hasta octubre de 2026 **no se había abierto a firma**.
+- El **artículo 4** del texto pide a cada Parte «reforzar progresivamente» la vigilancia
+  multisectorial coordinada **según sus circunstancias nacionales** — lenguaje programático,
+  no exigible.
+- Las **enmiendas al RSI (2024) SÍ están en vigor** (desde septiembre de 2025 según la OMS).
+  Son la pierna firme: quien quiera apoyar una venta en cumplimiento, debe apoyarla en el RSI,
+  **no en el Acuerdo sobre Pandemias**. Es el mismo consejo que esta KB da desde c5 para MDR/IVDR
+  frente al AI Act, y por quinta vez la pierna firme es el instrumento viejo, no el nuevo.
+- **AMR, y aquí sí hay instrumento nuevo y adoptado:** la **79ª Asamblea Mundial de la Salud
+  (Ginebra, 18–23 de mayo de 2026)** adoptó el **Plan de Acción Global sobre RAM 2026–2036**
+  el **2026-05-23**, y su texto **nombra explícitamente la IA y la secuenciación de genoma
+  completo** como tecnologías digitales a usar, además de biosensores para vigilancia de RAM y
+  de consumo de antimicrobianos. Meta de GLASS: **todos los países reportando datos de calidad
+  de resistencia y uso para 2030**. En 2024 había **178 países con plan nacional de RAM**.
+  Vietnam ya publicó el suyo para **2026–2030**.
+
+**Lectura de venta:** de los dos instrumentos globales del plano, **el de AMR es el vendible**
+(adoptado, fechado, con meta 2030 y mención explícita de IA) y el de pandemias no lo es
+todavía. Quien venda vigilancia en 2026 debe vender **RAM**, no preparación pandémica.
+
+### Trend 36 — «agent» es el término más sobrecargado que esta KB ha medido (tres sentidos)
+
+Confirmación más nítida de la regla de los dos modos del pase financiero (TREND 33): recuento
+BAJO = vocabulario de consultor; recuento ALTO = COLISIÓN. Aquí el **mismo término** produce
+los dos modos a la vez según el cualificador:
+
+- `epidemiology agent LLM stars:>=10` → **0** (la medición limpia)
+- `epidemiology agent` → **119**, y el líder es `starsimhub/covasim` MIT 291★, un **ABM**
+- `outbreak agent` → **142**, ABM otra vez
+- `public health LLM` → **103**, líder `agentvitals/checkup` AGPL 91★ = **salud de agentes de IA**
+
+Tres sentidos: **agente LLM**, **modelo basado en agentes** (uso dominante en epidemiología
+desde los años 90) y **agente infeccioso** (el patógeno). Regla operativa: en este plano
+`agent` **nunca** se usa sin el cualificador `LLM` o `MCP`, y todo recuento de «agentes de
+epidemiología» de un tercero es inservible por construcción.
+
+Colisiones adicionales medidas: `vigilancia epidemiologica` → 108 y su líder (5★) es
+**BrainHub, un ecosistema de aprendizaje personal**; `WHONET OR AMRnet antimicrobial` → 2.193
+porque el OR abre el término; `covasim OR starsim OR EMOD epidemic` → **8.083** (EMOD colisiona
+con todo).
+
+### Trend 37 — puerta de licencia v8: cuatro defectos nuevos, y dos son de MI PROPIA sonda
+
+Esta vez los defectos no vienen de `search`, vienen del probe. Se documentan porque los dos
+primeros fallan **en la dirección caro**:
+
+1. **Un grep del cuerpo por `NonCommercial` DA FALSO POSITIVO EN GPL-3.** La §6 de la GPL-3
+   contiene «*…alternative is allowed only occasionally and noncommercially…*» (línea 275).
+   Mi sonda marcó `sanger-pathogens/ariba` (186★, Wellcome Sanger) como CC-NC cuando **es
+   GPL-3.0 limpia** (35.213 B, «Version 3, 29 June 2007»). Convertir GPL-3 en «prohibido
+   comercialmente» es el error más caro posible: descarta substrato adoptable-con-condiciones.
+   **Corrección: `NonCommercial` sólo cuenta en las primeras líneas o como
+   `Attribution-NonCommercial`.**
+2. **Una licencia que ENUMERA OTRAS LICENCIAS no puede identificarse por grep del cuerpo.**
+   `minvws/nl-covid19-data-dashboard` es **EUPL-1.2** (13.826 B) y mi sonda lo leyó como
+   CC-BY-SA porque el apéndice de compatibilidad de la EUPL **nombra CC BY-SA 3.0** en la línea
+   275. La EUPL es la **primera licencia de este tipo que esta KB encuentra** y es banda nueva:
+   copyleft europeo con lista de compatibilidad.
+3. **Cabecera de copyright ANTEPUESTA al texto de la licencia ⇒ falso NOASSERTION.** `ariba`
+   empieza con «Copyright (c) 2015 - 2017 by Genome Research Ltd. / This is free software,
+   licensed under:» y **luego** la GPL-3; `search` reporta NOASSERTION. Quinta causa nombrada
+   de falso NOASSERTION en esta KB.
+4. **La primera línea puede CONTRADECIR al cuerpo.** `PHES-ODM/PHES-ODM`: línea 1 = `cc-by-4.0`,
+   línea 3 y todo el cuerpo = **Attribution-ShareAlike 4.0 International** (5 apariciones de
+   ShareAlike, 20.198 B = código legal de CC BY-SA 4.0). **Aquí `search` acertó (CC-BY-SA-4.0) y
+   el propio fichero mintió en su cabecera.** Confirma la regla de c12 («identificar por la
+   frase de concesión, no por la línea de título») con el caso más limpio posible, y añade el
+   matiz de que la regla vale **también contra una cabecera tipo SPDX**.
+
+**Stub de R, 12ª instancia — y la primera en la OMS.** `WorldHealthOrganization/godataR`:
+LICENSE de **45 bytes** («YEAR: 2021 / COPYRIGHT HOLDER: godataR authors») y DESCRIPTION con
+`License: MIT + file LICENSE` ⇒ **es MIT**. El mismo ecosistema produce NOASSERTION por **dos
+vías distintas**: el stub de 45 B (godataR) y el **texto GPL completo que licensee no reconoce**
+(`msberends/AMR`, 13.170 B, «Version 2, June 1991», DESCRIPTION `GPL-2 | file LICENSE`). La
+farmacovigilancia, la bioestadística y **ahora la epidemiología** son dominios de R: sin esta
+regla una puerta descarta la mitad del substrato del plano.
+
+**Defecto de canal nuevo:** `org:A OR org:B` devuelve **HTTP 422** («*logical operators only
+apply to text, not to qualifiers*»). Hermano del hallazgo de c12 sobre el `+` entre
+cualificadores: **los operadores lógicos de GitHub no funcionan entre cualificadores**, hay que
+lanzar una consulta por organización. No era un cero: era un error de consulta.
+
+### Trend 38 — la inversión regional, y la regla de c11 confirmada en sentido contrario
+
+c11 cerró con «**no heredar la postura regional de un pase a otro**», tras encontrar a LATAM
+como el mejor terreno en c5 y el peor en c11. c13 lo confirma **otra vez y en la otra
+dirección**: en el plano de la población **el substrato desplegado está en el Sur global**.
+
+- **DHIS2** (BSD-3, 362★) es el sistema nacional de ~80 países de África, Asia y LATAM: la
+  única vertical **permisiva** del plano y la de mayor despliegue real.
+- **SORMAS** (GPL-3, 333★, Alemania) se despliega en África occidental; **Go.Data** (GPL-3) es
+  de la OMS.
+- **La CDC es el mejor LICENCIADOR** del plano (16 repos ≥30★ en Apache-2.0 y CC0-1.0) pero su
+  herramienta es **específica de EE. UU.** (NSSP, NNDSS): excelente como referencia de
+  arquitectura, poco reutilizable fuera.
+
+**Primera vez en trece ciclos que NA tiene la mejor licencia y el peor alcance, y que el
+despliegue real está fuera de NA y EMEA.** El vacío de la capa agéntica, en cambio, **es
+global**: no hay ninguna región con agentes LLM de vigilancia.
+
+### No citable de este pase
+
+- **Ninguna cifra de mercado específica de vigilancia en salud pública.** Se buscó y no
+  aparece: las cifras disponibles son de «IA en salud» en general y no se pueden atribuir a
+  este plano. Es el segundo plano (tras el DDI clínico de c11) **sin daño económico cuantificado
+  en fuente primaria**, y por la regla 3 de P31 eso significa que **todavía no es una
+  oportunidad**, es un hueco.
+- La fecha del aplazamiento del anexo PABS (secundaria, no confirmada por la OMS).
+- El estado de **EIOS** (Epidemic Intelligence from Open Sources de la OMS): es el sistema de
+  inteligencia epidémica de referencia y **no se localizó código público**
+  (`EIOS epidemic intelligence open sources` → **0 repos**; `org:WorldHealthOrganization eios` →
+  10 repos y **ninguno es EIOS**). Se registra como hueco con nombre, no como ausencia.
+- **BEACON** y **EPIWATCH**: aparecen como plataformas abiertas de inteligencia epidémica en
+  prensa y en material propio, **sin repositorio localizado ni licencia verificable**. No se
+  tabulan.
+
+**Defecto de la sonda de CALIDAD (no de licencia), y corrige una corrección de c11.** c11 anotó
+que el regex de placeholder «necesita límites de palabra». **Era insuficiente.** Con límites de
+palabra el barrido de este pase dio **118 defectos y los 118 eran falsos positivos**: en una KB
+escrita en español, `licencia`, `repo`, `nombre` y `todo` son **vocabulario corriente dentro de
+celdas legítimas** («SIN FICHERO DE LICENCIA», «Apache declarada sólo en el README», «Todo es
+predicción molecular»). La prueba correcta no es de subcadena ni de palabra: es de **igualdad
+de celda** — una celda es placeholder sólo si, tras quitar formato y enlaces, **equivale
+exactamente** a un término de cabecera, o si la fila **duplica la cabecera**. Con esa prueba:
+**1.040 filas de datos / 0 defectos genuinos** (las 3 coincidencias restantes son valores de
+categoría legítimos: «Plataforma» como tipo de actor, «activo» como estado). Regla: en un
+corpus en español, el barrido de placeholder **debe comparar celdas completas, nunca buscar
+dentro de ellas**.

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -1268,3 +1268,98 @@ el conector es el entregable**, y vale más dicho al principio que descubierto e
 [sanger/sequencescape](https://github.com/sanger/sequencescape) (MIT, 111★, push **2026-11-28**,
 LIMS en producción del Wellcome Sanger Institute) y
 [DIGI-UW/OpenELIS-Global-2](https://github.com/DIGI-UW/OpenELIS-Global-2) (MPL-2.0, 691 forks).
+
+## Pase 2026-11-29 (c13) — patrones del plano de la población
+
+> Cuatro patrones nuevos (P33–P36). Todos nombran repos con licencia **verificada por bytes** y
+> existencia por `ls-remote`. **Ninguno de los cuatro requiere que exista un agente LLM del
+> plano**, porque medimos que no existe: esa es la restricción de diseño, no un olvido.
+
+### P33 — La regla del pagador: tres preguntas antes de cualquier propuesta de vigilancia
+
+P31 (c11) preguntaba por **formato o juicio** y por **contenido libre o gravado**. Este plano
+cumple ambas y sale vacío, así que hace falta una tercera pregunta, y va **primero**:
+
+1. **¿Quién soporta la obligación, y tiene presupuesto propio?**
+   - Ministerio financiado por donantes ⇒ **no es un comprador**. Es un implantador.
+   - Departamento de salud estatal/municipal (EE. UU.) ⇒ **sí** (evidencia: `corge`, Michigan;
+     el modelo de inspección de Chicago).
+   - Hospital con obligación de infección asociada a cuidados ⇒ **sí**, y es el puente hacia
+     los planos c5–c12, que sí tienen pagador.
+2. **¿La obligación es vinculante HOY?** El Acuerdo sobre Pandemias **no está en vigor** (falta
+   anexo PABS + 60 ratificaciones). Las **enmiendas al RSI (2024) sí** (en vigor desde
+   septiembre de 2025). El **Plan Global de RAM 2026–2036 está adoptado** (2026-05-23) y nombra
+   IA y WGS. ⇒ **vender RAM, no preparación pandémica.**
+3. **¿Existe cifra de daño evitado en fuente primaria?** Para vigilancia poblacional **no se
+   localizó**. ⇒ por la regla 3 de P31, **es un hueco, no una oportunidad**, y se propone como
+   trabajo financiado por un donante o como extensión de un encargo hospitalario.
+
+**Uso:** si la respuesta 1 es «ministerio con donante» y la 2 es «no vinculante», el encargo se
+reencuadra hacia el hospital (infección asociada a cuidados, P35) o hacia el estado/municipio.
+
+### P34 — Tubería AMR mínima: dos piezas copyleft, ninguna contaminante por invocación
+
+**El caso con instrumento regulatorio adoptado y fechado** (Plan Global de RAM 2026–2036, meta
+GLASS de reporte universal para 2030; 178 países con plan nacional; Vietnam 2026–2030).
+
+```
+secuencias / aislados del laboratorio del cliente
+   └─> tseemann/abricate        GPL-2.0  525★  (cribado AMR/virulencia; se INVOCA como proceso)
+   └─> CDCgov/phoenix           Apache-2.0 113★ (pipeline HAI+AMR, permisivo, push 2026-11-24)
+        └─> pha4ge/hAMRonization LGPL-3.0 183★ (NORMALIZA las salidas de los predictores)
+             └─> msberends/AMR    GPL-2.0  118★ (interpretación clínica estandarizada en R)
+                  └─> capa propietaria de narrativa + informe GLASS
+```
+
+**Por qué funciona legalmente:** `abricate` y `AMR` son **GPL-2.0 invocadas como herramienta
+externa** (proceso separado, no enlazado) y `hAMRonization` es **LGPL-3.0** (copyleft débil:
+se enlaza y se distribuye junto a código propietario sin contaminarlo). **La capa de narrativa
+puede ser cerrada.** La única pieza que obligaría es una *derivada distribuida* de abricate, y
+el patrón no la crea.
+
+**Oráculo (antes de escribir la capa propia):** `pha4ge/pipeline-resources` (Apache-2.0, 68★) da
+las buenas prácticas de pipeline de salud pública, y `GenEpiO/genepio` (**CC BY 3.0**, 26★) da
+la ontología para no inventar vocabulario. **Riesgo a declarar:** `abricate` y `nullarbor` son
+del **mismo mantenedor individual** — concentración real en la cabeza del sub-plano.
+
+### P35 — El puente SORMAS↔DHIS2: el entregable más definido de los trece ciclos
+
+```
+SORMAS-Foundation/SORMAS-Project   GPL-3.0  333★  push 2026-11-27   (brote: caso, contacto, tarea)
+        ⇅  SORMAS-Foundation/SORMAS-DHIS  GPL-3.0  3★  PARADO 2023-04   <-- el hueco
+dhis2/dhis2-core                   BSD-3    362★  push 2026-11-28   (rutina: el HIS nacional)
+        └─> capa de reconciliación + narrativa (propietaria, sobre API REST de DHIS2)
+```
+
+**La situación real:** los países que usan SORMAS para brote usan DHIS2 para rutina. El puente
+oficial existe, tiene 3 estrellas y tres años de abandono, **y hoy la reconciliación se hace a
+mano**. Es el único hueco del plano con artefacto identificado, licencia conocida, dos
+plataformas vivas a ambos lados y obligado con nombre.
+
+**Nota de licencia que decide la arquitectura:** DHIS2 es **BSD-3**, así que la integración se
+puede empaquetar y revender; SORMAS es **GPL-3**, así que **la integración se escribe contra la
+API de SORMAS, nunca como fork de SORMAS**. Operar y desplegar SORMAS para un cliente es
+legítimo; distribuir una derivada obliga a liberar.
+
+### P36 — Detección de anomalía con oráculo público, sin inventar el modelo
+
+```
+CDCgov/Rnssp (Apache-2.0, 48★) | CDCgov/pynssp (Apache-2.0, 11★)   <- detección NSSP mantenida por la agencia
+   └─> serie temporal del cliente (urgencias, farmacia, laboratorio)
+        └─> starsimhub/starsim  MIT 45★   (contrafactual: qué habría pasado sin intervención)
+             └─> capa de narrativa + priorización (propietaria)
+   oráculo de regresión: CDCgov/prime-reportstream (CC0-1.0) como fuente de formato de notificación
+```
+
+**Lo que hace adoptable este patrón:** la detección **ya está escrita, mantenida por la CDC y es
+Apache-2.0 en R y en Python a la vez** (push 2026-11-03 y 11-04). No se construye el detector:
+se construye la **narrativa y la priorización**, que es donde el cliente no tiene nada.
+
+**Y la trampa del visor, que es cara:** si el entregable incluye visualización filogenética,
+`nextstrain/auspice` es **AGPL-3.0 y es una app web** ⇒ alojarla para el cliente activa la
+cesión de fuente. Usar `nextstrain/nextclade` (**MIT**, 266★) para el procesamiento y construir
+el visor propio, o aceptar la AGPL conscientemente. `nextstrain/ncov` (**MIT**) sí se empaqueta.
+
+**Contra-ejemplo que no se debe componer:** `cbg-ethz/cowwid` (ETH Zúrich, aguas residuales) es
+**CC BY-NC-SA 4.0** ⇒ NonCommercial sobre *el procedimiento*: inservible en un encargo.
+Y `PHES-ODM` es **CC BY-SA 4.0** ⇒ si el entregable es un esquema derivado, **hereda ShareAlike**.

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -768,3 +768,83 @@ probadas no incluían la convención LGPL. Ambos tienen la licencia en **`COPYIN
 `COPYING.LESSER` y `COPYING.LIB`. Es el segundo falso «sin licencia» de origen propio de este
 pase, y confirma por duodécima vez la regla P18: **la ausencia sólo está medida cuando un fichero
 de control responde 200.**
+
+## Pase 2026-11-29 (c13) — fundaciones de vigilancia poblacional: permisivo abajo, copyleft en el medio, vacío arriba
+
+> Toda licencia de esta sección **leída por bytes** (15 nombres × 2 ramas) y toda existencia
+> re-resuelta por `git ls-remote` DESPUÉS de escribir: **61/61 vivas, 0 muertas**.
+> La estructura del plano es de tres pisos y conviene verla antes de la tabla:
+> **captura/transporte = permisivo** · **bioinformática = copyleft** · **juicio = inexistente**.
+
+### Piso 1 — captura y transporte de la notificación (PERMISIVO, y es el piso adoptable)
+
+| Repo | Licencia (bytes) | Señal | Por qué es fundacional |
+|---|---|---|---|
+| [dhis2/dhis2-core](https://github.com/dhis2/dhis2-core) | **BSD-3-Clause** (1.517 B) | 362★/410f · push 2026-11-28 | **El activo permisivo más importante del plano.** Sistema de información sanitaria de ~80 países. `org:dhis2 stars:>=20` → 17 repos, **BSD-3 en todos** |
+| [CDCgov/prime-reportstream](https://github.com/CDCgov/prime-reportstream) | **CC0-1.0** (6.554 B) | 84★/43f | Intermediario de notificación de laboratorio → salud pública. Dominio público efectivo |
+| [CDCgov/prime-simplereport](https://github.com/CDCgov/prime-simplereport) | **CC0-1.0** | 62★/63f | Registro de resultados en punto de cuidado |
+| [CDCgov/Rnssp](https://github.com/CDCgov/Rnssp) | **Apache-2.0** (11.357 B) | 48★/19f · push 2026-11-03 | Paquete R *de firma* del National Syndromic Surveillance Program |
+| [CDCgov/pynssp](https://github.com/CDCgov/pynssp) | **Apache-2.0** (10.255 B) | 11★/12f · push 2026-11-04 | El mismo NSSP en Python — **el par R/Python mantenido en paralelo por la agencia** |
+| [google/ground-android](https://github.com/google/ground-android) | Apache-2.0 | 299★/157f · push 2026-11-23 | Recogida de datos de campo offline-first, genérica y viva |
+| [CDCgov/cdc-open-viz](https://github.com/CDCgov/cdc-open-viz) | Apache-2.0 | 58★/30f · push 2026-11-27 | Librería React de visualización de la propia CDC |
+
+**Corrección a un patrón de esta KB, y va en dirección favorable.** c11 registró tres
+«agencias nacionales que publican sin licenciar» (NHS, NHA India, HHS/pillbox) frente a una
+sola que lo hacía bien (gematik). **La CDC es la segunda, y a escala:** `org:CDCgov stars:>=30`
+→ 16 repos, con Apache-2.0 y CC0-1.0 verificados por bytes. El patrón «agencia = sin licencia»
+**no es general**; depende de la agencia, y conviene medir antes de asumir.
+
+### Piso 2 — bioinformática de patógeno (VIVA pero COPYLEFT; el reparto importa)
+
+| Repo | Licencia (bytes) | Señal | Nota de adopción |
+|---|---|---|---|
+| [nextstrain/ncov](https://github.com/nextstrain/ncov) | **MIT** (1.067 B) | 1365★/409f · push 2026-11-11 | El *build* es MIT |
+| [nextstrain/nextclade](https://github.com/nextstrain/nextclade) | **MIT** (1.078 B) | 266★/69f · push 2026-11-25 | Alineamiento, clados, QC — MIT |
+| [nextstrain/augur](https://github.com/nextstrain/augur) | **AGPL-3.0** (32.387 B) | 281★/142f · push 2026-11-20 | **El pipeline es AGPL** |
+| [nextstrain/auspice](https://github.com/nextstrain/auspice) | **AGPL-3.0** (32.387 B) | 312★/174f · push 2026-11-25 | **El visor web es AGPL — y es una app web** |
+| [nf-core/pathogensurveillance](https://github.com/nf-core/pathogensurveillance) | **MIT** (1.097 B) | 64★/7f · push 2026-11-17 | **El permisivo mantenido del piso**; `genomic surveillance stars:>=20` = sólo 7 repos EN EL MUNDO |
+| [CDCgov/phoenix](https://github.com/CDCgov/phoenix) | Apache-2.0 (11.357 B) | 113★/41f · push 2026-11-24 | Pipeline de infección asociada a cuidados + AMR |
+| [CDCgov/mycosnp-nf](https://github.com/CDCgov/mycosnp-nf) | Apache-2.0 | 98★/45f | WGS de hongos (Candida auris) |
+| [CDCgov/SARS-CoV-2_Genomic_Surveillance](https://github.com/CDCgov/SARS-CoV-2_Genomic_Surveillance) | Apache-2.0 | 29★/16f | Referencia de vigilancia genómica |
+| [INSaFLU/INSaFLU](https://github.com/INSaFLU/INSaFLU) | GPL-3.0 (35.149 B) | 44★/13f · push 2026-11-26 | Plataforma web instalable (Portugal, INSA) |
+| [MDHHS-Bioinformatics/corge](https://github.com/MDHHS-Bioinformatics/corge) | **MIT** (1.086 B) | 12★/1f · push 2026-11-10 | Clustering/linkage bacteriano — laboratorio estatal de Michigan |
+| [GenEpiO/genepio](https://github.com/GenEpiO/genepio) | **CC BY 3.0 Unported** (19.467 B) | 26★/10f | Ontología de epidemiología genómica. **Contenido con atribución, usable** |
+
+**La trampa concreta y cara de este piso:** `auspice` es **AGPL-3.0 y es una aplicación web**.
+Alojar el visor para un cliente activa la obligación de ofrecer fuente — la distinción
+GPL/AGPL que el pase financiero marcó como «la confusión CARA» aquí **no es teórica**: es
+exactamente el artefacto que un encargo querría desplegar. `nextclade` y `ncov` (MIT) sí se
+empaquetan sin esa carga. **El reparto de Nextstrain es deliberado: el dato y el build son
+MIT, el motor y el visor son AGPL.**
+
+### Piso 3 — resistencia antimicrobiana (24 repos ≥10★ en todo el mundo)
+
+| Repo | Licencia (bytes) | Señal | Nota |
+|---|---|---|---|
+| [pha4ge/hAMRonization](https://github.com/pha4ge/hAMRonization) | **LGPL-3.0** (7.653 B) | 183★/37f · push 2026-11-19 | Normaliza salidas de predictores AMR. **Banda LGPL en forma corta** (7.653 B, no 35 K) |
+| [msberends/AMR](https://github.com/msberends/AMR) | **GPL-2.0** (13.170 B) | 118★/30f · push 2026-11-28 | El paquete R de referencia. **Search dice NOASSERTION y es FALSO** (ver trends c13) |
+| [tseemann/abricate](https://github.com/tseemann/abricate) | GPL-2.0 | 525★/106f · push 2026-07-17 | **El más estrellado del sub-plano** · cribado masivo AMR/virulencia |
+| [tseemann/nullarbor](https://github.com/tseemann/nullarbor) | GPL-2.0 | 145★/38f · push 2025-12-09 | «Reads to report» para salud pública |
+| [sanger-pathogens/ariba](https://github.com/sanger-pathogens/ariba) | **GPL-3.0** (35.213 B) | 186★/61f | Wellcome Sanger · **parado 2023-10** · search dice NOASSERTION, es GPL-3 |
+| [Microbial-Ecology-Group/AMRplusplus](https://github.com/Microbial-Ecology-Group/AMRplusplus) | GPL-3.0 | 61★/21f · push 2026-11-03 | Pipeline AMR sobre lecturas crudas |
+| [genomicepidemiology/ARGprofiler](https://github.com/genomicepidemiology/ARGprofiler) | **Apache-2.0** | 33★/10f | **El permisivo del sub-plano** (DTU) |
+| [pha4ge/pipeline-resources](https://github.com/pha4ge/pipeline-resources) | **Apache-2.0** | 68★/37f · push 2026-11-19 | Buenas prácticas de pipeline de salud pública |
+| [BorgwardtLab/maldi_amr](https://github.com/BorgwardtLab/maldi_amr) | **BSD-3-Clause** | 47★/16f | Predicción AMR desde MALDI-TOF · parado 2022-10 |
+
+**El sub-plano AMR es el más copyleft de toda esta KB**: de nueve piezas medidas, **seis son
+GPL/LGPL** y sólo tres son permisivas (ARGprofiler, pipeline-resources, maldi_amr), de las
+cuales una está parada. No es casual: la bioinformática académica nació en GPL.
+
+### Piso 1b — vigilancia ambiental / aguas residuales (7 repos ≥5★ en el mundo)
+
+| Repo | Licencia (bytes) | Señal | Nota |
+|---|---|---|---|
+| [PHES-ODM/PHES-ODM](https://github.com/PHES-ODM/PHES-ODM) | **CC BY-SA 4.0** (20.198 B) | 61★/18f · push 2026-11-02 | Modelo de datos abierto de vigilancia ambiental. **Su primera línea dice `cc-by-4.0` y su cuerpo dice ShareAlike** (ver trends) |
+| [BCCDC-PHL/WasteFlow](https://github.com/BCCDC-PHL/WasteFlow) | GPL-3.0 | 9★/3f | Nextflow para patógenos en aguas residuales (Columbia Británica) |
+| [cbg-ethz/cowwid](https://github.com/cbg-ethz/cowwid) | **CC BY-NC-SA 4.0** (19.128 B) | 9★/0f · push 2026-11-16 | ETH Zúrich · SARS-CoV-2/RSV/influenza. **NonCommercial = NO adoptable** |
+
+**Segunda instancia del patrón «CC-NC sobre software»** que c11 registró por primera vez
+(israel-drugs-mcp-server): `cowwid` no es un dataset, es *el procedimiento* de vigilancia, y
+NonCommercial lo bloquea por completo para un encargo. Y `PHES-ODM` con **ShareAlike sobre un
+modelo de datos** significa que un esquema derivado hereda la obligación — importa cuando el
+entregable es precisamente un esquema.

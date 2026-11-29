@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📈 Agentes trending — Healthcare
@@ -9,6 +9,45 @@ updated: 2026-11-28
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-11-29 (c13) — el contador de agentes verticales vuelve a 0, y por primera vez el motivo NO es la licencia
+
+Plano nuevo: **vigilancia poblacional** (brote, AMR, genómica, aguas residuales). Es el
+primer plano de esta KB cuyo sujeto es una población y cuyo obligado es un Estado.
+
+**La medición:** `epidemiology agent LLM stars:>=10` → **0 en todo el mundo**. El cero
+sobrevive al acortamiento, y al acortar aparece la causa: **«agent» tiene tres sentidos en
+epidemiología** (agente LLM / modelo basado en agentes / agente infeccioso). `epidemiology
+agent` da 119 repos con líder `starsimhub/covasim` MIT 291★ — que es un **simulador ABM**.
+`outbreak agent` da 142, también ABM. `public health LLM` da 103 y su líder (91★, AGPL-3.0)
+es `agentvitals/checkup`, una herramienta de salud **de agentes de IA**: colisión pura.
+
+**Lo que cambia respecto de los doce planos anteriores.** En c11 el bloqueo era el *contenido*
+(MedDRA de pago). En c12 eran los *pesos del modelo* (UNI/CONCH CC-BY-NC-ND). Aquí **el código
+es permisivo** (DHIS2 BSD-3 362★, CDC Apache-2.0/CC0, nextclade MIT), **el contenido es libre**
+(GLASS, NNDSS, GenEpiO CC BY 3.0, openFDA CC0) y **la capa de juicio sigue en cero**. Las dos
+condiciones de P31 se cumplen y el resultado es vacío de todas formas.
+
+**La causa, y es P33:** falta una tercera condición que ningún pase había necesitado —
+**quién soporta la obligación y si puede comprar**. Aquí el obligado es un ministerio de salud
+bajo un instrumento de la OMS **que todavía no es vinculante**: el Acuerdo sobre Pandemias fue
+adoptado pero **no está en vigor** (requiere el anexo PABS, aún incompleto según el propio
+Director General el 2026-11-02, más 60 ratificaciones y 30 días). La obligación que generaría
+demanda **no obliga todavía a nadie**. Y el open source que este plano usa no lo financia un
+comprador: lo financian donantes (DHIS2/Universidad de Oslo, SORMAS/gobierno alemán,
+Go.Data/OMS). **Oferta permisiva alta y oferta agéntica cero no es una contradicción: es lo que
+pasa cuando hay infraestructura de cooperación y no hay mercado.**
+
+**Las seis filas que existen en la capa de juicio** (detalle en `agents/top.md`): el único repo
+del mundo llamado «LLM for Public Health» (`luoyuanlab/PH-LLM`, 19★) **no tiene fichero de
+licencia** tras 15 nombres × 2 ramas; lo único permisivo, mantenido y realmente del plano es
+`cyanheads/cdc-health-mcp-server` (Apache-2.0, **5★ y un día de vida**).
+
+**Predicción falsable con línea base de hoy:** `epidemiology agent LLM stars:>=10` = 0 ·
+`public health mcp server` = 43 · `notifiable disease reporting` = 6 (**los seis con 0★**) ·
+`immunization registry stars:>=5` = **0**. Si el anexo PABS se adopta y el Acuerdo entra en
+vigor, el primero debería moverse en menos de dos ciclos presupuestarios de ministerio. Si no
+entra en vigor, seguirá en cero **aunque siga aumentando el gasto en IA sanitaria**, porque el
+gasto está en el plano del paciente, no en el de la población.
 ## 2026-11-28 (c12) — el contador de agentes verticales se mueve por primera vez en diez mediciones
 
 Plano nuevo: **patología digital y laboratorio**. Es el primer plano de esta KB donde la capa

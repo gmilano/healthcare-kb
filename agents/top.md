@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -735,3 +735,72 @@ en lugar de `+` los mismos registros dan **4** y **235**. El `+` viaja literal e
 `-f q=` y GitHub lo busca como texto. **Cuatro ceros falsos en un solo pase, de origen propio y no
 de la API.** Regla: en `search/repositories`, los cualificadores se separan con **espacio**, y un
 `0` sólo es un hueco después de repetir la consulta con espacio.
+
+## Pase 2026-11-29 (c13) — el plano de la población: la capa de juicio está en CERO y no es por licencia
+
+> Plano nuevo: **vigilancia poblacional** (brote + resistencia antimicrobiana + vigilancia genómica
+> y ambiental). Los doce planos anteriores (c5–c12) eran todos del **paciente individual**;
+> este es el primero cuyo sujeto es **una población** y cuyo obligado es **un Estado**.
+> Censo de control ANTES de buscar, sobre 6.328 líneas y nueve ficheros vivos:
+> `SORMAS` 0 · `nextstrain` 0 · `WHONET` 0 · `GLASS` 0 · `Epi Info` 0 · `NHSN` 0 ·
+> `Go.Data` 0 · `OpenHIM` 0 · `outbreak` 0 · `surveillance` 0 · `public health` 0 ·
+> `vaccine` 0 · `immunization` 0. `DHIS2` daba 46 pero **sólo como app de captura Android**,
+> nunca como vigilancia. Suelo virgen confirmado por conteo, no por impresión.
+
+### La medición que define el plano
+
+`epidemiology agent LLM stars:>=10` → **0 resultados en todo el mundo**.
+
+Y el cero **sobrevive al acortamiento**, que es la prueba que esta KB se exige a sí misma
+(regla del pase financiero, TREND 33). Al acortar aparece el motivo y es un hallazgo propio:
+
+| Consulta | Resultados | Líder | Qué es realmente |
+|---|---|---|---|
+| `epidemiology agent LLM stars:>=10` | **0** | — | la medición limpia de la capa de juicio |
+| `epidemiology agent` | 119 | [starsimhub/covasim](https://github.com/starsimhub/covasim) MIT 291★ | **modelo basado en agentes (ABM)**, no agente LLM |
+| `outbreak agent` | 142 | [irawinder/EpiSim](https://github.com/irawinder/EpiSim) MIT 21★ | ABM otra vez |
+| `public health LLM` | 103 | [agentvitals/checkup](https://github.com/agentvitals/checkup) AGPL-3.0 91★ | **colisión**: «agent vitals» = salud de agentes de IA |
+| `epidemic intelligence` | 70 | [tapshyamangal567/Epiwatch-](https://github.com/tapshyamangal567/Epiwatch-) 13★ | los cinco primeros SIN LICENCIA (13★/3★/2★/2★/2★) |
+
+**«Agent» es el término más sobrecargado que esta KB ha medido: tiene TRES sentidos en
+epidemiología** — agente LLM, modelo basado en agentes (desde los años 90) y *agente
+infeccioso* (el patógeno). Un listicle que cuente «agentes de epidemiología» reporta una
+población sana de 119 repos con líder MIT de 291★ cuando la población de agentes LLM es **cero**.
+Es la confirmación más nítida de la regla de los dos modos: recuento BAJO = vocabulario de
+consultor; recuento ALTO = COLISIÓN que el recuento no muestra.
+
+### Capa de juicio — las seis filas que existen, y por qué ninguna es un punto de partida
+
+| Agente | Repo | Licencia (bytes) | Señal | Estado |
+|---|---|---|---|---|
+| PH-LLM | [luoyuanlab/PH-LLM](https://github.com/luoyuanlab/PH-LLM) | **SIN FICHERO DE LICENCIA** (15 nombres × 2 ramas) | 19★/1f | El único repo del mundo llamado «LLM for Public Health» **no es adoptable** · push 2025-09-10 |
+| cdc-health-mcp | [cyanheads/cdc-health-mcp-server](https://github.com/cyanheads/cdc-health-mcp-server) | Apache-2.0 (10.773 B) | 5★/0f | **Lo más nuevo y lo más usable** · mortalidad, vacunación, vigilancia CDC · push 2026-11-28 |
+| healthcare-mcp-public | [Cicatriiz/healthcare-mcp-public](https://github.com/Cicatriiz/healthcare-mcp-public) | MIT | 133★/38f | El más estrellado del nicho MCP sanitario público · **parado 15 meses** (2025-08-16) |
+| healthcare-data-mcp | [ajhcs/healthcare-data-mcp](https://github.com/ajhcs/healthcare-data-mcp) | MIT | 9★/2f | 18 servidores MCP locales de inteligencia de mercado · push 2026-09-29 |
+| contagionwatcher | [LSaiko/contagionwatcher](https://github.com/LSaiko/contagionwatcher) | MIT (1.063 B) | 0★/0f | Panel US sobre **CDC NNDSS** · licencia limpia, cero tracción · push 2026-09-06 |
+| checkup | [agentvitals/checkup](https://github.com/agentvitals/checkup) | AGPL-3.0 (34.522 B) | 91★/1f | **NO ES DEL PLANO** — colisión de nombre, documentada para que no vuelva a contarse |
+
+`public health mcp server` → 43 resultados; el único con licencia permisiva, mantenido y
+realmente sobre vigilancia es `cdc-health-mcp-server`, de **cinco estrellas y un día de vida**.
+
+### Simulación — la capa permisiva, viva y la única con un incumbente claro
+
+Aquí sí hay substrato, y es **todo MIT**. `org:starsimhub` → 58 repos; los cinco primeros, MIT:
+
+| Modelo | Repo | Licencia (bytes) | Señal | Para qué |
+|---|---|---|---|---|
+| Covasim | [starsimhub/covasim](https://github.com/starsimhub/covasim) | MIT (1.094 B) | 291★/241f | ABM de referencia del sector · push 2026-11-21 |
+| Starsim | [starsimhub/starsim](https://github.com/starsimhub/starsim) | MIT (1.114 B) | 45★/35f | **El sucesor**: framework multi-enfermedad · push 2026-11-27 |
+| HPVsim | [starsimhub/hpvsim](https://github.com/starsimhub/hpvsim) | MIT | 19★/7f | VPH y cribado de cérvix · push 2026-11-21 |
+| TBsim | [starsimhub/tbsim](https://github.com/starsimhub/tbsim) | MIT | 8★/4f | Tuberculosis sobre Starsim · push 2026-11-21 |
+| EMOD | [InstituteforDiseaseModeling/EMOD](https://github.com/InstituteforDiseaseModeling/EMOD) | MIT (1.077 B) | — | El motor histórico del IDM, licencia limpia |
+| SEIRS+ | [ryansmcgee/seirsplus](https://github.com/ryansmcgee/seirsplus) | MIT | 681★/218f | **El más estrellado del plano** pero parado desde 2023-03 |
+| EpiRust | [thoughtworks/epirust](https://github.com/thoughtworks/epirust) | AGPL-3.0 | 107★/14f | De Thoughtworks, en Rust · parado 2024-02 · **AGPL** |
+| JUNE | [IDAS-Durham/JUNE](https://github.com/IDAS-Durham/JUNE) | GPL-3.0 | 58★/18f | ABM del Reino Unido (Durham) · push 2026-04-14 |
+
+**Matiz institucional que corrige una lectura fácil:** `org:InstituteforDiseaseModeling` da 93
+repos y sus cinco más estrellados son todos NOASSERTION — parecería otra «agencia que publica
+sin licenciar» (patrón de c11: NHS, NHA, HHS). **No lo es:** su motor insignia EMOD **es MIT
+verificado por bytes**, y su organización-producto `starsimhub` licencia MIT de forma
+sistemática. La lectura correcta es la contraria: *el repo de investigación queda sin licencia,
+el repo de producto se licencia bien*. No heredar el veredicto de la organización al artefacto.
