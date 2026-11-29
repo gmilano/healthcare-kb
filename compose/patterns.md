@@ -1363,3 +1363,131 @@ el visor propio, o aceptar la AGPL conscientemente. `nextstrain/ncov` (**MIT**) 
 **Contra-ejemplo que no se debe componer:** `cbg-ethz/cowwid` (ETH Zúrich, aguas residuales) es
 **CC BY-NC-SA 4.0** ⇒ NonCommercial sobre *el procedimiento*: inservible en un encargo.
 Y `PHES-ODM` es **CC BY-SA 4.0** ⇒ si el entregable es un esquema derivado, **hereda ShareAlike**.
+
+## Pase 2026-11-29 (c14) — patrones del plano de la salud conductual (P37–P40)
+
+> Cuatro patrones nuevos. Todos nombran repos con licencia **verificada por bytes** y existencia
+> por `git ls-remote` (38/38 vivas en este pase). **Ninguno de los cuatro pone un LLM a hacer
+> terapia**, y no es prudencia editorial: en Illinois y Nevada **es ilegal**, y lo medimos antes
+> de diseñar. Esa es la restricción de diseño del plano entero.
+
+### P37 — La regla del acto prohibido: cuatro preguntas antes de proponer cualquier cosa conductual
+
+P31 (c11) preguntaba por formato-o-juicio y por contenido-libre-o-gravado. P33 (c13) añadió
+quién-soporta-la-obligación-y-puede-pagar. La salud conductual **cumple las tres** y la capa
+sigue vacía, porque falta una cuarta pregunta que va **antes que todas**:
+
+1. **¿La ley permite que una máquina ejecute este acto?**
+   - *Terapia, decisión terapéutica, diagnóstico psiquiátrico* ⇒ **NO** en Illinois (WOPR Act,
+     vigente desde agosto de 2025, hasta 10.000 USD por infracción) y **NO** en Nevada (AB 406,
+     hasta 15.000 USD, donde **afirmar la capacidad ya es la infracción**).
+   - *Medición, puntuación, triaje, enrutado, documentación, agenda* ⇒ **SÍ**; Illinois exime
+     los usos administrativos de forma explícita.
+2. **¿El producto se *presenta* como atención profesional?** En Nevada la representación basta
+   para infringir. ⇒ revisar copy de marketing, no sólo arquitectura. **Modelo Utah (HB 452)**
+   como plantilla de lo máximo permitido: declarar que es software, publicidad restringida,
+   límites de datos, y a cambio **puerto seguro**.
+3. **¿Existe un producto autorizado equivalente?** Para IA generativa en salud mental: **ninguno**.
+   La FDA ha autorizado 1.200+ dispositivos con IA y **cero** de esta clase (Digital Health
+   Advisory Committee, 2025-11-06, sin guía publicada). ⇒ no hay vía de precedente: el camino
+   corto es **no ser dispositivo**.
+4. **¿La licencia del modelo acompaña a su validación?** EmoLLM (MIT) y SoulChat (Apache-2.0)
+   permiten uso comercial, pero **están entrenados en chino y sobre práctica clínica china**.
+   La licencia viaja; la validación no. ⇒ el entregable es la revalidación, no el modelo.
+
+**Uso.** Si la respuesta 1 es «NO», **no se reencuadra el agente: se cambia de acto**. El
+ejercicio no es buscar una redacción que sortee la ley, es mover el producto a la capa de
+medición y enrutado, que es donde además está el substrato permisivo maduro y el capital
+(research2guidance 2026: *"clinical infrastructure wins the funding race"*).
+
+### P38 — Medición basada en evidencia (MBC) conductual sobre FHIR, sin tocar la terapia
+
+**Cuándo.** Cliente proveedor o pagador que quiere instrumentar depresión y ansiedad con
+escalas puntuadas longitudinales. Es la venta de entrada del plano: legal en las tres
+jurisdicciones que legislaron, y con todas las piezas permisivas.
+
+**Piezas, licencia verificada por bytes:**
+
+| Pieza | Repo | Licencia | Papel |
+|-------|------|----------|-------|
+| Backend FHIR | [medplum/medplum](https://github.com/medplum/medplum) | Apache-2.0 | Persiste `Questionnaire` + `QuestionnaireResponse` + `Observation` de la puntuación |
+| Validación | [hapifhir/hapi-fhir](https://github.com/hapifhir/hapi-fhir) | Apache-2.0 | Valida el recurso antes de escribir; evita la escala "casi PHQ-9" |
+| Autoría del formulario | [StanfordBDHG/phoenix](https://github.com/StanfordBDHG/phoenix) | MIT | Construye el `Questionnaire` del PHQ-9 / GAD-7 en web |
+| Render | [dermatologist/fhirformjs](https://github.com/dermatologist/fhirformjs) | MIT | `Questionnaire` → JSON Schema para pintarlo |
+| App de paciente | [StanfordSpezi/SpeziTemplateApplication](https://github.com/StanfordSpezi/SpeziTemplateApplication) | MIT | Onboarding, consentimiento y cuestionarios programados |
+| Android | [StanfordSpezi/SpeziKt](https://github.com/StanfordSpezi/SpeziKt) | MIT | Misma app donde Android domina (LATAM, APAC) |
+
+**Cableado.** `phoenix` produce el `Questionnaire` → se publica en `medplum` → la app Spezi lo
+baja y lo programa → la respuesta vuelve como `QuestionnaireResponse` → un *bot* de Medplum
+calcula el total y escribe un `Observation` con la puntuación → `hapi-fhir` valida en la puerta.
+El LLM, si entra, **sólo resume tendencia para el clínico**; no interpreta ni indica conducta.
+
+**Evidencia que produce.** Serie temporal puntuada por paciente, trazable a un instrumento
+estándar: es lo que un pagador reconoce y lo que un regulador puede auditar.
+
+**Qué NO hacer.** No sustituir el ítem 9 del PHQ-9 (ideación suicida) por un juicio automático:
+ese es exactamente el acto reservado. El diseño correcto es **escalar a humano por regla fija**,
+no por clasificador.
+
+### P39 — Fenotipado digital pasivo, y la frase que lo mantiene fuera de "dispositivo"
+
+**Cuándo.** Investigación clínica, programas de seguimiento o cohortes donde la señal
+autoinformada no basta. Es la capa **sana** del plano: instituciones, BSD-3 y push de noviembre.
+
+| Pieza | Repo | Licencia | Papel |
+|-------|------|----------|-------|
+| Captura | [onnela-lab/beiwe-backend](https://github.com/onnela-lab/beiwe-backend) | BSD-3-Clause | Backend de recogida de sensores y uso de móvil (Harvard, Onnela Lab) |
+| Análisis | [onnela-lab/forest](https://github.com/onnela-lab/forest) | BSD-3-Clause | Movilidad, sociabilidad y sueño a partir de lo anterior |
+| Señal de salud | [StanfordSpezi/SpeziHealthKit](https://github.com/StanfordSpezi/SpeziHealthKit) | MIT | Sueño, actividad y variabilidad cardiaca desde HealthKit |
+| Multimodal en cabina | [neurobooth/neurobooth-os](https://github.com/neurobooth/neurobooth-os) | BSD-3-Clause | Voz, ojo y motor sincronizados, cuando el protocolo lo permite |
+| Análisis de sesión | [som-shahlab/psych-audio](https://github.com/som-shahlab/psych-audio) | MIT | Métricas sobre el lenguaje de la psicoterapia real (sin push desde 2020) |
+
+**La disciplina.** Lo que se entrega es **una medida de comportamiento** (movilidad, regularidad
+del sueño, variación de la sociabilidad), **no un estado mental inferido**. En cuanto el
+entregable dice "riesgo de depresión", el producto pretende diagnosticar y entra en la casilla
+que la FDA aún no ha autorizado para nadie y que Illinois reserva al clínico.
+
+**Aviso EMEA, que es de arquitectura y no de redacción.** Si la señal es **biométrica** (voz,
+cara, fisiología), el sistema entra en la casilla de reconocimiento de emociones de **alto
+riesgo** del AI Act (art. 6(2) + Anexo III 1(c)). Si se construye sobre señales **no
+biométricas** —movilidad, uso de móvil, escalas de texto— se queda en el hueco que ni está
+prohibido ni es alto riesgo. **Elegir la modalidad es elegir la carga regulatoria.**
+⚠️ Verificar en EUR-Lex antes de fijar la clasificación en una propuesta.
+
+### P40 — LATAM: salud mental comunitaria sin psiquiatra en el bucle
+
+**Cuándo.** Programa público o de ONG en la región, donde el cuello de botella no es el software
+sino que **no hay especialista**: las fuentes coinciden en que la escasez de profesionales
+cualificados es lo que frena el escalado de la IA en salud en Latinoamérica.
+
+| Pieza | Repo | Licencia (bytes) | Papel |
+|-------|------|------------------|-------|
+| Agente comunitario | [dimagi/commcare-hq](https://github.com/dimagi/commcare-hq) | BSD-3-Clause (1.553 B) | Formularios offline en Android para el promotor de salud; seguimiento longitudinal |
+| Reporte nacional | [dhis2/dhis2-core](https://github.com/dhis2/dhis2-core) | BSD-3-Clause (1.516 B) | HMIS donde el programa ya reporta indicadores agregados (~80 países) |
+| App de paciente | [StanfordSpezi/SpeziKt](https://github.com/StanfordSpezi/SpeziKt) | MIT | Android primero, que es la realidad de dispositivo de la región |
+| Base de idioma | [PlanTL-GOB-ES/lm-biomedical-clinical-es](https://github.com/PlanTL-GOB-ES/lm-biomedical-clinical-es) | Apache-2.0 | **Único** ancla permisiva de NLP clínico en español; congelada desde 2022-11 |
+
+**Cableado.** El promotor levanta la escala en CommCare sin conexión → sincroniza → el total se
+agrega a DHIS2 para el indicador del programa → los casos que cruzan umbral se enrutan a la
+lista del único clínico disponible. El agente **ordena la cola**; no trata.
+
+**El trabajo real, y es el hueco más limpio de catorce pases.** Para **portugués no existe base
+clínica permisiva** (`portuguese clinical NLP health` = **0** repos) y para español existe
+**una**, europea y congelada desde noviembre de 2022. Medido hoy: `salud mental` = 1.572 repos
+con la cabeza en **6★**; `saude mental` = 1.257 con la cabeza en una lista de enlaces sin
+licencia. **Construir ese activo —NLP clínico conductual en español y portugués, Apache-2.0— es
+la propuesta, no un prerrequisito de la propuesta.**
+
+### Puerta de licencias de este plano (extensión de P8)
+
+Añadir al CI del entregable, porque son trampas ya verificadas y no hipótesis:
+
+| Repo | Veredicto | Motivo (verificado por bytes) |
+|------|-----------|-------------------------------|
+| `BIDMCDigitalPsychiatry/LAMP-dashboard` | 🔴 **bloquear** | AGPL-3.0 (35.438 B): copyleft de red; un SaaS obliga a entregar fuente |
+| `BIDMCDigitalPsychiatry/LAMP-server` | 🔴 **bloquear** | **sin fichero de licencia** en `main`/`master` ⇒ todos los derechos reservados |
+| `helsenorge/structor` | 🔴 **bloquear** | `license` nulo y sin fichero; usar `StanfordBDHG/phoenix` (MIT) |
+| `X-D-Lab/MindChat` | 🟠 **revisar** | GPL-3.0: contamina el derivado |
+| `CAS-SIAT-XinHai/CPsyCoun` | 🟠 **revisar** | CC-BY-4.0: licencia de obra, no de software; sin concesión de patentes |
+| `LHNCBC/lforms` | 🟠 **revisar** | términos de uso propios del NLM (4.042 B), **no OSI** |
+| `Emo-gml/PsyLLM` | 🔴 **bloquear** | sin licencia, aunque sea el trabajo más reciente del plano |

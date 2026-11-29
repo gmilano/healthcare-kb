@@ -434,3 +434,35 @@ SORMAS hace más cosas, DHIS2 se puede empaquetar.
 propio texto** (su apéndice de compatibilidad nombra CC BY-SA 3.0, GPL-2, AGPL-3, EPL, MPL…).
 Consecuencia metodológica en `intel/trends.md`: **ninguna licencia de ese tipo puede
 identificarse por grep del cuerpo.**
+
+## Pase 2026-11-29 (c14) — sobre qué se monta una línea conductual, y sobre qué no
+
+Regla del fichero: partir de algo que ya funciona clínicamente. En salud conductual el aviso
+es más duro que en otros planos, porque **la plataforma que parece la obvia es la que no se
+puede usar** (mindLAMP, ver `repos/foundations.md`).
+
+| Plataforma | Licencia (verificada por bytes) | Qué es y qué papel juega en lo conductual | Stars | Último push | Región |
+|------------|--------------------------------|-------------------------------------------|-------|-------------|--------|
+| [openemr/openemr](https://github.com/openemr/openemr) | GPL-3.0 (`LICENSE`, 35.146 B) | EHR/práctica completo y certificado, con módulos de *issues* y planes de cuidado reutilizables como historia conductual. **Copyleft: sirve para despliegue del cliente, no para empotrar en un SaaS propietario** | 5642 | 2026-11-29 | Global |
+| [medplum/medplum](https://github.com/medplum/medplum) | Apache-2.0 | La opción **permisiva** para construir la app conductual: FHIR nativo, bots, auth, y `Questionnaire`/`QuestionnaireResponse` de serie para PHQ-9 y GAD-7 | 2827 | 2026-11-29 | North America |
+| [hapifhir/hapi-fhir](https://github.com/hapifhir/hapi-fhir) | Apache-2.0 (`LICENSE.txt`, 11.356 B) | Servidor y validador FHIR en Java; la capa que hace que una escala puntuada sea un recurso clínico y no un JSON | 2458 | 2026-11-29 | Global |
+| [openmrs/openmrs-core](https://github.com/openmrs/openmrs-core) | MPL-2.0 (`LICENSE`, 18.198 B) | EMR modular de referencia en mercados emergentes; MPL es copyleft **por fichero**, mucho más llevadero que GPL para añadir módulos propios | 2007 | 2026-11-28 | Global |
+| [dimagi/commcare-hq](https://github.com/dimagi/commcare-hq) | BSD-3-Clause (`LICENSE`, 1.553 B) | Plataforma de agentes comunitarios de salud: formularios offline en Android y seguimiento longitudinal. **La vía realista para salud mental comunitaria en LATAM y África**, donde el psiquiatra no existe pero el promotor de salud sí | 527 | 2026-11-27 | Global |
+| [dhis2/dhis2-core](https://github.com/dhis2/dhis2-core) | BSD-3-Clause (`LICENSE`, 1.516 B, Univ. de Oslo) | HMIS nacional en ~80 países; el sitio donde un programa público de salud mental ya reporta indicadores agregados | 362 | 2026-11-28 | Global |
+| [StanfordSpezi/SpeziTemplateApplication](https://github.com/StanfordSpezi/SpeziTemplateApplication) | MIT | Plantilla de app de salud lista: onboarding, consentimiento, cuestionarios programados y cuenta. **El arranque más rápido y permisivo para medición conductual en móvil** | 142 | 2026-11-29 | North America |
+
+**Siete filas reales.** Licencias leídas de los bytes del `LICENSE` de cada repo.
+
+### 🔴 No partir de aquí: mindLAMP
+
+La plataforma canónica de psiquiatría digital open source (BIDMC/Harvard) queda **excluida de
+esta tabla a propósito**: `LAMP-dashboard` es AGPL-3.0 y `LAMP-server`/`LAMP-platform` **no
+tienen fichero de licencia** (verificado en `main` y `master`, cuatro nombres de fichero).
+Sin licencia ≠ permisivo: por defecto son todos los derechos reservados. Sólo `LAMP-cortex`
+y `LAMP-py` (BSD-3) son reutilizables, y son la capa de análisis, no la plataforma.
+
+### La elección, resumida en una línea
+
+**Producto propietario de cliente → Medplum (Apache-2.0) + Spezi (MIT).**
+**Despliegue en la infraestructura del cliente, sin empotrar → OpenEMR (GPL-3.0) u OpenMRS (MPL-2.0).**
+**Programa público o comunitario, LATAM/África → CommCare (BSD-3) sobre DHIS2 (BSD-3).**

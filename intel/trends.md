@@ -898,3 +898,99 @@ exactamente** a un término de cabecera, o si la fila **duplica la cabecera**. C
 categoría legítimos: «Plataforma» como tipo de actor, «activo» como estado). Regla: en un
 corpus en español, el barrido de placeholder **debe comparar celdas completas, nunca buscar
 dentro de ellas**.
+
+## Pase 2026-11-29 (c14) — salud conductual: cuando la ley prohíbe el acto, la oferta se muda al substrato
+
+### El hallazgo central, y es una causa nueva en catorce pases
+
+Este KB ya había aislado tres razones por las que una capa agéntica sale vacía:
+**c6/c11 (P31)** el contenido de conocimiento está gravado; **c13 (P33)** el obligado no puede
+pagar. La salud conductual aporta la **cuarta, y es la más dura: la ley reserva el acto a un
+humano con licencia.** No es que falte dato, ni modelo, ni comprador. Es que automatizarlo
+está prohibido.
+
+Evidencia, con fecha y jurisdicción:
+
+- **Illinois — WOPR Act** (*Wellness and Oversight for Psychological Resources*), vigente desde
+  **agosto de 2025**: reserva la terapia a profesionales licenciados y **prohíbe que una IA
+  preste terapia o tome decisiones terapéuticas independientes**; multas de hasta **10.000 USD**
+  por infracción. Los usos administrativos (agenda, documentación) siguen siendo legales.
+- **Nevada — AB 406**: prohíbe que un proveedor de IA **afirme** que su sistema es capaz de
+  prestar atención profesional de salud mental o conductual; se reportan sanciones de hasta
+  **15.000 USD** por infracción.
+- **Utah — HB 452**: **no prohíbe**. Exige que el chatbot declare claramente que es software,
+  limita su publicidad y restringe el uso de los datos del usuario, y a cambio ofrece
+  **puerto seguro** al operador que cumple.
+- **FDA**: el *Digital Health Advisory Committee* se reunió el **2025-11-06** específicamente
+  sobre dispositivos de salud mental con IA generativa. En esa reunión se expuso que la agencia
+  ha autorizado **más de 1.200 dispositivos médicos con IA y ninguno de IA generativa para
+  salud mental**. A la fecha de este pase **no hay guía formal publicada** de esa reunión.
+
+⚠️ **No citable como consolidado:** el número de estados con restricciones **está en disputa
+entre fuentes**. Un tracker añade Colorado, Maine, Rhode Island, Tennessee y Vermont; otro
+cuenta sólo Illinois, Nevada, Rhode Island y Maine como prohibiciones efectivas. Illinois,
+Nevada y Utah sí están corroborados por varias fuentes. Para una propuesta, verificar estado
+por estado contra la web legislativa oficial antes de comprometer alcance.
+
+### La consecuencia medible: la oferta se muda al substrato, y el capital hace lo mismo
+
+Las dos mediciones coinciden, y eso es lo que da peso al hallazgo:
+
+- **En el código** (medido hoy): `mental health agent stars:>=10` = **9 repos en el mundo**, 8 de
+  ellos sin licencia. En cambio el substrato está vivo y permisivo: Medplum (Apache-2.0, 2827★,
+  push hoy), Spezi (MIT), Beiwe (BSD-3), HAPI FHIR (Apache-2.0, push hoy).
+- **En el capital** (2026): research2guidance titula el año *"AI in Mental Health 2026: clinical
+  infrastructure wins the funding race — and wellness apps are priced out"*. Rock Health sitúa la
+  financiación de salud digital en EE. UU. en **7.400 M USD en el primer semestre de 2026**
+  (244 operaciones según HIT Consultant), y las rondas grandes de salud mental del semestre son
+  **servicios clínicos con red de profesionales** — Talkiatry (210 M USD) y Grow Therapy
+  (150 M USD) — no chatbots.
+
+Es el mismo fenómeno visto desde dos instrumentos distintos: **nadie financia ni publica el
+terapeuta sintético; todos financian y publican lo que lo rodea.**
+
+### El tamaño de mercado: usar la dirección, no el punto (otra vez)
+
+- *AI in mental health*, 2026: **1,93 B USD** (Fortune Business Insights, → 11,00 B en 2034)
+  frente a **1,66 B USD** (Meticulous Research, → 9,78 B en 2036). Dispersión del ~16 % en el
+  punto de partida y horizontes distintos: **la dirección es la única parte sólida.**
+- Salud conductual digital: **1,4 B USD levantados en 2024** frente a **4,9 B en 2021**
+  (Behavioral Health Business) — es decir, el plano viene de una caída de ~70 % y 2026 es
+  rebote, no máximo histórico.
+
+### La segunda ley de este pase: la prohibición desplaza la geografía de la oferta
+
+Por primera vez en catorce pases **la cabeza agéntica permisiva no es norteamericana**. Es
+APAC-académica: EmoLLM (MIT, 1799★), SoulChat/SoulChat2.0/SoulChat-R1 (Apache-2.0, South China
+Univ. of Technology), MindChat (GPL-3.0, 721★). Y encaja con la causa: donde el acto está
+prohibido (Illinois, Nevada) no se publica el agente que lo hace; donde no lo está, se publica.
+Corolario incómodo y útil: **la oferta open source de consejería que existe está entrenada en
+chino y sobre normas clínicas chinas** — no es transportable a una indicación occidental sin
+revalidación, aunque la licencia lo permita.
+
+### Lo que sí se puede vender hoy, y es concreto
+
+Las cuatro jurisdicciones coinciden en algo: **lo administrativo y lo de medición no está
+prohibido en ninguna.** Illinois lo dice explícitamente. Y en EE. UU. hay además una obligación
+nueva con fecha ya vencida que crea trabajo: **42 CFR Part 2** (confidencialidad de registros
+de trastorno por uso de sustancias) tenía **fecha de cumplimiento el 2026-02-16**, y desde ese
+día **cualquier persona puede presentar una queja Part 2**; se reporta que HHS anunció un
+programa de ejecución civil el 2026-02-13. La provisión de *accounting of disclosures* (§ 2.25)
+quedó **aplazada** hasta que HHS revise la regla equivalente de HIPAA.
+⚠️ **No citable sin verificar:** una fuente sostiene que un tribunal federal de Texas anuló
+gran parte de esa regla en junio de 2025 dejando en pie las provisiones de aviso; **no se
+encontró corroboración** en las demás fuentes. Verificar contra el Federal Register antes de
+usarlo como gancho comercial.
+
+### EMEA: el AI Act no prohíbe el chatbot de salud mental, y conviene saberlo con precisión
+
+La prohibición de **reconocimiento de emociones del art. 5** del AI Act alcanza sólo **el lugar
+de trabajo y los centros educativos**, y excluye expresamente los usos médicos y de seguridad.
+El análisis especializado señala que, por su redacción, **el análisis de sentimiento basado en
+texto —el de los chatbots y apps de salud mental— queda fuera de la prohibición**; y que los
+sistemas de reconocimiento de emociones no prohibidos son **alto riesgo** vía art. 6(2) y
+Anexo III 1(c) **sólo cuando usan datos biométricos**, con la salida del art. 6(3) para los que
+no planteen riesgo significativo. Resultado: **un hueco** para los sistemas no biométricos, que
+no están prohibidos ni son alto riesgo — pero a los que sí se les aplican GDPR, MDR y derecho
+de consumo. ⚠️ No se encontró el estado de la guía de la Comisión ni de las enmiendas del
+*digital omnibus* de 2026: verificar en EUR-Lex antes de fijar una clasificación en propuesta.

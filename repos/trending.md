@@ -8,6 +8,52 @@ updated: 2026-11-29
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-11-29 (c14) — 1.572 repos de "salud mental" y la cabeza tiene 6 estrellas
+
+Medición del plano conductual por capas. La forma del plano es **lo contrario** del plano de la
+población (c13): allí la base era ancha y la punta estrechísima; aquí **la base es sólida y la
+punta no existe**, y en LATAM hay volumen sin substancia.
+
+| Capa / consulta | TOTAL | Cabeza (★, licencia) | Lectura |
+|-----------------|-------|----------------------|---------|
+| `digital phenotyping` | **170** | 77★ beiwe-backend (BSD-3) | Capa sana: instituciones, licencia permisiva, push de noviembre |
+| `ecological momentary assessment` | **79** | 3★ (MIT) | Método muy citado, software casi inexistente: la cabeza tiene 3 estrellas |
+| `FHIR questionnaire stars:>=20` | **8** | 91★ structor (**sin licencia**) | Ocho repos en el mundo para el formulario clínico; la cabeza no tiene licencia |
+| `depression detection stars:>=20` | **33** | 226★ (sin licencia) | Investigación de 2021-2023, casi toda sin licenciar |
+| `dementia stars:>=10` | **48** | 199★ (sin licencia) / 105★ AGPL-3.0 | Hay ciencia; el mejor mantenido (`vkola-lab/nmed2024`, push 11-26) es copyleft fuerte |
+| `psychotherapy stars:>=10` | **13** | 33★ EMDR webapp (GPL-3.0) | Trece repos en el mundo |
+| `spanish clinical NLP stars:>=10` | **1** | 28★ PlanTL (Apache-2.0) | **Un** repo, europeo, sin push desde 2022-11 |
+| `portuguese clinical NLP health` | **0** | — | Cero |
+| `speech biomarker voice health stars:>=10` | **0** | — | Cero, pese a ser la vía de medición más citada del plano |
+
+### El dato LATAM, que es volumen sin substancia y hay que decirlo así
+
+No es un hueco por silencio: **hay muchísimos repos y ninguno reutilizable**.
+
+- `saude mental` → **1.257 repos**. Cabeza: 122★ `programador-cansado/links-para-leitura`, que
+  es *una lista de enlaces de lectura*, sin licencia. El resto de la cabeza: 18★, 6★, 6★, 5★,
+  proyectos universitarios (SpTech, UFFS) y de comunidad.
+- `salud mental` → **1.572 repos**. Cabeza: **6★**, 6★, 4★, 4★, 3★ — fronts de TFG, un chatbot
+  BERT colombiano (`Nico2603/ChatBot-MentalHealth-BERT`, sin licencia), apps de bienestar
+  (`ISPC-Soluciones/Bienestar-Plus`, push 2026-11-16, sin licencia).
+- Casi ninguno declara licencia, ninguno pasa de dos dígitos de estrellas, ninguno es
+  infraestructura.
+
+Traducción: **la región con la necesidad lingüística más clara no tiene ni un activo clínico
+reutilizable en español o portugués**, y el único ancla permisiva en español
+(`PlanTL-GOB-ES/lm-biomedical-clinical-es`, Apache-2.0) es **española, no latinoamericana, y
+está congelada desde noviembre de 2022**. Eso es un hueco *colocado*, no una ausencia de datos.
+
+### Qué está vivo esta semana en el substrato (push ≤ 7 días)
+
+`medplum/medplum` 2026-11-29 · `hapifhir/hapi-fhir` 2026-11-29 ·
+`StanfordSpezi/SpeziHealthKit` 2026-11-29 · `StanfordSpezi/SpeziTemplateApplication` 2026-11-29 ·
+`openemr/openemr` 2026-11-29 · `openmrs/openmrs-core` 2026-11-28 · `dhis2/dhis2-core` 2026-11-28 ·
+`StanfordBDHG/phoenix` 2026-11-27 · `dimagi/commcare-hq` 2026-11-27 · `onnela-lab/forest` 2026-11-24.
+
+Ninguno de los diez es un agente de salud mental. **Los diez son substrato.**
+
+
 ## 2026-11-29 (c13) — 2.028 repos en `topic:public-health`, y 7 en el mundo de vigilancia genómica ≥20★
 
 El plano de la población es **ancho en la base y estrechísimo arriba**. Recuentos de hoy:

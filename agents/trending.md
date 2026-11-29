@@ -9,6 +9,56 @@ updated: 2026-11-29
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-11-29 (c14) — 9 agentes de salud mental en el mundo, 1 con licencia, y la ley prohibiendo el acto
+
+Plano nuevo: **salud conductual** (depresión/ansiedad, consejería, uso de sustancias,
+suicidio, demencia). Virgen al entrar: `depress`/`anxiet`/`suicid`/`PHQ`/`CBT`/`opioid`/
+`dementia` = **0 ocurrencias** en 7.059 líneas.
+
+Mediciones de hoy, todas con su consulta literal:
+
+| Consulta | TOTAL mundial | Cabeza |
+|----------|---------------|--------|
+| `mental health agent stars:>=10` | **9** | 146★ (una survey; 8 de 9 sin licencia) |
+| `mental health LLM stars:>=20` | **11** | 1799★ EmoLLM (MIT) |
+| `psychological counseling LLM stars:>=20` | **1** | 263★ CPsyCoun (CC-BY-4.0) |
+| `suicide risk prediction stars:>=10` | **0** | — |
+| `opioid substance use disorder stars:>=10` | **0** | — |
+| `cognitive assessment dementia screening stars:>=10` | **0** | — |
+| `speech biomarker voice health stars:>=10` | **0** | — |
+| `psychotherapy stars:>=10` | 13 | 33★ app de EMDR (GPL-3.0) |
+| `depression detection stars:>=20` | 33 | 226★ (sin licencia) |
+
+**Los cuatro ceros sobreviven al acortamiento, y el modo de fallo al acortar es revelador.**
+`suicide stars:>=10` sube a 68, pero la cabeza es `suicide-linux` (1037★, un chiste de shell)
+y el guion del Bee Movie; `opioid stars:>=10` sube a 7 y son dashboards de política pública
+de 2020-2021, ninguno con licencia; `dementia stars:>=10` sube a 48 y la cabeza real es
+investigación académica en copyleft (`vkola-lab/nmed2024`, AGPL-3.0, 105★, push 2026-11-26).
+Es decir: **al ensanchar la consulta no aparece oferta, aparece ruido.** La capa está vacía
+de verdad.
+
+### La inversión geográfica: primera vez en catorce pases
+
+Hasta hoy, en todos los planos, Norteamérica aportaba la cabeza agéntica (Biomni 4099★,
+ToolUniverse 1798★). En salud conductual **la cabeza permisiva es APAC-académica**:
+EmoLLM (MIT, 1799★), SoulChat + SoulChat2.0 + SoulChat-R1 (Apache-2.0, SCUT), MindChat
+(GPL-3.0, 721★). Norteamérica aporta **substrato, no agente**: Medplum (Apache-2.0, 2827★,
+push hoy), Spezi/SpeziLLM (MIT), Beiwe (BSD-3).
+
+La explicación es regulatoria y está medida en `intel/market.md`: Illinois (WOPR Act, vigente
+desde agosto de 2025) y Nevada (AB 406) **prohíben que una IA preste terapia**, con multas de
+hasta 10.000 y 15.000 USD por infracción; la FDA ha autorizado 1.200+ dispositivos con IA y
+**ninguno de IA generativa para salud mental**. Donde el acto terapéutico está reservado por
+ley a un humano con licencia, no se publica un agente que lo haga: se publica el substrato
+que lo rodea. Donde no hay esa prohibición (China), se publica el modelo de consejería.
+
+### Lo que esto cambia para el próximo pase de healthcare
+
+El contador de agentes verticales **no está en 0 por licencia (c11) ni por falta de comprador
+(c13), sino por prohibición del acto**. Es una causa nueva. Queda registrada como **P37** en
+`compose/patterns.md`.
+
+
 ## 2026-11-29 (c13) — el contador de agentes verticales vuelve a 0, y por primera vez el motivo NO es la licencia
 
 Plano nuevo: **vigilancia poblacional** (brote, AMR, genómica, aguas residuales). Es el

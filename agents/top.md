@@ -804,3 +804,52 @@ sin licenciar» (patrón de c11: NHS, NHA, HHS). **No lo es:** su motor insignia
 verificado por bytes**, y su organización-producto `starsimhub` licencia MIT de forma
 sistemática. La lectura correcta es la contraria: *el repo de investigación queda sin licencia,
 el repo de producto se licencia bien*. No heredar el veredicto de la organización al artefacto.
+
+## Pase 2026-11-29 (c14) — el plano de la salud conductual: la primera capa donde la ley prohíbe el acto, no el dato
+
+Censo de control **antes** de buscar, sobre las 7.059 líneas del KB: `depress` 0, `anxiet` 0,
+`suicid` 0, `PHQ` 0, `GAD-7` 0, `CBT` 0, `substance` 0, `opioid` 0, `addiction` 0, `crisis` 0,
+`counsel` 0, `autism` 0, `dementia` 0, `Alzheimer` 0, `DSM` 1, `psycho` 3. Plano virgen.
+Los catorce pases anteriores cubrieron el paciente, el fármaco, el dispositivo, el diagnóstico
+y la población; **ninguno cubrió la mente**.
+
+**Hallazgo que ordena la tabla: por primera vez en catorce pases, la oferta agéntica permisiva
+es APAC-académica y Norteamérica aporta sólo el substrato.** `mental health agent stars:>=10`
+devuelve **9 repos en todo el mundo** y de esos 9 **uno solo tiene licencia** — y es una survey,
+no un agente. La tabla siguiente es, literalmente, casi todo lo que existe.
+
+| Nombre | Licencia | Descripción | Stars | Último push | Región |
+|--------|----------|-------------|-------|-------------|--------|
+| [SmartFlowAI/EmoLLM](https://github.com/SmartFlowAI/EmoLLM) | MIT | LLM de salud mental con pipeline completo: pre/post-training, dataset, evaluación, deploy y RAG. El activo permisivo más grande del plano, con diferencia | 1799 | 2026-06-18 | APAC |
+| [scutcyr/SoulChat](https://github.com/scutcyr/SoulChat) | Apache-2.0 | Modelo conversacional de salud mental en chino (South China Univ. of Technology); entrenado para empatía multivuelta, no para diagnóstico | 776 | 2024-06-15 | APAC |
+| [SteveKGYang/MentalLLaMA](https://github.com/SteveKGYang/MentalLLaMA) | MIT | Primera serie open source de instruction-following para **análisis interpretable** de salud mental; la rama que explica su salida en vez de clasificar | 327 | 2024-03-04 | EMEA |
+| [StanfordSpezi/SpeziLLM](https://github.com/StanfordSpezi/SpeziLLM) | MIT | Módulo LLM del ecosistema Spezi (Stanford): ejecución local u OpenAI dentro de una app de salud. **Substrato agéntico, no terapeuta** | 290 | 2026-11-21 | North America |
+| [scutcyr/SoulChat2.0](https://github.com/scutcyr/SoulChat2.0) | Apache-2.0 | Framework de "gemelo digital del consejero psicológico": modela el estilo de un terapeuta concreto en vez de un asistente genérico | 262 | 2025-09-29 | APAC |
+| [CAS-SIAT-XinHai/CPsyCoun](https://github.com/CAS-SIAT-XinHai/CPsyCoun) | CC-BY-4.0 ⚠️ | [ACL 2024] Reconstrucción y evaluación de diálogo multivuelta de consejería a partir de informes. **Licencia de contenido, no de código** — ver aviso abajo | 263 | 2025-05-21 | APAC |
+| [Emo-gml/Awesome-Mental-Health-LLMs](https://github.com/Emo-gml/Awesome-Mental-Health-LLMs) | MIT | Survey mantenida "de reconocedores de patrones a acompañantes personalizados". Es **el mapa del plano**, y el único repo con licencia de los 9 que devuelve la consulta de agentes | 146 | 2026-11-02 | APAC |
+| [fuzzylabs/MindGPT](https://github.com/fuzzylabs/MindGPT) | Apache-2.0 | LLM conversacional de salud mental sobre fuentes del NHS/Mind (Fuzzy Labs, UK). Permisivo y europeo, pero **sin push desde 2023-09** | 44 | 2023-09-28 | EMEA |
+| [PennShenLab/MentalChat16K](https://github.com/PennShenLab/MentalChat16K) | MIT | Benchmark de 16K conversaciones para entrenar y evaluar LLMs de salud conductual (UPenn). La pieza de evaluación que el plano sí tiene | 27 | 2025-02-24 | North America |
+| [scutcyr/SoulChat-R1](https://github.com/scutcyr/SoulChat-R1) | Apache-2.0 | Dataset de cadena-de-pensamiento multivuelta para salud mental; el intento de hacer auditable el razonamiento, no sólo la respuesta | 22 | 2025-11-12 | APAC |
+
+**Diez filas reales. Ninguna fila de cabecera ni de ejemplo** — contado y verificado.
+Existencia de las 10 por `git ls-remote`; licencia por bytes de `LICENSE`; stars y `pushed`
+por `search/repositories`.
+
+### ⚠️ Dos trampas de licencia específicas de este plano
+
+1. **`CPsyCoun` es CC-BY-4.0, no Apache.** Es una licencia de *obra*, pensada para datos y
+   texto, no para software: no concede patentes y su cláusula de atribución se aplica a cada
+   distribución. Sirve para entrenar y para citar; **no es una base de código** sobre la que
+   construir un producto cliente sin pasar por legal.
+2. **`X-D-Lab/MindChat` (721★, 58f, push 2024-09-13) es GPL-3.0** y queda fuera de la tabla
+   a propósito, no por olvido. Es el segundo modelo de consejería en chino por tracción y es
+   **copyleft fuerte**: contamina el producto derivado. Se registra aquí para que nadie lo
+   "descubra" en el próximo pase y lo meta como permisivo.
+
+### El cero que importa, y que no es un fallo de búsqueda
+
+`Emo-gml/PsyLLM` (56★, push 2026-11-02) es el trabajo agéntico **más reciente** del plano
+— razonamiento diagnóstico y terapéutico integrados — y **no tiene fichero de licencia**.
+Igual que `jihyechoi77/malade` en el pase c11, el artefacto académico de referencia llega
+sin licencia. Es el patrón más repetido de los catorce pases: *la novedad publica el paper,
+no el permiso.*

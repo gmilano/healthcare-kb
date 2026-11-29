@@ -292,6 +292,41 @@ modelos de pago, no por norma. Adopción: **81%** de médicos encuestados usa IA
 **22%** de organizaciones sanitarias con herramientas de dominio (Menlo 2025: sistemas 27%,
 ambulatorio 18%, pagadores 14%). NA = **44,5%** del mercado global de IA sanitaria en 2025.
 
+
+#### c14 — Salud conductual: vender todo lo que rodea al acto terapéutico, nunca el acto
+
+**El límite legal es el diseño del producto, no una nota al pie.** Illinois (WOPR Act, vigente
+desde agosto de 2025) prohíbe que una IA preste terapia o tome decisiones terapéuticas
+independientes, con multas de hasta 10.000 USD por infracción, y **declara explícitamente
+legales los usos administrativos**; Nevada (AB 406) prohíbe incluso *afirmar* capacidad de
+atención profesional (hasta 15.000 USD). La FDA ha autorizado 1.200+ dispositivos con IA y
+**ninguno de IA generativa para salud mental** (Digital Health Advisory Committee, 2025-11-06).
+
+Oportunidades, en orden de menor a mayor riesgo regulatorio:
+
+1. **Medición basada en evidencia (MBC) como infraestructura.** PHQ-9 y GAD-7 como
+   `Questionnaire`/`QuestionnaireResponse` FHIR sobre **Medplum** (Apache-2.0) o **HAPI FHIR**
+   (Apache-2.0), formulario construido con **phoenix** (MIT). Puntuar y graficar no es terapia
+   en ninguna de las tres leyes estatales. Es la venta de entrada más limpia del plano.
+2. **Cumplimiento 42 CFR Part 2, con fecha vencida y ejecución abierta.** La fecha de
+   cumplimiento fue **2026-02-16**; desde entonces **cualquiera puede presentar una queja**.
+   Trabajo concreto: segmentación de registros de uso de sustancias, gestión de consentimiento
+   y reescritura de los Notices of Privacy Practices (combinables con el NPP de HIPAA si
+   cubren todo lo que exige 42 CFR 2.22). ⚠️ Verificar antes el estado judicial de la regla
+   (ver aviso en `intel/trends.md`).
+3. **Producto con puerto seguro, modelo Utah.** HB 452 da la plantilla de un chatbot conductual
+   *legal*: divulgación clara de que es software, publicidad restringida, límites de uso de
+   datos. Diseñar contra Utah y se obtiene el máximo producto permitido sin tocar la terapia.
+4. **Triaje y enrutado, no tratamiento.** Clasificar urgencia y derivar a un clínico humano con
+   licencia; el agente nunca emite juicio terapéutico. Encaja con el único hueco que las tres
+   leyes dejan abierto.
+5. **Documentación conductual ambiental.** Nota de sesión y codificación; es administrativo por
+   definición y Illinois lo exime nominalmente.
+
+**No proponer:** terapeuta sintético, "AI therapist", diagnóstico autónomo de depresión, ni
+nada que se *presente* como atención profesional de salud mental. En Nevada la afirmación por
+sí sola es la infracción.
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -435,6 +470,42 @@ avanza por casos de uso.
 y la consulta con `OR` entre cualificadores devolvió HTTP 422). Se registra como no medido, no
 como ausencia.
 
+
+#### c14 — Salud conductual: el hueco no biométrico del AI Act, y el español clínico abandonado
+
+**Precisión regulatoria que cambia la propuesta:** la prohibición de reconocimiento de
+emociones del **art. 5 del AI Act** cubre sólo **trabajo y educación**, y excluye los usos
+médicos. El análisis especializado señala que el **análisis de sentimiento basado en texto**
+—el de las apps y chatbots de salud mental— **queda fuera de la prohibición**, y que la
+clasificación de alto riesgo (art. 6(2) + Anexo III 1(c)) alcanza a los sistemas de emociones
+**sólo cuando usan datos biométricos**, con la salida del art. 6(3). Hay por tanto un espacio
+real para sistemas **no biométricos**: ni prohibidos ni alto riesgo — con GDPR, MDR y derecho
+de consumo aplicándose igual. ⚠️ Verificar en EUR-Lex el estado de la guía de la Comisión y
+de las enmiendas del *digital omnibus* antes de fijar la clasificación en una propuesta.
+
+Oportunidades:
+
+1. **Diseñar la línea conductual como no biométrica a propósito.** Texto y escalas puntuadas en
+   vez de voz, cara o fisiología. Es una decisión de arquitectura que mueve el producto de
+   "alto riesgo" a "no clasificado", y es defendible documentalmente.
+2. **Reanimar el español clínico.** `PlanTL-GOB-ES/lm-biomedical-clinical-es` (Apache-2.0) es
+   **el único ancla permisiva en español** del plano y **lleva sin push desde 2022-11-16**.
+   Fine-tuning y evaluación moderna sobre esa base, con licencia Apache limpia, es un activo
+   diferencial para España y para toda la operación hispanohablante de Globant.
+3. **Vía nórdica del formulario, bien resuelta.** `helsenorge/structor` (Norsk Helsenett) **no
+   tiene licencia**; `StanfordBDHG/phoenix` (MIT) sí y declara el copyright original noruego.
+   Para un cliente público europeo: usar phoenix, documentar la procedencia.
+4. **Gobernanza y formación como entregable.** La Comisión reporta que **94 % de los proveedores
+   sanitarios de la UE ya usan IA o planean usarla**, mientras Wolters Kluwer señala que la
+   formación estructurada sigue siendo escasa y que algunos proveedores recurren a herramientas
+   **no aprobadas ni validadas** ("shadow AI"). En conductual, con datos de categoría especial,
+   ese desfase es el riesgo más vendible.
+5. **MENA, fase temprana y declarada.** Un directivo de Mediclinic Middle East describe la
+   adopción como "en fases muy tempranas" y el CIO de Cleopatra Hospitals sitúa la confianza
+   como la barrera principal; los EAU anunciaron un marco nacional para despliegue de IA
+   agéntica en la mitad de los sectores de gobierno en dos años. Entrada por piloto con
+   gobernanza explícita, no por volumen.
+
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -567,6 +638,37 @@ en marzo de 2026** (ya registrado en c11, sigue siendo la única directriz APAC 
 plan quinquenal. Adopción (HIMSS, 200 respuestas en 13 mercados): **46%** inició programas en
 los últimos 12 meses y **67%** señala el coste como barrera principal; Roche estima que sólo
 **~30%** de las pruebas de concepto APAC llegan a producción clínica.
+
+
+#### c14 — Salud conductual: la única región que produce el agente, y por qué eso es un activo y un riesgo
+
+**Dato estructural del pase: la cabeza agéntica permisiva del plano es APAC-académica.**
+EmoLLM (MIT, 1799★), SoulChat (Apache-2.0, 776★), SoulChat2.0 (Apache-2.0, 262★, "gemelo
+digital del consejero"), SoulChat-R1 (Apache-2.0, dataset de cadena de pensamiento),
+MindChat (GPL-3.0, 721★ — copyleft). Es la primera vez en catorce pases que Norteamérica no
+lidera la capa de agente.
+
+Oportunidades:
+
+1. **Usar APAC como fuente de modelo, con revalidación explícita.** Las licencias (MIT,
+   Apache-2.0) permiten el uso comercial; lo que no viaja es la validación clínica: están
+   entrenados en chino y sobre práctica clínica china. El entregable vendible es precisamente
+   **el trabajo de revalidación y adaptación**, no el modelo.
+2. **Corea: obligaciones ya vigentes.** La **AI Basic Act** coreana entró en vigor en **enero de
+   2026** e impone obligaciones de gestión de riesgo a los sistemas de alto impacto, salud
+   incluida. Hay demanda de cumplimiento con fecha pasada, igual que Part 2 en EE. UU.
+3. **Singapur: responsabilidad antes que producto.** La actualización 2026 de las *AI in
+   Healthcare Guidelines* se describe como menos centrada en aprobar productos y más en
+   **asignar responsabilidad**. Encaja con vender gobernanza y trazabilidad, no un modelo.
+4. **El hueco de ejecución, cuantificado.** Sólo ~**30 %** de las pruebas de concepto de IA
+   sanitaria en APAC llegan a producción clínica (Roche); el **67 %** cita el coste como
+   obstáculo principal y **46 %** de las organizaciones empezaron su programa de IA en el
+   último año (HIMSS, 200 clínicos y responsables de TI en 13 mercados). IDC añade que **75 %**
+   de los proveedores de la región espera más productividad de la IA agéntica que de la GenAI
+   sin agentes. El producto es **llevar el piloto a producción**, no iniciar pilotos.
+5. **China, con cautela.** Se reporta endurecimiento de reglas sobre IA médica, privacidad y
+   responsabilidad de plataforma, en un panorama descrito como dinámico y poco transparente.
+   Fuente de modelos sí; jurisdicción de despliegue, sólo con asesoría local.
 
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
@@ -759,6 +861,46 @@ cumplimiento; se apoya en coste por caso y en trazabilidad**.
 anual (informe de mercado, dirección defendible, punto no); telemedicina en Brasil, México,
 Perú y Colombia como motor. Adopción **individual** del clínico por delante de la
 **institucional** (análisis jurídico brasileño). Sin dato específico de vigilancia.
+
+
+#### c14 — Salud conductual: volumen sin substancia, y es la oportunidad más limpia del pase
+
+**Lo medido hoy, y hay que leerlo como un hallazgo, no como una ausencia de datos:**
+`salud mental` devuelve **1.572 repos** en GitHub y `saude mental` **1.257**. Pero la cabeza
+por estrellas de "saude mental" es una **lista de enlaces de lectura** (122★, sin licencia), y
+la de "salud mental" tiene **6 estrellas**: fronts de trabajo de fin de grado, un chatbot BERT
+colombiano sin licencia, apps de bienestar universitarias. `portuguese clinical NLP health` =
+**0**. `spanish clinical NLP stars:>=10` = **1**, y ese uno es **español (Plan TL, Apache-2.0),
+no latinoamericano, y está congelado desde noviembre de 2022**.
+
+Es decir: **la región con la necesidad lingüística más clara del plano no tiene un solo activo
+clínico reutilizable en español o portugués.** Mucho código, nada de infraestructura.
+
+Oportunidades:
+
+1. **Construir el activo que falta: NLP clínico conductual en español y portugués, con licencia
+   permisiva.** Es el hueco más nítido de los catorce pases y Globant está mejor situado que
+   nadie para ocuparlo por origen y escala regional. Base de partida: `PlanTL-GOB-ES/...`
+   (Apache-2.0) para español; para portugués **no hay base** y hay que crearla.
+2. **Salud mental comunitaria sobre CommCare + DHIS2.** Donde no hay psiquiatra pero sí
+   promotor de salud, la pieza correcta es `dimagi/commcare-hq` (**BSD-3**, 527★, push
+   2026-11-27): formularios offline en Android y seguimiento longitudinal, reportando a
+   `dhis2/dhis2-core` (**BSD-3**, en ~80 países). Ambas permisivas, ambas en producción.
+   Android primero: por eso `SpeziKt` (MIT) importa más aquí que la rama iOS.
+3. **Capacidad instalada de gobierno como vía de entrada.** Los ministerios de salud de
+   **Argentina, Brasil, Chile y Colombia** han lanzado iniciativas para fomentar el uso de IA,
+   y se reporta que Google y Microsoft han iniciado proyectos con agencias y hospitales de la
+   región. El mercado regional de IA en salud se estima en **0,59 B USD (2025)** con un CAGR
+   proyectado del **25,06 % (2026-2034)**, y **software es el 46 %** del total (IMARC).
+4. **Brasil, donde la regulación ya es específica y compleja.** La **Resolución del CFM** sobre
+   IA interactúa con el marco de dispositivos médicos, más la supervisión de **ANVISA** y las
+   reglas de datos de la **ANPD**; se describe como aún en evolución. Esa complejidad es
+   trabajo de cumplimiento facturable, y es el mercado más grande de la región.
+5. **Riesgo que hay que nombrar en la propuesta:** las fuentes coinciden en que los modelos
+   entrenados con datos de otras regiones **no reflejan el contexto local**, y que el cuello de
+   botella es la **escasez de especialistas** y el límite fiscal. En conductual, donde la
+   herramienta es el lenguaje y el lenguaje es cultural, eso no es un matiz: es la razón por la
+   que un modelo anglosajón o chino no sirve tal cual.
 
 ## Gaps verificados — por función, no por silencio
 
@@ -1616,3 +1758,64 @@ Encuestas de intención (81% de médicos con IA, 94% de proveedores UE, 46% APAC
 hoy reconcilian a mano. Es el único hueco de este plano que tiene: artefacto identificado,
 licencia conocida, dos plataformas vivas a ambos lados y un obligado con nombre. **Es el
 entregable más definido de los trece ciclos** y no requiere que exista capa agéntica alguna.
+
+## Pase 2026-11-29 (c14) — el plano de la salud conductual: la ley prohíbe el acto, y la oferta se muda al substrato
+
+### El hallazgo central: una cuarta condición que ningún pase anterior necesitó
+
+Catorce pases y cuatro razones distintas para que una capa agéntica salga vacía:
+
+| Pase | Ley | Por qué se vacía la capa |
+|------|-----|--------------------------|
+| c6 | secuencia regulador → IG → implementación | falta el artefacto de especificación |
+| c11 | **P31** | el **contenido** de conocimiento está gravado (MedDRA, First Databank) |
+| c13 | **P33** | el **obligado** no puede pagar (ministerio con donantes, instrumento no vigente) |
+| **c14** | **P37** | **la ley prohíbe el acto**: la terapia está reservada a un humano licenciado |
+
+En salud conductual **las tres condiciones anteriores se cumplen** y la capa sigue vacía: hay
+contenido libre (PHQ-9 y GAD-7 son escalas de uso abierto, no hay un MedDRA de la depresión),
+hay código permisivo (Medplum Apache-2.0, Spezi MIT, Beiwe BSD-3), y hay comprador con dinero
+(7.400 M USD de financiación de salud digital en EE. UU. en el primer semestre de 2026, Rock
+Health). Lo que falta es **el permiso legal para automatizar el juicio**.
+
+`mental health agent stars:>=10` = **9 repos en todo el mundo**, **8 de ellos sin licencia**.
+
+### Estructura de la oferta, medida
+
+| Capa | Estado | Evidencia |
+|------|--------|-----------|
+| Agente terapéutico | **vacía** | 9 repos ≥10★ en el mundo; 1 con licencia y es una survey |
+| Modelo de consejería | **existe, APAC** | EmoLLM MIT 1799★; SoulChat Apache-2.0 776★; MindChat GPL-3.0 721★ |
+| Substrato clínico | **sano y vivo** | Medplum Apache-2.0 2827★ (push hoy); HAPI FHIR Apache-2.0 2458★ (push hoy); Spezi MIT |
+| Fenotipado digital | **sano** | Beiwe BSD-3 77★; forest BSD-3 38★ (Harvard) |
+| Formulario clínico | **8 repos ≥20★ en el mundo** | cabeza `structor` 91★ **sin licencia**; alternativa `phoenix` MIT |
+| Riesgo suicida / sustancias / demencia | **0 / 0 / copyleft** | los ceros sobreviven al acortamiento de la consulta |
+| LATAM español-portugués | **volumen sin substancia** | 1.572 + 1.257 repos; cabeza real 6★; `portuguese clinical NLP` = 0 |
+
+### Players del plano — y la ausencia que lo define
+
+- **Reguladores y organismos:** FDA (Digital Health Advisory Committee, 2025-11-06, sin guía
+  publicada aún), HHS/SAMHSA (42 CFR Part 2), legislaturas de Illinois, Nevada y Utah, Comisión
+  Europea (AI Act), MFDS/Corea (AI Basic Act, enero 2026), MOH Singapur, CFM/ANVISA/ANPD (Brasil).
+- **Academia que publica el modelo:** South China Univ. of Technology (SoulChat), SmartFlowAI
+  (EmoLLM), Univ. of Manchester (MentalLLaMA), UPenn/PennShenLab (MentalChat16K), CAS-SIAT
+  (CPsyCoun).
+- **Academia que publica el substrato:** Stanford (Spezi, phoenix, psych-audio), Harvard/Onnela
+  Lab (Beiwe), BIDMC Division of Digital Psychiatry (mindLAMP — **pero ver el aviso de licencia**).
+- **Comercial open source:** Medplum (Apache-2.0), Dimagi (CommCare, BSD-3), Univ. de Oslo
+  (DHIS2, BSD-3), OpenEMR, OpenMRS.
+- **Servicios clínicos que se llevaron el capital de 2026:** Talkiatry (210 M USD), Grow Therapy
+  (150 M USD) — **redes de clínicos humanos, no software autónomo**.
+
+**La ausencia que define el plano:** no hay ni un producto de IA generativa para salud mental
+autorizado por la FDA, frente a 1.200+ dispositivos con IA autorizados en otras indicaciones.
+
+### Posicionamiento Globant en este plano
+
+La frase que ordena la oferta: **vender la medición, el enrutado, el cumplimiento y la
+documentación; no vender el terapeuta.** Es lo único legal en las tres jurisdicciones
+estadounidenses que legislaron, lo único con substrato permisivo maduro, y lo mismo que está
+absorbiendo el capital según research2guidance ("clinical infrastructure wins the funding
+race"). En LATAM, además, hay un activo que **no existe y habría que construir** —NLP clínico
+conductual en español y portugués con licencia permisiva— y es el hueco más limpio que ha
+aparecido en catorce pases.

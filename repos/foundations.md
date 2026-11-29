@@ -848,3 +848,76 @@ cuales una está parada. No es casual: la bioinformática académica nació en G
 NonCommercial lo bloquea por completo para un encargo. Y `PHES-ODM` con **ShareAlike sobre un
 modelo de datos** significa que un esquema derivado hereda la obligación — importa cuando el
 entregable es precisamente un esquema.
+
+## Pase 2026-11-29 (c14) — el substrato de la salud conductual: medición, fenotipado y formulario
+
+El plano de la mente no tiene agentes (ver `agents/top.md`), pero **sí tiene base**, y la base
+es buena: permisiva, viva y mantenida por instituciones. Es exactamente la asimetría que
+research2guidance tituló en 2026 — *"clinical infrastructure wins the funding race and wellness
+apps are priced out"*. Lo que sigue es esa infraestructura, medida.
+
+| Repo | Licencia | Qué aporta al plano | Stars | Último push | Región |
+|------|----------|---------------------|-------|-------------|--------|
+| [medplum/medplum](https://github.com/medplum/medplum) | Apache-2.0 | Backend FHIR completo (API, auth, bots, subscripciones) sobre el que montar una app conductual sin escribir el EHR. **Push hoy mismo** | 2827 | 2026-11-29 | North America |
+| [hapifhir/hapi-fhir](https://github.com/hapifhir/hapi-fhir) | Apache-2.0 | Implementación FHIR de referencia en Java; la que valida el `Questionnaire`/`QuestionnaireResponse` de un PHQ-9 antes de persistirlo | 2458 | 2026-11-29 | Global |
+| [StanfordSpezi/Spezi](https://github.com/StanfordSpezi/Spezi) | MIT | Framework de Stanford para apps de salud digital interoperables; módulos de consentimiento, cuestionarios, HealthKit y LLM. **Toda la constelación es MIT** | 261 | 2026-11-22 | North America |
+| [onnela-lab/beiwe-backend](https://github.com/onnela-lab/beiwe-backend) | BSD-3-Clause | Backend de *digital phenotyping* de Harvard (Onnela Lab): recoge sensores y uso de móvil como señal conductual longitudinal. La pieza que convierte "cómo está" en una serie temporal | 77 | 2026-11-10 | North America |
+| [StanfordSpezi/SpeziHealthKit](https://github.com/StanfordSpezi/SpeziHealthKit) | MIT | Puente a HealthKit: sueño, actividad y variabilidad cardiaca, que son los proxies conductuales que sí existen en el teléfono | 40 | 2026-11-29 | North America |
+| [onnela-lab/forest](https://github.com/onnela-lab/forest) | BSD-3-Clause | Librería de análisis de los datos de Beiwe (movilidad, sociabilidad, sueño). Sin ella, Beiwe es almacenamiento | 38 | 2026-11-24 | North America |
+| [PlanTL-GOB-ES/lm-biomedical-clinical-es](https://github.com/PlanTL-GOB-ES/lm-biomedical-clinical-es) | Apache-2.0 | Modelos de lenguaje biomédicos y **clínicos en español** del Plan TL del Gobierno de España. El único ancla permisiva en español del plano — y lleva sin push desde 2022-11 | 28 | 2022-11-16 | EMEA |
+| [StanfordBDHG/phoenix](https://github.com/StanfordBDHG/phoenix) | MIT | Constructor web de `Questionnaire` HL7 FHIR. **Es la vía limpia al formulario** — ver el aviso de procedencia abajo | 27 | 2026-11-27 | North America |
+| [dermatologist/fhirformjs](https://github.com/dermatologist/fhirformjs) | MIT | Convierte un `Questionnaire` FHIR a JSON Schema para renderizarlo en web. Pieza pequeña, licencia limpia, resuelve el render | 23 | 2026-04-21 | APAC |
+| [som-shahlab/psych-audio](https://github.com/som-shahlab/psych-audio) | MIT | Análisis del **lenguaje de la psicoterapia** (Stanford SOM/Shah Lab): ASR y métricas sobre sesión real. Único repo MIT del plano que mira la sesión en sí; sin push desde 2020 | 22 | 2020-06-03 | North America |
+| [StanfordSpezi/SpeziKt](https://github.com/StanfordSpezi/SpeziKt) | MIT | Versión Kotlin/Android de Spezi. Importa para LATAM y APAC, donde Android domina | 17 | 2026-09-13 | North America |
+| [neurobooth/neurobooth-os](https://github.com/neurobooth/neurobooth-os) | BSD-3-Clause | Sincronización y adquisición multimodal para fenotipado digital en cabina (voz, ojo, motor) | 10 | 2026-11-05 | North America |
+| [BIDMCDigitalPsychiatry/LAMP-cortex](https://github.com/BIDMCDigitalPsychiatry/LAMP-cortex) | BSD-3-Clause | Pipeline de análisis de mindLAMP. **La única pieza del stack mindLAMP que se puede usar** — ver aviso | 5 | 2026-05-18 | North America |
+
+**Trece filas reales, cero filas de ejemplo.** Existencia por `git ls-remote` (13/13 vivas);
+licencia leída por bytes del `LICENSE` real, no del badge.
+
+### 🔴 Aviso 1 — la plataforma de referencia del plano es legalmente inservible
+
+**mindLAMP**, del Division of Digital Psychiatry del Beth Israel Deaconess Medical Center
+(Harvard), es *la* plataforma open source de psiquiatría digital: la que cualquier estudio
+buscaría primero. Su estado de licencia, verificado fichero a fichero hoy:
+
+| Repo mindLAMP | Licencia real (verificada por bytes) |
+|---------------|--------------------------------------|
+| [LAMP-dashboard](https://github.com/BIDMCDigitalPsychiatry/LAMP-dashboard) | **AGPL-3.0** (`LICENSE.md`, 35.438 B, "GNU AFFERO GENERAL PUBLIC LICENSE … Version 3") |
+| [LAMP-server](https://github.com/BIDMCDigitalPsychiatry/LAMP-server) | **SIN FICHERO DE LICENCIA** (probado `LICENSE`, `LICENSE.md`, `.txt`, `COPYING` en `main` y `master`) |
+| [LAMP-platform](https://github.com/BIDMCDigitalPsychiatry/LAMP-platform) | **SIN LICENCIA** (metadato `license` nulo en la API) |
+| [LAMP-cortex](https://github.com/BIDMCDigitalPsychiatry/LAMP-cortex) | BSD-3-Clause ✅ |
+
+Conclusión operativa: **el dashboard es AGPL** (copyleft de red: si se ofrece como servicio,
+hay que entregar el fuente al usuario), y **el servidor no tiene licencia en absoluto**, lo que
+por defecto significa *todos los derechos reservados* — no es "open source permisivo por estar
+en GitHub". Para un producto de cliente, el stack mindLAMP **no es un punto de partida**; sólo
+`LAMP-cortex` y `LAMP-py` (BSD-3) son reutilizables. Es el mismo error que este KB ya documentó
+en el plano del dispositivo (c10): *la cabeza del plano está en copyleft*.
+
+### 🟡 Aviso 2 — procedencia de `phoenix`, y por qué igual es la opción correcta
+
+El constructor de formularios FHIR del plano tiene dos encarnaciones:
+
+- [helsenorge/structor](https://github.com/helsenorge/structor) (91★, 35f, push 2026-06-16),
+  de **Norsk Helsenett** (servicio nacional de salud noruego): `license` = **null** en la API y
+  **ningún fichero de licencia** en `master`/`main` bajo ningún nombre probado; el README no
+  menciona licencia.
+- [StanfordBDHG/phoenix](https://github.com/StanfordBDHG/phoenix) (27★, push 2026-11-27): ships
+  un `LICENSE` **MIT** de 1.133 B cuyo encabezado dice literalmente *"Original Work Copyright (c)
+  2020 Norsk Helsenett SF / Modified Work Copyright (c) 2022 CardinalKit"*.
+
+Es decir: el original nacional está sin licenciar y el derivado de Stanford llega con MIT
+explícito. **Recomendación: usar `phoenix`**, no `structor`. Y como la ausencia de licencia hoy
+en `structor` no prueba cuál era su estado en 2020, **que legal confirme la procedencia** antes
+de empotrarlo en un entregable. No es un hallazgo de incumplimiento; es un hallazgo de que la
+cadena de licencia hay que mirarla hacia arriba, no sólo en el repo que se clona.
+
+### 🟡 Aviso 3 — `lforms` del NLM no es OSI, aunque lo parezca
+
+[LHNCBC/lforms](https://github.com/LHNCBC/lforms) (128★, 73f, push 2026-11-19) es el widget del
+*National Library of Medicine* que renderiza cuestionarios FHIR — incluido el PHQ-9 canónico — y
+la API de GitHub lo marca como `NOASSERTION`. Su `LICENSE.md` real (4.042 B) empieza con
+*"Licensing and Copyright Notice and Terms of Use / Owner Notice"*: son **términos de uso propios
+del gobierno estadounidense, no MIT ni Apache**. Usable con lectura previa; **no catalogable como
+permisivo**. Para un render permisivo limpio existe `fhirformjs` (MIT), en la tabla.
