@@ -1,12 +1,92 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-11-30 (c15) — DHIS2 no tiene módulo de RRHH, y el registro de personal de los ministerios lo sostienen 41 estrellas
+
+Medición del plano de la plantilla por capas. La forma es **inédita en quince pases**: la capa de
+motor es gigantesca y permisiva, la capa de dominio es diminuta pero viva, y la capa de
+verificación **no existe en absoluto**.
+
+| Capa / consulta | TOTAL | Cabeza (★, licencia) | Lectura |
+|-----------------|-------|----------------------|---------|
+| `employee scheduling optimization` | **163** | **14.474★** or-tools (Apache-2.0) | Capa de motor industrial; push el día del pase |
+| `nurse rostering` | **178** | 65★ roster-wizard (**MIT**) | Capa de dominio: pequeña, permisiva y **viva** (push 11-28) |
+| `nurse scheduling` | **638** | 56★ dwave (Apache-2.0) · 35★ NurseScheduler (MIT) | Sana; la cabeza MIT implementa la definición **INRC-II** |
+| `shift scheduling healthcare` | **98** | 16★ (sin licencia) | Enjambre de proyectos personales 0★, casi ninguno licenciado |
+| `iHRIS` | **108** | 41★ iHRIS (**LGPL-3.0**) | **El registro de personal de ministerios de salud, a 41 estrellas** |
+| `org:dhis2 human resource` | **0** | — | **El substrato de ~80 países NO cubre la plantilla** |
+| `health workforce` | **521** | 9★ (MIT, MCP de datos) | Mayoría colisión: *workforce* genérico, no sanitario |
+| `FHIR Practitioner PractitionerRole` | **2** | 2★ ANS Francia (MIT) | Dos repos en el mundo para una función universal |
+| `provider credentialing` | **100** | **todos a 0★** | Capa de verificación: existe la demanda, no existe el código |
+| `medical licensure` | **7** | 0★ | — |
+| `continuing professional development health` | **4** | — | **Las cuatro son colisión.** Cero genuino |
+| `task shifting health` | **4** | — | **Las cuatro son colisión.** Cero genuino |
+| `frappe hrms` | 205 | **9.135★** frappe/hrms (GPL-3.0) | El RRHH open source más grande del mundo, y es copyleft |
+
+### El dato estructural del pase: iHRIS tiene 1,46 forks por estrella
+
+**60 forks / 41★.** Por la regla de los ciclos 6-7 de esta KB —el ratio ★/forks separa *sistema
+desplegado* de *librería*— iHRIS es inequívocamente un **sistema desplegado**: nadie forkea 60
+veces una librería de 41 estrellas. Se forkea porque **cada ministerio mantiene su instancia**.
+Es el segundo caso más extremo medido en la KB, tras el plano de dispositivo (25 forks por
+estrella).
+
+Dicho de otro modo: **el registro de quién puede ejercer la medicina en decenas de países depende
+de un proyecto que, leído por estrellas, parecería abandonable.** Y está vivo: push 2026-11-16.
+
+### La capa de directorio de profesionales: tres Estados, tres perfiles FHIR, ninguna convergencia
+
+Lo publica el Estado o el organismo nacional de estándares en las tres regiones, y los tres son
+**MIT**:
+
+| Repo | Región | Licencia (bytes) | ★ | Push |
+|------|--------|------------------|---|------|
+| [ansforge/IG-fhir-repertoire-offre-ressources-sante](https://github.com/ansforge/IG-fhir-repertoire-offre-ressources-sante) | EMEA (Francia, ANS) | MIT (1.105 B) | 2 | 2026-11-26 |
+| [hl7au/au-fhir-pd](https://github.com/hl7au/au-fhir-pd) | APAC (Australia, HL7 AU) | MIT (1.062 B) | 5 | **2026-11-30** |
+| [klaritylabs-us/klarity-exhibit-18-plan-net-directory](https://github.com/klaritylabs-us/klarity-exhibit-18-plan-net-directory) | North America (Da Vinci Plan-Net) | MIT (1.069 B) | 0 | 2026-10-13 |
+
+Tres perfiles distintos para la misma pregunta (*¿quién es este profesional y qué puede hacer?*),
+y `FHIR Practitioner PractitionerRole` = **2 repos en todo el mundo**. No hay señal de
+unificación.
+
+### El dato APAC, que es volumen permisivo sin durabilidad
+
+India tiene más de **un millón** de trabajadoras sanitarias comunitarias (ASHA) y su oferta open
+source es un **enjambre de escala hackathon**: `Intelli-Asha` (MIT, 4★, creado jun-2026),
+`Saasthi` (MIT, 2★, creado ago-2026), `SanRaksha` (Apache-2.0, 4★, 3f), y una decena a 0★.
+Licencias permisivas, cero durabilidad, ninguno con forks significativos.
+
+Lo que **sí** está desplegado en esa capa es [medic/cht-core](https://github.com/medic/cht-core)
+(AGPL-3.0, 565★, **438 forks** = 0,78 f/★ → sistema desplegado, push el día del pase). Mismo
+patrón que c13 encontró con DHIS2: **lo desplegado en el Sur Global es copyleft; lo permisivo es
+pequeño.**
+
+### Trampa de licencia de este pase: el manifiesto de R, ahora en sentido inverso
+
+[andrewallenbruce/provider](https://github.com/andrewallenbruce/provider) — 32★, push 2026-11-21,
+wrapper de las APIs públicas de CMS/NPPES:
+
+- API de GitHub: **`NOASSERTION`**
+- `LICENSE`: **53 bytes** — `YEAR: 2022-2025` / `COPYRIGHT HOLDER: Andrew Allen Bruce`
+- Licencia real: **MIT**, declarada en `DESCRIPTION` (`License: MIT + file LICENSE`) con el texto
+  completo en `LICENSE.md`
+
+El pase financiero registró esta trampa ocultando un GPL-3 (coste: riesgo asumido sin saberlo).
+Aquí oculta un **MIT usable** (coste: activo descartado). **Es bidireccional**, y por tanto el
+tamaño del fichero deja de ser banda de identificación y pasa a ser **orden de leer**
+`DESCRIPTION` y `LICENSE.md`. Novena regla de la puerta de licencia.
+
+### Verificación de existencia de este pase
+
+**28 repos nuevos, 28 vivos por `git ls-remote`, 0 muertos.** Todas las licencias de las tablas
+leídas por bytes en `raw.githubusercontent` (no por metadato de la API — ver la trampa de arriba).
 
 ## 2026-11-29 (c14) — 1.572 repos de "salud mental" y la cabeza tiene 6 estrellas
 

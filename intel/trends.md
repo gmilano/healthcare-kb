@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📡 Tendencias — Healthcare
@@ -994,3 +994,106 @@ no planteen riesgo significativo. Resultado: **un hueco** para los sistemas no b
 no están prohibidos ni son alto riesgo — pero a los que sí se les aplican GDPR, MDR y derecho
 de consumo. ⚠️ No se encontró el estado de la guía de la Comisión ni de las enmiendas del
 *digital omnibus* de 2026: verificar en EUR-Lex antes de fijar una clasificación en propuesta.
+
+## Pase 2026-11-30 (c15) — la escasez de personal es el único problema sanitario con fecha, cifra y presupuesto en las cuatro regiones
+
+### 1. Es la primera tendencia de esta KB que no necesita una norma nueva para existir
+
+Los catorce planos anteriores dependían de un instrumento regulatorio: CMS-0057 con fecha de
+corte, el EHDS con 2031, el AI Act con el Anexo I movido a 2028, el Acuerdo sobre Pandemias que
+**no está en vigor**. Este plano no depende de ninguno. La escasez de personal ya está medida por
+las autoridades de las cuatro regiones, con cifra y horizonte, y **el gasto ya está ocurriendo**
+(agencias de interinidad, horas extra, reclutamiento internacional). No hay que esperar a que
+nadie legisle para que exista el comprador.
+
+Sexta vez, además, que esta KB concluye que **la pierna firme es el instrumento viejo**: el
+*WHO Global Code of Practice* (2010) y la lista de 2023 son lo que las instituciones aplican hoy;
+la lista de 2026 todavía no estaba publicada al cierre del pase.
+
+### 2. El oráculo publicable se confirma dentro de una sola industria, y eso lo vuelve ley
+
+Hasta ahora la tesis del oráculo publicable (pase financiero, c8) se apoyaba en comparaciones
+**entre** industrias, que siempre admiten la objeción de que cambian demasiadas variables. Este
+plano la prueba **dentro** de la sanidad, con el mismo comprador y la misma semana:
+
+- **Cuadrantes** → oráculo publicable (instancias INRC + función de puntuación recomputable) →
+  **16.361★ de solucionadores Apache-2.0**, los dos líderes con push el día del pase.
+- **Credencialización** → oráculo gated (boards estatales, NPDB, FSMB; 16 Länder en Alemania) →
+  **100 repos, todos a 0★**; `medical licensure` = 7 en el mundo.
+
+Presupuesto mayor en la segunda, oferta sólo en la primera. **La oferta permisiva sigue al
+oráculo, no al dinero.** Es la formulación más falsable que la KB ha conseguido de esta regla.
+
+### 3. La tendencia agéntica real del plano es una ausencia con forma, y la forma importa
+
+El substrato de cuadrantes es de los más maduros de toda la KB (OR-Tools 14.474★, Timefold
+1.887★, ambos con push el 2026-11-30) y **no hay un solo agente de cuadrante por encima de 0★**.
+Esto mata la explicación cómoda de las nueve mediciones anteriores: la capa agéntica no falta por
+inmadurez del substrato.
+
+Lo que hay son **tres colisiones de vocabulario** (ver `agents/top.md`): rosters de límites de
+tasa de LLM, empresas cuyo «personal» son agentes, y 1.131 servidores MCP de **reserva de citas**.
+La tendencia que se puede vender es por tanto muy precisa: **el LLM traduce el convenio a
+restricciones; el solver asigna el turno.** Quien proponga que el LLM asigne el turno está
+proponiendo lo que el mundo entero ha intentado en octubre y noviembre de 2026 y ha abandonado a
+0 estrellas.
+
+### 4. El déficit es RURAL, y eso cambia el producto, no sólo el discurso
+
+El dato más accionable del pase viene de HRSA (proyecciones 2023-2038, publicadas en diciembre de
+2025): para 2028 se proyecta un **24 % de déficit de enfermería registrada en áreas no
+metropolitanas frente al 5 % en áreas metropolitanas**. La asimetría es de casi cinco a uno.
+
+Un producto de optimización de cuadrantes para un hospital urbano de 800 camas resuelve el
+problema del 5 %. El del 24 % es otro problema: **centros pequeños, plantillas de una cifra,
+cobertura de guardia y desplazamiento entre sedes**, donde la restricción no es optimizar sino
+*cubrir*. Son dos productos distintos y la mayor parte del déficit está en el segundo.
+
+### 5. La migración de personal sanitario es la capa con más norma y cero software
+
+Es el contraste más nítido del pase. La norma existe, es internacional y es específica:
+el código de la OMS, la *Support and Safeguards List* (55 países en la de 2023, con criterio
+publicado: densidad de médicos/enfermería/partería por debajo de la mediana de 49 por 10.000 y
+UHC SCI por debajo de 55), el código de prácticas de Inglaterra que incorpora esa lista como *red
+list*, el objetivo del plan a 10 años del NHS de bajar el reclutamiento internacional del 34 % de
+las contrataciones a menos del 10 % para 2035.
+
+Software abierto para gestionar esa obligación: **ninguno medido**. `recruit`, `migration`,
+`residency` estaban a 0 en la KB y las consultas de GitHub no devuelven artefacto. Un empleador
+del Reino Unido tiene que demostrar que no recluta activamente en 55 países y lo hace **a mano**.
+
+### 6. La formación continua obligatoria no tiene software, y es ley en casi todos los países
+
+`continuing professional development health` → **4 resultados en el mundo, los cuatro
+colisiones**. `task shifting health` → **4, todas colisiones**. La recertificación periódica del
+clínico es requisito legal para ejercer en casi cualquier jurisdicción, y la delegación de tareas
+es la recomendación central de la OMS frente a la escasez. Las dos están vacías.
+
+Es el mismo patrón del plano conductual (c14): **la obligación existe, el acto está regulado, y
+la oferta no aparece.** Pero aquí falta la excusa de c14 (allí la ley prohibía el acto): nada
+prohíbe escribir un gestor de CPD. Simplemente nadie lo ha hecho en abierto.
+
+### 7. Refinamiento de método con consecuencia inmediata: el tamaño del fichero de licencia dejó de ser una banda
+
+La puerta de licencia de esta KB usaba el tamaño en bytes como banda de identificación. El
+manifiesto de R la rompe en los dos sentidos: el pase financiero lo vio ocultando un GPL-3; aquí
+oculta un **MIT de 32★ con push de hace nueve días**
+([andrewallenbruce/provider](https://github.com/andrewallenbruce/provider): API `NOASSERTION`,
+`LICENSE` de 53 B con sólo `YEAR:` y `COPYRIGHT HOLDER:`, licencia real declarada en
+`DESCRIPTION` y texto completo en `LICENSE.md`).
+
+**La trampa es bidireccional, y por tanto el tamaño del fichero ya no identifica: ordena leer.**
+Un `LICENSE` de ≤200 B que contenga `YEAR:` o `COPYRIGHT HOLDER:` obliga a abrir `DESCRIPTION` y
+`LICENSE.md` antes de concluir nada. Novena regla de la puerta de licencia, y la primera que
+existe para **no perder** un activo en lugar de para no asumir un riesgo.
+
+### 8. Lo que NO está pasando en este plano
+
+- **No hay convergencia hacia un estándar de directorio de profesionales.** Francia (ROR vía
+  ANS), Australia (HL7 AU) y EEUU (Da Vinci Plan-Net) publican **tres perfiles FHIR distintos**
+  para la misma pregunta, los tres MIT. `FHIR Practitioner PractitionerRole` = 2 repos en el
+  mundo. No hay señal de unificación.
+- **No hay IA generativa en la capa de cuadrante.** Lo que funciona es programación con
+  restricciones, una tecnología de los años setenta, y los dos motores líderes están más vivos
+  que nunca.
+- **DHIS2 no se está moviendo hacia RRHH.** `org:dhis2 human resource` = 0.

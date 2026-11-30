@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -921,3 +921,105 @@ la API de GitHub lo marca como `NOASSERTION`. Su `LICENSE.md` real (4.042 B) emp
 *"Licensing and Copyright Notice and Terms of Use / Owner Notice"*: son **términos de uso propios
 del gobierno estadounidense, no MIT ni Apache**. Usable con lectura previa; **no catalogable como
 permisivo**. Para un render permisivo limpio existe `fhirformjs` (MIT), en la tabla.
+
+## Pase 2026-11-30 (c15) — el substrato de la plantilla: el solucionador es industrial y el registro de personal lo sostienen 41 estrellas
+
+Capas medidas: **solucionador de cuadrantes**, **registro de plantilla (HRIS)**, **directorio de
+profesionales** y **última milla comunitaria**. Licencias leídas por bytes en
+`raw.githubusercontent`; existencia verificada con `git ls-remote` (**28/28 vivos, 0 muertos**).
+
+### Capa de solucionador — Apache-2.0, enorme y con push el día del pase
+
+Es la capa permisiva más madura de este plano y una de las más maduras de toda la KB.
+**No se construye: se adopta.**
+
+| Repo | Licencia (bytes) | ★ | Forks | Push | Qué aporta |
+|------|------------------|---|-------|------|------------|
+| [google/or-tools](https://github.com/google/or-tools) | Apache-2.0 (12.419 B) | 14.474 | 2.570 | 2026-11-30 | CP-SAT. El motor de satisfacción de restricciones de referencia; resuelve cuadrantes de enfermería como caso de libro |
+| [TimefoldAI/timefold-solver](https://github.com/TimefoldAI/timefold-solver) | Apache-2.0 (11.358 B) | 1.887 | 246 | 2026-11-30 | Solver de planificación para Java/Kotlin/Python, sucesor de OptaPlanner. Trae el **ejemplo de nurse rostering definido sobre la INRC 2010** |
+| [TimefoldAI/timefold-quickstarts](https://github.com/TimefoldAI/timefold-quickstarts) | Apache-2.0 (11.357 B) | 609 | 180 | 2026-11-30 | Plantillas ejecutables, entre ellas *employee scheduling*. Es el punto de partida real de un piloto |
+| [dwave-examples/nurse-scheduling](https://github.com/dwave-examples/nurse-scheduling) | Apache-2.0 (11.357 B) | 56 | 42 | 2026-02-27 | Formulación del problema de enfermería como QUBO. Útil como **segunda formulación de contraste** |
+| [dwave-examples/employee-scheduling](https://github.com/dwave-examples/employee-scheduling) | Apache-2.0 (11.357 B) | 34 | 28 | 2026-07-06 | Disponibilidad + demanda prevista + reglas de gestión |
+| [dvorka/shifts-solver](https://github.com/dvorka/shifts-solver) | Apache-2.0 (11.358 B) | 35 | 7 | 2018-08-30 | Turnos con preferencias de empleado. **Parado desde 2018**: citar como referencia, no como dependencia |
+
+⚠️ **Aviso de licencia específico de Timefold:** el repo es Apache-2.0 (*Community Edition*),
+pero el proyecto distribuye además una *Enterprise Edition* **que no es open source**. El
+entregable tiene que fijar la edición Community explícitamente; si no, el cliente descubre el
+límite al escalar.
+
+### Capa de dominio sanitario del cuadrante — MIT, viva y pequeña
+
+Aquí está el valor diferencial: el solver no sabe qué es un *skill mix*.
+
+| Repo | Licencia (bytes) | ★ | Push | Qué aporta |
+|------|------------------|---|------|------------|
+| [galojix/roster-wizard](https://github.com/galojix/roster-wizard) | MIT (1.068 B) | 65 | 2026-11-28 | **La mejor pieza permisiva del plano.** Django; modela mezcla de competencias (*skill mix*), peticiones del personal y reglas de turno. Vivo: push dos días antes del pase |
+| [lab-core/NurseScheduler](https://github.com/lab-core/NurseScheduler) | MIT (1.103 B) | 35 | 2026-11-14 | *Branch and price* sobre la definición de la **INRC-II**. Es el algoritmo de competición, licenciado MIT |
+| [aI-lab-glider/nurse-scheduling-frontend](https://github.com/aI-lab-glider/nurse-scheduling-frontend) | MPL-2.0 (16.725 B) | 17 | 2023-01-11 | Front de edición de cuadrantes para fundaciones médicas (Polonia). **MPL-2.0: copyleft por fichero**, aislable |
+| [j3soon/nurse-scheduling](https://github.com/j3soon/nurse-scheduling) | AGPL-3.0 (34.523 B) | 15 | 2026-11-26 | Webapp de optimización con backend sustituible. **AGPL: el alojamiento obliga a publicar fuente** — no incorporar al entregable |
+| [tuliotoffolo/nrp](https://github.com/tuliotoffolo/nrp) | GPL-3.0 | 2 | 2017-10-06 | Solver académico (Brasil). Copyleft y parado; valor como referencia bibliográfica |
+
+### Capa de registro de plantilla — y aquí el dato incómodo
+
+| Repo | Licencia (bytes) | ★ | Forks | Push | Lectura |
+|------|------------------|---|-------|------|---------|
+| [iHRIS/iHRIS](https://github.com/iHRIS/iHRIS) | LGPL-3.0 (7.652 B) | 41 | 60 | 2026-11-16 | **El registro de personal sanitario de ministerios de salud, sostenido por 41 estrellas** |
+| [UMEC/healthcare-workforce](https://github.com/UMEC/healthcare-workforce) | BSD-2-Clause (1.340 B) | 2 | 3 | 2022-12-09 | Modelado de plantilla sanitaria. Permisiva y parada |
+| [gallowayevan/health-workforce-supply-vue](https://github.com/gallowayevan/health-workforce-supply-vue) | MIT (1.070 B) | 3 | 0 | 2026-06-30 | Visualización de oferta de profesionales (Carolina del Norte). Ejemplo real de **dato de oferta publicado por un estado** |
+
+**`org:dhis2 human resource` = 0.** El substrato sanitario más desplegado del Sur Global
+—DHIS2, sistema nacional de ~80 países según el pase c13— **no cubre la plantilla**. Quien la
+cubre es iHRIS, y su ratio es **60 forks / 41★ = 1,46 forks por estrella**.
+
+Por la regla de los ciclos 6-7 de esta KB (ratio ★/forks separa *sistema desplegado* de
+*librería*), iHRIS es inequívocamente un **sistema desplegado**: nadie forkea 60 veces una
+librería de 41 estrellas, se forkea porque **cada ministerio mantiene su instancia**. Es el
+segundo caso más extremo medido en la KB, tras el del plano de dispositivo (25 forks por
+estrella). Consecuencia práctica: el registro de quién puede ejercer la medicina en decenas de
+países depende de un proyecto que, por métrica de GitHub, parecería abandonable.
+
+### Capa de directorio de profesionales — tres anclas oficiales, una por región
+
+Es el hallazgo regional del pase: la misma función (*¿quién es este profesional y qué puede
+hacer?*) tiene artefacto permisivo en tres regiones, **y las tres lo publica el Estado o el
+organismo de estándares nacional**.
+
+| Repo | Región | Licencia (bytes) | ★ | Push | Qué es |
+|------|--------|------------------|---|------|--------|
+| [ansforge/IG-fhir-repertoire-offre-ressources-sante](https://github.com/ansforge/IG-fhir-repertoire-offre-ressources-sante) | EMEA (Francia) | MIT (1.105 B) | 2 | 2026-11-26 | Guía de implementación FHIR del **Répertoire national de l'Offre et des Ressources en santé (ROR)**, publicada por la **Agence du Numérique en Santé**. Oficial y MIT |
+| [hl7au/au-fhir-pd](https://github.com/hl7au/au-fhir-pd) | APAC (Australia) | MIT (1.062 B) | 5 | **2026-11-30** | Perfiles FHIR australianos de directorio de profesionales, de HL7 Australia. **Push el día del pase** |
+| [klaritylabs-us/klarity-exhibit-18-plan-net-directory](https://github.com/klaritylabs-us/klarity-exhibit-18-plan-net-directory) | North America | MIT (1.069 B) | 0 | 2026-10-13 | Valida JSON de `PractitionerRole` de **Da Vinci Plan-Net**. Nuevo (oct-2026) y sin tracción, pero es el único validador permisivo del perfil |
+| [andrewallenbruce/provider](https://github.com/andrewallenbruce/provider) | North America | **MIT** (ver trampa de R) | 32 | 2026-11-21 | Interfaz *tidy* a las APIs públicas de CMS/NPPES. **La API lo reporta `NOASSERTION`: es MIT** |
+| [neilharvey94044/NPPES-Data-Load](https://github.com/neilharvey94044/NPPES-Data-Load) | North America | MIT (1.068 B) | 16 | 2020-05-14 | Carga el volcado completo de NPPES a base de datos. Parado, pero el formato del volcado apenas cambia |
+| [dmccallie/nppes_fhir_demo](https://github.com/dmccallie/nppes_fhir_demo) | North America | Apache-2.0 | 16 | 2018-08-20 | Expone NPPES como servicio FHIR. **Demo de 2018**: valor arquitectónico, no dependencia |
+
+`FHIR Practitioner PractitionerRole` → **2 resultados en todo el mundo**, y los dos son los dos
+primeros de esta tabla. Es una de las consultas con TOTAL más bajo que esta KB ha registrado para
+una función que **todo sistema sanitario necesita**.
+
+### Capa de última milla comunitaria — copyleft fuerte, y es la que está desplegada
+
+| Repo | Licencia (bytes) | ★ | Forks | Push | Lectura |
+|------|------------------|---|-------|------|---------|
+| [medic/cht-core](https://github.com/medic/cht-core) | AGPL-3.0 (34.520 B) | 565 | 438 | **2026-11-30** | *Community Health Toolkit*. La plataforma de trabajadores comunitarios de salud; 0,78 forks/★ = sistema desplegado. **AGPL: no incorporar al entregable** |
+| [sys6-exe/SanRaksha](https://github.com/sys6-exe/SanRaksha) | Apache-2.0 (11.357 B) | 4 | 3 | 2026-06-10 | Plataforma de salud materna para trabajadoras ASHA (India) |
+| [somuai/Saasthi](https://github.com/somuai/Saasthi) | MIT (1.072 B) | 2 | 0 | 2026-08-18 | *Offline-first* para el millón de trabajadoras ASHA de India |
+
+**El patrón ASHA, dicho sin adornos:** India tiene más de un millón de trabajadoras sanitarias
+comunitarias y su oferta open source es un **enjambre de repos de escala hackathon** —
+`Intelli-Asha` (MIT, 4★, creado jun-2026), `Saasthi` (MIT, 2★, creado ago-2026), `SanRaksha`
+(Apache-2.0, 4★), y una decena a 0★. Licencias permisivas, cero durabilidad. La plataforma que
+**sí** está desplegada en esa capa es `cht-core`, y es AGPL-3.0.
+
+### Dos ceros genuinos de este plano, dichos explícitamente
+
+No son silencio de búsqueda: son huecos medidos, y en los dos casos el acortamiento devuelve
+**colisión, no oferta**.
+
+- **`continuing professional development health` → 4 resultados en todo el mundo**, y los cuatro
+  son colisiones: un repo de *coaching* personal, un informe de tendencias sanitarias de India de
+  2016, un README de perfil y un repo de documentación. **La formación continua obligatoria del
+  clínico es ley en casi todos los países y no tiene software abierto.**
+- **`task shifting health` → 4 resultados**, todos colisión (`Shift from reactive...`, una app de
+  tareas de estudio, una nota de vacunación). La delegación de tareas es la recomendación central
+  de la OMS para la escasez de personal y **no tiene un solo artefacto**.

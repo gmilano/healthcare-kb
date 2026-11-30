@@ -1,13 +1,80 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-11-30 (c15) — 16.361 estrellas de solucionador Apache-2.0, y cero agentes de cuadrante por encima de 0★
+
+Plano nuevo: **el clínico como empleado** (oferta, licenciatura y credencialización, cuadrantes,
+reclutamiento internacional). Virgen al entrar por **ancla**: `credential` 0, `rostering` 0,
+`staffing` 0, `burnout` 0, `recruit` 0, `CPD` 0, `iHRIS` 0, `WISN` 0, `Ahpra` 0, `Timefold` 0
+sobre 7.711 líneas.
+
+Mediciones de hoy, con su consulta literal:
+
+| Consulta | TOTAL mundial | Cabeza | Lectura |
+|----------|---------------|--------|---------|
+| `nurse rostering LLM agent` | **0** | — | — |
+| `workforce planning agent LLM healthcare` | **0** | — | — |
+| `nurse rostering LLM` | **2** | `asaiyume/nurse-rostering` 0★ | Trabajo de curso, sin licencia |
+| `health workforce LLM` | **1** | `OperationsAI` 2★ | Analítica, sin licencia |
+| `credentialing agent LLM` | **1** | — | — |
+| `provider credentialing` | 100 | **todos a 0★** | La función admin más caraa del sector, sin un solo repo con tracción |
+| `medical licensure` | **7** | 0★ | TOTAL más bajo registrado para una función universal |
+| `rostering LLM` | 66 | `0xNyk/llmquota` MIT **55★** | **Colisión:** roster de límites de tasa de LLMs |
+| `staff scheduling LLM` | 22 | `Nano-Collective/roster` MIT 8★ | **Colisión:** el «personal» son agentes IA |
+| `staff scheduling MCP` | 9 | `mcp-altegio` MIT 0★ | **Colisión:** reserva de citas |
+| `scheduling MCP server` | **1.131** | — | **Colisión:** calendario de paciente, saturado |
+| `or-tools` + `timefold-solver` | — | **14.474★ + 1.887★** | Apache-2.0, **los dos con push el día del pase** |
+
+**El cero no sobrevive al acortamiento, y hay que decirlo así.** `nurse rostering LLM agent` = 0
+sube a 66 al quedarse en `rostering LLM`, así que la afirmación defendible **no** es «no existe
+el agente de cuadrante en el mundo», sino: **no existe ninguno por encima de 0★, y al ensanchar
+la consulta no aparece oferta, aparecen tres colisiones distintas.**
+
+### La regla del plano: CALENDARIO no es CUADRANTE
+
+Comparten la palabra *scheduling* y no comparten nada más.
+
+- **Calendario** = cita de paciente. 1.131 servidores MCP. Saturado.
+- **Cuadrante** = turno de plantilla, convenio, mezcla de competencias. **0 agentes.**
+
+Cualquier recuento de terceros sobre «agentes de scheduling sanitario» mezcla las dos y es
+inservible por construcción. Es la segunda vez que `agent` rompe un recuento en esta KB (c13 lo
+registró con tres sentidos en epidemiología); aquí los tres sentidos son **nuevos**.
+
+### Los cinco intentos genuinos, y lo que tienen en común
+
+`asaiyume/nurse-rostering` (CS4263), `Krishna549-m/Nurse-Rostering-Challenge-Using-LLMs-`,
+`d811304-cell/ai-rostering-llm-assist`, `Ethan-Vector/Shift-Scheduling-Agent`,
+`X-mo7/kaili-scheduling`: **todos 0★, todos sin licencia, todos de octubre-noviembre de 2026.**
+El intento se está haciendo ahora mismo, en su mayoría por estudiantes, y nada ha sobrevivido.
+Si va a aparecer oferta en esta capa, aparecerá en los próximos meses; hoy no hay nada que
+adoptar y el espacio está libre.
+
+### Lo único agéntico y licenciado que existe en el plano
+
+| Repo | Licencia (bytes) | ★ | Push |
+|------|------------------|---|------|
+| [cyanheads/npi-providers-mcp-server](https://github.com/cyanheads/npi-providers-mcp-server) | Apache-2.0 (11.317 B) | 1 | 2026-11-25 |
+| [ajhcs/healthcare-data-mcp](https://github.com/ajhcs/healthcare-data-mcp) | MIT (1.063 B) | 9 | 2026-09-29 |
+| [SUYASH-a17/Sugam-AI-Agent-for-Licensing-Credentialing-Automation](https://github.com/SUYASH-a17/Sugam-AI-Agent-for-Licensing-Credentialing-Automation) | MIT (1.078 B) | 0 | 2025-10-12 |
+| [sharikalog7/Clinical-Burnout-Prevention-Agent](https://github.com/sharikalog7/Clinical-Burnout-Prevention-Agent) | MIT (1.075 B) | 0 | 2026-03-01 |
+| [Dineshkumar2006471/Intelli-Asha](https://github.com/Dineshkumar2006471/Intelli-Asha) | MIT (1.068 B) | 4 | 2026-08-08 |
+
+Cinco repos, cuatro de ellos con 0-4 estrellas. **Es el inventario completo.**
+
+### Décima medición del contador de agentes verticales, y la que cierra el debate
+
+Substrato permisivo amplio + capa agéntica vacía, por décima vez. Lo nuevo: aquí el substrato no
+es sólo amplio, es **industrial y está más vivo que nunca**. Queda descartada la hipótesis de que
+la capa agéntica falte por inmadurez del substrato.
 
 ## 2026-11-29 (c14) — 9 agentes de salud mental en el mundo, 1 con licencia, y la ley prohibiendo el acto
 

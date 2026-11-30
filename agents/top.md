@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -853,3 +853,120 @@ por `search/repositories`.
 Igual que `jihyechoi77/malade` en el pase c11, el artefacto académico de referencia llega
 sin licencia. Es el patrón más repetido de los catorce pases: *la novedad publica el paper,
 no el permiso.*
+
+## Pase 2026-11-30 (c15) — el plano de la plantilla: el solucionador es Apache-2.0 e industrial, y el agente de cuadrante no existe
+
+Plano nuevo: **el clínico como empleado** (oferta y escasez, licenciatura y credencialización,
+cuadrantes y turnos, reclutamiento internacional). Virgen al entrar, verificado por **ancla** y
+no por palabra de tema, sobre 7.711 líneas: `credential` 0, `rostering` 0, `shift` 0, `staffing`
+0, `burnout` 0, `recruit` 0, `residency` 0, `CPD` 0, `scope of practice` 0, `iHRIS` 0, `HRH` 0,
+`WISN` 0, `Ahpra` 0, `ECFMG` 0, `NPPES` 0, `Timefold` 0, `OptaPlanner` 0.
+
+> **Por qué este plano y no el ciclo de ingresos.** El censo por palabras de tema decía que
+> facturación estaba virgen (`billing` 0, `payer` 0, `reimburs` 0, `DRG` 0, `medical coding` 0).
+> **Las anclas decían lo contrario:** `CMS-0057` 18, `Da Vinci` 17, `X12` 21, `CPT` 41. El plano
+> está trabajado y además cerrado por licenciamiento de CPT. Es la segunda confirmación en la
+> KB de la regla del pase financiero: **comprobar los nombres de ancla, no las palabras del tema.**
+> Lo mismo descartó el scribe ambiental de este plano: `scribe` 55, `ambient` 35, `Whisper` 9.
+
+### La distinción de eje que hace válido este pase
+
+Los catorce planos anteriores tienen por sujeto al **paciente** (diagnóstico, medicamento,
+dispositivo, población, conductual) o al **dinero** (ciclo de ingresos). Este tiene por sujeto al
+**trabajador**, y no es el mismo plano con otro nombre: aquí no hay PHI, el obligado es RRHH y no
+el clínico, y la norma que aplica es laboral y de reconocimiento profesional, no sanitaria.
+**Exclusión explícita:** la carga documental del clínico (scribe ambiental) ya está tomada y no
+se vuelve a medir aquí.
+
+### El hallazgo central: el oráculo publicable, probado DENTRO de una industria y en la misma semana
+
+El pase financiero (c8) propuso que la oferta permisiva sigue un **oráculo publicable**, no el
+formato de fichero. Este plano es la prueba más limpia que la KB ha podido montar, porque las dos
+mitades comparten industria, comprador (el departamento de RRHH de un hospital) y semana de
+medición, y **sólo** se diferencian en si la cosa que decide si el resultado es correcto puede
+publicarse:
+
+| Mitad del plano | ¿Se puede publicar el oráculo? | Oferta permisiva medida |
+|-----------------|-------------------------------|-------------------------|
+| **Cuadrante / turnos** | **Sí.** Las instancias de la *International Nurse Rostering Competition* (INRC 2010 / INRC-II) y una función de puntuación que cualquiera recomputa | **Industrial.** `or-tools` Apache-2.0 **14.474★** (push 2026-11-30) · `timefold-solver` Apache-2.0 **1.887★** (push 2026-11-30) · `timefold-quickstarts` Apache-2.0 609★ · `roster-wizard` MIT 65★ (push 2026-11-28) |
+| **Credencialización / licenciatura** | **No.** La verificación en fuente primaria consulta registros cerrados (boards estatales, NPDB, FSMB) y en Alemania **un oráculo distinto por cada Land** | **Inexistente.** `provider credentialing` → **100 resultados y los diez primeros a 0★** · `medical licensure` → **7 en todo el mundo** |
+
+El comprador es el mismo y el presupuesto de credencialización es mayor que el de cuadrantes.
+La oferta va donde está el oráculo, no donde está el dinero.
+**Pregunta que dimensiona el engagement:** *¿puede irse a un repo público la cosa que decide si
+esto está bien?* Si sí, se adopta. Si no, se construye contra el libro del cliente.
+
+### Agentes y herramientas agénticas del plano — verificados uno por uno
+
+Licencias **leídas por bytes** en `raw.githubusercontent`, existencia por `git ls-remote`.
+Son pocos y pequeños: **es el hallazgo, no una carencia de la búsqueda.**
+
+| Repo | Licencia | Qué es de verdad | ★ | Push |
+|------|----------|------------------|---|------|
+| [cyanheads/npi-providers-mcp-server](https://github.com/cyanheads/npi-providers-mcp-server) | Apache-2.0 (11.317 B) | Servidor MCP sobre el registro NPPES/NPI y códigos de especialidad NUCC. **Lo único agéntico y licenciado del plano** | 1 | 2026-11-25 |
+| [ajhcs/healthcare-data-mcp](https://github.com/ajhcs/healthcare-data-mcp) | MIT (1.063 B) | 18 servidores MCP locales de inteligencia de mercado sanitario (centros, propiedad, calidad) | 9 | 2026-09-29 |
+| [SUYASH-a17/Sugam-AI-Agent-for-Licensing-Credentialing-Automation](https://github.com/SUYASH-a17/Sugam-AI-Agent-for-Licensing-Credentialing-Automation) | MIT (1.078 B) | Agente que lee el CV del profesional y rellena formularios de licenciatura. **Es la respuesta del mundo entero a la credencialización agéntica: 0★** | 0 | 2025-10-12 |
+| [sharikalog7/Clinical-Burnout-Prevention-Agent](https://github.com/sharikalog7/Clinical-Burnout-Prevention-Agent) | MIT (1.075 B) | Multi-agente que vigila carga de trabajo y predice burnout. Licenciado y permisivo, pero sin tracción | 0 | 2026-03-01 |
+| [Dineshkumar2006471/Intelli-Asha](https://github.com/Dineshkumar2006471/Intelli-Asha) | MIT (1.068 B) | Copiloto multi-agente para la última milla sanitaria india (trabajadoras ASHA) | 4 | 2026-08-08 |
+
+### «Agente» + «cuadrante» devuelve TRES colisiones distintas, y ninguna es el plano
+
+El pase de población (c13) registró `agent` como el término más sobrecargado de la KB, con tres
+sentidos en epidemiología. Aquí vuelve a romper, **con tres sentidos nuevos**:
+
+| Consulta | TOTAL | Cabeza | Qué es realmente la cabeza |
+|----------|-------|--------|----------------------------|
+| `nurse rostering LLM agent` | **0** | — | — |
+| `rostering LLM` | 66 | `0xNyk/llmquota` MIT **55★** | **Un roster de límites de tasa de LLMs.** `roster` = lista, no cuadrante |
+| `staff scheduling LLM` | 22 | `Nano-Collective/roster` MIT 8★ | **Una organización cuyo «personal» son agentes IA.** `staff` = los agentes |
+| `staff scheduling MCP` | 9 | `moro3k/mcp-altegio` MIT 0★ | **Reserva de citas** (Altegio, Square Appointments) |
+| `scheduling MCP server` | 1.131 | — | Calendario y reserva de citas, saturado |
+| `nurse rostering LLM` | 2 | `asaiyume/nurse-rostering` 0★ | Trabajo de curso (CS4263), sin licencia |
+| `health workforce LLM` | 1 | `Arushi.../OperationsAI` 2★ | Analítica de plantilla, sin licencia |
+
+**El cero NO sobrevive al acortamiento**, y por eso la afirmación honesta no es «no hay agentes
+de cuadrante en el mundo» sino ésta: **no hay ninguno por encima de 0★, y lo que aparece al
+ensanchar la consulta son tres colisiones de vocabulario, no oferta.** Los intentos genuinos
+—`asaiyume/nurse-rostering`, `Krishna549-m/Nurse-Rostering-Challenge-Using-LLMs-`,
+`d811304-cell/ai-rostering-llm-assist`, `Ethan-Vector/Shift-Scheduling-Agent`,
+`X-mo7/kaili-scheduling`— son **todos 0★, todos sin licencia y todos de octubre-noviembre de
+2026**: el intento se está haciendo ahora mismo, por estudiantes, y nada ha sobrevivido.
+
+> **REGLA DEL PLANO:** distinguir **CALENDARIO** (paciente, cita, 1.131 servidores MCP) de
+> **CUADRANTE** (plantilla, turno, convenio, 0 agentes). Comparten la palabra *scheduling* y no
+> comparten nada más. Cualquier recuento de terceros sobre «agentes de scheduling sanitario» es
+> inservible por construcción.
+
+### ⚠️ La trampa de licencia de este pase: el manifiesto de R es BIDIRECCIONAL
+
+El pase financiero registró la séptima forma del defecto de licencia: licencia declarada en el
+manifiesto del lenguaje (`DESCRIPTION` de R), de modo que la API **y** una sonda de ficheros
+`LICENSE` devuelven un falso «sin licencia» para un repo GPL-3. **Aquí la misma trampa funciona
+en sentido contrario y es más cara:**
+
+[andrewallenbruce/provider](https://github.com/andrewallenbruce/provider) — 32★, 3 forks, push
+2026-11-21, interfaz *tidy* a las APIs públicas de proveedores sanitarios de CMS/NPPES:
+
+- La API de GitHub reporta **`NOASSERTION`**.
+- Su `LICENSE` existe y son **53 bytes**: `YEAR: 2022-2025` / `COPYRIGHT HOLDER: Andrew Allen Bruce`.
+- Su licencia **real es MIT**: `DESCRIPTION` dice `License: MIT + file LICENSE`, y el texto
+  completo está en `LICENSE.md` (1 KB, cabecera `# MIT License`).
+
+Las dos sondas automáticas fallan, y aquí el falso negativo **descarta un activo usable**: un
+wrapper MIT de 32★ con push de hace nueve días sobre el registro nacional de profesionales de
+EEUU. La trampa registrada ocultaba copyleft (coste: riesgo); esta oculta permisivo (coste:
+oportunidad perdida).
+
+> **REGLA NUEVA, 9ª de la puerta de licencia:** en un repo de R, un `LICENSE` de ≤200 B que
+> contiene `YEAR:` o `COPYRIGHT HOLDER:` **no es una licencia, es el relleno de una plantilla**.
+> Obliga a leer `License:` en `DESCRIPTION` **y** `LICENSE.md`. El tamaño del fichero deja de ser
+> una banda de identificación y pasa a ser **una orden de leer otros dos ficheros**.
+
+### El contador de agentes verticales — décima medición consecutiva, y sigue clavado
+
+Décima vez que un plano sanitario se mide y da el mismo resultado: **substrato permisivo amplio,
+capa agéntica vacía**. Lo nuevo de este pase es que aquí el substrato no es sólo amplio, es
+**industrial** (16.361★ combinados entre OR-Tools y Timefold, los dos con push el día del pase) y
+aun así no hay agente. Descarta definitivamente la hipótesis de que la capa agéntica falte por
+inmadurez del substrato: el substrato de cuadrantes es de los más maduros que esta KB ha medido
+en cualquier industria.

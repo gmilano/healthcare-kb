@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -1491,3 +1491,151 @@ Añadir al CI del entregable, porque son trampas ya verificadas y no hipótesis:
 | `CAS-SIAT-XinHai/CPsyCoun` | 🟠 **revisar** | CC-BY-4.0: licencia de obra, no de software; sin concesión de patentes |
 | `LHNCBC/lforms` | 🟠 **revisar** | términos de uso propios del NLM (4.042 B), **no OSI** |
 | `Emo-gml/PsyLLM` | 🔴 **bloquear** | sin licencia, aunque sea el trabajo más reciente del plano |
+
+## Pase 2026-11-30 (c15) — patrones del plano de la plantilla (P41–P45)
+
+### P41 — Cuadrante clínico: el LLM traduce el convenio, el solver asigna el turno
+
+**El patrón central del plano, y la frontera es una regla, no una preferencia.** El LLM **nunca**
+asigna un turno. Asignar es una decisión con oráculo publicable y hay un motor Apache-2.0 de
+14.474★ que la hace de forma óptima y reproducible; un LLM la hace plausible y no verificable.
+
+**Piezas, todas verificadas en este pase:**
+
+| Rol | Repo | Licencia |
+|-----|------|----------|
+| Motor de restricciones | [TimefoldAI/timefold-solver](https://github.com/TimefoldAI/timefold-solver) (1.887★) o [google/or-tools](https://github.com/google/or-tools) (14.474★) | Apache-2.0 |
+| Arranque ejecutable | [TimefoldAI/timefold-quickstarts](https://github.com/TimefoldAI/timefold-quickstarts) — quickstart *employee scheduling* | Apache-2.0 |
+| Modelo de dominio sanitario | [galojix/roster-wizard](https://github.com/galojix/roster-wizard) — *skill mix*, peticiones de personal, reglas de turno | MIT |
+| Algoritmo de competición de contraste | [lab-core/NurseScheduler](https://github.com/lab-core/NurseScheduler) — *branch and price* sobre INRC-II | MIT |
+| Fixture de regresión | Instancias **INRC 2010 / INRC-II** (el ejemplo de nurse rostering de Timefold está definido sobre la INRC 2010) | Dataset público |
+
+**Cableado:**
+
+1. **El LLM lee el convenio colectivo del cliente** (y la norma de dotación aplicable) y produce
+   un **borrador de restricciones** en el DSL del solver: duras (descanso mínimo entre turnos,
+   titulación requerida por puesto, máximo de noches consecutivas) y blandas (preferencias,
+   equidad de fines de semana, continuidad de equipo).
+2. **Una persona revisa y firma ese borrador.** Es el único artefacto que el LLM produce y es
+   texto auditable, no una asignación.
+3. **El solver asigna.** Salida reproducible, con el *score* desglosado por restricción.
+4. **La puerta de regresión corre contra la instancia INRC pública** en cada cambio: si el *score*
+   empeora en el fixture público, el cambio no entra.
+
+**Por qué esto gana la venta:** el cliente puede verificar la implementación **contra una
+instancia pública antes de entregar sus datos de plantilla**. Se dice literalmente: *«nuestro
+solver reproduce el mejor resultado conocido de la instancia INRC; ahora pongamos tu convenio
+encima»*. Ningún producto cerrado de cuadrantes puede ofrecer esa prueba.
+
+⚠️ **Aviso de edición:** Timefold distribuye una *Enterprise Edition* **que no es open source**.
+Fijar la *Community Edition* (Apache-2.0) en el entregable y decirlo en la propuesta, o el cliente
+descubre el límite al escalar.
+
+### P42 — Los dos productos del déficit: optimizar no es cubrir
+
+**El error de encuadre más probable de este plano.** HRSA proyecta para 2028 un **24 %** de
+déficit de enfermería en áreas no metropolitanas frente a un **5 %** en metropolitanas, y la OPS
+describe para LATAM la misma forma (Perú: **85 %** del personal en zonas urbanas). El déficit
+está mayoritariamente **fuera** de la ciudad.
+
+| | Producto A — optimizar | Producto B — cubrir |
+|---|---|---|
+| Cliente | Hospital urbano, cientos de camas | Red de centros pequeños, plantillas de una cifra |
+| Problema | Muchas soluciones válidas; elegir la mejor | **Puede no existir solución válida** |
+| Objetivo | Minimizar coste e inequidad | Garantizar cobertura de guardia; minimizar huecos |
+| Restricciones dominantes | Convenio, equidad, preferencias | Desplazamiento entre sedes, guardia localizada, **pluriempleo** |
+| Salida útil | El cuadrante óptimo | **El hueco mínimo y qué haría falta para cerrarlo** |
+
+En el producto B el entregable más valioso no es el cuadrante: es la **frase de infactibilidad**
+—*«con esta plantilla no hay cuadrante legal; faltan 1,4 FTE de enfermería con esta titulación en
+estos tres fines de semana»*—. Eso es el documento con el que un gerente pide presupuesto, y los
+dos solucionadores lo producen de forma nativa (análisis de infactibilidad / restricciones
+insatisfechas).
+
+**Reutilización entre regiones, única de este pase:** el producto B sirve igual para
+**North America rural** y para **LATAM**. Es el único artefacto del pase que cruza dos regiones
+sin rehacerse — pero el modelo de **pluriempleo** (el mismo profesional en varios empleadores, que
+la OPS nombra explícitamente) es obligatorio en LATAM y opcional en EEUU. Un cuadrante que no lo
+modela produce turnos imposibles.
+
+### P43 — Registro de plantilla sin forkear iHRIS (y el puente que falta a DHIS2)
+
+**El hueco (h) de este pase, convertido en recipe.** `org:dhis2 human resource` = **0**: el
+substrato nacional de ~80 países no cubre la plantilla. La cubre
+[iHRIS/iHRIS](https://github.com/iHRIS/iHRIS) (**LGPL-3.0**, 41★, **60 forks** = sistema
+desplegado, push 2026-11-16).
+
+**La licencia manda la arquitectura, y aquí es favorable:** LGPL-3.0 permite **enlazar sin
+contagiar**. Por tanto:
+
+1. **No forkear el núcleo de iHRIS.** Cada fork es una instancia ministerial divergente — eso es
+   exactamente lo que explican sus 60 forks, y sumar el 61.º es heredar el mantenimiento.
+2. **Servicio al lado**, que lee la API de iHRIS y responde preguntas de planificación:
+   *«¿qué centros caen por debajo del umbral de densidad si se jubila todo el mayor de 60?»*.
+   Al no distribuir código derivado, la LGPL no obliga a publicar el servicio.
+3. **El puente a DHIS2 que nadie ha construido.** DHIS2 es **BSD-3** e iHRIS **LGPL-3.0**: las dos
+   conviven sin problema en un despliegue. Mapear plantilla (iHRIS) contra actividad y cobertura
+   (DHIS2) da la pregunta que un ministerio no puede responder hoy: *¿la escasez de este distrito
+   es de personal o de productividad?*
+4. **Anclar la necesidad en el método de la OMS, no en una heurística propia:** **WISN**
+   (*Workload Indicators of Staffing Need*) es el método oficial para derivar plantilla necesaria
+   a partir de carga de trabajo, y es exactamente lo que el puente iHRIS↔DHIS2 alimenta. Nota
+   honesta de este pase: la herramienta WISN de la OMS **no es open source** (requiere registro) y
+   una recomendación publicada de sus usuarios pedía justamente abrirla e importar de otros
+   sistemas. El método es citable; el software, no adoptable.
+
+### P44 — Directorio de profesionales: tres anclas oficiales, una por región
+
+La función (*¿quién es este profesional y qué puede hacer?*) tiene artefacto **MIT publicado por
+el Estado o el organismo nacional de estándares** en tres regiones, y `FHIR Practitioner
+PractitionerRole` = **2 repos en el mundo**. No hay convergencia: son tres perfiles distintos, así
+que **no construir un modelo único y portarlo** — anclar por región.
+
+| Región | Ancla | Licencia | Argumento al cliente |
+|--------|-------|----------|----------------------|
+| EMEA (Francia) | [ansforge/IG-fhir-repertoire-offre-ressources-sante](https://github.com/ansforge/IG-fhir-repertoire-offre-ressources-sante) — guía FHIR del ROR, de la Agence du Numérique en Santé | MIT (1.105 B) | *«Anclado en la spec del Estado, no en nuestra interpretación»* (mismo patrón que P3 con gematik) |
+| APAC (Australia) | [hl7au/au-fhir-pd](https://github.com/hl7au/au-fhir-pd) — HL7 Australia, **push 2026-11-30** | MIT (1.062 B) | Perfil nacional vigente y activo |
+| North America | [andrewallenbruce/provider](https://github.com/andrewallenbruce/provider) (NPPES/CMS) + [cyanheads/npi-providers-mcp-server](https://github.com/cyanheads/npi-providers-mcp-server) (**ya es servidor MCP**) + [klaritylabs-us/klarity-exhibit-18-plan-net-directory](https://github.com/klaritylabs-us/klarity-exhibit-18-plan-net-directory) (valida `PractitionerRole` de Da Vinci Plan-Net) | MIT / Apache-2.0 / MIT | NPI y especialidades NUCC ya resueltos; coste de arranque mínimo |
+
+⚠️ **No prometer credencialización sobre esto.** Un directorio dice *quién está registrado*; la
+credencialización **verifica en fuente primaria** contra registros cerrados. Son dos cosas y el
+cliente las confunde — separarlas explícitamente en la propuesta es lo que evita un compromiso
+imposible de cumplir.
+
+### P45 — Puerta de licencia, 9ª regla: el manifiesto del lenguaje es BIDIRECCIONAL
+
+Extensión del script `licence-gate.sh` de P8 y del P18 (*puerta consciente del lenguaje*). El pase
+financiero registró el manifiesto de R ocultando un **GPL-3** como falso «sin licencia». Este pase
+lo encuentra ocultando un **MIT usable**, y por tanto la regla cambia de forma:
+
+```bash
+# Regla 9 — el manifiesto del lenguaje. El TAMAÑO DEL FICHERO YA NO IDENTIFICA: ORDENA LEER.
+# Caso canónico medido en c15: andrewallenbruce/provider
+#   API de GitHub ....... NOASSERTION        (falso)
+#   LICENSE ............. 53 B, "YEAR:" + "COPYRIGHT HOLDER:"   (no es una licencia)
+#   DESCRIPTION ......... "License: MIT + file LICENSE"         <-- la verdad
+#   LICENSE.md .......... texto MIT completo, 1 KB              <-- y su texto
+check_manifest_licence() {
+  slug="$1"; branch="${2:-main}"
+  lic=$(curl -sf "https://raw.githubusercontent.com/$slug/$branch/LICENSE") || lic=""
+  sz=${#lic}
+  # Un LICENSE corto con relleno de plantilla NO es una licencia: es una orden de leer.
+  if [ "$sz" -le 200 ] && printf '%s' "$lic" | grep -qE '^(YEAR|COPYRIGHT HOLDER):'; then
+    echo "[regla 9] $slug: LICENSE de ${sz}B es relleno de plantilla -> leer manifiesto"
+    curl -sf "https://raw.githubusercontent.com/$slug/$branch/DESCRIPTION" | grep -i '^License:'
+    curl -sf "https://raw.githubusercontent.com/$slug/$branch/LICENSE.md" | head -3
+    return 0
+  fi
+  return 1
+}
+# Manifiestos por lenguaje donde la licencia puede vivir fuera de LICENSE:
+#   R -> DESCRIPTION | Python -> pyproject.toml/setup.cfg | Node -> package.json
+#   Rust -> Cargo.toml | Java -> pom.xml | .NET -> *.csproj
+```
+
+**Lo que cambia en el método, y es lo más reutilizable del pase:** las ocho reglas anteriores de la
+puerta existían para **no asumir un riesgo** (no incorporar copyleft sin saberlo). Ésta es la
+primera que existe para **no perder un activo**. Un falso «sin licencia» tira a la basura, en este
+caso, un wrapper **MIT de 32★ con push de hace nueve días** sobre el registro nacional de
+profesionales de EEUU. Coste del defecto: oportunidad, no riesgo — y por eso ninguna sonda
+orientada a riesgo lo habría detectado nunca.

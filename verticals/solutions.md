@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -466,3 +466,72 @@ y `LAMP-py` (BSD-3) son reutilizables, y son la capa de análisis, no la platafo
 **Producto propietario de cliente → Medplum (Apache-2.0) + Spezi (MIT).**
 **Despliegue en la infraestructura del cliente, sin empotrar → OpenEMR (GPL-3.0) u OpenMRS (MPL-2.0).**
 **Programa público o comunitario, LATAM/África → CommCare (BSD-3) sobre DHIS2 (BSD-3).**
+
+## Pase 2026-11-30 (c15) — verticales de plantilla: una vertical real en LGPL, el gigante en GPL, y un hueco que DHIS2 no tapa
+
+El patrón «Odoo» —plataforma personalizable con IA encima— **sí tiene equivalente en este plano**,
+a diferencia de lo que ocurrió en el pase c5 con el expediente clínico. Pero las tres verticales
+reales son copyleft, en tres grados distintos, y el grado decide la arquitectura.
+
+### Las tres verticales reales
+
+| Plataforma | Licencia (bytes) | ★ | Forks | Push | Qué cubre | Grado de copyleft y qué implica |
+|------------|------------------|---|-------|------|-----------|--------------------------------|
+| [iHRIS/iHRIS](https://github.com/iHRIS/iHRIS) | LGPL-3.0 (7.652 B) | 41 | 60 | 2026-11-16 | Registro de personal sanitario: titulación, certificación y **licenciatura** (*Qualify*), despliegue y rotación (*Manage*), proyección de necesidades (*Plan*) | **LGPL: se puede ENLAZAR sin contagiar.** Es la licencia más favorable posible para esta forma: construir al lado y hablar por su API, nunca forkear el núcleo |
+| [frappe/hrms](https://github.com/frappe/hrms) | GPL-3.0 | 9.135 | — | 2026-11-29 | RRHH y nóminas completo sobre Frappe/ERPNext: altas, ausencias, turnos, nómina | **GPL-3.0: no incorporar al entregable.** Se despliega como sistema del cliente y se integra por API/webhook |
+| [medic/cht-core](https://github.com/medic/cht-core) | AGPL-3.0 (34.520 B) | 565 | 438 | 2026-11-30 | *Community Health Toolkit*: la plantilla comunitaria (CHW) — supervisión, tareas, formación en campo | **AGPL-3.0: alojarlo obliga a publicar fuente.** Despliegue del cliente, integración por frontera HTTP |
+
+Y el genérico que sostiene a `frappe/hrms`:
+[frappe/erpnext](https://github.com/frappe/erpnext) (GPL-3.0, **41.744★**, push 2026-11-30).
+Es el único punto de esta KB donde el patrón «ERP genérico personalizado para sanidad» es real y
+está vivo — pero **la licencia es GPL-3.0, no la Apache de Odoo Community**, así que el
+argumento comercial no se traslada tal cual desde otras industrias.
+
+### El hueco que hay que nombrar en cualquier propuesta del Sur Global
+
+**`org:dhis2 human resource` = 0.** DHIS2 es el sistema nacional de salud de ~80 países
+(verificado en c13, 17 repos todos BSD-3) y **no tiene módulo de recursos humanos**. La plantilla
+la lleva iHRIS, que es un proyecto distinto, con otra licencia (LGPL frente a BSD-3) y **41
+estrellas**.
+
+Consecuencia directa para una propuesta: en un ministerio que ya corre DHIS2, el registro de
+personal **no está integrado y no lo va a estar por actualización del substrato**. Ese puente
+—iHRIS ↔ DHIS2— es trabajo de integración real, con dos licencias compatibles entre sí
+(LGPL-3.0 y BSD-3 conviven sin problema en un despliegue), y es la pieza que nadie ha construido.
+
+### Lo que NO es una vertical de este plano, por mucho que lo parezca
+
+- **Los solucionadores.** OR-Tools y Timefold son **motores**, no verticales: no saben qué es una
+  enfermera, un *skill mix* ni un convenio. Venderlos como «plataforma de cuadrantes» es el error
+  de encuadre de este plano.
+- **Los 1.131 servidores MCP de `scheduling`.** Son reserva de **citas de paciente**. No tocan el
+  cuadrante de plantilla. Ver la regla CALENDARIO vs CUADRANTE en `agents/top.md`.
+- **La credencialización.** No hay vertical porque no hay oráculo publicable (ver abajo).
+
+### ⚠️ La advertencia que decide la propuesta en este plano: la verificación no se compra abierta
+
+En el plano del medicamento (c11) esta KB concluyó que **la base de conocimiento no se compra
+abierta**. Aquí el equivalente es más duro, porque no es contenido con licencia cara: es
+**acceso gated a un registro de autoridad**.
+
+Credencializar significa verificar en **fuente primaria** contra registros que no se publican:
+boards estatales de EEUU, NPDB, FSMB. En Alemania el reconocimiento de títulos extracomunitarios
+es competencia de **cada Land**, es decir **16 oráculos distintos** para la misma pregunta — y
+varias fuentes señalan el reconocimiento, no el visado, como el verdadero cuello de botella.
+
+Por eso `provider credentialing` da 100 resultados **todos a 0★** y `medical licensure` da **7 en
+todo el mundo**. No es un hueco de mercado que Globant pueda llenar con open source: es un
+**imposible de licenciamiento de datos**, igual que el conjunto de códigos CPT en el ciclo de
+ingresos. Lo que **sí** es vendible es la capa de orquestación encima del acceso que el cliente ya
+paga: seguimiento de expedientes, caducidades, recertificaciones y evidencia de auditoría.
+
+### Cómo poner IA encima de estas tres, concreto
+
+1. **Sobre iHRIS (LGPL):** servicio al lado que lee su API y responde preguntas de planificación
+   («¿qué centros caen por debajo del umbral de densidad si se jubilan los mayores de 60?»).
+   La LGPL permite enlazar; no hay que publicar el servicio.
+2. **Sobre frappe/hrms (GPL):** el cliente despliega HRMS; el agente vive fuera y entra por API
+   REST. Caso de uso con retorno inmediato: traducir el convenio colectivo a las reglas de turno
+   que HRMS ya sabe aplicar.
+3. **Sobre cht-core (AGPL):** nunca dentro. Frontera HTTP, el agente en proceso separado, igual
+   que el patrón P13 del pase de imagen.

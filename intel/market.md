@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -327,6 +327,33 @@ Oportunidades, en orden de menor a mayor riesgo regulatorio:
 nada que se *presente* como atención profesional de salud mental. En Nevada la afirmación por
 sí sola es la infracción.
 
+
+#### c15 · Plantilla clínica — el déficit es rural, y eso define dos productos distintos
+
+- **Vender cobertura, no optimización.** HRSA (proyecciones de enfermería 2023-2038, publicadas en
+  **diciembre de 2025**) proyecta para **2028** un déficit de **267.330** enfermeras registradas a
+  tiempo completo, y sobre todo una asimetría de casi cinco a uno: **24 % de déficit en áreas no
+  metropolitanas frente a 5 % en metropolitanas**. Para RN el hueco nacional pasa del 8 % en 2028
+  al 3 % en 2038; el de enfermería práctica licenciada (LPN) **empeora hasta ~30 % en 2038**.
+  → El hospital urbano de 800 camas es el problema del 5 %. La mayor parte del déficit está en
+  **centros pequeños con plantillas de una cifra**, donde la restricción no es optimizar sino
+  *cubrir* la guardia. Son dos propuestas distintas; proponer la urbana para un sistema rural es
+  el error de encuadre más probable de este plano.
+- **Adoptar el solver, construir el convenio.** `or-tools` (Apache-2.0, 14.474★) y
+  `timefold-solver` (Apache-2.0, 1.887★) tienen push el día de este pase y traen el cuadrante de
+  enfermería como caso de ejemplo definido sobre la **INRC 2010**. El diferencial facturable es
+  traducir el convenio colectivo y las reglas de dotación del cliente a restricciones duras y
+  blandas. **El oráculo es publicable**: el cliente verifica la implementación contra la instancia
+  pública antes de darte sus datos, lo que acorta el ciclo de venta.
+- **No prometer credencialización automática.** `provider credentialing` → 100 repos, **todos a
+  0★**; `medical licensure` → **7 en el mundo**. La verificación en fuente primaria consulta
+  registros cerrados (boards estatales, NPDB, FSMB): es un imposible de licenciamiento de datos,
+  igual que CPT en el ciclo de ingresos. **Lo vendible es la orquestación encima del acceso que el
+  cliente ya paga**: expedientes, caducidades, recertificaciones y evidencia de auditoría.
+- **El directorio de profesionales como entrada barata.** `andrewallenbruce/provider` (**MIT**,
+  32★, push 2026-11-21) y `cyanheads/npi-providers-mcp-server` (Apache-2.0) dan NPPES/NPI y
+  especialidades NUCC ya resueltos, y el segundo **ya es un servidor MCP**. Es la pieza con menor
+  coste de arranque del plano.
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -506,6 +533,37 @@ Oportunidades:
    agéntica en la mitad de los sectores de gobierno en dos años. Entrada por piloto con
    gobernanza explícita, no por volumen.
 
+
+#### c15 · Plantilla clínica — el reconocimiento es el cuello de botella, y tiene 16 oráculos en Alemania
+
+- **El reloj del NHS es la oportunidad, y es de retención, no de reclutamiento.** El plan a 10
+  años (julio de 2025) fija bajar el reclutamiento internacional del **34 % de las contrataciones
+  a menos del 10 % para 2035**, y el *Long Term Workforce Plan* reconoce que la caída real no
+  llega hasta **2030**: hasta entonces hay que **mantener el nivel actual**. Es decir, una década
+  de presupuesto declarado para retención, productividad y formación propia. Nota de riesgo que
+  conviene nombrar en la propuesta: sindicatos y colegios profesionales pidieron **pausar** el
+  plan por considerar que depende demasiado de la IA — llegar con «IA que sustituye plantilla» es
+  entrar por el lado en el que ya hay oposición organizada.
+- **Alemania: vender gestión del reconocimiento, no del visado.** El cuello de botella declarado
+  no es la inmigración sino el **reconocimiento de la titulación**, que es competencia de **cada
+  Land**. Son **16 procedimientos distintos para la misma pregunta**, más el requisito de alemán
+  en torno a B2. Es la forma canónica del oráculo no publicable (y la razón estructural de que no
+  haya open source de credencialización), pero **sí** admite producto: seguimiento de expediente
+  por Land, trazabilidad de plazos y preparación documental.
+- **Anclar el directorio en la especificación oficial francesa.**
+  [ansforge/IG-fhir-repertoire-offre-ressources-sante](https://github.com/ansforge/IG-fhir-repertoire-offre-ressources-sante)
+  es **MIT y de la Agence du Numérique en Santé** — la guía FHIR del *Répertoire national de
+  l'Offre et des Ressources en santé*. Mismo argumento que con gematik: *«anclado en la spec del
+  Estado, no en nuestra interpretación»*, y el cliente lo verifica en dos minutos.
+- **La obligación de reclutamiento ético no tiene software, y el obligado es el empleador.** El
+  código de prácticas de Inglaterra incorpora como *red list* la lista de la OMS (**55 países** en
+  la de 2023, con criterio publicado: densidad de médicos/enfermería/partería por debajo de la
+  mediana de **49 por 10.000** y UHC SCI por debajo de **55**). Un empleador tiene que demostrar
+  que no recluta activamente en esos países y hoy **lo hace a mano**. Aviso de temporalidad: el
+  documento del Consejo Ejecutivo de la OMS de **marzo de 2026** presenta la metodología de la
+  lista de 2026 con un resultado **en borrador de 36 países**, y al cierre de este pase la lista
+  final **no estaba publicada**; el Reino Unido sigue aplicando la de 2023. **Construir contra la
+  lista de 2023 y parametrizar la fuente**, no contra el borrador.
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -670,6 +728,36 @@ Oportunidades:
    responsabilidad de plataforma, en un panorama descrito como dinámico y poco transparente.
    Fuente de modelos sí; jurisdicción de despliegue, sólo con asesoría local.
 
+
+#### c15 · Plantilla clínica — la región es el origen de la migración, y el software está en el destino
+
+- **Filipinas es el mayor exportador de enfermería del mundo, y paga un déficit propio.** Las
+  fuentes del pase reportan más de **3.000** enfermeras y cuidadoras desplegadas a **Japón** bajo
+  el JPEPA —esquema que exige aprobar el examen nacional japonés **en japonés**, una barrera
+  sustancial— y del orden de **10.000** profesionales sanitarios filipinos en **Australia**.
+  El coste doméstico se proyecta en un déficit propio de **90.000** enfermeras para 2028.
+  → El producto no es reclutar: es **gestionar la cola de cualificación** (idioma, examen,
+  evaluación de competencias) que hoy se lleva en hojas de cálculo.
+- **Australia: la vía de registro es el proceso, y es nombrable.** Filipinas no está entre los
+  países aceptados en la *Full Skills Assessment* de ANMAC, de modo que el candidato pasa por el
+  registro ante la NMBA vía **Ahpra** (vía de cualificados internacionales) y después por una
+  *Modified Skills Assessment*. Es un flujo multi-organismo con estados y plazos — exactamente la
+  forma de problema que un agente de orquestación resuelve bien. *Verificar los requisitos
+  vigentes de idioma y evaluación con Ahpra antes de comprometerlos en una propuesta: las fuentes
+  de este pase son secundarias y cambian.*
+- **El directorio australiano ya está publicado y es MIT.**
+  [hl7au/au-fhir-pd](https://github.com/hl7au/au-fhir-pd) (HL7 Australia, **push el día de este
+  pase**) da los perfiles FHIR de directorio de profesionales. Es el ancla oficial de la región
+  para la capa de «¿quién es y qué puede hacer?».
+- **Corea, con fecha en vigor.** La *AI Basic Act* entró en vigor en **enero de 2026** e impone
+  obligaciones de gestión de riesgo a sistemas de alto impacto, **sanidad incluida**. Un sistema
+  de dotación de personal que decide turnos de enfermería cae plausiblemente en ese perímetro:
+  llevar la traza por decisión desde el diseño, no como añadido.
+- **La última milla india: volumen permisivo sin durabilidad.** Más de **un millón** de
+  trabajadoras ASHA y una oferta de escala hackathon (`Intelli-Asha` MIT 4★, `Saasthi` MIT 2★,
+  `SanRaksha` Apache-2.0 4★, una decena a 0★). Lo desplegado de verdad es `medic/cht-core`
+  (**AGPL-3.0**, 565★, 438 forks). Oportunidad real y riesgo real en la misma frase: hay hueco de
+  plataforma, y la plataforma existente contagia si se incorpora.
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -902,6 +990,38 @@ Oportunidades:
    herramienta es el lenguaje y el lenguaje es cultural, eso no es un matiz: es la razón por la
    que un modelo anglosajón o chino no sirve tal cual.
 
+
+#### c15 · Plantilla clínica — la región ya enmarca su déficit como un problema de turnos
+
+- **El encuadre comercial ya está hecho por la prensa regional, y coincide con este plano.** La
+  cobertura latinoamericana del déficit de personal sanitario se publica literalmente como
+  *«digitalización de turnos»* y *«una gestión más eficiente de los turnos»*. No hay que educar al
+  mercado sobre el problema: **el mercado ya lo nombró, y lo nombró con la palabra de este plano.**
+  Es la oportunidad con menor coste de evangelización de las cuatro regiones.
+- **Las cifras, con su fecha correcta.** El informe de la **OPS** *La fuerza de trabajo en salud
+  en las Américas: datos e indicadores regionales* es de **abril de 2025**: **14 de 39** países de
+  la región no tienen suficientes médicos, enfermeras y parteras, y sin intervención el déficit
+  regional podría ser de **600.000 a 2 millones** de trabajadores **para 2030**. En **abril de
+  2026** la OPS alertó específicamente sobre **nueve países sudamericanos**, con **Perú**
+  concentrando el **85 %** del personal en zonas urbanas y un déficit estimado de **más de 54.000**
+  trabajadores. En **mayo de 2026**, en la XVII Conferencia Iberoamericana de Ministras y Ministros
+  de Salud, se señaló que en algunos países del Caribe **hasta 4 de cada 5** enfermeras formadas
+  emigran. *No atribuir las cifras de 2025 al año 2026: son publicaciones distintas.*
+- **La maldistribución es el producto, no el volumen.** La densidad media de las Américas (**66,57
+  por 10.000**) supera el umbral de la OMS (**44,5**), y ese promedio **esconde** el problema: en
+  Sudamérica va de menos de 40 a cerca de 118 por 10.000. El déficit latinoamericano es de
+  **distribución geográfica**, igual que el rural estadounidense del 24 %. → El mismo producto de
+  cobertura de guardia en centros pequeños sirve para North America rural y para LATAM;
+  **es el único artefacto de este pase que se reutiliza entre dos regiones sin rehacerlo.**
+- **Dos factores que la OPS nombra y que un cuadrante puede atacar de frente:** el **pluriempleo**
+  creciente (el mismo profesional en varios empleadores — un cuadrante que no lo modela produce
+  turnos imposibles) y la sobrecarga, estrés y fatiga como causa de rotación. El argumento de
+  venta es retención medible, no eficiencia.
+- **Lo que no hay que prometer aquí.** No hay vertical permisiva regional de plantilla:
+  `tuliotoffolo/nrp` (solver brasileño) es **GPL-3.0 y está parado desde 2017**. Lo que se adopta
+  es el motor global (Apache-2.0) y lo que se construye es el modelo local. Riesgo a nombrar, ya
+  registrado por esta KB: los modelos entrenados con datos de otras regiones **no reflejan el
+  contexto local**, y aquí el «contexto» es el convenio laboral, que es nacional.
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -1819,3 +1939,105 @@ absorbiendo el capital según research2guidance ("clinical infrastructure wins t
 race"). En LATAM, además, hay un activo que **no existe y habría que construir** —NLP clínico
 conductual en español y portugués con licencia permisiva— y es el hueco más limpio que ha
 aparecido en catorce pases.
+
+## Pase 2026-11-30 (c15) — el plano de la plantilla: players sin un solo incumbente de software abierto
+
+### El hallazgo central: la oferta sigue al oráculo, no al presupuesto
+
+Comparación controlada **dentro de una misma industria, un mismo comprador (el departamento de
+RRHH de un hospital) y una misma semana de medición**. Única variable: si la cosa que decide si el
+resultado es correcto puede publicarse.
+
+| | Cuadrante / turnos | Credencialización / licenciatura |
+|---|---|---|
+| ¿Oráculo publicable? | **Sí** — instancias INRC 2010 / INRC-II + función de puntuación recomputable | **No** — boards estatales, NPDB, FSMB; **16 Länder** en Alemania |
+| Oferta permisiva | `or-tools` Apache-2.0 **14.474★** · `timefold-solver` Apache-2.0 **1.887★** (ambos push 2026-11-30) · `roster-wizard` MIT 65★ · `NurseScheduler` MIT 35★ | `provider credentialing` → **100 repos, todos a 0★** · `medical licensure` → **7 en el mundo** |
+| Presupuesto del comprador | Menor | **Mayor** |
+
+Es la formulación más falsable que esta KB ha conseguido de la tesis del pase financiero (c8).
+**Pregunta que dimensiona cualquier engagement:** *¿puede irse a un repo público la cosa que
+decide si esto está bien?* Si sí → adoptar. Si no → construir contra el libro del cliente y
+cobrar la integración con el registro que el cliente ya paga.
+
+### Players del plano — y lo que falta en este mapa
+
+| Actor | Tipo | Qué aporta a este plano |
+|-------|------|-------------------------|
+| **OMS** | Normativo global | *Global Code of Practice* (2010); *Support and Safeguards List* (55 países en la de 2023; borrador de 36 presentado en marzo de 2026, **sin publicar al cierre del pase**); método **WISN** de indicadores de carga de trabajo |
+| **HRSA / Bureau of Health Workforce** (EEUU) | Estado, datos | Proyecciones de enfermería 2023-2038 (dic-2025). **Es el dato de demanda más citable del plano** |
+| **DHSC / NHS England / NHS Employers** | Estado, comprador | Código de prácticas de reclutamiento internacional, *red list*, objetivo <10 % para 2035 |
+| **Ahpra / NMBA / ANMAC** (Australia) | Regulador profesional | La vía de registro de cualificados internacionales: proceso con estados y plazos |
+| **OPS/PAHO** | Normativo regional | *La fuerza de trabajo en salud en las Américas* (abr-2025); alerta sobre nueve países sudamericanos (abr-2026) |
+| **IntraHealth International** | ONG, software | **iHRIS** — el único HRIS sanitario vertical del mundo (LGPL-3.0, 41★, 60 forks) |
+| **Timefold / Google OR** | Vendor de motor | Los dos solucionadores Apache-2.0. **No son verticales sanitarias y no pretenden serlo** |
+| **Frappe** | Vendor de plataforma | `hrms` (GPL-3.0, 9.135★) sobre ERPNext: el RRHH abierto más grande, copyleft |
+| **Medic / Community Health Toolkit** | ONG, software | `cht-core` (AGPL-3.0, 565★, 438 forks): la plantilla comunitaria desplegada |
+| **ANS** (Francia) · **HL7 Australia** · **Da Vinci/HL7** | Estándares | Los tres perfiles FHIR de directorio de profesionales, los tres **MIT** |
+
+**Lo que falta en este mapa y conviene decirlo:** no hay **ni un solo incumbente de software
+comercial de cuadrantes sanitarios** entre los actores con artefacto abierto, y no hay **ningún
+vendor** en la capa de credencialización abierta. El plano tiene normadores, Estados y ONG; la
+capa de producto es privada y cerrada por completo. Es la **segunda vez** que esta KB encuentra un
+plano cuyo mapa de actores abiertos no incluye una sola empresa de producto (la primera fue
+vigilancia poblacional, c13) — pero aquí, a diferencia de c13, **sí hay mercado y sí hay
+comprador con presupuesto**. Esa combinación —comprador solvente, norma vigente, cero incumbente
+abierto— es la más favorable que la KB ha registrado en quince pases.
+
+### Estructura de la oferta, medida con 16 consultas
+
+| Capa | Consulta literal | TOTAL | Cabeza | Estado |
+|------|------------------|-------|--------|--------|
+| Motor | `employee scheduling optimization` | 163 | 14.474★ Apache-2.0 | **Industrial** |
+| Dominio del cuadrante | `nurse rostering` | 178 | 65★ MIT (push 11-28) | Pequeño, permisivo, vivo |
+| Dominio del cuadrante | `nurse scheduling` | 638 | 56★ Apache / 35★ MIT | Sano |
+| Dominio del cuadrante | `shift scheduling healthcare` | 98 | 16★ sin licencia | Enjambre 0★ |
+| HRIS vertical | `iHRIS` | 108 | 41★ LGPL-3.0 | **Un único proyecto** |
+| HRIS en el substrato | `org:dhis2 human resource` | **0** | — | **No existe** |
+| Directorio | `FHIR Practitioner PractitionerRole` | **2** | 2★ MIT (ANS) | Dos en el mundo |
+| Verificación | `provider credentialing` | 100 | **0★** | Demanda sin código |
+| Verificación | `medical licensure` | **7** | 0★ | — |
+| Formación continua | `continuing professional development health` | **4** | — | **Cero genuino** (4 colisiones) |
+| Delegación | `task shifting health` | **4** | — | **Cero genuino** (4 colisiones) |
+| Agéntica | `nurse rostering LLM agent` | **0** | — | — |
+| Agéntica | `workforce planning agent LLM healthcare` | **0** | — | — |
+| Colisión | `rostering LLM` | 66 | 55★ roster de cuotas de LLM | Vocabulario |
+| Colisión | `staff scheduling LLM` | 22 | 8★ empresa de agentes IA | Vocabulario |
+| Colisión | `scheduling MCP server` | **1.131** | — | Citas de paciente |
+| RRHH genérico | `frappe hrms` | 205 | **9.135★** GPL-3.0 | Copyleft |
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase
+
+Constancia de método, porque afecta a todo lo regulatorio de arriba:
+
+- **La política de red de esta sesión sólo resuelve hosts de GitHub.** `curl` a cualquier otro
+  dominio devolvió `000` y `WebFetch` devolvió `ENOTFOUND` para `who.int`, `paho.org`,
+  `nhsemployers.org` y `schedulingbenchmarks.org`. **Las 28 URLs de GitHub de este pase están
+  verificadas una por una con `git ls-remote` (28 vivas, 0 muertas) y sus licencias leídas por
+  bytes; las fuentes no-GitHub NO han podido verificarse por URL en este pase** y proceden de
+  resultados de búsqueda. Tratarlas como pista con fecha y nombre de fuente, no como cita
+  verificada: antes de meter cualquiera en una propuesta, abrir el documento primario.
+- **La lista de la OMS de 2026 no está publicada.** El borrador de 36 países aparece en un
+  documento del Consejo Ejecutivo de marzo de 2026. **No construir contra el borrador.**
+- **Cifras de déficit de Alemania:** las fuentes del pase dan entre ~30.000-40.000 y >300.000
+  según el recorte, y una proyección de ~200.000 para 2030 atribuida a la DKG que no se pudo
+  confirmar en fuente primaria. **La dirección es firme, el punto no.** Usar la dirección.
+- **Requisitos de Ahpra/ANMAC y cifras de flujo filipino:** proceden de guías comerciales de
+  migración, no de los organismos. Verificar antes de comprometer plazos con un cliente.
+- **Cifras de mercado de IA sanitaria por región:** siguen siendo de informes comerciales de
+  proveedor único; se mantiene la regla de la KB de usar la dirección y no el punto.
+
+### Huecos de este plano — por función
+
+- **(g) No hay agente de cuadrante en el mundo por encima de 0★**, con substrato de motor
+  industrial disponible y permisivo. Hueco de construcción, no de adopción, y el más limpio del
+  pase.
+- **(h) No hay puente iHRIS ↔ DHIS2.** El substrato nacional de ~80 países no cubre plantilla;
+  las dos licencias (BSD-3 y LGPL-3.0) son compatibles en un despliegue y nadie lo ha construido.
+- **(i) No hay gestor de obligación de reclutamiento ético.** La *red list* es norma vigente para
+  los empleadores del Reino Unido y se gestiona a mano.
+- **(j) No hay software abierto de formación continua obligatoria (CPD)** ni de delegación de
+  tareas, y en los dos casos la obligación es legal y universal. A diferencia del plano conductual
+  (c14), aquí **nada lo prohíbe**: simplemente no se ha hecho.
+- **(k) Credencialización: reclasificado como imposible de licenciamiento de datos**, no como
+  hueco de mercado — mismo diagnóstico que el ciclo de ingresos con CPT. Lo vendible es la
+  orquestación encima del acceso que el cliente ya paga.
