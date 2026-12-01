@@ -1,12 +1,94 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-12-01 (c16) — el organismo de normalización es el mejor licenciante del plano, y la capa vertical no tiene ni una opción permisiva
+
+Medición del plano de la cadena de suministro por capas. La forma es **inédita en dieciséis
+pases y es exactamente la inversa de la de c13**: la capa de norma es **permisiva y la publica
+el propio organismo normalizador**, la capa vertical desplegada es **copyleft al 100 % sin una
+sola excepción**, y la capa agéntica **no existe**.
+
+### Capa 1 — norma e identificación: GS1 licencia en Apache-2.0 su propio software
+
+`org:gs1` = **34 repos**, y los cinco más estrellados son **todos Apache-2.0**:
+
+| Repo | Licencia (bytes) | ★ | Forks | Push | Qué es |
+|------|------------------|---|-------|------|--------|
+| [gs1/DigitalLinkDocs](https://github.com/gs1/DigitalLinkDocs) | Apache-2.0 | 69 | — | — | Documentación normativa de GS1 Digital Link |
+| [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE) | Apache-2.0 (11.357 B) | 66 | 45 | 2026-11-02 | **Resolver Community Edition**: el servicio que convierte un código en la ficha del producto |
+| [gs1/gs1-syntax-engine](https://github.com/gs1/gs1-syntax-engine) | Apache-2.0 | 54 | — | — | Validación y parseo de *element strings* y AIs |
+| [gs1/WebVoc](https://github.com/gs1/WebVoc) | Apache-2.0 | 54 | — | — | Vocabulario web de GS1 |
+| [gs1/gs1-barcode-engine](https://github.com/gs1/gs1-barcode-engine) | Apache-2.0 | 41 | — | — | Generación de simbología (DataMatrix, GS1-128) |
+| [gs1/EPCIS](https://github.com/gs1/EPCIS) | **NOASSERTION** | 29 | — | — | Artefactos de la norma EPCIS (esquemas, ejemplos) |
+| [gs1/GS1DigitalLinkToolkit.js](https://github.com/gs1/GS1DigitalLinkToolkit.js) | Apache-2.0 **declarada en metadatos, SIN FICHERO** (4 ramas × 7 nombres) | 20 | 5 | 2025-05-01 | Toolkit JS de traducción |
+
+**ESTO CORRIGE EL HALLAZGO DE c13 Y LO MEJORA.** c13 concluyó que «la CDC es el mejor
+licenciante del plano pero de menor alcance (todo específico de EE.UU.)», y anotó como primicia
+que *NA tenía la mejor licencia y el peor alcance*. Aquí el mejor licenciante **no es una agencia
+nacional, es el organismo de normalización global**, y por tanto su alcance es **global por
+construcción**: una tubería construida sobre `org:gs1` sirve igual en los cuatro canales
+regionales. El patrón «quien publica la norma la licencia bien» es, por ahora, **más fiable que
+el de «la agencia nacional publica sin licenciar»**.
+
+`org:openepcis` = **28 repos**, y los seis primeros **también todos Apache-2.0**:
+
+| Repo | Licencia (bytes) | ★ | Forks | Push | Qué es |
+|------|------------------|---|-------|------|--------|
+| [openepcis/epcis-repository-ce](https://github.com/openepcis/epcis-repository-ce) | Apache-2.0 (11.357 B) | 18 | 6 | 2026-11-28 | Repositorio EPCIS 2.0 Community Edition |
+| [openepcis/openepcis-dpp-ready](https://github.com/openepcis/openepcis-dpp-ready) | Apache-2.0 | 15 | — | — | **Pasaporte Digital de Producto** (el instrumento europeo que viene) |
+| [openepcis/openepcis-event-hash-generator](https://github.com/openepcis/openepcis-event-hash-generator) | Apache-2.0 | 13 | — | — | Hash canónico de eventos: la pieza de integridad |
+| [openepcis/openepcis-models](https://github.com/openepcis/openepcis-models) | Apache-2.0 | 9 | — | — | Modelos de datos EPCIS |
+| [openepcis/epcis-testdata-generator](https://github.com/openepcis/epcis-testdata-generator) | Apache-2.0 | 8 | — | — | Generador de datos de prueba |
+| [openepcis/openepcis-epc-digitallink-translator](https://github.com/openepcis/openepcis-epc-digitallink-translator) | Apache-2.0 (11.357 B) | 7 | 4 | 2026-11-28 | EPC URN ⇄ GS1 Digital Link, lib Java + Quarkus |
+
+### Capa 2 — implementaciones de EPCIS: cuatro en el mundo por encima de 10★
+
+| Repo | Licencia (bytes) | ★ | Forks | Push | Estado |
+|------|------------------|---|-------|------|--------|
+| [louisaxel-ambroise/epcis](https://github.com/louisaxel-ambroise/epcis) | **Apache-2.0 en aviso corto de 560 B** (la API dice `NOASSERTION`) | 36 | 14 | **2026-11-23** | **VIVO.** .NET 11, EPCIS v1.x + 2.0 |
+| [JaewookByun/epcis](https://github.com/JaewookByun/epcis) | Apache-2.0 (11.348 B) | 51 | 57 | 2026-01-15 | Oliot, GS1 EPCIS/CBV 2.0.0. El más estrellado; 11 meses sin push |
+| [FasTnT/epcis](https://github.com/FasTnT/epcis) | Apache-2.0 (10.764 B) | 25 | 12 | 2023-02-22 | **PARADO.** .NET 5, solo EPCIS 1.2. Antecesor del anterior |
+| [Fosstrak/fosstrak-epcis](https://github.com/Fosstrak/fosstrak-epcis) | **LGPL-2.1** (24.863 B) | 27 | 23 | 2019-01-07 | **PARADO desde 2019.** Certificado EPCglobal en su día |
+| [galenzo17/gs1-go](https://github.com/galenzo17/gs1-go) | MIT (1.087 B) | 2 | 3 | 2026-11-13 | Lib Go **sin dependencias** + CLI para parsear/validar AIs GS1 |
+
+### Capa 3 — la vertical desplegada: copyleft al 100 %, y una licencia que SPDX no puede nombrar
+
+| Repo | Licencia (bytes) | ★ | Forks | Push | Lectura |
+|------|------------------|---|-------|------|---------|
+| [openboxes/openboxes](https://github.com/openboxes/openboxes) | **EPL-1.0** (11.447 B) | **938** | 521 | **2026-11-30** | WMS sanitario (Groovy). **Banda de licencia NUEVA en esta KB** |
+| [OpenLMIS/open-lmis](https://github.com/OpenLMIS/open-lmis) | AGPL-3.0 | 107 | — | — | v2 heredada |
+| [OpenLMIS/openlmis-ref-distro](https://github.com/OpenLMIS/openlmis-ref-distro) | AGPL-3.0 (34.520 B) | 74 | 67 | **2026-11-30** | Distribución de referencia v3+. **Y ES UNA APP WEB** |
+| [msupply-foundation/open-msupply](https://github.com/msupply-foundation/open-msupply) | **mSupply OSL v1 (6.274 B) — restringida por TERRITORIO y PROPÓSITO** | 45 | 35 | **2026-11-30** | LMIS. Ver `compose/patterns.md` P37 |
+| [msupply-foundation/react-native-data-table](https://github.com/msupply-foundation/react-native-data-table) | NOASSERTION | **151** | — | — | **El repo más estrellado de la fundación es un componente RN genérico, no el LMIS** |
+| [openboxes/openboxes-mobile](https://github.com/openboxes/openboxes-mobile) | **SIN FICHERO DE LICENCIA** (4 ramas × 7 nombres) | 11 | 14 | **2026-11-30** | Cliente móvil **activo y sin conceder derechos** |
+| [msupply-foundation/msupply-cold-chain](https://github.com/msupply-foundation/msupply-cold-chain) | GPL-3.0 (35.149 B) | 4 | 4 | 2025-08-01 | App Android de temperaturas de frigorífico. **PARADA** |
+
+**PRIMERA VEZ EN DIECISÉIS PASES QUE UNA CAPA VERTICAL NO TIENE NI UNA SOLA OPCIÓN PERMISIVA.**
+c13 pudo escribir que «DHIS2 es la única vertical permisiva del plano» (BSD-3). Aquí no hay
+ninguna: EPL-1.0, AGPL-3.0, AGPL-3.0, licencia propia territorial, GPL-3.0 y una sin fichero.
+Y se repite **la confusión cara** que esta KB ya nombró con `auspice`: `openlmis-ref-distro` es
+**AGPL-3.0 y es una aplicación web**, así que alojarla para un cliente activa la cesión de
+fuente ante sus usuarios — justo el artefacto que un encargo querría desplegar.
+
+**`openboxes/openboxes-mobile` es el caso más claro del reparto de licencia dentro de un mismo
+producto**: el núcleo es EPL-1.0 y el cliente móvil, con push del mismo día, **no tiene fichero
+de licencia**. No es un matiz: sin concesión no hay derecho de redistribución, así que el móvil
+no se puede derivar aunque el servidor sí.
+
+### Capa 4 — desabastecimiento: el dominio con la cabeza más muerta del pase
+
+`drug shortage` = **269**, y la cabeza [`mick-schroeder/RxShortages`](https://github.com/mick-schroeder/RxShortages)
+es GPL-3.0 (35.147 B, 11★, 2f) con **push 2012-04-22**: una app de iOS **parada desde hace
+catorce años**. El tercer resultado, `ASHP-Software/drugShortagesDoc` (5★), es de la **fuente
+autorizada de desabastecimiento de EE.UU.** y **no tiene licencia**. El dominio con la demanda
+clínica más inmediata del plano no tiene software vivo.
 
 ## 2026-11-30 (c15) — DHIS2 no tiene módulo de RRHH, y el registro de personal de los ministerios lo sostienen 41 estrellas
 

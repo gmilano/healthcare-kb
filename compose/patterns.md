@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -1639,3 +1639,126 @@ primera que existe para **no perder un activo**. Un falso «sin licencia» tira 
 caso, un wrapper **MIT de 32★ con push de hace nueve días** sobre el registro nacional de
 profesionales de EEUU. Coste del defecto: oportunidad, no riesgo — y por eso ninguna sonda
 orientada a riesgo lo habría detectado nunca.
+
+## Pase 2026-12-01 (c16) — patrones del plano de la cadena de suministro (P37–P39)
+
+### P37 — La puerta de elegibilidad territorial: se evalúa ANTES de la arquitectura
+
+**El problema.** `msupply-foundation/open-msupply` es el LMIS abierto más serio del plano (45★,
+35 forks, push 2026-11-30) y su licencia **no es una licencia de software al uso**: la
+`MSUPPLY OPEN SOURCE LICENSE / LOW INCOME AND MIDDLE INCOME ECONOMIES` v1 (6.274 B, febrero de
+2023) concede derechos **solo** cuando el propósito y el uso es atender a personas que viven en
+territorios que el **Banco Mundial** clasifica como de **ingreso bajo o medio**.
+
+**Por qué es un patrón y no una nota.** Es la primera licencia de esta KB cuya validez **no
+depende del código ni del cliente, sino del país del paciente**, y se evalúa contra una lista que
+el Banco Mundial **reemite cada 1 de julio**. Dos encargos idénticos, con el mismo código y el
+mismo comprador, caen a lados distintos de la frontera según dónde viva el beneficiario.
+
+**El procedimiento, en este orden:**
+
+1. **Determinar el territorio del BENEFICIARIO del servicio de salud**, no el domicilio del
+   cliente ni el del equipo de entrega. La licencia habla de «personas que viven en» el territorio.
+2. **Consultar la lista vigente del Banco Mundial** (ciclo FY27, en vigor del 2026-07-01 al
+   2027-06-30; umbral de ingreso alto: **> 14.375 USD** de RNB per cápita por método Atlas).
+3. **Si el territorio es de ingreso alto, NO HAY CONCESIÓN.** No es «copyleft con condiciones»,
+   no es «hay que publicar las modificaciones»: es **ausencia total de permiso**. No se clona
+   para ese encargo.
+4. **Si es de ingreso bajo o medio**, la obligación de publicación es **más estricta que la AGPL**:
+   la obra entera que contenga una modificación debe quedar **descargable por Internet para todas
+   las personas**, no solo disponible para los usuarios del servicio.
+5. **Comprobar la definición de «You»:** incluye **toda entidad bajo control común**. Para un grupo
+   con filiales, el cumplimiento es de grupo, no de la sociedad que firma.
+6. **Patentes y marcas quedan fuera** de la concesión: no se usa el nombre mSupply en el entregable.
+
+**El corte concreto en LATAM, que es donde más importa** (lista del Banco Mundial de julio de 2026):
+
+| Dentro de la concesión (ingreso medio) | Fuera de la concesión (ingreso alto) |
+|---|---|
+| Argentina, Brasil, México, Colombia, Perú, Ecuador, Bolivia, Paraguay | **Chile, Uruguay, Panamá** |
+
+⇒ **La licencia parte la región en dos.** Un encargo de LMIS para un ministerio uruguayo o chileno
+**no puede** apoyarse en open-mSupply; el mismo encargo en Argentina o Brasil sí. Es el caso más
+claro que esta KB ha medido de por qué «la postura regional no se hereda»: aquí **no se hereda ni
+dentro de una misma región**.
+
+**Alternativa cuando la puerta cierra:** ERP generalista (Odoo / ERPNext) para ubicaciones, lotes y
+caducidades + `gs1/gs1-syntax-engine` (Apache-2.0) + `openepcis/epcis-repository-ce` (Apache-2.0)
+para el libro mayor regulatorio. Ver `verticals/solutions.md` (c16).
+
+---
+
+### P38 — La espina dorsal de trazabilidad 100 % permisiva, y el agente se escribe porque no existe
+
+**Para qué.** Cumplir DSCSA (EE.UU.), FMD/EUDAMED (UE), NMPA/NHSA (China) o ANMAT (Argentina) con
+una tubería que **no tiene una sola pieza copyleft** y que por tanto se puede entregar a un
+cliente que rechaza AGPL.
+
+**Las piezas, todas verificadas por bytes en este pase:**
+
+| Función | Repo | Licencia | Por qué esta y no otra |
+|---------|------|----------|------------------------|
+| Leer/validar el código del envase | [gs1/gs1-syntax-engine](https://github.com/gs1/gs1-syntax-engine) | Apache-2.0 54★ | Es del **propio GS1**: la validación es la de la norma, no una reimplementación |
+| Emitir simbología | [gs1/gs1-barcode-engine](https://github.com/gs1/gs1-barcode-engine) | Apache-2.0 41★ | La mitad emisora, mismo autor, misma licencia |
+| Parsear AIs en servicios Go | [galenzo17/gs1-go](https://github.com/galenzo17/gs1-go) | MIT 2★ (push 2026-11-13) | **Sin dependencias**: entra en un sidecar sin arrastrar árbol |
+| EPC URN ⇄ Digital Link | [openepcis/openepcis-epc-digitallink-translator](https://github.com/openepcis/openepcis-epc-digitallink-translator) | Apache-2.0 7★ | Java + Quarkus; el puente entre el identificador viejo y la URL nueva |
+| Libro mayor de eventos | [openepcis/epcis-repository-ce](https://github.com/openepcis/epcis-repository-ce) | Apache-2.0 18★ (push 2026-11-28) | EPCIS **2.0**, el nivel que piden los reguladores actuales |
+| …o en casa Microsoft | [louisaxel-ambroise/epcis](https://github.com/louisaxel-ambroise/epcis) | **Apache-2.0 en aviso corto de 560 B** 36★ (push 2026-11-23) | .NET 11, v1.x **y** 2.0. **Verificar la licencia por bytes: la API dice `NOASSERTION` y es falso** |
+| Integridad sin blockchain | [openepcis/openepcis-event-hash-generator](https://github.com/openepcis/openepcis-event-hash-generator) | Apache-2.0 13★ | Hash canónico de evento: da no repudio sin los 81 prototipos de cadena de bloques |
+| Resolver código → ficha | [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE) | Apache-2.0 66★ | Comunidad oficial; sirve prospecto y lote al paciente y al inspector |
+| Datos de prueba | [openepcis/epcis-testdata-generator](https://github.com/openepcis/epcis-testdata-generator) | Apache-2.0 8★ | Permite demostrar el piloto sin datos reales de paciente |
+
+**El cableado:** lector/móvil → `gs1-syntax-engine` valida el *element string* → traductor a
+Digital Link → **evento EPCIS** (`commissioning`, `shipping`, `receiving`, `dispensing`) escrito en
+`epcis-repository-ce` → `event-hash-generator` sella cada evento → el Resolver CE publica la cara
+consultable.
+
+**La capa agéntica se escribe de cero, y eso es una decisión medida, no una carencia:**
+`pharmaceutical supply chain agent LLM` = 0 y `medical supply chain MCP` = 0, así que **no hay nada
+que adoptar ni con lo que competir**. Los tres trabajos del agente, en orden de valor demostrable:
+
+1. **Conciliación de excepciones.** El evento que no cuadra (recepción sin envío previo, lote
+   duplicado, salto de custodia) es hoy trabajo manual de un técnico. Entrada: consulta EPCIS 2.0.
+   Salida: expediente con la cita del evento. **Es el único de los tres que se puede facturar por
+   caso evitado.**
+2. **Verificación de sospecha de falsificación.** La ley obliga a responder a una solicitud de
+   verificación; el agente redacta la respuesta citando los eventos, y **no decide** — el
+   dictamen queda en el farmacéutico responsable.
+3. **Previsión de rotura de stock.** `stockout forecasting health` = 18 repos **todos a 0★ y sin
+   licencia**: hay que construirlo, y el histórico de eventos EPCIS ya es la serie temporal.
+
+**Lo que NO se compone, declarado:** `OpenLMIS` (AGPL-3.0 **y app web**: alojarla cede fuente ante
+los usuarios), `openboxes/openboxes-mobile` (**sin fichero de licencia**: sin concesión no hay
+derecho de redistribución), `msupply-cold-chain` (GPL-3.0 y **parado desde 2025-08**),
+`mick-schroeder/RxShortages` (GPL-3.0 y **parado desde 2012**).
+
+---
+
+### P39 — La frontera EPL-1.0: el único copyleft del plano que sí se puede industrializar
+
+**Por qué merece patrón.** `openboxes/openboxes` es el incumbente abierto del plano (938★, 521
+forks, push 2026-11-30) y **EPL-1.0 es banda de licencia nueva en esta KB**. Confundirla con la
+AGPL cuesta un proyecto; confundirla con MIT cuesta un incumplimiento.
+
+**Lo que EPL-1.0 permite y lo que exige:**
+
+- Es copyleft **débil y por FICHERO**, no por obra: módulos propios en una obra mayor **pueden**
+  permanecer cerrados.
+- Trae **concesión expresa de patente**, que ni MIT ni BSD dan.
+- Lo que se **modifique** de un fichero EPL hay que ofrecerlo bajo EPL.
+
+**El procedimiento:**
+
+1. **No se bifurca el núcleo.** Toda extensión entra por los puntos de integración de OpenBoxes y
+   por módulos nuevos en ficheros nuevos.
+2. **El agente vive fuera del proceso**, contra la API: así su código no es obra derivada por
+   ningún criterio, y la frontera es la misma que P13 usa para AGPL.
+3. **Inventario de ficheros tocados** desde el primer día: la obligación EPL se evalúa fichero a
+   fichero, así que la lista *es* el expediente de cumplimiento.
+4. **El cliente móvil queda fuera del alcance.** `openboxes-mobile` tiene push del mismo día que el
+   núcleo y **ningún fichero de licencia** en 4 ramas × 7 nombres: se puede usar tal cual, **no**
+   derivar ni redistribuir.
+
+**Combinación recomendada:** OpenBoxes (EPL-1.0) como WMS + la espina P38 (Apache-2.0/MIT) como
+capa regulatoria **al lado**, nunca dentro. Resultado: el cumplimiento normativo queda en código
+permisivo y reutilizable entre clientes, y el copyleft se queda confinado al almacén.

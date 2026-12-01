@@ -1,13 +1,108 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-12-01 (c16) — la capa agéntica de la cadena de suministro es CERO en el mundo, y el organismo de normalización es el mejor licenciante del plano
+
+Plano nuevo: **la cadena de suministro y la trazabilidad del producto** (serialización, EPCIS,
+cadena de frío, desabastecimiento, compra). Virgen al entrar por **censo de ancla**: `DSCSA` 0,
+`GS1` 0, `OpenBoxes` 0, `mSupply` 0, `OpenLMIS` 0, `stockout` 0, `cold chain` 0, `warehouse` 0,
+`supply chain` 0, `procurement` 0, `inventory` 0, `dispensing` 0, `falsified` 0, `EUDAMED` 0,
+`counterfeit` 0, `recall` 0, `track and trace` 0 sobre **8.644 líneas**. (`serializ` daba 2 y
+`openIMIS` 8, los dos en el plano del seguro, no en el de la logística.)
+
+Mediciones de hoy, con su consulta literal:
+
+| Consulta | TOTAL mundial | Cabeza | Lectura |
+|----------|---------------|--------|---------|
+| `pharmaceutical supply chain agent LLM` | **0** | — | — |
+| `medical supply chain MCP` | **0** | — | — |
+| `track and trace serialization pharma` | **0** | — | — |
+| `UDI device identifier FDA` | **0** | — | — |
+| `GDSN product data healthcare` | **0** | — | — |
+| `drug supply chain LLM` | **1** | `hamza-tariq7/healthcare-chatbot` 0★ | Sin licencia |
+| `FHIR supply chain` | **1** | `gabzsmallz/chp-scis-prototype` 0★ | Los recursos `SupplyRequest`/`SupplyDelivery` **no tienen capa abierta** |
+| `medication inventory stars:>=10` | **1** | `LaibaRazi/PharmacyManagmentSystem` 11★ | Sin licencia, trabajo de curso |
+| `pharmacy inventory agent LLM` | **3** | `Pooja650650/AI_AGENT_PHARMASY...` 0★ | Los 3 sin licencia |
+| `healthcare supply chain agent` | **14** | `JohnsonNithin/healthsupply-ai` MIT 0★ | Cabeza a 0★ |
+| `supply chain optimization LLM agent` | **17** | `ibm-self-serve-assets/Agentrix` 0 lic. 8★ | Genérico, no sanitario |
+| `stockout forecasting health` | **18** | `chiranthansr/phc-medicine-stockout-prediction` 0★ | **Los 3 primeros a 0★ y sin licencia** |
+| `GS1 barcode healthcare` | **9** | `galenzo17/gs1-go` MIT 2★ | Diminuto y **vivo** (push 11-13) |
+| `EPCIS repository stars:>=10` | **4 EN TODO EL MUNDO** | `louisaxel-ambroise/epcis` 36★ | Ver la corrección de licencia de abajo |
+| `pharmaceutical traceability blockchain` | **81** | `swapniltake1/Drug-Tracebility...` Apache-2.0 21★ | **81 > 0: hay más blockchain que agentes** |
+| `procurement agent LLM` | 179 | `wakataw/pyproc` MIT 45★ | **Colisión:** compra pública indonesia |
+| `hospital inventory management` | 1.420 | `SKS-WAR/Hospital-Management-System` 0 lic. 10★ | **Colisión:** saturado de TFG |
+| `cold chain monitoring` | 609 | `polesskiy-dev/iot-cold-chain...` MIT 6★ | IoT genérico, no sanitario |
+| `DSCSA` | 56 | `guitarrapc/DSCSample` MIT 7★ | **Colisión de siglas, ver abajo** |
+| `inventory forecasting open source stars:>=100` | **0** | — | — |
+
+**El cero del agente SOBREVIVE AL ACORTAMIENTO, y es el más limpio de los dieciséis pases.**
+`pharmaceutical supply chain agent LLM` = 0 y `medical supply chain MCP` = 0; al ensanchar a
+`healthcare supply chain agent` aparecen 14 con la cabeza a 0 estrellas, y al ensanchar más
+(`procurement agent LLM` = 179) lo que aparece **no es oferta sanitaria, es compra pública
+genérica**. Las tres condiciones del plano se cumplen —código permisivo, contenido de norma
+abierto, obligación legal vigente— y el resultado sigue siendo vacío.
+
+**`DSCSA` ES LA PEOR COLISIÓN DE SIGLAS QUE ESTA KB HA MEDIDO.** De los 56 resultados, los dos
+primeros (`guitarrapc/DSCSample` MIT 7★, `TravisEz13/DscSampleConfigurations` MIT 7★) son
+**PowerShell Desired State Configuration**, no la *Drug Supply Chain Security Act*. El único
+repo del TOTAL que es realmente de la ley, `Sun2Money/DSCSA` MIT (1.070 B, 2★, 0 forks,
+push 2026-02-21), **no es software**: su propia descripción dice *«DSCSA Blockchain Overview»*,
+es un documento. Es decir: **la ley que vence esta semana en EE.UU. tiene CERO
+implementaciones abiertas y su sigla está ocupada por Microsoft.**
+
+### La corrección de licencia del pase: el EPCIS vivo del mundo parece no tener licencia y es Apache-2.0
+
+`louisaxel-ambroise/epcis` (36★, 14f, push **2026-11-23**, .NET 11, soporta EPCIS v1.x **y** v2.0)
+aparece como `NOASSERTION` en la API de búsqueda. Su `LICENSE` tiene **560 BYTES** y dice
+`Copyright 2022 Louis-Axel Ambroise / Licensed under the Apache License, Version 2.0`: es el
+**AVISO CORTO de Apache**, no el texto completo de ~11.357 B, y el clasificador de GitHub no lo
+reconoce. **Sexta causa nombrada de falso NOASSERTION en esta KB, y la primera que es
+«licencia correcta en su forma abreviada».** Importa porque este repo es, por push y por
+versión de norma, **la mejor implementación de EPCIS del mundo**, por delante de su propio
+antecesor `FasTnT/epcis` (Apache-2.0 10.764 B, 25★, **parado desde 2023-02**).
+
+### Y la licencia más consecuente de los dieciséis pases: una licencia que depende del PAÍS DEL BENEFICIARIO
+
+`msupply-foundation/open-msupply` (45★, 35f, push 2026-11-30) también sale `NOASSERTION`, pero
+aquí **no es un defecto del clasificador: es una licencia que SPDX no puede nombrar.** Su
+`LICENSE` de **6.274 BYTES** se titula `MSUPPLY OPEN SOURCE LICENSE / LOW INCOME AND MIDDLE
+INCOME ECONOMIES, Version 1, February 2023` y concede derechos **solo** si:
+
+- el propósito y el uso de la reproducción es «facilitar o mejorar la prestación de servicios de
+  salud a personas que viven en territorios definidos por el **Banco Mundial** como economías de
+  **ingreso bajo o medio**»;
+- toda obra que contenga una modificación se publica **íntegra y descargable por Internet para
+  todas las personas** (más estricto que la AGPL, que solo obliga ante los usuarios del servicio);
+- patentes y marcas **quedan expresamente fuera**;
+- «You» incluye **cualquier entidad bajo control común** — definición de grupo, no de filial.
+
+**Es la primera licencia de esta KB cuyo permiso se evalúa por encargo y por país, contra una
+lista que el Banco Mundial reemite cada 1 de julio.** Detalle operativo en `compose/patterns.md`
+(P37) y el corte por región en `intel/market.md`.
+
+### Trending real de la semana, y no es de este plano — hay que decirlo así
+
+| Repo | Licencia (bytes) | ★ | Forks | Push | Qué es |
+|------|------------------|---|-------|------|--------|
+| [maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed) | Apache-2.0 (11.357 B) | **5.868** | 776 | 2026-11-30 | NER clínico + desidentificación de PII HIPAA **local-first**; fue #3 en GitHub Trending en junio de 2026 |
+| [AgenticHealthAI/Awesome-AI-Agents-for-Healthcare](https://github.com/AgenticHealthAI/Awesome-AI-Agents-for-Healthcare) | **SIN FICHERO DE LICENCIA** | 1.293 | 173 | 2026-10-02 | Lista curada de agentes sanitarios |
+| [ajhcs/healthcare-agents](https://github.com/ajhcs/healthcare-agents) | Apache-2.0 (10.714 B) | 55 | 15 | 2026-11-18 | 51 agentes de **administración** sanitaria de EE.UU. como pack de `SKILL.md` |
+| [yhzhu99/HealthFlow](https://github.com/yhzhu99/HealthFlow) | **SIN FICHERO DE LICENCIA** | 59 | 6 | 2026-09-23 | Multi-agente de análisis de HCE; *npj Digital Medicine* 2026 |
+
+Ninguno de los cuatro toca la cadena de suministro. Se tabulan porque el canal de trending los
+devuelve y **el registro honesto exige separar «lo que sube» de «lo que falta»**: lo que sube es
+la capa clínica, y lo que falta sigue siendo la logística. Nótese además que **el repo con
+paper en la cartera de Nature (`HealthFlow`) no tiene licencia y el pack de 51 agentes
+administrativos sí (Apache-2.0)** — tercera confirmación del patrón de c13: el repo de
+investigación se queda sin licenciar, el repo de producto se licencia bien.
 
 ## 2026-11-30 (c15) — 16.361 estrellas de solucionador Apache-2.0, y cero agentes de cuadrante por encima de 0★
 

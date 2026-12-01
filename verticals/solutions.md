@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -535,3 +535,31 @@ paga: seguimiento de expedientes, caducidades, recertificaciones y evidencia de 
    que HRMS ya sabe aplicar.
 3. **Sobre cht-core (AGPL):** nunca dentro. Frontera HTTP, el agente en proceso separado, igual
    que el patrón P13 del pase de imagen.
+
+## Pase 2026-12-01 (c16) — plataformas reales de cadena de suministro sanitaria
+
+Las tres verticales desplegadas del plano, con su licencia leída por bytes. **Ninguna es
+permisiva**, y las tres se personalizan de forma distinta por ese motivo.
+
+| Plataforma | Repo | Licencia (bytes) | ★ | Push | Qué es y dónde está desplegada | Cómo se le pone IA encima |
+|-----------|------|------------------|---|------|-------------------------------|---------------------------|
+| **OpenBoxes** | [openboxes/openboxes](https://github.com/openboxes/openboxes) | **EPL-1.0** (11.447 B) | **938** | 2026-11-30 | WMS sanitario en Groovy: inventario y movimientos de stock de centros de salud y respuesta a desastres | **EPL-1.0 es copyleft débil por FICHERO con concesión de patente.** Se puede combinar con módulos propietarios en una obra mayor; lo que se modifique de un fichero EPL hay que ofrecerlo. ⇒ extender por su API y por módulos nuevos, **no tocar ficheros del núcleo** |
+| **OpenLMIS** | [OpenLMIS/openlmis-ref-distro](https://github.com/OpenLMIS/openlmis-ref-distro) | AGPL-3.0 (34.520 B) | 74 | 2026-11-30 | Sistema de información de commodities de salud de *last mile*; diseñado para entornos de bajos recursos, con despliegues en África | **Trampa cara: AGPL + app web.** El agente **nunca** dentro del proceso; frontera HTTP y proceso separado, igual que el patrón P13 del pase de imagen |
+| **Open mSupply** | [msupply-foundation/open-msupply](https://github.com/msupply-foundation/open-msupply) | **mSupply OSL v1, 6.274 B — restringida por territorio y propósito** | 45 | 2026-11-30 | LMIS para medicamentos de gestión pública; referencia en el Pacífico y África | **Antes de arquitectura, puerta de elegibilidad** (P37): si el beneficiario del servicio de salud no vive en una economía de ingreso bajo o medio del Banco Mundial, **no hay concesión de ninguna clase** |
+
+### El ERP generalista como alternativa cuando la vertical no se puede licenciar
+
+Cuando la puerta de P37 cierra (encargo en Chile, Uruguay, Panamá, EE.UU., Canadá o Europa
+occidental) o cuando el cliente rechaza AGPL, la salida medida de este plano **no es otra vertical
+sanitaria** —no existe ninguna permisiva— sino el almacén de un ERP generalista con la capa GS1
+encima:
+
+- **Odoo / ERPNext** aportan ubicaciones, lotes, caducidades y números de serie ya resueltos.
+  Esta KB ya los tiene fichados en pases anteriores de `verticals/solutions.md`; lo que c16 añade
+  es que **la pieza que les falta para uso farmacéutico es exactamente `gs1/gs1-syntax-engine` +
+  `openepcis/openepcis-epc-digitallink-translator`**, las dos Apache-2.0.
+- El libro mayor de eventos regulatorios (lo que la ley pide conservar y poder presentar) va en
+  `openepcis/epcis-repository-ce`, Apache-2.0, **fuera** del ERP.
+
+Esta es la primera vez en esta KB que la recomendación de vertical es **«no uses la vertical del
+sector»**, y el motivo es de licencia, no de funcionalidad.

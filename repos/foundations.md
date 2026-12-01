@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -1023,3 +1023,42 @@ No son silencio de búsqueda: son huecos medidos, y en los dos casos el acortami
 - **`task shifting health` → 4 resultados**, todos colisión (`Shift from reactive...`, una app de
   tareas de estudio, una nota de vacunación). La delegación de tareas es la recomendación central
   de la OMS para la escasez de personal y **no tiene un solo artefacto**.
+
+## Pase 2026-12-01 (c16) — fundaciones del plano de la cadena de suministro
+
+Nueve piezas fundacionales verificadas por bytes de licencia y por `pushed_at`. La estructura es
+**capa de norma permisiva / capa vertical copyleft sin excepción**, y se detalla en
+`repos/trending.md` (c16).
+
+| Repo | Licencia (bytes) | ★ | Forks | Push | Para qué sirve en un encargo |
+|------|------------------|---|-------|------|------------------------------|
+| [gs1/gs1-syntax-engine](https://github.com/gs1/gs1-syntax-engine) | Apache-2.0 | 54 | — | — | **Parsea y valida** *element strings* y Application Identifiers GS1. Es la pieza que decide si un DataMatrix leído en un almacén es válido |
+| [gs1/gs1-barcode-engine](https://github.com/gs1/gs1-barcode-engine) | Apache-2.0 | 41 | — | — | **Genera** simbología (GS1 DataMatrix, GS1-128). La mitad emisora de la anterior |
+| [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE) | Apache-2.0 (11.357 B) | 66 | 45 | 2026-11-02 | Resolver de GS1 Digital Link: de un código a la ficha, el prospecto o el lote |
+| [gs1/WebVoc](https://github.com/gs1/WebVoc) | Apache-2.0 | 54 | — | — | Vocabulario web de GS1: el puente a datos enlazados |
+| [openepcis/epcis-repository-ce](https://github.com/openepcis/epcis-repository-ce) | Apache-2.0 (11.357 B) | 18 | 6 | 2026-11-28 | **Repositorio de eventos EPCIS 2.0.** El libro mayor de «qué, cuándo, dónde, por qué» de cada unidad |
+| [openepcis/openepcis-epc-digitallink-translator](https://github.com/openepcis/openepcis-epc-digitallink-translator) | Apache-2.0 (11.357 B) | 7 | 4 | 2026-11-28 | Traduce EPC URN ⇄ GS1 Digital Link. Lib Java + extensiones Quarkus |
+| [openepcis/openepcis-event-hash-generator](https://github.com/openepcis/openepcis-event-hash-generator) | Apache-2.0 | 13 | — | — | Hash canónico de eventos: **integridad y no repudio** sin blockchain |
+| [louisaxel-ambroise/epcis](https://github.com/louisaxel-ambroise/epcis) | **Apache-2.0 en aviso corto de 560 B** (la API dice `NOASSERTION`) | 36 | 14 | **2026-11-23** | Implementación **viva** de EPCIS v1.x + 2.0 en .NET 11. La alternativa a la anterior si la casa es Microsoft |
+| [openboxes/openboxes](https://github.com/openboxes/openboxes) | **EPL-1.0** (11.447 B) | **938** | 521 | **2026-11-30** | WMS sanitario desplegado en centros y respuesta a desastres. El incumbente abierto del plano |
+
+### Dos piezas más que hay que conocer para NO usarlas mal
+
+| Repo | Licencia (bytes) | ★ | Push | Por qué entra con advertencia |
+|------|------------------|---|------|-------------------------------|
+| [OpenLMIS/openlmis-ref-distro](https://github.com/OpenLMIS/openlmis-ref-distro) | AGPL-3.0 (34.520 B) | 74 | 2026-11-30 | Sistema de información de last-mile vivo y serio, **pero es una app web bajo AGPL**: alojarla para un cliente activa la cesión de fuente ante sus usuarios |
+| [msupply-foundation/open-msupply](https://github.com/msupply-foundation/open-msupply) | **mSupply OSL v1 (6.274 B)** | 45 | 2026-11-30 | LMIS de referencia en el Pacífico y África, **pero su concesión depende de que el beneficiario viva en una economía de ingreso bajo o medio del Banco Mundial** (P37) |
+
+### Huecos de fundación, medidos
+
+- **`FHIR supply chain` = 1 repo en el mundo** (`gabzsmallz/chp-scis-prototype`, 0★). Los recursos
+  `SupplyRequest`, `SupplyDelivery` e `InventoryReport` existen en la norma y **no tienen una sola
+  implementación abierta con tracción**, mientras `FHIR` aparece 236 veces en esta KB. Es el hueco
+  de fundación más nítido del pase: el estándar clínico y el estándar logístico **no se tocan**.
+- **`GDSN product data healthcare` = 0** y **`UDI device identifier FDA` = 0.** El catálogo maestro
+  de producto —la tabla sin la cual ninguna trazabilidad cuadra— no tiene capa abierta.
+- **`inventory forecasting open source stars:>=100` = 0.** No hay ni un repo de previsión de
+  inventario, de ningún sector, por encima de 100★.
+- **`EPCIS repository stars:>=10` = 4 EN TODO EL MUNDO**, y **dos de los cuatro están parados**
+  (`FasTnT` 2023-02, `Fosstrak` 2019-01). La norma que sostiene la trazabilidad farmacéutica
+  mundial tiene **dos implementaciones vivas**.

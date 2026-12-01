@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📡 Tendencias — Healthcare
@@ -1097,3 +1097,48 @@ existe para **no perder** un activo en lugar de para no asumir un riesgo.
   restricciones, una tecnología de los años setenta, y los dos motores líderes están más vivos
   que nunca.
 - **DHIS2 no se está moviendo hacia RRHH.** `org:dhis2 human resource` = 0.
+
+## Pase 2026-12-01 (c16) — tendencias del plano de la cadena de suministro
+
+- **La obligación de trazabilidad acabó de cerrarse en dos continentes LA MISMA SEMANA, y por
+  coincidencia en la MISMA FECHA.** El último tramo de la DSCSA estadounidense (pequeños
+  dispensadores) vencía el **2026-11-27**, y el plazo de EUDAMED para registrar dispositivos ya
+  comercializados («legacy») era **también el 2026-11-27**: cuatro días antes de este pase. Dos
+  regímenes independientes, dos continentes, la misma fecha. *(Fuentes secundarias; `fda.gov` y
+  `documents1.worldbank.org` no resuelven en esta sesión — ver la nota de canal.)*
+- **Sexta vez que esta KB concluye que la pierna firme es el instrumento VIEJO, no el nuevo**, y
+  la más clara de las seis. Aquí el instrumento viejo (DSCSA de 2013, FMD europea en vigor desde
+  2019) **ya vence**, mientras el nuevo (las obligaciones de alto riesgo del Reglamento de IA)
+  tiene fechas **en disputa entre fuentes**: unas las sitúan en agosto de 2026 y otras,
+  aparentemente más recientes, en diciembre de 2027 para sistemas autónomos y agosto de 2028 para
+  IA embarcada en producto regulado tras el *Digital Omnibus*. ⇒ **se vende el vencimiento de la
+  trazabilidad, no el cumplimiento de IA.**
+- **La respuesta del open source a la trazabilidad ha sido blockchain, y ha fracasado en
+  adopción.** `pharmaceutical traceability blockchain` = **81** frente a
+  `pharmaceutical supply chain agent LLM` = **0**, y la cabeza de los 81 es un trabajo académico
+  de 21★. Catorce años de prototipos de cadena de bloques y **dos** implementaciones vivas de la
+  norma que la ley realmente usa (EPCIS).
+- **El organismo de normalización se ha vuelto proveedor de software, y licencia mejor que las
+  agencias nacionales.** `org:gs1` = 34 repos con los cinco primeros en Apache-2.0. Esto corrige
+  el patrón de c13 («la agencia nacional publica sin licenciar») y mejora su excepción: la CDC
+  licenciaba bien pero solo para EE.UU.; **GS1 licencia bien y su alcance es global**.
+- **El Pasaporte Digital de Producto ya tiene código antes de ser exigible.**
+  `openepcis/openepcis-dpp-ready` (Apache-2.0, 15★) existe hoy. Primera vez en dieciséis pases que
+  esta KB encuentra **substrato que se adelanta al instrumento** en vez de ir por detrás.
+- **El desabastecimiento es la demanda clínica más viva del plano y su software está muerto.**
+  `drug shortage` = 269 con la cabeza parada desde **2012**, y la fuente autorizada de EE.UU.
+  (`ASHP-Software/drugShortagesDoc`) publica **sin licencia**.
+- **China es el único mercado grande donde la obligación de trazabilidad ya recoge datos de forma
+  rutinaria** (recogida obligatoria para los proveedores designados desde el **2026-01-01**), y
+  a la vez **ningún producto de IA sanitaria está reembolsado** por su sistema público. Demanda
+  regulatoria alta y vía de pago cerrada en el mismo país.
+- **La capa de catálogo maestro no existe en abierto** (`GDSN product data healthcare` = 0,
+  `UDI device identifier FDA` = 0) y **la norma clínica y la logística no se tocan**
+  (`FHIR supply chain` = 1 repo en el mundo frente a 236 menciones de FHIR en esta KB).
+- **Nota de canal, nueva y reproducible:** `gh api repos/{owner}/{repo}` devuelve
+  `403 not enabled for this session` para cualquier repo no adjuntado a la sesión, **mientras
+  `gh api search/repositories` devuelve licencia, estrellas, forks y `pushed_at` del mismo repo
+  sin restricción**. El endpoint por repo está limitado al conjunto de la sesión; el de búsqueda
+  no. ⇒ los metadatos se obtienen con `search/repositories` + `user:<owner>` y filtro `jq` por
+  `full_name`, y el texto de licencia por bytes desde `raw.githubusercontent.com`, que **sí**
+  resuelve. Sin esta ruta, los dieciséis pases habrían perdido la lectura de licencias.

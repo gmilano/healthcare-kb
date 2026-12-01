@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -970,3 +970,51 @@ capa agéntica vacía**. Lo nuevo de este pase es que aquí el substrato no es s
 aun así no hay agente. Descarta definitivamente la hipótesis de que la capa agéntica falte por
 inmadurez del substrato: el substrato de cuadrantes es de los más maduros que esta KB ha medido
 en cualquier industria.
+
+## Pase 2026-12-01 (c16) — el plano de la cadena de suministro: el único plano con obligación vigente y cero agentes
+
+Plano: **serialización y trazabilidad del producto, cadena de frío, desabastecimiento y compra.**
+Elegido por censo de ancla ANTES de buscar (`DSCSA` 0, `GS1` 0, `OpenBoxes` 0, `mSupply` 0,
+`OpenLMIS` 0, `stockout` 0, `cold chain` 0, `supply chain` 0, `procurement` 0, `inventory` 0,
+`EUDAMED` 0, `falsified` 0, `counterfeit` 0, `recall` 0, `track and trace` 0 sobre 8.644 líneas).
+
+### No hay agentes de este plano. Hay que decirlo con la consulta en la mano.
+
+**`pharmaceutical supply chain agent LLM` = 0 · `medical supply chain MCP` = 0 ·
+`track and trace serialization pharma` = 0 · `drug supply chain LLM` = 1 (0★, sin licencia).**
+
+El cero sobrevive al acortamiento: `healthcare supply chain agent` = 14 con la cabeza a 0★, y
+`procurement agent LLM` = 179 **pero son de compra pública genérica** (`wakataw/pyproc` MIT 45★
+raspa el portal de licitaciones de Indonesia). No se tabula ninguna fila de agente de este plano
+porque **no existe ninguno por encima de 0 estrellas**, y rellenar la tabla con trabajos de curso
+sin licencia sería exactamente el defecto que esta KB arrastró durante varios ciclos.
+
+**Esto distingue a c16 de los quince pases anteriores por el motivo del vacío.** En c13 el vacío
+coexistía con un obligado sin presupuesto (un ministerio financiado por donantes bajo un
+instrumento no vigente). Aquí el obligado es **privado, identificable y con presupuesto**
+—fabricante, distribuidor mayorista y dispensador— y la obligación **está vigente esta misma
+semana**. Es el primer plano de la KB en el que las dos primeras condiciones de P33 se cumplen
+limpiamente y el vacío agéntico persiste igualmente.
+
+### Los agentes y modelos que SÍ existen y son adoptables — ninguno es de este plano
+
+| Nombre | Repo | Licencia (bytes) | ★ | Forks | Push | Qué hace | ¿De este plano? |
+|--------|------|------------------|---|-------|------|----------|-----------------|
+| OpenMed | [maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed) | Apache-2.0 (11.357 B) | **5.868** | 776 | 2026-11-30 | NER clínico y desidentificación de PII HIPAA **en hardware propio**; +2.200 modelos médicos | **No.** Capa clínica |
+| healthcare-agents | [ajhcs/healthcare-agents](https://github.com/ajhcs/healthcare-agents) | Apache-2.0 (10.714 B) | 55 | 15 | 2026-11-18 | 51 agentes especialistas de **administración** sanitaria de EE.UU. como pack de `SKILL.md` | **No**, pero es el más cercano: administración, no logística |
+| HealthFlow | [yhzhu99/HealthFlow](https://github.com/yhzhu99/HealthFlow) | **SIN FICHERO DE LICENCIA** | 59 | 6 | 2026-09-23 | Multi-agente autoevolutivo de análisis de HCE (*npj Digital Medicine* 2026) | **No.** Y no es adoptable: sin licencia no hay concesión |
+| GS1 Digital Link Resolver CE | [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE) | Apache-2.0 (11.357 B) | 66 | 45 | 2026-11-02 | Resuelve un identificador GS1 a los datos del producto | **Sí**, pero es servicio, no agente |
+| OpenEPCIS Repository CE | [openepcis/epcis-repository-ce](https://github.com/openepcis/epcis-repository-ce) | Apache-2.0 (11.357 B) | 18 | 6 | 2026-11-28 | Repositorio de eventos EPCIS 2.0 | **Sí**, pero es infraestructura, no agente |
+
+Las cuatro primeras filas son medición del canal de trending, no de este plano, y se marcan como
+tales en la última columna. Las dos últimas son la infraestructura real sobre la que un agente de
+este plano **tendría** que apoyarse, y están licenciadas para ello.
+
+### El dato que mejor resume el pase
+
+**`pharmaceutical traceability blockchain` = 81 frente a `pharmaceutical supply chain agent LLM` = 0.**
+La respuesta tecnológica a la trazabilidad farmacéutica que el open source ha producido hasta hoy
+es **blockchain, no agentes**, en proporción 81 a 0. Y la cabeza de esos 81
+(`swapniltake1/Drug-Tracebility-in-suplychain-using-blockchain-java`, Apache-2.0, 21★) es un
+trabajo académico. Donde hay obligación legal vigente, presupuesto privado y norma abierta, lo
+que falta no es la tecnología: **falta el producto**.

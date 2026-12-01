@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -354,6 +354,30 @@ sí sola es la infracción.
   32★, push 2026-11-21) y `cyanheads/npi-providers-mcp-server` (Apache-2.0) dan NPPES/NPI y
   especialidades NUCC ya resueltos, y el segundo **ya es un servidor MCP**. Es la pieza con menor
   coste de arranque del plano.
+#### c16 · Cadena de suministro y trazabilidad (2026-12-01)
+
+**La oportunidad mejor fechada de los dieciséis pases: el último tramo de la DSCSA venció el
+2026-11-27, cuatro días antes de este pase.** La ley exige trazabilidad electrónica a nivel de
+envase y su calendario escalonado ya terminó: fabricantes en mayo de 2025, distribuidores
+mayoristas en agosto de 2025, grandes dispensadores en noviembre de 2025 y **pequeños
+dispensadores el 2026-11-27**. La ley es **neutra en tecnología**: no impone producto, lo que deja
+el espacio abierto a una implementación abierta.
+
+- **Comprador identificable y privado**, a diferencia de c13: fabricante, distribuidor mayorista y
+  dispensador. Los pequeños dispensadores (farmacia independiente, consultorio) son el cohorte que
+  acaba de entrar y **el que menos capacidad interna tiene** — es ahí donde un encargo de
+  implantación tiene demanda natural.
+- **El cuello de botella reportado no es el modelo, es la integración** entre HCE, ERP y el pedido
+  al proveedor, y la **preparación de la contraparte**. Eso es trabajo de integración, que es
+  exactamente lo que un estudio vende.
+- **Cero competencia abierta:** la sigla `DSCSA` en GitHub devuelve 56 repos de los que los dos
+  primeros son **PowerShell Desired State Configuration** y el único real es un documento de 2★.
+- **Oferta a construir:** la espina P38 (Apache-2.0 íntegra) + el agente de conciliación de
+  excepciones, que es la función que hoy hace a mano un técnico.
+- **Riesgo a declarar:** `ASHP-Software/drugShortagesDoc`, la fuente autorizada de
+  desabastecimiento del país, **publica sin licencia**; el dato de escasez no se puede
+  redistribuir sin permiso expreso.
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -564,6 +588,30 @@ Oportunidades:
   lista de 2026 con un resultado **en borrador de 36 países**, y al cierre de este pase la lista
   final **no estaba publicada**; el Reino Unido sigue aplicando la de 2023. **Construir contra la
   lista de 2023 y parametrizar la fuente**, no contra el borrador.
+#### c16 · Cadena de suministro y trazabilidad (2026-12-01)
+
+**Dos obligaciones vivas y una tercera con fecha en disputa.** EUDAMED pasó a obligatorio en
+cuatro de sus seis módulos el **2026-05-28** (registro e identificación: fabricantes, importadores
+y representantes autorizados necesitan número de registro único para poner producto en el
+mercado), y los dispositivos ya comercializados debían registrarse antes del **2026-11-27** —
+**la misma fecha que el último tramo de la DSCSA en EE.UU.** La FMD (medicamentos falsificados)
+está en vigor desde 2019 y no se re-verificó en este pase.
+
+- **Lo que NO se puede vender como fecha:** las obligaciones de alto riesgo del Reglamento de IA.
+  Las fuentes **se contradicen** entre agosto de 2026 y, aparentemente más reciente, diciembre de
+  2027 para sistemas autónomos y agosto de 2028 para IA embarcada en producto regulado tras el
+  *Digital Omnibus*. ⇒ **se vende EUDAMED y FMD, que vencen; no el Reglamento de IA, que se mueve.**
+- **El substrato se adelanta al instrumento, y es la primera vez en la KB:**
+  `openepcis/openepcis-dpp-ready` (Apache-2.0, 15★) implementa **Pasaporte Digital de Producto**
+  antes de que sea exigible. Para un cliente europeo es la pieza con la que se demuestra que la
+  arquitectura no habrá que rehacerla.
+- **Oportunidad específica:** `openregulatory/eudamed-api` (20★) es una referencia **no oficial** de
+  la API de EUDAMED y **no tiene fichero de licencia** (push 2025-04). El hueco es un cliente de
+  EUDAMED licenciado y mantenido — no existe.
+- **Reino Unido aparte:** la MHRA creó en septiembre de 2025 una Comisión Nacional **no
+  estatutaria** sobre regulación de la IA en salud, con marco previsto para 2026. No vinculante:
+  es conversación, no obligación.
+
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -758,6 +806,30 @@ Oportunidades:
   `SanRaksha` Apache-2.0 4★, una decena a 0★). Lo desplegado de verdad es `medic/cht-core`
   (**AGPL-3.0**, 565★, 438 forks). Oportunidad real y riesgo real en la misma frase: hay hueco de
   plataforma, y la plataforma existente contagia si se incorpora.
+#### c16 · Cadena de suministro y trazabilidad (2026-12-01)
+
+**Es la única región donde la obligación de trazabilidad ya está RECOGIENDO DATOS de forma
+rutinaria, y a la vez la vía de pago está cerrada.** La NHSA china inició el despliegue nacional
+de códigos de trazabilidad de medicamentos en 2024, y la **recogida obligatoria de datos de
+trazabilidad para los proveedores sanitarios designados rige desde el 2026-01-01**.
+
+- **La NMPA publicó Opiniones de implementación sobre IA y regulación de medicamentos** en marzo o
+  abril de 2026 (**las fuentes discrepan en el mes**), con objetivo de un sistema integrado de
+  regulación de medicamentos e IA **para 2030**, y mencionan expresamente la supervisión
+  inteligente **de toda la cadena, desde I+D hasta distribución**. Exigen además trazabilidad,
+  controlabilidad y supervisión humana de los modelos.
+- **La contradicción que define la región:** demanda regulatoria alta y **ningún producto de IA
+  sanitaria reembolsado** por el sistema público chino, sin ley unificada de IA sanitaria. ⇒ el
+  comprador no es el sistema público: es el **fabricante o el distribuidor** que debe cumplir.
+- **India:** códigos QR en envases de API (principios activos). La cobertura de seguimiento de
+  producto de especialidad que citan las fuentes (~60 %) es de **blog comercial y no se considera
+  citable**.
+- **Singapur:** directrices MOH/HSA de IA en salud de marzo de 2026, útiles como marco de buenas
+  prácticas aunque **no cubren fabricación farmacéutica**.
+- **Riesgo de concentración, igual que el que c13 midió en AMR:** la implementación de EPCIS más
+  estrellada de la región, `JaewookByun/epcis` (Oliot, Apache-2.0, 51★, 57 forks), es de **un
+  autor académico** y lleva **once meses sin push** (2026-01-15).
+
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -1022,6 +1094,50 @@ Oportunidades:
   es el motor global (Apache-2.0) y lo que se construye es el modelo local. Riesgo a nombrar, ya
   registrado por esta KB: los modelos entrenados con datos de otras regiones **no reflejan el
   contexto local**, y aquí el «contexto» es el convenio laboral, que es nacional.
+#### c16 · Cadena de suministro y trazabilidad (2026-12-01)
+
+**La región se parte en dos por dos motivos distintos, y hay que tratarlos por separado.**
+
+**1) Por madurez regulatoria: Argentina opera, Brasil sigue pilotando.**
+
+- **Argentina — vigente y exigente.** El Sistema Nacional de Trazabilidad de la ANMAT obliga a
+  **reportar en línea cada movimiento**, lo que habilita monitoreo en tiempo real; antes,
+  estupefacientes y psicotrópicos se controlaban con **vales en papel** a nivel jurisdiccional.
+  La **Disposición 6223/2025** amplió el listado de IFA trazables y fijó criterios de inclusión y
+  exclusión. La **Disposición 2891/2026** (mayo de 2026) añadió acceso al prospecto por QR o
+  DataMatrix, y **no** sustituye la identificación unitaria ni el reporte de movimientos. En el
+  Congreso se aprobó en Diputados (241 votos) la trazabilidad obligatoria y en tiempo real de
+  inyectables parenterales y sus materias primas — **no se pudo confirmar que sea ley: no se cita
+  como vigente.**
+- **Brasil — diecisiete años de ley y todavía piloto.** El SNCM nace de la **Lei 11.903/2009**
+  (una fuente la atribuye a la Lei 13.410/2016: **conflicto de fuentes**), con RDC de 2019 fijando
+  la fase de implantación y activación de los miembros de la cadena por ANVISA y DATAPREV desde
+  abril de 2022; la implantación **sigue vía proyectos piloto** y **no se localizó una
+  actualización oficial de estado para 2026**. ⇒ el discurso en Brasil **no es cumplir una fecha**,
+  es *estar listo cuando la fecha llegue*. **No confundir con el SNCR**, que es el sistema de
+  receta y es otra cosa.
+
+**2) Por licencia: la vertical de referencia del plano NO se puede usar en media región.**
+
+La licencia de `open-msupply` concede derechos **solo** para atender a personas en economías de
+ingreso **bajo o medio** del Banco Mundial (lista de julio de 2026):
+
+| Dentro de la concesión | **Fuera de la concesión (ingreso alto)** |
+|---|---|
+| Argentina, Brasil, México, Colombia, Perú, Ecuador, Bolivia, Paraguay | **Chile, Uruguay, Panamá** |
+
+⇒ **Es el hallazgo más accionable del pase para esta región.** Un encargo de LMIS en Uruguay,
+Chile o Panamá **no tiene concesión alguna** sobre open-mSupply y debe ir por la ruta de
+`verticals/solutions.md` (ERP generalista + capa GS1 Apache-2.0). El mismo encargo en Argentina o
+Brasil sí puede apoyarse en él, con la obligación de publicar la obra entera descargable.
+**Verificar la lista en cada encargo: el Banco Mundial la reemite cada 1 de julio.**
+
+**Lo que no hay, medido:** ni un repo de trazabilidad sanitaria de autoría latinoamericana con
+tracción. La única pieza LATAM del plano es `galenzo17/gs1-go` (MIT, 1.087 B, **2★**, push
+2026-11-13), una librería Go de parseo de AIs GS1 — real, viva y permisiva, pero de **dos
+estrellas**. El substrato de la región, igual que el África de c13, **no es de autoría propia: es
+despliegue**.
+
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -2041,3 +2157,96 @@ Constancia de método, porque afecta a todo lo regulatorio de arriba:
 - **(k) Credencialización: reclasificado como imposible de licenciamiento de datos**, no como
   hueco de mercado — mismo diagnóstico que el ciclo de ingresos con CPT. Lo vendible es la
   orquestación encima del acceso que el cliente ya paga.
+
+## Pase 2026-12-01 (c16) — el plano de la cadena de suministro: el primer plano con obligado privado, fecha vencida y cero oferta agéntica
+
+### El hallazgo central: P33 se cumple en sus dos primeras condiciones y el vacío persiste
+
+c13 formuló **P33, la regla del pagador**, con tres preguntas en orden. Aplicada a este plano:
+
+| Pregunta de P33 | c13 (población) | **c16 (cadena de suministro)** |
+|---|---|---|
+| ¿Quién está obligado y tiene presupuesto? | Ministerio financiado por donantes | **Fabricante, distribuidor mayorista y dispensador: PRIVADOS** ✅ |
+| ¿Es vinculante HOY? | No (anexo PABS pendiente) | **Sí: DSCSA cerró su último tramo el 2026-11-27; EUDAMED legacy el 2026-11-27; China recoge datos desde el 2026-01-01; ANMAT opera** ✅ |
+| ¿Hay cifra de daño en fuente primaria? | No | **No obtenida en este pase** ❌ |
+
+**Es el primer plano de los dieciséis en el que las dos primeras condiciones se cumplen
+limpiamente.** Y el vacío agéntico es igual de absoluto que donde no se cumplían:
+`pharmaceutical supply chain agent LLM` = **0**, `medical supply chain MCP` = **0**. Eso **refuta
+la explicación más cómoda** que esta KB venía arrastrando —que la capa agéntica falta donde no hay
+comprador— y la sustituye por una más incómoda: **falta también donde hay comprador privado,
+obligación vencida y norma abierta.** Lo que falta, por tercera vez consecutiva pero ahora sin
+excusa de mercado, **es el producto**.
+
+### La estructura de la oferta, medida — y es la inversa de c13
+
+| Capa | Licencia | Evidencia |
+|------|----------|-----------|
+| Norma e identificación | **PERMISIVA, y la publica el normalizador** | `org:gs1` = 34 repos, **los 5 primeros Apache-2.0**; `org:openepcis` = 28, **los 6 primeros Apache-2.0** |
+| Implementación de EPCIS | **PERMISIVA pero diminuta** | `EPCIS repository stars:>=10` = **4 en el mundo**, y **2 de los 4 parados** (2023, 2019) |
+| Vertical desplegada | **COPYLEFT AL 100 %, SIN UNA EXCEPCIÓN** | OpenBoxes EPL-1.0 938★ · OpenLMIS AGPL-3.0 · open-mSupply licencia territorial propia · cold-chain GPL-3.0 · openboxes-mobile **sin fichero** |
+| Agéntica | **INEXISTENTE** | 0 / 0 / 1(0★) / 14(cabeza 0★) |
+
+**PRIMERA VEZ EN DIECISÉIS PASES QUE LA CAPA VERTICAL NO OFRECE NI UNA OPCIÓN PERMISIVA.** c13
+pudo escribir «DHIS2 es la única vertical permisiva del plano» (BSD-3). Aquí **no hay ninguna**, y
+por eso la recomendación de `verticals/solutions.md` es, por primera vez, **no usar la vertical del
+sector** sino un ERP generalista con la capa GS1 encima.
+
+### Players del plano — y por primera vez el mejor licenciante es un organismo de normalización
+
+| Actor | Tipo | Papel medido |
+|-------|------|--------------|
+| **GS1** | Organismo de normalización global | **El mejor licenciante del plano.** 34 repos, los 5 más estrellados Apache-2.0: resolver, motor de sintaxis, motor de simbología, vocabulario web |
+| **OpenEPCIS** | Proyecto/comunidad | 28 repos Apache-2.0, incl. **Pasaporte Digital de Producto** antes de ser exigible |
+| **OpenBoxes** | ONG / comunidad | Incumbente abierto del WMS sanitario (938★), EPL-1.0, activo |
+| **OpenLMIS** | Consorcio de donantes | *Last mile* de commodities de salud, AGPL-3.0, activo |
+| **mSupply Foundation** | Fundación (Nueva Zelanda) | LMIS con **licencia propia restringida por territorio** |
+| **ASHP** | Sociedad profesional (EE.UU.) | Fuente autorizada de desabastecimiento; **publica sin licencia** |
+| **McKesson** | Distribuidor mayorista | Canal digital donde los clientes acceden a datos de transacción DSCSA |
+
+**Esto corrige y mejora el hallazgo de c13.** c13 concluyó que «la CDC es el mejor licenciante del
+plano pero de menor alcance (todo específico de EE.UU.)» y lo registró como la primera vez que *NA
+tenía la mejor licencia y el peor alcance*. Aquí el mejor licenciante **no es una agencia
+nacional sino el organismo normalizador global**, y por tanto **su alcance es global por
+construcción**: la misma tubería sirve en los cuatro canales regionales. El patrón fiable no es
+«la agencia nacional publica sin licenciar» —depende de la agencia, como ya avisó c13— sino
+**«quien publica la norma, la licencia bien»**, que hasta ahora no ha fallado.
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase
+
+- **Toda cifra de tamaño de mercado de cadena de suministro sanitaria.** Lo encontrado procede de
+  *market research* y blogs de proveedor (incluido un «11,58 B USD para 2033» y un «40,11 % de
+  cuota de NA en 2025»): **dispersión y origen comercial** ⇒ se usa la dirección, no el punto.
+  **Tercer plano de esta KB sin daño cuantificado en fuente primaria**, tras el DDI clínico de c11
+  y la vigilancia de c13, y por la regla 3 de P31/P33 eso significa que la tercera condición del
+  pagador **sigue abierta**.
+- **Las fechas de la DSCSA y de EUDAMED**: coherentes entre varias fuentes secundarias, pero
+  **`fda.gov` no resuelve en esta sesión** (ver nota de canal en `intel/trends.md`), así que **no
+  están confirmadas en fuente primaria**. Se citan como secundarias y con esa marca.
+- **La clasificación de renta del Banco Mundial**: `documents1.worldbank.org` **tampoco resuelve**.
+  Umbral FY27 (> 14.375 USD) y la pertenencia de Chile, Uruguay y Panamá a ingreso alto provienen
+  de **listas secundarias concordantes**; la lista debe reconsultarse **en cada encargo**.
+- **Las fechas de las obligaciones de alto riesgo del Reglamento de IA de la UE**: fuentes
+  **contradictorias** (agosto 2026 vs. diciembre 2027 / agosto 2028 tras el *Digital Omnibus*).
+- **El mes de las Opiniones de la NMPA china** (marzo vs. abril de 2026) y el **~60 % de cobertura
+  de trazabilidad de especialidades en India** (blog comercial).
+- **Los pronósticos de 2026 de consultora** (inversión en salud digital de 4.000 M USD en el
+  1T 2026 y +33 % interanual; coste medio de brecha sanitaria de 7,42 M USD): dirección
+  defendible, **números no atribuibles a fuente primaria**.
+
+### Huecos de este plano — por función, con artefacto cuando existe
+
+- **(m) El puente FHIR ⇄ logística.** `FHIR supply chain` = **1 repo en el mundo** (0★) frente a
+  **236** menciones de FHIR en esta KB. `SupplyRequest`, `SupplyDelivery` e `InventoryReport` están
+  en la norma y **no tienen implementación abierta con tracción**. Hueco mejor definido del pase y
+  **no requiere capa agéntica**: es integración de dos normas que ya existen.
+- **(n) El cliente de EUDAMED licenciado.** `openregulatory/eudamed-api` (20★) es no oficial y
+  **sin fichero de licencia**, último push 2025-04.
+- **(o) El catálogo maestro de producto en abierto.** `GDSN product data healthcare` = **0** y
+  `UDI device identifier FDA` = **0**: la tabla sin la cual ninguna trazabilidad cuadra no tiene
+  capa abierta.
+- **(p) La previsión de desabastecimiento.** `stockout forecasting health` = 18 repos **todos a 0★
+  y sin licencia**; `drug shortage` = 269 con la cabeza **parada desde 2012**. Demanda clínica
+  inmediata, software muerto.
+- **(q) El ciclo de vida del producto en EPCIS tras un recall.** `recall` = 0 en esta KB y no se
+  localizó artefacto: el evento más caro de la cadena (la retirada) no tiene soporte abierto.
