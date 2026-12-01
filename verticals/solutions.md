@@ -563,3 +563,55 @@ encima:
 
 Esta es la primera vez en esta KB que la recomendación de vertical es **«no uses la vertical del
 sector»**, y el motivo es de licencia, no de funcionalidad.
+
+## Pase 2026-12-01 (c17) — la vertical del registro civil: la primera de esta KB que NO es sanitaria
+
+Las dieciséis verticales anteriores de este fichero son sistemas **clínicos** (EMR, LIS, PACS,
+HIS, seguros). El plano del registro civil introduce una vertical que **el estudio no tenía
+mapeada y que no es software sanitario**: el registro de hechos vitales es una función de
+**gobierno civil** que recibe una notificación del sistema de salud y emite un **acto jurídico**.
+Quien llegue a este encargo con el catálogo clínico llega con el catálogo equivocado.
+
+| Plataforma | Licencia (byte-read) | Stack | Caso de uso | Tracción | Región |
+|---|---|---|---|---|---|
+| [opencrvs/opencrvs-core](https://github.com/opencrvs/opencrvs-core) | **MPL-2.0** (18.494 B, `baf71bd9842d`) | TypeScript / Node / React | Registro civil completo: notificación → declaración → validación → registro → **certificado**. *Digital Public Good*; diseñado para **baja conectividad y trabajo offline** | **123★ / 114 forks** · push **2026-12-01** | Global |
+| [opencrvs/opencrvs-countryconfig](https://github.com/opencrvs/opencrvs-countryconfig) | **MPL-2.0** (20.113 B, `a19c63485444`) | TypeScript | **El punto de personalización real**: formularios (incl. declaración de defunción), plantillas de certificado, jerarquía administrativa, idiomas | 2★ / **83 forks** · push 2026-11-24 | Global |
+| [opencrvs/dci-crvs-api](https://github.com/opencrvs/dci-crvs-api) | **MIT** (`package.json`, sin fichero) | TypeScript | API de interoperabilidad del estándar **DCI** (Digital Convergence Initiative) | 3★ · push 2026-09-15 | Global |
+| [opencrvs/mosip](https://github.com/opencrvs/mosip) | **MPL-2.0** (`package.json`, sin fichero) | TypeScript | Capa de interoperabilidad **OpenCRVS ⇄ MOSIP** (identidad digital). Une el hecho vital con el padrón de identidad | 2★ / 5f · push 2026-09-18 | Global |
+| [getodk/central](https://github.com/getodk/central) | **Apache-2.0** (10.493 B, `c93c2d53df30`) | Node / PostgreSQL | Servidor de recogida de formularios. **Es el substrato obligatorio de la autopsia verbal**: el Instrumento OMS 2022 se distribuye como XLSForm de ODK | **233★** · push **2026-12-01** | Global |
+| [getodk/collect](https://github.com/getodk/collect) | **Apache-2.0** (10.493 B, `c93c2d53df30` — *bytes idénticos a `central`*) | Android | Cliente móvil offline de recogida. Lo que usa el entrevistador de autopsia verbal en campo | **808★** · push 2026-11-30 | Global |
+
+### La regla de personalización, aplicada a esta vertical
+
+**MPL-2.0 es copyleft por fichero**, y eso encaja con la arquitectura que el propio proyecto
+propone: **toda la configuración de país es un repositorio aparte** (`countryconfig`, bifurcado 83
+veces). ⇒ **El patrón correcto es bifurcar `countryconfig` y añadir ficheros nuevos, nunca parchear
+`opencrvs-core`.** Un módulo nuevo en ficheros propios no arrastra obligación de publicación;
+modificar los ficheros del núcleo sí obliga a publicar **esos ficheros**. Es la misma banda que
+esta KB ya aceptó para OpenMRS, Bahmni, Mirth y OpenELIS, y aquí es **más cómoda que en ninguna
+otra vertical** porque el proyecto ya separó el punto de extensión del núcleo.
+
+ODK es **Apache-2.0**, es decir sin restricción en el entregable: la capa de recogida se puede
+integrar directamente.
+
+### Lo que esta vertical NO hace — y es, otra vez, la mitad facturable
+
+Igual que en education y en automotive, la plataforma **gestiona el expediente y no determina el
+deber**. OpenCRVS lleva el flujo de la declaración al certificado, y **no**:
+
+- **no codifica la causa de muerte** (eso es DORIS/Iris/CIE-11, y ninguno es verificable como
+  abierto — ver `agents/top.md`);
+- **no aplica las reglas de selección de causa básica**;
+- **no valida contra el formato que el regulador exige** (en EE.UU., VRDR/IJE: eso es
+  `nightingaleproject`, Apache-2.0, y es **otro repositorio y otra organización**);
+- **no resuelve la escrutinio médico previo al registro** que la reforma británica de 2024
+  convirtió en obligatorio.
+
+⇒ **El ensamblaje de un encargo de este plano son tres piezas de tres dueños distintos**
+(OpenCRVS MPL-2.0 + Nightingale Apache-2.0 + un codificador de causa que **no existe en abierto**),
+y la tercera es exactamente la que hay que construir o licenciar. Las recetas están en
+`compose/patterns.md` **P46–P49**.
+
+**No se tabula** el portal `opencrvs/spc-cod-portal` (0★, sin descripción, `NOASSERTION`) ni los
+repos de demo por país (`opencrvs-euanland`, `opencrvs-lauriland`, `pankajland`): existen y están
+vivos, pero son **entornos de ejemplo**, no verticales desplegables.

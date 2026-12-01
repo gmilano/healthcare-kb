@@ -1142,3 +1142,69 @@ existe para **no perder** un activo en lugar de para no asumir un riesgo.
   no. ⇒ los metadatos se obtienen con `search/repositories` + `user:<owner>` y filtro `jq` por
   `full_name`, y el texto de licencia por bytes desde `raw.githubusercontent.com`, que **sí**
   resuelve. Sin esta ruta, los dieciséis pases habrían perdido la lectura de licencias.
+
+## Pase 2026-12-01 (c17) — el plano del registro civil y la certificación de la muerte
+
+### Lo que está pasando ahora, con fecha
+
+1. **La mortalidad de EE.UU. se está mudando a FHIR, por fases y con fecha.** El NCHS adoptó
+   **FHIR R4** y la **VRDR IG**; el boletín NVSS de **junio de 2026** cuenta **39 jurisdicciones con
+   pre-certificación de mortalidad FHIR completada**, con eventos de prueba trimestrales (12
+   jurisdicciones el 1-2 de junio) y una guía escrita del proceso publicada en **marzo de 2026**.
+   Es el único deber de este plano con **criterio de aceptación público y código de referencia
+   permisivo**.
+2. **La CIE-11 ya tiene codificación de mortalidad operativa: Iris está disponible para ICD-11
+   desde noviembre de 2025.** Es el cambio técnico más consecuente del plano —cambia el esquema de
+   salida de toda la cadena— y **no hay implementación abierta que lo acompañe**.
+3. **El Reino Unido lleva dos años con un deber estatutario nuevo y sin software.** Desde el
+   **9-sep-2024** toda muerte no derivada al *coroner* exige escrutinio independiente antes del
+   registro. Las cifras de la ONS para 2025 (**1,1 %**, 6.141 muertes) **no cuadran con un deber
+   universal** y se publican aquí como discrepancia.
+4. **India mandató el canal digital y el cuello de botella es el portal.** Registro obligatorio en
+   el **CRS** desde el **1-oct-2023**, con el certificado digital como prueba única, y reportes de
+   congelamientos y demoras con **23 estados y 6 UT** migrados.
+5. **Agentes: aparecen, pero se detienen antes del acto reservado.** Seis herramientas permisivas
+   verificadas (2 servidores **MCP**), **ninguna** selecciona la causa básica. Y nace este mes un
+   *benchmark* de **alucinación de códigos** (`phantom-codes`, MIT, 2026-11-03) que mide
+   precisamente ese límite.
+
+### La tendencia de fondo, y es una corrección de la ley del ciclo anterior
+
+c16 sostuvo que **«quien publica la norma, la licencia bien»**. Este plano lo rompe: **HL7 publica
+la IG de VRDR en 251 ficheros sin un solo fichero de licencia**, y la **OMS distribuye el
+Instrumento de Autopsia Verbal 2022 sin licencia** (7 ficheros, 23 forks). Lo permisivo es la capa
+**cliente**, escrita por un **contratista** (MITRE, Apache-2.0 ×6).
+
+La regla que sobrevive, y que esta KB registra como **P39** en `intel/market.md`: **la capa en que
+aparece código abierto es la misma capa que el regulador publica.** Formato ⇒ clientes de escritura
+(NA). Almacén de datos ⇒ analítica de lectura (Brasil: 4 artefactos, **4 de lectura, 0 de
+registro**). Portal ⇒ sólo auditoría externa del fallo (India). Proceso ⇒ nada (Reino Unido).
+
+Y el caso que esta flota no había visto: **el binario gratuito** (Iris, DORIS). Un binario oficial
+y gratis **esteriliza la capa** más que la ausencia de herramienta, porque ocupa el nicho sin
+conceder derechos. **Por eso el acto central del plano —codificar la causa básica— no tiene
+implementación abierta verificable en ninguna región.**
+
+### Nota de canal (y de instrumento) de este pase
+
+- **Sexto pase consecutivo sin texto regulatorio primario.** `cdc.gov`, `icd.who.int`, `who.int`,
+  `ons.gov.uk`, `legislation.gov.uk`, `crvsgateway.info`, `bfarm.de` y `opencrvs.org` dan **HTTP
+  000**; `WebFetch` devuelve **`getaddrinfo ENOTFOUND`** ⇒ fuera de los dominios permitidos de la
+  sesión. Lo verificable de primera mano es **GitHub** (git, API de búsqueda y raw).
+- **`codeload.github.com` da 403 por el proxy** (defecto nuevo): no sirve para listar árboles; hay
+  que usar **clon superficial**.
+- **Sigue vigente** el defecto de canal de c16: `gh api repos/{owner}/{repo}` da **403** para repos
+  no adjuntados, mientras `search/repositories` devuelve los mismos campos de los mismos repos.
+- **El conteo de patrones no se puede anclar en un solo nivel de encabezado.** `compose/patterns.md`
+  usa **`## P1`-`P12` Y `### P13`-`P45`**: `grep '^## P'` da «máximo 12» cuando el máximo real es
+  **45**. La regla correcta es
+  `grep -oE '^#{2,4} P[0-9]+' | grep -oE '[0-9]+' | sort -n | tail -1`. Y `tail` sobre el fichero da
+  **orden de fichero, no numérico**.
+- **El censo ingenuo mintió dos veces más, y una de forma nueva.** `organ` = **48** hits y
+  `\borgan\b` = **0**: los 48 son *«organization»*. Y **`\bSIM\b` = 6 hits que son todos
+  *«simétrico»***, porque en el locale C la **`é` es un byte no-palabra** y crea un límite `\b` a
+  mitad de palabra. ⇒ **en una KB en prosa española, `\b` no es fiable junto a acentos.** Cuarta KB
+  consecutiva en la que el censo ingenuo habría declarado cubierto un plano virgen.
+- **En este plano el fork sustituye a la estrella como señal.** `opencrvs-countryconfig` tiene
+  **83 forks y 2★** porque **cada país bifurca su configuración**: ordenar por estrellas mide lo
+  contrario de la adopción.

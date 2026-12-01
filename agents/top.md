@@ -1018,3 +1018,58 @@ es **blockchain, no agentes**, en proporción 81 a 0. Y la cabeza de esos 81
 (`swapniltake1/Drug-Tracebility-in-suplychain-using-blockchain-java`, Apache-2.0, 21★) es un
 trabajo académico. Donde hay obligación legal vigente, presupuesto privado y norma abierta, lo
 que falta no es la tecnología: **falta el producto**.
+
+## Pase 2026-12-01 (c17) — el plano del registro civil y la certificación de la muerte
+
+Plano nuevo y **virgen en 21 de 22 anclas** medidas antes de buscar (`OpenCRVS` 0, `CRVS` 0,
+`VRDR` 0, `verbal autopsy` 0, `InterVA` 0, `MCCD` 0, `medical examiner` 0, `cause of death` 0,
+`death certificate` 0, `civil registration` 0, `ICD-11` 0, `stillbirth` 0, `coroner` 0, `NVSS` 0,
+`SINASC` 0, `EDRS` 0, `Iris` 0, `Nightingale` 0, `openVA` 0, `vital statistic` 0, `transplant` 0).
+Lo único no virgen: `NCHS` = 2 (una mención de ICD-10-CM como dominio público) — **se declara en
+vez de revenderse como hallazgo**.
+
+### La capa agéntica del plano — seis entradas reales, y ninguna toca la certificación
+
+| Agente / herramienta | Licencia (byte-read) | Tipo | Qué hace, medido | Tracción | Región |
+|---|---|---|---|---|---|
+| [cyanheads/medical-codes-mcp-server](https://github.com/cyanheads/medical-codes-mcp-server) | **Apache-2.0** (11.317 B, `7915fc5b0477`) | Servidor MCP | Decodifica, busca, valida y cruza códigos médicos de EE.UU. incl. ICD-10-CM | 4★/1f · push **2026-11-16** | Global |
+| [stabgan/mcp-icd10](https://github.com/stabgan/mcp-icd10) | **MIT** (1.063 B, `5036e4463aab`) | Servidor MCP *offline* | Consulta ICD-10-CM, ICD-9-CM e ICD-10 OMS **sin red** — relevante donde el registro es rural y sin conectividad | 4★/2f · push 2026-03-14 | Global |
+| [akashdvv/icd10-coding-assistant](https://github.com/akashdvv/icd10-coding-assistant) | **MIT** (1.094 B, `a98a8b529ee1`) | Asistente LLM híbrido | Búsqueda híbrida + reescritura y selección por LLM sobre ICD-10-CM; *84 % exact-code* **autodeclarado, no verificado aquí** | 0★ · push 2026-10-29 | Global |
+| [HistLab/Coding-historical-causes-of-death-data-with-Large-Language-Models](https://github.com/HistLab/Coding-historical-causes-of-death-data-with-Large-Language-Models) | **MIT** (1.063 B, `97fce0b2ba0e`) | LLM de causa de muerte | Asigna ICD-10 a causas de muerte en texto libre con Llama 2; **publica los prompts**. Corpus **histórico**, no certificados actuales | 1★ · push 2023-12-06 | Global |
+| [briankfung/phantom-codes](https://github.com/briankfung/phantom-codes) | **MIT** (1.068 B, `b44796767de3`) | *Benchmark* de alucinación | Mide alucinación, exactitud y coste en **24 configuraciones de LLM y prompt** de codificación médica | 2★/1f · push **2026-11-03** | North America |
+| [RodrigoZepeda/WHOicd](https://github.com/RodrigoZepeda/WHOicd) | **MIT por referencia** — ver nota | Cliente de API | Envuelve la ICD API v2 de la OMS e incluye **`doris()`**, la selección de causa básica de la OMS | 8★/1f · push 2024-07-25 | Global |
+
+**Seis filas, seis repos reales, seis licencias establecidas por lectura de bytes.** No se rellena
+a diez: lo que hay es esto.
+
+### El hallazgo que importa para un encargo: la capa agéntica NO cubre el acto certificatorio
+
+Las seis entradas hacen **búsqueda, traducción y crítica de códigos**. Ninguna hace lo que la
+norma exige de un certificador: **seleccionar la causa básica aplicando las reglas de mortalidad
+de la CIE y responder por la selección**. Las dos piezas que sí lo hacen no son agentes y no son
+abiertas:
+
+- **DORIS** (OMS) — selección de causa básica por reglas, web + escritorio + vía ICD API. Las
+  páginas oficiales de la OMS lo describen como **bien público digital**; un PDF de formación
+  sudafricano lo lista bajo un encabezado que incluye *«Open source tool»*. **La contradicción se
+  imprime, no se resuelve**: `icd.who.int` **no resuelve en esta sesión** (ver nota de canal).
+- **Iris** (Iris Institute / BfArM, Alemania) — codificación automática multicausa, **más de 20
+  años** en ICD-10 y **disponible para ICD-11 desde noviembre de 2025**. Un artículo de 2018 lo
+  llama *open source*; la ficha de CRVS Gateway lo llama **«free, closed source»**. Tampoco
+  verificable aquí (`bfarm.de` no resuelve).
+
+⇒ **El `phantom-codes` de arriba es, por eso, la entrada más valiosa de la tabla y no la más
+estrellada.** Mide el modo de fallo exacto (código alucinado) que separa «el agente sugiere» de
+«el agente certifica». La frontera del pase 19 de education sigue valiendo y aquí es legal, no
+prudencial: **el agente calcula, ordena y propone; el certificador humano y el registrador emiten.**
+
+### Nota de licencia: `WHOicd` y la concesión de 43 bytes
+
+El `LICENSE` de `WHOicd` son **43 bytes** y dicen, literalmente, sólo:
+`YEAR: 2024` / `COPYRIGHT HOLDER: WHOicd authors` (`d05c154dd098`). **No hay cláusula de permiso,
+ni exención de garantía, ni nada que conceda derechos.** La concesión está en el `DESCRIPTION`:
+`License: MIT + file LICENSE`. Es el **stub de plantilla de R**: el fichero aporta titular y año,
+y el `DESCRIPTION` aporta la licencia. **Un lector de bytes que puntúe sólo el `LICENSE` concluye
+«cuerpo dañado / plantilla sin concesión» sobre un repo correctamente licenciado como MIT.**
+Es una forma de fallo distinta de las registradas en pases anteriores y se documenta en
+`repos/foundations.md` con las otras tres que aparecieron en este mismo pase.

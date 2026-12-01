@@ -378,6 +378,36 @@ el espacio abierto a una implementación abierta.
   desabastecimiento del país, **publica sin licencia**; el dato de escasez no se puede
   redistribuir sin permiso expreso.
 
+#### c17-M-NA — el plano del registro civil: 39 jurisdicciones ya certificando contra un formato publicado
+
+**Es el encargo mejor definido de este plano en toda la flota, y la razón es estructural: el
+regulador publica el FORMATO, el código de referencia y el banco de pruebas.**
+
+- **Deber y estado, medido:** el NCHS adoptó **HL7 FHIR R4** y la **VRDR Implementation Guide** para
+  el intercambio bidireccional entre oficinas jurisdiccionales de registros vitales, **STEVE** y el
+  NCHS. El boletín NVSS de **junio de 2026** reporta **39 jurisdicciones con la pre-certificación
+  de mortalidad FHIR completada**; el segundo evento de pruebas trimestral de 2026 (1-2 de junio)
+  reunió **12 jurisdicciones**; el de **marzo de 2026** anunció una **guía escrita del proceso de
+  certificación**; hay otra ventana de pruebas señalada hacia el **7-8 de diciembre de 2026**.
+- **El camino es explícito y por fases** —*pre-certificación → certificación completa → producción
+  en vivo*— lo que significa que **cada jurisdicción es un encargo con criterio de aceptación
+  público**, no una venta de visión.
+- **Substrato permisivo y de primera mano:** `nightingaleproject` (MITRE) ofrece **Apache-2.0** en
+  seis piezas: `vrdr-dotnet` (**push 2026-11-30**), `vital-records-dotnet` (**2026-11-24**),
+  `VRDR_javalib`, `Reference-NCHS-API`, `vrdr-testbed` y **`canary`**, que es el *framework* de
+  prueba para productores y consumidores. **El cliente no paga por la librería: paga por la
+  integración con su EDRS y por pasar la certificación.**
+- **Servicios auxiliares nombrados por el regulador:** **VIEWS** (validación médica en tiempo real
+  hacia los EDRS) y **`nightingale`**, descrito como *prototipo* de EDRS — y éste **no tiene
+  fichero de licencia** (0 de 11 nombres × 2 ramas): el prototipo del regulador **no es reutilizable**.
+- **Oferta a construir:** (1) el **puente EDRS ⇄ VRDR** por jurisdicción con `canary` como puerta de
+  aceptación dura; (2) el **conciliador de certificación** que demuestre, con instantáneas fechadas,
+  en qué fase está cada jurisdicción; (3) el **asistente de codificación con límite explícito** —
+  sugiere y ordena, **no firma** (ver `phantom-codes` en `agents/top.md`).
+- **Riesgo a declarar:** la especificación [HL7/vrdr](https://github.com/HL7/vrdr) (251 ficheros)
+  **no tiene fichero de licencia**. Se implementa con código Apache-2.0 contra una IG que **no
+  concede derechos de redistribución**. Hay que resolverlo con HL7 por contrato, no por supuesto.
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -612,6 +642,41 @@ está en vigor desde 2019 y no se re-verificó en este pase.
   estatutaria** sobre regulación de la IA en salud, con marco previsto para 2026. No vinculante:
   es conversación, no obligación.
 
+#### c17-M-EMEA — el plano del registro civil: un deber estatutario desde 2024 con CERO oferta abierta en la capa obligada
+
+- **El deber existe y es duro:** desde el **9 de septiembre de 2024**, en **Inglaterra y Gales**
+  toda muerte no derivada al *coroner* debe ser **revisada de forma independiente por un
+  *medical examiner* o por el *coroner*** antes de poder registrarse. Se introdujo un **MCCD nuevo**
+  (certificado médico de causa de muerte) y el plazo del informante pasó a contar **desde que el
+  registrador recibe el MCCD del *medical examiner***, no desde la fecha de la muerte (cinco días).
+  Base legal citada por las fuentes: *Medical Examiners (England) Regulations 2024*, *(Wales) 2024*,
+  **Medical Certificate of Cause of Death Regulations 2024 (S.I. 2024/492)** y *National Medical
+  Examiner (Additional Functions) Regulations 2024*.
+- **Dos diseños de entrega en la misma jurisdicción:** Gales opera un **servicio centralizado**
+  («All Wales Medical Examiner Service»); Inglaterra opera por **oficinas locales múltiples**. ⇒ un
+  producto que asuma un solo punto de integración **no sirve para Inglaterra**.
+- **Codificación:** **Iris** (Iris Institute / BfArM) lleva **más de 20 años** codificando
+  mortalidad en ICD-10 y **está disponible para ICD-11 desde noviembre de 2025**, con dos modos
+  (el usuario introduce códigos CIE-11 e Iris selecciona la causa básica, o Iris usa la **ICD-11
+  Coding Tool API** de la OMS / un diccionario de texto a código).
+- **La oferta abierta EXISTE pero está en las capas de al lado, no en la obligada.** Medido:
+  [ONSdigital/crvs.pkg](https://github.com/ONSdigital/crvs.pkg) **MIT** (producción de estadística
+  vital) y [HMPO/death-registration](https://github.com/HMPO/death-registration) **MIT**
+  (*Crown Copyright*, 14 ficheros, delgado). **Ambos son del Estado británico y ninguno toca el
+  escrutinio médico.** En la capa que la reforma de 2024 convirtió en obligatoria —la revisión por
+  *medical examiner*— **no se localizó ningún repositorio abierto**.
+- **Oportunidad, y es la más limpia de la región:** el *workflow* de escrutinio del *medical
+  examiner* (cola de casos, evidencia de la revisión, interacción con el *coroner*, emisión del
+  MCCD y traspaso al registrador) es **un deber estatutario de dos años de antigüedad, con dos
+  topologías, sin incumbente abierto y con el Estado ya publicando en MIT a su lado**. El encargo
+  es construir esa capa, y la licencia de la casa (MIT) ya está establecida por precedente propio.
+- **⚠️ Cifra que NO debe venderse como adopción:** la ONS publica para **2025** que *6.141 muertes
+  fueron certificadas por un medical examiner (**1,1 %** de todas las registradas)*, con **73,2 %**
+  registradas en 14 días en Inglaterra y **54,3 %** en Gales. Ese 1,1 % **es incoherente con un
+  deber universal de escrutinio** y lo más probable es que mida una categoría estrecha (el ME como
+  *certificador*, no como *escrutador*). **Se imprime la discrepancia y no se usa como tasa de
+  adopción.** No verificable aquí: `ons.gov.uk` y `legislation.gov.uk` no resuelven.
+
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -829,6 +894,47 @@ trazabilidad para los proveedores sanitarios designados rige desde el 2026-01-01
 - **Riesgo de concentración, igual que el que c13 midió en AMR:** la implementación de EPCIS más
   estrellada de la región, `JaewookByun/epcis` (Oliot, Apache-2.0, 51★, 57 forks), es de **un
   autor académico** y lleva **once meses sin push** (2026-01-15).
+
+#### c17-M-APAC — el plano del registro civil: India manda digitalizar y el cuello de botella es el PORTAL, no la norma
+
+- **India, y es el diseño más agresivo de la región:** la **Registration of Births and Deaths
+  (Amendment) Act, 2023**, con fecha de efecto citada de forma concordante como **1 de octubre de
+  2023**, obliga a los estados a registrar nacimientos y defunciones en el **portal CRS** central y
+  a transmitirlos al *Registrar General of India*. Desde entonces, **el certificado digital generado
+  en el CRS es la prueba única**; los registros anteriores conservan su certificado en papel. La base
+  alimenta además el **National Population Register** y otros padrones.
+- **El deber alcanza al sistema de salud:** las instituciones médicas deben entregar el
+  **certificado de causa de muerte** al registrador, con copia al familiar más cercano. (Una guía
+  señala además que el certificado de defunción del art. 17 **no muestra la causa**: son dos
+  documentos distintos, no una contradicción.)
+- **Y el fallo reportado NO es de cumplimiento sino de plataforma:** hay reportes de **congelamientos
+  del CRS, retardos de OTP y certificados demorados**, con **Bihar, Nagaland y Uttar Pradesh** entre
+  los más afectados, y un conteo de **23 estados y 6 territorios de la Unión** migrados al portal
+  nuevo. ⇒ **Esto engancha con el patrón que automotive midió en VAHAN:** cuando el regulador publica
+  **un portal** en vez de **un formato**, la conformidad cuelga de la disponibilidad del portal y
+  **no hay esquema contra el que escribir código**. Resultado medido aquí: **cero implementaciones
+  abiertas del CRS**. Lo que existe es *lado análisis* y de un solo autor:
+  [hssling/india-crs-registration-timeliness](https://github.com/hssling/india-crs-registration-timeliness)
+  (**MIT**, 0★, push 2026-11-10), que mide **completitud y oportunidad** del registro — es decir,
+  mide el fallo, no lo arregla.
+- **Resto de la región, declarado con precisión:**
+  - **Filipinas:** [panukatan/talaan](https://github.com/panukatan/talaan) (**GPL-3.0**, 34.904 B
+    `585e25ef8f59`) — interfaz a los datos de CRVS filipinos; existe literatura revisada sobre
+    **codificación automatizada de mortalidad** en el país. Único caso APAC con artefacto *y*
+    evidencia de codificación automática.
+  - **Bangladesh:** [johirxofficial/birthdex](https://github.com/johirxofficial/birthdex) (**MIT**,
+    push 2026-11-17) — verificación *self-hosted* contra **BDRIS**. Es un verificador de terceros,
+    **no** el registro.
+  - **Corea del Sur:** la **AI Basic Act entró en vigor en enero de 2026** e impone gestión de riesgo
+    a sistemas de alto impacto, salud incluida. **No se ubicó** instrumento específico de registro
+    de defunciones.
+  - **Japón y China:** **BUSCADO Y VACÍO** en este pase para el deber de registro de defunción y
+    formato de causa de muerte. **Se declara el hueco; no es cobertura.**
+- **Oportunidad realista:** no vender «plataforma de registro» contra el CRS (el portal es del
+  Estado y es obligatorio), sino **la capa de notificación y conciliación del lado del hospital**:
+  generar el certificado de causa de muerte, empujarlo al CRS con reintentos idempotentes y
+  **demostrar con evidencia fechada qué quedó sin transmitir cuando el portal no respondió**. El
+  alcance es **por estado**, no por país, como ya obligó el plano de automotive en India.
 
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
@@ -1137,6 +1243,45 @@ tracción. La única pieza LATAM del plano es `galenzo17/gs1-go` (MIT, 1.087 B, 
 2026-11-13), una librería Go de parseo de AIs GS1 — real, viva y permisiva, pero de **dos
 estrellas**. El substrato de la región, igual que el África de c13, **no es de autoría propia: es
 despliegue**.
+
+#### c17-M-LATAM — el plano del registro civil: toda la oferta abierta está del lado LECTURA, y el autor del hueco lo dice por escrito
+
+- **Brasil, y el circuito está documentado:** la **Declaração de Óbito** está **estandarizada
+  nacionalmente** y la gestiona el Ministerio de Salud; la segunda vía la presenta la familia en el
+  **registro civil**, que es quien emite la certidão de óbito. Arriba de eso: **SIM** (Sistema de
+  Informações sobre Mortalidade) y **SINASC** (nacidos vivos) en **DATASUS**, y el **Sirc**, la
+  plataforma federal que recoge nacimientos, matrimonios, defunciones y óbitos fetales de las
+  *serventias*, con **Sisobi** notificando al **INSS** e IBGE recibiendo nacimientos y matrimonios.
+  **No se pudo establecer que el software del SIM, SINASC o Sirc sea abierto** — se declara como no
+  establecido, no como cerrado.
+- **La oferta abierta real, medida, y toda es de LECTURA:**
+  | Repo | Licencia | Qué hace | Tracción |
+  |---|---|---|---|
+  | [AlertaDengue/PySUS](https://github.com/AlertaDengue/PySUS) | **GPL-3.0** (35.149 B `3972dc9744f6`) | Descarga SIM y SINASC de DATASUS | **257★ / 103f**, push 2026-11-23 |
+  | [rfsaldanha/sis](https://github.com/rfsaldanha/sis) | **MIT** (1.073 B `8294dbe778a4`) | Documenta los sistemas de información (SIM, SINASC) y cómo leerlos | 9★, push 2026-08-26 |
+  | [samirarman/brazil-death-data](https://github.com/samirarman/brazil-death-data) | **GPL-3.0** (35.149 B `3972dc9744f6`) | **Raspa** el portal de transparencia del registro civil (2015-2020) | 1★, push 2024-03-22 |
+  | [psotob91/demography-lite](https://github.com/psotob91/demography-lite) | **MIT** (1.077 B `fced8cd4698d`) | Paquetes R de estimación demográfica, incl. **completitud del registro de defunciones** | 0★, push **2026-11-15** |
+- **EL HALLAZGO DE LA REGIÓN, Y LO DECLARA EL PROPIO AUTOR:** el objetivo de
+  `brazil-death-data` es, literalmente, **facilitar el acceso a los datos de defunción del registro
+  civil «hasta que exista una API para el sistema SIM»**. ⇒ **El hueco no es una inferencia de esta
+  KB: es el motivo declarado de existencia de un repositorio.** Un raspador GPL-3.0 de datos
+  2015-2020 es lo que suple hoy la ausencia de interfaz programática del registro de mortalidad del
+  país más grande de la región.
+- **Y la asimetría lectura/escritura es total:** **cuatro artefactos, cuatro de lectura, cero de
+  registro.** Donde NA publica un formato y obtiene clientes que **escriben**, Brasil publica un
+  **almacén de datos** (OpenDATASUS, TabNet, FTP) y obtiene **analítica**. Es el mismo mecanismo
+  visto desde el otro lado: **se obtiene oferta abierta en la capa que el regulador publica, y sólo
+  en esa.**
+- **Calidad del dato como gancho comercial, con su fecha:** un estudio de **2006** (y se marca la
+  antigüedad) encontró que **SINASC supera al registro civil en cobertura y completitud (>99 %)**
+  mientras **SIM tiene muchos campos vacíos en defunciones fetales**. La completitud del registro
+  es, por tanto, un problema **medible y reconocido**, que es exactamente lo que `demography-lite`
+  estima.
+- **Oportunidad:** vender **la API de escritura y el conciliador de completitud** que el ecosistema
+  reconoce que falta —no otro cuadro de mando sobre DATASUS, que es lo que ya hay cuatro veces—, y
+  entregarlo como **servicio separado** porque las dos piezas con tracción son **GPL-3.0**.
+- **Declarado vacío:** **no se ubicó** instrumento ni artefacto de registro de defunción para
+  **México, Argentina, Colombia ni Chile** en este pase. Hueco, no cobertura.
 
 ## Gaps verificados — por función, no por silencio
 
@@ -2250,3 +2395,128 @@ construcción**: la misma tubería sirve en los cuatro canales regionales. El pa
   inmediata, software muerto.
 - **(q) El ciclo de vida del producto en EPCIS tras un recall.** `recall` = 0 en esta KB y no se
   localizó artefacto: el evento más caro de la cadena (la retirada) no tiene soporte abierto.
+
+## Pase 2026-12-01 (c17) — el plano del registro civil: la capa que el regulador publica determina la capa en que aparece el open source
+
+### ⚠️ Defecto de red — SEXTO pase consecutivo sin UN SOLO texto regulatorio primario
+
+**Ninguna cifra legal, fecha o umbral de este pase procede de fuente primaria.** Comprobado
+explícitamente en esta sesión: `www.cdc.gov`, `icd.who.int`, `www.who.int`, `www.ons.gov.uk`,
+`www.legislation.gov.uk`, `crvsgateway.info`, `www.bfarm.de` y `www.opencrvs.org` devuelven **HTTP
+000**, y `WebFetch` confirma **`getaddrinfo ENOTFOUND`**: están **fuera de los dominios de red
+permitidos de la sesión**. `github.com`, `raw.githubusercontent.com` y `git` **sí** funcionan, y por
+eso **licencias, bytes, sha256, estrellas, forks y `pushed_at` de este pase son de primera mano**.
+`codeload.github.com` es **defecto nuevo**: devuelve **403** por el proxy, así que listar un árbol
+por tarball no funciona y hay que usar clon superficial.
+**Donde las fuentes secundarias se contradicen, se imprime la contradicción.**
+
+### El hallazgo central y es una CORRECCIÓN de la ley de c16, no una confirmación
+
+c16 cerró con *«quien publica la norma, la licencia bien»* y lo dio por no fallado. **Aquí falla**,
+y el plano permite medir por qué. Cinco reguladores, cinco artefactos distintos, y **la oferta
+abierta no aparece donde la norma es más dura sino en la MISMA CAPA que el regulador publica**:
+
+| Región | Qué publica el regulador | Qué open source aparece | Capa |
+|---|---|---|---|
+| **North America** | **Un formato + código de referencia + banco de pruebas** (VRDR FHIR R4, `canary`, VIEWS) | **6 repos Apache-2.0 que LEEN Y ESCRIBEN** el formato; 39 jurisdicciones certificando | **Cliente de escritura** |
+| **EMEA (UK)** | **Un proceso estatutario** (escrutinio del *medical examiner*, MCCD nuevo) | **CERO en la capa obligada**; MIT sólo en las capas vecinas (ONS, HMPO) | **Ninguna donde está el deber** |
+| **EMEA (DE/OMS)** | **Reglas + un BINARIO GRATIS** (Iris, DORIS) | **Nada que lo sustituya** | **Ninguna** |
+| **APAC (India)** | **Un portal obligatorio** (CRS) | **Cero implementaciones**; sólo medición de su fallo | **Auditoría externa** |
+| **LATAM (Brasil)** | **Un almacén de datos** (OpenDATASUS, SIM/SINASC) | **4 artefactos, 4 de LECTURA, 0 de registro** | **Analítica de lectura** |
+
+**El mecanismo, y es más fino que «formato sí / formato no» de automotive:** un **formato** es una
+especificación que un tercero debe implementar ⇒ aparecen **clientes de escritura**. Un **almacén
+de datos** se consume ⇒ aparece **analítica de lectura**. Un **portal** se obedece ⇒ no aparece
+nada implementable y sólo cabe **auditar su fallo desde fuera**. Un **proceso** no tiene esquema
+⇒ no aparece nada.
+
+**Y el caso nuevo que no estaba en ningún pase anterior de esta flota: el BINARIO GRATIS.** Iris y
+DORIS son gratuitos, mantenidos y oficiales. **Un binario gratuito es MÁS hostil a la oferta
+abierta que la ausencia de herramienta**, porque ocupa el nicho sin conceder derechos: nadie
+reimplementa gratis lo que ya le dan gratis, y nadie puede redistribuirlo ni auditarlo.
+**Resultado medido: la codificación de causa básica —el acto central del plano— no tiene
+implementación abierta verificable en ninguna región.** Automotive observó que la severidad de la
+norma es irrelevante; este pase añade que **la generosidad del regulador también puede esterilizar
+el ecosistema.**
+
+⇒ **Formulación que sustituye a la de c16:** *quien necesita ser **implementado por terceros**
+licencia bien; quien sólo necesita ser **obedecido** no licencia; y quien **regala el binario**
+impide que exista alternativa abierta.*
+
+### P39 — la regla del artefacto, y por qué es una regla de ARQUITECTURA y no de mercado
+
+Esta KB numera sus reglas en el lado `intel/` (máximo real **P38**; la serie es dispersa:
+12, 17-20, 26, 27, 29, 31, 33, 37, 38). **Esta es P39** y se numera desde el máximo verdadero.
+
+> **P39: antes de proponer arquitectura, identificar QUÉ artefacto publica el regulador, porque
+> eso determina en qué capa puede existir código y en cuál no.** Formato ⇒ se construye un
+> cliente. Almacén ⇒ se construye analítica. Portal ⇒ se construye conciliación y evidencia de
+> fallo, **nunca** una reimplementación. Proceso ⇒ se construye el *workflow*, y se cobra entero
+> porque no hay substrato. **Binario gratuito ⇒ no competir con él: envolverlo o rodearlo.**
+
+P39 **predice el coste antes del descubrimiento**, que es lo que P33 (la regla del pagador) no
+hacía: P33 dice si alguien puede pagar; P39 dice **cuánto hay que construir**. Aplicadas juntas a
+este plano: el obligado es público y financiado en las cuatro regiones (**P33 ✅ en sus dos
+primeras condiciones**, y es el segundo plano consecutivo que las cumple tras c16), y P39 dice que
+**el trabajo es mínimo en NA y máximo en EMEA-UK** — lo contrario de lo que sugeriría mirar sólo
+la madurez del mercado.
+
+### Players del plano — y por primera vez el mejor licenciante es un CONTRATISTA del Estado
+
+| Actor | Tipo | Papel medido |
+|---|---|---|
+| **MITRE / Nightingale Project** | Contratista FFRDC del gobierno de EE.UU. | **El mejor licenciante del plano**: 6 piezas **Apache-2.0** vivas, incl. el *framework* de prueba. Escribe el cliente del formato que el NCHS exige |
+| **NCHS / NVSS** | Agencia federal (EE.UU.) | Publica el formato y opera STEVE, VIEWS y los eventos de certificación. **Su propio prototipo de EDRS no tiene licencia** |
+| **HL7** | Organismo de normalización | Publica la IG de VRDR y **NO la licencia** (251 ficheros, 0 ficheros de licencia) |
+| **OpenCRVS (Plan International y socios)** | ONG / bien público digital | **Incumbente abierto del registro civil**: MPL-2.0, 123★/114f, push diario |
+| **OMS** | Organismo normativo global | Publica CIE-11, **DORIS** y el Instrumento de Autopsia Verbal. El instrumento se distribuye **sin licencia**; la ICD API se licencia **aparte** |
+| **Iris Institute / BfArM** | Autoridad nacional (Alemania) | Codificación multicausa, **ICD-11 desde nov-2025**. *Free, closed source* según CRVS Gateway |
+| **ONS / HMPO (Reino Unido)** | Estado británico | **Publica en MIT** — pero estadística y registro, **no** el escrutinio médico que su propia reforma impuso |
+| **DATASUS (Brasil)** | Agencia nacional | Publica **datos** (SIM/SINASC) y no interfaz de escritura: el ecosistema lo suple con un raspador |
+| **MOSIP** | Plataforma de identidad | Contraparte de interoperabilidad de OpenCRVS (`opencrvs/mosip`, MPL-2.0) |
+
+**Esto refina el hallazgo de c16** («el mejor licenciante no es una agencia nacional sino el
+organismo normalizador global, y su alcance es global por construcción»). Aquí se invierte: el
+organismo normalizador global (HL7, OMS) **es el peor licenciante del plano**, y el mejor es un
+**contratista nacional** cuyo alcance es, por construcción, **sólo EE.UU.** ⇒ **el patrón «quien
+publica la norma la licencia bien» queda descartado como regla general de esta flota**: en c16 el
+normalizador era GS1 y licenciaba Apache-2.0; aquí es HL7 y no licencia nada. **Depende del
+organismo, no del papel.**
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase
+
+- **Todas las fechas, cifras y bases legales** de las cuatro regiones: **secundarias sin
+  excepción** (ver defecto de red). En particular la fecha del 9-sep-2024, el S.I. 2024/492, el
+  1-oct-2023 indio y las resoluciones brasileñas **no están confirmadas en primaria**.
+- **El 1,1 % / 6.141 muertes de la ONS para 2025**: **incoherente con un deber universal**; se
+  imprime como discrepancia, **no** como tasa de adopción.
+- **Las 39 jurisdicciones pre-certificadas** y el calendario de eventos de prueba: proceden de
+  boletines NVSS leídos **a través de buscador**, con extracción de texto descrita como confusa por
+  la propia herramienta. **Dato más valioso del pase para re-verificar en primaria.**
+- **El estado de licencia de DORIS y de Iris**: **contradictorio en las fuentes** (bien público
+  digital / *open source tool* / *free, closed source*). **Sin resolver a propósito.**
+- **El «84 % exact-code»** de `icd10-coding-assistant`: autodeclarado en el README, no medido aquí.
+- **Las versiones «ICD API 2.6.0 / DORIS 1.2.0»**: de una entrada de blog, no confirmadas.
+- **El estudio brasileño de cobertura SINASC/SIM es de 2006**: se cita con su antigüedad.
+- **Todo pronóstico de consultora** de las cuatro búsquedas regionales (81 % de médicos usando IA,
+  44,5 % de cuota NA, 0,59 B USD en LATAM, 46 % de programas APAC iniciados en 12 meses, 30 % de
+  PoC que llegan a producción): **dirección defendible, números no atribuibles a primaria**.
+- **No se ubicó** instrumento de registro de defunción para **Japón, China, México, Argentina,
+  Colombia ni Chile**. **Huecos declarados, no cobertura.**
+
+### Huecos de este plano — por función, con artefacto cuando existe
+
+- **(r) El codificador de causa básica abierto.** **El hueco mayor del pase y el acto central del
+  plano.** No existe implementación abierta verificable de las reglas de selección de la CIE en
+  ninguna región; lo ocupan dos binarios gratuitos no auditables.
+- **(s) La capa de escrutinio del *medical examiner* (Inglaterra y Gales).** Deber estatutario
+  desde 2024, **dos topologías distintas**, cero repos. El Estado ya publica en MIT a su lado.
+- **(t) La API de escritura del registro de mortalidad brasileño.** Hueco **declarado por el autor
+  de `brazil-death-data`** como su motivo de existencia.
+- **(u) La licencia del Instrumento de Autopsia Verbal OMS 2022.** 23 forks, 7 ficheros, **sin
+  concesión**: el cuestionario obligatorio no otorga derechos a quien debe recogerlo.
+- **(v) La conciliación hospital ⇄ portal CRS en India.** Existe quien **mide** el fallo
+  (`india-crs-registration-timeliness`, MIT, 0★); nadie lo **remedia**.
+- **(w) GPL-2 vs GPL-3 dentro del propio ecosistema de autopsia verbal.** `openVA` (cabeza) es
+  **GPL-2** y depende de paquetes **GPL-3**; y `nbc4va`, dependencia declarada, es un **slug
+  muerto**. Nadie lo ha resuelto en el repositorio.

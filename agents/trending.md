@@ -9,6 +9,37 @@ updated: 2026-12-01
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-01 (c17) — seis agentes reales y ninguno certifica: el acto que la norma exige lo ocupan dos binarios no abiertos
+
+Plano nuevo: **el registro civil y la certificación de la muerte** (CRVS, codificación de causa de
+muerte, autopsia verbal). Virgen en 21 de 22 anclas censadas antes de buscar.
+
+**Lo que hay (y es más de lo que esta KB encontró en c16, donde la capa agéntica era CERO):**
+seis entradas con licencia permisiva verificada por bytes —`cyanheads/medical-codes-mcp-server`
+(Apache-2.0, **push 2026-11-16**), `stabgan/mcp-icd10` (MIT, *offline*),
+`akashdvv/icd10-coding-assistant` (MIT), `HistLab/Coding-historical-causes-of-death-data-with-Large-Language-Models`
+(MIT, publica los prompts), `briankfung/phantom-codes` (MIT, **2026-11-03**) y
+`RodrigoZepeda/WHOicd` (MIT por referencia). **Dos son servidores MCP**, lo que en esta KB sólo
+había aparecido en terminología (APAC) y nunca en registros vitales.
+
+**Lo que NO hay, y es el acto facturable:** ninguno **selecciona la causa básica aplicando las
+reglas de mortalidad de la CIE**. Eso lo hacen **DORIS** (OMS) e **Iris** (BfArM), y ninguno de los
+dos está verificable como abierto: la OMS llama a DORIS *bien público digital* mientras un PDF de
+formación lo lista como *«open source tool»*; Iris es *«free, closed source»* según CRVS Gateway
+y *open source* según un artículo de 2018. **Las dos contradicciones se imprimen sin resolver**
+porque `icd.who.int` y `bfarm.de` **no resuelven en esta sesión**.
+
+**Novedad de forma frente a c16:** en c16 la ausencia agéntica se explicaba por ausencia de
+comprador. Aquí **hay obligado público financiado en las cuatro regiones** y la capa agéntica
+existe pero **se detiene justo antes del acto reservado**. No es un vacío de mercado: es un
+**límite de responsabilidad**. El repo más valioso del pase lo confirma por su contenido —
+`phantom-codes` mide **alucinación de códigos en 24 configuraciones LLM+prompt**, es decir mide
+exactamente por qué el agente no puede firmar.
+
+**Métrica de licencia del pase:** 6/6 agentes permisivos (5 MIT + 1 Apache-2.0). Es la primera
+tabla de agentes de esta KB **sin una sola entrada copyleft ni sin licencia** — y contrasta con la
+capa de algoritmo del mismo plano, que es **GPL-2/GPL-3 al 100 %**.
+
 ## 2026-12-01 (c16) — la capa agéntica de la cadena de suministro es CERO en el mundo, y el organismo de normalización es el mejor licenciante del plano
 
 Plano nuevo: **la cadena de suministro y la trazabilidad del producto** (serialización, EPCIS,

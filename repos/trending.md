@@ -8,6 +8,32 @@ updated: 2026-12-01
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-01 (c17) — el buque insignia se pusheó HOY, y la especificación que todos deben cumplir no tiene licencia
+
+**Vivo esta semana, medido por `pushed_at` de primera mano:**
+
+| Repo | Licencia | Push | Señal |
+|---|---|---|---|
+| [opencrvs/opencrvs-core](https://github.com/opencrvs/opencrvs-core) | **MPL-2.0** (18.494 B) | **2026-12-01 (hoy)** | 123★/114f. La **relación forks/estrellas de 0,93** es anómala y es la firma de un despliegue por país, no de un repo de curiosos |
+| [nightingaleproject/vrdr-dotnet](https://github.com/nightingaleproject/vrdr-dotnet) | **Apache-2.0** | **2026-11-30** | 13★ pero **13 forks**: misma firma de implementadores, no de público |
+| [nightingaleproject/vital-records-dotnet](https://github.com/nightingaleproject/vital-records-dotnet) | **Apache-2.0** | **2026-11-24** | Sucesor unificado (muerte + nacimiento): la capa nueva **sólo se ve ordenando por `updated`** |
+| [cyanheads/medical-codes-mcp-server](https://github.com/cyanheads/medical-codes-mcp-server) | **Apache-2.0** | **2026-11-16** | MCP de códigos médicos con cruce ICD-10-CM |
+| [SwissTPH/WHO-VA](https://github.com/SwissTPH/WHO-VA) | **SIN LICENCIA** | **2026-11-13** | 6★ / **23 forks**: el Instrumento OMS 2022 se bifurca mucho más de lo que se estrella, y **no concede derechos** |
+| [AlertaDengue/PySUS](https://github.com/AlertaDengue/PySUS) | **GPL-3.0** | 2026-11-23 | **257★/103f**, el mayor del plano en LATAM — y es **lado lectura**, no registro |
+| [briankfung/phantom-codes](https://github.com/briankfung/phantom-codes) | **MIT** | **2026-11-03** | Benchmark de alucinación de códigos, nacido este mes |
+
+**El patrón de forks sustituye a las estrellas como señal en este plano.** `opencrvs-core` 114
+forks sobre 123★; `opencrvs-countryconfig` **83 forks sobre 2★**; `SwissTPH/WHO-VA` 23 forks sobre
+6★; `vrdr-dotnet` 13 sobre 13. En software de registro civil **el fork ES el despliegue** (cada
+país bifurca su `countryconfig`), así que ordenar por estrellas mide lo contrario de la adopción.
+Esto refina la lección de instrumento de automotive («`sort=stars` entierra el trabajo vivo»):
+aquí **no es sólo que entierre lo nuevo, es que la métrica correcta es otra**.
+
+**Y la anomalía estructural del pase:** [HL7/vrdr](https://github.com/HL7/vrdr) —la Implementation
+Guide que define el formato que 39 jurisdicciones están certificando— tiene **251 ficheros y
+ningún fichero de licencia** (probado sobre 2 ramas × 11 nombres y sobre el listado completo del
+árbol). La implementación es Apache-2.0; **la especificación no concede nada**.
+
 ## 2026-12-01 (c16) — el organismo de normalización es el mejor licenciante del plano, y la capa vertical no tiene ni una opción permisiva
 
 Medición del plano de la cadena de suministro por capas. La forma es **inédita en dieciséis

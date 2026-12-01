@@ -1762,3 +1762,151 @@ AGPL cuesta un proyecto; confundirla con MIT cuesta un incumplimiento.
 **Combinación recomendada:** OpenBoxes (EPL-1.0) como WMS + la espina P38 (Apache-2.0/MIT) como
 capa regulatoria **al lado**, nunca dentro. Resultado: el cumplimiento normativo queda en código
 permisivo y reutilizable entre clientes, y el copyleft se queda confinado al almacén.
+
+## Pase 2026-12-01 (c17) — recetas del plano del registro civil (P46-P49)
+
+### ⚠️ Nota de numeración — leer antes de añadir un patrón a este fichero
+
+Este fichero usa **dos niveles de encabezado para la misma serie**: `## P1`-`## P12` y
+`### P13`-`### P45`. Un censo anclado en `^## P` responde **«máximo P12»** cuando el máximo real es
+**P45**; y `tail` sobre los encabezados devuelve **orden de fichero, no numérico**. La regla
+correcta es:
+
+```
+grep -oE '^#{2,4} P[0-9]+' compose/patterns.md | grep -oE '[0-9]+' | sort -n | tail -1
+```
+
+**Este pase numera P46-P49 desde el máximo verdadero (45).** Haberse fiado de `^## P` habría
+creado cuatro colisiones nuevas.
+
+**Defecto preexistente, documentado y NO arreglado a ciegas:** hay **siete IDs duplicados** —
+**P25, P26, P27, P28, P37, P38 y P39 aparecen dos veces cada uno** — porque un pase anterior
+reinició la secuencia en vez de continuarla. **No se renumeran** porque las referencias existentes
+en esta KB (p. ej. «la espina P38» citada en `intel/market.md`) **resuelven a uno de los dos
+ocupantes**, y hay que leer cada referencia para saber a cuál. Renumerar sin leerlas rompería las
+que hoy funcionan. *(Nota: la serie `P31`/`P33`/`P37`/`P39` del lado `intel/` es una serie
+DISTINTA de reglas de negocio y no colisiona con ésta salvo en el nombre.)*
+
+### P46 — El libro mayor de evidencia de mortalidad VRDR (North America)
+
+**Problema:** una jurisdicción tiene que pasar de *pre-certificación* a *producción en vivo* contra
+el NCHS, y lo que se discute en una auditoría no es si el software funciona, sino **qué se envió,
+cuándo, y si validaba en ese momento**.
+
+**Piezas, todas verificadas por bytes:**
+- [nightingaleproject/vrdr-dotnet](https://github.com/nightingaleproject/vrdr-dotnet) **Apache-2.0**
+  (11.351 B `9f2822819277`) — produce/consume VRDR y **convierte a/desde IJE**. Push 2026-11-30.
+- [nightingaleproject/canary](https://github.com/nightingaleproject/canary) **Apache-2.0** — **la
+  puerta dura**: verificador de sintaxis, generador de registros y conversor IJE.
+- [nightingaleproject/Reference-NCHS-API](https://github.com/nightingaleproject/Reference-NCHS-API)
+  **Apache-2.0** — contra qué se integra.
+- [nightingaleproject/VRDR_javalib](https://github.com/nightingaleproject/VRDR_javalib) **Apache-2.0**
+  si el EDRS de la jurisdicción es Java.
+
+**Cómo se cablea:** EDRS → adaptador propio → `vrdr-dotnet` (o `VRDR_javalib`) → **`canary` como
+puerta de CI que bloquea el envío si no valida** → `Reference-NCHS-API` en pruebas → API real del
+NCHS con reintentos idempotentes y acuses. Cada envío deja una **instantánea inmutable y fechada**
+del *bundle*, su veredicto de `canary` y el acuse recibido.
+
+**La regla dura, y es la misma que P58 de automotive para el `.DDD`:** un registro **que no valida
+no es un registro débil, no es un registro**. No se envía y no se cuenta como enviado.
+
+**Lo que NO se usa:** `nightingaleproject/nightingale` (el prototipo de EDRS del propio regulador)
+**no tiene fichero de licencia** — probado sobre 2 ramas × 11 nombres y sobre el árbol completo.
+Sirve como lectura de diseño, **no** como código a incorporar.
+
+**Decir por escrito en el SOW:** el entregable **no es un EDRS certificado**; es el puente y la
+evidencia. La certificación la obtiene la jurisdicción.
+
+### P47 — El workflow de escrutinio del *medical examiner* (EMEA, Inglaterra y Gales)
+
+**Problema:** desde el **9-sep-2024** ninguna muerte no derivada al *coroner* puede registrarse sin
+**revisión independiente**, y **no existe ningún repositorio abierto de esa capa**. Es el único
+hueco del plano donde hay deber estatutario, cero incumbente abierto y **precedente de licencia del
+propio Estado** (ONS y HMPO publican en **MIT**).
+
+**Piezas:**
+- [ONSdigital/crvs.pkg](https://github.com/ONSdigital/crvs.pkg) **MIT** (1.068 B `8e8264456814`) —
+  producción de estadística vital, para el extremo de salida.
+- [HMPO/death-registration](https://github.com/HMPO/death-registration) **MIT** (1.105 B
+  `6dc768320ae8`, *Crown Copyright*) — **referencia de forma y de licencia**, no base: son 14
+  ficheros y **no es un EDRS**.
+- El *workflow* propio: cola de casos, registro de la revisión y de quién la hizo, derivación al
+  *coroner*, emisión del MCCD nuevo y **traspaso al registrador con sello de tiempo**.
+
+**El requisito que decide la arquitectura:** el plazo de cinco días del informante corre **desde
+que el registrador recibe el MCCD del *medical examiner***, no desde la muerte. ⇒ **el evento que
+hay que instrumentar es la RECEPCIÓN por el registrador**, y es el único reloj que importa.
+
+**Y la trampa de alcance:** Gales opera un **servicio centralizado** y Inglaterra **oficinas
+locales múltiples**. Un diseño con un solo punto de integración **vale para Gales y no para
+Inglaterra**. Presupuestar **dos topologías desde el día uno**.
+
+**Licencia del entregable:** MIT, por precedente del propio cliente estatal.
+
+### P48 — El conciliador hospital ⇄ portal CRS, con evidencia de lo no transmitido (APAC, India)
+
+**Problema:** el registro en el **portal CRS** es obligatorio desde el **1-oct-2023** y el
+certificado digital es la prueba única, pero el portal **se congela y demora** (reportes en Bihar,
+Nagaland y Uttar Pradesh; 23 estados y 6 UT migrados). El hospital queda con un deber que depende
+de un sistema que no controla.
+
+**Lo que NO se construye:** una reimplementación del CRS. Es el error que **P39** predice para un
+regulador que publica **un portal** en vez de un formato: no hay esquema contra el que programar y
+una implementación correcta **sigue siendo no conforme**.
+
+**Lo que sí se construye:** la capa del lado del hospital —
+1. generación del **certificado de causa de muerte** que la norma exige entregar al registrador
+   (con copia al familiar), usando `cyanheads/medical-codes-mcp-server` (**Apache-2.0**) o
+   `stabgan/mcp-icd10` (**MIT**, y **funciona offline**, que es lo que importa en distrito rural)
+   **sólo para sugerir y validar códigos**;
+2. **cola de transmisión idempotente** con reintentos y conciliación contra el acuse del CRS;
+3. **reporte de excepciones** —no un cuadro de mando— que diga **qué quedó sin transmitir, desde
+   cuándo y con qué error**, con instantáneas fechadas, porque el hecho que se discute después es
+   *«esto se intentó enviar en esta fecha y el portal no respondió»*.
+
+**Medición previa que ya existe y conviene reutilizar:**
+[hssling/india-crs-registration-timeliness](https://github.com/hssling/india-crs-registration-timeliness)
+(**MIT**, 0★) mide **completitud y oportunidad** del registro: sirve de línea base del encargo.
+
+**Alcance:** **por estado, nunca por país.** Misma lección que el plano de VAHAN en automotive.
+
+### P49 — La tubería de autopsia verbal para registro sin certificación médica (LATAM / APAC / global)
+
+**Problema:** donde no hay médico que certifique, la causa de muerte se obtiene por **autopsia
+verbal**: una entrevista estructurada que un algoritmo convierte en causa probable. Es el único
+camino del plano para la mayoría de muertes del mundo, y su pila tiene **un riesgo de licencia
+real en la cabeza**.
+
+**Piezas, con la ubicación de cada concesión:**
+- **Instrumento:** [SwissTPH/WHO-VA](https://github.com/SwissTPH/WHO-VA) — Instrumento OMS 2022 como
+  **XLSForm de ODK**. **SIN LICENCIA** (7 ficheros, 23 forks). ⇒ **obtener permiso expreso de la
+  OMS/SwissTPH antes de redistribuirlo en un entregable.** No es un detalle: es el cuestionario.
+- **Recogida:** [getodk/collect](https://github.com/getodk/collect) + [getodk/central](https://github.com/getodk/central),
+  ambos **Apache-2.0** (10.493 B `c93c2d53df30`, **bytes idénticos**). Sin restricción en el
+  entregable; `collect` es Android y **offline**.
+- **Algoritmo — usar los puertos PYTHON, no la pila R:**
+  [verbal-autopsy-software/interva](https://github.com/verbal-autopsy-software/interva) y
+  `pyinsilicova` / `pyCrossVA`, **GPL-3.0 de forma uniforme**.
+- **Orquestación:** [verbal-autopsy-software/openva_pipeline](https://github.com/verbal-autopsy-software/openva_pipeline)
+  **GPL-3.0** (ODK → algoritmo → DHIS2) y
+  [verbal-autopsy-software/DHIS2_VA_program](https://github.com/verbal-autopsy-software/DHIS2_VA_program)
+  **GPL-3.0** (metadatos del programa DHIS2; la licencia está en **`LICENCE.txt`**).
+
+**La razón EXPLÍCITA de preferir Python sobre R, y es el aporte de este pase:** la cabeza de la pila
+R, **`openVA`, declara `License: GPL-2` en su `DESCRIPTION`** (no tiene fichero de licencia), igual
+que `InSilicoVA` y `Tariff`; pero **`InterVA4` e `InterVA5` son GPL-3**. **GPL-2-sólo y GPL-3 son
+mutuamente incompatibles**, así que la pila R **mezcla las dos versiones dentro de su propio grafo
+de dependencias** y nadie lo ha resuelto en el repositorio. Además **`nbc4va`, dependencia declarada
+de `openVA`, es un slug MUERTO** en GitHub. Los puertos Python son **GPL-3 uniforme** ⇒ **menos
+superficie legal y menos arqueología**.
+
+**Arquitectura obligada por el copyleft:** todo el algoritmo es **GPL-3**, luego **servicio
+separado consumido por API**, nunca vendorizado en un entregable propietario. Es el patrón P2 de
+esta KB y aquí no hay excepción posible.
+
+**Salida:** la causa probable que produce la autopsia verbal es **estadística, no un certificado**.
+Alimenta `opencrvs-core` (**MPL-2.0**) como notificación y alimenta la estadística vital; **no
+emite el acto jurídico**. La frontera de todo este plano, repetida porque es legal y no
+prudencial: **el agente calcula, ordena y propone; el certificador humano y el registrador
+emiten.**

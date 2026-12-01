@@ -1062,3 +1062,126 @@ Nueve piezas fundacionales verificadas por bytes de licencia y por `pushed_at`. 
 - **`EPCIS repository stars:>=10` = 4 EN TODO EL MUNDO**, y **dos de los cuatro están parados**
   (`FasTnT` 2023-02, `Fosstrak` 2019-01). La norma que sostiene la trazabilidad farmacéutica
   mundial tiene **dos implementaciones vivas**.
+
+## Pase 2026-12-01 (c17) — el plano del registro civil: la capa de implementación es permisiva y la ESPECIFICACIÓN no lo es
+
+### Fundacionales del plano — 13 repos, licencia establecida por lectura de bytes
+
+| Repo | Licencia (bytes + sha256-12) | Qué es, medido | Tracción | Región |
+|---|---|---|---|---|
+| [opencrvs/opencrvs-core](https://github.com/opencrvs/opencrvs-core) | **MPL-2.0** (18.494 B, `baf71bd9842d`) | Plataforma de registro civil completa: notificación → declaración → registro → certificado. **Buque insignia del plano** | **123★ / 114f** · push **2026-12-01 (hoy)** | Global |
+| [nightingaleproject/vrdr-dotnet](https://github.com/nightingaleproject/vrdr-dotnet) | **Apache-2.0** (11.351 B, `9f2822819277`) | Produce y consume el estándar FHIR **VRDR**; convierte a/desde el formato **IJE** de mortalidad | 13★ / 13f · push **2026-11-30** | North America |
+| [nightingaleproject/canary](https://github.com/nightingaleproject/canary) | **Apache-2.0** (11.351 B, `9f2822819277`) | *Framework* de prueba de VRDR para productores **y** consumidores: verificador de sintaxis, generador de registros, conversor IJE | 11★ / 6f · push 2026-02-14 | North America |
+| [nightingaleproject/Reference-NCHS-API](https://github.com/nightingaleproject/Reference-NCHS-API) | **Apache-2.0** (11.357 B, `c71d239df917`) | Implementación de referencia de la API FHIR del NCHS | 10★ / 3f · push 2026-03-12 | North America |
+| [nightingaleproject/VRDR_javalib](https://github.com/nightingaleproject/VRDR_javalib) | **Apache-2.0** (11.357 B, `c71d239df917`) | Librería Java de VRDR y de *VRDR Messaging* | 3★ / 1f · push 2025-05-09 | North America |
+| [nightingaleproject/vital-records-dotnet](https://github.com/nightingaleproject/vital-records-dotnet) | **Apache-2.0** (11.351 B, `9f2822819277`) | Sucesor unificado .NET de registros vitales (muerte + nacimiento) | 3★ / 1f · push **2026-11-24** | North America |
+| [verbal-autopsy-software/interva](https://github.com/verbal-autopsy-software/interva) | **GPL-3.0** (35.149 B, `3972dc9744f6`) | Puerto **Python** del algoritmo InterVA de asignación de causa de muerte | 0★ · push 2025-05-07 | Global |
+| [verbal-autopsy-software/InterVA5](https://github.com/verbal-autopsy-software/InterVA5) | **GPL-3.0** (35.141 B, `589ed823e9a8`) | Paquete R de InterVA-5 | 0★ · push **2026-06-11** | Global |
+| [verbal-autopsy-software/openVA](https://github.com/verbal-autopsy-software/openVA) | **GPL-2** — `DESCRIPTION`, **sin fichero de licencia** | *Suite* que orquesta InterVA4/5, InSilicoVA, NBC y Tariff. **Cabeza del ecosistema de autopsia verbal** | 1★ / 3f · push 2025-09-24 | Global |
+| [verbal-autopsy-software/openva_pipeline](https://github.com/verbal-autopsy-software/openva_pipeline) | **GPL-3.0** (32.472 B, `c61f12da7cda`) | Automatiza el procesado de datos de autopsia verbal (ODK → algoritmo → DHIS2) | 2★ · push 2025-05-07 | Global |
+| [AlertaDengue/PySUS](https://github.com/AlertaDengue/PySUS) | **GPL-3.0** (35.149 B, `3972dc9744f6`) | Descarga SIM (mortalidad) y SINASC (nacidos vivos) de DATASUS. **El repo más estrellado del plano en LATAM** | **257★ / 103f** · push 2026-11-23 | LATAM |
+| [ONSdigital/crvs.pkg](https://github.com/ONSdigital/crvs.pkg) | **MIT** (1.068 B, `8e8264456814`) | Paquete R de la **ONS británica** para producir estadística vital a partir de datos de registro civil | 0★ / 1f · push 2026-05-29 | EMEA |
+| [HMPO/death-registration](https://github.com/HMPO/death-registration) | **MIT** (1.105 B, `6dc768320ae8`) — `LICENCE.txt`, *Crown Copyright (Government Digital Service)* | «Register a death online» del **Passport Office británico**. 14 ficheros: es delgado, **no es un EDRS** | 0★ / 1f · push 2026-10-29 | EMEA |
+
+**13 filas, 13 repos vivos, 13 licencias establecidas.** Sin fila de cabecera convertida en dato y
+sin relleno.
+
+### El hallazgo central del pase: la IMPLEMENTACIÓN es permisiva y la ESPECIFICACIÓN no tiene licencia
+
+Esta es la inversión exacta del patrón de c16 («quien publica la norma, la licencia bien»), y por
+eso **c16 queda matizado, no confirmado**:
+
+| Capa | Artefacto medido | Licencia |
+|---|---|---|
+| **Especificación** | [HL7/vrdr](https://github.com/HL7/vrdr) — la IG de VRDR, **251 ficheros** | **SIN fichero de licencia** (probado: 2 ramas × 11 nombres + listado del árbol) |
+| **Instrumento** | [SwissTPH/WHO-VA](https://github.com/SwissTPH/WHO-VA) — el **Instrumento de Autopsia Verbal OMS 2022**, 7 ficheros, todo XLSForm/ODK + xlsx | **SIN licencia**, y es el cuestionario contra el que hay que recoger |
+| **Implementación** | nightingaleproject × 6 | **Apache-2.0 / MIT** |
+| **Algoritmo** | verbal-autopsy-software × 11 | **GPL-2 y GPL-3 mezclados** (ver abajo) |
+| **Plataforma** | opencrvs-core | **MPL-2.0** |
+
+⇒ **La regla de c16 falla en este plano en su forma fuerte.** Quien publica la norma (HL7) **no la
+licencia**; quien publica el instrumento (OMS/SwissTPH) **tampoco**. Lo permisivo es la capa
+*cliente* que escribe el gobierno federal a través de MITRE. La formulación que sobrevive es más
+débil y más útil: **quien tiene que ser implementado por terceros licencia bien; quien sólo tiene
+que ser obedecido, no.** Un cliente puede implementar VRDR con código Apache-2.0 y, aun así, **la
+IG que debe cumplir no le concede derechos de redistribución**.
+
+### El riesgo de licencia concreto del plano: GPL-2 y GPL-3 en el mismo grafo de dependencias
+
+Medido paquete por paquete, con la ubicación de la concesión en cada caso:
+
+| Paquete | Dónde está la concesión | Versión |
+|---|---|---|
+| `openVA` (la cabeza) | `DESCRIPTION` raíz, **sin LICENSE** | **GPL-2** |
+| `InSilicoVA` | `InSilicoVA/DESCRIPTION` — **anidado un nivel** | **GPL-2** |
+| `Tariff` | `Tariff/DESCRIPTION` — **anidado** (790 B, `b5fc6ebcf142`) | **GPL-2** |
+| `InterVA4` | `DESCRIPTION` raíz | **GPL-3** |
+| `InterVA5` | `LICENSE` (35.141 B, `589ed823e9a8`) | **GPL-3** |
+| `interva`, `pyCrossVA`, `CrossVA`, `vacheck`, `openva_pipeline` (puertos Python y utilidades) | `LICENSE` | **GPL-3** |
+
+**`openVA` es GPL-2 y declara como dependencias paquetes GPL-3.** GPL-2-sólo y GPL-3 son
+licencias **mutuamente incompatibles**; esto no es una opinión sobre el resultado legal —que
+corresponde a asesoría— sino **la constatación de que la cuestión existe en la cabeza del
+ecosistema** y de que nadie la ha resuelto en el repositorio. **Consecuencia operativa y
+accionable: para una construcción nueva, usar los puertos Python (`interva`, `pyinsilicova`,
+`pyCrossVA`), que son GPL-3 de forma uniforme**, y no vendorizar la pila R. Y en los dos casos es
+copyleft fuerte ⇒ **servicio separado, nunca dentro de un entregable propietario**.
+
+Añadido: **`verbal-autopsy-software/nbc4va`, que la propia documentación de `openVA` lista como
+dependencia requerida, es un slug MUERTO** (`git ls-remote` = fallo). El espejo `cran/nbc4va`
+existe. Una dependencia declarada del paquete cabecera no resuelve en GitHub.
+
+### Cuatro formas NUEVAS de fallo del chequeo de licencia, todas cazadas en este pase
+
+Las 8-10 formas registradas en pases anteriores de esta flota (ausencia, abreviación,
+solo-metadatos, fuera-de-raíz, tres-en-uno, cuerpo-dañado, plantilla-sin-titular, delegación-a-404,
+y el siete-en-uno de 155 KB de automotive) **no cubren ninguna de estas cuatro**:
+
+1. **Concesión en el manifiesto del lenguaje, no en un fichero de licencia.** `openVA` (GPL-2),
+   `InterVA4` (GPL-3) y `WHOicd` (MIT) **no tienen licencia localizable por nombre de fichero**:
+   está en `DESCRIPTION`. Igual en npm: `opencrvs/dci-crvs-api` → `package.json` dice **MIT**;
+   `opencrvs/mosip` → **MPL-2.0**. Cinco repos, cero ficheros de licencia, cinco concesiones
+   válidas. **Esta forma es SISTEMÁTICA POR ECOSISTEMA, no accidental por repo**: en R y en npm es
+   la ubicación *normal*, así que un chequeo de fichero-en-raíz **falla en bloque** sobre
+   ecosistemas enteros.
+2. **La concesión de 43 bytes por referencia.** `WHOicd/LICENSE` = 43 B con sólo `YEAR:` y
+   `COPYRIGHT HOLDER:`; la concesión es `MIT + file LICENSE` en el `DESCRIPTION`. El fichero
+   existe, se lee, y **por sí solo no concede nada**.
+3. **`LICENCE.txt` — ortografía británica MÁS extensión.** Costó **dos** repos en este mismo pase:
+   `HMPO/death-registration` (MIT, Crown Copyright) y `verbal-autopsy-software/DHIS2_VA_program`
+   (GPL-3.0, 35.141 B `589ed823e9a8`). Un barrido de 11 nombres × 2 ramas que incluía `LICENCE` y
+   `LICENCE.md` **pero no `LICENCE.txt`** los declaró «sin licencia» a los dos. **El hueco era la
+   lista de nombres, no el repo.**
+4. **El manifiesto anidado.** `InSilicoVA/DESCRIPTION` y `Tariff/DESCRIPTION` están **un nivel por
+   debajo de la raíz**: ni el fichero de licencia ni el manifiesto estaban donde se buscaba.
+
+### Control de bytes: la etiqueta de la API no es función del fichero — probado
+
+El pase anterior de automotive dejó escrito que «`NOASSERTION` ni siquiera engaña de forma
+consistente». **Este pase lo prueba de la forma más fuerte posible:**
+
+> [getodk/collect](https://github.com/getodk/collect) y [getodk/central](https://github.com/getodk/central)
+> tienen **el MISMO fichero de licencia, byte a byte**: 10.493 B, `c93c2d53df30`, Apache-2.0 en
+> formato markdown. La API etiqueta **`collect` como `NOASSERTION`** y **`central` como
+> `Apache-2.0`**. **Mismos bytes, dos etiquetas, misma organización.**
+
+Eso cierra la cuestión: la etiqueta **no es una lectura del fichero** y no sirve ni como *prior*.
+Y `NOASSERTION` suma aquí su **cuarto significado distinto** en tres industrias de esta flota:
+en automotive fue BSL-1.1 / *all rights reserved* / propietaria de proveedor; en education fue MIT
+y LGPL; **aquí es MPL-2.0 y Apache-2.0 perfectamente limpias** (`opencrvs-core`, `getodk/collect`).
+
+**Variantes de bytes de la MISMA licencia, acumuladas por esta flota:**
+
+| Licencia | Variantes medidas |
+|---|---|
+| **Apache-2.0** | **cinco**: 10.493 B `c93c2d53df30` (markdown, getodk ×2) · 11.317 B `7915fc5b0477` · 11.351 B `9f2822819277` (×3) · 11.357 B `c71d239df917` (×3) · 11.358 B `cfc7749b96f6` (registrada por automotive y education) |
+| **MPL-2.0** | **dos, y la misma licencia separada por 1.619 B**: `opencrvs-core` 18.494 B `baf71bd9842d` (markdown, abre con `# Mozilla Public License Version 2.0`) vs `opencrvs-countryconfig` 20.113 B `a19c63485444` (texto plano) |
+| **GPL-3.0** | 35.149 B `3972dc9744f6` · 35.147 B `8ceb4b9ee5ad` · 35.141 B `589ed823e9a8` · 34.904 B `585e25ef8f59` (markdown) · **32.472 B `c61f12da7cda`** (`openva_pipeline`: **2,7 KB más corto que el texto completo** — cuerpo posiblemente recortado, se marca y no se da por bueno) |
+| **MIT** | ocho tamaños entre 1.063 y 1.105 B; **1.063 B con dos hashes distintos** (`5036e4463aab` vs `97fce0b2ba0e`) y **1.068 B con tres** |
+
+**La cadena de control canónico ahora cruza TRES industrias:** el GPL-3.0 de **35.149 B
+`3972dc9744f6`** es byte-idéntico en `interva`, `vacheck`, `samirarman/brazil-death-data` y
+`AlertaDengue/PySUS` (healthcare) **y es el mismo hash que automotive registró** para
+`mbolaric/esm-parser` y `lfeabreu/cronotacografoAPI`. Seis repos, dos industrias, dos continentes,
+un hash. ⇒ **El formateo (markdown vs. texto plano) explica más varianza de bytes que la licencia
+misma, y el conteo de bytes sigue sin identificar una concesión.**
