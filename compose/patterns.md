@@ -2022,3 +2022,132 @@ licencia y ninguno por encima de 2★**. **No se entrega un quinto cuadro de man
 paramédico decide y firma.** Y el alcance se contrata **por municipio o consorcio**, no «por el
 SAMU»: el SAMU 192 es una red de centrales regionales, el mismo error de escala que el PJe en legal
 y el MNI por tribunal.
+
+## Pase 2026-12-02 (c19) — recetas del plano del órgano (P54-P57)
+
+Numeración verificada ANTES de escribir con la regla de c17 (anclada a todos los niveles de
+encabezado, no sólo `^## P`): `grep -oE '^#{2,4} ?P[0-9]+' | grep -oE '[0-9]+' | sort -n | tail -1`
+⇒ **máximo real P53**. Este pase usa **P54-P57**.
+**Defecto preexistente NO TOCADO a propósito:** los números **25, 26, 27, 28, 37, 38 y 39 están
+DUPLICADOS** (c12 reusó P25-P28 y c16 reusó P37-P39). Se honra la orden de arreglarlo en un pase
+dedicado, porque renumerar patrones de otro pase rompe las referencias cruzadas. **SIGUE PENDIENTE.**
+
+### P54 — El simulador de contrafactual de asignación (el entregable central de este plano)
+**Problema que compra el cliente:** un organismo de asignación o un ministerio quiere cambiar una
+regla (umbral de edad, peso del tiempo de espera, radio geográfico) y **no puede experimentar con
+pacientes reales**.
+
+**Por qué este patrón y no un «agente»:** la lista única es custodia legal y no se toca. El
+contrafactual sí, y ya existen tres implementaciones de referencia en tres jurisdicciones.
+
+**Receta concreta:**
+1. **Base:** [jojal5/KidneyAllocation.jl](https://github.com/jojal5/KidneyAllocation.jl) (**MIT**
+   1.133 B `fac42fd27809`) — es el único de los tres simuladores con **licencia permisiva**, trae el
+   score combinado real de **Transplant Québec**, tipaje HLA en enteros compactos y chequeo ABO.
+   Julia, así que el barrido de parámetros es rápido sin reescribir el núcleo.
+2. **Referencia de reglas para EMEA:**
+   [hansdeferrante/Eurotransplant_ETKidney_simulator](https://github.com/hansdeferrante/Eurotransplant_ETKidney_simulator)
+   implementa ETKAS **y** ESP desde 2021 y está **validado contra resultados reales 2021-2024**.
+   **⛔ NO TIENE LICENCIA: leedlo como ESPECIFICACIÓN del comportamiento esperado, no lo copiéis.**
+   **Acción de coste casi nulo y retorno máximo: pedid al autor que añada un `LICENSE`.** Hasta
+   entonces, reimplementad las reglas (que son públicas) sobre la base MIT del punto 1.
+3. **Normalización HLA de entrada:**
+   [nmdp-bioinformatics/py-ard](https://github.com/nmdp-bioinformatics/py-ard) (**LGPL-3.0**, 20★/17f,
+   push 2026-11-21). Reducción ARD antes de comparar tipajes. **LGPL ⇒ enlazable** desde servicio
+   propietario sin contaminar, que es exactamente por qué este repo es la mejor noticia del plano.
+4. **Scoring de donante auditable:** [cran/kidney.epi](https://github.com/cran/kidney.epi)
+   `ktx.kdpi.optn()` para KDRI/KDPI **con el algoritmo OPTN y tablas 2014-2024**, y
+   [johnasher/transplantr](https://github.com/johnasher/transplantr) para los índices **del RU**
+   (UK-KDRI 2012 y 2019, UK-KRRI). ⚠️ `transplantr` está **sin push desde 2022-06-01**: fijad el
+   commit y copiad los tests.
+5. **Entregable:** no el simulador — **el informe de cambio de política**: para cada regla candidata,
+   el delta en tiempo de espera por cohorte, en descarte de órgano y en equidad, **con el arnés de
+   validación contra los años reales ya pasados** (es lo que hace citable al de Eurotransplant).
+
+**Puerta de licencia:** MIT (base) + LGPL (enlace) = **integrable en producto cerrado**. Si tocáis
+`ELAS`, `swt` o `kidney_solver` entráis en **GPL**; si tocáis `EXAM`, en **AGPL** y el servicio
+arrastra el código. Ver P57.
+
+### P55 — Optimizador de intercambio cruzado (KPD) con la frontera de licencia respetada
+**Problema:** maximizar trasplantes en un programa de donación cruzada (ciclos cerrados + cadenas de
+donante altruista) es un ILP, no un modelo de lenguaje.
+
+**Receta:**
+1. **Núcleo permisivo:** [sukolsak/kpd_opt](https://github.com/sukolsak/kpd_opt) (**MIT** 1.077 B
+   `e7bb9ebb6ac0`), que implementa cadenas largas de Anderson et al. (2015).
+2. **Para LATAM, arrancad ya calibrado:**
+   [armandocantovar-a11y/kpd-mexico-optimizer](https://github.com/armandocantovar-a11y/kpd-mexico-optimizer)
+   (**MIT** 1.077 B `ec02bacec9bc`, push **2026-11-25**) — ILP con **HiGHS de scipy** y
+   **distribuciones epidemiológicas mexicanas**. Es prototipo con datos sintéticos: **reemplazad la
+   distribución, conservad el modelo.**
+3. **Referencia de algoritmos (NO de código):**
+   [JohnDickerson/KidneyExchange](https://github.com/JohnDickerson/KidneyExchange) (**GPL-2.0**
+   18.376 B `07cb855f792a`) aporta solvers *failure-aware* y *fairness-aware* y simulador dinámico, y
+   [jamestrimble/kidney_solver](https://github.com/jamestrimble/kidney_solver) (**GPL-2.0** 18.049 B
+   `f148a40cd03c`, 9★/**12f** — más forks que estrellas) es el matching que otros declaran reutilizar.
+   **GPL-2 ⇒ servicio aislado detrás de una API, nunca librería enlazada en el producto.**
+4. **Honestidad que hay que trasladar al cliente:** el README de `KidneyExchange` dice que **NO es el
+   código del UNOS KPD Pilot Program**. Nadie debe prometer paridad con producción.
+5. **Entregable:** el optimizador + **el informe de sensibilidad** (cuántos trasplantes más por
+   longitud de cadena permitida y por tasa de fallo de emparejamiento asumida).
+
+### P56 — El auditor de decisión de oferta de órgano (y por qué NO es un decisor)
+**Problema:** un centro quiere apoyo para aceptar o rechazar una oferta. La tentación es un
+clasificador. **La evidencia de 2026 dice que no vale todavía:** los mejores modelos de aceptación
+«no aportarían beneficios claros ni equitativos sobre la política vigente» (Martinez et al.,
+*Journal of Transplantation* 2026), y la pregunta viva es **cuándo decidir, diferir o desviarse**
+(arXiv 2610.39045).
+
+**Receta —vendedle el auditor, no el oráculo (misma forma que P9 y el «rastro de prueba» de la KB):**
+1. **Entrada normalizada:** `py-ard` (HLA) + `kidney.epi` (KDPI/KDRI OPTN).
+2. **Contrafactual:** P54 para responder «¿qué habría pasado con la regla vigente?».
+3. **Capa de decisión:** un modelo **con abstención explícita** — tres salidas (*decidir / diferir /
+   desviarse*) y no dos. Registrad **siempre** la recomendación, la confianza, las características
+   que la mueven y **la acción humana final**.
+4. **Lo que se entrega:** el **expediente auditable** por oferta — práctica actual vs previsión
+   asistida, con la divergencia explicada. Es literalmente lo que la revisión de hepático de 2026
+   define como objetivo correcto.
+5. **Trampa documentada:** el `TOPHAT` de corazón (20 características, >78.000 donantes potenciales)
+   es **herramienta web cerrada**. Sirve de referencia de alcance, **no** de dependencia.
+6. **Nunca:** automatizar el rechazo. En este plano la salida del modelo no es el acto; **el acto es
+   del clínico y el entregable es la prueba de que se razonó.**
+
+### P57 — Puerta de licencia que lee BYTES (ampliación obligatoria de P8/P11 con dos defectos nuevos)
+Este plano rompió la puerta de licencias de la KB **en los dos sentidos opuestos**, así que P8 queda
+ampliado con dos comprobaciones nuevas. **Las dos son reproducibles aquí.**
+
+1. **⛔ `NOASSERTION` NO SIGNIFICA «SIN LICENCIA». Leed el fichero antes de descartar.**
+   [enriqew/transplant-atlas](https://github.com/enriqew/transplant-atlas) **tiene MIT verbatim**
+   (1.214 B `b325763ef50d`) y la API dice `NOASSERTION`, **porque añadió al final**: *«This license
+   covers the source code only. The upstream data sources retain their own licenses»*. El mantenedor
+   hizo **lo correcto** —separar licencia de código de licencia de datos— y el detector lo penalizó.
+   ⇒ **Un gate que lea el campo de la API SUSPENDE AL CORRECTO.**
+2. **⛔ UNA INSIGNIA NO ES UNA LICENCIA.** Cuatro agentes de este plano exhiben
+   `[![License: MIT](https://img.shields.io/...)]` y **no tienen fichero**; dos enlazan la insignia a
+   **`](LICENSE)`, que no existe en el repo**. Una fuente secundaria ya publicó «MIT-licensed» leyendo
+   la insignia. ⇒ **Un gate que lea el README APRUEBA AL VACÍO.**
+
+**Implementación del gate (y los tres anclajes que hay que copiar literalmente):**
+```bash
+# 1) escalera anclada a segmento de ruta y fin de nombre. NUNCA incluyáis 'notice':
+#    casa ficheros FUENTE (src/.../notice.ts) y da falsos 'TIENE LICENCIA'.
+find . -path ./.git -prune -o -type f -print | sed 's|^\./||' \
+  | grep -iE '(^|/)(licen[cs]e|copying|unlicense)([.-][a-z0-9]+)?$'
+
+# 2) identidad por HASH, no por tamaño: (etiqueta, tamaño) NO identifica un fichero.
+sha256sum LICENSE | cut -c1-12
+
+# 3) 'MIT' anclado. Sin anclar casa liMITations / perMITted / comMITted / transMITs
+grep -nE '(^|[^a-zA-Z])MIT([^a-zA-Z]|$)' README.md
+```
+**Reglas de veredicto:**
+- Cero coincidencias de la escalera **en todo el árbol** + sin campo `license` en manifiesto ⇒
+  **NO ADOPTABLE**, aunque el README grite MIT.
+- **Mirad el manifiesto antes de declarar un hueco** — y en las **tres** direcciones que la flota ya
+  documentó: puede **conceder** (`cran/kidney.epi`: `License: LGPL (>= 2)` sin fichero), puede
+  **negar** (plano financiero: `"private": true` sin campo `license`) y puede **redirigir**
+  (`Swisstransplant/swt`: `License: file LICENSE`).
+- **`LICENSE`(LGPL) + `COPYING`(GPL) es UNA licencia LGPL-3**, no un dual: no escaléis la alarma.
+- **Si el README y los bytes se contradicen, manda el fichero** (`py-gfe` dice LGPL y es GPL-3).
+- **Prueba por bytes del linaje:** ficheros de licencia byte a byte idénticos entre dos repos
+  (`KidneyExchange`/`OpenKPD`, GPL-2 18.376 B `07cb855f792a`) **confirman la relación de fork**.

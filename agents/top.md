@@ -1134,3 +1134,88 @@ transcribe, estructura, sugiere protocolo y ordena prioridad; el paramédico dec
 proveedor certificado transmite.** Nótese que el artefacto mejor alineado con esto es el único que
 se autodeclara su propio límite: `108-saathi` se presenta como *«safety-bounded prototype»* con
 datos simulados. **Esa honestidad es la postura correcta del plano, y no tiene licencia.**
+
+## Pase 2026-12-02 (c19) — el plano del órgano: nueve sistemas reales, CERO licencia, y cuatro que afirman MIT con una IMAGEN
+
+**Plano nuevo: donación, asignación y trasplante de órganos.** Virgen por censo ANTES de buscar,
+sobre las 10.708 líneas del KB y con anclaje de segmento (no `\b`, que no es fiable junto a acentos
+en prosa española — lección de c17 reconfirmada y ampliada abajo): `transplant` 1 (y es **la propia
+línea de censo de c17** que lo declaró en 0), `donor` 0, `donat` 0, `allocat` 0, `HLA` 0, `OPTN` 0,
+`SRTR` 0, `KDPI` 0, `waitlist` 0, `graft` 0, `kidney` 0, `xenotrans` 0, `immunosupp` 0, `eplet` 0,
+`crossmatch` 0, `INCUCAI` 0, `NOTTO` 0, `KONOS` 0, `perfusion` 0.
+
+### ⚠️ El censo ingenuo mintió CUATRO veces más, y tres son de una familia nueva: la colisión SECTORIAL
+c17 dejó dicho que `organ` = 48 hits son todos *«organization»*. Reproducido con el KB ya crecido
+(**65 hits ingenuos, 1 anclado**) y ampliado con tres colisiones que **no son genéricas, son propias
+de este sector y de este idioma**:
+
+| Término | Ingenuo | Anclado | Qué se estaba comiendo los hits |
+|---|---|---|---|
+| `organ` | 65 | 1 | *organization* (reproduce c17 con el KB crecido) |
+| `HLA` | 10 | **0** | **`ratscHLAb`, `som-sHLAhlab`, `HealtHLAke`**: el locus inmunológico central del plano vive dentro de `*hlab` (nombre de org de laboratorio académico) y de `HealthLake` |
+| `UNOS` | 5 | 1 | **`algUNOS`, `UNOS dos años`**: el acrónimo del asignador de EE. UU. **es una palabra común en español** |
+| `liver` | 5 | **0** | **`deliver`, `supplyDelivery`**: el órgano más trasplantado del mundo vive dentro de *delivery* |
+| `ONT` | **560** | **0** | `cONTra`, `cONTrol`, `frONTera`, `ONTología`: el regulador español líder mundial, sepultado bajo 560 falsos |
+
+⇒ **Regla nueva para toda la flota:** en una KB en español sobre salud, los acrónimos de este plano
+colisionan con el **vocabulario del propio sector** (`HealthLab`/`HealthLake`) y con el **español
+corriente** (`unos`, `control`). Un censo sin anclar no es que sea impreciso: **habría declarado
+cubierto un plano virgen por quinta vez consecutiva.**
+
+### La capa agéntica del plano: 9 repos reales, 0 adoptables
+Medido, no supuesto: los 9 existen (`git ls-remote` LIVE), y **los 9 tienen CERO ficheros de licencia
+en todo el árbol** — comprobado con clon superficial y la escalera anclada
+`(^|/)(licen[cs]e|copying|unlicense)([.-][a-z0-9]+)?$` sobre árboles de **12 a 138 ficheros**, así
+que no son esqueletos vacíos. No hay manifiesto que conceda nada: los `package.json` presentes no
+tienen campo `license`.
+
+| Agente / sistema | Repo | Licencia (MEDIDA por bytes) | ★ | Último push | Veredicto |
+|---|---|---|---|---|---|
+| TransplantIQ — se autodescribe «Agentic AI-Powered Organ Transplant Coordination» (Db2Hack 2026) | [GandikotiRavi/TransplantIQ](https://github.com/GandikotiRavi/TransplantIQ) | **NINGUNA** (0 en árbol de 24) | 0 | 2026 | **NO adoptable** |
+| Life_Link_AI — matching de elegibilidad + coordinación, HLA en loci A/B/DR | [Santosh-kumar-sah/Life_Link_AI](https://github.com/Santosh-kumar-sah/Life_Link_AI) | **NINGUNA** — pero **exhibe insignia MIT** | 0 | 2026-09-24 | **NO adoptable** |
+| Q-Transplant v4 — HLA A/B/C/DR/DQ/DP, PRA, decaimiento de isquemia, ledger SHA-256 | [Aravindh-coder/Q-transplant-mini-project2026](https://github.com/Aravindh-coder/Q-transplant-mini-project2026) | **NINGUNA** — **exhibe insignia MIT** | 0 | 2026-10-30 | **NO adoptable** |
+| Vital-Node — asignación de órgano | [gamerboyadarsh-dot/Vital-Node-Organ-Allocation](https://github.com/gamerboyadarsh-dot/Vital-Node-Organ-Allocation) | **NINGUNA** — insignia MIT **enlazada a `](LICENSE)`, fichero que NO EXISTE** | 0 | 2026-10-31 | **NO adoptable** |
+| FCC-Project — límites de isquemia desde la extracción | [A-Mat-erasu/FCC-Project](https://github.com/A-Mat-erasu/FCC-Project) | **NINGUNA** — insignia MIT **enlazada a `](LICENSE)` inexistente** | 0 | 2026 | **NO adoptable** |
+| HLA-Match-Console — scoring HLA A/B/DR, cribado ABO/PRA, cola de prioridad | [thakurvivek1220-lgtm/HLA-Match-Console](https://github.com/thakurvivek1220-lgtm/HLA-Match-Console) | **NINGUNA** (árbol de 12) | 0 | 2026 | **NO adoptable**; el autor lo llama trabajo de curso |
+| OTCS — coordinación con datos sintéticos, HLA + ABO + tiempo de isquemia fría | [tarungarg26/Organ-Transplant-Coordination-System](https://github.com/tarungarg26/Organ-Transplant-Coordination-System) | **NINGUNA**; `package.json` **sin campo `license`** | 0 | 2026 | **NO adoptable** |
+| OrganSync | [sumedha-murkute22/OrganSync](https://github.com/sumedha-murkute22/OrganSync) | **NINGUNA**; `package.json` sin campo | 0 | 2026 | **NO adoptable** |
+| OrganLink — registro Flask/MySQL, matching por grupo y órgano | [fazeeltariq/organlink](https://github.com/fazeeltariq/organlink) | **NINGUNA** (árbol de 16) | 0 | 2026 | **NO adoptable** |
+
+**9 filas reales. No se rellenó la tabla**: son exactamente los que se ubicaron y se midieron.
+
+### ★★★ HALLAZGO CENTRAL (c19), Y ES UNA FORMA NUEVA DE UBICACIÓN DEL GRANT: **LA INSIGNIA COMO LICENCIA**
+Cuatro de los nueve **afirman MIT con una imagen de shields.io** y nada más:
+
+```
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/License-MIT-purple?style=for-the-badge)](LICENSE)
+```
+
+Dos variantes, dos defectos distintos y **ambos dejan el grant en nada**:
+1. La insignia enlaza a **`opensource.org/licenses/MIT`** — el *texto* de la licencia en un tercero.
+   Enlazar el texto no es conceder derechos: **falta la línea de copyright del titular**, que es lo
+   único que convierte el texto en una licencia de ESTA obra.
+2. La insignia enlaza a **`](LICENSE)`** — un **enlace relativo a un fichero que no existe en el
+   repositorio**. Verificado por clon: 0 coincidencias de la escalera en 103 y 59 ficheros.
+
+⇒ **Por eso una fuente secundaria describió uno de estos repos como «MIT-licensed»: leyó la
+insignia.** La insignia es el dato que un humano ve y el que un scraper indexa; el fichero es el
+único que un abogado acepta. **Añadid a la escalera de licencias esta comprobación: si el único
+rastro de MIT está en el README, NO HAY LICENCIA.**
+
+### ⚠️ Y el error de subcadena entró por tercera puerta: dentro de mi PROPIA sonda de licencia
+Al buscar `MIT|GPL|BSD` en los README para detectar el grant declarado, la sonda devolvió hits en
+siete repos. Al leerlos: **`liMITations`, `perMITted`, `comMITted`, `transMITs`**. El acrónimo de la
+licencia más permisiva del mundo es una subcadena de cuatro palabras del inglés legal **que aparecen
+precisamente en los avisos de licencia y en los descargos clínicos**. Es la misma clase de error que
+el censo de temas, ahora **dentro del instrumento que lo detecta**. Ancla obligatoria:
+`(^|[^a-zA-Z])MIT([^a-zA-Z]|$)`.
+
+### Lo que SÍ es adoptable en este plano no es un agente
+La oferta real vive en el substrato (inmunogenética, solvers de intercambio, simuladores de
+asignación) y está en `repos/foundations.md` de este mismo pase. **La capa de juicio clínico del
+plano —aceptar o rechazar una oferta de órgano— no tiene ni un artefacto abierto y mantenido**, y la
+literatura de 2026 lo dice sin rodeos: los mejores modelos de aceptación de oferta de riñón
+«no aportarían beneficios claros ni equitativos sobre la política de asignación vigente»
+(Martinez et al., *Journal of Transplantation* 2026). El `TOPHAT` de corazón (20 características de
+donante, >78.000 donantes potenciales) es **web cerrada**, no repo.

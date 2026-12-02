@@ -1252,3 +1252,121 @@ concesión; sólo el hash.**
   11.314 `a0a36f656691` y 10.293 `cb3734cc8c17`.
 - **CC-BY-4.0, dos formas**: 18.656 B `9e5f1b3c610b` (`IHE/EMS`) y 18.649 B `95df2e956486`
   (`Taktische-Zeichen`) — **7 bytes de diferencia** entre dos ficheros de la misma licencia.
+
+## Pase 2026-12-02 (c19) — el substrato del órgano: tres tiers, tres licencias, y el mejor simulador de EMEA sin licencia
+
+Todo lo de abajo está **resuelto con `git ls-remote` en el momento de publicar** y su licencia
+**medida por bytes** (tamaño + sha256 de 12), no leída de la insignia ni del campo de la API — que
+en este plano **se contradicen entre sí dos veces** (ver más abajo).
+
+### Tier 1 — Inmunogenética: el acto central del plano, y es COPYLEFT en bloque
+`py-ard` hace la **reducción ARD** de alelos HLA (la operación sin la cual dos tipajes no son
+comparables). Es el repo con más tracción del plano entero y está **activo**.
+
+| Repo | Qué es | Licencia (MEDIDA) | ★/forks | Último push |
+|---|---|---|---|---|
+| [nmdp-bioinformatics/py-ard](https://github.com/nmdp-bioinformatics/py-ard) | Reducción ARD de HLA en Python | **LGPL-3.0**: `LICENSE` 7.652 B `e3a994d82e64` **+** `COPYING` 35.147 B `8ceb4b9ee5ad` | **20★/17f** | 2026-11-21 |
+| [nmdp-bioinformatics/GFE](https://github.com/nmdp-bioinformatics/GFE) | Gene Feature Enumeration | **LGPL-3.0** 7.652 B `e3a994d82e64` | — | — |
+| [nmdp-bioinformatics/gfe-db](https://github.com/nmdp-bioinformatics/gfe-db) | IPD-IMGT/HLA como grafo | **GPL-3.0** 35.141 B `589ed823e9a8` | 11★/14f | 2026-08-08 |
+| [nmdp-bioinformatics/py-gfe](https://github.com/nmdp-bioinformatics/py-gfe) | Notación GFE desde secuencia | **GPL-3.0**, `LICENSE` == `COPYING` 35.147 B `8ceb4b9ee5ad` | — | — |
+
+**Dos licencias no son licencia dual.** GitHub informa de py-ard «LGPL-3.0, GPL-3.0 licenses found»
+y eso asusta sin motivo: **LGPL-3 es un addendum que exige distribuir el texto de GPL-3 al lado**,
+así que `LICENSE`(LGPL) + `COPYING`(GPL) es la **forma canónica de UNA licencia LGPL-3**, no un dual.
+⇒ Leed los DOS ficheros antes de escalar un hallazgo de licencia.
+
+**Y una contradicción real, en sentido contrario:** el README de `py-gfe` dice *«Free software:
+LGPL 3.0»* y **sus bytes dicen GPL-3 dos veces** (`LICENSE` y `COPYING` byte a byte idénticos,
+35.147 B `8ceb4b9ee5ad`). Para una integración, **manda el fichero**: es GPL-3, no LGPL-3, y la
+diferencia es exactamente si podéis enlazarlo desde código propietario.
+
+### Tier 2 — Intercambio cruzado de riñón (KPD): el tier más denso, y la frontera de licencia cae en el medio
+Es la capa **algorítmicamente más rica** del plano (ILP, ciclos y cadenas de donante altruista) y la
+única con oferta permisiva real.
+
+| Repo | Qué es | Licencia (MEDIDA) | ★/forks | Push | Región |
+|---|---|---|---|---|---|
+| [jamestrimble/kidney_solver](https://github.com/jamestrimble/kidney_solver) | Solver de ciclos/cadenas; **es el matching que otros repos declaran reutilizar** | **GPL-2.0** 18.049 B `f148a40cd03c` | 9★/**12f** | 2023-05-01 | EMEA (RU) |
+| [JohnDickerson/KidneyExchange](https://github.com/JohnDickerson/KidneyExchange) | Solvers max-weight, failure-aware, fairness-aware + simulador dinámico | **GPL-2.0** 18.376 B `07cb855f792a` | **17★/17f** | 2020-05-16 | North America |
+| [ndurvasula/OpenKPD](https://github.com/ndurvasula/OpenKPD) | Plataforma de simulación KPD | **GPL-2.0** 18.376 B `07cb855f792a` ⟵ **byte a byte idéntico al anterior** | — | — | North America |
+| [sukolsak/kpd_opt](https://github.com/sukolsak/kpd_opt) | Matching óptimo, cadenas largas (Anderson et al. 2015), Julia+Python | **MIT 1.077 B** `e7bb9ebb6ac0` | 0★ | 2021-04-14 | North America |
+| [armandocantovar-a11y/kpd-mexico-optimizer](https://github.com/armandocantovar-a11y/kpd-mexico-optimizer) | ILP (HiGHS) de ciclos + cadenas **calibrado a distribuciones epidemiológicas mexicanas** | **MIT 1.077 B** `ec02bacec9bc` | 0★ | **2026-11-25** | **LATAM** |
+| [9t8/quantum_kidney](https://github.com/9t8/quantum_kidney) | Intercambio por computación cuántica | **MIT** 1.083 B `af8e551cd1ac` | 0★ | — | — |
+| [arcaulfield/KidneyPairedDonation](https://github.com/arcaulfield/KidneyPairedDonation) | Simulador de programa KPD | **NINGUNA en la raíz** | — | — | North America |
+| [ptoulis/kidney-exchange](https://github.com/ptoulis/kidney-exchange) | Modelo de grafo aleatorio y mecanismo | **NINGUNA en la raíz** | — | — | — |
+| [jackferreir/witness-kidney-exchange](https://github.com/jackferreir/witness-kidney-exchange) | Búsqueda de incentivos de ocultación hospitalaria | **NINGUNA en la raíz** | — | — | — |
+
+**El descargo más honesto del plano, y conviene citarlo en propuesta:** el README de
+`JohnDickerson/KidneyExchange` dice que **NO es el código usado en el UNOS Kidney Paired Donation
+Pilot Program**. El mejor solver académico de EE. UU. declara por escrito que no es el de producción.
+
+### ★★★ Tier 3 — El simulador de asignación: el artefacto que SÍ se abre, en tres regiones a la vez, con TRES licencias distintas
+No se puede abrir el registro nacional (es custodia legal monopolista). **Sí se abre el
+contrafactual**: el simulador que responde «¿y si cambiáramos la regla?».
+
+| Repo | Jurisdicción | Licencia (MEDIDA) | ★ | Push |
+|---|---|---|---|---|
+| [jojal5/KidneyAllocation.jl](https://github.com/jojal5/KidneyAllocation.jl) | **Transplant Québec** (score combinado real) | **MIT** 1.133 B `fac42fd27809` | 0★ | 2026-11-18 |
+| [hansdeferrante/Eurotransplant_ETKidney_simulator](https://github.com/hansdeferrante/Eurotransplant_ETKidney_simulator) | **Eurotransplant** (ETKAS **y** ESP, reglas desde 2021), Python 3.12, **validado contra resultados reales 2021-2024**, publicado en *Health Care Management Science* (`s10729-026-09799-x`) | **★ NINGUNA ★** (ni fichero ni campo) | 0★ | **2026-08-05** |
+| [hansdeferrante/Eurotransplant_ELAS_simulator](https://github.com/hansdeferrante/Eurotransplant_ELAS_simulator) | Eurotransplant, hígado (ELAS) | **GPL-3.0** 35.149 B `3972dc9744f6` | 0★ | 2025-04-08 |
+| [Swisstransplant/EXAM](https://github.com/Swisstransplant/EXAM) | **Swisstransplant** — monitorización ex-vivo de injerto (perfusión hipotérmica), Quarto+Shiny, publicado en *PLOS Digital Health* | **AGPL-3.0** 34.523 B `8486a10c4393` | 2★ | 2026-11-16 |
+| [Swisstransplant/swt](https://github.com/Swisstransplant/swt) | Paquete R de Swisstransplant (lee datos crudos de máquinas LifePort) | **GPL-3.0** 35.149 B `3972dc9744f6` | 1★ | 2026-11-04 |
+
+**EL HALLAZGO QUE DECIDE UNA ARQUITECTURA: el mismo autor licenció el simulador de hígado y NO
+licenció el de riñón.** `ELAS` (2025) es GPL-3.0; `ETKidney` (2026-08) **no tiene licencia ninguna**
+— confirmado por bytes (escalera agotada en la raíz) **y** por el campo de la API (`NO-FIELD`). Y el
+no licenciado es **el más nuevo, el publicado en revista y el validado contra cuatro años de
+resultados reales de 8 países**. ⇒ **El mejor simulador de asignación de EMEA no se puede usar.**
+No es un hueco de oferta: es un hueco de **gobernanza sobre oferta que ya existe**, y se arregla con
+un correo al autor. Es la acción de menor coste y mayor retorno de todo este plano.
+
+### Tier 3b — Índices de riesgo y estadística (donde está el dato normalizado)
+| Repo | Qué es | Licencia (MEDIDA) | ★ | Push |
+|---|---|---|---|---|
+| [cran/kidney.epi](https://github.com/cran/kidney.epi) | `ktx.kdpi.optn()`: KDRI/KDPI **según el algoritmo OPTN**, tablas 2014-2024 | **LGPL (>= 2) — declarada SÓLO en `DESCRIPTION`, sin fichero de licencia** | 0★ | 2025-05-31 |
+| [johnasher/transplantr](https://github.com/johnasher/transplantr) | US-KDRI, UK-KDRI 2012/2019, UK-KRRI, `kdpi_lookup()` | **GPL-3.0** 35.149 B `3972dc9744f6` | 4★/3f | **2022-06-01 ⟵ ABANDONADO (4,5 años)** |
+| [enriqew/transplant-atlas](https://github.com/enriqew/transplant-atlas) | Tasas mundiales (CENATRA, Eurotransplant, PDFs de registro) a un modelo DuckDB | **MIT + reserva de datos**, 1.214 B `b325763ef50d` ⟵ **la API dice `NOASSERTION`** | 0★ | 2026-10-05 |
+| [bochen2029-pixel/REGISTRAR](https://github.com/bochen2029-pixel/REGISTRAR) | Registro electrónico de donante para OPO, local, zero-egress | **MIT 1.064 B** `75dff1b18b3e` | 0★ | 2026-08-30 (creado 2026-08-26) |
+
+**⚠️ `REGISTRAR` se anota por licencia y por encaje normativo, NO por adopción.** Su propio README
+dice que **nada de esto ha corrido dentro de una OPO**. Se cita como candidato, no como hallazgo de
+despliegue.
+
+### ★★★ LA REGLA DE LICENCIA QUE ESTE PLANO CORRIGE EN LOS DOS SENTIDOS A LA VEZ
+Este plano produce **las dos contradicciones opuestas entre el campo de la API y los bytes**, y por
+eso ninguna de las dos fuentes sirve sola:
+
+1. **El campo dice MENOS que los bytes.** `transplant-atlas` **tiene MIT verbatim** y la API dice
+   **`NOASSERTION`**. Causa medida: tras el texto MIT hay un `---` y dos frases —*«This license
+   covers the source code only. The upstream data sources retain their own licenses»*. El
+   mantenedor hizo **exactamente lo correcto** (separar licencia de código de licencia de datos, que
+   es LA distinción crítica en un repo de atlas) y **el detector automático lo castiga informando de
+   que no hay licencia**.
+2. **El campo dice MÁS que los bytes.** Los cuatro agentes con insignia MIT del `agents/top.md` de
+   este pase no tienen fichero: ahí la *imagen* dice MIT y no hay grant.
+
+⇒ **Consecuencia operativa para la puerta de CI de Globant (P8/P57): un gate que lea el campo
+`license` de la API suspende a quien hizo bien las cosas y aprueba a quien no hizo nada.** Hay que
+leer bytes, y ante `NOASSERTION` **leer el fichero antes de descartar el repo**.
+
+### LA REGLA «(etiqueta, tamaño) NO IDENTIFICA UN FICHERO» — CUARTA CAUSA, Y ES LA MÁS LIMPIA QUE HA DADO LA FLOTA
+Dos MIT de **exactamente 1.077 bytes** y **sha distinto**:
+
+```
+sukolsak/kpd_opt                 1.077 B  e7bb9ebb6ac0   "Copyright (c) 2021 kpd_opt contributors"
+armandocantovar-a11y/kpd-...     1.077 B  ec02bacec9bc   "Copyright (c) 2026 armandocantovar-a11y"
+```
+
+Las dos líneas de copyright **miden lo mismo** (39 caracteres cada una), así que el fichero entero
+coincide en tamaño y difiere en contenido. Causas ya registradas por la flota: línea en blanco
+inicial, salto de línea movido, cuerpo duplicado. **Nueva: dos titulares cuyos nombres miden igual.**
+⇒ **Hash o nada.** Y en este plano hay **cinco tamaños MIT distintos** (1.064 / 1.077×2 shas /
+1.083 / 1.133 / 1.214), que es la mejor ilustración posible de por qué el tamaño no basta.
+
+### ★ AUTOCALIBRACIÓN POR BYTES, 3 VÍAS Y CRUZANDO TRES PAÍSES
+El GPL-3 **35.149 B `3972dc9744f6`** aparece **idéntico** en tres repos sin relación alguna:
+`johnasher/transplantr` (RU), `Swisstransplant/swt` (Suiza) y
+`hansdeferrante/Eurotransplant_ELAS_simulator` (Países Bajos). Tres mantenedores, tres países, tres
+años distintos, **mismos bytes**. Y el GPL-2 **18.376 B `07cb855f792a`** es idéntico en
+`KidneyExchange` y `OpenKPD` — **lo que PRUEBA por bytes la relación de fork** que el README declara.
+⇒ El método de bytes vuelve a ser estable, y además **detecta linaje**, no sólo identidad.

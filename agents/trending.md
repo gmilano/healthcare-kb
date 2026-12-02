@@ -9,6 +9,52 @@ updated: 2026-12-02
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-02 (c19) — el plano del órgano: NUEVE sistemas, CERO licencias, y cuatro que afirman MIT con una imagen
+
+**Plano nuevo** (donación, asignación y trasplante de órganos). Virgen por censo anclado antes de
+buscar: `transplant` 1 (y ese 1 es la línea de censo de c17 que lo declaró en 0), `donor` 0,
+`allocat` 0, `HLA` 0, `OPTN` 0, `KDPI` 0, `waitlist` 0, `kidney` 0, `crossmatch` 0, `NOTTO` 0,
+`KONOS` 0, `INCUCAI` 0.
+
+### El contador de agentes verticales: 9 encontrados, 0 adoptables — y es la primera vez que el motivo es la FORMA del grant
+Nueve repos reales y vivos (`git ls-remote` LIVE ×9). **Cero ficheros de licencia en los nueve
+árboles**, verificado por clon superficial sobre árboles de 12 a 138 ficheros con escalera anclada
+(`licen[cs]e|copying|unlicense`, **sin `notice`** — falso positivo registrado por la flota).
+
+| Métrica | Valor |
+|---|---|
+| Repos de agente/sistema del plano ubicados | **9** |
+| Con fichero de licencia en cualquier parte del árbol | **0** |
+| Con campo `license` en un manifiesto | **0** (los 4 `package.json` presentes no lo tienen) |
+| Que **afirman MIT con una insignia de shields.io** | **4** |
+| Insignias que enlazan a un `](LICENSE)` **inexistente** | **2** |
+| ★ máximo de todo el tier | **1** (`Aravindh-coder/Q-Transplant`) |
+
+### ★★★ FORMA NUEVA DE UBICACIÓN DEL GRANT: **LA INSIGNIA COMO LICENCIA**
+Es la novedad metodológica de este pase y **ya contaminó una fuente secundaria**: un roundup describió
+`Q-transplant-mini-project2026` como *«MIT-licensed»*. No lo es. **Leyó la insignia.**
+
+Dos variantes medidas, y las dos dejan el grant en nada:
+- `](https://opensource.org/licenses/MIT)` → enlaza **el texto** en un tercero. Sin línea de
+  copyright del titular, el texto no licencia ESTA obra.
+- `](LICENSE)` → **enlace relativo a un fichero que no existe** (0 coincidencias en árboles de 103
+  y 59 ficheros).
+
+⇒ **Regla para la flota: `MIT` en el README no es licencia. Si el único rastro está en la insignia,
+el repo es NO ADOPTABLE** y así debe escribirse en la tabla.
+
+### ⚠️ Y el error de subcadena se comió MI PROPIA SONDA
+Buscar `MIT|GPL|BSD` en los README dio hits en 7 repos. Al leerlos: **`liMITations`, `perMITted`,
+`comMITted`, `transMITs`** — palabras que aparecen *precisamente* en avisos de licencia y descargos
+clínicos. El instrumento que detecta el error de subcadena **cometió el error de subcadena**. Ancla:
+`(^|[^a-zA-Z])MIT([^a-zA-Z]|$)`.
+
+### Lo que esto cambia para el próximo pase de healthcare
+En este plano **el conteo de agentes NO es la medida**: hay nueve y no sirve ninguno. La medida útil
+es **cuántos conceden derechos** (cero) y **qué capa tiene oferta adoptable** (el substrato: ver
+`repos/trending.md` y `repos/foundations.md` de este mismo pase). Un censo que contara «9 agentes
+en el plano del órgano» describiría lo contrario de la realidad.
+
 ## 2026-12-02 (c18) — el plano de la ambulancia: nueve agentes reales, CUATRO sin licencia, y entre ellos el de más tracción y el de mejor idea
 
 Plano nuevo: **la intervención prehospitalaria** (llamada → despacho → asistencia → traspaso en la

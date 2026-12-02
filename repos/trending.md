@@ -8,6 +8,65 @@ updated: 2026-12-02
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-02 (c19) — el mejor simulador de asignación de EMEA se publicó en agosto, está validado contra 4 años reales, y NO TIENE LICENCIA
+
+Pase del **plano del órgano**. Todo resuelto con `git ls-remote` y licencia **medida por bytes** en
+el momento de publicar.
+
+### El movimiento de la semana: actividad real, y está en el substrato, no en los agentes
+| Repo | Qué cambió | Licencia (medida) | ★/forks | Push |
+|---|---|---|---|---|
+| [nmdp-bioinformatics/py-ard](https://github.com/nmdp-bioinformatics/py-ard) | Reducción ARD de HLA — **el repo con más tracción del plano** | LGPL-3.0 (7.652 B `e3a994d82e64` + COPYING 35.147 B) | **20★/17f** | **2026-11-21** |
+| [armandocantovar-a11y/kpd-mexico-optimizer](https://github.com/armandocantovar-a11y/kpd-mexico-optimizer) | ILP de ciclos y cadenas **calibrado a distribuciones mexicanas** — pusheado hace 7 días | **MIT** 1.077 B `ec02bacec9bc` | 0★ | **2026-11-25** |
+| [jojal5/KidneyAllocation.jl](https://github.com/jojal5/KidneyAllocation.jl) | Score de asignación de **Transplant Québec** en Julia | **MIT** 1.133 B `fac42fd27809` | 0★ | **2026-11-18** |
+| [Swisstransplant/EXAM](https://github.com/Swisstransplant/EXAM) | Dashboard de perfusión ex-vivo de la fundación nacional suiza | AGPL-3.0 34.523 B `8486a10c4393` | 2★ | 2026-11-16 |
+| [Swisstransplant/swt](https://github.com/Swisstransplant/swt) | Paquete R que lee datos crudos de máquinas LifePort | GPL-3.0 35.149 B `3972dc9744f6` | 1★ | 2026-11-04 |
+| [nmdp-bioinformatics/gfe-db](https://github.com/nmdp-bioinformatics/gfe-db) | IPD-IMGT/HLA como grafo | GPL-3.0 35.141 B `589ed823e9a8` | 11★/14f | 2026-08-08 |
+| [hansdeferrante/Eurotransplant_ETKidney_simulator](https://github.com/hansdeferrante/Eurotransplant_ETKidney_simulator) | ETKAS **y** ESP, reglas desde 2021, **validado contra resultados reales 2021-2024** | **NINGUNA** | 0★ | **2026-08-05** |
+
+### ★★★ LA ASIMETRÍA QUE DECIDE SI HAY PROYECTO O NO
+El **mismo autor** publicó dos simuladores de Eurotransplant:
+- `Eurotransplant_ELAS_simulator` (hígado, 2025-04) → **GPL-3.0**, 35.149 B `3972dc9744f6`.
+- `Eurotransplant_ETKidney_simulator` (riñón, 2026-08) → **SIN LICENCIA**, confirmado por bytes
+  (escalera agotada) **y** por el campo de la API (`NO-FIELD`).
+
+Y el no licenciado es **el más nuevo, el publicado en revista** (*Health Care Management Science*,
+`s10729-026-09799-x`) **y el validado contra cuatro años de resultados reales de ocho países**.
+⇒ Es un hueco de **gobernanza sobre oferta que YA EXISTE**. Coste de arreglarlo: un correo.
+
+### En este plano la ESTRELLA no mide nada — y es más extremo que en ningún plano previo de esta KB
+**20★ es el máximo de los 27 repos medidos.** El resto: 17, 11, 9, 4, 2, 1 y **catorce en 0★**.
+Comparad con c15 (16.361★ de solucionador) o c10 (73.399 forks). Aquí **ordenar por estrellas no
+ordena nada**; lo que separa lo real de lo demostrativo es **procedencia institucional + licencia +
+validación publicada**. Señales que sí discriminan:
+- **forks ≈ estrellas** en el tier serio (`py-ard` 20★/17f, `KidneyExchange` 17★/17f,
+  `kidney_solver` 9★/**12f** — más forks que estrellas): se **reutiliza**, no se aplaude.
+- **★0 con push de esta semana e institución detrás** (`KidneyAllocation.jl`, Swisstransplant) vale
+  más que ★0 sin ninguna de las dos.
+
+### Dos contradicciones OPUESTAS entre la API y los bytes, en el mismo plano
+- **API < bytes:** `enriqew/transplant-atlas` tiene **MIT verbatim** (1.214 B `b325763ef50d`) y la
+  API dice **`NOASSERTION`**, porque tras el texto añade *«This license covers the source code only.
+  The upstream data sources retain their own licenses»*. **Hizo lo correcto y el detector lo
+  penaliza.**
+- **API/insignia > bytes:** cuatro agentes del plano exhiben insignia MIT y **no tienen fichero**.
+⇒ **Un gate de CI que lea el campo `license` suspende al correcto y aprueba al vacío.**
+
+### Nota de instrumento
+- **`(etiqueta, tamaño)` no identifica un fichero — cuarta causa:** `kpd_opt` y
+  `kpd-mexico-optimizer` tienen MIT de **exactamente 1.077 B** y **sha distinto**, porque sus dos
+  líneas de copyright miden **39 caracteres las dos**. **Hash o nada.**
+- **El fork se prueba por bytes:** `KidneyExchange` y `OpenKPD` comparten GPL-2 18.376 B
+  `07cb855f792a`.
+- **`LGPL-3` legítimo son DOS ficheros** (`LICENSE` LGPL + `COPYING` GPL): GitHub lo informa como
+  «dos licencias encontradas» y **no es un dual**.
+- **El manifiesto puede ser el ÚNICO grant:** `cran/kidney.epi` no tiene fichero de licencia y su
+  `DESCRIPTION` dice `License: LGPL (>= 2)`. La regla heredada «mirad el manifiesto antes de declarar
+  un hueco» **acierta aquí**, al revés que en el plano financiero (donde el manifiesto *negaba* el
+  permiso con `private: true`). Tercera dirección de la misma regla, ya documentada por la flota.
+- **`Swisstransplant/swt` tiene `DESCRIPTION: License: file LICENSE`**: un manifiesto que **redirige**
+  en vez de conceder. Hay que seguir el puntero.
+
 ## 2026-12-02 (c18) — el CAD abierto más grande del mundo se pusheó anteayer y NO MENCIONA el ePCR ni una vez
 
 **Pusheados en los últimos 15 días (el plano está vivo, pero vivo en una sola capa):**

@@ -1248,3 +1248,83 @@ Todas las cifras de adopción y mercado de los informes de consultoría de este 
 digital, % de adopción por región, cuota regional) son **previsión de analista o vendedor**, no
 medición. Y **todo** hecho regulatorio del NEMSIS y de los estados de EE. UU. es **fuente
 secundaria**: `nemsis.org` no resuelve desde esta sesión.
+
+## Pase 2026-12-02 (c19) — el plano del órgano: el registro no se puede abrir, pero el CONTRAFACTUAL sí
+
+### Del plano (medido en este pase)
+1. **El artefacto que se abre en este plano es el simulador de asignación, y ocurre en tres
+   jurisdicciones de forma independiente.** Québec (`KidneyAllocation.jl`, MIT, push 2026-11-18),
+   Eurotransplant (`ETKidney`, ETKAS+ESP, validado 2021-2024) y Suiza (`EXAM`, AGPL-3.0, push
+   2026-11-16). Ninguno de los tres es del organismo asignador: **son de investigadores y de una
+   fundación nacional**. La lista única no se puede abrir porque es custodia legal; **la pregunta
+   «¿y si cambiáramos la regla?» sí**.
+2. **Y EE. UU. es la excepción que confirma el mecanismo: allí el simulador se RACIONA.** `KPSAM`
+   (Kidney-Pancreas Simulated Allocation Model) **no se descarga, se solicita** a SRTR. Es el mismo
+   patrón exacto que c18 midió con el dataset nacional NEMSIS: **la jurisdicción con el registro más
+   grande publica el formato y raciona el instrumento.** Dos planos independientes, mismo mecanismo.
+3. **La inmunogenética —el acto central del plano— es COPYLEFT en bloque, y es la única capa con
+   tracción real.** Los cuatro repos de NMDP son LGPL-3.0 o GPL-3.0, y `py-ard` (20★/17f, push
+   2026-11-21) es el repo más adoptado de todo el plano. **La licencia más permisiva del plano
+   (LGPL-3, enlazable) está precisamente en la capa que todo el mundo necesita** — eso es una
+   oportunidad, no un obstáculo.
+4. **La capa agéntica existe en número y es CERO en derechos.** Nueve sistemas reales de
+   coordinación/matching de órganos, varios autodescritos «agentic AI» y con push de 2026, y
+   **ninguno concede derechos**: 0 ficheros de licencia en 9 árboles. Es la misma «velocidad sin
+   gobernanza» que c18 midió en la ambulancia (4 de 9 sin licencia), **llevada al extremo: 9 de 9**.
+5. **La literatura de 2026 dice que el juicio clínico todavía no vale, y lo dice con datos.** Sobre
+   aceptación de oferta de riñón, los mejores modelos **«no aportarían beneficios claros ni
+   equitativos sobre la política de asignación vigente»** (Martinez et al., *Journal of
+   Transplantation* 2026), y la pregunta de investigación se ha desplazado a **cuándo la IA debe
+   decidir, diferir o desviarse** (arXiv 2610.39045). Una revisión de 2026 de trasplante hepático lo
+   formula como el entregable correcto: **no es aceptar/rechazar automáticamente, es la comparación
+   AUDITABLE entre la práctica actual y la previsión asistida.** ⇒ El producto es el auditor, no el
+   decisor.
+
+### La tendencia estructural del sector que este plano ilumina
+c18 estableció que en la ambulancia la barrera **no es la madurez del modelo sino el DERECHO A
+TRANSMITIR**. El plano del órgano añade el caso límite: aquí **ni siquiera existe un derecho a
+transmitir que comprar**, porque la asignación es un **monopolio de custodia designado por ley** (una
+lista única por país o por alianza de países). Y sin embargo **la oferta abierta no desaparece**:
+se coloca en las cuatro capas sin guardián —**normalización HLA, optimización de intercambio
+cruzado, simulación de política y control de calidad del injerto**. Ésas son las cuatro, y están
+medidas una por una en `repos/foundations.md` de este pase.
+⇒ **La unidad de análisis sigue siendo «la capa permitida». Lo que cambia es que en este plano la
+capa prohibida es el CENTRO, y las cuatro permitidas son todas periféricas y todas vendibles.**
+
+### Lo que sí se movió en gobernanza de registro (con fecha)
+- **EE. UU. — se rompió el monopolio operativo, por mandato del Congreso.** HRSA ejecuta la
+  modernización del OPTN con **contratación multi-proveedor**: UNOS **retiene el sistema de
+  matching** vía extensión contractual, y **seguridad del paciente, cumplimiento y soporte de
+  comités salieron de su alcance** para competirse en 2026 (un *task order* de un año ya adjudicado).
+  GDIT fue seleccionado en 2024 para el IT de matching, y HRSA declara querer **unificar OPTN y
+  SRTR**, hoy separados. ⇒ **Más interfaces, más proveedores, más necesidad de conciliación entre
+  sistemas: eso es trabajo de integración, y es el encargo realista en NA.**
+- **India — portal nacional en tiempo real, 2026-08-03.** NOTTO lanzó **e-Pratyaropan** (lista de
+  espera unificada, promesas de donación vinculadas a Aadhaar) para sustituir el registro fragmentado
+  por hospital y por estado. **Límite declarado y es el importante: la asignación sigue siendo
+  estatal y NOTTO no puede imponer criterios uniformes.** ⇒ Un portal unificado sobre reglas no
+  unificadas: el hueco es **el motor de reglas por estado**, no el portal.
+- **Corea — el riesgo operativo se materializó.** Un incendio en el centro de datos gubernamental de
+  Daejeon dejó **KONOS fuera de servicio**, y la prensa recogió que **algunos pacientes adelantaron
+  posición en la lista** durante la caída. Expertos piden reclasificar el sistema de nivel 3
+  («no esencial para la seguridad pública») a nivel 1. ⇒ **Este es el argumento de continuidad de
+  negocio mejor documentado del plano, y es real, no hipotético.** (Fecha y duración exacta de la
+  caída **no verificadas**: ver ⚠️.)
+
+### ⚠️ No citable en este pase
+- **Todas las cifras de mercado y adopción de informes de consultoría** recogidas aquí (inversión
+  digital, % de adopción por región, cuota regional, CAGR de LATAM): **previsión de analista o
+  vendedor**, no medición.
+- **Todo hecho regulatorio citado por fuente secundaria.** Es el **séptimo pase consecutivo sin
+  texto regulatorio primario**: `optn.transplant.hrsa.gov`, `www.hrsa.gov`, `ont.es`,
+  `www.eurotransplant.org`, `notto.mohfw.gov.in`, `konos.go.kr`, `www.gov.br`, `srtr.org` y
+  `nmdp.org` dan **HTTP 000** desde esta sesión (9 de 9). Lo único verificable de primera mano es
+  **GitHub**.
+- **El estado de la adjudicación de «verano de 2026» del OPTN**: las fuentes tienen fechas
+  inconsistentes, algunas posteriores a hoy. **No se afirma que esté cerrada.**
+- **El decreto fundacional del SNT brasileño está DISPUTADO entre fuentes** (Decreto nº 2.268/1997
+  vs nº 9.175/2017) y la cifra de cola de Minas Gerais es prensa. **No se afirma ninguna.**
+- **La duración de la caída de KONOS** («20 días») viene de una nota de prensa sin fecha confirmada.
+- **Las cifras de España** (52,6 donantes pmp en 2024; 6.335 trasplantes en 2025; 390 corazones;
+  ~7 M€ de presupuesto) provienen de publicación de la propia ONT recogida por terceros, **no de
+  `ont.es`**, que no resuelve.

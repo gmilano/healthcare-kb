@@ -409,7 +409,7 @@ regulador publica el FORMATO, el código de referencia y el banco de pruebas.**
   concede derechos de redistribución**. Hay que resolverlo con HL7 por contrato, no por supuesto.
 
 
-#### 🆕 c18-M-NA — el plano de la ambulancia: el formato está TODO publicado y la transmisión sigue cerrada por certificación de proveedor
+#### c18-M-NA — el plano de la ambulancia: el formato está TODO publicado y la transmisión sigue cerrada por certificación de proveedor
 - **El hecho que define el encargo:** en EE. UU. el NEMSIS publica **el XSD, el Schematron de
   validación y el diccionario de datos**, y aun así **al repositorio nacional sólo pueden contribuir
   programas que hayan pasado la prueba de cumplimiento del NEMSIS TAC**, queden listados como
@@ -443,6 +443,47 @@ regulador publica el FORMATO, el código de referencia y el banco de pruebas.**
 - **Hueco declarado:** **no se ubicó NINGÚN repo abierto de ePCR que envíe a un estado.** Y el
   único registro de trauma abierto, [cmertz11/OpenTraumaRegistry](https://github.com/cmertz11/OpenTraumaRegistry)
   (5★, MIT 1.068 B `accd2c10286b`), **está sin push desde 2022-12-08**. Hueco, no cobertura.
+#### 🆕 c19-M-NA — el plano del órgano: se rompió el monopolio operativo del OPTN, y el simulador oficial se RACIONA
+- **El cambio con fecha y es estructural: EE. UU. pasó a contratación MULTI-PROVEEDOR por mandato del
+  Congreso.** HRSA ejecuta la modernización del OPTN así: **UNOS retiene el sistema de matching** vía
+  extensión contractual, y **seguridad del paciente, cumplimiento, membresía y soporte de comités
+  SALIERON de su alcance** para competirse en 2026 (un *task order* de un año ya adjudicado para
+  seguridad del paciente). **GDIT** fue seleccionado en 2024 para el IT de matching, y HRSA declara
+  querer **unificar OPTN y SRTR**, hoy sistemas separados. ⇒ **Más proveedores y más costuras entre
+  sistemas que antes estaban dentro de una sola organización. Eso es trabajo de integración y
+  conciliación, y es el encargo realista de la región.**
+- **La oportunidad con obligación vigente detrás (la forma que esta KB busca desde c16):**
+  **42 CFR 486.330** exige a toda OPO un **sistema electrónico de gestión de información** con los
+  datos médicos, sociales e identificativos de cada donante, **7 años de retención** y —la cláusula
+  que crea el producto— **formato que pueda transferirse sin fricción a la OPO SUCESORA.** El único
+  candidato abierto ubicado es
+  [bochen2029-pixel/REGISTRAR](https://github.com/bochen2029-pixel/REGISTRAR) (**MIT** 1.064 B
+  `75dff1b18b3e`, creado 2026-08-26), y **su propio README admite que NADA ha corrido dentro de una
+  OPO**. ⇒ Encargo: **el migrador/validador de expediente de donante entre OPOs**, que es lo que la
+  norma exige y nadie entrega.
+- **El simulador oficial está racionado, igual que el dataset NEMSIS de c18.** **KPSAM**
+  (Kidney-Pancreas Simulated Allocation Model) **no se descarga: se solicita** a SRTR, y los comités
+  del OPTN lo usan vía petición formal. **Segunda vez en dos planos independientes que la
+  jurisdicción con el registro más grande publica el formato y raciona el instrumento.** ⇒ Por eso el
+  entregable de política en NA se construye sobre el simulador **canadiense** (abajo), no sobre el
+  estadounidense.
+- **La mejor base permisiva de la región, y es la capa que todo el mundo necesita:**
+  [nmdp-bioinformatics/py-ard](https://github.com/nmdp-bioinformatics/py-ard) (**LGPL-3.0**, 7.652 B
+  `e3a994d82e64` + `COPYING` 35.147 B, **20★/17f, push 2026-11-21**) hace la reducción ARD de HLA.
+  **LGPL es enlazable desde producto cerrado**: es la mejor noticia de licencia de todo el plano.
+  Y [jojal5/KidneyAllocation.jl](https://github.com/jojal5/KidneyAllocation.jl) (**MIT** 1.133 B
+  `fac42fd27809`, push 2026-11-18) trae **el score combinado real de Transplant Québec** ⇒ **la única
+  base de simulación de asignación con licencia permisiva del mundo medido.**
+- **Capa de intercambio cruzado: sólida y COPYLEFT.**
+  [JohnDickerson/KidneyExchange](https://github.com/JohnDickerson/KidneyExchange) (**GPL-2.0**
+  18.376 B `07cb855f792a`, 17★/17f) con solvers *failure-aware* y *fairness-aware*, y
+  [ndurvasula/OpenKPD](https://github.com/ndurvasula/OpenKPD) (**fork probado por bytes: licencia
+  byte a byte idéntica**). **GPL-2 ⇒ servicio aislado detrás de API, nunca librería enlazada.** Y el
+  README de Dickerson **dice que NO es el código del UNOS KPD Pilot Program**: nadie prometa paridad.
+- **Hueco declarado:** **cero** implementación abierta del matching del OPTN, **cero** EDR abierto con
+  despliegue probado en una OPO, y la capa de juicio (aceptar/rechazar oferta) **sin un solo artefacto
+  abierto y mantenido** — y la literatura de 2026 dice que **aún no aportaría beneficio claro ni
+  equitativo** sobre la política vigente. Hueco, no cobertura.
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -713,7 +754,7 @@ está en vigor desde 2019 y no se re-verificó en este pase.
   adopción.** No verificable aquí: `ons.gov.uk` y `legislation.gov.uk` no resuelven.
 
 
-#### 🆕 c18-M-EMEA — el plano de la ambulancia: Alemania tiene la oferta más densa de la región y la obtiene ESCUCHANDO LA RADIO, porque no hay API
+#### c18-M-EMEA — el plano de la ambulancia: Alemania tiene la oferta más densa de la región y la obtiene ESCUCHANDO LA RADIO, porque no hay API
 - **El caso más revelador del pase, y es un modo de integración, no una licencia:**
   [Schrolli91/BOSWatch](https://github.com/Schrolli91/BOSWatch) (133★, 57 forks, GPL-2.0
   18.046 B `db296f2f7f35`) **decodifica el busca (POCSAG/FMS) del despacho alemán con `rtl_fm` y
@@ -751,6 +792,52 @@ está en vigor desde 2019 y no se re-verificó en este pase.
 - **Declarado vacío:** **cero** implementación abierta de un registro prehospitalario para Francia,
   España, Italia o Nórdicos en este pase; y `Utstein resuscitation registry` — la plantilla
   internacional de paro cardíaco — **devuelve CERO resultados en GitHub**. Hueco, no cobertura.
+#### 🆕 c19-M-EMEA — el plano del órgano: la región tiene el mejor simulador del mundo, está validado, y NO TIENE LICENCIA
+- **★★★ LA OPORTUNIDAD DE MENOR COSTE Y MAYOR RETORNO DE TODO ESTE PLANO, Y ES UN CORREO.**
+  [hansdeferrante/Eurotransplant_ETKidney_simulator](https://github.com/hansdeferrante/Eurotransplant_ETKidney_simulator)
+  implementa **ETKAS y ESP con las reglas vigentes desde 2021**, está escrito en Python 3.12, trae
+  datos sintéticos (HLA generado de distribuciones haplotípicas alemanas en loci ABDR) y está
+  **validado comparando resultados simulados contra los REALES de 2021-2024**, publicado en
+  *Health Care Management Science* (`s10729-026-09799-x`). **Y NO TIENE LICENCIA NINGUNA** —
+  verificado por bytes (escalera agotada en la raíz) y por el campo de la API (`NO-FIELD`).
+  **El mismo autor SÍ licenció su simulador de hígado** (`Eurotransplant_ELAS_simulator`, **GPL-3.0**
+  35.149 B `3972dc9744f6`, 2025-04). ⇒ No es un hueco de oferta: es **un hueco de gobernanza sobre
+  oferta que ya existe y es de primer nivel mundial.** Acción: pedir el `LICENSE`. Mientras no exista,
+  **leerlo como especificación** y reimplementar sobre base MIT (ver P54).
+- **La fundación nacional suiza publica software clínico real, y la licencia manda en la
+  arquitectura.** [Swisstransplant/EXAM](https://github.com/Swisstransplant/EXAM) (**AGPL-3.0**
+  34.523 B `8486a10c4393`, push 2026-11-16) es un dashboard de **monitorización ex-vivo de injerto**
+  (perfusión hipotérmica en riñón de donante fallecido) publicado en *PLOS Digital Health*, y
+  [Swisstransplant/swt](https://github.com/Swisstransplant/swt) (**GPL-3.0** 35.149 B `3972dc9744f6`)
+  **lee los datos crudos binarios/ASCII de las máquinas LifePort**. ⇒ **Es el mejor punto de entrada
+  de la región para calidad de injerto, con una cláusula dura: AGPL ⇒ si lo ofrecéis COMO SERVICIO,
+  el código va con él.** Decidlo en la primera reunión, no en la due diligence.
+- **Dónde está el detalle de regla que genera trabajo:** en el **ESP** (European Senior Program) los
+  riñones de donante ≥65 van a receptores ≥65 y **NO se usa tipaje HLA del donante**; en Alemania el
+  receptor ≥65 **debe elegir ESP o ETKAS, son mutuamente excluyentes**; desde **marzo de 2021** los
+  riñones ESP no colocados pasan a **asignación no estándar sobre la match list ESP sin filtrar**; y
+  en **rescue allocation las ofertas son competitivas: se lo lleva el primer centro que responde.**
+  ⇒ Cuatro reglas que un motor de asignación debe modelar y que **un estudio de mayo de 2026 ya usó
+  para simular la eliminación del ESP** (mejoraba la espera de adultos jóvenes y empeoraba el acceso
+  de mayores). **Ése es exactamente el informe que se vende** (P54).
+- **El líder mundial no publica código.** España encadena **34 años** como líder en donación
+  (**52,6 donantes pmp en 2024**, **6.335 trasplantes en 2025**, récord de **390 corazones**), con un
+  presupuesto de la ONT de **~7 M€** y un modelo que la propia organización atribuye a **coordinación
+  hospitalaria, formación y confianza pública, no sólo a la ley**; es además **el único país que ha
+  trasplantado todos los tipos de órgano de donante en asistolia** (perfusión regional normotérmica).
+  **Y no se ubicó ni una línea de código abierto de la ONT.** ⇒ El activo exportable de España es
+  **el modelo organizativo**, y eso se instrumenta: cuadro de mando de coordinación hospitalaria y
+  detección de donante potencial. **Hueco de oferta, no de demanda.** (Cifras vía publicación de la
+  ONT recogida por terceros; `ont.es` **no resuelve** desde esta sesión.)
+- **Substrato de intercambio cruzado del RU:**
+  [jamestrimble/kidney_solver](https://github.com/jamestrimble/kidney_solver) (**GPL-2.0** 18.049 B
+  `f148a40cd03c`, 9★/**12f** — más forks que estrellas, señal de reutilización) es **el matching que
+  otros repos declaran reutilizar**. Y los índices británicos están en
+  [johnasher/transplantr](https://github.com/johnasher/transplantr) (**GPL-3.0**, UK-KDRI 2012/2019,
+  UK-KRRI) — **sin push desde 2022-06-01: fijad commit y copiad los tests.**
+- **Hueco declarado:** **cero** código publicado por Eurotransplant, ONT, NHSBT o cualquier organismo
+  asignador de la región como institución. Todo lo abierto es **de investigador o de fundación**,
+  nunca del asignador. Hueco, no cobertura.
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -1011,7 +1098,7 @@ trazabilidad para los proveedores sanitarios designados rige desde el 2026-01-01
   alcance es **por estado**, no por país, como ya obligó el plano de automotive en India.
 
 
-#### 🆕 c18-M-APAC — el plano de la ambulancia: la región produce PREDICCIÓN publicable, no operación, y una cohorte académica explica casi toda la señal
+#### c18-M-APAC — el plano de la ambulancia: la región produce PREDICCIÓN publicable, no operación, y una cohorte académica explica casi toda la señal
 - **Corea es, por recuento, el cluster más activo del plano en el mundo — y hay que decir lo que
   es.** Cinco repos, cuatro MIT leídos por bytes, todos de 2025-2026:
   [ohnaeun111/Pre_hospital_mortality](https://github.com/ohnaeun111/Pre_hospital_mortality)
@@ -1056,6 +1143,41 @@ trazabilidad para los proveedores sanitarios designados rige desde el 2026-01-01
   India, el encargo no es el copiloto: es **la licencia y la gobernanza** que esos prototipos no tienen.
 - **Declarado vacío:** **cero** oferta abierta del lado ESCRITURA para Japón, China, Singapur y
   Australia en este pase. Hueco, no cobertura.
+#### 🆕 c19-M-APAC — el plano del órgano: un portal nacional unificado sobre reglas NO unificadas, y la caída que prueba el argumento de continuidad
+- **India, y tiene fecha exacta: 2026-08-03.** NOTTO lanzó **e-Pratyaropan**, portal y app nacionales
+  **en tiempo real**, presentados en el 16º Día de la Donación de Órganos: **lista de espera
+  unificada** y **promesas de donación vinculadas a Aadhaar** (identidad digital verificada), para
+  sustituir el registro fragmentado por hospital y por estado. **El límite está declarado y es LA
+  oportunidad: la asignación sigue siendo ESTATAL y NOTTO no tiene potestad para imponer criterios
+  uniformes a todos los estados.** ⇒ Un portal unificado montado sobre reglas heterogéneas. El
+  encargo no es el portal: es **el motor de reglas de asignación por estado** —con su batería de
+  conformidad y su trazabilidad de qué regla se aplicó a cada oferta— porque es la pieza que la
+  unificación necesita y que la norma **no puede** imponer.
+- **Corea: el argumento de continuidad de negocio mejor documentado del plano, y no es hipotético.**
+  Un incendio en el centro de datos gubernamental de **Daejeon** dejó **KONOS fuera de servicio**, y
+  la prensa recogió que durante la caída **algunos pacientes adelantaron posición en la lista**.
+  Expertos piden reclasificar el sistema de **nivel 3 («no esencial para la seguridad pública») a
+  nivel 1**. ⇒ Para una propuesta: **el modo degradado auditable** —cómo se asigna cuando el sistema
+  nacional no está, y cómo se reconcilia la cola después sin perder la prioridad clínica. Nadie vende
+  eso y acaba de demostrarse que hace falta. (**Duración «20 días» y fecha: NO verificadas.**)
+- **Las reglas coreanas están publicadas y son modelables:** KONOS pondera **tiempo de espera,
+  compatibilidad inmunológica, donación viva previa, proximidad regional al hospital donante y
+  estatus pediátrico** para riñón, y **urgencia médica** para hígado, pulmón y corazón; además **da
+  prioridad a candidatos vinculados a una HOPO** (organización de procura hospitalaria) o al hospital
+  de recuperación. ⇒ Hay especificación suficiente para un simulador regional (P54) **sin** tocar el
+  sistema nacional.
+- **Y el marco de IA de la región ya exige lo que este plano produce.** La **AI Basic Act** de Corea
+  está **en vigor desde enero de 2026** e impone obligaciones de gestión de riesgo a sistemas de alto
+  impacto, **salud incluida**; la actualización 2026 de la guía de IA en salud de **Singapur** va
+  **menos de aprobar producto y más de asignar responsabilidad**. ⇒ En APAC el entregable que se
+  compra es **el expediente de responsabilidad** (P56), no el clasificador.
+- **⛔ HUECO DE OFERTA TOTAL Y SE DICE ASÍ: CERO artefactos abiertos del plano del órgano ubicados en
+  TODA la región.** Ni de NOTTO (India), ni de KONOS (Corea), ni de **JOTNW (Japón)** —cuyo marco
+  sigue siendo la **Ley de Trasplante de Órganos de 1997** y del que **no se ubicó ningún cambio de
+  reglas de 2026**—, ni de China, Singapur o Australia. Es el **único plano de esta KB donde una
+  región entera no aporta ni un repo**, y conviene leerlo con la cautela que la flota ya estableció:
+  **las búsquedas fueron en inglés**, así que esto es **límite del canal además de escasez real**
+  (harían falta fuentes en japonés, coreano y chino). **Hueco declarado, no cobertura.**
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -1404,7 +1526,7 @@ despliegue**.
   **México, Argentina, Colombia ni Chile** en este pase. Hueco, no cobertura.
 
 
-#### 🆕 c18-M-LATAM — el plano de la ambulancia: Brasil tiene el SAMU 192 y CUATRO cuadros de mando, y ni UNA pieza con licencia
+#### c18-M-LATAM — el plano de la ambulancia: Brasil tiene el SAMU 192 y CUATRO cuadros de mando, y ni UNA pieza con licencia
 - **La medición, y es la más extrema de las cuatro regiones:** de todo lo ubicable para el
   **SAMU 192** brasileño, **ningún repo tiene fichero de licencia y ninguno pasa de 2★.** Y la
   función se repite:
@@ -1441,6 +1563,43 @@ despliegue**.
   ([jesusithox88-coder/Codigo-rojo-rescate-trauma--fuego](https://github.com/jesusithox88-coder/Codigo-rojo-rescate-trauma--fuego),
   Venezuela/Cumaná) o páginas de servicios de capacitación. **En este plano LATAM es Brasil**, y se
   dice así. Hueco, no cobertura.
+#### 🆕 c19-M-LATAM — el plano del órgano: la región aporta el ÚNICO optimizador calibrado a su propia epidemiología, y lo publicó hace una semana
+- **★ El hallazgo de la región, y es permisivo, actual y local:**
+  [armandocantovar-a11y/kpd-mexico-optimizer](https://github.com/armandocantovar-a11y/kpd-mexico-optimizer)
+  (**MIT** 1.077 B `ec02bacec9bc`, push **2026-11-25 — hace 7 días**) es un motor de **intercambio
+  cruzado de riñón** por programación lineal entera (ciclos cerrados + cadenas de donante altruista)
+  con **HiGHS de scipy**, **calibrado a distribuciones epidemiológicas mexicanas**. Es prototipo con
+  datos sintéticos y ★0, **y es lo más valioso que la región aporta a este plano**: en todos los
+  planos anteriores LATAM aparecía consumiendo substrato del norte; aquí **publica el modelo
+  parametrizado a su propia población**. ⇒ Receta: **reemplazad la distribución, conservad el
+  modelo** (P55). Vale para Colombia, Argentina y Chile con su propio dato.
+- **El segundo artefacto es de datos y también es de aquí:**
+  [enriqew/transplant-atlas](https://github.com/enriqew/transplant-atlas) (**MIT con reserva de
+  datos**, 1.214 B `b325763ef50d`) parsea tasas de donación y trasplante de **CENATRA (México)**,
+  Eurotransplant y PDFs de registro a un modelo **DuckDB** único. ⚠️ **La API de GitHub lo informa
+  como `NOASSERTION`** porque añadió al texto MIT la frase de que **la licencia cubre sólo el código
+  y los datos de origen conservan la suya** — hizo lo correcto y el detector lo penaliza (ver P57).
+  ⇒ Base lista para el **comparador regional de desempeño** por país.
+- **Brasil es el sistema a instrumentar, y sus reglas de prioridad son públicas y ordenadas.** El SNT
+  opera una **lista nacional única** —organizada por estados/regiones para la logística— cuyo orden de
+  relevancia declarado es **gravedad clínica → compatibilidad inmunológica → tiempo de espera**, y
+  **no hay cola separada para pacientes de planes privados: la lista es la misma para SUS y
+  suplementaria.** La gestión documentada pasa por el sistema **SIGA** de la Coordenação-Geral do SNT.
+  ⇒ Tres criterios ordenados y una lista única = **especificación suficiente para un simulador de
+  política** (P54) sin tocar la custodia del registro. **Es el encargo más vendible de la región.**
+- **Oportunidad de instrumentación, no de sustitución:** ningún organismo de la región publica
+  código, pero **Brasil publica datos con actualización diaria** (según fuente ministerial
+  secundaria) y México publica CENATRA. ⇒ El entregable realista es **el cuadro de mando de equidad y
+  descarte de órgano por estado**, alimentado del dato ya publicado, más el simulador de regla. No
+  requiere permiso de nadie para empezar.
+- **⚠️ Disputa declarada y NO resuelta:** el decreto fundacional del SNT aparece como **nº 2.268/1997
+  en una fuente y nº 9.175/2017 en otra**, y conviven referencias a la **Portaria de Consolidação nº 4
+  (2017)** y a la **Portaria GM/MS nº 8.041 (2025)**. **No se afirma ninguna**: verificar contra el
+  texto primario antes de citarlo en propuesta (`www.gov.br` **no resuelve** desde esta sesión).
+- **⛔ Huecos declarados:** **cero** pieza abierta ubicada para **Argentina (INCUCAI)**, **Colombia**,
+  **Chile** y **Perú** — y la búsqueda específica por INCUCAI **no devolvió nada del organismo**, sólo
+  proyectos estudiantiles genéricos sin vínculo con ninguna red nacional. **En este plano LATAM es
+  México (por el optimizador) y Brasil (por el sistema), y se dice así.** Hueco, no cobertura.
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -2761,3 +2920,106 @@ en EMEA el conciliador de handover, en APAC el modelo auditable con su monitor d
 | Pieza prehospitalaria abierta en AR/CL/CO/MX/PE | **VACÍO** | sólo documentos de campo y páginas de servicios |
 | Oferta abierta del lado ESCRITURA en JP/CN/SG/AU | **VACÍO** | todo lo ubicable es lectura o esqueleto |
 | Lectura del dato nacional de EE. UU. | **EXISTE pero RACIONADA** | dataset por solicitud, 1 año inicial, desidentificado |
+
+## Pase 2026-12-02 (c19) — el plano del órgano: cuando el centro está PROHIBIDO, la oferta abierta ocupa las cuatro periferias sin guardián
+
+c18 concluyó que en la ambulancia la barrera no es la madurez del modelo sino **el derecho a
+transmitir**. El plano del órgano es **el caso límite de esa ley**: aquí no hay derecho a transmitir
+que comprar, porque la asignación nacional es **un monopolio de custodia designado por ley** —una
+lista única por país o por alianza de países, operada por un organismo concreto. **No existe, ni
+puede existir, un «Odoo del trasplante».**
+
+**Y sin embargo la oferta abierta no desaparece: se coloca, otra vez, en las capas sin guardián.**
+Aquí son **cuatro, están todas medidas, y todas son vendibles**:
+
+| Capa sin guardián | Qué la ocupa | Licencia dominante | Tracción real |
+|---|---|---|---|
+| **Normalización inmunogenética (HLA)** | `py-ard`, `GFE`, `gfe-db`, `py-gfe` (NMDP) | **LGPL-3.0 / GPL-3.0** | **20★/17f** — lo más adoptado del plano |
+| **Optimización de intercambio cruzado (KPD)** | `kidney_solver`, `KidneyExchange`, `OpenKPD`, `kpd_opt`, `kpd-mexico-optimizer` | **GPL-2.0** arriba, **MIT** abajo | 17★/17f y 9★/12f |
+| **Simulación de política de asignación** | `KidneyAllocation.jl` (MIT), `ETKidney` (**sin licencia**), `ELAS` (GPL-3) | **mixta, y ahí está el problema** | ★0 los tres |
+| **Control de calidad del injerto** | `Swisstransplant/EXAM` + `swt` | **AGPL-3.0 / GPL-3.0** | 2★ y 1★ |
+
+**La capa prohibida es el CENTRO** (la lista y el matching), **y las cuatro permitidas son todas
+periféricas.** Por eso en este plano la pregunta «¿hay open source de trasplante?» da la respuesta
+equivocada: la correcta es **«¿qué periferia toca el encargo?»**, y la respuesta define el entregable
+(NA: el migrador de expediente de donante entre OPOs + integración multi-proveedor; EMEA: el informe
+de cambio de regla y la calidad de injerto; APAC: el motor de reglas por estado y el modo degradado;
+LATAM: el optimizador calibrado y el cuadro de equidad).
+
+### Players del plano — y por tercera vez el mejor licenciante NO es el regulador
+| Actor | Qué aporta | Licencia (leída por bytes) | Lectura |
+|---|---|---|---|
+| **NMDP** (registro de donantes de médula, EE. UU.) | Reducción ARD de HLA, GFE, grafo IPD-IMGT/HLA | **LGPL-3.0** 7.652 B `e3a994d82e64` / **GPL-3.0** 35.141 B `589ed823e9a8` | **El mejor licenciante del plano y el único con tracción: LGPL es enlazable** |
+| **Swisstransplant** (fundación nacional suiza) | Dashboard de perfusión ex-vivo + paquete R que lee máquinas LifePort | **AGPL-3.0** 34.523 B / **GPL-3.0** 35.149 B | Una **fundación nacional** publicando software clínico real y revisado por pares |
+| Hans de Ferrante (investigador, Eurotransplant) | Simuladores ETKAS/ESP y ELAS | **NINGUNA** (riñón) / **GPL-3.0** (hígado) | **El mejor artefacto del plano, y el único sin derechos** |
+| J. Dickerson / J. Trimble (academia) | Solvers de intercambio cruzado | **GPL-2.0** 18.376 B `07cb855f792a` / 18.049 B `f148a40cd03c` | Referencia algorítmica; **declara NO ser el código de producción de UNOS** |
+| Jonathan Jalbert (Transplant Québec) | Score de asignación real en Julia | **MIT** 1.133 B `fac42fd27809` | **La única base permisiva de simulación de asignación medida** |
+| **HRSA / OPTN** (regulador, EE. UU.) | Matching nacional, KPSAM, datos | **No abierto; KPSAM se SOLICITA** | Publica el marco **y** raciona el instrumento (igual que NEMSIS en c18) |
+| **NOTTO** (India), **KONOS** (Corea), **ONT** (España), **SNT** (Brasil), **Eurotransplant** | Lista única, portal, reglas | **Cero código publicado ubicado** | Reglas públicas, software cerrado. Son **clientes**, no proveedores de substrato |
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase
+- **Séptimo pase consecutivo sin texto regulatorio primario.** `optn.transplant.hrsa.gov`,
+  `www.hrsa.gov`, `ont.es`, `www.eurotransplant.org`, `notto.mohfw.gov.in`, `konos.go.kr`,
+  `www.gov.br`, `srtr.org` y `nmdp.org` dan **HTTP 000** (9 de 9). **Todo hecho regulatorio de este
+  pase es fuente secundaria** y debe verificarse antes de entrar en una propuesta.
+- **Todas las cifras de mercado y adopción de informes de consultoría** (inversión digital, % de
+  adopción por región, cuota regional, CAGR de LATAM): **previsión de analista o vendedor**.
+- **El estado de la adjudicación «verano de 2026» del OPTN**: fuentes con fechas inconsistentes,
+  algunas posteriores a hoy. No se afirma cerrada.
+- **El decreto fundacional del SNT brasileño: DISPUTADO** (2.268/1997 vs 9.175/2017). No se afirma.
+- **La duración de la caída de KONOS** («20 días») y su fecha: no confirmadas.
+- **Las cifras de España** (52,6 pmp 2024; 6.335 trasplantes 2025; 390 corazones; ~7 M€): vía
+  publicación de la ONT recogida por terceros, **no** de `ont.es`.
+- **`REGISTRAR` no es un hallazgo de adopción.** Tiene MIT real y **su README dice que nada ha
+  corrido dentro de una OPO**. Candidato, no referencia.
+- **NO SE AFIRMA NINGUNA CIFRA DE ESTRELLAS DE `OpenKPD`**: la API de búsqueda no lo devolvió en la
+  consulta por nombre; su existencia y su licencia sí están medidas (`ls-remote` + bytes).
+
+### Huecos de este plano — por función, con artefacto cuando existe
+| Función | Estado | Evidencia |
+|---|---|---|
+| Matching de asignación nacional abierto | **VACÍO Y ESTRUCTURAL** | Es custodia legal monopolista; 0 repos en 4 regiones |
+| Simulador de asignación **con licencia usable** | **1 de 3** | Sólo `KidneyAllocation.jl` (MIT); `ETKidney` **sin licencia**, `EXAM` AGPL |
+| EDR de donante con despliegue probado en una OPO | **VACÍO** | `REGISTRAR` (MIT) **declara que nunca corrió en una OPO** |
+| Agente/sistema de trasplante adoptable | **VACÍO (9 candidatos, 0 válidos)** | 9 repos, **0 ficheros de licencia** en árboles de 12-138 ficheros |
+| Capa de juicio (aceptar/rechazar oferta) | **VACÍO, Y LA LITERATURA DICE QUE AÚN NO VALE** | Martinez et al. 2026: sin beneficio claro ni equitativo sobre la política vigente |
+| Código publicado por un organismo asignador | **VACÍO EN LAS 4 REGIONES** | Todo lo abierto es de investigador o fundación |
+| Pieza abierta del plano en **toda APAC** | **VACÍO** | 0 repos ubicados (JP/KR/CN/SG/AU/IN) — **límite de búsqueda en inglés, además de escasez** |
+| Pieza abierta en AR / CO / CL / PE | **VACÍO** | Búsqueda por INCUCAI: nada del organismo, sólo proyectos estudiantiles |
+| Índices de riesgo del RU mantenidos | **ABANDONADO** | `transplantr` sin push desde **2022-06-01** |
+
+### 📋 Gap register — censos YA HECHOS para el próximo pase de healthcare (NO los repitáis)
+**Anclaje correcto, y este pase CORRIGIÓ la regla heredada en su propio instrumento:** para
+**acrónimos y palabras completas** hay que anclar **los dos extremos**
+(`(^|[^a-zA-Z])X([^a-zA-Z]|$)`); para **raíces/stems** hay que anclar **SÓLO EL INICIO**
+(`(^|[^a-zA-Z])X`), porque exigir no-letra al final **crea FALSOS CEROS en español**: `antimicrob`
+da **0 con doble ancla y 7 real con ancla de inicio** («resistencia antimicrobian**a**»). El error de
+subcadena tiene por tanto **dos signos**: falsos positivos (cubierto→virgen) y **falsos negativos
+(virgen→cubierto)**. Medidlo en los dos sentidos.
+
+**VÍRGENES CONFIRMADOS (0 real, listos para entrar):**
+- **★ NOMINADO: banco de sangre / transfusión / hemovigilancia** — `transfusion` 0, `blood bank` 0,
+  `hemovigilance` 0, `antibiotic` 0. Es el candidato más fuerte por tres razones: (a) tiene un
+  **fichero que MÚLTIPLES partes deben leer** —el estándar de etiquetado **ISBT 128**—, que es
+  exactamente la forma donde esta KB ha encontrado oferta abierta repetidamente; (b) tiene
+  **obligación regulatoria con fecha** en EMEA (el **Reglamento SoHO (UE) 2024/1938** sustituye a las
+  directivas de sangre y tejidos **con aplicación en 2027**: obligación vencedera, como el DSCSA de
+  c16); (c) tiene sistemas nacionales reales que digitalizan ya (p. ej. **eRaktKosh** en India).
+  **Aplicad antes el refinamiento N110 de la flota:** comprobad si el nivel de entrada ya está
+  ocupado por una herramienta **gratis y bendecida por el incumbente** y si el **canal de envío** está
+  abierto, antes de llamar «inmaduro» a un tier vacío.
+- **maternal / neonatal** — `maternal` 0, `neonatal` 0, `newborn screening` 0.
+- **paliativos / hospice / final de vida** — `palliative` 0, `hospice` 0, `long-term care` 0.
+- **nutrición** (`nutrition` 0), **rehabilitación** (`rehabilitat` 0), **oftalmología**
+  (`ophthalmolog` 0), **sepsis** (`sepsis` 0), **enfermedad rara** (`rare disease` 0),
+  **control de infección** (`infection control` 0), **registro de tumores** (`tumor registry` 0).
+- **odontología** — `dental` **8 ingenuos / 0 reales**, y es una colisión española preciosa:
+  **`inciDENTAL`, `acciDENTAL`, `occiDENTAL`** (África occidental). Virgen.
+
+**YA CUBIERTOS — NO SON PLANOS NUEVOS (medido con ancla de inicio):** `LIMS` 18, `oncolog` 8,
+`antimicrob` 7, `immuniz` 3, `cold chain` 3, `nursing` 2, `laboratory information` 2,
+`stewardship` 1, `vaccin` 1.
+
+**Y de este plano queda pendiente, con acción concreta:** pedir el fichero de licencia a
+`hansdeferrante/Eurotransplant_ETKidney_simulator`. Es el artefacto mejor validado del plano y **el
+único bloqueo es administrativo**.

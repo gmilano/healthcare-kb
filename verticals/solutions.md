@@ -661,3 +661,39 @@ ninguna de las cuatro regiones. El único registro de trauma abierto
 ([OpenTraumaRegistry](https://github.com/cmertz11/OpenTraumaRegistry), MIT) está **abandonado desde
 2022-12-08**, y `Utstein resuscitation registry` **devuelve 0 resultados en GitHub**. Hueco, no
 cobertura.
+
+## Pase 2026-12-02 (c19) — la vertical del órgano: no hay «Odoo» posible, porque el registro es un monopolio de custodia legal
+
+**La pregunta correcta no es «¿hay una plataforma abierta de trasplante?» sino «¿qué capa permite el
+regulador?»** (unidad de análisis que esta KB usa desde c16-c18 y que este plano confirma). En
+donación de órganos, la asignación nacional es **una lista única operada por un organismo designado
+por ley**. No existe —ni puede existir— una vertical abierta que la sustituya. Lo que sí se puede
+montar está **a los lados**: el simulador, el registro de donante del procurador, el dashboard de
+calidad del injerto y el optimizador de intercambio cruzado.
+
+### Plataformas reales sobre las que SÍ se puede construir
+| Plataforma | Qué es de verdad | Licencia (medida) | Dónde se pone IA encima | Región |
+|---|---|---|---|---|
+| [Swisstransplant/EXAM](https://github.com/Swisstransplant/EXAM) + [swt](https://github.com/Swisstransplant/swt) | Dashboard de **monitorización ex-vivo de injerto** (perfusión hipotérmica de riñón de donante fallecido), Quarto+Shiny; `swt` **lee los datos crudos binarios/ASCII de las máquinas LifePort**. Publicado en *PLOS Digital Health* | **AGPL-3.0** 34.523 B `8486a10c4393` / **GPL-3.0** 35.149 B `3972dc9744f6` | Predicción de función del injerto sobre la curva de perfusión; control de calidad automatizado. **OJO: AGPL ⇒ si lo ofrecéis como servicio, el código va con él** | EMEA (Suiza) |
+| [bochen2029-pixel/REGISTRAR](https://github.com/bochen2029-pixel/REGISTRAR) | **Registro electrónico de donante (EDR)** para OPO, local y zero-egress. **Encaja con una obligación vigente**: 42 CFR 486.330 exige a la OPO un sistema electrónico de gestión de información, 7 años de retención y **formato transferible a la OPO sucesora** | **MIT** 1.064 B `75dff1b18b3e` | Es el único candidato abierto para el acto obligatorio. **Su README admite que NADA ha corrido dentro de una OPO** ⇒ candidato, no referencia | North America |
+| [JohnDickerson/KidneyExchange](https://github.com/JohnDickerson/KidneyExchange) / [jamestrimble/kidney_solver](https://github.com/jamestrimble/kidney_solver) | Motores de **intercambio cruzado** (ciclos + cadenas altruistas) de grado académico | **GPL-2.0** 18.376 B `07cb855f792a` / 18.049 B `f148a40cd03c` | Predicción de fallo de emparejamiento, priorización equitativa. **GPL-2 ⇒ servicio aislado, no librería enlazada** | North America / EMEA |
+| [nmdp-bioinformatics/py-ard](https://github.com/nmdp-bioinformatics/py-ard) | **Reducción ARD de HLA**: la normalización sin la cual dos tipajes no son comparables | **LGPL-3.0** 7.652 B `e3a994d82e64` (+`COPYING`) | Capa de normalización previa a cualquier matching. **LGPL ⇒ enlazable sin contaminar**, y es la mejor noticia de licencia del plano | North America (NMDP) |
+| [cran/kidney.epi](https://github.com/cran/kidney.epi) | `ktx.kdpi.optn()`: KDRI/KDPI **según el algoritmo OPTN**, tablas 2014-2024 | **LGPL (>=2), declarada sólo en `DESCRIPTION`** | Scoring de donante reproducible y auditable | North America |
+
+### Lo que NO es una vertical, y conviene decirlo en la primera reunión
+- **OPTN/UNOS (EE. UU.)**: el sistema de matching **no es abierto**. Y el simulador oficial
+  (**KPSAM**) **no se descarga: se solicita** a SRTR. Mismo patrón que el dataset NEMSIS de c18:
+  **el regulador publica el formato y raciona el instrumento.**
+- **Eurotransplant, ONT (España), SNT (Brasil), NOTTO (India), KONOS (Corea), JOTNW (Japón)**: cero
+  código publicado ubicado en este pase. El simulador de Eurotransplant es **de un investigador**,
+  no del organismo.
+- **Los nueve «sistemas de trasplante» de GitHub** (ver `agents/top.md` de este pase) **no son
+  verticales**: ★0-1, sin licencia, trabajos de curso. Montar un cliente sobre ellos es
+  irresponsable, y cuatro de ellos **parecen MIT porque llevan una insignia**.
+
+### El patrón «Odoo» en este plano: se aplica al CONTRAFACTUAL, no al sistema
+La vertical adoptable de este plano es **el simulador de política de asignación**: Québec
+(`KidneyAllocation.jl`, **MIT**), Eurotransplant (`ETKidney`, **sin licencia**), Suiza (`EXAM`,
+AGPL). Es lo que un ministerio o una organización de procura **puede** encargar, porque no toca la
+custodia del registro: responde «¿qué pasaría si cambiáramos la regla?» sobre datos sintéticos o
+propios. **Ahí es donde esta KB sitúa el entregable.**
