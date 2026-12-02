@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📡 Tendencias — Healthcare
@@ -1208,3 +1208,43 @@ implementación abierta verificable en ninguna región.**
 - **En este plano el fork sustituye a la estrella como señal.** `opencrvs-countryconfig` tiene
   **83 forks y 2★** porque **cada país bifurca su configuración**: ordenar por estrellas mide lo
   contrario de la adopción.
+
+## Pase 2026-12-02 (c18) — tendencias del plano prehospitalario, y una del sector que este plano corrige
+
+### Del plano (medido en este pase)
+1. **La oferta abierta se concentra en el despacho y se detiene antes del registro clínico.** Tres
+   CAD abiertos activos con push de los últimos cinco días (`Resgrid` 240★ Apache-2.0,
+   `crowdcad` AGPL-3.0, `TicketsCAD` GPL-2.0) y **cero** ePCR abierto que transmita. No es casualidad
+   de curaduría: es la forma de la puerta regulatoria reflejada en el índice.
+2. **La capa agéntica del plano nació en 2026 y nació sin licencia.** De los nueve agentes reales,
+   siete tienen push de 2026 y **cuatro no tienen fichero de licencia** —incluido el de más tracción
+   (`EMS-Pipeline`, 36★). La tendencia es **velocidad sin gobernanza**: los dos artefactos del
+   servicio 108 de India son del 29 y el 30 de noviembre de 2026 y ninguno concede derechos.
+3. **El traspaso en la puerta del hospital (*handover*) es el cuello de botella que ya tiene dato
+   público y no tiene producto.** Reino Unido publica la serie de retrasos; lo único abierto que la
+   toca son análisis sin licencia. La serie **mide la consecuencia y no reparte la causa**, que es
+   exactamente lo que hay que vender.
+4. **La predicción prehospitalaria se está volviendo auditable, y el método ya es permisivo.** El
+   cluster coreano publicó en 2026 **deriva temporal de concepto** sobre su propio modelo de
+   mortalidad y **RL para decidir qué dato pedir a continuación**, todo MIT. Para un triage que deba
+   defenderse ante un regulador, el monitor de deriva pasa de extra a entregable de primera clase.
+5. **Cuando no hay API, la integración baja a la capa física.** `BOSWatch` (133★/57 forks) obtiene el
+   despacho alemán **decodificando el busca por SDR**. Es la señal más fiable de que una interfaz
+   legítima no existe.
+
+### La corrección al relato de sector
+Los informes de 2026 recogidos en este pase (BCG, Wolters Kluwer, IDC, HIMSS, EU/WHO) convergen en
+«de pilotos a despliegue», «2026 será el año de la gobernanza», «documentación ambiental y copilotos
+clínicos». **Este plano muestra el límite de esa lectura:** en la ambulancia **la barrera no es la
+madurez del modelo ni la gobernanza interna, es el DERECHO A TRANSMITIR.** Un copiloto de narrativa
+de PCR puede ser perfecto y seguir sin poder entregar el registro, porque quien transmite al
+repositorio nacional es un proveedor certificado que ha vuelto a certificarse en la versión vigente.
+**Para este plano, «el año de la gobernanza» significa la del proveedor, no la del hospital.**
+⇒ Por eso la unidad de análisis correcta no es la madurez de la IA sino **la capa permitida**, y eso
+es lo que esta KB mide desde c16-c17 y lo que c18 convierte en mecanismo.
+
+### ⚠️ No citable
+Todas las cifras de adopción y mercado de los informes de consultoría de este pase (inversión
+digital, % de adopción por región, cuota regional) son **previsión de analista o vendedor**, no
+medición. Y **todo** hecho regulatorio del NEMSIS y de los estados de EE. UU. es **fuente
+secundaria**: `nemsis.org` no resuelve desde esta sesión.

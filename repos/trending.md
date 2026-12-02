@@ -1,13 +1,53 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-02 (c18) — el CAD abierto más grande del mundo se pusheó anteayer y NO MENCIONA el ePCR ni una vez
+
+**Pusheados en los últimos 15 días (el plano está vivo, pero vivo en una sola capa):**
+- [Resgrid/Core](https://github.com/Resgrid/Core) — **2026-11-30**, 240★/95 forks, Apache-2.0
+  11.331 B `ce3eb20818c0`, C#. **El mejor substrato permisivo del plano.**
+- [crowdcad/crowdcad](https://github.com/crowdcad/crowdcad) — **2026-11-30**, 9★/11 forks,
+  AGPL-3.0 34.523 B `8486a10c4393`, TypeScript. CAD moderno específico de EMS.
+- [abrain/einsatzverwaltung](https://github.com/abrain/einsatzverwaltung) — **2026-11-28**, 66★,
+  GPL-2.0 18.026 B `39db8f9acf03`, 54 issues abiertos: mantenimiento real, no abandono.
+- [openises/TicketsCAD](https://github.com/openises/TicketsCAD) — **2026-11-27**, 16★, GPL-2.0
+  17.982 B `91df39d1816b`. Sucede a `openises/tickets` (v3.44, marcado LEGACY por el propio autor).
+- [jonas-koeritz/Taktische-Zeichen](https://github.com/jonas-koeritz/Taktische-Zeichen) —
+  **2026-11-18**, **181★**, CC-BY-4.0 18.649 B `95df2e956486`. **El artefacto más adoptado del plano
+  en EMEA y no es software: son los signos tácticos en vectorial.**
+
+**La medición que da título al pase, y es de código no de opinión:** `Resgrid/Core` menciona
+`NEMSIS`, `ePCR` y `patient care report` **cero veces en su README** (`grep -icE` → 0). Hace
+despacho, personal, turnos, AVL y logística, y **se detiene exactamente donde empieza la puerta del
+proveedor certificado**. Igual `TicketsCAD` y `crowdcad`, y los tres sirven a **bomberos y EMS
+voluntarios** — las organizaciones que quedan fuera de la economía del proveedor acreditado.
+
+**Lo que GitHub ofrece con el nombre del estándar, y es el dato más duro del pase:** buscar `nemsis`
+ordenado por estrellas devuelve, en las tres primeras posiciones, una **gema Ruby de 2017**
+([AxialExchange/nemsis](https://github.com/AxialExchange/nemsis), 5★, sin licencia), **un mod de
+DayZ** (`N3msi/NCPR`) y un **guion de un festival de teatro de 2013** (`nrb/nemsis`). Lo único
+permisivo y pertinente es [Jython1415/zolltools](https://github.com/Jython1415/zolltools) (MIT
+1.065 B `678e47b21a1f`, **1★ y 20 issues abiertos**), que parsea el dataset nacional.
+
+**⚠️ Y la explicación probable NO es que el plano esté vacío: es que GITHUB NO ES SU ÍNDICE.** Un
+fragmento de búsqueda expuso `git.nemsis.org/projects/NES/repos/new-hampshire/raw/…` — **el
+regulador opera su propio servidor git con repositorios POR ESTADO**. No se pudo entrar
+(`getaddrinfo ENOTFOUND`, política de red de la sesión), así que **se registra como indicio
+secundario y NO como inventario**. Consecuencia metodológica que se aplica desde ya: **un censo hecho
+sólo sobre GitHub ve este plano como vacío cuando no lo está.**
+
+**Congelados pero citables:** [uoa-ems-research/JEMSS.jl](https://github.com/uoa-ems-research/JEMSS.jl)
+(Apache-2.0, 2024-06-28, simulación de ubicación de ambulancias),
+[Schrolli91/BOSWatch](https://github.com/Schrolli91/BOSWatch) (133★/57 forks, GPL-2.0, 2022-07-07,
+**decodifica el busca del despacho alemán por SDR**) y
+[cmertz11/OpenTraumaRegistry](https://github.com/cmertz11/OpenTraumaRegistry) (MIT, 2022-12-08).
 ## 2026-12-01 (c17) — el buque insignia se pusheó HOY, y la especificación que todos deben cumplir no tiene licencia
 
 **Vivo esta semana, medido por `pushed_at` de primera mano:**

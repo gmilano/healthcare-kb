@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -1073,3 +1073,64 @@ y el `DESCRIPTION` aporta la licencia. **Un lector de bytes que puntúe sólo el
 «cuerpo dañado / plantilla sin concesión» sobre un repo correctamente licenciado como MIT.**
 Es una forma de fallo distinta de las registradas en pases anteriores y se documenta en
 `repos/foundations.md` con las otras tres que aparecieron en este mismo pase.
+
+## Pase 2026-12-02 (c18) — el plano de la ambulancia: nueve agentes reales y el de más tracción NO TIENE LICENCIA
+
+**Plano nuevo, virgen por censo ANTES de buscar**, sobre las 10.084 líneas del KB y con límite de
+palabra (`grep -ricE '\b…'`): `NEMSIS` 0, `ePCR` 0, `prehospital`/`pre-hospital` 0, `paramedic` 0,
+`EMS` 0, `ambulance` 0, `dispatch` 0, `911` 0, `trauma registr` 0, `cardiac arrest` 0, `Utstein` 0,
+`emergency department` 0, `first responder` 0. Se declaró además **lo que NO era virgen** en vez de
+revenderlo: `MedDRA` 24, `E2B` 26, `ICSR` 20, `OMOP` 51, `CDISC` 50, `DaVinci` 23, `LOINC` 13.
+
+### ⚠️ Un falso ancla cazado en el propio censo, y es de la familia «subcadena»
+La primera pasada midió `eCR` **7 hits** y estuvo a punto de declarar cubierto el *electronic case
+reporting*. Con límite de palabra, **`\becr\b` da 0**: los 7 eran **`deCRease`**. Se verificó por
+conteo directo (`grep -roiE '\becr\b'` → vacío). Es la misma familia que el `fi_eld_` de automotive
+y el `reNOVAciones` de legal, y confirma la regla: **un ancla de 3 letras no se mide sin `\b`.**
+
+### Los agentes del plano — nueve entradas reales, verificadas una por una
+| Agente | Repo | Licencia (leída por bytes) | ★/forks | Último push | Qué hace realmente |
+|---|---|---|---|---|---|
+| CognitiveEMS (EMS-Pipeline) | [UVA-DSA/EMS-Pipeline](https://github.com/UVA-DSA/EMS-Pipeline) | **SIN FICHERO** (404 en 2 ramas × 12 nombres) | 36/10 | 2026-05-25 | Asistente cognitivo en tiempo real para la intervención: habla → protocolo → sugerencia. **El de más tracción del plano y el no utilizable** |
+| paramedic-narrative-skill | [The-Paramedic-Foundation/paramedic-narrative-skill](https://github.com/The-Paramedic-Foundation/paramedic-narrative-skill) | CC BY 4.0 **por resumen a mano**, 2.521 B `0cb8d15f3de0` (API: NOASSERTION) | 6/4 | 2026-11-01 | Redacta la **narrativa del PCR** para paramédicos/EMT, multi-agencia. Pack de prompts, no código |
+| Patient-Adaptive Acquisition (RL) | [ohnaeun111/Patient-Adaptive-…-Reinforcement-Learning](https://github.com/ohnaeun111/Patient-Adaptive-Information-Acquisition-for-Prehospital-Mortality-Prediction-Reinforcement-Learning) | MIT 1.067 B `831dccd84052` | 12/12 | 2026-10-01 | **Decide qué dato pedir a continuación** sobre el paciente. El único que modela la adquisición de información como decisión secuencial |
+| Prehospital_EMS_Slotfilling | [MinkyeongKim28/Prehospital_EMS_Slotfilling](https://github.com/MinkyeongKim28/Prehospital_EMS_Slotfilling) | **SIN FICHERO** (404 en 2 ramas × 12 nombres) | 12/12 | 2026-06-29 | Relleno de campos (NLU) sobre la llamada de emergencia: convierte habla en campos estructurados |
+| RapidEMS | [rupeshbharambe24/RapidEMS](https://github.com/rupeshbharambe24/RapidEMS) | MIT 1.072 B `5886e3f394d4` | 2/0 | 2026-11-17 | Triage por ML + despacho de ambulancia + asignación de cama, extremo a extremo |
+| 911CallSight | [alluriv2/911CallSight](https://github.com/alluriv2/911CallSight) | MIT 1.070 B `df951a93c8f5` | 0/0 | 2026-10-24 | Pipeline Whisper: grabación del 911 → datos estructurados consultables |
+| protocol_analysis | [Bunch0fAtoms/protocol_analysis](https://github.com/Bunch0fAtoms/protocol_analysis) | **SIN FICHERO** (404 en 2 ramas × 12 nombres) | 0/0 | 2026-04-29 | **Reproduce llamadas históricas tipo 911 contra protocolos clínicos tipo MPDS con un LLM.** Es un banco de pruebas de protocolo, el concepto más reutilizable del plano |
+| sirenvaani | [YuvrajDaga/sirenvaani](https://github.com/YuvrajDaga/sirenvaani) | **SIN FICHERO** (404 en 2 ramas × 12 nombres) | 0/0 | 2026-11-29 | Copiloto **de voz para el traspaso (handover)** de las dotaciones del 108 en India |
+| nlp-ohca-classifier | [monajm36/nlp-ohca-classifier](https://github.com/monajm36/nlp-ohca-classifier) | MIT 1.065 B `d232df42f545` | 1/0 | 2025-08-21 | Clasificador BERT que **detecta paro cardíaco extrahospitalario (OHCA) en texto clínico** |
+
+**Cuatro de los nueve no tienen fichero de licencia**, y entre ellos están **el de más tracción**
+(`EMS-Pipeline`, 36★) y **el de mejor idea** (`protocol_analysis`). La ausencia se probó con el test
+correcto de esta flota —**código HTTP + tamaño**, para distinguir `404` de `200-con-0-bytes`— sobre
+**2 ramas × 12 nombres**, incluyendo `LICENSE-MIT`/`LICENSE-APACHE`.
+
+### ⚠️ MODO DE FALLO DE LICENCIA Nº 12: EL RESUMEN ESCRITO A MANO EN LUGAR DEL TEXTO OPERATIVO
+`paramedic-narrative-skill` lleva `LICENSE.md` de **2.521 B** que **dice** «Creative Commons
+Attribution 4.0 International» y parafrasea, con encabezados propios («You Are Free To», «Under the
+Following Terms»), **el *deed* legible de CC** — el resumen que creativecommons.org declara
+expresamente que **no sustituye a la licencia**. El texto legal operativo de CC-BY-4.0 son
+**~18.650 B**, y este mismo pase lo tiene medido dos veces para comparar: `IHE/EMS` **18.656 B** y
+`Taktische-Zeichen` **18.649 B**.
+- **Por qué importa y no es una nota al pie:** la API de GitHub lo marca **NOASSERTION**, un lector
+  de bytes con `grep -i` lo tabularía como **CC-BY-4.0 limpio**, y **ninguna de las dos lecturas es
+  correcta**: hay intención clara e inequívoca de conceder CC BY 4.0, pero **el instrumento que
+  concede no está en el repositorio**. Para un entregable se resuelve **por correo**, igual que ILAO
+  en legal, no por fork.
+- **Y hay un segundo filo, propio de este caso:** CC BY 4.0 **no es licencia de software** y
+  Creative Commons recomienda no usarla para código. Aquí es **defendible** porque el artefacto es
+  un pack de prompts y `SKILL.md` (contenido), pero **guarda silencio sobre patentes**, que es
+  justo lo que Apache-2.0 cubre. Se presupuesta como riesgo declarado, no como equivalente a MIT.
+
+Las once formas anteriores (ausencia, abreviatura, solo-metadatos, fuera-de-raíz, tres-en-uno,
+cuerpo-dañado, plantilla-sin-titular, delegación-a-un-404, siete-en-uno-de-155-KB,
+concesión-en-el-README, fichero-de-cero-bytes) **siguen vigentes**; ésta es la duodécima.
+
+### La frontera del plano, y aquí es más estrecha que en cualquier plano anterior de este KB
+El traspaso en la puerta del hospital es un **acto clínico con transferencia de responsabilidad**, y
+el ePCR es **el documento que lo prueba**. La frontera de c13/c17 se endurece: **el agente
+transcribe, estructura, sugiere protocolo y ordena prioridad; el paramédico decide y firma, y el
+proveedor certificado transmite.** Nótese que el artefacto mejor alineado con esto es el único que
+se autodeclara su propio límite: `108-saathi` se presenta como *«safety-bounded prototype»* con
+datos simulados. **Esa honestidad es la postura correcta del plano, y no tiene licencia.**

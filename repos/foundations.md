@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -1185,3 +1185,70 @@ y LGPL; **aquí es MPL-2.0 y Apache-2.0 perfectamente limpias** (`opencrvs-core`
 `mbolaric/esm-parser` y `lfeabreu/cronotacografoAPI`. Seis repos, dos industrias, dos continentes,
 un hash. ⇒ **El formateo (markdown vs. texto plano) explica más varianza de bytes que la licencia
 misma, y el conteo de bytes sigue sin identificar una concesión.**
+
+## Pase 2026-12-02 (c18) — repos fundacionales del plano de la ambulancia
+
+**Diez repos reales, verificados uno por uno.** Todas las URLs resueltas con `git ls-remote`
+(**53/53 del pase, 0 muertas**) y **todas** las licencias leídas por bytes con sha256, con el test
+correcto (**código HTTP + tamaño**, para no confundir `404` con `200-con-0-bytes`).
+
+| Repo | Licencia (leída por bytes) | ★/forks | Último push | Lenguaje | Para qué sirve de base |
+|---|---|---|---|---|---|
+| [Resgrid/Core](https://github.com/Resgrid/Core) | Apache-2.0 11.331 B `ce3eb20818c0` | 240/95 | 2026-11-30 | C# | **El mejor substrato permisivo del plano.** CAD completo: despacho, personal, turnos, AVL, logística |
+| [openises/TicketsCAD](https://github.com/openises/TicketsCAD) | GPL-2.0 17.982 B `91df39d1816b` | 16/6 | 2026-11-27 | PHP | CAD «keyboard-first» para bomberos voluntarios, ARES/RACES, CERT y EMS. Activo; sucede a `openises/tickets` (v3.44) |
+| [crowdcad/crowdcad](https://github.com/crowdcad/crowdcad) | AGPL-3.0 34.523 B `8486a10c4393` | 9/11 | 2026-11-30 | TypeScript | CAD moderno específico de EMS. **AGPL: sólo como servicio separado, nunca enlazado en el entregable** |
+| [uoa-ems-research/JEMSS.jl](https://github.com/uoa-ems-research/JEMSS.jl) | Apache-2.0 11.357 B `c71d239df917` | 18/6 | 2024-06-28 | Julia | Simulación de despacho y **ubicación óptima de ambulancias** (Univ. de Auckland). Permisivo pero congelado desde 2024 |
+| [Jython1415/zolltools](https://github.com/Jython1415/zolltools) | MIT 1.065 B `678e47b21a1f` | 1/0 | 2025-02-06 | Python | Única herramienta permisiva que **parsea el dataset nacional NEMSIS**. 20 issues abiertos sobre 1★: mide el racionamiento del dato |
+| [IHE/EMS](https://github.com/IHE/EMS) | CC-BY-4.0 18.656 B `9e5f1b3c610b` | 9/2 | 2026-06-25 | XSLT | Perfil de interoperabilidad EMS del subgrupo **IHE PCC**. La especificación, no la implementación |
+| [Schrolli91/BOSWatch](https://github.com/Schrolli91/BOSWatch) | GPL-2.0 18.046 B `db296f2f7f35` | 133/57 | 2022-07-07 | Python | **Decodifica el busca del despacho alemán (POCSAG/FMS) por SDR.** Integración por radio donde no hay API |
+| [abrain/einsatzverwaltung](https://github.com/abrain/einsatzverwaltung) | GPL-2.0 18.026 B `39db8f9acf03` | 66/16 | 2026-11-28 | PHP | Informe **público** de intervenciones (WordPress). 54 issues abiertos: mantenimiento real |
+| [SituationBoard/SituationBoard](https://github.com/SituationBoard/SituationBoard) | AGPL-3.0 34.523 B `0d96a4ff68ad` | 28/6 | 2025-10-01 | Python | Panel de alarma para parques de bomberos |
+| [rodneygauna/emberstone](https://github.com/rodneygauna/emberstone) | GPL-3.0 35.149 B `3972dc9744f6` | 3/0 | 2025-11-14 | JavaScript | Gestión full-stack de servicios de bomberos y EMS. Joven, copyleft fuerte |
+
+### Lo que NO sirve de base, dicho con el motivo
+- [AxialExchange/nemsis](https://github.com/AxialExchange/nemsis) (5★, **sin licencia**, 2017-12-18),
+  [twodawg/Nemsis34](https://github.com/twodawg/Nemsis34) (3★, sin licencia, 2017, y es **v3.4**, dos
+  versiones por detrás del v3.5 exigido) y [ami-kl/nemsis-md](https://github.com/ami-kl/nemsis-md)
+  (1★, sin licencia): **es TODO lo que GitHub ofrece con el nombre del estándar.** Sin licencia y
+  entre siete y nueve años sin tocar.
+- [cmertz11/OpenTraumaRegistry](https://github.com/cmertz11/OpenTraumaRegistry) (5★, MIT 1.068 B
+  `accd2c10286b`): licencia ideal, **abandonado desde 2022-12-08**. Se cita como referencia de modelo
+  de datos, no como base de entrega.
+- [jenkstom/AwesomeEMS](https://github.com/jenkstom/AwesomeEMS) (27★, Apache-2.0 11.357 B
+  `b40930bbcf80`): lista curada útil **pero de 2016-11-08**; sus enlaces hay que reverificar uno a uno.
+
+### ⚠️ CONTROLES DE BYTES — y este pase da el resultado más limpio de la flota sobre MIT
+**DIEZ ficheros MIT, DIEZ HASHES DISTINTOS, SIETE TAMAÑOS DISTINTOS**, todos en este mismo pase (contado, no estimado):
+
+| Tamaño | sha256 (12) | Repo |
+|---|---|---|
+| 1.064 B | `23fc97542120` | dowon-1/CPR_Clustering |
+| 1.065 B | `678e47b21a1f` | Jython1415/zolltools |
+| 1.065 B | `d232df42f545` | monajm36/nlp-ohca-classifier |
+| 1.067 B | `00349037bb05` | ohnaeun111/Pre_hospital_mortality |
+| 1.067 B | `831dccd84052` | ohnaeun111/Patient-Adaptive-…-RL |
+| 1.068 B | `accd2c10286b` | cmertz11/OpenTraumaRegistry |
+| 1.068 B | `a1472d7eca1d` | Rhune-Druid/nocitrak |
+| 1.070 B | `df951a93c8f5` | alluriv2/911CallSight |
+| 1.072 B | `5886e3f394d4` | rupeshbharambe24/RapidEMS |
+| 1.108 B | `7d2ce5f1de7b` | SnailyCAD/snaily-cadv4 |
+
+**TRES tamaños aparecen con más de un hash** (1.065, 1.067, 1.068) — y el par de 1.067 B es
+**del MISMO AUTOR** (`ohnaeun111`), dos repos, mismo tamaño, hashes distintos. Súmese que legal
+registró **cuatro MIT de 1.071 B con cuatro hashes**: **ni la etiqueta ni el tamaño identifican una
+concesión; sólo el hash.**
+
+**Cruces entre industrias, y uno llega a tres industrias y seis países:**
+- **GPL-3.0 35.149 B `3972dc9744f6`** aparece aquí en `emberstone` (US) y
+  `advanced-mobile-location` (DE), y ya estaba en `openXJV` (DE) y `ecourts` (IN) de **legal**, y en
+  `esm-parser` (IT) y `cronotacografoAPI` (BR) de **automotive** ⇒ **6 repos, 3 industrias, 6 países.**
+- **AGPL-3.0 34.523 B** da **DOS formas de bytes distintas en este mismo pase**:
+  `0d96a4ff68ad` en `SituationBoard` —**idéntico** al de `open-legal-products/mike` (legal) y
+  `OCA/fleet` (automotive)— y **`8486a10c4393`** en `crowdcad`. **Mismo tamaño exacto, bytes
+  distintos**: el control más fino que ha producido la flota.
+- **Apache-2.0 va ya por SIETE formas**, y **11.357 B aparece con DOS hashes aquí mismo**:
+  `c71d239df917` (`JEMSS.jl`, ya visto en legal) y `b40930bbcf80` (`AwesomeEMS`). Con las previas
+  —11.358 `cfc7749b96f6`, 11.381 `7377ca5a1bd8`, 11.331 `ce3eb20818c0` (nueva, `Resgrid`),
+  11.314 `a0a36f656691` y 10.293 `cb3734cc8c17`.
+- **CC-BY-4.0, dos formas**: 18.656 B `9e5f1b3c610b` (`IHE/EMS`) y 18.649 B `95df2e956486`
+  (`Taktische-Zeichen`) — **7 bytes de diferencia** entre dos ficheros de la misma licencia.

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -408,6 +408,41 @@ regulador publica el FORMATO, el código de referencia y el banco de pruebas.**
   **no tiene fichero de licencia**. Se implementa con código Apache-2.0 contra una IG que **no
   concede derechos de redistribución**. Hay que resolverlo con HL7 por contrato, no por supuesto.
 
+
+#### 🆕 c18-M-NA — el plano de la ambulancia: el formato está TODO publicado y la transmisión sigue cerrada por certificación de proveedor
+- **El hecho que define el encargo:** en EE. UU. el NEMSIS publica **el XSD, el Schematron de
+  validación y el diccionario de datos**, y aun así **al repositorio nacional sólo pueden contribuir
+  programas que hayan pasado la prueba de cumplimiento del NEMSIS TAC**, queden listados como
+  *Compliant Software for EMS Agencies* y **vuelvan a certificarse en cada versión mayor**. Encima se
+  apila una **segunda puerta estatal**: New Hampshire no acepta datos de software no conforme y exige
+  prueba de compatibilidad propia; Alabama exige **≥90 % de paso de Schematron sobre 50 ePCR de
+  prueba**; California sólo acepta v3.5 desde el 1-1-2024; Georgia obliga a cumplir **a la vez** el
+  Schematron nacional y el de Georgia. **Fuente secundaria** (ver bloque de grado de fuente: `nemsis.org`
+  no resuelve desde aquí).
+- **La predicción y la medición coinciden, y la medición es del lado del código:**
+  [Resgrid/Core](https://github.com/Resgrid/Core) es **el CAD abierto más grande del mundo**
+  (240★, 95 forks, Apache-2.0, push 2026-11-30, C#) y **menciona `NEMSIS`, `ePCR` y `patient care
+  report` CERO veces en su README** (medido con `grep -icE`, no inferido). Hace despacho, personal,
+  turnos y AVL — **se detiene exactamente donde empieza la puerta del proveedor certificado.**
+  Lo mismo [openises/TicketsCAD](https://github.com/openises/TicketsCAD) (16★, GPL-2.0, push
+  2026-11-27) y [crowdcad/crowdcad](https://github.com/crowdcad/crowdcad) (9★, AGPL-3.0, push
+  2026-11-30): los tres sirven a **bomberos y EMS VOLUNTARIOS**, es decir a las organizaciones que
+  quedan **fuera de la economía del proveedor certificado**.
+- **Lo único abierto que toca el dato nacional está del lado LECTURA, y además está racionado:**
+  [Jython1415/zolltools](https://github.com/Jython1415/zolltools) (MIT 1.065 B `678e47b21a1f`)
+  parsea el *Public-Release Research Dataset*, pero ese conjunto **no se descarga: se solicita** con
+  formulario, **un solo año en la primera petición**, y viene desidentificado (sin paciente, agencia,
+  hospital receptor ni estado). De ahí que zolltools tenga **1★ y 20 issues abiertos**: no se puede
+  construir producto público sobre un dato que cada usuario debe pedir por su cuenta.
+- **Oportunidad realista (y la cláusula que la hace vendible):** vender **el pre-vuelo de
+  conformidad Schematron como servicio**, no un ePCR. El entregable es el banco de 50 ePCR de prueba,
+  el informe de tasa de paso contra el Schematron nacional **y** el estatal, y el dictamen legible de
+  por qué cada registro fallaría — es literalmente el artefacto que Alabama exige y que ningún repo
+  abierto produce. **Cláusula obligatoria en el SOW: «el entregable no es software de recogida
+  certificado y no transmite al repositorio nacional».** Quien transmite es el proveedor certificado.
+- **Hueco declarado:** **no se ubicó NINGÚN repo abierto de ePCR que envíe a un estado.** Y el
+  único registro de trauma abierto, [cmertz11/OpenTraumaRegistry](https://github.com/cmertz11/OpenTraumaRegistry)
+  (5★, MIT 1.068 B `accd2c10286b`), **está sin push desde 2022-12-08**. Hueco, no cobertura.
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -677,6 +712,45 @@ está en vigor desde 2019 y no se re-verificó en este pase.
   *certificador*, no como *escrutador*). **Se imprime la discrepancia y no se usa como tasa de
   adopción.** No verificable aquí: `ons.gov.uk` y `legislation.gov.uk` no resuelven.
 
+
+#### 🆕 c18-M-EMEA — el plano de la ambulancia: Alemania tiene la oferta más densa de la región y la obtiene ESCUCHANDO LA RADIO, porque no hay API
+- **El caso más revelador del pase, y es un modo de integración, no una licencia:**
+  [Schrolli91/BOSWatch](https://github.com/Schrolli91/BOSWatch) (133★, 57 forks, GPL-2.0
+  18.046 B `db296f2f7f35`) **decodifica el busca (POCSAG/FMS) del despacho alemán con `rtl_fm` y
+  `multimon-NG`** — es decir, obtiene el dato operativo **por recepción de radio con un SDR**, porque
+  del lado de la Leitstelle **no hay interfaz que un tercero pueda consumir**. Cuando la vía legítima
+  de lectura no existe, la oferta abierta no desaparece: **se muda a la capa física.** Es el
+  equivalente prehospitalario de la asimetría lectura/escritura que esta flota ya registró en legal.
+- **El resto de la oferta alemana es real, mantenida y TODA de copyleft o contenido:**
+  [jonas-koeritz/Taktische-Zeichen](https://github.com/jonas-koeritz/Taktische-Zeichen) (181★ —
+  **el repo más estrellado del plano en toda la región** — CC-BY-4.0 18.649 B `95df2e956486`, push
+  2026-11-18) y **no es software: son los signos tácticos en vectorial**;
+  [abrain/einsatzverwaltung](https://github.com/abrain/einsatzverwaltung) (66★, GPL-2.0 18.026 B
+  `39db8f9acf03`, push 2026-11-28) es un **plugin de WordPress para el informe PÚBLICO de
+  intervenciones** — otra vez el lado lectura; y
+  [SituationBoard/SituationBoard](https://github.com/SituationBoard/SituationBoard) (28★, AGPL-3.0
+  34.523 B `0d96a4ff68ad`) es un **panel de alarma**, no un registro de paciente.
+- **La única pieza regulatoria con artefacto abierto es la localización, no el registro clínico:**
+  [erfurtjohn/advanced-mobile-location](https://github.com/erfurtjohn/advanced-mobile-location)
+  (8★, GPL-3.0 35.149 B `3972dc9744f6`, sin push desde 2023-01-29) consume **AML** (Advanced Mobile
+  Location), que el Código Europeo de Comunicaciones Electrónicas obliga a servir al 112. Un solo
+  repo, un solo mantenedor, tres años sin tocar.
+- **Reino Unido: el deber publica ESTADÍSTICA y la oferta abierta es su consumidora.** Todo lo
+  ubicable analiza las series de NHS England —
+  [etidojoseph/nhs-ambulance-handover-analysis](https://github.com/etidojoseph/nhs-ambulance-handover-analysis)
+  (1★, **sin fichero de licencia**, retrasos de entrega en puerta de hospital) y
+  [bairdj/ambstat](https://github.com/bairdj/ambstat) (R Shiny, sin licencia, sin push desde 2021).
+  La especificación clínica existe pero **sólo como ESPEJO de un tercero**:
+  [uk-gov-mirror/nhsdigital.FHIR-R4-AMBULANCE-DATA-SET](https://github.com/uk-gov-mirror/nhsdigital.FHIR-R4-AMBULANCE-DATA-SET)
+  (0★, sin licencia) — el NHS **no mantiene la copia en GitHub**, la mantiene un espejo no oficial, lo
+  que convierte cualquier dependencia en riesgo de procedencia.
+- **Oportunidad realista:** vender **el conciliador de entrega en puerta** (*handover*) con evidencia
+  fechada: el minuto de llegada, el minuto de traspaso de responsabilidad clínica y **la prueba de qué
+  tramo del retraso es de la ambulancia y qué tramo es del hospital** — porque la serie pública mide
+  la consecuencia y no reparte la causa, y ése es el dato por el que se discute el contrato.
+- **Declarado vacío:** **cero** implementación abierta de un registro prehospitalario para Francia,
+  España, Italia o Nórdicos en este pase; y `Utstein resuscitation registry` — la plantilla
+  internacional de paro cardíaco — **devuelve CERO resultados en GitHub**. Hueco, no cobertura.
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -936,6 +1010,52 @@ trazabilidad para los proveedores sanitarios designados rige desde el 2026-01-01
   **demostrar con evidencia fechada qué quedó sin transmitir cuando el portal no respondió**. El
   alcance es **por estado**, no por país, como ya obligó el plano de automotive en India.
 
+
+#### 🆕 c18-M-APAC — el plano de la ambulancia: la región produce PREDICCIÓN publicable, no operación, y una cohorte académica explica casi toda la señal
+- **Corea es, por recuento, el cluster más activo del plano en el mundo — y hay que decir lo que
+  es.** Cinco repos, cuatro MIT leídos por bytes, todos de 2025-2026:
+  [ohnaeun111/Pre_hospital_mortality](https://github.com/ohnaeun111/Pre_hospital_mortality)
+  (18★, MIT 1.067 B `00349037bb05`, mortalidad en urgencias de trauma **con sólo datos
+  prehospitalarios**),
+  [yunjngchoi/concept-drift-pre-hospital-mortality](https://github.com/yunjngchoi/concept-drift-pre-hospital-mortality)
+  (13★, MIT, **deriva temporal de concepto** en ese mismo modelo),
+  [dowon-1/CPR_Clustering](https://github.com/dowon-1/CPR_Clustering) (13★, MIT 1.064 B
+  `23fc97542120`),
+  [ohnaeun111/Patient-Adaptive-Information-Acquisition...](https://github.com/ohnaeun111/Patient-Adaptive-Information-Acquisition-for-Prehospital-Mortality-Prediction-Reinforcement-Learning)
+  (12★, MIT 1.067 B `831dccd84052`, **RL para decidir qué dato pedir a continuación** — el único repo
+  del plano que modela la adquisición de información como decisión) y
+  [MinkyeongKim28/Prehospital_EMS_Slotfilling](https://github.com/MinkyeongKim28/Prehospital_EMS_Slotfilling)
+  (12★, **sin fichero de licencia**, NLU sobre la llamada).
+- **⚠️ SEÑAL DE TRACCIÓN QUE NO HAY QUE REVENDER:** las razones ★/forks son **18/17, 13/12, 13/12,
+  12/12** — cuatro repos con forks ≈ estrellas. Por la regla que esta flota ya fijó en legal, eso es
+  **una cohorte de curso o laboratorio, no adopción**. Se tabulan como **substrato metodológico
+  citable**, y **no** como prueba de mercado. El valor real es que **el método de deriva de concepto
+  está publicado con licencia permisiva**, que es exactamente lo que un modelo de triage necesita
+  para ser auditable.
+- **Nueva Zelanda aporta la única pieza de ingeniería de sistemas con licencia permisiva:**
+  [uoa-ems-research/JEMSS.jl](https://github.com/uoa-ems-research/JEMSS.jl) (18★, Apache-2.0
+  11.357 B `c71d239df917`, Universidad de Auckland) simula despacho y ubicación de ambulancias. **Es
+  simulación, no operación** — tercera capa sin guardián donde se refugia la oferta abierta.
+- **India: el deber existe, el artefacto nació hace cuatro días y no tiene licencia.** Las dos
+  piezas del servicio 108 son de finales de noviembre de 2026 y **ambas sin fichero de licencia**:
+  [YuvrajDaga/sirenvaani](https://github.com/YuvrajDaga/sirenvaani) (*voice-first ambulance handover
+  co-pilot for India's 108 crews*, push 2026-11-29) y
+  [Pratik00531/108-saathi](https://github.com/Pratik00531/108-saathi) (consola de despacho asistida,
+  **autodeclarada «safety-bounded prototype»** con datos simulados, push 2026-11-30). Son señal de
+  intención, **no base de entrega**: sin licencia no hay derecho de uso.
+- **Japón y China: sólo lectura, y en Japón es literalmente un mapa.**
+  [yamazakikeisuke/Emergency_transport_time_dashboard](https://github.com/yamazakikeisuke/Emergency_transport_time_dashboard)
+  y [yamazakikeisuke/ET_time](https://github.com/yamazakikeisuke/ET_time) (0★, sin licencia) mapean
+  **el tiempo de traslado por cuerpo de bomberos** a partir de la estadística publicada; en China
+  [geoff-hinton/OpenAED](https://github.com/geoff-hinton/OpenAED) (0★, sin licencia) gestiona
+  **ubicación de DEA**, y [chris64233/cc-ambulance-dispatch](https://github.com/chris64233/cc-ambulance-dispatch)
+  (0★) es un esqueleto de servicio. Ninguno escribe en un registro oficial.
+- **Oportunidad realista:** en Corea y Nueva Zelanda, vender **el modelo de triage auditable**
+  —entrenado sobre el substrato MIT ya publicado— **con el monitor de deriva de concepto incluido como
+  entregable de primera clase**, porque ya existe la referencia metodológica abierta para medirla. En
+  India, el encargo no es el copiloto: es **la licencia y la gobernanza** que esos prototipos no tienen.
+- **Declarado vacío:** **cero** oferta abierta del lado ESCRITURA para Japón, China, Singapur y
+  Australia en este pase. Hueco, no cobertura.
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -1283,6 +1403,44 @@ despliegue**.
 - **Declarado vacío:** **no se ubicó** instrumento ni artefacto de registro de defunción para
   **México, Argentina, Colombia ni Chile** en este pase. Hueco, no cobertura.
 
+
+#### 🆕 c18-M-LATAM — el plano de la ambulancia: Brasil tiene el SAMU 192 y CUATRO cuadros de mando, y ni UNA pieza con licencia
+- **La medición, y es la más extrema de las cuatro regiones:** de todo lo ubicable para el
+  **SAMU 192** brasileño, **ningún repo tiene fichero de licencia y ninguno pasa de 2★.** Y la
+  función se repite:
+  [lucivaldobarroso/PORTAL-SAMU-192](https://github.com/lucivaldobarroso/PORTAL-SAMU-192) (portal de
+  recursos), [CarlosAlvesSantosJr/dashboard-atendimento](https://github.com/CarlosAlvesSantosJr/dashboard-atendimento)
+  (panel estadístico con informe PDF, push 2026-11-15),
+  [xleosamu-app/dashboard-samu-192](https://github.com/xleosamu-app/dashboard-samu-192) (indicadores
+  de São Paulo) y [demehtrio/Ficha-de-Atendimento---SAMU-192](https://github.com/demehtrio/Ficha-de-Atendimento---SAMU-192)
+  (ficha de una base concreta, Serra Talheada). **Cuatro veces el mismo cuadro de mando sobre el dato
+  ya publicado** — exactamente el patrón que este KB ya registró sobre DATASUS en el plano del
+  registro civil, repetido aquí sin que ninguno de los autores lo sepa.
+- **El único artefacto de DECISIÓN de la región es de hace cuatro días y tampoco tiene licencia:**
+  [valepsernadev/asignacion-moviles-mvp](https://github.com/valepsernadev/asignacion-moviles-mvp)
+  (0★, **sin fichero de licencia**, push 2026-11-28) — *MVP de apoyo a la decisión para asignar
+  móviles (ambulancias y médicos a domicilio)*. Es la pieza más interesante de LATAM en este plano y
+  **no es utilizable en un entregable tal como está**.
+- **El triage hospitalario sí tiene cluster, y es docente:** cinco repos sobre el **Protocolo de
+  Manchester** ([Gabryel-w/manchester-ai](https://github.com/Gabryel-w/manchester-ai),
+  [Thales-ctr/HealthPulse-AI](https://github.com/Thales-ctr/HealthPulse-AI),
+  [MiguelAroot/Simulador-triagem-Manchester-AEDS](https://github.com/MiguelAroot/Simulador-triagem-Manchester-AEDS),
+  [EmillyDelf/TriagemHospitalar](https://github.com/EmillyDelf/TriagemHospitalar),
+  [laysa-ux/projeto-medtriage](https://github.com/laysa-ux/projeto-medtriage)), todos 1-2★, **ninguno
+  con licencia**, varios declarando asignatura en el propio nombre. **Demanda formativa probada,
+  oferta industrial inexistente.** Y es dentro del hospital: **no es el plano prehospitalario.**
+- **Oportunidad realista, y es la inversa de la de NA:** aquí **no hay puerta de proveedor
+  certificado que respetar**, así que lo vendible es justamente lo que en EE. UU. está cerrado: **el
+  registro de atención prehospitalaria en sí**, con el conciliador de asignación de móviles encima.
+  El competidor no es un proveedor acreditado, es **la hoja de papel y el cuadro de mando de
+  consultoría**. Punto de entrada: convertir `asignacion-moviles-mvp` en producto **reescribiéndolo,
+  no forkeándolo** (sin licencia no hay derecho), y empaquetarlo sobre un CAD de licencia conocida.
+- **Declarado vacío, y es un vacío ancho:** **no se ubicó NINGUNA** pieza abierta de atención
+  prehospitalaria para **Argentina, Chile, Colombia, México ni Perú**. Lo único que aparece con esos
+  términos son **documentos de referencia de campo**, no software
+  ([jesusithox88-coder/Codigo-rojo-rescate-trauma--fuego](https://github.com/jesusithox88-coder/Codigo-rojo-rescate-trauma--fuego),
+  Venezuela/Cumaná) o páginas de servicios de capacitación. **En este plano LATAM es Brasil**, y se
+  dice así. Hueco, no cobertura.
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -2520,3 +2678,86 @@ organismo, no del papel.**
 - **(w) GPL-2 vs GPL-3 dentro del propio ecosistema de autopsia verbal.** `openVA` (cabeza) es
   **GPL-2** y depende de paquetes **GPL-3**; y `nbc4va`, dependencia declarada, es un **slug
   muerto**. Nadie lo ha resuelto en el repositorio.
+
+## Pase 2026-12-02 (c18) — el plano de la ambulancia: cuando el derecho a transmitir está cerrado, la oferta abierta no desaparece, se DESPLAZA a las capas sin guardián
+
+### ⚠️ Grado de fuente de este pase — y el defecto de red cambió de naturaleza
+- **Primario (resuelve y se leyó byte a byte):** `github.com` y `raw.githubusercontent.com`.
+  Todo dato de licencia, tamaño, sha256, estrellas, forks, issues y fecha de push de este pase es
+  **primario y reproducible**: **53/53 URLs resueltas con `git ls-remote`, 0 muertas**, y
+  **35 estados de licencia determinados por lectura de bytes** con sha256.
+- **Secundario (NO primario, y hay que decirlo en cualquier entregable):** **todo** hecho
+  regulatorio de este pase — las reglas de cumplimiento del NEMSIS TAC, los umbrales de Alabama y
+  New Hampshire, las fechas de California y Georgia, y el régimen de solicitud del *Public-Release
+  Research Dataset*. Proceden de **fragmentos de búsqueda**, no de la norma leída.
+- **OCTAVO pase consecutivo sin UN SOLO texto regulatorio primario, pero el defecto es DISTINTO y
+  más específico que en c12-c17:** no es HTTP 000 ni un servidor caído. `nemsis.org` y
+  `git.nemsis.org` **fallan en resolución DNS** (`getaddrinfo ENOTFOUND`) por **política de red de
+  la sesión**, verificado por dos canales (`curl` → `000`, y el buscador de páginas →
+  `ENOTFOUND`). Es una **restricción del entorno, no una indisponibilidad del regulador**: la
+  distinción importa porque la primera se arregla permitiendo el dominio y la segunda no se arregla.
+- **⚠️ HALLAZGO DE INSTRUMENTO QUE AFECTA A TODA LA FLOTA: GitHub NO ES EL ÍNDICE DE ESTE PLANO.**
+  Un fragmento de búsqueda expuso una URL de la forma
+  `git.nemsis.org/projects/NES/repos/new-hampshire/raw/...`: **el propio regulador opera su servidor
+  git con repositorios POR ESTADO**, fuera de GitHub. No se pudo entrar (DNS), así que **se declara
+  como indicio secundario y no como inventario**. Pero la consecuencia metodológica es inmediata y
+  se aplica ya: **un censo hecho sólo sobre GitHub ve este plano como vacío cuando no lo está.**
+  Esto explica por qué buscar `nemsis` en GitHub devuelve, en las tres primeras posiciones, una gema
+  Ruby de 2017, **un mod de DayZ** y un guion de un festival de teatro de 2013.
+
+### El hallazgo central — y REFINA la ley de legal c21 en vez de repetirla
+La ley vigente en la flota decía: *publicar el formato es necesario pero no suficiente; lo que decide
+es si un tercero no acreditado puede transmitir.* **Este plano la confirma y le añade el mecanismo
+que faltaba: qué le pasa a la oferta abierta cuando no puede transmitir.** No se extingue. **Se
+desplaza, y se desplaza a tres capas concretas, todas fuera del registro oficial:**
+
+1. **Análisis de la estadística ya publicada.** Reino Unido (retrasos de entrega en puerta), Japón
+   (mapa de tiempos de traslado), Brasil (cuatro cuadros de mando del SAMU), EE. UU. (`zolltools`).
+2. **Simulación.** `JEMSS.jl` (Apache-2.0, Auckland): despacho y ubicación de ambulancias simulados.
+3. **Despacho de la organización que está fuera del régimen de certificación.** `Resgrid`,
+   `TicketsCAD` y `crowdcad` sirven **bomberos y EMS voluntarios** — y los tres se detienen antes
+   del registro de paciente.
+
+**La prueba más dura es de código, no de prosa:** `Resgrid/Core`, 240★ y Apache-2.0, **menciona
+`NEMSIS`, `ePCR` y `patient care report` cero veces en su README**. El CAD abierto más grande del
+mundo se detiene exactamente en la línea donde empieza la certificación de proveedor. Y hay un
+**cuarto desplazamiento, el más literal de todos**: cuando ni siquiera la LECTURA tiene vía legítima,
+la oferta baja a la capa física — `BOSWatch` (133★) **decodifica el busca del despacho alemán con un
+SDR**, porque no hay API que consumir.
+
+**Corolario operativo para Globant:** en este plano, preguntar «¿hay open source?» da la respuesta
+equivocada. La pregunta es **«¿en qué capa está permitido?»**, y la respuesta define el entregable:
+en NA el pre-vuelo de conformidad (nunca el ePCR), en LATAM el registro mismo (porque no hay puerta),
+en EMEA el conciliador de handover, en APAC el modelo auditable con su monitor de deriva.
+
+### Players del plano — y por primera vez el mejor licenciante NO publica software
+| Actor | Qué aporta | Licencia (leída por bytes) | Lectura |
+|---|---|---|---|
+| Resgrid (comercial + abierto) | CAD, personal, turnos, AVL | Apache-2.0 11.331 B `ce3eb20818c0` | El mejor substrato permisivo del plano, y deliberadamente NO toca el ePCR |
+| The Paramedic Foundation | Pack de narrativa de PCR asistida | CC BY 4.0 **por resumen escrito a mano** (2.521 B) | Mejor intención que instrumento: ver modo de fallo nº 12 |
+| IHE PCC (comité) | Perfil de interoperabilidad EMS | CC-BY-4.0 18.656 B `9e5f1b3c610b` | Un organismo de normalización otra vez como mejor licenciante, como en c16 |
+| Jonas Köritz (particular) | Signos tácticos vectoriales | CC-BY-4.0 18.649 B `95df2e956486` | **181★: el artefacto más adoptado del plano en EMEA no es software** |
+| Univ. de Auckland | Simulación de despacho | Apache-2.0 11.357 B `c71d239df917` | Única ingeniería de sistemas permisiva; sin push desde 2024-06-28 |
+| Cohorte académica coreana | Predicción prehospitalaria + deriva | MIT (4 ficheros, 4 hashes) | Substrato metodológico citable; **★≈forks ⇒ no es adopción** |
+| NEMSIS TAC (regulador) | XSD, Schematron, diccionario, dataset | No evaluable: dominio no resuelve | Publica todo el formato **y** controla quién transmite |
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase
+- **Cualquier fecha, umbral o regla del NEMSIS y de los estados de EE. UU.** (Alabama 90 %/50 ePCR,
+  New Hampshire, California 1-1-2024, Georgia doble Schematron): **fuente secundaria**, dominio no
+  resuelto. Si entra en una propuesta, se verifica contra `nemsis.org` y el boletín del estado.
+- **La existencia y el contenido de `git.nemsis.org`**: indicio de un fragmento de búsqueda. **No
+  se inventarió.** No se cita como hecho de cobertura.
+- **Las cifras de mercado y adopción de los informes de consultoría** recogidos en este pase
+  (inversión digital, % de adopción, cuota regional): previsiones de vendedor o analista, no medición.
+- **La cohorte coreana como evidencia de adopción.** Es cohorte. Se cita por método, no por tracción.
+
+### Huecos de este plano — por función, con artefacto cuando existe
+| Función | Estado | Evidencia |
+|---|---|---|
+| ePCR abierto que transmita a un estado de EE. UU. | **VACÍO** | 0 repos; la vía exige certificación TAC + prueba estatal |
+| Registro de trauma abierto y mantenido | **ABANDONADO** | `OpenTraumaRegistry` MIT, sin push desde 2022-12-08 |
+| Implementación abierta del registro Utstein | **VACÍO** | `Utstein resuscitation registry` → 0 resultados |
+| Agente prehospitalario con licencia permisiva y mantenido | **VACÍO** | el de más tracción (`EMS-Pipeline`, 36★) **no tiene licencia** |
+| Pieza prehospitalaria abierta en AR/CL/CO/MX/PE | **VACÍO** | sólo documentos de campo y páginas de servicios |
+| Oferta abierta del lado ESCRITURA en JP/CN/SG/AU | **VACÍO** | todo lo ubicable es lectura o esqueleto |
+| Lectura del dato nacional de EE. UU. | **EXISTE pero RACIONADA** | dataset por solicitud, 1 año inicial, desidentificado |

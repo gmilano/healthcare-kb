@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📈 Agentes trending — Healthcare
@@ -9,6 +9,48 @@ updated: 2026-12-01
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-02 (c18) — el plano de la ambulancia: nueve agentes reales, CUATRO sin licencia, y entre ellos el de más tracción y el de mejor idea
+
+Plano nuevo: **la intervención prehospitalaria** (llamada → despacho → asistencia → traspaso en la
+puerta del hospital). Virgen por censo con límite de palabra antes de buscar: `NEMSIS` 0, `ePCR` 0,
+`prehospital` 0, `paramedic` 0, `ambulance` 0, `dispatch` 0, `911` 0, `Utstein` 0.
+
+**Lo más fresco de la semana (push en los últimos 15 días):**
+- [YuvrajDaga/sirenvaani](https://github.com/YuvrajDaga/sirenvaani) — **2026-11-29**, copiloto de
+  **voz para el traspaso** de las dotaciones del 108 (India). **Sin fichero de licencia.**
+- [Pratik00531/108-saathi](https://github.com/Pratik00531/108-saathi) — **2026-11-30**, consola de
+  despacho asistida, **autodeclarada «safety-bounded prototype»** con datos simulados. Sin licencia.
+- [rupeshbharambe24/RapidEMS](https://github.com/rupeshbharambe24/RapidEMS) — **2026-11-17**,
+  MIT 1.072 B `5886e3f394d4`: triage ML + despacho + asignación de cama.
+- [The-Paramedic-Foundation/paramedic-narrative-skill](https://github.com/The-Paramedic-Foundation/paramedic-narrative-skill)
+  — 2026-11-01, narrativa de PCR; **CC BY 4.0 declarado por un resumen escrito a mano** (2.521 B),
+  no por el texto legal (~18.650 B). Modo de fallo de licencia **nº 12** de esta flota.
+
+**El dato que resume el pase:** el agente con más tracción del plano,
+[UVA-DSA/EMS-Pipeline](https://github.com/UVA-DSA/EMS-Pipeline) (CognitiveEMS, 36★/10 forks, push
+2026-05-25), **no tiene fichero de licencia** —probado con código HTTP + tamaño sobre 2 ramas × 12
+nombres, incluidos `LICENSE-MIT`/`LICENSE-APACHE`— y el de concepto más reutilizable,
+[Bunch0fAtoms/protocol_analysis](https://github.com/Bunch0fAtoms/protocol_analysis) (reproduce
+llamadas históricas tipo 911 contra protocolos tipo MPDS con un LLM), **tampoco**.
+**Cuatro de nueve agentes del plano son inutilizables en un entregable por ausencia de concesión.**
+
+**⚠️ Trampa de búsqueda nueva, y es la que más fácilmente falsifica una tabla en este plano: el
+vocabulario de emergencias COLISIONA CON EL ROL-PLAY DE VIDEOJUEGOS.** Buscar
+`computer aided dispatch` ordenado por estrellas devuelve en segunda posición
+[SnailyCAD/snaily-cadv4](https://github.com/SnailyCAD/snaily-cadv4) (**170★**, MIT 1.108 B
+`7d2ce5f1de7b`) — *«an open source CAD **for FiveM**»*, es decir despacha ambulancias imaginarias en
+un servidor de GTA; y `opencad-community/OpenCAD-php` (108★) es *«for Roleplay Communities»*.
+Buscando `paramedic` aparece `GLDNRMZ/gldnrmz-aidoc`: *«AI paramedic that drives to downed
+**players**»*. Y en alemán, `Rettungsdienst`/`Leitstelle` devuelve el ecosistema de
+**Leitstellenspiel** (`LSS-Manager/LSSM-V.4`, 72★), que es un **juego de navegador de despacho**.
+**Defensa:** leer la descripción buscando `FiveM`, `roleplay`, `players`, `Spiel` **antes** de contar
+estrellas — el segundo «CAD» más estrellado del mundo no despacha a nadie real.
+
+**Segunda trampa, de acrónimo, y tumba la consulta entera:** `EMS` colisiona con **Energy Management
+System** (`smartEMS-MultiAgent-Demo`) y, por subcadena, con **ESPN Pick-**`Ems` (`stevekrenzel/pick-ems`,
+90★, el primer resultado de `EMS LLM`). Y `eCall` devuelve la librería Erlang `vzroman/ecall` y
+`ecallen` del Allen Institute. **Hay que buscar por la función (`prehospital`, `ambulance dispatch`,
+`patient care report`), no por el acrónimo.**
 ## 2026-12-01 (c17) — seis agentes reales y ninguno certifica: el acto que la norma exige lo ocupan dos binarios no abiertos
 
 Plano nuevo: **el registro civil y la certificación de la muerte** (CRVS, codificación de causa de

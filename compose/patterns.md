@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -1910,3 +1910,115 @@ Alimenta `opencrvs-core` (**MPL-2.0**) como notificación y alimenta la estadís
 emite el acto jurídico**. La frontera de todo este plano, repetida porque es legal y no
 prudencial: **el agente calcula, ordena y propone; el certificador humano y el registrador
 emiten.**
+
+## Pase 2026-12-02 (c18) — recetas del plano de la ambulancia (P50-P53)
+
+### ⚠️ Nota de numeración — sigue vigente la del pase c17
+El máximo real se recalculó con el ancla correcta (`grep -E '^#{2,4} ' | grep -oE '\bP[0-9]+'`, que
+sí ve los encabezados con el marcador 🆕 delante del id) y es **P49**, sobre **67 encabezados con
+49 ids distintos**: hay **21 ids duplicados** (`P8, P13, P16, P17, P20, P21, P24, P25, P26, P27,
+P28, P29, P32, P37, P38, P39, P40, P41, P45, P46, P49`). **No se renumeran a ciegas** porque las
+referencias cruzadas de otros ficheros resuelven a los ocupantes anteriores. Este pase numera
+**P50-P53 desde el máximo real**.
+
+### P50 — El pre-vuelo de conformidad Schematron, vendido como servicio y NO como ePCR (North America)
+**El error de alcance que evita:** vender «un ePCR» en EE. UU. En ese tramo sólo transmite software
+que haya pasado la prueba del **NEMSIS TAC**, esté listado como *Compliant Software for EMS
+Agencies* y **vuelva a certificarse en cada versión mayor**; encima hay puerta estatal propia
+(New Hampshire exige compatibilidad propia; **Alabama ≥90 % de paso sobre 50 ePCR de prueba**;
+Georgia obliga a cumplir el Schematron nacional **y** el de Georgia a la vez).
+**Cómo se cablea:**
+1. **Modelo de datos y vocabulario:** tomar el modelo de
+   [cmertz11/OpenTraumaRegistry](https://github.com/cmertz11/OpenTraumaRegistry) (MIT 1.068 B
+   `accd2c10286b`) **como referencia de dominio, no como base de código** (abandonado desde 2022-12-08).
+2. **Lectura del dato real:** [Jython1415/zolltools](https://github.com/Jython1415/zolltools)
+   (MIT 1.065 B `678e47b21a1f`) para parsear el *Public-Release Research Dataset*. **Planificar el
+   calendario contando la solicitud**: no se descarga, se pide por formulario y la primera petición
+   es de **un solo año**.
+3. **El entregable:** el banco de 50 ePCR sintéticos, el informe de tasa de paso contra el Schematron
+   nacional **y** el estatal, y **el dictamen legible de por qué fallaría cada registro**. Es
+   literalmente el artefacto que Alabama exige y que ningún repo abierto produce.
+4. **Transporte y despacho, si el cliente lo pide en el mismo encargo:**
+   [Resgrid/Core](https://github.com/Resgrid/Core) (Apache-2.0: enlazable en producto propietario,
+   **con concesión de patentes**).
+**Cláusula obligatoria en el SOW:** «el entregable no es software de recogida certificado y **no
+transmite** al repositorio estatal ni nacional». Quien transmite es el proveedor certificado.
+**Riesgo a declarar:** las reglas y umbrales citados son **fuente secundaria** (`nemsis.org` no
+resuelve desde la sesión); se reverifican contra el regulador y el boletín del estado antes de firmar.
+
+### P51 — El conciliador de *handover* que reparte la causa del retraso (EMEA, Reino Unido + Alemania)
+**El hueco exacto:** NHS England publica la serie de **retrasos de entrega en la puerta del
+hospital**; esa serie **mide la consecuencia y no reparte la causa**. Todo lo abierto que la toca son
+análisis **sin licencia** ([etidojoseph/nhs-ambulance-handover-analysis](https://github.com/etidojoseph/nhs-ambulance-handover-analysis),
+[bairdj/ambstat](https://github.com/bairdj/ambstat)).
+**Cómo se cablea:**
+1. **Anclar en la especificación, no en el espejo:** modelar el intercambio con
+   [IHE/EMS](https://github.com/IHE/EMS) (CC-BY-4.0 18.656 B `9e5f1b3c610b`), que es la vía
+   documentada ambulancia→hospital. **No depender de**
+   [uk-gov-mirror/nhsdigital.FHIR-R4-AMBULANCE-DATA-SET](https://github.com/uk-gov-mirror/nhsdigital.FHIR-R4-AMBULANCE-DATA-SET):
+   es **espejo de un tercero, sin licencia** ⇒ riesgo de procedencia. Pedir la fuente al NHS.
+2. **Los dos sellos de tiempo que son el producto:** llegada del vehículo y **traspaso de
+   responsabilidad clínica**, cada uno con su origen y su firma, para poder demostrar qué tramo es de
+   la ambulancia y qué tramo del hospital.
+3. **Si el cliente es alemán y no hay interfaz:** `BOSWatch`
+   ([Schrolli91/BOSWatch](https://github.com/Schrolli91/BOSWatch), GPL-2.0) **documenta** cómo se
+   obtiene el despacho por SDR. **Se usa como prueba de que la interfaz falta —argumento de
+   negociación con la Leitstelle— no como componente del entregable** (GPL-2.0 + captación de radio).
+4. **Presentación operativa:** `SituationBoard` (AGPL-3.0 34.523 B `0d96a4ff68ad`) **como servicio
+   separado**, nunca enlazado.
+**Frontera:** el sistema cronometra, concilia y evidencia; **el traspaso de responsabilidad clínica
+lo hace y lo firma el clínico.**
+
+### P52 — El triage auditable con monitor de deriva como entregable de primera clase (APAC, Corea + Nueva Zelanda)
+**Por qué este patrón existe:** el substrato metodológico **ya está publicado y es permisivo**, e
+incluye lo que casi ningún proyecto de triage entrega: **la medición de su propia degradación**.
+**Cómo se cablea:**
+1. **Modelo base:** [ohnaeun111/Pre_hospital_mortality](https://github.com/ohnaeun111/Pre_hospital_mortality)
+   (MIT 1.067 B `00349037bb05`) — mortalidad con **sólo datos prehospitalarios**, que es la
+   restricción real de la ambulancia.
+2. **El entregable que lo hace defendible:**
+   [yunjngchoi/concept-drift-pre-hospital-mortality](https://github.com/yunjngchoi/concept-drift-pre-hospital-mortality)
+   (MIT) como **monitor de deriva temporal de concepto en producción**, con umbral y procedimiento de
+   reentrenamiento escritos en el contrato.
+3. **Adquisición de datos como decisión:**
+   [ohnaeun111/Patient-Adaptive-…-RL](https://github.com/ohnaeun111/Patient-Adaptive-Information-Acquisition-for-Prehospital-Mortality-Prediction-Reinforcement-Learning)
+   (MIT 1.067 B `831dccd84052`) para ordenar **qué dato pedir a continuación** — en una ambulancia el
+   tiempo del paramédico es el recurso escaso.
+4. **Dimensionado de flota:** [uoa-ems-research/JEMSS.jl](https://github.com/uoa-ems-research/JEMSS.jl)
+   (Apache-2.0 11.357 B `c71d239df917`). Congelado desde 2024-06-28: **se fija la versión y se asume
+   el mantenimiento**, no se supone upstream vivo.
+5. **Estructuración de la llamada:** [alluriv2/911CallSight](https://github.com/alluriv2/911CallSight)
+   (MIT 1.070 B `df951a93c8f5`). Para el relleno de campos, **reimplementar** el enfoque de
+   `Prehospital_EMS_Slotfilling` (**sin licencia**, no forkear).
+**⚠️ Lo que NO se puede decir en la propuesta:** que este cluster prueba adopción. Son **★≈forks
+(18/17, 13/12, 13/12, 12/12)** ⇒ **una cohorte académica**. Se cita como **método publicado**, y el
+cliente debe saber que la validación local es parte del encargo, no un supuesto heredado.
+
+### P53 — El registro prehospitalario mismo, porque en LATAM no hay puerta que respetar (LATAM, Brasil)
+**La inversión exacta de P50:** aquí **no existe régimen de proveedor certificado**, así que lo
+vendible es precisamente lo que en EE. UU. está cerrado: **el registro de atención prehospitalaria**.
+**Contra qué se compite de verdad:** no contra un proveedor acreditado, sino contra **la hoja de
+papel y el cuadro de mando de consultoría** — y el cuadro de mando ya está hecho **cuatro veces**
+([dashboard-atendimento](https://github.com/CarlosAlvesSantosJr/dashboard-atendimento),
+[dashboard-samu-192](https://github.com/xleosamu-app/dashboard-samu-192),
+[PORTAL-SAMU-192](https://github.com/lucivaldobarroso/PORTAL-SAMU-192),
+[Ficha-de-Atendimento](https://github.com/demehtrio/Ficha-de-Atendimento---SAMU-192)), **ninguno con
+licencia y ninguno por encima de 2★**. **No se entrega un quinto cuadro de mando.**
+**Cómo se cablea:**
+1. **Base de despacho:** `Resgrid/Core` (Apache-2.0) — la única que permite producto propietario.
+2. **La capa de asignación de móviles:** el concepto de
+   [valepsernadev/asignacion-moviles-mvp](https://github.com/valepsernadev/asignacion-moviles-mvp)
+   (push 2026-11-28) es el más pertinente de la región, y **está SIN FICHERO DE LICENCIA** ⇒
+   **se reescribe, no se forkea.** Dejarlo por escrito en el acta de arquitectura.
+3. **Registro clínico de la intervención:** modelo de dominio de `OpenTraumaRegistry` (MIT) +
+   narrativa asistida; para la narrativa, resolver antes la concesión de
+   [paramedic-narrative-skill](https://github.com/The-Paramedic-Foundation/paramedic-narrative-skill)
+   **por correo con The Paramedic Foundation** (su `LICENSE.md` de 2.521 B es un **resumen escrito a
+   mano** de CC BY 4.0, no el texto operativo de ~18.650 B).
+4. **Lo que NO se mete en el alcance:** el triage hospitalario por Protocolo de Manchester. Hay cinco
+   repos brasileños, **todos docentes, 1-2★ y sin licencia**, y además **es dentro del hospital**: es
+   otro plano.
+**Frontera y alcance:** el agente transcribe, estructura, sugiere protocolo y ordena prioridad; **el
+paramédico decide y firma.** Y el alcance se contrata **por municipio o consorcio**, no «por el
+SAMU»: el SAMU 192 es una red de centrales regionales, el mismo error de escala que el PJe en legal
+y el MNI por tribunal.

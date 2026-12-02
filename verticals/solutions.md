@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -615,3 +615,49 @@ y la tercera es exactamente la que hay que construir o licenciar. Las recetas es
 **No se tabula** el portal `opencrvs/spc-cod-portal` (0★, sin descripción, `NOASSERTION`) ni los
 repos de demo por país (`opencrvs-euanland`, `opencrvs-lauriland`, `pankajland`): existen y están
 vivos, pero son **entornos de ejemplo**, no verticales desplegables.
+
+## Pase 2026-12-02 (c18) — plataformas reales del plano prehospitalario
+
+La pregunta útil de este plano **no** es «¿qué plataforma hay?», sino **«¿hasta dónde le permiten
+llegar?»**. Las cuatro plataformas abiertas reales **cubren el despacho y la gestión de la dotación,
+y ninguna cubre el registro clínico del paciente** — porque en EE. UU. ese tramo exige software
+certificado por el NEMSIS TAC. La columna «dónde se detiene» es, por eso, la columna de negocio.
+
+| Plataforma | Licencia (leída por bytes) | ★/forks | Último push | Qué cubre | **Dónde se detiene** |
+|---|---|---|---|---|---|
+| [Resgrid/Core](https://github.com/Resgrid/Core) | Apache-2.0 11.331 B `ce3eb20818c0` | 240/95 | 2026-11-30 | CAD, personal, turnos, AVL, logística, mensajería | **No toca el ePCR**: `NEMSIS`/`ePCR`/`patient care report` = 0 menciones en el README |
+| [openises/TicketsCAD](https://github.com/openises/TicketsCAD) | GPL-2.0 17.982 B `91df39d1816b` | 16/6 | 2026-11-27 | CAD «keyboard-first» para voluntarios, ARES/RACES, CERT, EMS | Despacho e incidente; sin registro clínico |
+| [crowdcad/crowdcad](https://github.com/crowdcad/crowdcad) | AGPL-3.0 34.523 B `8486a10c4393` | 9/11 | 2026-11-30 | CAD moderno específico de EMS (TypeScript) | Igual; y **AGPL obliga a entregarlo como servicio separado** |
+| [rodneygauna/emberstone](https://github.com/rodneygauna/emberstone) | GPL-3.0 35.149 B `3972dc9744f6` | 3/0 | 2025-11-14 | Gestión full-stack de bomberos y EMS | Joven (3★); copyleft fuerte |
+
+### Cómo se personaliza con IA encima — y cuál es la elección correcta
+- **Si el entregable es propietario: `Resgrid` es la única opción.** Apache-2.0 permite enlazar,
+  modificar y no abrir el derivado, **y añade concesión expresa de patentes** (lo que CC-BY y MIT no
+  dan). Es el equivalente en este plano de lo que `ef-cms` fue en legal.
+- **`crowdcad` y `emberstone` (AGPL/GPL) sólo como servicio separado**, detrás de una frontera de
+  red y de proceso, nunca enlazados en el producto. `TicketsCAD` (GPL-2.0) igual.
+- **La capa de IA se monta FUERA del CAD, sobre tres entradas que ya existen:** (1) el audio de la
+  llamada → [alluriv2/911CallSight](https://github.com/alluriv2/911CallSight) (MIT) para
+  transcripción y estructuración; (2) el protocolo → el banco de pruebas de
+  [Bunch0fAtoms/protocol_analysis](https://github.com/Bunch0fAtoms/protocol_analysis) (**sin
+  licencia: reimplementar el concepto, no forkear**); (3) la narrativa →
+  [paramedic-narrative-skill](https://github.com/The-Paramedic-Foundation/paramedic-narrative-skill)
+  (CC BY 4.0 por resumen a mano; resolver por correo antes de usar).
+- **Para el dimensionamiento de flota, no se improvisa:**
+  [uoa-ems-research/JEMSS.jl](https://github.com/uoa-ems-research/JEMSS.jl) (Apache-2.0) ya resuelve
+  ubicación y despacho simulados. Congelado desde 2024-06-28, pero el modelo es correcto y permisivo.
+
+### La especificación, que no es plataforma pero decide la integración
+[IHE/EMS](https://github.com/IHE/EMS) (CC-BY-4.0 18.656 B `9e5f1b3c610b`, push 2026-06-25) es el
+perfil de interoperabilidad EMS del subgrupo **IHE PCC**: es **la vía documentada para que la
+ambulancia entregue datos al hospital**, y es lo que hay que anclar en un encargo de *handover*.
+En Reino Unido el conjunto equivalente (`FHIR-R4-AMBULANCE-DATA-SET`) **sólo existe en GitHub como
+espejo de un tercero** ([uk-gov-mirror](https://github.com/uk-gov-mirror/nhsdigital.FHIR-R4-AMBULANCE-DATA-SET),
+0★, sin licencia): **riesgo de procedencia, no base de dependencia.**
+
+### Lo que NO existe como plataforma, dicho con la consulta en la mano
+**Cero** plataformas abiertas de **ePCR** que transmitan a un repositorio estatal o nacional, en
+ninguna de las cuatro regiones. El único registro de trauma abierto
+([OpenTraumaRegistry](https://github.com/cmertz11/OpenTraumaRegistry), MIT) está **abandonado desde
+2022-12-08**, y `Utstein resuscitation registry` **devuelve 0 resultados en GitHub**. Hueco, no
+cobertura.
