@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -1370,3 +1370,53 @@ El GPL-3 **35.149 B `3972dc9744f6`** aparece **idéntico** en tres repos sin rel
 años distintos, **mismos bytes**. Y el GPL-2 **18.376 B `07cb855f792a`** es idéntico en
 `KidneyExchange` y `OpenKPD` — **lo que PRUEBA por bytes la relación de fork** que el README declara.
 ⇒ El método de bytes vuelve a ser estable, y además **detecta linaje**, no sólo identidad.
+
+## Pase 2026-12-04 (c20) — el substrato del plano de la sangre, y el defecto de licencia Nº 17 está en el EMR abierto más implantado del mundo
+
+Ningún repo fundacional del sector trae banco de sangre. **Medido, no supuesto:
+`openmrs/openmrs-module-bloodbank` NO EXISTE** (404) — la organización OpenMRS **no tiene módulo de
+banco de sangre**, y el único que existe para OpenMRS es el de HISP India, de 2014 y GPL-3.0. Esto
+coloca al plano: el substrato es sólido y la capa vertical está vacía, por quinta vez en esta KB.
+
+### Substrato utilizable, con licencia medida por BYTES
+
+| Repo | Licencia (bytes, sha) | Para qué sirve en ESTE plano | Último commit |
+|---|---|---|---|
+| [hapifhir/hapi-fhir](https://github.com/hapifhir/hapi-fhir) | Apache-2.0, 11.357 B, `c71d239df917` + NOTICE 563 B | La capa clínica del lado del paciente (petición, administración, reacción). **15ª aparición del Apache-2.0 canónico en esta estirpe**; NOTICE sin cláusula añadida | 2026-12-03 |
+| [dhis2/dhis2-core](https://github.com/dhis2/dhis2-core) | BSD-3-Clause, 1.517 B, `4fc00af93f1b` | Agregación y notificación nacional/subnacional: la capa donde vive la hemovigilancia de ministerio. **La licencia más permisiva del substrato sanitario** | 2026-12-03 |
+| [openmrs/openmrs-core](https://github.com/openmrs/openmrs-core) | **MPL-2.0 CON cláusula añadida**, 18.199 B, `cdac49b80fab` + `NOTICE.md` 5.958 B | El EMR en que se apoya la petición transfusional. **Ver el defecto Nº 17 abajo antes de citar su licencia** | 2026-12-02 |
+| [senaite/senaite.core](https://github.com/senaite/senaite.core) | **GPL-2.0**, 18.092 B, `8177f9751321` | LIMS para el cribado serológico (TTI). Copyleft ⇒ **fuera de un entregable propietario** | 2026-12-03 |
+| [openelisglobal/openelisglobal-core](https://github.com/openelisglobal/openelisglobal-core) | MPL-2.0, 15.977 B, `bef1747eda88` | LIMS de laboratorio de referencia en implantaciones de país. **AVISO: este espejo lleva desde 2021-03-15 sin commit (5,7 años); el desarrollo vivo NO está aquí** | 2021-03-15 |
+| [hispindia/his-bloodbank](https://github.com/hispindia/his-bloodbank) | GPL-3.0, 35.147 B, `8ceb4b9ee5ad` | **El único módulo de banco de sangre para OpenMRS que existe**, y es de OpenMRS 1.6. Valor arqueológico: su modelo de datos, no su código | 2014-01-20 |
+
+### ★★ DEFECTO DE METADATOS DE LICENCIA Nº 17: LA VARIANTE QUE *AÑADE* ÁMBITO EN EL EMR MÁS IMPLANTADO
+
+`openmrs/openmrs-core` se etiqueta **`MPL-2.0` a secas** y su licencia **no es la MPL-2.0 a secas**. En
+la **línea 368** del fichero empieza una sección titulada **`Healthcare Disclaimer`** cuyo texto dice
+que «*In the United States, or any other jurisdictions where they may apply, the following additional
+disclaimer of warranty and limitation of liability are **hereby incorporated into the terms and
+conditions of MPL 2.0***». No es un aviso de cortesía: **se incorpora a las condiciones**. La prueba
+por bytes está en este mismo barrido: la otra MPL-2.0 medida hoy (`openelisglobal`) ocupa 15.977 B y
+la de OpenMRS **18.199 B, +2.222 B**, y su propio `NOTICE.md` lo confirma en una línea —
+«*licensed under the Mozilla Public License 2.0 **with Healthcare Disclaimer***».
+
+⇒ **Operativo:** se reutiliza con normalidad, **y el descargo viaja con el código**: en un entregable
+sanitario hay que propagarlo, no absorberlo en un «MPL-2.0» genérico del inventario de licencias.
+Es el **inverso del Nº 13** (el `NOTICE` de enterprise 36 que *restaba* ámbito) y la tercera
+confirmación de la regla de retail: **`NOTICE` Y EL CUERPO DE LA LICENCIA ENTRAN EN TODO BARRIDO,
+PORQUE LA ETIQUETA SPDX NO REPRESENTA UNA VARIANTE CON CLÁUSULA.**
+
+### ★ CORRECCIÓN AL MATCHER DE LICENCIAS DE LA FLOTA (tercera iteración, y esta vez falló el mío)
+
+retail 23 → financial 20 dejó el matcher en `^(licen[cs]e|copying|unlicense|notice)[^/]*$`.
+**`hispindia/his-bloodbank` lo derrota**: su licencia está en la raíz y se llama **`gpl-3.0.txt`**, es
+decir **lleva el nombre DE LA LICENCIA, no la palabra «license»**. Mi primer barrido lo declaró
+«**NONE IN ROOT**» y era **falso**. Matcher corregido, y hay que heredarlo:
+
+```
+^((licen[cs]e|copying|unlicense|notice)[^/]*|(a?gpl|lgpl|apache|mit|bsd|mpl|epl|cc0|cc-by|isc)[-_.0-9]*(\.(txt|md|rst))?)$
+```
+
+Aplicado a los 18 repos de este pase dio **exactamente 1 divergencia**, la de HISP India: la corrección
+es barata y de rendimiento bajo pero **no nulo**, y el fallo que evita es el peor de los dos signos
+—declarar «sin licencia» un repo **que sí la tiene**, que es como se pierde un activo utilizable.

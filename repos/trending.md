@@ -1,12 +1,37 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-12-04 (c20) — el substrato se pusheó anteayer y la capa vertical lleva DOCE AÑOS parada
+
+**El contraste de la semana, medido con `git log -1` en clones reales, no con `pushed_at`:**
+
+- **2026-12-03** — `dhis2/dhis2-core` (BSD-3-Clause, 1.517 B) y `senaite/senaite.core` (GPL-2.0,
+  18.092 B) y `hapifhir/hapi-fhir` (Apache-2.0 canónico `c71d239df917`): **el substrato está vivo.**
+- **2026-12-02** — `openmrs/openmrs-core`. **Y su licencia NO es la MPL-2.0 que dice su etiqueta:**
+  18.199 B contra 15.977 B de la otra MPL-2.0 de este barrido, **+2.222 B**, porque en la línea 368
+  incorpora un **`Healthcare Disclaimer`** a las condiciones. **Defecto de licencia Nº 17 de esta KB.**
+- **2014-01-20** — `hispindia/his-bloodbank`: **el ÚNICO módulo de banco de sangre para OpenMRS que
+  existe**, 380 ficheros, **doce años sin un commit**. Y su licencia se llama **`gpl-3.0.txt`**, por lo
+  que **derrota al matcher corregido de la flota** y mi primer barrido la declaró «sin licencia»
+  siendo **GPL-3.0** (35.147 B, `8ceb4b9ee5ad`).
+- **2021-03-15** — `openelisglobal/openelisglobal-core` (MPL-2.0): **5,7 años parado**; el desarrollo
+  vivo de OpenELIS **no está en este espejo**. No venderlo como mantenido.
+
+**La medición negativa que más dice de la semana: `openmrs/openmrs-module-bloodbank` NO EXISTE** (404).
+La organización OpenMRS **no tiene módulo de banco de sangre**, y tampoco existe librería ISBT 128 en
+ningún lenguaje: la búsqueda de `128` devuelve **GS1-128, Code 128, LEB128 y Base128** y ninguno es
+este estándar.
+
+**Control negativo del pase, correctamente muerto:** `iccbba/isbt128` → 404. **El organismo que fija
+el estándar del plano no publica código**, al contrario de los diez repos Apache-2.0 de HMRC en
+enterprise 36.
 
 ## 2026-12-02 (c19) — el mejor simulador de asignación de EMEA se publicó en agosto, está validado contra 4 años reales, y NO TIENE LICENCIA
 

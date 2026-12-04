@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # 📡 Tendencias — Healthcare
@@ -1328,3 +1328,123 @@ capa prohibida es el CENTRO, y las cuatro permitidas son todas periféricas y to
 - **Las cifras de España** (52,6 donantes pmp en 2024; 6.335 trasplantes en 2025; 390 corazones;
   ~7 M€ de presupuesto) provienen de publicación de la propia ONT recogida por terceros, **no de
   `ont.es`**, que no resuelve.
+
+## Pase 2026-12-04 (c20) — el plano de la sangre: un artefacto compartido sólo genera oferta abierta si su ESPECIFICACIÓN se puede leer gratis
+
+### El hallazgo central, y REFUTA la predicción del propio registro de huecos de c19
+
+El registro nominó este plano con un razonamiento explícito: *tiene un fichero que MÚLTIPLES partes
+deben leer —el estándar de etiquetado ISBT 128—, que es exactamente la forma donde esta KB ha
+encontrado oferta abierta repetidamente.* **Medido: la predicción FALLA, y falla de una manera que
+enseña más que si hubiera acertado.**
+
+ISBT 128 **no es de dominio público**. La documentación del propio ICCBBA declara que está protegido
+por **copyright, SECRETO COMERCIAL y otras leyes**, y que **las instalaciones Y LOS FABRICANTES DE
+EQUIPOS O SOFTWARE** que lo usen están obligados a registrarse y pagar **una cuota de registro
+(US$ 250 de pago único) y una cuota anual de licencia** (un tramo listado: US$ 284,96, variable por
+volumen y tipo de instalación), **pagadera ANTES de implementar**; si se deja de pagar, **se corta el
+acceso al área protegida por contraseña** del sitio. Es decir: las tablas que hacen falta para
+construir viven detrás de una contraseña que se alquila.
+
+**La consecuencia está MEDIDA EN EL ÁRBOL, no inferida:** el sistema abierto más completo del plano
+—**RedLink**, 298 ficheros, 15 apps Django, commit de hace tres semanas, con trazabilidad
+vena-a-vena, cadena de frío y compuerta de liberación serológica— tiene **`ISBT` en CERO ficheros** y
+rueda su propio esquema de identificadores (`DNR-`, `BB-`, `CMPNT-`, `REQ-`). **No se salta el
+estándar por ignorancia: no puede adoptarlo sin convertirse en licenciatario pagador.** Y el único
+código ISBT 128 del plano entero son **9 ficheros de un departamento de hospital del NHS** que
+implementan **sólo el carácter de control**.
+
+⇒ **FORMULACIÓN PARA LA FLOTA, Y SUSTITUYE A LA DEL REGISTRO: UN ARTEFACTO QUE VARIAS PARTES DEBEN
+LEER PRODUCE OFERTA ABIERTA SÓLO SI SU ESPECIFICACIÓN ES DE LECTURA LIBRE. SI LA ESPECIFICACIÓN ESTÁ
+DE PAGO, LA OFERTA ABIERTA NO DESAPARECE: REAPARECE UNA CAPA MÁS ADENTRO CON UN IDENTIFICADOR
+PRIVADO — Y ESO ES INTEROPERABILIDAD NEGATIVA, PORQUE UN ID CASERO NO LO PUEDE LEER NADIE MÁS.**
+
+**FALSADOR REGISTRADO:** un codificador/analizador ISBT 128 permisivo y mantenido, con el dígito de
+control (ISO 7064 MOD 37-2) y las estructuras de datos, por encima de 25 estrellas y **publicado por
+quien no sea licenciatario de ICCBBA**. Si aparece, la cláusula del paywall cae.
+**Se intentó falsar en este pase y no se encontró: no existe librería ISBT 128 en ningún lenguaje.**
+
+### Las TRES puertas apiladas, que es lo que hace único a este plano
+
+Ningún otro plano de esta KB tiene tres barreras independientes sobre el mismo acto:
+
+1. **Capa de IDENTIFICADOR:** ISBT 128, de pago y con secreto comercial (ICCBBA).
+2. **Capa de SOFTWARE, EE. UU.:** el software **es el dispositivo**. BECS = **Clase II con controles
+   especiales**, código de producto **MMH**, 510(k) obligatorio. La propia FDA calificó su riesgo de
+   **«major level of concern»**, citando la posibilidad de **liberación involuntaria de sangre
+   incompatible**.
+3. **El único código maduro público:** VBECS, obtenible por **FOIA**, y recibirlo **convierte al
+   receptor en fabricante registrado de producto sanitario**; modificarlo sin autorización lo vuelve
+   **adulterado**.
+
+⇒ La oferta abierta **no tiene dónde ponerse**, así que se acumula donde no hay ninguna puerta:
+captación de donantes, agenda y pronóstico. Y se acumula **SIN LICENCIA: 9 de los 10 repos de esa capa
+no tienen fichero de licencia.** La correlación es la tesis del plano: **donde no hay puerta
+regulatoria tampoco hay disciplina de licencia, porque nadie espera que ese código entre en producción.**
+
+### La ley del tamaño de MIT queda PREDICTIVA, con un ajuste de SEIS puntos y residuo cero
+
+enterprise 36 lo infirió, financial 20 lo probó por `diff` con dos puntos. Este pase mide **seis
+ficheros MIT de seis repos distintos** y los seis dan la misma base:
+
+| Repo | bytes | Titular del copyright | caracteres | bytes − caracteres |
+|---|---|---|---|---|
+| DennisTsiang/BCPrinter | 1.065 | `D Tsiang` | 8 | **1.057** |
+| Tanya-garg10/BloodBridge-AI | 1.067 | `Tanya Garg` | 10 | **1.057** |
+| Chandana047/Blood-Bank-Management-System | 1.069 | `Chandana G V` | 12 | **1.057** |
+| sarin32/Blood-Bank-Management-System-DBMS | 1.072 | `Sarin Alexander` | 15 | **1.057** |
+| phanindra267/Hemovigilance | 1.078 | `LIFEFlow Contributors` | 21 | **1.057** |
+| venkatasai24/Blood-Bank-Management-System | 1.079 | `Vedurupaka Venkata Sai` | 22 | **1.057** |
+
+⇒ **`bytes(MIT) = 1.057 + len(titular)`, residuo 0 en 6 de 6.** Deja de ser una curiosidad y pasa a
+ser **herramienta**: un MIT cuyo tamaño no cuadre con su línea de titular **ha sido editado**, y eso
+es exactamente lo que hay que detectar. Sigue en pie la regla de que **el tamaño no discrimina
+PROYECTOS en MIT: hash o nada.**
+
+### La sonda de divergencia de nombre de financial 20 necesita una CORRECCIÓN, no una confirmación
+
+financial 20 dejó la regla así: *si el campo `name` difiere del nombre del repo, el árbol es un
+ANDAMIO y la licencia cubre el andamio.* **Este pase la refuta con el mejor activo del plano.**
+`phanindra267/Hemovigilance` tiene una divergencia **CUÁDRUPLE**: slug `Hemovigilance`, producto
+**`RedLink`** (97 ficheros), módulo Django **`lifeflow_project`** (22 ficheros), `pyproject.name`
+**`redlink-hemovigilance`** y titular de la licencia **`LIFEFlow Contributors`**. Y **no es un andamio**:
+son 298 ficheros reales con el asunto del repo presente en 36 de ellos.
+
+⇒ **EL DISCRIMINANTE NO ES LA DIVERGENCIA, ES LA AUSENCIA DEL ASUNTO.** En los casos de andamio
+(el prototype kit de gov.uk en financial 20; **PHPMailer en `Ummar2005` en este pase**) el asunto
+propio del repo **estaba ausente del árbol**. Aquí está presente. **Divergencia por RENOMBRADO ≠
+divergencia por ANDAMIO: la sonda de nombre es una SEÑAL PARA INSPECCIONAR, nunca un veredicto.**
+
+### La conformidad declarada en un badge, y la sonda que la caza
+
+`ag0738164-creator/life-saver-` luce **«ISBT-128 Compliant»** en un `<span class="badge">` y
+«ISBT-128 Standard Transfusion Label» en una plantilla, y no tiene **ni una línea del algoritmo**:
+`check digit` 0, `mod 37` 0, `7064` 0, `check character` 0, `datamatrix` 0. Un repo sin licencia
+propia afirmando conformidad con un estándar que **cuesta dinero licenciar**.
+
+⇒ **SONDA NUEVA Y BARATA: ANTE UN ESTÁNDAR DE PAGO, BUSCAD EL ALGORITMO, NO EL NOMBRE.** El nombre es
+marketing y es gratis; el dígito de control hay que haberlo comprado. Vale para todo plano de la flota
+donde la conformidad se afirme en markup.
+
+### Séptima y octava trampa de subcadena de la flota, y la segunda dentro de un artefacto generado
+
+- **`128`** devuelve **GS1-128, Code 128, LEB128 y Base128** — cuatro estándares distintos, ninguno es
+  el del plano. **La sonda de control no ambigua es `ISBT`.**
+- **`ISBT` casa dentro de un hash sha512 de `package-lock.json`** en `lavemanoj/blood`
+  (`…NesEIDkB9ISBTg/JK9dhCZA==`). Tras el float `0.3638285000003669` que contenía `85000`
+  (financial 20), **es la segunda vez que un artefacto generado por máquina produce el acierto.**
+
+⇒ **REGLA AMPLIADA: EXCLUID LOCKFILES Y CAMPOS BASE64/HASH DE TODA SONDA LÉXICA, Y MUESTREAD LOS
+ACIERTOS, NUNCA LOS CONTÉIS.** Ocho trampas en cinco pases consecutivos: ya no es anécdota, es una
+propiedad del instrumento.
+
+### Lo que NO está pasando en este plano, dicho para que no se venda
+
+- **No hay IA agéntica en el acto regulado.** Todo lo agéntico medido está en captación y pronóstico.
+  Ni un repo propone un agente que decida compatibilidad, libere unidades o firme una liberación
+  serológica — y es correcto que no lo haya: ese acto es el dispositivo Clase II.
+- **No hay oferta abierta de etiquetado.** Cero librerías. Un solo carácter de control, en un repo de
+  9 ficheros.
+- **El organismo del estándar no publica código** (`iccbba/isbt128` → 404), al contrario de los diez
+  repos Apache-2.0 de HMRC en enterprise 36. **Las autoridades FISCALES publican implementación de
+  referencia; las de SANGRE venden la especificación.** Tercera industria con la misma asimetría.

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -1219,3 +1219,66 @@ literatura de 2026 lo dice sin rodeos: los mejores modelos de aceptación de ofe
 «no aportarían beneficios claros ni equitativos sobre la política de asignación vigente»
 (Martinez et al., *Journal of Transplantation* 2026). El `TOPHAT` de corazón (20 características de
 donante, >78.000 donantes potenciales) es **web cerrada**, no repo.
+
+## Pase 2026-12-04 (c20) — el plano de la sangre: el estándar que TODOS deben leer está DE PAGO, y por eso el mejor sistema abierto inventa su propio identificador
+
+**Plano:** la unidad de sangre/componente **etiquetada** y su rastro de hemovigilancia. Nominado por el
+registro de huecos del pase c19, que lo eligió por tener «un fichero que MÚLTIPLES partes deben leer»
+—el estándar **ISBT 128**—. **Este pase mide ese razonamiento y lo REFUTA.** Ver `intel/trends.md`.
+
+**Frontera declarada contra c19 (el plano del órgano), y resulta ser LEGAL, no editorial:** el
+Reglamento SoHO **(UE) 2024/1938** excluye en su artículo 2 «*organs intended for transplantation
+within the meaning of Article 3, points (h) and (q), of Directive 2010/53/EU*», con el considerando 26
+razonándolo por la **isquemia**; los aloinjertos vasculares compuestos (manos, caras) cuentan como
+órganos y quedan también fuera. El censo ancla lo confirma por vocabulario: `transfusion`,
+`blood bank`, `hemovigilance`, `ISBT`, `SoHO` y `eRaktKosh` daban **1 acierto cada uno y los seis eran
+la propia fila del registro de huecos**; `donant*` daba 36 y `ABO` 3 y `crossmatch` 2, **todos de
+vocabulario de ÓRGANO de c19** (HLA, «donante fallecido», INCUCAI/NOTTO/KONOS). Plano virgen,
+adyacencia real y declarada.
+
+### Suministro permisivo — 7 filas porque hay 7 reales, medidas por BYTES, no por etiqueta
+
+| Sistema | Repo | Licencia (bytes medidos) | Qué hace, verificado en el árbol | Último commit |
+|---|---|---|---|---|
+| RedLink — banco de sangre + hemovigilancia, 15 apps Django, trazabilidad vena-a-vena, cadena de frío, compuerta de liberación serológica (5 ensayos TTI) | [phanindra267/Hemovigilance](https://github.com/phanindra267/Hemovigilance) | MIT, 1.078 B | **El sistema abierto más completo del plano** (298 ficheros). **E IMPLEMENTA CERO ISBT 128**: usa IDs propios `DNR-`/`BB-`/`CMPNT-`/`REQ-` | 2026-11-17 |
+| BCPrinter — convierte seriales a formato ISBT 128 y los manda a impresora Zebra | [DennisTsiang/BCPrinter](https://github.com/DennisTsiang/BCPrinter) | MIT, 1.065 B | **EL ÚNICO CÓDIGO ISBT 128 DEL PLANO ENTERO**, y sólo el **carácter de control** (`calc_human_readable_check_character`, 424 líneas). Sin DataMatrix, sin ISO 7064, sin tablas de estructura. Hecho para el servicio de transfusión del Royal Papworth Hospital (UK) | 2026-02-07 |
+| BloodBridge AI — emparejado de donantes, inventario, predicción de escasez con puntuación determinista | [Tanya-garg10/BloodBridge-AI-Smart-Blood-Donation-Emergency-Blood-Availability-Network](https://github.com/Tanya-garg10/BloodBridge-AI-Smart-Blood-Donation-Emergency-Blood-Availability-Network) | MIT, 1.067 B | Capa de captación, sin artefacto regulado. 34 ficheros | 2026-09-20 |
+| Blood Bank Management System — PHP/MySQL, roles paciente/donante/admin | [venkatasai24/Blood-Bank-Management-System](https://github.com/venkatasai24/Blood-Bank-Management-System) | MIT, 1.079 B | CRUD de banco de sangre. 42 ficheros | 2023-12-04 |
+| Blood Bank Management System — PHP/MySQL para hospital y donantes | [Chandana047/Blood-Bank-Management-System](https://github.com/Chandana047/Blood-Bank-Management-System) | MIT, 1.069 B | CRUD. 96 ficheros. **Repo ARCHIVADO y de sólo lectura** | 2021-03-25 |
+| Blood Bank Management System (DBMS) — mini-proyecto universitario VTU | [sarin32/Blood-Bank-Management-System-DBMS](https://github.com/sarin32/Blood-Bank-Management-System-DBMS) | MIT, 1.072 B | CRUD centrado en esquema. **Su propio README avisa de que no está pensado para un servidor real** | 2022-08-09 |
+| Blood Bank Management System — Flask + MySQL | [Euno257/Blood-Bank-Management-System](https://github.com/Euno257/Blood-Bank-Management-System) | Apache-2.0, 11.357 B, sha `c71d239df917` | CRUD. 29 ficheros. **Apache-2.0 CANÓNICO: 14ª aparición de ese sha exacto en esta estirpe de KBs** | 2020-10-11 |
+
+### Copyleft — 2 filas, y las dos traen un defecto de metadatos
+
+| Sistema | Repo | Licencia (bytes medidos) | Por qué no es empotrable, y el defecto | Último commit |
+|---|---|---|---|---|
+| Blood Bank — módulo de banco de sangre para OpenMRS 1.6 | [hispindia/his-bloodbank](https://github.com/hispindia/his-bloodbank) | **GPL-3.0**, 35.147 B, sha `8ceb4b9ee5ad` | Copyleft fuerte ⇒ fuera de entregable propietario. **DOCE AÑOS SIN TOCAR** (380 ficheros). **DEFECTO Nº 16: el fichero se llama `gpl-3.0.txt` y DERROTA al matcher corregido de la flota**, que lo declaró «sin licencia» | 2014-01-20 |
+| Blood Bank Management system — PHP/MySQL/Bootstrap | [Ummar2005/Blood-Bank-Management-system](https://github.com/Ummar2005/Blood-Bank-Management-system) | **LGPL-2.1**, 26.529 B | **DEFECTO Nº 15: el buscador la reporta como MIT y el fichero es LGPL-2.1 — porque la LICENSE y trozos del README SON LOS DE PHPMailer**, una DEPENDENCIA VENDORIZADA (el badge apunta a `PHPMailer/PHPMailer` y el texto enlaza su LICENSE). La concesión de la raíz describe la dependencia, no el repo | 2026-10-03 |
+
+### Sin ningún fichero de licencia en la raíz — 9 filas: referencia sí, redistribución NO
+
+| Sistema | Repo | Qué aporta | Último commit |
+|---|---|---|---|
+| Hemora — pronóstico Random Forest + movilización de donantes | [chimputu/Hemora](https://github.com/chimputu/Hemora) | 197 ficheros; prototipo de capstone sobre datos sintéticos | 2026-11-23 |
+| BloodLink AI — React + OpenAI, pronóstico de escasez y caducidad | [Siddharth-Mishra70/bloodlink_ai](https://github.com/Siddharth-Mishra70/bloodlink_ai) | 79 ficheros; la idea vendible es cruzar demanda estacional con vida útil | 2026-11-11 |
+| AI-Powered Online Blood Banking System — Flask/MySQL, Random Forest de demanda | [bhavyareddy28/AI-Powered-Online-Blood-Banking-System](https://github.com/bhavyareddy28/AI-Powered-Online-Blood-Banking-System) | 25 ficheros; puntuación de donantes por reglas | 2026-10-14 |
+| BloodLink-AI — inventario en tiempo real + libro de recompensas al donante | [zayansaleem/BloodLink-AI](https://github.com/zayansaleem/BloodLink-AI) | 132 ficheros; construido para un hackathon de 2026 | 2026-10-11 |
+| life-saver- — motor de pronóstico y emparejado por ubicación | [ag0738164-creator/life-saver-](https://github.com/ag0738164-creator/life-saver-) | 55 ficheros. **AFIRMA «ISBT-128 Compliant» EN UN BADGE DE BOOTSTRAP y no tiene ni una línea del algoritmo** (`check digit` 0, `mod 37` 0, `7064` 0, `check character` 0, `datamatrix` 0) | 2026-10-11 |
+| Blood-Donor-AI — probabilidad de que un donante responda a una urgencia | [shpranesh1311-dotcom/Blood-Donor-AI](https://github.com/shpranesh1311-dotcom/Blood-Donor-AI) | 74 ficheros; ranking de donantes por respuesta esperada | 2026-10-03 |
+| Hemora (segundo homónimo) — clasificador de elegibilidad + modelo de disponibilidad | [lavemanoj/blood](https://github.com/lavemanoj/blood) | 83 ficheros. Su único acierto de `ISBT` está **dentro de un hash sha512 de `package-lock.json`** | 2026-10-06 |
+| blood-donation-2.0 — inventario FIFO + pronóstico 24h/7d/30d por grupo (ridge) | [bleseperi-pixel/blood-donation-2.0](https://github.com/bleseperi-pixel/blood-donation-2.0) | 8 ficheros; el horizonte triple es la idea reutilizable | 2026-10-12 |
+| Blood-bank-management-system — PHP/MySQL | [shreya6360/Blood-bank-management-system](https://github.com/shreya6360/Blood-bank-management-system) | 83 ficheros; CRUD | 2023-06-09 |
+
+**Conteo honesto: se midieron 18 repos y se escriben 18 filas — 7 permisivos, 2 copyleft, 9 sin
+licencia. NINGUNO de los 18 implementa ISBT 128 de forma completa; UNO implementa el carácter de
+control.** La proporción es el dato: **la mitad del suministro del plano no se puede redistribuir.**
+
+### ⚠️ No citable en este pase
+
+- `pranitajeyan-cyber/blood-donation-network`: el buscador lo describió **función por función**
+  («FastAPI + SQLAlchemy, 72 tests», «backtested 7-day shortage forecaster») y la dirección da **404**.
+  **Segunda reproducción del patrón de `Adel-Alqallaf/GIR-XML-Validator` (enterprise 36): se publica
+  como CÓDIGO EN LÍNEA y 0 apariciones de su URL.**
+- Controles negativos deliberados, los dos correctamente muertos: `gmilano/blood-bank-control-does-not-exist`
+  (inventado) y **`iccbba/isbt128`** — slug plausible bajo el nombre del organismo REAL del estándar.
+  **Que el organismo normalizador no publique código en esa dirección es, en sí, el hallazgo del plano.**

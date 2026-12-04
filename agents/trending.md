@@ -1,13 +1,43 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-12-04 (c20) — el plano de la sangre: 18 repos medidos, la MITAD sin derecho de redistribución, y CERO implementan el estándar que todos deben leer
+
+**Lo nuevo de esta semana, por fecha de commit real** (no `pushed_at`): la capa de IA de este plano se
+movió toda en octubre y noviembre de 2026, y se movió **sin licencia**.
+
+- **2026-11-23** — `chimputu/Hemora` (197 ficheros, Random Forest + movilización de donantes,
+  prototipo de capstone sobre datos sintéticos). **Sin fichero de licencia.**
+- **2026-11-17** — `phanindra267/Hemovigilance` (**RedLink**, MIT): **el sistema abierto más completo
+  del plano** y el único con arquitectura de producción —15 apps Django, bloqueo
+  `select_for_update()` contra doble reserva, compuerta de liberación con los 5 ensayos TTI.
+  **Y tiene `ISBT` en CERO ficheros.**
+- **2026-11-11** — `Siddharth-Mishra70/bloodlink_ai` (79 ficheros, React + OpenAI, cruza demanda
+  estacional con caducidad). **Sin licencia.**
+- **2026-10-14 / 10-12 / 10-11 / 10-11 / 10-06 / 10-03** — seis más de captación y pronóstico
+  (`bhavyareddy28`, `bleseperi-pixel`, `zayansaleem`, `ag0738164-creator`, `lavemanoj`,
+  `shpranesh1311-dotcom`). **Las seis sin fichero de licencia.**
+- **2026-10-03** — `Ummar2005/Blood-Bank-Management-system`: activo esta semana **y su licencia es la
+  de PHPMailer** (LGPL-2.1 vendorizada en la raíz; el buscador la reporta como MIT).
+
+**La cifra que resume el pase: de 18 repos medidos por bytes, 7 son permisivos, 2 copyleft y
+9 NO TIENEN FICHERO DE LICENCIA.** La mitad del suministro del plano no se puede redistribuir.
+
+**Y la ausencia que define la semana:** `ag0738164-creator/life-saver-` afirma **«ISBT-128 Compliant»
+en un badge de Bootstrap** con el algoritmo en cero (`check digit` 0, `mod 37` 0, `7064` 0).
+El único código ISBT 128 real del plano sigue siendo `DennisTsiang/BCPrinter` — **9 ficheros, de un
+departamento del NHS, y sólo el carácter de control** — sin tocar desde **2026-02-07**.
+
+⚠️ `pranitajeyan-cyber/blood-donation-network`: descrito función por función por el buscador y **404**.
+No se publica su URL.
 
 ## 2026-12-02 (c19) — el plano del órgano: NUEVE sistemas, CERO licencias, y cuatro que afirman MIT con una imagen
 

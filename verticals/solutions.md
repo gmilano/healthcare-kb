@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -697,3 +697,51 @@ La vertical adoptable de este plano es **el simulador de política de asignació
 AGPL). Es lo que un ministerio o una organización de procura **puede** encargar, porque no toca la
 custodia del registro: responde «¿qué pasaría si cambiáramos la regla?» sobre datos sintéticos o
 propios. **Ahí es donde esta KB sitúa el entregable.**
+
+## Pase 2026-12-04 (c20) — el plano de la sangre: el nivel de entrada NO está inmaduro, está OCUPADO POR UN SISTEMA ESTATAL GRATUITO
+
+El registro de huecos de c19 exigió aplicar el **refinamiento N110** antes de llamar inmaduro a un
+nivel vacío: *comprobad si el nivel de entrada ya lo ocupa una herramienta gratis y bendecida por el
+incumbente, y si el canal de envío está abierto.* **Se aplicó, y la respuesta es que las dos
+condiciones de N110 se cumplen a la vez — y es la explicación completa de por qué no hay producto
+abierto de banco de sangre.**
+
+### La capa de plataforma real, por región
+
+| Sistema | Quién lo publica | Estatuto de código | Consecuencia para construir encima |
+|---|---|---|---|
+| **eRaktKosh / BBMIS** | NIC (Gobierno de India) | No abierto. **Gratuito para los bancos de sangre públicos**, integrado con eRaktKosh | El nivel de entrada en India está dado. Lo vendible es lo que eRaktKosh **no** hace: pronóstico, captación, calidad del dato |
+| **BloodNet** | National Blood Authority (Australia) | No abierto; especificación de interfaz **LIS publicada** | **El canal SÍ está abierto aquí**: hay spec de interfaz contra la que programar sin ser el sistema |
+| **VBECS** | Department of Veterans Affairs (EE. UU.) | **Código obtenible por FOIA** — y ver el aviso de abajo, que es el hallazgo del pase | Mirar, no forkear |
+| **Hemovida / DATASUS** | Ministério da Saúde (Brasil) | ⚠️ **NO LOCALIZADO en este pase — hueco declarado**, no ausencia probada | Pendiente para el próximo pase de healthcare |
+| **EU SoHO Platform** | Comisión Europea | Plataforma digital obligatoria; especificaciones técnicas en el **Reglamento de Ejecución (UE) 2025/1467**. **No publica código** | Integración contra una plataforma que aún no tiene SDK público: ventana de servicio |
+
+### ★★★ EL AVISO DE VBECS, Y ES UN TIPO DE PUERTA QUE LA FLOTA NO TENÍA CATALOGADO
+
+El código de VBECS —el único sistema de banco de sangre **maduro y despejado por la FDA** cuyo fuente
+es legalmente obtenible— **se pide por la Freedom of Information Act**. No hay cuota, ni acreditación,
+ni lista aprobada: el acceso está *garantizado por ley*. Y la propia guía técnica y de seguridad del
+VA advierte dos cosas que lo cambian todo:
+
+1. quien obtiene el software por FOIA **se convierte en fabricante registrado de un producto
+   sanitario**, sujeto a la regulación de la FDA; y
+2. **las modificaciones no autorizadas convierten el dispositivo en un producto sanitario ADULTERADO**
+   a efectos de las Medical Device Amendments.
+
+⇒ **SEXTO TIPO DE PUERTA PARA EL CATÁLOGO DE LA FLOTA: EL ARTEFACTO OBTENIBLE QUE CONTAMINA AL
+RECEPTOR.** Tras ACREDITACIÓN (DSA art. 40), INCORPORACIÓN/NACIONALIDAD (CAC), CERTIFICACIÓN/LISTA
+APROBADA (DPP/AMWA), INCUMBENTE A ÉXITO (retail 23) y ESQUEMA CONTROLADO POR UN TERCERO
+(enterprise 36), aquí **la barrera no está en obtener el artefacto sino en RECIBIRLO: el acto de
+adquisición transfiere un ESTATUTO REGULATORIO al receptor.** Forkear es adulterar.
+**Es la única de las seis puertas en que el artefacto es gratis, legalmente exigible, y aun así
+intocable** — y explica, sin recurrir a la inmadurez, por qué EE. UU. no tiene un BECS abierto.
+
+### Lo que sí se puede customizar con IA encima, sin cruzar ninguna puerta
+
+- **DHIS2 (BSD-3-Clause)** para la notificación agregada de hemovigilancia de ministerio: es la
+  licencia más permisiva del substrato y el caso de uso encaja con lo que DHIS2 ya hace.
+- **HAPI FHIR (Apache-2.0)** para la petición y la administración junto a la cama.
+- **RedLink (MIT)** como columna de un banco de sangre regional **fuera de EE. UU.**, aceptando su
+  esquema de IDs propio y **sin afirmar conformidad ISBT 128**.
+- **SENAITE / OpenELIS** para el cribado serológico — **los dos copyleft o MPL**: sirven para una
+  implantación de país, no para empotrar en un producto propietario.

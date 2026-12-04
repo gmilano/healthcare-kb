@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -484,6 +484,55 @@ regulador publica el FORMATO, el código de referencia y el banco de pruebas.**
   despliegue probado en una OPO, y la capa de juicio (aceptar/rechazar oferta) **sin un solo artefacto
   abierto y mantenido** — y la literatura de 2026 dice que **aún no aportaría beneficio claro ni
   equitativo** sobre la política vigente. Hueco, no cobertura.
+
+#### c20 (2026-12-04) — el plano de la sangre: aquí el SOFTWARE ES EL DISPOSITIVO
+
+**El estado medido.** En EE. UU. un sistema de banco de sangre no es software sanitario genérico: es
+**BECS (Blood Establishment Computer Software), Clase II con controles especiales, código de producto
+MMH**, con **510(k) obligatorio**. La clasificación se cerró con la regla final de **2018** tras la
+propuesta de **2016**, y el primer 510(k) de BECS se despejó el **26 de agosto de 1996**. La propia
+FDA justificó la clase calificando el riesgo de **«major level of concern»**, citando la posibilidad
+de **liberación involuntaria de sangre incompatible**. La **AABB** apoyó la Clase II; el **National
+Center for Health Research** pidió Clase III con PMA.
+
+⚠️ **Cifra en disputa, registrada sin promediar:** el aviso de propuesta de regla habla de **220 BECS
+y accesorios despejados entre 1996 y diciembre de 2015**; un resumen ejecutivo de la FDA da **204
+desde 1996**. Citad la que corresponda con su fuente.
+
+**La lista aprobada existe y es el artefacto:** la FDA mantiene una relación viva *510(k) Blood
+Establishment Computer Software* para 2026. Despejes recientes nombrados: **`bexWISE API`
+(BK241061)**, descrito como algo que *facilita la comunicación entre BECS ya despejados*; **Blood
+Product Administration Module (BK241081)**; **Patient Health Software v11.0.0.0 (BK251188)**;
+**ImmuLINK (BK251256)**.
+
+**★ El hallazgo de la región, y es el que explica la ausencia de oferta abierta.** El único sistema
+maduro y despejado cuyo fuente es legalmente obtenible es **VBECS**, del Department of Veterans
+Affairs, y se pide **por FOIA**. La guía del VA advierte que **quien lo obtiene así se convierte en
+fabricante registrado de un producto sanitario**, y que **modificarlo sin autorización lo vuelve un
+dispositivo ADULTERADO**. El predecesor (VistA v5.2 Blood Bank) estaba despejado como **BK970021**, y
+VBECS tuvo un **recall Clase II en 2013 (B-0673-13)**; un anuncio de búsqueda de fuentes de
+**noviembre de 2026** muestra que el VA lo sigue manteniendo. ⇒ **El código está disponible y es
+intocable: el acto de recibirlo transfiere el estatuto regulatorio.**
+
+**Oportunidad, y NO es «construir un BECS abierto».**
+1. **El cable, no el dispositivo (Receta P58):** `bexWISE` prueba que la FDA despeja *interfaces entre*
+   BECS despejados. Es la única superficie donde una pieza permisiva encaja.
+2. **Ingeniería de evidencia de pre-submission:** el entregable es el expediente que argumenta la
+   frontera de dispositivo, no el build.
+3. **Las capas sin puerta:** captación, agenda, pronóstico de demanda y caducidad — donde está el
+   100 % de la oferta abierta medida, y **9 de 10 piezas sin licencia**, así que se reimplementa.
+
+**Contexto regulatorio de IA que sí aplica:** la guía de **Clinical Decision Support actualizada en
+enero de 2026** introduce discrecionalidad de aplicación cuando el software presenta **una única
+recomendación clínicamente apropiada** revisable por el clínico — relevante para un asistente de
+pedido de componentes, **no** para la liberación de unidades. Sigue sin haber ley federal integral de
+IA sanitaria: FDA + CMS + HHS más un mosaico estatal (**21 estados con 33 leyes** a cierre de 2025;
+California **SB 1120** prohíbe que la IA sustituya el juicio médico en revisión de utilización).
+Ensayo real del plano: un estudio de **soporte a la decisión para pedidos de sangre perioperatorios**
+en Washington University, que su promotor declara **no regulado por la FDA**.
+
+⚠️ **CANADÁ NO COLOCADO:** se preguntó y no se localizó instrumento de este plano. Hueco declarado.
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -838,6 +887,59 @@ está en vigor desde 2019 y no se re-verificó en este pase.
 - **Hueco declarado:** **cero** código publicado por Eurotransplant, ONT, NHSBT o cualquier organismo
   asignador de la región como institución. Todo lo abierto es **de investigador o de fundación**,
   nunca del asignador. Hueco, no cobertura.
+
+#### c20 (2026-12-04) — el plano de la sangre: la obligación con fecha, y el deber de un código que el Reglamento NO nombra
+
+**El instrumento.** El **Reglamento (UE) 2024/1938 (SoHO)** sustituye a la Directiva de sangre
+**2002/98/CE** y a la de tejidos y células **2004/23/CE**. **Se aplica desde el 7 de agosto de 2027**,
+con provisiones anteriores (actos delegados **6-ago-2024**, Consejo de Coordinación SoHO
+**7-ago-2024**) y posteriores (**sanciones 7-ago-2028**); el texto consolidado incluye un plazo de
+cumplimiento de **8 de noviembre de 2027** para ciertas entidades, y la SoHO ya almacenada antes del
+7-ago-2027 puede quedar exenta de ciertas obligaciones si se libera y distribuye antes del
+**8 de agosto de 2029**.
+
+**Los órganos están EXCLUIDOS, y eso fija la frontera con c19 por derecho:** el art. 2 excluye
+«*organs intended for transplantation within the meaning of Article 3, points (h) and (q), of
+Directive 2010/53/EU*», con el considerando 26 razonándolo por la **isquemia**; los **aloinjertos
+vasculares compuestos (manos, caras)** cuentan como órganos. **Pero no es un muro:** las autoridades
+SoHO deben enlazar la notificación de **SAR/SAE** con el sistema del **art. 11 de la Directiva
+2010/53/UE** cuando un donante de SoHO **haya donado también órganos** ⇒ **Receta P61**.
+
+**★★ LA CUÑA COMERCIAL DE LA REGIÓN, EN UNA FRASE.** El Reglamento obliga a aplicar un código de
+trazabilidad **«unique within the Union and machine-readable where feasible»** y **NO NOMBRA ISBT 128**.
+⇒ **La UE crea el deber y el único estándar maduro que lo satisface es de pago, con secreto comercial
+y con cuota anual también para los FABRICANTES DE SOFTWARE.** El hueco no es técnico, es de licencia.
+
+**La plataforma la corre el regulador y no publica código.** La Comisión «*shall establish, manage and
+maintain a digital platform*» (**EU SoHO Platform**); el **Reglamento de Ejecución (UE) 2025/1467**
+fija sus especificaciones técnicas; en los Estados miembros que la usen para registro, las entidades
+**se registran directamente en ella**; se tratan datos personales incluidos **datos de salud,
+pseudonimizados cuando sea necesario**, bajo el art. 76(1)-(5), y el público puede ver el subconjunto
+publicable. **A diferencia de HMRC en enterprise 36 (diez repos Apache-2.0), aquí el regulador
+construye y NO publica implementación de referencia** ⇒ ventana de servicio de integración.
+
+⚠️ La afirmación de **retención de 30 años** circula en **una página de proveedor** y **NO se verificó:
+no citarla.**
+
+**Reino Unido.** El único código ISBT 128 abierto del mundo salió de aquí y de un solo servicio:
+`DennisTsiang/BCPrinter` (MIT), hecho para el departamento de transfusión del **Royal Papworth
+Hospital**, y sólo el **carácter de control**. ICCBBA mantiene un documento técnico **TB-007 «ISBT 128
+and the Single European Code»**, señal de que la convivencia entre el código europeo y el estándar de
+pago es un problema reconocido. En septiembre de 2026 la **National Commission on AI in healthcare**
+británica emitió **44 recomendaciones** sobre aprobación y seguimiento de dispositivos de IA.
+
+⚠️ **Calendario de IA de la UE EN CONFLICTO, no resuelto:** un «Digital Omnibus on AI» de julio de 2026
+se reporta desplazando las obligaciones de alto riesgo a **diciembre de 2027** (sistemas autónomos) y
+**agosto de 2028** (IA embebida en productos regulados, dispositivos médicos incluidos), mientras otras
+fuentes mantienen **agosto de 2026**. **No presentar ninguna como firme.** El **EHDS** empezó a
+aplicarse en **marzo de 2026** de forma escalonada. Los dispositivos de IA siguen sujetos al AI Act
+**además** de MDR/IVDR.
+
+**Oportunidad EMEA:** encargo de **VENTANA** — quedan ~8 meses hasta el 7-ago-2027 y ~20 hasta las
+sanciones. Lo vendible: (a) el **puente SoHO↔órganos** (P61), que nadie cubre; (b) la decisión
+*licenciar ISBT 128 vs. código propio conforme al deber de unicidad*, que es una decisión de coste
+documentable; (c) integración contra la EU SoHO Platform sin SDK público.
+
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -1178,6 +1280,58 @@ trazabilidad para los proveedores sanitarios designados rige desde el 2026-01-01
   región entera no aporta ni un repo**, y conviene leerlo con la cautela que la flota ya estableció:
   **las búsquedas fueron en inglés**, así que esto es **límite del canal además de escasez real**
   (harían falta fuentes en japonés, coreano y chino). **Hueco declarado, no cobertura.**
+
+#### c20 (2026-12-04) — el plano de la sangre: la ÚNICA región con fecha dura sobre la ETIQUETA, y hay DOS simbologías en la misma nevera
+
+**★ Australia — el plazo más concreto de todo el plano.** La DataMatrix 2D de ISBT 128 se introdujo
+**según plan el 30 de noviembre de 2025**; la retirada del código **Codabar** de transición, prevista
+para esa misma fecha, **se retrasó al 31 de marzo de 2029** para dar tiempo a **NSW Health Pathology**
+a actualizar sus sistemas de laboratorio. Ese mismo día **la etiqueta se reduce a 100 mm × 100 mm**.
+Las instalaciones son **responsables de actualizar su LIS, su infraestructura y sus lectores**. Se
+puede usar el **ISBT 128 lineal sin** la DataMatrix 2D.
+
+**★★ Y el detalle de arquitectura que ningún informe de mercado da:** la especificación nacional aplica
+**ISBT 128 DataMatrix a los productos frescos** (concentrado de eritrocitos, plaquetas, plasma fresco
+congelado clínico, crioprecipitado, plasma criodepletado y colirio de suero), mientras los
+**derivados plasmáticos, recombinantes y diagnósticos usan GS1 DataMatrix**. ⇒ **DOS ESTÁNDARES DE
+CÓDIGO DE BARRAS EN LA MISMA NEVERA, SEPARADOS POR CLASE DE PRODUCTO: el modelo de datos NO se puede
+cimentar sobre una sola simbología.**
+
+**India — el nivel de entrada lo da el Estado, gratis.** El NIC provee un **BBMIS gratuito** a los
+bancos de sangre públicos, integrado con **eRaktKosh**. Una revisión del Ministerio de Salud de la
+Unión insiste en **onboarding del 100 % y actualización en tiempo real** en eRaktKosh/BBMS, con
+**objetivo a nivel de distrito en diciembre de 2026 — a semanas de este pase**. India tiene programa
+nacional de hemovigilancia (**Haemo-Vigil**, desarrollado internamente por el NIB) y, de forma
+notable, **el único relato público de cruzar el paywall**: un artículo revisado por pares (PMC) que
+documenta paso a paso la implantación de ISBT 128 en un centro de sangre indio integrándolo con la
+regulación local.
+
+⚠️ **NO CITAR COMO LEY:** la afirmación de que **CDSCO obliga legalmente** a subir disponibilidad en
+tiempo real a eRaktKosh proviene de **una página comercial de proveedor** y **no se pudo confirmar**
+contra CDSCO ni Gazette. Lo confirmado es el **empuje de política y el objetivo**, no un deber
+sancionable.
+
+**Japón — sangre artificial, y conviene decirlo con precisión.** La Universidad Médica de Nara
+desarrolla un sustituto a partir de **hemoglobina recuperada de bolsas de sangre caducadas**, con
+objetivo de **aprobación regulatoria hacia 2030**. «Universal» es un **objetivo de diseño validado en
+ensayos tempranos, NO una conclusión regulatoria**. ⚠️ La afirmación de que el Ministerio lo somete a
+**«revisión regulatoria acelerada»** **no se pudo confirmar en fuente primaria: no usarla.**
+
+**Corea del Sur:** la **AI Framework Act** entró en vigor en **enero de 2026** —primer estatuto
+integral de IA de la región— y alcanza la IA sanitaria de alto impacto.
+
+**Suministro APAC:** es la región de origen de casi todo el enjambre de captación/pronóstico medido
+(India sobre todo), **y de las nueve piezas sin licencia, la mayoría salen de aquí**. ⇒ ideas sí,
+redistribución no.
+
+⚠️ **HUECOS APAC DECLARADOS:** no se localizó instrumento específico de sangre para **Hong Kong,
+China, Indonesia ni Singapur**. Es un hueco de cobertura en inglés, **no una ausencia probada de
+norma** — el mismo límite que registraron los pases 18, 19 y 20 de la flota.
+
+**Oportunidad APAC:** Australia es un encargo de **MIGRACIÓN CON FECHA** (LIS + lectores + modelo de
+datos de doble simbología, con el 31-mar-2029 como ancla y el cliente obligado a pagarlo). India es un
+encargo de **CALIDAD DEL DATO Y COBERTURA** encima de un sistema estatal gratuito, no de reemplazo.
+
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -1600,6 +1754,52 @@ despliegue**.
   **Chile** y **Perú** — y la búsqueda específica por INCUCAI **no devolvió nada del organismo**, sólo
   proyectos estudiantiles genéricos sin vínculo con ninguna red nacional. **En este plano LATAM es
   México (por el optimizador) y Brasil (por el sistema), y se dice así.** Hueco, no cobertura.
+
+#### c20 (2026-12-04) — el plano de la sangre: el sistema nacional existe y el problema vendible es la SUBNOTIFICACIÓN
+
+**Brasil, y hay movimiento con fecha inmediata.** La **RDC 153/2004** —el reglamento técnico de
+procedimientos hemoterápicos— aparece como **REVOGADA** en el registro del CREMESP: tratarla como
+histórica. Lo vigente es nuevo: una **Portaria del Ministério da Saúde que actualiza los
+procedimientos hemoterápicos, publicada el 30 de septiembre de 2026, entra en vigor 90 días después
+de su publicación oficial** ⇒ **finales de diciembre de 2026, a semanas de este pase**. Anvisa publicó
+un **Roteiro de Transição – Versión 2026** para la inspección sanitaria, mantiene el método de riesgo
+**MARP-SH** durante la transición y declara que **no hubo alteraciones en el cálculo estadístico** que
+clasifica el riesgo de los servicios de sangre. Anvisa planea además **actualizar la RDC 34/2014**.
+
+**★ El problema medible de la región, y lo dice su propia literatura.** La hemovigilancia brasileña
+se notifica por **NOTIVISA**; una revisión del periodo **2018-2022** encuentra un **aumento gradual de
+las notificaciones**, mayoritariamente reacciones **leves y moderadas**, y señala la **persistencia de
+la SUBNOTIFICACIÓN** como el problema nacional. ⇒ **El encargo LATAM no es un modelo predictivo: es
+CAPTURA DE DATO JUNTO A LA CAMA.** Una reacción no notificada no es un problema de analítica.
+
+**El marco de IA ya estaba en esta KB y se reconfirma:** la **Resolución CFM 2.454/2026** (publicada en
+el Diário Oficial el **27 de febrero de 2026**, firmada el 11, **vigente desde el 10 de agosto de
+2026**) obliga a usar la IA **sólo como herramienta de apoyo**, con el médico **último responsable** de
+la decisión clínica, diagnóstica, terapéutica y pronóstica. Anvisa registra software como dispositivo
+(**RDC 657/2022**) cuando interviene en la decisión clínica y afirma que **el uso de IA no cambia la
+clasificación: lo que cuenta es el uso previsto**. El **PL 2.338/2023** pasó el Senado en diciembre de
+2024 y sigue en la Cámara.
+
+**La palanca de valor regional la da la OMS, con cifra.** Del *Global status report on blood safety
+and availability 2025* (publicado el **12 de junio de 2026**, datos de **2023**, **168 países**,
+**97 % de la población mundial**): los componentes se preparan a partir del **98 % de las donaciones en
+los países de renta alta frente al 52 % en los de renta baja**; los de renta alta son el **15 % de la
+población y recogen el 36 % de las donaciones**, con hasta **7 veces** más donaciones; las
+recolecciones crecieron **casi 19 % entre 2013 y 2023**; el **85 %** de las donaciones son voluntarias;
+y **cerca de un tercio de los países carece de legislación específica** sobre calidad de los productos
+sanguíneos, con **menos de dos tercios** inspeccionando con regularidad. La OMS publicó además un
+**marco de acción sobre productos sanguíneos 2026-2030** el 3 de junio de 2026.
+⇒ **La optimización del RENDIMIENTO EN COMPONENTES es la palanca de la región, y NO necesita el
+identificador de pago.** Es la oportunidad más limpia del plano entero: valor alto, puerta cero.
+
+⚠️ **HUECOS LATAM DECLARADOS, por honestidad y no por silencio:**
+- **Hemovida / DATASUS NO LOCALIZADO** en este pase, pese a buscarlo expresamente.
+- **No se localizó instrumento de servicio de sangre para México, Colombia, Chile, Perú ni Argentina.**
+  En este plano **LATAM es Brasil**, y decirlo es información.
+- **NINGÚN repo de origen LATAM en el plano** y **ningún regulador latinoamericano publica código ni
+  esquema** — misma asimetría que registró el pase 20 de financial.
+- Texto primario de la Portaria de 30-sep-2026 **NO LEÍDO** (ver nota de instrumento).
+
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -3023,3 +3223,131 @@ subcadena tiene por tanto **dos signos**: falsos positivos (cubierto→virgen) y
 **Y de este plano queda pendiente, con acción concreta:** pedir el fichero de licencia a
 `hansdeferrante/Eurotransplant_ETKidney_simulator`. Es el artefacto mejor validado del plano y **el
 único bloqueo es administrativo**.
+
+## Pase 2026-12-04 (c20) — el plano de la sangre: el primer plano de la flota en tres pases que SÍ tiene cifra propia, con 2,66x de dispersión
+
+### Tamaño de mercado — y aquí sí hay dimensionamiento específico, al contrario que en enterprise 36 y financial 20
+
+Los dos pases anteriores de la flota tuvieron que **declarar la ausencia de cifra**. Este plano la
+tiene, y el dato es la dispersión:
+
+| Firma | Alcance declarado | 2026 | Proyección |
+|---|---|---|---|
+| Research and Markets | *Blood bank management software* | **890,68 M USD** | 1.500 M USD en 2032, ~9 % CAGR |
+| Mordor Intelligence | *Blood management software* (**alcance más amplio**) | **~1.340 M USD** | 2.050 M USD en 2031; donación es el mayor segmento, **36,12 % de los ingresos de 2025** |
+| Market Reports World | *Blood bank management software* | **~504 M USD** | ~970 M USD en 2035 |
+| Business Research Insights | *Blood bank management software* | **~510 M USD** | ~970 M USD en 2035 |
+| Verified Market Research | *Blood bank management software* | 1.200 M USD **(2025)** | 2.400 M USD en 2033 ⚠️ su tasa de crecimiento es internamente inconsistente |
+
+⇒ **Rango del mismo año 2026: 504 M – 1.340 M USD, diferencial 2,66x**, y la causa es el alcance
+(*blood bank* frente a *blood management*), no el método. **Sexta confirmación de la regla de
+retail 8/10/23: RANGO CON EL ALCANCE NOMBRADO, nunca un punto.**
+⚠️ **Trend X Insights (9,42 MM USD en 2034) es un OUTLIER de alcance distinto: NO CITAR.**
+⚠️ No se localizó cuota de mercado por proveedor: las búsquedas **no devolvieron nada** sobre
+Haemonetics ni Mediware, así que **no hay afirmación competitiva sostenible en este pase.**
+
+**Si el cliente pide dimensión, se mide SU universo**, no el informe: centros de sangre en ámbito ×
+unidades etiquetadas/año × regímenes de código aplicables (ISBT 128 frescos / GS1 derivados) ×
+ejercicios con obligación abierta.
+
+### El contexto global, con cifra oficial de la OMS
+
+*Global status report on blood safety and availability 2025*, publicado el **12 de junio de 2026**,
+datos de **2023**, **168 países**, **97 % de la población mundial**: recolecciones **+casi 19 % entre
+2013 y 2023** (sobre datos de 132 países); **85 %** de donaciones voluntarias; renta alta = **15 % de
+la población y 36 % de las donaciones**, hasta **7x** más donaciones; componentes preparados del
+**98 %** de las donaciones en renta alta frente al **52 %** en renta baja; **cerca de un tercio de los
+países sin legislación específica** de calidad de productos sanguíneos y **menos de dos tercios**
+inspeccionando con regularidad. Marco de acción de la OMS sobre productos sanguíneos **2026-2030**
+publicado el 3 de junio de 2026.
+⚠️ Una fuente secundaria da «83,5 millones de donaciones en 2023» que **parece una errata por 2013**:
+no usarla.
+
+### Players del plano — y por cuarta vez el mejor licenciante NO es el regulador, pero aquí es PEOR
+
+| Actor | Papel en el plano | Postura de código |
+|---|---|---|
+| **ICCBBA** | Fija y mantiene ISBT 128, el identificador que todas las partes deben leer | **Vende la especificación**: copyright + **secreto comercial**, cuota de registro y **cuota anual también a los fabricantes de software**, tablas tras contraseña. **No publica código** (`iccbba/isbt128` → 404) |
+| **FDA (CBER)** | Clasifica el software mismo como dispositivo: BECS Clase II, código **MMH** | Publica la **lista de despejados**, no implementación |
+| **Comisión Europea** | Corre la **EU SoHO Platform** (Reglamento de Ejecución 2025/1467) | Construye y **no publica implementación de referencia** |
+| **National Blood Authority (Australia)** | Fija la especificación nacional de código de barras y corre **BloodNet** | **Publica la especificación de interfaz LIS** ⇒ el canal más abierto de las cuatro regiones |
+| **NIC (India)** | **BBMIS gratuito** + eRaktKosh | No abierto, pero **gratis y bendecido**: ocupa el nivel de entrada |
+| **Dept. of Veterans Affairs (EE. UU.)** | **VBECS**, el único BECS maduro con fuente obtenible | **FOIA** — y recibirlo convierte al receptor en **fabricante registrado**; modificarlo lo vuelve **adulterado** |
+
+**La asimetría, por tercera industria consecutiva y en su forma más extrema:** en enterprise 36 la
+autoridad **fiscal** (HMRC) publicaba **diez repos Apache-2.0** que te permitían competir. Aquí el
+organismo que fija el estándar **lo vende**, el regulador **lista** en vez de publicar, y el único
+código maduro **contamina a quien lo recibe**. **Las autoridades fiscales publican implementación de
+referencia; las de sangre venden la especificación.**
+
+### ⚠️ Nota de instrumento — y CORRIGE una creencia que la flota arrastra desde cuatro pases
+
+El listón de calidad exige **verificar cada URL con `curl -sI`**. En esta sesión **eso no es posible
+para hosts que no sean GitHub**, y conviene decirlo con precisión porque la flota lo tenía mal
+atribuido:
+
+- `curl` a `www.who.int` devuelve **`connect_rejected, HTTP 403`** del proxy de egreso (exit 56),
+  **no un 404 del servidor**.
+- `WebFetch` a `eur-lex.europa.eu` **y** a `www.blood.gov.au` devuelve **`ENOTFOUND`**.
+
+⇒ **Los pases enterprise 35, enterprise 36, retail 23 y financial 20 registraron «eur-lex.europa.eu NO
+RESUELVE DESDE ESTA RED», lo que sugiere un fallo propio de ese host. MEDIDO AQUÍ: NO ES ESPECÍFICO DE
+EUR-LEX — es la lista de permitidos de egreso completa, que sólo admite la capa de búsqueda y GitHub.**
+El remedio no es otra consulta: es **habilitar los hosts en la configuración de red de la sesión**, que
+es una acción del usuario. **Decimotercer pase consecutivo de la flota sin texto regulatorio primario,
+y ahora con la causa diagnosticada en vez de atribuida.**
+
+**Lo que sí se verificó, y cómo:** las **21 URLs de github.com** de este pase se resolvieron con
+`git ls-remote` (el proxy de git sí sirve GitHub aunque la API de 403 — rescate de financial 20, que
+funciona por segunda vez), y las licencias se midieron **por bytes en clones locales**, no por
+etiqueta. Las fuentes no-GitHub se citan **como procedentes de la capa de búsqueda y marcadas como no
+resueltas independientemente**, nunca presentadas como enlaces verificados.
+
+### ★ Defecto del PROPIO REGISTRO DE HUECOS: se autoenvenena, y hay que corregirlo
+
+Al recensar los planes vírgenes que dejó c19 aparecieron cuentas de **1 y 2 donde c19 había escrito
+0**: `maternal` 2, `neonatal` 2, `sepsis` 2, `hospice` 2, `palliative` 1, `nutrition` 1,
+`ophthalmolog` 1, `rare disease` 1, `tumor registry` 1. **Se muestrearon los aciertos y TODOS son la
+propia fila del registro de huecos** (`intel/market.md:3211-3214`).
+
+⇒ **ESCRIBIR «`maternal` 0» CREA UN ACIERTO PARA `maternal`. EL REGISTRO QUE EXISTE PARA EVITAR
+TRABAJO REPETIDO PUEDE HACER QUE SE SALTE UN PLANO VIRGEN**, si el pase siguiente trata «>0» como
+«cubierto». **Es el argumento más fuerte hasta ahora a favor de la regla de la flota de MUESTREAR LOS
+ACIERTOS Y NO CONTARLOS**, y añade una obligación concreta: **excluid la sección del registro de huecos
+del censo**, p. ej. censando sólo hasta la línea del encabezado `### 📋 Gap register`.
+
+### 📋 Gap register — censos YA HECHOS para el próximo pase de healthcare (NO los repitáis)
+
+**LEED PRIMERO el defecto de autoenvenenamiento de arriba: las cuentas de 1-2 en esta lista son ESTAS
+MISMAS FILAS. Siguen VÍRGENES.**
+
+**VÍRGENES CONFIRMADOS (0 real descontando las filas del registro):**
+- **★ NOMINADO: maternal / neonatal / cribado neonatal** — `maternal`, `neonatal`,
+  `newborn screening`. Es el candidato más fuerte por la forma que esta KB explota: **un panel de
+  cribado obligatorio por ley, con lista cerrada de condiciones, plazo de horas y un artefacto que
+  varias partes deben leer** (la tarjeta de sangre seca). **Y permite probar la ley de c20 en su caso
+  limpio: el panel de cribado es de LECTURA LIBRE (lo publican los ministerios), así que si la ley de
+  este pase es correcta, DEBE haber oferta abierta donde en sangre no la había.** Ese es el
+  experimento, y es el motivo de la nominación.
+- **paliativos / hospice / final de vida** — `palliative`, `hospice`, `long-term care`.
+- **sepsis**, **enfermedad rara** (`rare disease`), **control de infección** (`infection control`),
+  **registro de tumores** (`tumor registry`), **nutrición**, **rehabilitación** (`rehabilitat`),
+  **oftalmología** (`ophthalmolog`).
+- **odontología** — `dental` sigue siendo **1 real** y la colisión española de c19 se reproduce
+  exactamente: **`occidental` 6, `incidental` 2, `accidental` 1**. Virgen.
+
+**YA CUBIERTOS — NO SON PLANOS NUEVOS:** **sangre / transfusión / hemovigilancia (ESTE PASE:
+`transfusi` 7, `ISBT`, `SoHO`, `hemovigil`)**, órgano y trasplante (c19), prehospitalario (c18),
+registro civil y certificación de muerte (c17), cadena de suministro (c16), plantilla (c15), salud
+conductual (c14), población (c13), diagnóstico (c12), medicamento (c11), dispositivo (c10),
+`antimicrob` 10, `LIMS` 18, `oncolog` 8, `immuniz` 3, `cold chain` 3.
+
+**Acciones concretas que quedan abiertas de este pase:**
+1. **Pedir el fichero de licencia a `hansdeferrante/Eurotransplant_ETKidney_simulator`** — sigue
+   pendiente de c19, es el artefacto mejor validado de ese plano y **el único bloqueo es
+   administrativo**.
+2. **Localizar Hemovida / DATASUS** (Brasil): buscado y no encontrado en este pase.
+3. **Leer el texto primario** del Reglamento (UE) 2024/1938, del de Ejecución 2025/1467 y de la
+   Portaria brasileña de 30-sep-2026 **en cuanto la red de la sesión lo permita**.
+4. **Vigilar el falsador de c20:** un codificador/analizador ISBT 128 permisivo, mantenido, >25★ y de
+   quien no sea licenciatario de ICCBBA. Si aparece, la ley de este pase cae.

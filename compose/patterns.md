@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -2151,3 +2151,123 @@ grep -nE '(^|[^a-zA-Z])MIT([^a-zA-Z]|$)' README.md
 - **Si el README y los bytes se contradicen, manda el fichero** (`py-gfe` dice LGPL y es GPL-3).
 - **Prueba por bytes del linaje:** ficheros de licencia byte a byte idénticos entre dos repos
   (`KidneyExchange`/`OpenKPD`, GPL-2 18.376 B `07cb855f792a`) **confirman la relación de fork**.
+
+## Pase 2026-12-04 (c20) — recetas del plano de la sangre (P58-P61)
+
+Serie anclada con `grep -rnoE '(^|[^A-Za-z0-9])P[0-9]+'` sobre todo el repo: **máximo real P57**
+(el único `P58` que aparecía era una referencia cruzada a **automotive**, no un id de healthcare).
+⇒ este pase usa **P58-P61**.
+
+### P58 — El envoltorio de interfaz entre dos BECS ya despejados (la ÚNICA superficie permisiva de Norteamérica)
+
+**Por qué existe, y es un hecho regulatorio, no una opinión:** la FDA despeja interfaces *entre*
+sistemas despejados como categoría propia. El 510(k) **BK241061** (`bexWISE API`) se describe
+literalmente como algo que **«facilitates communication between 510(k) cleared Blood Establishment
+Computer Systems (BECS)»**. ⇒ **existe un hueco legal para construir el cable sin construir el
+dispositivo.**
+
+**Cómo se cablea:**
+1. **No toques el acto regulado.** Nada de compatibilidad, liberación de unidades ni liberación
+   serológica: eso es el BECS Clase II (código de producto **MMH**).
+2. **Capa clínica:** `hapifhir/hapi-fhir` (Apache-2.0, `c71d239df917`) para la petición y la
+   administración junto a la cama.
+3. **Capa de transporte/traducción:** tu conector, con la **frontera de dispositivo declarada en el
+   propio README y en el código** (un módulo `boundary/` que no contiene ni una regla clínica).
+4. **Capa de evidencia:** registro inmutable de cada mensaje traducido, porque es lo que se mira en
+   una pre-submission.
+
+**El entregable NO es el build, es el expediente**: el paquete de pre-submission que argumenta por qué
+el conector no es un BECS, con `bexWISE` (BK241061) y el módulo de administración **BK241081** como
+predicados de referencia. Eso es un encargo de semanas y cierra; el build solo, no.
+
+**Aviso de alcance que hay que decir al cliente:** este patrón vale en EE. UU. **y la cuenta de
+despejados no cuadra entre fuentes** — el aviso de propuesta de regla habla de **220 BECS y accesorios
+despejados entre 1996 y diciembre de 2015** y un resumen ejecutivo de la FDA da **204 desde 1996**.
+**Citad el rango con la fuente, no promediéis.** Primer 510(k) de BECS: **26 de agosto de 1996**.
+
+### P59 — Banco de sangre regional fuera de EE. UU. sobre RedLink, con el identificador propio ASUMIDO
+
+**La decisión de diseño que define la receta: NO afirmes ISBT 128.** El estándar es de pago y con
+secreto comercial; afirmar conformidad sin ser licenciatario es exactamente el defecto de
+`ag0738164-creator/life-saver-` (badge sin algoritmo).
+
+**Cómo se cablea:**
+1. **Columna:** `phanindra267/Hemovigilance` (**RedLink**, MIT, 1.078 B, 298 ficheros, 15 apps Django).
+   Trae ya lo caro: trazabilidad vena-a-vena, bloqueo `select_for_update()` contra doble reserva en
+   urgencias simultáneas, y la **compuerta de liberación del facultativo** (ninguna unidad entra en
+   inventario disponible hasta que los 5 ensayos TTI —VIH, VHB, VHC, sífilis, malaria— están
+   verificados como no reactivos).
+2. **Identificador:** se conserva su esquema (`DNR-`, `BB-`, `CMPNT-`, `REQ-`) **y se encapsula detrás
+   de una interfaz `UnitIdentifier`** de una sola implementación. Ese encapsulado es el trabajo que
+   permite cambiar a ISBT 128 el día que el cliente pague la licencia, sin tocar el dominio.
+3. **Cribado:** SENAITE u OpenELIS **sólo en implantación de país** (GPL-2.0 / MPL-2.0: no empotrables
+   en producto propietario).
+4. **Notificación al ministerio:** DHIS2 (**BSD-3-Clause**, la licencia más permisiva del substrato).
+5. **Pronóstico:** se **REIMPLEMENTAN** las ideas útiles del enjambre, no se vendorizan —
+   **9 de los 10 repos de esa capa no tienen fichero de licencia**, así que no hay derecho de
+   redistribución. Las dos ideas que merecen reimplementarse: el **horizonte triple 24h/7d/30d por
+   grupo sanguíneo** y el cruce de **demanda estacional con vida útil/caducidad**.
+
+**Dónde aplica:** India (sobre o junto a eRaktKosh), Brasil, LATAM, EMEA fuera del circuito de
+etiquetado. **Dónde NO: EE. UU.**, por P58.
+
+### P60 — Puerta de CI de licencias, cuarta generación (amplía P8/P11/P57 con tres defectos nuevos)
+
+Las tres generaciones anteriores miraban etiqueta, luego bytes, luego `NOTICE`. **Esta añade los tres
+defectos medidos en este pase y uno es un fallo del propio matcher de la flota.**
+
+```
+# 1. Matcher corregido: captura también los ficheros NOMBRADOS COMO LA LICENCIA.
+#    Sin esto, hispindia/his-bloodbank (gpl-3.0.txt) se declara "sin licencia" SIENDO GPL-3.0.
+LICENSE_RE='^((licen[cs]e|copying|unlicense|notice)[^/]*|(a?gpl|lgpl|apache|mit|bsd|mpl|epl|cc0|cc-by|isc)[-_.0-9]*(\.(txt|md|rst))?)$'
+
+# 2. Variante con cláusula AÑADIDA: la etiqueta dice MPL-2.0 y el fichero incorpora más.
+#    openmrs/openmrs-core = 18.199 B frente a 15.977 B de otra MPL-2.0: +2.222 B = "Healthcare Disclaimer".
+#    Se casa contra TEXTO AÑADIDO, nunca contra frases del corpus canónico (el error de enterprise 36:
+#    3 falsos positivos de 4 por la línea 192 canónica de Apache y la 262 de GPL).
+grep -n 'hereby incorporated into the terms' "$LIC"
+
+# 3. Licencia de una DEPENDENCIA VENDORIZADA en la raíz (defecto Nº 15).
+#    Ummar2005 trae la LICENSE y el README de PHPMailer: la etiqueta decía MIT, el fichero es LGPL-2.1.
+#    La sonda que lo caza NO es el campo `name` (es PHP): son las URLs de TERCEROS dentro de la licencia/README.
+grep -oE 'github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+' "$LIC" README* | grep -v "$THIS_REPO"
+
+# 4. Predicción de bytes de MIT como detector de manipulación (6/6 en este pase, residuo 0).
+expected = 1057 + len(copyright_holder)
+```
+
+**Y la comprobación de conformidad declarada, que es nueva y no es de licencia pero va en la misma
+puerta:** si el repo nombra un estándar **de pago** (ISBT 128, y por extensión cualquiera con cuota),
+**exige la presencia del ALGORITMO, no del nombre** — para ISBT 128: dígito de control ISO 7064
+MOD 37-2, tablas de estructura de datos, DataMatrix. Nombre sin algoritmo ⇒ **la fila se marca
+«conformidad no sustentada»** y no entra en la KB como activo.
+
+### P61 — El puente de notificación cruzada SoHO ↔ órganos (el único punto donde c19 y c20 se tocan POR LEY)
+
+**El hecho, y es contraintuitivo:** el Reglamento SoHO **(UE) 2024/1938 EXCLUYE los órganos** de su
+ámbito (art. 2, remitiendo a los puntos (h) y (q) del art. 3 de la **Directiva 2010/53/UE**;
+considerando 26: por la **isquemia**). **Pero la frontera no es un muro:** las autoridades competentes
+SoHO deben **enlazar su notificación de SAR/SAE con el sistema del artículo 11 de esa Directiva cuando
+un donante de SoHO haya donado TAMBIÉN órganos.**
+
+⇒ **Un sistema de este plano tiene que tratar un caso que su propio reglamento excluye.** Es el único
+puente legal entre el plano del órgano (c19) y el de la sangre (c20), y **no lo cubre ningún producto
+de los medidos en los dos pases.**
+
+**Cómo se cablea:**
+1. Un **evento de donante** con dos adscripciones posibles (SoHO / órgano) y la regla de que la
+   coincidencia de donante **dispara notificación en los DOS regímenes**.
+2. Interfaz explícita y **auditada** hacia el circuito del art. 11, con su propio registro: es un punto
+   donde se cruzan dos autoridades y dos bases legales, así que la traza es el producto.
+3. El código de trazabilidad del lado SoHO debe ser **«unique within the Union and machine-readable
+   where feasible»** — obligación que el Reglamento impone **SIN NOMBRAR ISBT 128**. Ahí está la cuña
+   comercial del plano: **la UE crea el deber y el único estándar maduro que lo satisface es de pago.**
+4. Plazo real: el Reglamento **se aplica desde el 7 de agosto de 2027**, con **sanciones desde el
+   7 de agosto de 2028** y un plazo de cumplimiento de **8 de noviembre de 2027** para ciertas
+   entidades en el texto consolidado.
+
+⚠️ **AVISO DE FUENTE, OBLIGATORIO ANTES DE COTIZAR:** ni el Reglamento 2024/1938 ni el de Ejecución
+2025/1467 se pudieron leer en forma primaria en este pase (ver la nota de instrumento en
+`intel/market.md`). Las citas vienen de la capa de búsqueda. **Verificad el articulado en el Diario
+Oficial antes de fijar alcance contractual.** La afirmación de **retención de 30 años** que circula
+viene de **una página de proveedor** y **NO está verificada: no la uséis.**
