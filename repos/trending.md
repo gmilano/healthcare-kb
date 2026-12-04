@@ -8,6 +8,35 @@ updated: 2026-12-04
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-04 (c21) — DOS LIS se pushearon HOY y son el MISMO código con licencias incompatibles
+
+**El contraste de la semana, medido con licencia por bytes y no con `pushed_at`:**
+
+| Repo | Licencia (medida) | ★ | Push |
+|---|---|---|---|
+| [senaite/senaite.core](https://github.com/senaite/senaite.core) | GPL-2.0 canónico (18.092 B) | 415 | 2026-12-04 |
+| [dhis2/dhis2-core](https://github.com/dhis2/dhis2-core) | **BSD-3-Clause** (1.517 B, © Univ. of Oslo) | 362 | 2026-12-04 |
+| [DIGI-UW/OpenELIS-Global-2](https://github.com/DIGI-UW/OpenELIS-Global-2) | **MPL-2.0** (16.727 B) | 302 | 2026-12-04 |
+| [crs4/hl7apy](https://github.com/crs4/hl7apy) | **MIT** (1.054 B) | 284 | 2026-11-16 |
+| [LabKey/platform](https://github.com/LabKey/platform) | **Apache-2.0** | 13 | 2026-12-04 |
+| [Bahmni/OpenElis](https://github.com/Bahmni/OpenElis) | **AGPL-3.0** (853 B) + NOTICE 418 B | 33 | 2026-10-07 |
+| [openelisglobal/openelisglobal-core](https://github.com/openelisglobal/openelisglobal-core) | MPL-2.0 | 50 | **2021-03-15 (PARADO)** |
+
+**★★★ EL HALLAZGO: `DIGI-UW/OpenELIS-Global-2` (MPL-2.0, 302★) y `Bahmni/OpenElis` (AGPL-3.0, 33★)
+SON EL MISMO LINAJE DE CÓDIGO.** Lo dice el `NOTICE` de Bahmni, no el README: *«This software contains
+code derived from the OpenELIS Global»*. Y su `LICENSE` añade un segundo titular, **The Minnesota
+Department of Health**. ⇒ **Para una capa de cribado entregable, el LIS es el fork MPL-2.0; el fork
+AGPL-3.0 contamina el entregable. La diferencia no se ve en la funcionalidad: está en 853 bytes.**
+
+**Y un aviso de punto de partida equivocado:** `openelisglobal/openelisglobal-core` (50★) es el núcleo
+histórico y **lleva parado desde marzo de 2021**. El desarrollo vivo está en `DIGI-UW/`.
+
+**Lo que NO existe, medido:** `newborn screening LIMS` **0** · `newborn screening HL7` **0** ·
+`LOINC newborn screening` **0** · `tandem mass spectrometry newborn` **0** ·
+`neonatal hearing screening` **0**. **No hay plataforma vertical de cribado neonatal abierta, ni
+add-on de terceros.**
+
+
 ## 2026-12-04 (c20) — el substrato se pusheó anteayer y la capa vertical lleva DOCE AÑOS parada
 
 **El contraste de la semana, medido con `git log -1` en clones reales, no con `pushed_at`:**

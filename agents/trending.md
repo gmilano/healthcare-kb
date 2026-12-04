@@ -9,6 +9,38 @@ updated: 2026-12-04
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-04 (c21) — el plano del cribado neonatal: la especificación es GRATIS, la capa del programa es CERO, y el repo más estrellado no tiene licencia
+
+**Lo nuevo de esta semana, por fecha de commit real:** la actividad de este plano está **toda en la
+capa de laboratorio y de señal, ninguna en la del programa de cribado**.
+
+- **[nf260/dbsvision](https://github.com/nf260/dbsvision)** (GPL-3.0, push **2026-11-26**) y
+  **[nf260/nbscv](https://github.com/nf260/nbscv)** (GPL-3.0, 2026-10-20): visión por computador
+  sobre la **gota de sangre seca**, con el perforador Revvity Panthera. **Es el único código de
+  calidad de spot vivo del mundo**, y lo mantiene un solo autor desde el estudio de Cardiff.
+- **[mljadama/maternal-health-risk-alert](https://github.com/mljadama/maternal-health-risk-alert)**
+  (**BSD-3-Clause**, 1.507 B, push **2026-11-20**): app DHIS2 de detección de embarazo de alto riesgo
+  en atención prenatal. **La licencia más permisiva del plano, y sobre la plataforma que los
+  ministerios ya tienen.**
+- **[CDCgov/artemis](https://github.com/CDCgov/artemis)** (push 2026-08-08): el único activo de un
+  regulador. **Apache-2.0 medida por bytes aunque la API diga `NOASSERTION`.**
+- Capa de señal, permisiva y de este año:
+  **[ppegiosk/SA-SonoNet-sPTB](https://github.com/ppegiosk/SA-SonoNet-sPTB)** (MIT, 2026-04-29) y
+  **[maternity-outcomes/ctg_exploratory](https://github.com/maternity-outcomes/ctg_exploratory)**
+  (MIT, 2026-04-22).
+
+**★ EL DATO DE LA SEMANA, Y ES UN TECHO: el repo más estrellado de todo el plano tiene 5★ y NINGÚN
+FICHERO DE LICENCIA** (`whitewolfkhan/Mago-AI`, acompañante materno-neonatal bilingüe para Bangladesh,
+push 2026-07-05). El segundo a 5★, `AnneFischer/cocoon-project`, **tampoco tiene licencia**. Lo
+adoptable del plano empieza en 12★ y está en CTG, no en cribado.
+
+**La medición que define el pase:** `newborn screening LIMS` **0** · `newborn screening HL7` **0** ·
+`LOINC newborn screening` **0** · frente a `cardiotocography` **275**. **La especificación del cribado
+(RUSP, LOINC, HL7 v2) es de lectura libre y la capa del programa está vacía; la capa de señal no tiene
+ningún artefacto obligatorio y tiene 275 repos. Lo que mueve la oferta abierta es el DATASET PÚBLICO,
+no la especificación libre** (ver `intel/trends.md`, Trend 39: corrige la ley de c20).
+
+
 ## 2026-12-04 (c20) — el plano de la sangre: 18 repos medidos, la MITAD sin derecho de redistribución, y CERO implementan el estándar que todos deben leer
 
 **Lo nuevo de esta semana, por fecha de commit real** (no `pushed_at`): la capa de IA de este plano se

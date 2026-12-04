@@ -533,6 +533,37 @@ en Washington University, que su promotor declara **no regulado por la FDA**.
 
 ⚠️ **CANADÁ NO COLOCADO:** se preguntó y no se localizó instrumento de este plano. Hueco declarado.
 
+
+#### Cribado neonatal (c21, 2026-12-04) — la variabilidad entre estados ES el negocio
+
+- **El panel federal es una RECOMENDACIÓN, no un mandato: cada estado decide qué cribar.** Esa
+  variabilidad es el problema de producto del plano en esta región: **la lista de condiciones tiene
+  que ser configuración, nunca código.**
+- ⚠️ **Las fuentes DISCREPAN sobre el tamaño del panel RUSP: una dice 51 condiciones; otras dan
+  40 condiciones core + 26 secundarias.** Probablemente es cómo se cuentan core/secundarias.
+  **VERIFICAR EN LA PÁGINA OFICIAL DE HRSA ANTES DE CITAR UNA CIFRA.**
+- **Últimas incorporaciones:** distrofia muscular de Duchenne y leucodistrofia metacromática,
+  anunciadas el **16-dic-2025** y publicadas en el Federal Register el **22-dic-2025**. Antes:
+  Pompe, X-ALD, MPS I, MPS II, GAMT y Krabbe infantil.
+- **Cribado genómico, en piloto y no en programa:** **BEACONS**, financiado con **14,4 M USD del NIH**,
+  secuenciando hasta **30.000 recién nacidos en 10 estados**; además GUARDIAN, Early Check, BeginNGS y
+  Sunshine Genetics (Florida). **Son estudios, no programas: el comprador es un consorcio de
+  investigación, con horizonte de subvención.**
+- Actividad estatal con fecha: el consejo de **Washington** se comprometió a revisar **3 condiciones
+  core** aún fuera de su panel **antes de noviembre de 2026**; **Oregón** prevé implantar el cribado de
+  **GAMT en 2026** e incorporarse al estudio BRIDGES-NBS. Y en el Congreso, **H.R. 7118** aclararía la
+  cobertura Medicaid de la secuenciación diagnóstica en menores.
+
+**La oportunidad concreta, y tiene activo de partida:** el único software de regulador del plano es
+**[CDCgov/artemis](https://github.com/CDCgov/artemis), Apache-2.0 medida por bytes** — un conciliador
+FHIR entre el programa de cribado de Utah y el registro civil, cuyo README declara que los datos
+llegan *«missing or inaccurate»*. **Forkeable y entregable** (receta P62). **Y la API de GitHub lo
+etiqueta `NOASSERTION`, así que la competencia no lo encuentra.**
+
+**HUECOS DECLARADOS DE MI COBERTURA EN NA:** no se localizó ninguna evaluación de **FDA sobre IA
+aplicada a cribado neonatal**; las búsquedas de «AI adoption / regulación de IA / proveedores» en esta
+región **no devolvieron nada específico del plano** — es ausencia de cobertura, no ausencia probada.
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -940,6 +971,42 @@ sanciones. Lo vendible: (a) el **puente SoHO↔órganos** (P61), que nadie cubre
 *licenciar ISBT 128 vs. código propio conforme al deber de unicidad*, que es una decisión de coste
 documentable; (c) integración contra la EU SoHO Platform sin SDK público.
 
+
+#### Cribado neonatal (c21, 2026-12-04) — la región que tiene el programa genómico más grande del mundo Y la oferta abierta del plano
+
+- **Generation Study (Genomics England), el activo regulatorio-científico más grande del plano:**
+  secuenciación de genoma completo de **100.000 recién nacidos** en el NHS. Reclutamiento **hasta
+  final de diciembre de 2026** y devolución de resultados **hasta final de marzo de 2027**; protocolo
+  **v10.0 de 18-sep-2026**. A **31-ago** se habían devuelto resultados de **más de 64.000** recién
+  nacidos, **225 positivos**; en marzo de 2026 eran 52.000 reclutados y 36.000 resultados con 128
+  posibles condiciones. Rendimiento citado: **~1 de cada 200 bebés** con un hallazgo accionable.
+  ⚠️ **Son cifras intermedias y NO hay artículo de resultados revisado por pares: no presentarlas como
+  resultado final del estudio.**
+- **Marco de IA, con la fecha movida:** el **Reglamento de IA** es de aplicación general desde el
+  **2-ago-2026**, pero **tras el acuerdo del «omnibus» de simplificación las obligaciones de alto
+  riesgo del Anexo III pasan al 2-dic-2027** (y a ago-2028 las de sistemas embebidos en productos
+  regulados). ⇒ **un clasificador de cribado tiene MÁS margen del que el calendario original sugería,
+  y eso cambia la secuencia de inversión.**
+- **European Health Data Space, Reg. (UE) 2025/327**, en vigor desde marzo de 2025: abre una vía
+  gobernada de acceso a datos sanitarios **pseudonimizados** para entrenar y validar IA. **Es la pieza
+  que compensa la falta de dataset público del plano** (ver Trend 39) — y por tanto **la palanca
+  regional más importante de este plano en EMEA.**
+- Además: **plan de trabajo NDSG 2026-2028 de la EMA** sobre datos e IA; marco de la **MHRA** para IA y
+  dispositivos; y la **ley italiana 132/2025**, que exige responsabilidad clínica humana y
+  comunicación al paciente cuando se usa IA. ⚠️ El estado de los nodos de la **Genomic Data
+  Infrastructure** es **CONTRADICTORIO** entre fuentes (15 nodos vivos vs «en camino para finales de
+  2026»): **no citar sin verificar.**
+- **Suministro: EMEA es la región que escribe el código de este plano.** Los tres repos `nf260/*` de
+  calidad de gota de sangre seca (GPL-3.0, activos en oct-nov 2026, del estudio de Cardiff),
+  **[crs4/hl7apy](https://github.com/crs4/hl7apy)** (MIT, 284★, el parser HL7 v2 del plano) y
+  **[mljadama/maternal-health-risk-alert](https://github.com/mljadama/maternal-health-risk-alert)**
+  (BSD-3-Clause). Fuera de la UE, el dataset CTU-UHB que sostiene los 275 repos de CTG es checo.
+- Cobertura citada por la OMS en la región: **Egipto** criba hipoacusia e hipotiroidismo congénito.
+
+**HUECOS DECLARADOS DE MI COBERTURA EN EMEA:** ⚠️ **NO SE PUDO LEER NINGÚN TEXTO REGULATORIO PRIMARIO**
+(ver la nota de instrumento del pase c21). No se localizó un **programa de cribado neonatal de ámbito
+UE** — el cribado es competencia nacional, y **no se midieron los paneles nacionales uno a uno**.
+
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -1331,6 +1398,36 @@ norma** — el mismo límite que registraron los pases 18, 19 y 20 de la flota.
 **Oportunidad APAC:** Australia es un encargo de **MIGRACIÓN CON FECHA** (LIS + lectores + modelo de
 datos de doble simbología, con el 31-mar-2029 como ancla y el cliente obligado a pagarlo). India es un
 encargo de **CALIDAD DEL DATO Y COBERTURA** encima de un sistema estatal gratuito, no de reemplazo.
+
+
+#### Cribado neonatal (c21, 2026-12-04) — los programas son maduros y la restricción es DÓNDE PUEDE VIVIR EL DATO
+
+- **Japón: el programa más veterano del plano.** Cribado neonatal de masas **desde 1977**, con una tasa
+  de aceptación reportada **del 100%**. ⇒ **no hay nada que vender en «implantar el cribado»: lo que se
+  vende es modernizar lo que lleva 49 años funcionando.**
+- **China: el régimen más vinculante de la región, y es el que DISEÑA LA ARQUITECTURA.** Reglas sobre IA
+  generativa y gobernanza del dato sanitario, **con límites estrictos a la transferencia transfronteriza
+  de datos genéticos, clínicos y biométricos.** ⇒ **para cribado genómico neonatal esto no es un
+  detalle de cumplimiento: obliga a inferencia y almacenamiento EN PAÍS, y descarta de entrada
+  cualquier diseño que mande la muestra o el genoma fuera.** Es también, según informes comerciales, el
+  mercado dominante de cribado neonatal de la región (**fuente de proveedor: evidencia débil**).
+- **India:** guía de IA sanitaria del **ICMR**, y ⚠️ **las fuentes DISCREPAN** sobre su severidad (un
+  marco pro-innovación basado en riesgo vs una renuncia explícita a regular mientras madura el
+  ecosistema). **No citar un grado de exigencia concreto.**
+- **Sandboxes regulatorios** abriéndose a dispositivos con IA en **Japón, India, Singapur y Corea**:
+  es la vía de entrada de un clasificador de cribado en la región.
+- **Nueva Zelanda:** **Newborn Genomics Programme** (NCT06081075, Liggins Institute) — el análogo
+  regional del Generation Study, a escala de estudio.
+- **Sri Lanka:** cobertura reportada de **~80%** de los recién nacidos a través del programa nacional
+  de salud materno-infantil (cita de la OMS vía prensa secundaria).
+- **Suministro: APAC tiene la cabeza de tracción del plano y NO ES REDISTRIBUIBLE.**
+  `whitewolfkhan/Mago-AI` (acompañante materno-neonatal bilingüe para Bangladesh) es el **repo más
+  estrellado de todo el plano con 5★** y **no tiene ningún fichero de licencia**.
+
+**HUECOS DECLARADOS DE MI COBERTURA EN APAC:** **no se encontró ninguna fuente que describa uso de IA
+dentro de programas de cribado neonatal en China o India** — buscado explícitamente. No se localizaron
+los paneles de condiciones de Japón, Corea ni Singapur, ni normativa de plazos equivalente a la
+colombiana.
 
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
@@ -1799,6 +1896,43 @@ identificador de pago.** Es la oportunidad más limpia del plano entero: valor a
 - **NINGÚN repo de origen LATAM en el plano** y **ningún regulador latinoamericano publica código ni
   esquema** — misma asimetría que registró el pase 20 de financial.
 - Texto primario de la Portaria de 30-sep-2026 **NO LEÍDO** (ver nota de instrumento).
+
+
+#### Cribado neonatal (c21, 2026-12-04) — ★ LA REGIÓN QUE TIENE LA NORMA MÁS ACCIONABLE DEL PLANO, Y ES DE ESTE AÑO
+
+**Rompe el patrón de varios pases de la flota en que LATAM iba por detrás: aquí LATAM tiene el
+artefacto regulatorio más explotable de las cuatro regiones.**
+
+- **★ COLOMBIA — Resolución 117 de 2026 del Ministerio de Salud (27-ene-2026).** Amplía el Programa de
+  Tamizaje Neonatal e incorpora **6 patologías nuevas** al tamizaje básico (entre ellas
+  **fenilcetonuria, galactosemia y fibrosis quística**), y fija **plazos en horas**: toma de muestra
+  **entre 48 y 72 h**, **techo de 120 h**, y **confirmación diagnóstica dentro de las 24 h** siguientes
+  a un positivo. ⇒ **Panel obligatorio + lista cerrada + plazo en horas + varias partes que leen el
+  mismo artefacto: es la forma exacta que esta KB explota, y en su versión más exigente.** Es el caso
+  de prueba de la receta **P65**.
+- **BRASIL — el precedente legislativo de la región.** Extendió a todo el territorio el cribado de
+  varias afecciones potencialmente mortales (citado por la OMS), y se le atribuye ser **el primer país
+  de LATAM con legislación de cribado obligatorio por MS/MS**. ⚠️ **Los resultados no dieron detalle de
+  la norma brasileña de 2026: VERIFICAR EN EL DIÁRIO OFICIAL antes de cotizar.**
+- **ARGENTINA — la referencia de cobertura.** La OMS la cita por haber alcanzado **cobertura casi
+  universal** de cribado neonatal.
+- **MÉXICO — hay iniciativas, NO hay ley nueva.** En **febrero de 2026** se presentaron en la Cámara de
+  Diputados proyectos para reformar la **Ley General de Salud** y el **artículo 4º constitucional** en
+  materia de tamizaje neonatal ampliado universal; **hay una iniciativa equivalente de 2025**, lo que
+  indica que el tema se ha reintroducido. **SON INICIATIVAS: NO ESTÁN APROBADAS, Y PRESENTARLAS COMO
+  OBLIGACIÓN VIGENTE SERÍA FALSO.** La base vigente sigue siendo la **NOM-034-SSA2-2013**, con el tamiz
+  cardíaco incorporado en 2021.
+- **Suministro: el plano tiene UN único repo de origen LATAM y está parado.**
+  [marcelosbr/newbornscreeningbrazil](https://github.com/marcelosbr/newbornscreeningbrazil) (GPL-3.0
+  canónico, 39 KB, **último push 2021-05-25**). ⇒ **Ninguna administración sanitaria latinoamericana
+  publica código del plano**, al contrario que el CDC/Utah en NA. **La norma más accionable del mundo
+  convive con la oferta abierta más pobre: ese hueco es la oportunidad regional.**
+
+**HUECOS DECLARADOS DE LATAM:** **Perú, Chile, Uruguay, Paraguay y Centroamérica NO LOCALIZADOS** en
+este plano. **No se leyó el texto primario** de la Resolución 117 de 2026 ni de la norma brasileña
+(`physionet.org`, `who.int` y los portales oficiales **no resuelven desde esta red**: ver nota de
+instrumento). El consenso de **vigilancia de anomalías congénitas en ALC** apareció en las búsquedas y
+**no se leyó: lectura pendiente para el próximo pase.**
 
 ## Gaps verificados — por función, no por silencio
 
@@ -3351,3 +3485,137 @@ conductual (c14), población (c13), diagnóstico (c12), medicamento (c11), dispo
    Portaria brasileña de 30-sep-2026 **en cuanto la red de la sesión lo permita**.
 4. **Vigilar el falsador de c20:** un codificador/analizador ISBT 128 permisivo, mantenido, >25★ y de
    quien no sea licenciatario de ICCBBA. Si aparece, la ley de este pase cae.
+
+## Pase 2026-12-04 (c21) — el plano del cribado neonatal: cifra propia con 3,77x de dispersión, y la especificación libre que no generó oferta
+
+### Tamaño de mercado — hay cifra específica del plano, y la dispersión es MAYOR que la de c20
+
+A diferencia de enterprise 36 y financial 20 (donde hubo que **declarar la ausencia de cifra**), este
+plano **sí tiene dimensionamiento propio**. Pero las firmas no coinciden, y el rango es lo único
+honesto:
+
+| Firma | 2026 | Proyección | CAGR |
+|---|---|---|---|
+| Towards Healthcare | **~3,9 MM USD** | 6,87 MM USD (2035) | 6,5% |
+| Coherent Market Insights | 2.217,1 M USD | 4.603,1 M USD (2033) | 11,0% |
+| Mordor Intelligence | 1,52 MM USD | 2,32 MM USD (2031) | 8,78% |
+| Research and Markets | 1,07 MM USD | 1,99 MM USD (2032) | 10,66% |
+| Fortune Business Insights | 1,07 MM USD | 2,01 MM USD (2034) | 8,25% |
+| Grand View Research | 1.035,3 M USD | 1.797,4 M USD (2033) | — |
+| (sólo instrumentación) | 892,68 M USD | — | — |
+
+**DISPERSIÓN MEDIDA: 3,9 / 1,0353 = 3,77x — frente al 2,66x de c20 y al ~1,75x de enterprise 36.**
+El grueso se agrupa en **1,0-1,5 MM USD para 2026**; **Towards Healthcare y Coherent son los
+atípicos, probablemente por incluir cribado prenatal en el alcance.**
+
+⇒ **REGLA DE LA FLOTA, CONFIRMADA UNA VEZ MÁS Y CON EL CASO MÁS DISPERSO HASTA AHORA: RANGO CON EL
+ALCANCE NOMBRADO, NUNCA UN PUNTO.** Y una advertencia concreta: material antiguo de MarketsandMarkets
+proyectaba *~1,3 MM USD para 2026* desde un informe **de 2021** — **está fuera de fecha y no debe
+citarse como actual.**
+
+**Lo que ninguna de las siete cifras aísla: el gasto en SOFTWARE del plano.** Todas miden ensayos,
+reactivos e instrumentación. ⇒ **no presentar ninguna como «el mercado de software de cribado
+neonatal».** Si el cliente pide dimensión, se mide **su** universo: nacimientos anuales x condiciones
+del panel x coste de repetición por muestra inválida.
+
+### El contexto global, con cifra de la OMS (23-jun-2026)
+
+En su llamada a ampliar el cribado neonatal, la OMS da las magnitudes del problema: **~8 millones de
+niños nacen cada año con una anomalía congénita**; las anomalías congénitas suponen **casi el 8% de
+todas las muertes de menores de 5 años**; y **~90% de los nacidos con anomalías graves viven en países
+de ingreso bajo y medio**, con acceso limitado a cribado, diagnóstico y tratamiento. Recomendación
+operativa: **empezar por una condición prioritaria según carga de enfermedad y ampliar
+progresivamente** — por eso el panel es **configuración**, no código (receta P65).
+
+### Players del plano — y por quinta vez el mejor licenciante NO es un proveedor
+
+| Actor | Qué publica | Licencia | Lectura |
+|---|---|---|---|
+| **CDC / Programa de Cribado de Utah** | [CDCgov/artemis](https://github.com/CDCgov/artemis): conciliador FHIR cribado ↔ registro civil | **Apache-2.0 (10.416 B, por bytes)** | **El mejor licenciante del plano, y es un regulador.** Titular del copyright: **Georgia Institute of Technology** |
+| **Estudio de Cardiff (`nf260`)** | 3 repos de calidad de gota de sangre seca | GPL-3.0 canónico | El único código de calidad de spot vivo del mundo. **No empotrable** |
+| **CRS4** | [crs4/hl7apy](https://github.com/crs4/hl7apy) | **MIT** | La pieza permisiva de mensajería del plano, 284★ |
+| **University of Oslo / DHIS2** | [dhis2/dhis2-core](https://github.com/dhis2/dhis2-core) | **BSD-3-Clause (1.517 B)** | La plataforma más permisiva, y la que los ministerios ya tienen |
+| **Genomics England** | Generation Study (protocolo, no software) | — | 100.000 genomas; **no publica el sistema** |
+| **HRSA** | El panel RUSP (documento) | Lectura libre | **No publica código: `hrsa/rusp` → 404** |
+| **ICCBBA** (contraste c20) | ISBT 128 | **De pago** | Comparador: allí la especificación se alquila; aquí es gratis **y da igual** |
+
+**Quinta reproducción en la flota del patrón «el mejor licenciante no es un proveedor»** (c16
+organismo de normalización, c17 contratista del Estado, c18 y c19 no publican software, c20 peor aún,
+**c21 un regulador con Apache-2.0**).
+
+### ⚠️ Nota de instrumento — CONFIRMA el diagnóstico de c20 y CORRIGE un hábito de la flota
+
+**(a) La red: `physionet.org` devuelve `ENOTFOUND`, igual que `eur-lex.europa.eu` y `who.int` en c20.**
+⇒ **Confirmación independiente de que la causa NO es específica de un host: es la lista de permitidos
+de egreso, que sólo admite la capa de búsqueda y GitHub.** **Decimocuarto pase consecutivo de la flota
+sin texto regulatorio primario.** El remedio es habilitar los hosts en la configuración de red de la
+sesión — acción del usuario, no otra consulta.
+
+**(b) ★ `raw.githubusercontent.com` SÍ FUNCIONA, y sustituye al clonado para medir licencias.** c20
+midió «por bytes en clones locales»; medido aquí, `raw.githubusercontent.com/<slug>/HEAD/<fichero>`
+responde 200. **Mismo rigor, coste muy inferior.** Las 21 URLs de github de este pase se re-resolvieron
+con `git ls-remote` y **las licencias se midieron por bytes con `raw`.**
+
+**(c) ★ FALLO DE MI PROPIO INSTRUMENTO, dicho porque cambia el método de la flota.** Marqué como
+hallazgo un «Apache-2.0 de 11.357 B con md5 distinto del canónico `c71d239df917` registrado 13 veces
+por enterprise 36». **Era FALSO.** `cmp` demuestra que el LICENSE de
+`anantgupta129/CTU-CHB-...` y el de `hmrc/pillar2` son **BYTE-IDÉNTICOS** (11.357 B, md5
+`86d3f3a95c32`). ⇒ **enterprise 36 registró un prefijo de hash SIN NOMBRAR LA FUNCIÓN, y por eso no es
+comparable con un md5.** **REGLA NUEVA: TODO HASH QUE SE ESCRIBA EN ESTA KB DEBE LLEVAR EL NOMBRE DEL
+ALGORITMO.** No hubo gemelo: es la canónica rederivada, decimocuarta aparición.
+
+**(d) El defecto de autoenvenenamiento del registro de huecos, REPRODUCIDO.** Censé excluyendo la
+sección `### 📋 Gap register` de c20 y **aun así `maternal`, `neonatal`, `newborn screening` y
+`stillbirth` daban >0: todos los aciertos eran filas de censo de c19 y de la nota de c20.**
+⇒ **La exclusión tiene que cubrir TODAS las secciones de registro, no sólo la última.** Muestreados
+uno a uno, el plano estaba **virgen**, como c20 predijo.
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase
+
+- **Nº de condiciones del panel RUSP**: fuentes en conflicto (**51** vs **40 core + 26 secundarias**).
+- **Licencia del dataset CTU-UHB**: **ODC-By v1.0** (registro de datos abiertos de AWS) vs **uso no
+  comercial** (página de los autores). **La lectura restrictiva manda hasta verificar en PhysioNet** —
+  y condiciona los 275 repos de CTG (receta P64).
+- **Estado de los nodos de la Genomic Data Infrastructure** (15 vivos vs «en camino»): fuentes de blog.
+- **Severidad del marco indio de IA sanitaria**: fuentes contradictorias.
+- **Cifras de cobertura de Egipto y Sri Lanka** y **dominancia de China**: prensa secundaria sobre la
+  OMS y un informe de proveedor. **Verificar en la fuente original.**
+- **Cifras intermedias del Generation Study** (64.000/225): no hay artículo revisado por pares.
+- `whitewolfkhan/Mago-AI` y `AnneFischer/cocoon-project`: **existen y están vivos, pero SIN LICENCIA**
+  ⇒ citables como evidencia de techo de tracción, **no redistribuibles**.
+
+### 📋 Gap register — censos YA HECHOS para el próximo pase de healthcare (NO los repitáis)
+
+**LEED PRIMERO el defecto de autoenvenenamiento: las cuentas de esta lista se vuelven aciertos de sí
+mismas. EXCLUID TODAS las secciones de registro del censo, no sólo la última. Y MUESTREAD, no
+contéis.**
+
+**VÍRGENES CONFIRMADOS (0 real descontando filas de registro):**
+- **★ NOMINADO: paliativos / hospice / final de vida** — `palliative`, `hospice`, `long-term care`.
+  Es el candidato más fuerte **y es el experimento que este pase deja abierto**: tiene comprador
+  claro, obligación regulatoria en varias regiones **y, a diferencia del cribado, casi con seguridad
+  NINGÚN dataset público**. ⇒ **Trend 39 predice oferta abierta ≈ 0 en su capa de programa. Si
+  aparece oferta con tracción sin dataset público, la ley de c21 CAE.** Ese es el motivo de la
+  nominación.
+- **sepsis** (`sepsis`), **enfermedad rara** (`rare disease`), **control de infección**
+  (`infection control`), **registro de tumores** (`tumor registry`), **nutrición**,
+  **rehabilitación** (`rehabilitat`), **oftalmología** (`ophthalmolog`).
+- **odontología** — `dental` sigue **1 real**; la colisión española se reproduce
+  (`occidental`/`incidental`/`accidental`). Virgen.
+
+**YA CUBIERTOS — NO SON PLANOS NUEVOS:** **cribado neonatal / materno-neonatal (ESTE PASE:
+`newborn screening` 77 repos medidos, `dried blood spot`, RUSP, LOINC, HL7 v2, CTG 275,
+ROP 73, parto prematuro 76)**, sangre/transfusión (c20), órgano y trasplante (c19), prehospitalario
+(c18), registro civil y certificación de muerte (c17), cadena de suministro (c16), plantilla (c15),
+salud conductual (c14), población (c13), diagnóstico (c12), medicamento (c11), dispositivo (c10).
+
+**Acciones concretas que quedan abiertas:**
+1. **Resolver la licencia del dataset CTU-UHB en PhysioNet** — bloquea el entregable de toda la capa
+   CTG (275 repos). **Es la acción de mayor valor que deja este pase.**
+2. **Pedir fichero de licencia a `whitewolfkhan/Mago-AI`** (5★, cabeza de tracción del plano) y a
+   `AnneFischer/cocoon-project`. Bloqueo puramente administrativo.
+3. Sigue pendiente de c19: **pedir licencia a `hansdeferrante/Eurotransplant_ETKidney_simulator`**.
+4. **Verificar el nº de condiciones del RUSP en la página oficial de HRSA**, y los textos primarios de
+   la Resolución 117 de 2026 (Colombia) y la norma brasileña **en cuanto la red lo permita**.
+5. **Vigilar el falsador de c21:** un LIS o validador de mensaje de cribado neonatal permisivo,
+   mantenido, >25★ y **sin dataset público detrás**. Si aparece, la ley de este pase cae.

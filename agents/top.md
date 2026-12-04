@@ -1282,3 +1282,60 @@ control.** La proporción es el dato: **la mitad del suministro del plano no se 
 - Controles negativos deliberados, los dos correctamente muertos: `gmilano/blood-bank-control-does-not-exist`
   (inventado) y **`iccbba/isbt128`** — slug plausible bajo el nombre del organismo REAL del estándar.
   **Que el organismo normalizador no publique código en esa dirección es, en sí, el hallazgo del plano.**
+
+## Pase 2026-12-04 (c21) — el plano del cribado neonatal: 12 agentes reales, y el MÁS ESTRELLADO DEL PLANO NO TIENE LICENCIA
+
+**Frontera declarada antes de buscar.** Este plano NO es el de la sangre (c20: transfusión,
+hemovigilancia, ISBT 128) aunque comparta el soporte físico: aquí la gota de sangre seca es un
+**espécimen de cribado**, no un componente transfundible. Y NO es el del registro civil (c17): ahí el
+artefacto era el certificado de nacimiento/defunción; aquí el registro civil es el **dato de
+referencia contra el que el programa de cribado reconcilia**. Censo anclado ANTES de buscar en web,
+excluyendo la sección del registro de huecos (defecto de autoenvenenamiento documentado en c20):
+`newborn screening` 0 real, `neonat` 0 real, `maternal` 0 real, `dried blood` 0, `RUSP` 0,
+`heel prick` 0, `phenylketonuria` 0, `cystic fibrosis` 0, `pulse oximetry` 0, `prenatal` 0,
+`perinatal` 0, `NICU` 0, `preterm` 0, `midwif` 0, `pregnan` 0. **Los únicos aciertos de
+`newborn`/`neonat`/`maternal` eran las propias filas del registro de huecos — muestreados uno a uno,
+no contados.**
+
+| Nombre | Licencia | Descripción | Stars | Último push | Región |
+|---|---|---|---|---|---|
+| [CDCgov/artemis](https://github.com/CDCgov/artemis) | **Apache-2.0 VERIFICADA POR BYTES** (10.416 B; la API dice `NOASSERTION`) | *Newborn Screening Data on FHIR.* Interfaz FHIR que **reconcilia los datos del Programa de Cribado Neonatal de Utah contra la Oficina de Registro Civil** (certificados de nacimiento y defunción). Su README declara el motivo: *«Often the data collected is missing or inaccurate»*. Rails + Docker + instancia FHIR | 1 | 2026-08-08 | North America |
+| [nf260/dbsvision](https://github.com/nf260/dbsvision) | GPL-3.0 (35.149 B, md5 canónico `1ebbd3e34237`) | App Streamlit de **visión por computador sobre la gota de sangre seca**: mide tamaño y forma del spot a partir de imágenes de un perforador Revvity Panthera. El único código de calidad de spot mantenido del mundo | 0 | 2026-11-26 | EMEA |
+| [nf260/nbscv](https://github.com/nf260/nbscv) | GPL-3.0 (35.149 B, canónico) | Visión por computador de calidad de gota de sangre; soporta el estudio de Cardiff sobre calidad del spot | 0 | 2026-10-20 | EMEA |
+| [nf260/preanalyticalfactorsinNBS](https://github.com/nf260/preanalyticalfactorsinNBS) | GPL-3.0 (35.149 B, canónico) | Notebooks que reproducen el efecto de **diámetro del spot y tiempo de tránsito** sobre la concentración del analito y la clasificación respecto al punto de corte. 26.430 KB: lleva los datos | 0 | 2026-10-20 | EMEA |
+| [mljadama/maternal-health-risk-alert](https://github.com/mljadama/maternal-health-risk-alert) | **BSD-3-Clause** (1.507 B, © 2026 Modou Lamin Jadama) | App web **DHIS2** de detección automática de embarazo de alto riesgo en atención prenatal. La licencia más permisiva del plano sobre una plataforma de despliegue ministerial | 0 | 2026-11-20 | EMEA |
+| [ppegiosk/SA-SonoNet-sPTB](https://github.com/ppegiosk/SA-SonoNet-sPTB) | **MIT** (1.074 B, © 2026 Paraskevas Pegios) | Predicción de **parto prematuro espontáneo** desde ecografía, aprovechando forma e información espacial. Código de artículo, pero MIT y de este año | 2 | 2026-04-29 | EMEA |
+| [maternity-outcomes/ctg_exploratory](https://github.com/maternity-outcomes/ctg_exploratory) | **MIT** (1.070 B, © 2022 Michael Allen) | Análisis exploratorio de la **CTU-UHB Intrapartum Cardiotocography Database**. El repo MIT con más tracción de la capa de señal | 10 | 2026-04-22 | Global |
+| [anantgupta129/CTU-CHB-Intrapartum-Cardiotocography-Caesarean-Section-Prediction](https://github.com/anantgupta129/CTU-CHB-Intrapartum-Cardiotocography-Caesarean-Section-Prediction) | **Apache-2.0** (11.357 B, byte-idéntico a `hmrc/pillar2` por `cmp`) | Predicción de cesárea desde CTG sobre el mismo dataset CTU-UHB | 9 | 2021-11-17 | Global |
+| [aaroncoyner/irop-iqa](https://github.com/aaroncoyner/irop-iqa) | **MIT** (1.069 B, © 2019 Aaron Coyner) | Evaluación automática de **calidad de imagen de fondo de ojo para retinopatía del prematuro (ROP)**. Permisivo pero **parado desde 2019** | 5 | 2019-07-08 | North America |
+| [jirispilka/CTGViewer](https://github.com/jirispilka/CTGViewer) | GPL-3.0 **NO canónico** (35.141 B, md5 `84dcc94da3ad`: 8 bytes menos que el canónico) | Visor de registros CTG (frecuencia cardíaca fetal). Lo publica el grupo que publicó el propio dataset CTU-UHB | 12 | 2019-02-22 | EMEA |
+| [Rissy2021/gNBS_explore](https://github.com/Rissy2021/gNBS_explore) | **MIT** (1.071 B) — **ojo: el titular es `omicscodeathon`, no el dueño del repo** | Exploración de **cribado neonatal genómico** con datos NGS públicos. 1 KB: es un guion, no un sistema | 1 | 2022-03-01 | Global |
+| [DinhLucent/clinical-code-mapper](https://github.com/DinhLucent/clinical-code-mapper) | **MIT** (1.067 B) | Librería Python de mapeo entre SNOMED-CT, ICD-10, CPT y **LOINC** — la capa de terminología que el mensaje de cribado necesita | 1 | 2026-03-28 | Global |
+
+**Son 12 filas porque hay 12 agentes reales en este plano, y se dice: ni 5 ni 20.** Las 12 URLs se
+re-resolvieron con `git ls-remote` al publicar (12/12 vivas) y **las 12 licencias se midieron por
+bytes** vía `raw.githubusercontent.com`, no por la etiqueta de la API.
+
+### ★ El dato que ordena la tabla: el repo MÁS ESTRELLADO DEL PLANO NO TIENE LICENCIA
+
+`whitewolfkhan/Mago-AI` (**5★**, *AI-powered bilingual maternal & newborn healthcare companion for
+Bangladesh*, push 2026-07-05, APAC) es **la cabeza de tracción de todo el plano** y
+**NO TIENE NINGÚN FICHERO DE LICENCIA** (comprobado: `LICENSE`, `LICENSE.md`, `LICENSE.txt`,
+`COPYING`, `NOTICE` → 404 los cinco). Por eso **no está en la tabla de arriba**: el default legal es
+*todos los derechos reservados*. Igual `AnneFischer/cocoon-project` (5★, predicción de parto
+prematuro con una red temporal): **sin licencia**.
+
+⇒ **EL TECHO DE ESTRELLAS DE ESTE PLANO ES 5, Y LOS DOS REPOS QUE LO ALCANZAN SON LOS DOS NO
+REDISTRIBUIBLES.** Lo adoptable empieza en 12★ y está en la capa de señal (CTG), no en la del
+programa de cribado.
+
+### ⚠️ No citable en este pase
+
+- **`hrsa/rusp`** — control negativo deliberado, correctamente **muerto**. Slug plausible bajo el
+  organismo REAL que publica el panel RUSP. **Que el organismo que publica el panel GRATIS no publique
+  código en esa dirección es, en sí, un hallazgo** — y es la misma forma que `iccbba/isbt128` en c20,
+  con la licencia del estándar invertida.
+- `gmilano/newborn-screening-does-not-exist` — control negativo inventado, correctamente muerto.
+- **`NeoScreen`** (software de análisis MS/MS de cribado neonatal, capítulo Springer
+  10.1007/978-3-540-30547-7_45): **no se pudo establecer que su código sea público**. Se cita como
+  literatura, nunca como repo.

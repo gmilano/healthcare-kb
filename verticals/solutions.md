@@ -745,3 +745,40 @@ intocable** — y explica, sin recurrir a la inmadurez, por qué EE. UU. no tien
   esquema de IDs propio y **sin afirmar conformidad ISBT 128**.
 - **SENAITE / OpenELIS** para el cribado serológico — **los dos copyleft o MPL**: sirven para una
   implantación de país, no para empotrar en un producto propietario.
+
+## Pase 2026-12-04 (c21) — verticales donde el cribado neonatal realmente corre
+
+El cribado neonatal no tiene plataforma vertical propia (ver el hueco medido abajo). Corre **dentro
+de un LIS o de un HMIS ministerial**. Estas son las plataformas reales sobre las que se puede poner
+la capa agéntica, con licencia medida por bytes.
+
+| Plataforma | Licencia | URL | Stack | Caso de uso | Región |
+|---|---|---|---|---|---|
+| OpenELIS Global 2 | MPL-2.0 (16.727 B verificados) | [DIGI-UW/OpenELIS-Global-2](https://github.com/DIGI-UW/OpenELIS-Global-2) | Java + React | **El LIS del laboratorio de cribado**: recepción de espécimen, resultados, puntos de corte. La opción empotrable del plano | Global |
+| SENAITE | GPL-2.0 (canónico) | [senaite/senaite.core](https://github.com/senaite/senaite.core) | Python/Plone | LIMS de laboratorio con gestión de muestras y analitos. **Copyleft fuerte: sirve para desplegar, no para empotrar** | Global |
+| DHIS2 | **BSD-3-Clause verificada por bytes** (1.517 B, © 2004-2025 University of Oslo) — **la plataforma más permisiva del plano, 362★, pusheada hoy** | [dhis2/dhis2-core](https://github.com/dhis2/dhis2-core) | Java + React | HMIS ministerial: el sistema donde los ministerios de LATAM, África y APAC agregan cobertura de cribado. **Es la vía de entrada a un programa nacional**, y admite apps web propias (ver `mljadama/maternal-health-risk-alert`, BSD-3) | Global |
+| Bahmni | Suite; **su módulo de laboratorio es AGPL-3.0** | [Bahmni/OpenElis](https://github.com/Bahmni/OpenElis) | Java + OpenMRS + Odoo | HIS integrado (OpenMRS + OpenELIS + Odoo) para hospitales de recursos limitados. **Útil como referencia de arquitectura; su capa de laboratorio NO es empotrable en cerrado** | Global |
+| LabKey Server | Apache-2.0 | [LabKey/platform](https://github.com/LabKey/platform) | Java | Gestión de datos de laboratorio y cohortes: encaja con los **pilotos de cribado genómico** (BEACONS, Generation Study), que son estudios antes que programas | Global |
+| OpenLMIS | AGPL-3.0 | [OpenLMIS/openlmis-ref-distro](https://github.com/OpenLMIS/openlmis-ref-distro) | Java | Logística de insumos: tarjetas de cribado, kits y cadena de frío de última milla | Global |
+
+### ★ El hueco vertical, MEDIDO con consultas de catálogo
+
+No es una impresión, son cuentas de `search/repositories`:
+
+| Consulta | Repos |
+|---|---|
+| `newborn screening LIMS` | **0** |
+| `newborn screening HL7` | **0** |
+| `LOINC newborn screening` | **0** |
+| `newborn screening dashboard` | 1 (Power BI de un analista, sin licencia) |
+| `neonatal registry open source` | 1 (un registro «blockchain», sin licencia) |
+| `tandem mass spectrometry newborn` | **0** |
+| `neonatal hearing screening` | **0** |
+| `cystic fibrosis newborn` | **0** |
+
+⇒ **NO EXISTE NINGUNA PLATAFORMA VERTICAL DE CRIBADO NEONATAL ABIERTA, NI SIQUIERA UN ADD-ON DE
+TERCEROS.** Lo que existe es: (a) LIS genéricos que hay que configurar, (b) los sistemas propietarios
+de los programas estatales, y (c) un único puente publicado por un regulador —
+[CDCgov/artemis](https://github.com/CDCgov/artemis), Apache-2.0 por bytes— que **no es una
+plataforma, es un reconciliador de 2 fuentes**. Séptima industria de la flota con la misma forma:
+substrato permisivo vivo + capa vertical vacía.

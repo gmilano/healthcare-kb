@@ -1448,3 +1448,86 @@ propiedad del instrumento.
 - **El organismo del estándar no publica código** (`iccbba/isbt128` → 404), al contrario de los diez
   repos Apache-2.0 de HMRC en enterprise 36. **Las autoridades FISCALES publican implementación de
   referencia; las de SANGRE venden la especificación.** Tercera industria con la misma asimetría.
+
+## Pase 2026-12-04 (c21) — el plano del cribado neonatal: la especificación libre NO basta, lo que genera oferta abierta es el DATASET PÚBLICO
+
+### Trend 39 — ★★★ CORRIGE la ley de c20 en su propio experimento de control, y el resultado es el contrario del predicho
+
+El registro de huecos de c20 nominó este plano con una hipótesis **explícita y falsable**: *el panel
+de cribado es de LECTURA LIBRE (lo publican los ministerios), así que si la ley de c20 es correcta,
+DEBE haber oferta abierta donde en sangre no la había.* **Medido: la predicción FALLA, y falla en la
+dirección que más enseña.**
+
+La especificación de este plano es **gratis y pública** — el panel RUSP se publica, la codificación
+de analitos es **LOINC** (de lectura libre), el mensaje es **HL7 v2**. Nada que ver con ISBT 128, que
+c20 encontró detrás de una cuota anual y una contraseña. Y sin embargo:
+
+| Capa | Consulta | Repos | Techo de estrellas |
+|---|---|---|---|
+| Programa de cribado (LIS) | `newborn screening LIMS` | **0** | — |
+| Programa de cribado (mensaje) | `newborn screening HL7` | **0** | — |
+| Programa de cribado (terminología) | `LOINC newborn screening` | **0** | — |
+| Cribado, genérico | `newborn screening` | 77 | **5★, y sin licencia** |
+| Señal fetal | `cardiotocography` | **275** | 21★ |
+| Imagen de prematuro | `retinopathy of prematurity` | **73** | 5★ |
+| Predicción de prematuridad | `preterm birth prediction` | **76** | 5★ |
+
+⇒ **LA ESPECIFICACIÓN ERA LIBRE Y LA CAPA DEL PROGRAMA ESTÁ EN CERO ABSOLUTO, MIENTRAS LAS CAPAS QUE
+NO TIENEN NINGÚN ARTEFACTO OBLIGATORIO TIENEN CIENTOS DE REPOS.** La especificación libre no fue
+condición suficiente. **No fue ni siquiera relevante.**
+
+**FORMULACIÓN NUEVA PARA LA FLOTA, Y SUSTITUYE A LA DE c20:**
+**LO QUE GENERA OFERTA ABIERTA NO ES QUE LA ESPECIFICACIÓN SE PUEDA LEER GRATIS, SINO QUE EXISTA UN
+DATASET PÚBLICO SOBRE EL QUE COMPETIR.** La prueba está en el propio reparto: los 275 repos de CTG
+**se agolpan sobre UN ÚNICO dataset**, la *CTU-UHB Intrapartum Cardiotocography Database* (552
+registros, Brno 2010-2012, DOI 10.13026/C22013), y lo dicen en su nombre
+(`maternity-outcomes/ctg_exploratory`, `anantgupta129/CTU-CHB-...`, `fabiom91/CTU-CHB_Physionet.org`).
+El cribado neonatal **no tiene dataset público y no puede tenerlo**: el resultado de una tarjeta es
+dato identificable de un recién nacido, custodiado por un programa estatal.
+
+**Es la sexta reproducción en la flota de la regla del pase 8 («no hay dataset público que
+envolver»), y la primera en que el dataset público EXISTE a un lado de la frontera y no al otro
+DENTRO DEL MISMO PLANO** — lo que la convierte en experimento natural, no en analogía.
+
+**FALSADOR REGISTRADO:** un LIS o validador de mensaje de cribado neonatal, permisivo, mantenido y
+>25★, construido **sin** dataset público. Si aparece, esta formulación cae.
+
+### Trend 40 — el artefacto de este plano no es el panel: es que los datos de la tarjeta LLEGAN MAL, y lo dice el regulador en su README
+
+El único activo que publica un regulador en este plano, [CDCgov/artemis](https://github.com/CDCgov/artemis)
+(**Apache-2.0 medida por bytes**), no implementa el panel ni calcula puntos de corte. Hace una cosa:
+**reconcilia los datos demográficos del espécimen de cribado del Programa de Utah contra el Registro
+Civil** (certificados de nacimiento y defunción). Y su README declara el motivo sin rodeos:
+*«Often the data collected is missing or inaccurate»*; el proceso vigente lo describe como
+*«antiquated»*.
+
+⇒ **EL GENERADOR DE MERCADO DEL PLANO NO ES EL CÁLCULO, ES LA CALIDAD DEL DATO DE IDENTIDAD.** Es
+exactamente la misma forma que enterprise 36 encontró en Noruega (*«XSD validation failed»* sin código
+de error): **obligación con plazo + artefacto que varias partes deben leer + fallo mal diagnosticado
+⇒ el valor está en el DIAGNÓSTICO, no en el envío.** Segunda industria, mismo mecanismo.
+
+Y **FRONTERA CON c17, declarada**: el registro civil no es el objeto de este plano, es su **dato de
+referencia**. c17 vendía producir el certificado; aquí se vende **conciliar el espécimen contra el
+certificado ya emitido**. Cero solape de artefacto.
+
+### Trend 41 — el plazo es de HORAS y está escrito en una norma de LATAM de este año
+
+La regulación de este plano no se mide en ejercicios fiscales. La **Resolución 117 de 2026** del
+Ministerio de Salud de Colombia (27-ene-2026) fija: toma de muestra **entre 48 y 72 horas**, con
+límite máximo de **120 horas**, y **confirmación diagnóstica dentro de las 24 horas** siguientes a un
+resultado positivo, además de incorporar **6 patologías nuevas** al tamizaje básico (entre ellas
+fenilcetonuria, galactosemia y fibrosis quística).
+
+⇒ **ES LA FORMA QUE ESTA KB EXPLOTA, EN SU VERSIÓN MÁS EXTREMA: panel obligatorio + lista cerrada +
+PLAZO EN HORAS + varias partes que deben leer el mismo artefacto.** Un plazo en horas no se gestiona
+con un informe: se gestiona con **seguimiento de estado y escalado**, que es software de proceso, no
+de cálculo. Y a diferencia de los planos fiscales de la flota, **aquí el incumplimiento no es una
+sanción económica: es un niño con una condición tratable detectada tarde.**
+
+Anclaje global, con cifra de la OMS (23-jun-2026, llamada a ampliar el cribado neonatal):
+**~8 millones de niños nacen cada año con una anomalía congénita**, que suponen **casi el 8% de
+todas las muertes de menores de 5 años**, y **~90% de los casos graves nacen en países de ingreso
+bajo y medio**, donde el acceso a cribado y tratamiento es limitado. La OMS recomienda
+**empezar por una condición prioritaria y ampliar según capacidad** — es decir, **el panel es
+incremental por diseño, y por tanto el sistema que lo soporte tiene que ser configurable por
+condición, no cableado.**

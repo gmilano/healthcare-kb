@@ -598,8 +598,8 @@ fármaco-diana, grafos moleculares) está poblado y es académico; el plano *cl�
 dos fármacos a este paciente?) está vacío. Un listicle que mezcle los dos hace creer que el segundo
 está resuelto. **No lo está, y la razón es que el contenido clínico de interacciones es propietario.**
 
-| Repo del juicio clínico que **sí** existe | Licencia (bytes) | ★/forks | Push |
-|---|---|---|---|
+| Repo del juicio clínico que **sí** existe | Licencia (bytes) | ★/forks | Push | Descripción |
+|---|---|---|---|---|
 | [`HL7/PDDI-CDS`](https://github.com/HL7/PDDI-CDS) | **CC0-1.0** (7.048 B) | 5★/2f | 2026-06-17 | Guía de implementación de CDS de interacciones potenciales fármaco-fármaco, de **HL7**. refs=9. Dominio público, diminuto, y es **el único ancla normativa del sub-plano** |
 
 ### Substrato del plano por región — con las cuatro colocadas, incluidas las que salen vacías
@@ -1420,3 +1420,41 @@ decir **lleva el nombre DE LA LICENCIA, no la palabra «license»**. Mi primer b
 Aplicado a los 18 repos de este pase dio **exactamente 1 divergencia**, la de HISP India: la corrección
 es barata y de rendimiento bajo pero **no nulo**, y el fallo que evita es el peor de los dos signos
 —declarar «sin licencia» un repo **que sí la tiene**, que es como se pierde un activo utilizable.
+
+## Pase 2026-12-04 (c21) — el substrato del cribado neonatal: DOS LIS se pushearon HOY, y son el MISMO código con licencias incompatibles
+
+Este plano no se construye de cero: el cribado neonatal **vive dentro de un LIS de laboratorio**.
+Las 8 filas siguientes son el substrato real, con licencia medida por bytes vía
+`raw.githubusercontent.com` y existencia re-resuelta con `git ls-remote` al publicar (8/8 vivas).
+
+| Repo | Licencia | Descripción | Stars | Último push | Región |
+|---|---|---|---|---|---|
+| [DIGI-UW/OpenELIS-Global-2](https://github.com/DIGI-UW/OpenELIS-Global-2) | **MPL-2.0 verificada por bytes** (16.727 B) | LIS/LIMS de laboratorio clínico pensado para laboratorios de referencia con recursos limitados; base de despliegues nacionales. **Copyleft POR FICHERO: se puede empotrar junto a código propietario.** El activo de substrato más importante del plano | 302 | 2026-12-04 | Global |
+| [senaite/senaite.core](https://github.com/senaite/senaite.core) | GPL-2.0 (18.092 B, md5 canónico `b234ee4d69f5`) | LIMS empresarial open source sobre Plone. Más estrellas que OpenELIS, **pero GPL-2.0: no empotrable en entregable propietario** | 415 | 2026-12-04 | Global |
+| [crs4/hl7apy](https://github.com/crs4/hl7apy) | **MIT** (1.054 B, © 2012-2018 CRS4) | Librería Python para parsear, crear y manejar **mensajes HL7 v2** — el formato en que viaja el resultado de cribado. **La pieza permisiva clave del plano** | 284 | 2026-11-16 | EMEA |
+| [Bahmni/OpenElis](https://github.com/Bahmni/OpenElis) | **AGPL-3.0** (853 B, forma de cabecera) + **NOTICE de 418 B** | Fork de OpenELIS para flujos de laboratorio dentro de Bahmni. **MISMO ORIGEN que la fila 1 y licencia INCOMPATIBLE con entregable cerrado.** Su LICENSE añade un segundo titular: *«The Original Code is OpenELIS Global code. Copyright (C) The Minnesota Department of Health»* | 33 | 2026-10-07 | Global |
+| [openelisglobal/openelisglobal-core](https://github.com/openelisglobal/openelisglobal-core) | MPL-2.0 | El núcleo histórico de OpenELIS Global. **Parado desde 2021-03-15**: el desarrollo vivo está en `DIGI-UW/OpenELIS-Global-2`, no aquí. Fila incluida para que nadie parta del repo equivocado | 50 | 2021-03-15 | Global |
+| [bikalims/bika.lims](https://github.com/bikalims/bika.lims) | GPL-2.0 | LIMS web del que SENAITE es descendiente; suite Docker viva | 21 | 2026-11-23 | Global |
+| [OpenLMIS/openlmis-ref-distro](https://github.com/OpenLMIS/openlmis-ref-distro) | AGPL-3.0 | Distribución de referencia de OpenLMIS: logística de insumos de última milla — **los kits y tarjetas de cribado son un insumo con cadena de frío y caducidad** | 74 | 2026-11-30 | Global |
+| [LabKey/platform](https://github.com/LabKey/platform) | **Apache-2.0** | Módulos núcleo de LabKey Server: gestión de datos de laboratorio y cohortes de investigación. Permisivo y pusheado hoy | 13 | 2026-12-04 | Global |
+
+### ★★★ El hallazgo del substrato: el MISMO LIS, dos forks, dos posturas de licencia opuestas
+
+`DIGI-UW/OpenELIS-Global-2` (**MPL-2.0**, 302★) y `Bahmni/OpenElis` (**AGPL-3.0**, 33★) son
+**el mismo linaje de código** — el `NOTICE` de Bahmni lo dice literalmente: *«This software contains
+code derived from the OpenELIS Global»*, apuntando al archivo de Google Code. Y la cadena de título
+pasa por **un departamento de salud de un estado de EE.UU.** (Minnesota).
+
+⇒ **OPERATIVO, Y ES LA DECISIÓN MÁS CARA DE EQUIVOCAR DEL PLANO: para una capa de cribado neonatal
+entregable a cliente, el LIS es `DIGI-UW/OpenELIS-Global-2` (MPL-2.0, copyleft por fichero), NUNCA el
+fork de Bahmni (AGPL-3.0, copyleft de red).** Los dos resuelven el mismo problema funcional y la
+diferencia no se ve en el README: **está en 853 bytes.** Y confirma por enésima vez la regla de
+retail: **`NOTICE` ENTRA EN TODO BARRIDO DE LICENCIAS** — aquí es lo único que revela la derivación.
+
+### ⚠️ Nota de instrumento — `raw.githubusercontent.com` SÍ FUNCIONA, y es mejor que clonar
+
+c20 midió las licencias «por bytes en clones locales». **Medido en este pase:
+`raw.githubusercontent.com/<slug>/HEAD/<fichero>` responde 200 y sirve el fichero.** Es el mismo rigor
+(bytes reales, md5, no etiqueta) a **una fracción del coste**: sin pack, sin `index-pack`, sin disco.
+**RECOMENDACIÓN PARA LA FLOTA: barrer licencias con `raw` + `curl -s -w '%{http_code}'` sobre
+`LICENSE LICENSE.md LICENSE.txt COPYING NOTICE`, y clonar sólo cuando haya que leer el árbol.**

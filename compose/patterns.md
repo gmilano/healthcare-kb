@@ -2271,3 +2271,115 @@ de los medidos en los dos pases.**
 `intel/market.md`). Las citas vienen de la capa de búsqueda. **Verificad el articulado en el Diario
 Oficial antes de fijar alcance contractual.** La afirmación de **retención de 30 años** que circula
 viene de **una página de proveedor** y **NO está verificada: no la uséis.**
+
+## Pase 2026-12-04 (c21) — recetas del plano del cribado neonatal (P62-P65)
+
+Las cuatro usan **sólo repos verificados en este pase**: existencia por `git ls-remote`, licencia por
+bytes vía `raw.githubusercontent.com`. Ninguna receta inventa un componente.
+
+### P62 — Conciliador espécimen ↔ registro civil (el hueco limpio del plano)
+
+**El problema, declarado por el propio regulador:** los datos demográficos que llegan con la tarjeta
+de sangre seca están *«missing or inaccurate»* ([CDCgov/artemis](https://github.com/CDCgov/artemis),
+README). Sin identidad correcta no se puede devolver el resultado a tiempo — y el plazo es de horas.
+
+**Cómo se cablea:**
+1. **Punto de partida, no de cero:** [CDCgov/artemis](https://github.com/CDCgov/artemis)
+   (**Apache-2.0, 10.416 B verificados**) ya hace la comparación NBS ↔ registro civil sobre FHIR.
+   Rails 5.1.4 + Docker + servidor FHIR. **Es Apache: se puede forkear y entregar.**
+2. **Ingesta del mensaje:** [crs4/hl7apy](https://github.com/crs4/hl7apy) (**MIT**, 284★) parsea el
+   HL7 v2 en que viaja el resultado de cribado.
+3. **Terminología:** [DinhLucent/clinical-code-mapper](https://github.com/DinhLucent/clinical-code-mapper)
+   (**MIT**) para el mapeo LOINC/SNOMED del analito.
+4. **Persistencia de laboratorio:** [DIGI-UW/OpenELIS-Global-2](https://github.com/DIGI-UW/OpenELIS-Global-2)
+   (**MPL-2.0**, 302★, pusheado hoy) como LIS. **Nunca el fork Bahmni (AGPL-3.0).**
+5. **Capa agéntica:** un agente de **reconciliación de identidad** que proponga el emparejamiento y
+   **escale a humano por debajo de un umbral de confianza**, dejando traza de cada decisión.
+
+**Qué evidencia produce:** un registro por espécimen con *match / no-match / escalado*, su puntuación
+y el tiempo hasta la resolución. **Esa traza es el entregable vendible**, porque es lo que convierte
+«llegó mal» en una métrica de programa.
+
+**Por qué es el hueco limpio:** `newborn screening LIMS` = **0 repos**, `newborn screening HL7` = **0**,
+`LOINC newborn screening` = **0**. El único activo del mundo es el de Utah, es Apache-2.0, y **la API
+de GitHub lo etiqueta `NOASSERTION`**, así que casi nadie lo encuentra.
+
+### P63 — Puerta de licencia v9 del plano: el defecto que RECHAZA el mejor activo
+
+**El defecto nuevo, y es de signo INVERSO a los 13 anteriores de esta KB.** Hasta ahora el patrón era:
+un repo **presume** de una licencia permisiva que no tiene. Aquí ocurre lo contrario:
+
+- [CDCgov/artemis](https://github.com/CDCgov/artemis): la API dice **`NOASSERTION`**. El fichero real
+  es **Apache-2.0 completo y limpio** (10.416 B: cabecera Apache de 15 líneas + el texto canónico
+  íntegro dentro de un bloque de código markdown). **Lo que rompe al detector es el envoltorio
+  markdown y la línea de copyright de `Georgia Institute of Technology`** — un repo de la organización
+  **CDC** cuyo titular es **Georgia Tech**, de origen contratado/académico.
+- [Bahmni/OpenElis](https://github.com/Bahmni/OpenElis): la API también dice `NOASSERTION`. El fichero
+  es un aviso **AGPL-3.0** de 853 B (forma de cabecera, no texto completo) **con un segundo titular**:
+  *«The Original Code is OpenELIS Global code. Copyright (C) The Minnesota Department of Health»*.
+
+⇒ **UNA PUERTA DE CI QUE FILTRE POR `spdx_id` HACE LAS DOS COSAS MAL A LA VEZ: RECHAZA EL ÚNICO
+ACTIVO APACHE-2.0 DEL PLANO Y DEJA PASAR UN AGPL-3.0 COMO «SIN DETERMINAR».** Las dos son
+NOASSERTION y son lo más permisivo y lo más restrictivo del plano.
+
+**La puerta correcta, en orden:** (1) traer `LICENSE LICENSE.md LICENSE.txt COPYING NOTICE` por
+`raw.githubusercontent.com`; (2) **hash del cuerpo contra el corpus canónico** (GPL-3.0 canónico =
+35.149 B / md5 `1ebbd3e34237`; GPL-2.0 = 18.092 B / `b234ee4d69f5`; Apache-2.0 = 11.357 B /
+`86d3f3a95c32`); (3) **marcar la desviación, no el tamaño** — `jirispilka/CTGViewer` trae GPL-3.0 de
+**35.141 B**, 8 bytes menos que el canónico; (4) **leer el `NOTICE` siempre**: en este plano es lo
+único que revela la derivación de código y el segundo titular; (5) **no fiarse del titular**:
+`Rissy2021/gNBS_explore` es MIT **a nombre de `omicscodeathon`**, no del dueño del repo.
+
+### P64 — Capa de señal intraparto, y la trampa de licencia está en el DATASET, no en el código
+
+`cardiotocography` tiene **275 repos** porque existe un dataset público. Esa es la oportunidad **y la
+trampa**.
+
+**Cómo se cablea:** [maternity-outcomes/ctg_exploratory](https://github.com/maternity-outcomes/ctg_exploratory)
+(**MIT**, 10★, 2026-04-22) como línea base de análisis +
+[anantgupta129/CTU-CHB-Intrapartum-Cardiotocography-Caesarean-Section-Prediction](https://github.com/anantgupta129/CTU-CHB-Intrapartum-Cardiotocography-Caesarean-Section-Prediction)
+(**Apache-2.0**, 11.357 B byte-idéntico al canónico) como modelo de referencia +
+[jirispilka/CTGViewer](https://github.com/jirispilka/CTGViewer) (GPL-3.0 **no canónico**) **sólo como
+visor de inspección, nunca empotrado** +
+[ppegiosk/SA-SonoNet-sPTB](https://github.com/ppegiosk/SA-SonoNet-sPTB) (**MIT**, 2026) para el eje de
+prematuridad.
+
+**⚠️ EL BLOQUEO REAL, Y HAY QUE RESOLVERLO ANTES DE COTIZAR: la licencia del dataset CTU-UHB está en
+disputa entre fuentes.** El registro de datos abiertos de AWS lo da como **Open Data Commons
+Attribution License v1.0** (comercialmente usable con atribución), mientras **la propia página de los
+autores declara uso libre sólo para fines NO COMERCIALES**, con cita obligatoria. **La lectura más
+restrictiva es la de los autores.**
+
+⇒ **UN MODELO ENTRENADO SOBRE CTU-UHB PUEDE NO SER ENTREGABLE A UN CLIENTE, Y ESO NO SE VE EN LA
+LICENCIA DE NINGUNO DE LOS 275 REPOS — TODOS MIT/APACHE SOBRE DATOS POSIBLEMENTE NO COMERCIALES.**
+**Es un tipo de defecto que esta KB no tenía registrado: la licencia del CÓDIGO es permisiva y la del
+DATO no, y el dato es el que generó toda la oferta.** Acción obligatoria: resolver los términos en la
+página oficial del dataset en PhysioNet antes de usarlo en entregable
+(**no verificable en esta sesión: `physionet.org` no resuelve desde esta red**), y si no se resuelve,
+**reentrenar sobre datos del cliente y usar estos repos sólo como arquitectura.**
+
+### P65 — Programa nacional de cribado sobre DHIS2 (la vía de entrada en LATAM, EMEA y APAC)
+
+**Por qué DHIS2 y no un desarrollo propio:** es el HMIS que los ministerios **ya tienen**, es
+**BSD-3-Clause verificada por bytes** (1.517 B, © University of Oslo) — la licencia más permisiva de
+todo el plano — tiene **362★** y se pusheó **hoy**.
+
+**Cómo se cablea:**
+1. **Precedente real que copiar:** [mljadama/maternal-health-risk-alert](https://github.com/mljadama/maternal-health-risk-alert)
+   (**BSD-3-Clause**, 1.507 B, 2026-11-20) es una app web DHIS2 de detección automática de embarazo de
+   alto riesgo en atención prenatal. **Demuestra el patrón: app DHIS2 + regla clínica + alerta.**
+2. **Modelo de datos por condición, no cableado:** el panel es **incremental por diseño** (la OMS
+   recomienda empezar por una condición prioritaria y ampliar según capacidad), y los paneles
+   **difieren por jurisdicción** — en EE.UU. cada estado decide. ⇒ **la lista de condiciones es
+   configuración, nunca código.**
+3. **Reloj de plazo como entidad de primera clase:** con los valores de la Resolución 117 de 2026 de
+   Colombia como caso de prueba (muestra 48-72 h, techo 120 h, confirmación en 24 h tras positivo).
+4. **Laboratorio:** `DIGI-UW/OpenELIS-Global-2` (MPL-2.0) para el resultado analítico; la calidad del
+   propio spot con [nf260/dbsvision](https://github.com/nf260/dbsvision) / [nf260/nbscv](https://github.com/nf260/nbscv)
+   (**GPL-3.0**: se despliegan como servicio aparte, **no se empotran**).
+5. **Insumos:** `OpenLMIS/openlmis-ref-distro` (AGPL-3.0) para tarjetas y cadena de frío.
+
+**Qué evidencia produce:** cobertura por condición y por territorio, **distribución del tiempo
+muestra→resultado→confirmación contra el plazo legal**, y tasa de repetición por spot de mala calidad
+— la cifra que `nf260/preanalyticalfactorsinNBS` demuestra que **mueve la clasificación respecto al
+punto de corte**, no sólo la estética de la tarjeta.
