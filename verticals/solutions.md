@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -782,3 +782,47 @@ de los programas estatales, y (c) un único puente publicado por un regulador �
 [CDCgov/artemis](https://github.com/CDCgov/artemis), Apache-2.0 por bytes— que **no es una
 plataforma, es un reconciliador de 2 fuentes**. Séptima industria de la flota con la misma forma:
 substrato permisivo vivo + capa vertical vacía.
+
+## Pase 2026-12-05 (c22) — la vertical del final de la vida: no hay «Odoo» porque el nivel de entrada lo ocupa un OLIGOPOLIO de cuatro, y ese es el hallazgo vendible
+
+**El patrón «Odoo» falla aquí por una razón distinta a los 21 pases anteriores, y es la razón que
+explica todo el plano.** En c19 (órgano) el centro estaba *prohibido* por custodia legal. En c20
+(sangre) el nivel de entrada estaba *ocupado por un sistema estatal gratuito*. En c21 (cribado) la
+capa vertical estaba simplemente *vacía*. **Aquí está ocupada por un oligopolio privado de cuatro
+plataformas, y la obligación regulatoria es precisamente lo que las protege.**
+
+Una guía sectorial de 2026 lo formula así: **cuatro plataformas concentran la mayoría del mercado de
+EMR de hospice — dos de propósito específico y dos plataformas post-agudas donde hospice es un
+módulo.** Homecare Homebase afirma en su propio material comercial un **42% de cuota en home health
+y hospice combinados** (⚠️ **cifra autodeclarada por el proveedor, no medición independiente — no la
+coticéis como dato de mercado**). No se localizó cuota específica de hospice para PointClickCare,
+WellSky ni MatrixCare: **declarado como hueco, no rellenado.**
+
+⇒ **Consecuencia operativa para el estudio: en este plano NO se parte de una vertical abierta, porque
+no existe. Se parte del SIMULADOR y del TEST KIT** (`paciowg/pseudo-ehr` + `paciowg/pacio-test-kit`,
+ambos Apache-2.0) **y se integra contra el EMR que el cliente ya tiene.** Es la primera vez en 22
+pases que la recomendación de entrada de esta KB es un banco de pruebas en vez de una plataforma.
+
+| Plataforma | Licencia | URL | Stack | Caso de uso | Región |
+|---|---|---|---|---|---|
+| Arike | MIT (1.075 B verificados) | [Coronasafe/arike](https://github.com/Coronasafe/arike) | Ruby on Rails | **La única vertical de PROGRAMA de paliativos abierta del mundo**: visitas domiciliarias, equipos, seguimiento longitudinal. 456 ficheros / 218 de código. Construida para el programa de Kerala (India) ⚠️ **parada desde 2023-01-07: se adopta como base de fork, no como producto mantenido** | APAC |
+| GeronticCare | MIT (1.070 B verificados) | [claudiumio/geronticare](https://github.com/claudiumio/geronticare) | — (EHR geriátrico) | EHR especializado en cuidado geriátrico. **Joven y vivo (2026-11-19): el candidato más limpio a base empotrable del nivel residencial** | Global |
+| PACIO Pseudo-EHR | Apache-2.0 (11.357 B) | [paciowg/pseudo-ehr](https://github.com/paciowg/pseudo-ehr) | Rails + servidor FHIR | **El punto de partida real del plano en NA**: simula el EHR del centro para desarrollar y demostrar contra las IG obligatorias **sin PHI y sin licencia de proveedor** | North America |
+| PACIO Test Kit (Inferno) | Apache-2.0 (11.357 B) | [paciowg/pacio-test-kit](https://github.com/paciowg/pacio-test-kit) | Inferno (Ruby) | Conformidad ejecutable contra las IG de PACIO. **Convierte «cumplimos» en un informe reproducible: es el entregable, no el medio** | North America |
+| SISO — Sistema Informativo Servizi Sociali | EUPL-1.2 (13.865 B) | [RegioneUmbria-RCB/SISO](https://github.com/RegioneUmbria-RCB/SISO) | — | Sistema de servicios sociales de la **Regione Umbria**. La vertical pública europea del plano; EUPL-1.2 ⇒ **desplegar y modificar sí, empotrar en cerrado no** | EMEA |
+| Perfuse | Apache-2.0 (11.358 B) | [BioDream-LLC/perfuse](https://github.com/BioDream-LLC/perfuse) | Binario estático | Motor de integración HL7 v2 / FHIR / DICOM / **X12** / CDA. X12 es la facturación de hospice: **la pieza de interoperabilidad empotrable del plano** | Global |
+| Myelin | MIT (1.065 B) | [Bedrock-Billing/Myelin](https://github.com/Bedrock-Billing/Myelin) | Python | Acceso unificado a **groupers y pricers de CMS**, incluido hospice. **La capa de pago ES abierta y permisiva** — úsese para estimación y conciliación de reembolso | North America |
+| OpenELIS / DHIS2 / OpenMRS | MPL-2.0 / BSD-3 / MPL-2.0 (medidas en c20-c21) | ver `repos/foundations.md` | Java / React | **Vía de entrada en LATAM, EMEA y APAC donde NO hay oligopolio de EMR post-agudo**: el programa de paliativos se monta como programa de salud pública, no como EMR de hospice. Es la lógica de P65 (c21) trasladada | Global |
+
+### ⛔ Lo que NO existe, declarado con lo que se buscó
+
+**NO existe ninguna plataforma vertical abierta de hospice, de residencia de larga duración ni de
+planificación anticipada de cuidados.** Buscado y medido por API: `"hospice item set"` 0,
+`HQRP hospice` 0, `"hospice quality reporting"` 0, `"HOPE assessment" hospice` 0, `POLST` 214 brutos
+y **0 reales** (homónimo total), `"advance care planning"` 96 brutos cuya cabeza real es una IG sin
+licencia. Lo que existe es: **(a)** un oligopolio privado de cuatro EMR, **(b)** un simulador y un
+test kit permisivos del propio grupo de normalización, **(c)** una vertical de paliativos india
+parada desde 2023, y **(d)** una población grande de gestores de residencia en chino, casi toda sin
+licencia. **Octava industria de la flota con la misma forma — substrato permisivo vivo + capa
+vertical vacía — pero la PRIMERA en la que el hueco está defendido por un oligopolio con la
+obligación regulatoria a favor.**

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 📡 Tendencias — Healthcare
@@ -1531,3 +1531,163 @@ bajo y medio**, donde el acceso a cribado y tratamiento es limitado. La OMS reco
 **empezar por una condición prioritaria y ampliar según capacidad** — es decir, **el panel es
 incremental por diseño, y por tanto el sistema que lo soporte tiene que ser configurable por
 condición, no cableado.**
+
+## Pase 2026-12-05 (c22) — el plano del final de la vida: la obligación estaba COMPLETA y la oferta no apareció, porque el OBLIGADO NO ESCRIBE SOFTWARE
+
+### Trend 42 — ★★★ IMPORTA la ley T133 de financial 22, la pone a prueba en otra industria y le encuentra una CUARTA precondición
+
+financial 22 registró una ley de tres términos: *una obligación con fecha produce código permisivo
+sólo cuando además produce **(a)** un artefacto legible por máquina, **(b)** una contraparte obligada
+a ingerirlo y **(c)** un test de fallo públicamente publicado.* La registró sobre un caso positivo
+(DORA, ~20 repos / 12 permisivos) contra un control negativo (APRA CPS 230, plantilla XLSX sin
+taxonomía → 0 repos), y dejó un falsador con fecha.
+
+**Este plano es el caso mejor dotado que la flota ha medido en 22 pases, y la ley FALLA.** Las tres
+precondiciones se cumplen **todas**, y con holgura:
+
+- **(a) Artefacto legible por máquina:** las especificaciones de presentación de datos de **HOPE**
+  (Hospice Outcomes and Patient Evaluation) **V1.00.1, en vigor desde el 1-oct-2025**, con errata
+  **v1.00.3 de 16-ene-2026** que entró en producción el **18-feb-2026**. El envío es **XML**.
+- **(b) Contraparte obligada a ingerirlo:** **iQIES**, que **sustituyó a QIES y CASPER el
+  1-oct-2025**. La recogida de datos del año natural 2026 arrancó el **1-ene-2026**, y el umbral de
+  reporte es del **90%**.
+- **(c) Test de fallo público:** **el Validation Utility Tool (VUT) está publicado y es accesible a
+  los proveedores de software en `iqies.cms.gov/vut`.** No es una lista de 116 comprobaciones como
+  la del EBA: es **el validador mismo, ejecutable**. Es *más* público que el caso de DORA.
+
+**Y la oferta permisiva de la capa de presentación es CERO.** Medido por API, no inferido:
+`"hospice item set"` 0, `HQRP hospice` 0, `"hospice quality reporting"` 0, `"HOPE assessment" hospice`
+0, `hospice XML CMS submission` 0, `"Validation Utility Tool" CMS` 0, `"MDS" "section GG"` 0.
+Lo único que existe en el mundo tocando el VUT es
+[russjohnson09/iqies-vut-examples](https://github.com/russjohnson09/iqies-vut-examples) — **CC0-1.0
+verificada por bytes (6.555 B), 24 ficheros, 0 estrellas, personal, abandonado el 2020-02-24 — y
+además es de OASIS (home health), NO de HOPE.** Y la IG FHIR del propio ingestor,
+[paciowg/PQRS](https://github.com/paciowg/PQRS), está **sin licencia y muerta desde 2020-12-03**.
+
+**La CUARTA precondición, y es la que explica los cuatro planos anteriores de esta KB:**
+
+> **El obligado tiene que ser, él mismo, productor de software.**
+
+En DORA los obligados son bancos y aseguradoras: miles de entidades con departamento de ingeniería
+propio, que escriben código para cumplir y pueden publicarlo. En HOPE los obligados son **~5.800
+hospices**, en su mayoría pequeños, **sin ingeniería propia**, que cumplen **comprando** a un
+oligopolio de cuatro EMR propietarios. **La obligación no genera comunes: genera facturación de
+proveedor.** Cuando la presentación está intermediada por un oligopolio cerrado, las tres
+precondiciones de T133 se cumplen y el resultado es cero.
+
+**Control interno del propio pase, y es lo que convierte esto en medición y no en relato:** OASIS
+—la valoración de home health— tiene **el mismo VUT, el mismo iQIES y veinte años más de
+antigüedad**. Si el problema fuera que HOPE es nuevo (oct-2025), OASIS tendría oferta. **Medido:
+`"OASIS" "home health" assessment CMS` 0 reales**, y lo único que aparece es un EMR demo
+**sin licencia** de hace seis semanas
+([michel-adelino/home-health-emr-oasis-pdgm](https://github.com/michel-adelino/home-health-emr-oasis-pdgm),
+OASIS-E2 con lógica de salto, 0★, 2026-10-22). **La edad del mandato no es la variable. La capacidad
+de ingeniería del obligado sí.**
+
+### Trend 43 — ★★ la ley de c21 SOBREVIVE, y gana precisión: el dataset público no decide SI hay oferta, decide EN QUÉ CAPA aparece
+
+c21 estableció que lo que genera oferta abierta no es la especificación libre sino el **dataset
+público**. En este plano el dataset público existe y abunda — **CMS Care Compare / Provider Data
+Catalog** para hospice y residencias, los ficheros **MDS**, y en Australia **AIHW GEN**. Y en efecto
+**hay oferta permisiva... pero toda en la capa de ANÁLISIS, ninguna en la de presentación**:
+
+- [DevSanjayShah05/home-health-market-intelligence](https://github.com/DevSanjayShah05/home-health-market-intelligence)
+  — **MIT (1.065 B)**, almacén SQL sobre **9 ficheros públicos de CMS**, 12.409 agencias (2026-11-13).
+- [MeNiceGuy/home-health-agency-self-audit](https://github.com/MeNiceGuy/home-health-agency-self-audit)
+  — **MIT (1.097 B)**, autoauditoría de riesgo de incumplimiento en navegador (2026-11-24).
+- [kmcconeghy/mdsR](https://github.com/kmcconeghy/mdsR) — **GPL-3.0 (34.904 B)**, paquete R de MDS.
+- [COVID19Tracking/ltc-data-processing](https://github.com/COVID19Tracking/ltc-data-processing)
+  — **Apache-2.0 (11.357 B canónicos)**, tubería sobre datos públicos de residencias.
+- Y en Australia, sobre el dato de GEN: `setsuna-214/Aged_Care_Australia_Prediction_Model`,
+  `Alexandro2999/dvn-at3-aged-care-gap` (cuadro de brecha de calidad y acceso) — **ambos sin
+  licencia y de origen académico**.
+
+**El mapa de CINCO CAPAS de este plano, cada una con su régimen de licencia y su causa — y es el
+entregable más útil del pase:**
+
+| Capa | Oferta medida | Licencias | Causa |
+|---|---|---|---|
+| **Normalización / IG** | 10 repos | **6 Apache-2.0, 4 sin licencia** | La frontera sigue a la ORG de GitHub (`paciowg` vs `HL7`), no al programa |
+| **Presentación obligatoria** | ~0 | 1 CC0 personal muerto | **El obligado no escribe software** (Trend 42) |
+| **Pago / pricer** | real y mantenida | **MIT** | **CMS publica la lógica del pricer** ⇒ hay comunes |
+| **Análisis sobre dato público** | real y creciente | **MIT / Apache / GPL** | Dataset público descargable (ley de c21) |
+| **Operación del centro** | **la más grande del plano** | **mayoría SIN LICENCIA** | Demanda real sin artefacto regulatorio ⇒ CRUD comercial y docente |
+
+⇒ **Regla de arquitectura para el estudio, y sustituye a «mirad si hay dataset público»:**
+**preguntad quién SOSTIENE el artefacto.** Si lo publica el regulador como descarga → vended
+análisis y comparación. Si el regulador publica la lógica (pricer) → vended conciliación. Si el
+artefacto sólo viaja dentro de un EMR propietario → **no vendáis la tubería de presentación: vendéis
+integración y evidencia, porque el canal no es vuestro.** Si no hay artefacto → vended operación, y
+contad con que la competencia abierta no tiene licencia.
+
+### Trend 44 — la barrera de APAC no era el idioma, era el TÉRMINO: paliativo y larga duración no son el mismo mercado
+
+gaming 37 predijo que el chino y el coreano serían los huecos de consulta de la flota. **Medido aquí,
+la predicción es correcta en la forma e incorrecta en el signo: no son un hueco de oferta, son el
+MAYOR volumen del plano, y estaban invisibles.** La cabeza inglesa de `palliative` es de **12★**
+([Coronasafe/arike](https://github.com/Coronasafe/arike)); la cabeza de `"elderly care"` es de
+**205★** ([Tang1705/Intelligent-Elderly-Care](https://github.com/Tang1705/Intelligent-Elderly-Care),
+**sin licencia**), con una población entera de 智慧养老 / 养老院 detrás.
+
+**Pero el reparto por término desmiente la lectura fácil:** `安宁疗护` (cuidado paliativo, 10) y
+`临终关怀` (cuidado terminal, 11) son **casi cero**, igual que `緩和ケア` (4) y `호스피스` (2).
+**Lo que tiene volumen en APAC es la LARGA DURACIÓN, no el final de la vida.** Y encaja con la
+política medida: China tiene seguro de larga duración **cubriendo a más de 300 millones de personas**
+con plataformas de macrodatos, y está explorando incluir servicios de cuidado inteligente y
+dispositivos de asistencia en la cobertura; Japón **amplió en 2026 las subvenciones a robots de
+cuidado, hasta el 75% del coste de compra**, mientras **no hay normas específicas bajo su ley de
+seguro de larga duración para robots autónomos** de limpieza y transporte; Corea ejecuta la reforma
+de **cuidado integrado de 2026** convirtiendo residencias en centros comunitarios; Taiwán despliega
+**Long-Term Care 3.0** uniendo sanidad y larga duración con cuidado inteligente.
+
+⇒ **Para el estudio: en APAC no se vende «paliativos». Se vende larga duración, y la puerta es el
+seguro.** Y hay una asimetría explotable: **la oferta existente es grande y casi toda sin licencia**,
+así que el diferenciador no es la funcionalidad —está construida veinte veces— sino **la
+adoptabilidad legal**.
+
+### Trend 45 — tres obligaciones con fecha que vencen DESPUÉS de este pase, y una de ellas es de LATAM
+
+No son tendencias de opinión: son fechas que ya están escritas.
+
+- **Uruguay — la más accionable del mundo en este plano, y es de LATAM.** La **Ley 20.179** de
+  cuidados paliativos (aprobada el **8-ago-2023**) se **reglamentó el 8-oct-2025**, y el decreto fijó
+  un **plazo máximo de DOS AÑOS para que las instituciones de salud, públicas y privadas, adecúen sus
+  servicios, conformen equipos especializados y garanticen cobertura universal**. ⇒ **Ese plazo vence
+  en octubre de 2027**, lo que coloca **todo 2026 y 2027** como ventana de implantación con fecha
+  legal. Es el equivalente latinoamericano de lo que c21 encontró en la Resolución 117 de Colombia.
+- **Australia — reporte trimestral vivo y con dato público.** Las **Aged Care Rules 2025** obligan al
+  proveedor registrado a entregar un **informe de indicadores de calidad al System Governor cada
+  periodo de reporte** (el periodo está en la s.166-115). AIHW **GEN** publica el resultado: el
+  trimestre **abr-jun 2026** tuvo fecha de envío el **21-jul-2026** y cobertura del **99,8% de las
+  2.569 residencias** subvencionadas. En ene-mar 2026, **70%** de las residencias cumplió el objetivo
+  de minutos totales de cuidado, **81%** el de minutos de enfermera registrada y **94%** declaró
+  cobertura de enfermera 24/7. ⚠️ **Las fuentes discrepan sobre la fecha de entrada en vigor de la
+  Aged Care Act 2024 (1-jul-2025 frente a 1-nov-2025): VERIFICAR en legislation.gov.au antes de
+  cotizar.**
+- **EEUU — año natural en curso.** Recogida de HOPE del **CY2026 desde el 1-ene-2026**, umbral del
+  **90%**, errata **v1.00.3** en producción desde el **18-feb-2026**.
+
+⇒ **Australia es el segundo control limpio del Trend 42, y confirma:** obligación con fecha +
+ingestor obligado + **dato público** + notas técnicas publicadas, y **la capa de presentación sigue
+vacía mientras la de análisis tiene cuadros de mando** (casi todos sin licencia y universitarios).
+Dos jurisdicciones independientes, misma forma, misma causa.
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase
+
+- **El 42% de cuota de Homecare Homebase**: autodeclarado en material comercial del proveedor, y
+  además de *home health y hospice combinados*. **No es medición independiente.**
+- **«Cuatro plataformas concentran la mayoría del EMR de hospice»**: viene de una guía sectorial que
+  **no nombra las cuatro**. La estructura de oligopolio es lo citable; los nombres concretos no se
+  establecieron.
+- **Cuota de hospice de PointClickCare, WellSky y MatrixCare**: **buscada y NO encontrada.** El único
+  dato de WellSky localizado es hospitalario (3,4% de instalaciones de EHR de hospitalización en
+  EEUU, abr-2026) y **no aplica a este plano**.
+- **Que `OpenHCOS/corpus-ltc` sea un corpus de larga duración**: **FALSO y medido como falso** (ver
+  `agents/top.md` de este pase).
+- **Tamaño del mercado de software de hospice**: las fuentes dan **0,85 MM USD (2025)** y
+  **1,2 MM USD (2025)** para definiciones casi idénticas — **1,4x de dispersión entre informes de
+  terceros**, ninguno con desglose por proveedor. Usad la dirección, no el punto.
+- **Toda cifra regulatoria de este pase es RESULTADO DE BÚSQUEDA CON FUENTE NOMBRADA, no lectura de
+  byte.** El defecto de red de los nueve pases anteriores sigue vigente (`cms.gov`, `who.int`,
+  `legislation.gov.au`, `gen-agedcaredata.gov.au` y los portales oficiales **no resuelven desde esta
+  red**). No se reintentó: legal 25 lo zanjó.

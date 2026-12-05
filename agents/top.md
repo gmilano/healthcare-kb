@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -1339,3 +1339,75 @@ programa de cribado.
 - **`NeoScreen`** (software de análisis MS/MS de cribado neonatal, capítulo Springer
   10.1007/978-3-540-30547-7_45): **no se pudo establecer que su código sea público**. Se cita como
   literatura, nunca como repo.
+
+## Pase 2026-12-05 (c22) — el plano del final de la vida y la larga duración: la obligación de reportar está COMPLETA, y la capa de presentación es CERO
+
+**Frontera declarada antes de buscar.** Este plano NO es el del dispositivo y la monitorización
+remota (c10) aunque comparta sensores en el domicilio: aquí el artefacto es la **valoración
+obligatoria** y el **plan de cuidados**, no la telemetría. NO es el de la salud conductual (c14): el
+duelo y la planificación anticipada no son psicoterapia. NO es el del registro civil (c17): ahí el
+artefacto era el certificado de defunción; aquí la muerte es el **desenlace esperado del episodio**,
+y lo que se reporta es la **calidad del cuidado antes** de ella. Y NO es el de la plantilla (c15),
+aunque los minutos de cuidado por residente sean el indicador que Australia publica.
+
+**Censo anclado ANTES de buscar en web, excluyendo TODAS las secciones de registro de huecos**
+(defecto de autoenvenenamiento documentado en c20 y c21): sobre los ocho ficheros, `palliative` da 4
+aciertos y `hospice` 4, y **los ocho están dentro de las propias filas del registro** (líneas 3346,
+3443, 3466 y 3594 de `intel/market.md`) — muestreados uno a uno, no contados. `end of life` 0,
+`advance care` 0, `paliativ` 0, `cuidados paliativos` 0, `end-of-life` 0, `bereavement` 0,
+`terminal illness` 0, `long-term care` 3 (las tres, filas de registro). ⇒ **VIRGEN CONFIRMADO: 0
+contenido real.** La nominación de c21 se cumple y este pase es el experimento que c21 dejó abierto.
+
+**El resultado del experimento, por delante de todo lo demás: c21 predijo oferta abierta ≈ 0 en la
+capa de programa de este plano, y acertó. Pero la causa NO es la que c21 supuso.** c21 esperaba que
+faltara el dataset público. **Medido: el dataset público EXISTE (CMS Care Compare, MDS, AIHW GEN), y
+la obligación de reportar es la más completa que esta KB ha medido en 22 pases** — fecha, esquema
+XML, ingestor obligado y **validador público**. Y la capa de presentación sigue vacía. La causa es
+otra y está en el Trend 42.
+
+| Nombre | Licencia | Descripción | Stars | Último push | Región |
+|---|---|---|---|---|---|
+| [clarvia-org/clarvia-graph](https://github.com/clarvia-org/clarvia-graph) | **EUPL-1.2 verificada por bytes** (13.827 B) | Grafo de consecuencias y biblioteca de guía para los **trámites posteriores al fallecimiento** (196 países, 14 idiomas). **El activo agéntico más activo del plano y el único con mantenimiento diario.** EUPL-1.2 es copyleft con cláusula de compatibilidad: sirve para desplegar, **no para empotrar en entregable cerrado** | 13 | 2026-12-04 | Global |
+| [dungnotnull/pet-hospice-end-of-life-care-agent-skill](https://github.com/dungnotnull/pet-hospice-end-of-life-care-agent-skill) | **MIT verificada por bytes** (1.077 B) | Skill agéntica de cuidados paliativos y final de vida. ⚠️ **ES VETERINARIA, NO HUMANA** — y es el artefacto agéntico de final de vida con más estrellas del plano. **Que la cabeza agéntica de este plano sea de animales de compañía es el dato, no una anécdota** | 5 | 2026-07-21 | Global |
+| [45678XYZ/e-Hakka-Care](https://github.com/45678XYZ/e-Hakka-Care) | **SIN LICENCIA** (LICENSE/.md/.txt/COPYING los cuatro 404) | Compañero conversacional mandarín/**hakka** para cuidados de larga duración, con sistema de memoria y resúmenes automáticos. **El único agente del plano que ataca la barrera de idioma minoritario del cuidador** — y no se puede entregar | 5 | 2026-09-06 | APAC |
+| [dungnotnull/elderly-tech-medication-assistant-agent-skill](https://github.com/dungnotnull/elderly-tech-medication-assistant-agent-skill) | **MIT verificada por bytes** (1.120 B, **con BOM UTF-8**) | Skill agéntica de gerontecnología y asistencia de medicación/citas. **Su LICENSE es MIT íntegra pero empieza con BOM: quinta causa medida de un MIT no canónico (ver nota de instrumento)** | 4 | 2026-06-24 | Global |
+| [samrickman/evaluate-llm-gender-bias-ltc](https://github.com/samrickman/evaluate-llm-gender-bias-ltc) | **MIT verificada por bytes** (47.701 B: grant canónico + 85 textos de licencias de dependencias) | Evaluación de **sesgo de género en LLM sobre registros reales de cuidados de larga duración** (paper 2025). GitHub lo reporta **NOASSERTION** por un fichero demasiado completo, no demasiado incompleto | 3 | 2025-08-11 | EMEA |
+| [goldikolb/Pflegeheim_Ernaehrungsmanagement_Crew](https://github.com/goldikolb/Pflegeheim_Ernaehrungsmanagement_Crew) | **SIN LICENCIA** | Multiagente **CrewAI** que simula la cooperación de enfermera, médico y dietista para el manejo nutricional en residencia geriátrica. **El único multiagente explícito del plano, y es alemán y no se puede usar** | 2 | 2024-05-19 | EMEA |
+| [kmacman/Palliative-Consult-NLP](https://github.com/kmacman/Palliative-Consult-NLP) | **MIT verificada por bytes** (1.067 B) | FastAPI dockerizada con **MedSpaCy** que extrae diagnóstico principal y motivo de consulta paliativa de texto clínico. **El único extractor clínico específico del plano con licencia permisiva** | 2 | 2024-05-09 | North America |
+| [twin-tigon/mortality-risk-ml](https://github.com/twin-tigon/mortality-risk-ml) | **SIN LICENCIA** | Predicción de riesgo de mortalidad para cuidados paliativos y hospice por aprendizaje automático | 2 | 2026-02-21 | Global |
+| [caxambas/multiprog](https://github.com/caxambas/multiprog) | **MIT verificada por bytes** (1.078 B) | Calculadora que **compara varios modelos pronósticos** para equipos de cuidados paliativos. Parado desde 2017, pero es el único que hace exactamente el acto clínico que el plano necesita: **estimar supervivencia para decidir elegibilidad** | 2 | 2017-03-20 | North America |
+| [MeNiceGuy/home-health-agency-self-audit](https://github.com/MeNiceGuy/home-health-agency-self-audit) | **MIT verificada por bytes** (1.097 B) | Autoauditoría en navegador que puntúa los riesgos de incumplimiento de una agencia de home health. **Capa de CONSEJO, no de presentación — y esa distinción es el hallazgo del pase** | 0 | 2026-11-24 | North America |
+| [DevSanjayShah05/home-health-market-intelligence](https://github.com/DevSanjayShah05/home-health-market-intelligence) | **MIT verificada por bytes** (1.065 B) | «Agency Atlas»: almacén SQL sobre **9 ficheros públicos de CMS** (12.409 agencias de home health). Capa de análisis sobre dato público: exactamente donde el Trend 42 predice que aparece la oferta | 0 | 2026-11-13 | North America |
+| [OHNLP/MedCGA](https://github.com/OHNLP/MedCGA) | **SIN LICENCIA** | IA para **valoración geriátrica integral** (comprehensive geriatric assessment), del consorcio OHNLP. **Defecto de licencia en un grupo académico que publica NLP clínico desde años: puramente administrativo, y bloquea el activo** | 1 | 2026-04-07 | North America |
+
+**Doce agentes reales, y la lectura honesta de la tabla: CINCO de los doce no tienen licencia
+(41%), la cabeza agéntica es veterinaria, y el único con mantenimiento diario es EUPL-1.2.**
+No hay **ni un solo** agente en el mundo que toque la valoración obligatoria (HOPE, OASIS, MDS,
+interRAI) ni el plan de cuidados anticipado como acto reportable. Eso no es un hueco de búsqueda:
+está medido con censo por API en la sección de `intel/market.md` de este pase.
+
+### ⛔ Candidatos EXAMINADOS Y RECHAZADOS en este pase — no los volváis a tabular
+
+- **`POLST` es un HOMÓNIMO COMPLETO, y es el peor medido en 22 pases.** 214 repos en bruto y
+  **CERO reales**: `polst/feathers-socketcluster`, `yoshida-lab/PolSter` (densidad de Pol II),
+  `rpek99/polstore-client`, `xparachains/Polstellar` (puente Polkadot-Stellar),
+  `abkardev/polsterei` (*Polster* = tapicería en alemán), `ignaoya/polstats`. **POLST/MOLST —
+  el formulario de órdenes de soporte vital que es el artefacto central del final de la vida en
+  EEUU — no tiene NI UNA implementación abierta en el mundo.** Censad con `-w` y leed el contexto.
+- **`OpenHCOS/corpus-ltc` NO ES UN CORPUS — y es una trampa que el conteo de ficheros no detecta.**
+  Apache-2.0 real (11.357 B canónicos) y la descripción dice «收集長照領域語料» (recopilar corpus
+  del dominio de larga duración). **Clonado y listado: 18 ficheros, y entre ellos MIDIs de la Marcha
+  Nupcial, notebooks de Magenta y un `comic.md`.** Lo único real del plano es `dict/ltc1812.txt` y
+  **un** CSV (`dep.mohw.gov.tw/home-care-services-181022.csv`, servicios de atención domiciliaria
+  del MOHW de Taiwán). Es un cuaderno personal de 2018 etiquetado como corpus. **NO LO VENDÁIS COMO
+  CORPUS.** Es la lección de `Chikimonki/Albatross` (financial 22) al revés: allí el filtro ocultaba
+  substancia, aquí la etiqueta promete substancia que no existe.
+- **`print-hi/rit`** (9★, el repo con más estrellas de `"aged care"`): toolkit R de modelado de
+  riesgo de jubilación y cuidado de mayores — **actuarial, no clínico ni de programa**, y
+  **SIN LICENCIA**. No es un agente.
+- **`Tang1705/Intelligent-Elderly-Care` (205★) es el repo más estrellado de todo el plano y NO TIENE
+  LICENCIA.** Visión por computador sobre cámaras simuladas para detectar caídas, emociones e
+  intrusiones en residencia. Está en `repos/trending.md` y en el mapa de APAC, **no aquí**: no es
+  agéntico y no es adoptable.
+- **`gmilano/hospice-hope-validator-does-not-exist`** — control negativo inventado,
+  correctamente muerto (`git ls-remote` sin respuesta).

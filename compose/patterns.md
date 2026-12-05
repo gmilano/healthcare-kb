@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -2383,3 +2383,131 @@ todo el plano — tiene **362★** y se pusheó **hoy**.
 muestra→resultado→confirmación contra el plazo legal**, y tasa de repetición por spot de mala calidad
 — la cifra que `nf260/preanalyticalfactorsinNBS` demuestra que **mueve la clasificación respecto al
 punto de corte**, no sólo la estética de la tarjeta.
+
+## Pase 2026-12-05 (c22) — recetas del plano del final de la vida y la larga duración (P66-P69)
+
+Las cuatro usan **sólo repos verificados en este pase**: existencia y rama por
+`git ls-remote --symref`, licencia por bytes vía `raw.githubusercontent.com/<slug>/HEAD/<fichero>`.
+Ninguna receta inventa un componente, y **ninguna propone construir la tubería de presentación a
+iQIES**: el Trend 42 explica por qué ese canal no es vuestro.
+
+### P66 — Conformidad ejecutable de Directivas Anticipadas (la receta que el oligopolio no puede vender)
+
+**El problema, y es un hueco de producto, no de tecnología:** la IG FHIR de Interoperabilidad de
+Directivas Anticipadas ([HL7/fhir-pacio-adi](https://github.com/HL7/fhir-pacio-adi), **sin licencia**,
+pusheada el 2026-12-04) define cómo debe viajar la voluntad anticipada del paciente entre hospital,
+residencia y hospice. Los cuatro EMR del oligopolio dicen cumplirla. **Nadie lo demuestra con un
+informe reproducible**, porque el test kit existe y nadie lo ha envuelto en un entregable.
+
+**Cómo se cablea:**
+1. **Conformidad, no desarrollo:** [paciowg/pacio-test-kit](https://github.com/paciowg/pacio-test-kit)
+   (**Apache-2.0, 11.357 B verificados**, 169 ficheros / 133 de código) es un test kit de **Inferno**.
+   Se ejecuta contra la API FHIR del EMR del cliente y produce un informe de conformidad por cada
+   requisito de la IG. **Apache: el informe y el envoltorio se pueden entregar y facturar.**
+2. **Banco de pruebas sin PHI:** [paciowg/pseudo-ehr](https://github.com/paciowg/pseudo-ehr)
+   (**Apache-2.0, 11.357 B**, 380 ficheros / 163 de código) simula el EHR del centro. **Permite
+   demostrar la receta antes de tocar un sistema de producción ni un dato de paciente.**
+3. **Diccionario de ítems:** [paciowg/del](https://github.com/paciowg/del) (**Apache-2.0**) mapea los
+   elementos de las valoraciones obligatorias a FHIR — es el puente entre el ítem administrativo y el
+   recurso clínico.
+4. **Transporte heterogéneo:** [BioDream-LLC/perfuse](https://github.com/BioDream-LLC/perfuse)
+   (**Apache-2.0, 11.358 B**) donde el cliente siga en HL7 v2 o CDA, que en post-agudo es la norma.
+5. **Capa agéntica:** un agente que **lea el informe de Inferno y redacte el plan de remediación
+   priorizado** por requisito incumplido, con el fragmento de la IG citado al lado de cada fallo.
+6. ⚠️ **PUERTA DE LICENCIA:** la IG de HL7 **no tiene fichero de licencia**. Se la trata como
+   **especificación de lectura** (se implementa contra ella, se la cita), **nunca se vendorizan sus
+   ficheros** en el entregable. Todo el código entregado sale de `paciowg` (Apache-2.0).
+
+**Qué evidencia produce:** un informe de conformidad por requisito, fechado y re-ejecutable, más el
+delta entre dos ejecuciones. **Ese delta es el entregable vendible**: convierte una afirmación
+comercial del proveedor del EMR en una medición del cliente.
+
+### P67 — Conciliación de reembolso de hospice (la única capa del plano con comunes permisivos)
+
+**Por qué esta receta sí se puede construir entera:** CMS **publica la lógica de sus groupers y
+pricers**, y por eso —y sólo por eso— esta capa tiene oferta abierta mantenida, al contrario que la
+de presentación (Trend 43).
+
+**Cómo se cablea:**
+1. **Núcleo de cálculo:** [Bedrock-Billing/Myelin](https://github.com/Bedrock-Billing/Myelin)
+   (**MIT, 1.065 B verificados**, 9★, pusheado 2026-11-20) da acceso unificado en Python a los
+   groupers y pricers de CMS, **incluido el de hospice**.
+2. **Referencia histórica y control:** [rcaran/hospice-cms-pricer-java](https://github.com/rcaran/hospice-cms-pricer-java)
+   (**SIN LICENCIA**, 3★, 2026-06-05) es una conversión del pricer de hospice de COBOL a Java.
+   ⚠️ **Sin licencia ⇒ úsese como SEGUNDA OPINIÓN para cuadrar cifras, NUNCA como código entregado.**
+   Es exactamente la puerta de licencia que esta KB aplica desde c19.
+3. **Facturación real:** [BioDream-LLC/perfuse](https://github.com/BioDream-LLC/perfuse)
+   (**Apache-2.0**) para el **X12** en que viaja la reclamación.
+4. **Contexto de agencia:** [DevSanjayShah05/home-health-market-intelligence](https://github.com/DevSanjayShah05/home-health-market-intelligence)
+   (**MIT, 1.065 B**) como almacén SQL sobre los 9 ficheros públicos de CMS, para comparar la agencia
+   con sus 12.408 pares.
+5. **Capa agéntica:** un agente de **conciliación** que recalcule el pago esperado por episodio,
+   lo compare con el remitido y **escale sólo las desviaciones por encima de un umbral**, con la
+   regla del pricer citada.
+
+**Qué evidencia produce:** desviación por episodio entre pago esperado y pago recibido, con la regla
+aplicada y su versión. **Es dinero, está auditado y no depende del canal del proveedor del EMR.**
+
+### P68 — Indicadores de calidad de residencia sobre dato público (Australia primero, y es replicable)
+
+**Por qué Australia y no EEUU:** la obligación australiana produce **dato público trimestral con
+notas técnicas publicadas** (AIHW GEN, cobertura del 99,8% de 2.569 residencias en abr-jun 2026), y
+la capa de análisis está poblada **pero sin licencia y universitaria** ⇒ hueco de producto limpio.
+
+**Cómo se cablea:**
+1. **Patrón de tubería, ya resuelto y permisivo:** [COVID19Tracking/ltc-data-processing](https://github.com/COVID19Tracking/ltc-data-processing)
+   (**Apache-2.0, 11.357 B canónicos**) es el mejor ejemplo medido de ingesta + normalización +
+   API sobre datos públicos de centros de larga duración. **Se forkea como esqueleto.**
+2. **Vocabulario de valoración:** [kmcconeghy/mdsR](https://github.com/kmcconeghy/mdsR)
+   (**GPL-3.0, 34.904 B**) para los ítems MDS. ⚠️ **GPL-3.0 ⇒ el análisis corre como servicio
+   separado; no se empotra en un entregable cerrado.**
+3. **Puente entre instrumentos, con su puerta:** [jokkehasathl/icare4old_crosswalks](https://github.com/jokkehasathl/icare4old_crosswalks)
+   (**SIN LICENCIA**) es el crosswalk **MDS ↔ interRAI** del proyecto europeo I-CARE4OLD — la pieza
+   que haría comparables EEUU y Europa. ⚠️ **Se lee para entender el mapeo; se reimplementa. No se
+   redistribuye.**
+4. **Vertical pública donde haga falta desplegar:** [RegioneUmbria-RCB/SISO](https://github.com/RegioneUmbria-RCB/SISO)
+   (**EUPL-1.2, 13.865 B**) como precedente europeo de sistema de servicios sociales.
+5. **Capa agéntica:** un agente que **explique el desvío de un indicador** (minutos de cuidado,
+   cobertura de enfermera 24/7) contra el objetivo legal y contra la cohorte de pares, y que
+   **proponga la acción con el ítem de la valoración que la soporta**.
+
+**Qué evidencia produce:** serie trimestral por centro frente al objetivo legal y frente a la
+mediana de pares, con trazabilidad al ítem. **En Australia eso es exactamente lo que el System
+Governor ya recibe: el producto es el ANTES, no el envío.**
+
+### P69 — Programa nacional de paliativos sobre substrato de salud pública (la vía de Uruguay, y vence en octubre de 2027)
+
+**Por qué esta receta tiene fecha:** el decreto reglamentario uruguayo de la **Ley 20.179**
+(8-oct-2025) dio **dos años** a las instituciones públicas y privadas para adecuar servicios,
+conformar equipos especializados y garantizar cobertura universal. **Vence en octubre de 2027.** Y en
+LATAM **no hay oligopolio de EMR post-agudo**, así que aquí sí se puede montar la vertical.
+
+**Cómo se cablea:**
+1. **Punto de partida, no de cero:** [Coronasafe/arike](https://github.com/Coronasafe/arike)
+   (**MIT, 1.075 B verificados**, 456 ficheros / 218 de código) es **el único sistema de programa de
+   paliativos abierto del mundo**: visitas domiciliarias, equipos, seguimiento. Construido para el
+   programa de Kerala, que es el referente mundial de paliativos comunitarios. ⚠️ **Parado desde
+   2023-01-07: se adopta como base de fork con presupuesto de mantenimiento, no como producto.**
+2. **Registro de programa y cobertura territorial:** **DHIS2** (BSD-3, medido en c15/c21) como capa
+   de agregación por territorio — es la lógica de P65 trasladada del cribado al paliativo.
+3. **Historia clínica donde no haya EMR:** **OpenMRS** (MPL-2.0) o
+   [claudiumio/geronticare](https://github.com/claudiumio/geronticare) (**MIT, 1.070 B**) para el
+   nivel geriátrico.
+4. **Pronóstico, que es el acto clínico que decide elegibilidad:** [caxambas/multiprog](https://github.com/caxambas/multiprog)
+   (**MIT, 1.078 B**) compara varios modelos pronósticos. Parado desde 2017 pero **es el único
+   componente abierto que hace exactamente ese acto**; se reimplementa su lógica con modelos actuales.
+5. **Extracción desde texto clínico:** [kmacman/Palliative-Consult-NLP](https://github.com/kmacman/Palliative-Consult-NLP)
+   (**MIT, 1.067 B**, MedSpaCy + FastAPI dockerizada) para sacar diagnóstico y motivo de consulta
+   paliativa de notas en texto libre. ⚠️ **MedSpaCy es anglófono: el modelo hay que sustituirlo por
+   uno castellano, y eso es trabajo de proyecto, no de integración.**
+6. **Antecedente regional con licencia limpia:** [thoughtworks/lcm-sayu](https://github.com/thoughtworks/lcm-sayu)
+   (**Apache-2.0, 10.759 B — apéndice eliminado**) es el único activo hispanohablante permisivo del
+   plano; se lee antes de diseñar.
+7. **Capa agéntica:** un agente de **cobertura de programa** que cruce población con equipo
+   disponible y señale **qué territorios no alcanzan la cobertura universal que la ley exige**, con
+   el plazo de octubre de 2027 como línea de base.
+
+**Qué evidencia produce:** cobertura por territorio y por institución contra la exigencia legal,
+composición del equipo especializado frente a lo que pide el decreto, y **tiempo desde derivación
+hasta primera visita** — que es la cifra que un ministerio puede defender en público y la que el
+plazo de 2027 obliga a demostrar.

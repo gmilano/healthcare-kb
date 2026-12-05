@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -564,6 +564,42 @@ etiqueta `NOASSERTION`, así que la competencia no lo encuentra.**
 aplicada a cribado neonatal**; las búsquedas de «AI adoption / regulación de IA / proveedores» en esta
 región **no devolvieron nada específico del plano** — es ausencia de cobertura, no ausencia probada.
 
+
+#### Final de vida y larga duración (c22, 2026-12-05) — ★ LA OBLIGACIÓN MÁS COMPLETA QUE ESTA KB HA MEDIDO, Y LA CAPA DE PRESENTACIÓN ES CERO
+
+**Regulación medida.** **HOPE** (Hospice Outcomes and Patient Evaluation) sustituye al HIS:
+especificaciones de presentación **V1.00.1 en vigor desde el 1-oct-2025**, errata **v1.00.3 de
+16-ene-2026** en producción desde el **18-feb-2026**, envío en **XML** a **iQIES** (que reemplazó
+QIES y CASPER el **1-oct-2025**), recogida del **CY2026 desde el 1-ene-2026** y **umbral de reporte
+del 90%**. **El Validation Utility Tool está publicado en `iqies.cms.gov/vut`.** En residencia, el
+instrumento es **MDS**; en home health, **OASIS**. Todos ellos alimentan **Care Compare / Provider
+Data Catalog**, que es **dato público descargable**.
+
+**Oferta medida, y es el contraste del pase.** Capa de presentación: **CERO**
+(`"hospice item set"` 0, `HQRP hospice` 0, `"hospice quality reporting"` 0,
+`"HOPE assessment" hospice` 0, `hospice XML CMS submission` 0, `"Validation Utility Tool" CMS` 0).
+Único artefacto del mundo sobre el VUT:
+[russjohnson09/iqies-vut-examples](https://github.com/russjohnson09/iqies-vut-examples) (**CC0-1.0,
+6.555 B**, 24 ficheros, **0★**, personal, muerto en 2020, **y de OASIS, no de HOPE**). Capa de
+normalización: **`paciowg` Apache-2.0 en 6 de 6 a 11.357 B** frente a **`HL7` sin licencia en 3 de 3**
+(incluida `fhir-pacio-adi`, pusheada el 2026-12-04). Capa de pago: **MIT y mantenida**
+([Bedrock-Billing/Myelin](https://github.com/Bedrock-Billing/Myelin), 9★, 2026-11-20). Capa de
+análisis sobre dato público: **MIT y creciente** (`home-health-market-intelligence`,
+`home-health-agency-self-audit`, ambos de nov-2026).
+
+**Oportunidad.** **Conformidad ejecutable (P66) y conciliación de reembolso (P67).** La capa de
+presentación **no se vende aquí**: la ocupan cuatro EMR propietarios y el obligado no escribe
+software (Trend 42). Lo que sí se vende es **demostrar** conformidad con el test kit de Inferno
+(Apache-2.0) y **cuadrar el dinero** con el pricer (MIT). Ambas cosas son del cliente, no del
+proveedor, y ninguna requiere pelear por el canal de envío.
+
+**HUECOS DECLARADOS DE NORTH AMERICA:** **CANADÁ NO MEDIDO en este plano** — no se localizó
+instrumento de valoración obligatoria ni equivalente de HOPE/MDS canadiense (interRAI se usa en
+varias provincias, **no verificado en este pase**). **MÉXICO NO MEDIDO** en larga duración. No se
+leyó **ningún texto primario**: ni las especificaciones de HOPE, ni el manual de guía, ni la errata
+v1.00.3 (`cms.gov` **no resuelve desde esta red**). La afirmación de terceros de que existe una
+**cuarta errata** no se pudo confirmar en la propia página de CMS y **queda marcada como no citable**.
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -1007,6 +1043,52 @@ documentable; (c) integración contra la EU SoHO Platform sin SDK público.
 (ver la nota de instrumento del pase c21). No se localizó un **programa de cribado neonatal de ámbito
 UE** — el cribado es competencia nacional, y **no se midieron los paneles nacionales uno a uno**.
 
+
+#### Final de vida y larga duración (c22, 2026-12-05) — CUATRO PAÍSES PUBLICAN EL MEJOR ACTIVO DE SU PLANO Y TRES DE LOS CUATRO LO HACEN SIN LICENCIA
+
+**Regulación medida.** No hay un instrumento europeo único equivalente a HOPE. El marco transversal
+es el **Reglamento de IA de la UE**, *progresivamente vinculante* y con el cumplimiento demostrado
+**en gran medida por autoevaluación**. El informe de **la OMS/Europa de 2026** —primera foto de la
+IA sanitaria en los 27— halla que **los 27 reconocen la mejora de la atención como motor**, que
+**menos de la mitad de los Estados miembros ha creado puestos de IA y datos** en sanidad, y que
+**sólo el 43% de los profesionales declara uso real**. ⚠️ **La búsqueda específica de regulación
+europea de paliativos y larga duración NO devolvió nada utilizable: hueco declarado, no rellenado.**
+
+**Oferta medida, y el patrón es de licencia, no de capacidad.** Cuatro activos nacionales, **tres sin
+derecho de redistribución**:
+[IKNL/PZP-FHIR-R4](https://github.com/IKNL/PZP-FHIR-R4) (**sin licencia**) es la **IG FHIR nacional
+de planificación anticipada de cuidados de Países Bajos**, del instituto del cáncer;
+[nuts-foundation/application-on-nuts-acp-pzp](https://github.com/nuts-foundation/application-on-nuts-acp-pzp)
+(**sin licencia**) su aplicación sobre Nuts;
+[jokkehasathl/icare4old_crosswalks](https://github.com/jokkehasathl/icare4old_crosswalks)
+(**sin licencia**) es el crosswalk **MDS ↔ interRAI** del proyecto **I-CARE4OLD** de Horizonte
+Europa; y **★ [connexiadev/Vodamep](https://github.com/connexiadev/Vodamep)** (**sin licencia**,
+vivo en 2026-02-11) es la *Vorarlberger Datenmeldung Pflege*, **el ÚNICO repo del mundo que
+implementa una presentación regulatoria real de este plano** — y está en un Land austríaco de
+400.000 habitantes.
+
+**Las dos excepciones con licencia limpia son instructivas:**
+[RegioneUmbria-RCB/SISO](https://github.com/RegioneUmbria-RCB/SISO) (**EUPL-1.2, 13.865 B**, 0★), un
+gobierno regional italiano publicando su sistema de servicios sociales, y
+[clarvia-org/clarvia-graph](https://github.com/clarvia-org/clarvia-graph) (**EUPL-1.2, 13.827 B**,
+13★, **pusheado el 2026-12-04**), que cubre los **trámites posteriores al fallecimiento en 196
+países**. **Las dos son EUPL-1.2: en EMEA el licenciante público elige EUPL, y eso significa
+desplegar y modificar sí, empotrar en cerrado no.** El multiagente del plano es alemán y
+**sin licencia** ([goldikolb/Pflegeheim_Ernaehrungsmanagement_Crew](https://github.com/goldikolb/Pflegeheim_Ernaehrungsmanagement_Crew),
+CrewAI, enfermera + médico + dietista en residencia).
+
+**Oportunidad.** **Pedir licencia antes de construir: es la acción de mayor retorno de la región.**
+`Vodamep` es el precedente exacto de lo que el resto del plano necesita y el bloqueo es
+administrativo. Después, **P68 con el crosswalk MDS↔interRAI reimplementado** (no redistribuido), que
+es la pieza que haría comparables Europa y EEUU y que hoy no se puede entregar.
+
+**HUECOS DECLARADOS DE EMEA:** **Reino Unido, Francia, España, Nórdicos y Polonia NO LOCALIZADOS** en
+la capa de oferta de este plano (`"soins palliatifs"` **4**, `palliatieve` **3**,
+`"cure palliative"` **1**; `palliativ` da 353 brutos dominados por la colisión alemana de
+*Palliativ-* en literatura y por `Pflege`=cuidado en contextos no sanitarios). **No se midió
+Oriente Medio ni África.** No se leyó el texto primario de ninguna norma, ni el informe de la
+OMS/Europa de 2026 (**`who.int` no resuelve desde esta red**).
+
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -1428,6 +1510,87 @@ encargo de **CALIDAD DEL DATO Y COBERTURA** encima de un sistema estatal gratuit
 dentro de programas de cribado neonatal en China o India** — buscado explícitamente. No se localizaron
 los paneles de condiciones de Japón, Corea ni Singapur, ni normativa de plazos equivalente a la
 colombiana.
+
+
+#### Final de vida y larga duración (c22, 2026-12-05) — ★ LA MAYOR OFERTA DEL PLANO ESTÁ AQUÍ, ERA INVISIBLE EN INGLÉS, Y CASI TODA SIN LICENCIA
+
+**Regulación y política medidas, y es la región donde el pagador ya existe.** **China**: el seguro
+de larga duración **cubre a más de 300 millones de personas**, se gestiona con plataformas de
+macrodatos, y las autoridades **están explorando incluir servicios de cuidado inteligente y
+dispositivos de asistencia** en la cobertura. **Japón**: en **2026 amplió las subvenciones a robots
+de cuidado, con programas que cubren hasta el 75% del coste de compra**, mientras **no se han
+establecido normas específicas bajo su ley de seguro de larga duración para robots autónomos** de
+limpieza y transporte — hueco de seguridad y responsabilidad abierto. **Corea**: reforma de
+**cuidado integrado de 2026**, que convierte las residencias en centros comunitarios conectando
+sanidad, larga duración y apoyo local; existe un **programa de IA-IoT para personas mayores**.
+**Taiwán**: **Long-Term Care 3.0**, que refuerza la unión entre sanidad y larga duración incluyendo
+cuidado inteligente. Una revisión comparada describe tres vías distintas: **tecnología
+suplementaria en Japón, integración dirigida por el Estado en Corea, y co-evolución exploratoria en
+China**. Y a nivel global, **la OMS ha publicado un borrador de consulta de normas de larga
+duración, descrito como el primer plano operativo específico para este sector.**
+
+**Oferta medida, y es el hallazgo de método del pase.** **La cabeza del plano NO está en inglés.**
+`palliative` tiene cabeza en **12★**; `"elderly care"` la tiene en **205★**:
+[Tang1705/Intelligent-Elderly-Care](https://github.com/Tang1705/Intelligent-Elderly-Care)
+(**SIN LICENCIA**, visión por computador para caídas, emociones e intrusiones en residencia), con
+[marspal-ai/smart-elderly-care](https://github.com/marspal-ai/smart-elderly-care) (24★,
+**sin licencia**),
+[zongjixiaoai66/CommunityElderlyCareServiceSystem](https://github.com/zongjixiaoai66/CommunityElderlyCareServiceSystem)
+(21★, **MIT, 1.073 B**),
+[Mareep-YANG/ws63-elderly-care-system](https://github.com/Mareep-YANG/ws63-elderly-care-system) (8★,
+**Apache-2.0, 11.357 B**) y decenas de gestores de 养老院 en Spring Boot. **Es la población más
+grande del plano en el mundo y la peor licenciada.**
+
+**Y el reparto por término desmiente la lectura fácil:** `安宁疗护` **10**, `临终关怀` **11**,
+`緩和ケア` **4**, `호스피스` **2**. ⇒ **En APAC hay larga duración, no final de vida.** Activos
+permisivos y vivos de la región: [YuriCrystal/caretaiwan](https://github.com/YuriCrystal/caretaiwan)
+(**MIT, 1.080 B**, 10★, PWA + bot de LINE **para cuidadoras migrantes en Taiwán**),
+[bylmdada/changfu-attendance-system](https://github.com/bylmdada/changfu-attendance-system)
+(**MIT, 1.065 B**, 2026-11-25), [45678XYZ/e-Hakka-Care](https://github.com/45678XYZ/e-Hakka-Care)
+(5★, **sin licencia**, compañero en mandarín y **hakka** con sistema de memoria), y en Corea
+`dlthdl321-rgb/long-term-care-resource-allocation-simulation` (**sin licencia**, brecha de oferta de
+76 condados sobre datos públicos). **India aporta el único sistema de programa de paliativos abierto
+del mundo**: [Coronasafe/arike](https://github.com/Coronasafe/arike) (**MIT, 1.075 B**, 456 ficheros,
+Kerala) ⚠️ **parado desde 2023**.
+
+**Oportunidad.** **El diferenciador en APAC no es la funcionalidad —está construida veinte veces—
+sino la ADOPTABILIDAD LEGAL.** La receta es tomar la forma de producto que la región ya validó
+(gestión de residencia y de cuidado domiciliario) y entregarla con licencia limpia, medida por bytes,
+más la capa agéntica que esa población no tiene. Puerta de entrada: **el seguro de larga duración**,
+no el hospital. Y en Japón, el **hueco normativo de los robots autónomos** es trabajo de seguridad y
+responsabilidad que alguien tendrá que hacer.
+
+**HUECOS DECLARADOS DE APAC:** **Australia y Nueva Zelanda se tratan abajo con su propia obligación**
+(tienen la mejor del plano después de EEUU). **No medidos: Indonesia, Filipinas, Tailandia, Vietnam,
+Malasia, Singapur y Hong Kong.** No se leyó **ningún texto primario**: ni la ley japonesa de seguro
+de larga duración, ni la reforma coreana de 2026, ni Long-Term Care 3.0, ni el borrador de la OMS.
+**El japonés y el coreano del paliativo están medidos y son casi cero; el chino de la larga duración
+NO se agotó** — `养老` devuelve ruido político masivo y hay que censarlo con términos compuestos.
+
+#### Australia y Nueva Zelanda (c22, 2026-12-05) — EL SEGUNDO CONTROL LIMPIO DEL TREND 42, Y CONFIRMA
+
+**Regulación medida.** La **Aged Care Act 2024** sustituye a la de 1997 ⚠️ **(las fuentes discrepan
+sobre la entrada en vigor: 1-jul-2025 frente a 1-nov-2025 — VERIFICAR en legislation.gov.au antes de
+cotizar)**. Las **Aged Care Rules 2025** obligan al proveedor registrado a **entregar un informe de
+indicadores de calidad al System Governor cada periodo de reporte** (periodo definido en la
+s.166-115). **AIHW GEN publica el resultado trimestralmente**: en **abr-jun 2026** la fecha de envío
+fue el **21-jul-2026** y el dato disponible cubrió el **99,8% de las 2.569 residencias**
+subvencionadas. En **ene-mar 2026**: **70%** cumplió el objetivo de minutos totales de cuidado,
+**81%** el de minutos de enfermera registrada y **94%** declaró cobertura de enfermera 24/7.
+
+**Oferta medida: la misma forma que EEUU.** Capa de presentación **vacía**. Capa de análisis
+**poblada, diminuta, universitaria y sin licencia**:
+`setsuna-214/Aged_Care_Australia_Prediction_Model`, `Alexandro2999/dvn-at3-aged-care-gap` (cuadro de
+brecha de calidad y acceso), `Kewdayz` (predictor de centros), `setsuna-214/Matilda_Viz_Competition`.
+El repo con más estrellas de `"aged care"` es [print-hi/rit](https://github.com/print-hi/rit) (9★,
+**SIN LICENCIA**) y es **actuarial, no clínico**.
+
+**Por qué importa.** Australia mantiene constantes obligación, ingestor **y dato público**, y publica
+notas técnicas. **La capa de presentación sigue vacía igualmente.** Dos jurisdicciones independientes
+(EEUU y Australia), misma forma, misma causa: **el obligado no escribe software.** ⇒ **Oportunidad:
+P68, porque todo el análisis existente es académico y sin licencia, y el proveedor necesita el ANTES
+del envío, no el envío.** **NUEVA ZELANDA: NO MEDIDA** (usa interRAI de forma generalizada según
+fuentes secundarias, **no verificado**).
 
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
@@ -1933,6 +2096,63 @@ este plano. **No se leyó el texto primario** de la Resolución 117 de 2026 ni d
 (`physionet.org`, `who.int` y los portales oficiales **no resuelven desde esta red**: ver nota de
 instrumento). El consenso de **vigilancia de anomalías congénitas en ALC** apareció en las búsquedas y
 **no se leyó: lectura pendiente para el próximo pase.**
+
+
+#### Final de vida y larga duración (c22, 2026-12-05) — ★ LA REGIÓN CON EL PLAZO LEGAL VIVO, Y OTRA VEZ LA OFERTA ABIERTA MÁS POBRE
+
+**Como en c21, LATAM tiene la norma más accionable y la oferta más escasa. Pero esta vez hay un
+PLAZO con fecha de vencimiento, y cae dentro del horizonte comercial.**
+
+- **★ URUGUAY — el artefacto más explotable del plano en el mundo.** La **Ley 20.179** de cuidados
+  paliativos, **aprobada el 8-ago-2023**, se **reglamentó el 8-oct-2025**, y el decreto fijó un
+  **plazo máximo de DOS AÑOS para que las instituciones de salud, públicas y privadas, adecúen sus
+  servicios, conformen equipos especializados y garanticen cobertura universal**. ⇒ **El plazo vence
+  en octubre de 2027**: 2026 y 2027 son la ventana de implantación, con obligación escrita y sujeto
+  obligado identificado. **Es el caso de prueba de la receta P69.** ⚠️ Uruguay aprobó además la
+  **eutanasia (Ley 20.431**, decreto reglamentario de **15-abr-2026)**: **es una ley DISTINTA de la de
+  paliativos y no debe mezclarse en una propuesta.**
+- **ARGENTINA — marco nacional reglamentado.** **Ley 27.678** (2022) de acceso integral a los
+  cuidados paliativos, **reglamentada por el Decreto 311/2023**.
+- **CHILE — derecho universal.** **Ley 21.375** (2021) consagra los cuidados paliativos y los
+  derechos de las personas con enfermedades terminales o graves. ⚠️ **Una fuente de 2020 la describe
+  como limitada a pacientes oncológicos: la fuente es anterior a la ley y puede estar desactualizada.
+  VERIFICAR el alcance antes de cotizar.**
+- **COLOMBIA — la más antigua de la región.** **Ley 1733 de 2014**, que regula los cuidados
+  paliativos para enfermedad terminal, crónica e irreversible.
+- **BRASIL — no establecido en este plano.** La búsqueda no devolvió norma federal de paliativos
+  verificable. **Hueco declarado.**
+
+**Contexto regional de IA sanitaria, medido:** la proporción de *healthtech* de la región que usa IA
+pasó del **14% al 20% entre 2022 y 2024**; un mapa de **41 actores** del sector sitúa a **Brasil como
+dominante**, con México, Colombia, Argentina, Chile, Costa Rica y Guatemala presentes. **Brasil no
+tiene marco unificado de IA**: la **Resolución 2.454/2026 del CFM** rige el uso médico (es la misma
+norma que c21 usó en P4), con **ANVISA** y **ANPD** supervisando. **PAHO/OMS** trabaja desde
+**jun-2026** en una hoja de ruta regional de gobernanza, regulación y financiación.
+
+**Oferta medida, y es el punto débil.** **No se localizó NINGÚN sistema de programa de paliativos de
+origen latinoamericano con licencia y mantenimiento.** Lo que hay:
+[thoughtworks/lcm-sayu](https://github.com/thoughtworks/lcm-sayu) (**Apache-2.0, 10.759 B — apéndice
+eliminado**, 1★, parado en **2021-01-08**), **el único activo del plano publicado por una consultora
+global y el único hispanohablante permisivo**; y después, proyectos personales y académicos:
+`leandroantonielli/evaluacionpaliativos` (evaluación inicial para paliativos domiciliarios),
+`naatylara/Projeto-Integrado-Cuidados-Paliativos` (**MIT**), `RoYoR5/paliviarte_v1`, `Shimberly/Kusi`
+(prototipo móvil), `towerhouse/MobileHealthAndroid` (sección de paliativos del Hospital Maciel,
+Montevideo, **2017**). Conteo: `"cuidados paliativos"` **56 brutos**, y **ninguno es un sistema de
+programa adoptable**.
+
+⇒ **Ninguna administración sanitaria latinoamericana publica código de este plano**, igual que en
+c21. **Y aquí el contraste es más agudo que en el cribado: hay un plazo legal con fecha, sujeto
+obligado y cobertura universal exigida, y la oferta abierta regional son prototipos de estudiante.**
+Esa asimetría **es** la oportunidad: P69 monta el programa sobre `Coronasafe/arike` (MIT, India) y
+DHIS2, porque el componente regional no existe.
+
+**HUECOS DECLARADOS DE LATAM:** **Brasil sin norma federal de paliativos verificada. México, Perú,
+Paraguay, Bolivia, Ecuador y Centroamérica NO LOCALIZADOS** en este plano. **No se leyó NI UN texto
+primario**: ni la Ley 20.179 ni su decreto de 8-oct-2025, ni la 27.678/Decreto 311/2023, ni la
+21.375, ni la 1733 de 2014 (los portales oficiales **no resuelven desde esta red**). El **Atlas de
+Cuidados Paliativos de las Américas 2025** apareció en las búsquedas y **NO se leyó: lectura
+pendiente y es la de mayor valor para el próximo pase de esta región.** La **larga duración**
+(residencias, seguro de dependencia) **NO SE MIDIÓ en LATAM**: es un hueco entero.
 
 ## Gaps verificados — por función, no por silencio
 
@@ -3619,3 +3839,130 @@ salud conductual (c14), población (c13), diagnóstico (c12), medicamento (c11),
    la Resolución 117 de 2026 (Colombia) y la norma brasileña **en cuanto la red lo permita**.
 5. **Vigilar el falsador de c21:** un LIS o validador de mensaje de cribado neonatal permisivo,
    mantenido, >25★ y **sin dataset público detrás**. Si aparece, la ley de este pase cae.
+
+## Pase 2026-12-05 (c22) — el plano del final de la vida: las tres precondiciones de financial 22 se cumplen TODAS y la oferta es cero, porque falta una cuarta
+
+### Tamaño de mercado — y aquí la dispersión es la MENOR de los tres últimos pases, pero el desglose no existe
+
+Las dos cifras localizadas para el software de hospice son **0,85 MM USD (2025)** y **1,2 MM USD
+(2025)** para definiciones casi idénticas ⇒ **1,4x de dispersión**, frente a 2,66x en c20 y 3,77x en
+c21. **Pero la mejora es engañosa: ningún informe desglosa por proveedor**, y el dato de larga
+duración sólo aparece como proyección de EEUU a **4,11 MM USD para 2033**. Un informe de cuota
+aparece citado como *Hospice Management Software Market* a 1,2 MM USD y otro como *hospice software
+market* a 0,85 MM: **podrían ser el mismo mercado con nombre distinto. Usad la dirección, no el
+punto**, y para el dimensionamiento real usad el denominador físico, que sí es público: **~2.569
+residencias subvencionadas en Australia** y **12.409 agencias de home health en EEUU** (contadas en
+los ficheros públicos de CMS por `home-health-market-intelligence`).
+
+### Players del plano — y por SEXTA vez el mejor licenciante NO es el regulador, pero aquí es un caso NUEVO
+
+Las cinco veces anteriores (c17, c18, c19, c20, c21) el mejor licenciante fue un contratista, un
+organismo de normalización o una ONG. **Aquí el mejor licenciante y el peor son el MISMO PROGRAMA.**
+PACIO publica su utillaje en `paciowg` bajo **Apache-2.0 en 6 de 6 repos, los seis a 11.357 B
+exactos**, y sus guías de implementación en `HL7` **sin licencia en 3 de 3**, incluida
+`fhir-pacio-adi` —la norma de Directivas Anticipadas— **pusheada el 2026-12-04**. Y el repo
+`paciowg/PQRS`, que es la IG FHIR **del propio ingestor iQIES**, es el único de su organización sin
+licencia y está **muerto desde 2020-12-03**.
+
+⇒ **La frontera de licencia de este plano es ORGANIZATIVA, no jurisdiccional (c17), ni de tier (c19),
+ni por fichero (c20).** Es el defecto de licencia **Nº 18** de esta KB, y el más barato de arreglar
+de todos los registrados: **son tres ficheros `LICENSE` en una organización que ya licencia en
+Apache-2.0 al lado.**
+
+**Los demás actores, por capa:** el **oligopolio de EMR post-agudo** (cuatro plataformas concentran
+la mayoría del mercado de EMR de hospice según una guía sectorial que **no las nombra**; Homecare
+Homebase **se autoatribuye** un 42% de home health y hospice combinados — **no citable como
+medición**); **CMS** como ingestor y, en la capa de pago, como **publicador de la lógica del pricer**,
+que es lo que hace que esa capa sí tenga comunes; **AIHW** en Australia como publicador del dato; y
+en APAC **los aseguradores públicos de larga duración**, que son el pagador que en Occidente falta.
+
+### ⚠️ Nota de instrumento — una trampa NUEVA que infla, y un coste que ya estaba avisado
+
+1. **★ Trampa de licencia de signo contrario a todas las anteriores.**
+   `samrickman/evaluate-llm-gender-bias-ltc` sirve un `LICENSE` de **47.701 B — 46 veces la constante
+   MIT— que ES MIT**: grant canónico íntegro, seguido de **85 encabezados de licencia** de sus
+   dependencias tras la frase *«This project also makes use of the following libraries»*. **El efecto
+   legal está intacto y GitHub lo reporta NOASSERTION.** ⇒ **Quinta causa medida de un MIT no
+   canónico** (tras cosecha, replegado, truncamiento y **BOM** —`dungnotnull/elderly-tech-...`,
+   1.120 B, medido también en este pase—) **y la primera que INFLA.** Cuatro de las cinco son
+   benignas; sólo el truncamiento de financial 22 cambia el derecho.
+2. **Apache-2.0 canónico a 11.357 B: 9 de 9 en este pase**, más 11.358 B en `perfuse`. **La constante
+   del byte cruza industrias; el hash de 12 hex no.** Y **segunda instancia de apéndice eliminado
+   (`thoughtworks/lcm-sayu`, 10.759 B) que NO converge con la de financial 22 (10.173 B)**: las
+   variantes truncadas no tienen constante.
+3. **`gh api repos/{owner}/{repo}` sigue bloqueado para repos fuera del alcance de la sesión y lo
+   volví a pagar** con una llamada perdida de 40 repos, pese al aviso de financial 22. **Sustituto que
+   funciona y que esta KB debe usar siempre: `search/repositories` con `repo:owner/name` concatenados
+   (~20 por consulta), que devuelve estrellas y `pushed_at` de una vez.**
+4. **El censo por API contradijo a la web otra vez.** Una búsqueda web de «open source hospice quality
+   reporting» devuelve directorios de proveedores comerciales; **la API devuelve cero**. Y al revés:
+   la web no menciona la población china de 智慧养老 y **la API la pone en 205★**. **Censad por API.**
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase
+
+- El **42%** de Homecare Homebase (autodeclarado, y de home health + hospice combinados).
+- Los **nombres** de las cuatro plataformas del oligopolio (la fuente no los da).
+- **Cuota de hospice de PointClickCare / WellSky / MatrixCare**: buscada y **no encontrada**.
+- La **cuarta errata de HOPE** (afirmada por un tercero, **no confirmada en CMS**).
+- La fecha de entrada en vigor de la **Aged Care Act 2024** (**1-jul-2025 vs 1-nov-2025**, en
+  conflicto entre fuentes).
+- El alcance **sólo oncológico** de la Ley 21.375 de Chile (fuente anterior a la propia ley).
+- Que **`OpenHCOS/corpus-ltc`** sea un corpus de larga duración (**medido como falso**).
+- Que **interRAI** sea el instrumento oficial de Canadá o Nueva Zelanda (**fuentes secundarias, no
+  verificado**).
+- **Toda cifra regulatoria de este pase es resultado de búsqueda con fuente nombrada, NO lectura de
+  byte**: el defecto de red persiste y legal 25 lo zanjó. No se reintentó.
+
+### 📋 Gap register — censos YA HECHOS para el próximo pase de healthcare (NO los repitáis)
+
+**LEED PRIMERO el defecto de autoenvenenamiento: las cuentas de esta lista se vuelven aciertos de sí
+mismas. EXCLUID TODAS las secciones de registro del censo, no sólo la última. Y MUESTREAD, no
+contéis.** En este pase funcionó: `palliative` daba 4 y `hospice` 4, **y los ocho eran filas de
+registro**.
+
+**VÍRGENES CONFIRMADOS (0 real descontando filas de registro):**
+- **★ NOMINADO: sepsis** — `sepsis`. **Es el candidato más fuerte y es el experimento que este pase
+  deja abierto, porque invierte las dos variables a la vez.** El obligado **sí es productor de
+  software** (hospitales grandes con ingeniería propia, al contrario que los ~5.800 hospices), el
+  artefacto es **clínico y de minutos** (la hora cero del antibiótico), existe **medida obligatoria
+  de CMS (SEP-1)** y existen **datasets públicos con sepsis anotada (MIMIC, eICU)**. ⇒ **El Trend 42
+  predice oferta abierta ALTA y en la capa de DETECCIÓN; el Trend 43 predice que la de presentación
+  siga vacía incluso aquí. Si la capa de presentación de SEP-1 tiene oferta permisiva, la cuarta
+  precondición del Trend 42 CAE.** Ese es el motivo de la nominación.
+- **enfermedad rara** (`rare disease`), **control de infección** (`infection control`), **registro de
+  tumores** (`tumor registry`), **nutrición**, **rehabilitación** (`rehabilitat`), **oftalmología**
+  (`ophthalmolog`).
+- **odontología** — `dental` sigue **1 real**; la colisión española se reproduce por tercer pase
+  (`occidental`/`incidental`/`accidental`). Virgen.
+
+**YA CUBIERTOS — NO SON PLANOS NUEVOS:** **final de vida, hospice, paliativos y larga duración (ESTE
+PASE: `palliative` 512 brutos, `hospice` 753, `"long-term care"` 362, `"nursing home"` 1.561,
+`"advance care planning"` 96, `POLST` 214 **homónimo total**, `interRAI`, `"post-acute care"`,
+`iQIES` 28, HOPE, MDS, OASIS, `"aged care"`, y por idioma `安宁疗护` 10 / `临终关怀` 11 / `緩和ケア` 4
+/ `호스피스` 2 / `"cuidados paliativos"` 56 / `palliativ` 353 / `"soins palliatifs"` 4 /
+`palliatieve` 3 / `"cure palliative"` 1)**, cribado neonatal (c21), sangre/transfusión (c20), órgano
+y trasplante (c19), prehospitalario (c18), registro civil (c17), cadena de suministro (c16),
+plantilla (c15), salud conductual (c14), población (c13), diagnóstico (c12), medicamento (c11),
+dispositivo (c10).
+
+**Acciones concretas que quedan abiertas, la primera es la de mayor valor:**
+1. **★ PEDIR LICENCIA A `connexiadev/Vodamep`** (Vorarlberg, Austria). **Es el único repo del mundo
+   que implementa una presentación regulatoria real de este plano**, está vivo (2026-02-11) y el
+   bloqueo es puramente administrativo. **Mayor retorno por correo enviado de todo el pase.**
+2. **Pedir los tres ficheros `LICENSE` a HL7** para `fhir-pacio-adi`, `fhir-pacio-cognitive-status` y
+   `fhir-pacio-functional-status`, y el de `paciowg/PQRS`. **La organización hermana ya licencia en
+   Apache-2.0: es un trámite, y desbloquea la norma central del plano.**
+3. **Pedir licencia a `IKNL/PZP-FHIR-R4`** (IG nacional de ACP de Países Bajos), a
+   `jokkehasathl/icare4old_crosswalks` (crosswalk MDS↔interRAI de Horizonte Europa) y a
+   `OHNLP/MedCGA` (valoración geriátrica integral).
+4. **Verificar si APRA-style: ¿recoge iQIES la valoración contra una taxonomía publicada?** Las
+   especificaciones XML de HOPE y el VUT **no se leyeron** (`cms.gov` no resuelve). **Si el esquema
+   XML está publicado como fichero, el Trend 42 se puede probar aún más fino.**
+5. **Leer el Atlas de Cuidados Paliativos de las Américas 2025** — apareció en las búsquedas y no se
+   abrió. **Es la lectura de mayor valor para LATAM.**
+6. Sigue pendiente de c19: **pedir licencia a `hansdeferrante/Eurotransplant_ETKidney_simulator`**;
+   de c21: **resolver la licencia del dataset CTU-UHB en PhysioNet** y **pedir fichero de licencia a
+   `whitewolfkhan/Mago-AI`** y `AnneFischer/cocoon-project`.
+7. **Vigilar el falsador del Trend 42:** un validador o presentador permisivo de HOPE/OASIS/MDS,
+   mantenido, **>25★ y publicado por alguien que NO sea proveedor de EMR**. Si aparece, la cuarta
+   precondición cae y hay que preferir la versión de tres términos de financial 22.

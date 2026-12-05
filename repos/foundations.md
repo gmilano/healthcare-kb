@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -1458,3 +1458,93 @@ c20 midió las licencias «por bytes en clones locales». **Medido en este pase:
 (bytes reales, md5, no etiqueta) a **una fracción del coste**: sin pack, sin `index-pack`, sin disco.
 **RECOMENDACIÓN PARA LA FLOTA: barrer licencias con `raw` + `curl -s -w '%{http_code}'` sobre
 `LICENSE LICENSE.md LICENSE.txt COPYING NOTICE`, y clonar sólo cuando haya que leer el árbol.**
+
+## Pase 2026-12-05 (c22) — el substrato del final de la vida: el grupo de normalización licencia su HERRAMIENTA en Apache y su NORMA sin licencia, dentro del MISMO programa
+
+**El hallazgo de substrato de este pase es una frontera de licencia que no sigue al programa ni al
+regulador: sigue a la ORGANIZACIÓN DE GITHUB.** El programa **PACIO** (Post-Acute Care
+Interoperability, el esfuerzo de interoperabilidad del cuidado post-agudo en EEUU, que es donde viven
+hospice, residencia y home health) publica en dos sitios:
+
+- en la organización **`paciowg`**, su **utillaje**: y es **Apache-2.0 en 6 de 6 repos medidos, los
+  seis a 11.357 B exactos** — el mismo constante canónico que financial 22 midió en otra industria,
+  replicado aquí;
+- en la organización **`HL7`**, sus **guías de implementación**: y es **SIN LICENCIA en 3 de 3**,
+  incluida la de Directivas Anticipadas, **pusheada el 2026-12-04, el día antes de este pase**.
+
+**Mismo programa, mismas personas, mismo acto regulatorio, y el derecho de redistribución depende de
+en qué organización cayó el repo.** Es el defecto de licencia Nº 18 de esta KB y la primera vez que
+la frontera es *organizativa* en vez de jurisdiccional (c17), de tier (c19) o de fichero (c20).
+
+| Repo | Licencia | Descripción | Stars | Último push | Región |
+|---|---|---|---|---|---|
+| [paciowg/pseudo-ehr](https://github.com/paciowg/pseudo-ehr) | **Apache-2.0 verificada por bytes** (11.357 B canónicos) | Simulador de EHR de centro asistencial sobre FHIR. **Clonado y medido: 380 ficheros, 163 de código.** Es el banco de pruebas del plano: permite desarrollar contra las IG de PACIO sin tocar un EHR real ni PHI | 6 | 2026-08-25 | North America |
+| [paciowg/pacio-test-kit](https://github.com/paciowg/pacio-test-kit) | **Apache-2.0 verificada por bytes** (11.357 B) | **Test kit de Inferno** para evaluar conformidad de una API con las IG de PACIO. **169 ficheros, 133 de código.** El activo más vendible del plano: es la pieza que convierte «cumplimos» en evidencia ejecutable | 1 | 2026-01-05 | North America |
+| [paciowg/del](https://github.com/paciowg/del) | **Apache-2.0 verificada por bytes** (11.357 B) | IG FHIR de la **Data Element Library de CMS** — el diccionario de los elementos de las valoraciones obligatorias post-agudas. Parado desde 2022, pero es el puente entre el ítem de la valoración y FHIR | 4 | 2022-12-09 | North America |
+| [paciowg/PACIO-Project](https://github.com/paciowg/PACIO-Project) | **Apache-2.0 verificada por bytes** (11.357 B) | Documentos administrativos del grupo: carta, agendas, actas y grabaciones. **Donde se lee qué va a ser obligatorio antes de que lo sea** | 7 | 2026-11-24 | North America |
+| [HL7/fhir-pacio-adi](https://github.com/HL7/fhir-pacio-adi) | **SIN LICENCIA** (LICENSE/.md/.txt/COPYING los cuatro 404, rama `master`) | **IG FHIR de Interoperabilidad de Directivas Anticipadas** (Advance Directive Interoperability). Es **la norma central del final de la vida en EEUU** y el repo más activo de los tres de HL7 en este plano. **Pusheado el 2026-12-04 y sin derecho de redistribución** | 7 | 2026-12-04 | North America |
+| [Bedrock-Billing/Myelin](https://github.com/Bedrock-Billing/Myelin) | **MIT verificada por bytes** (1.065 B, copyright «LibrePPS») | Toolkit Python con acceso unificado a los **groupers y pricers de CMS** — incluido el de hospice. **La capa de PAGO del plano SÍ tiene oferta permisiva y mantenida, al contrario que la de presentación: la diferencia es que CMS publica la lógica del pricer** | 9 | 2026-11-20 | North America |
+| [russjohnson09/iqies-vut-examples](https://github.com/russjohnson09/iqies-vut-examples) | **CC0-1.0 verificada por bytes** (6.555 B) | **El ÚNICO artefacto del mundo que toca el Validation Utility Tool de iQIES.** 24 ficheros, 18 de código: `vut.js`, `processor.js` y XML de prueba `VUT-TEST-OASIS-{GOOD,BAD}*.xml`. ⚠️ **Es de OASIS (home health), NO de HOPE (hospice)** — ver el Trend 42. Personal, 0★, abandonado en 2020, dominio público | 0 | 2020-02-24 | North America |
+| [BioDream-LLC/perfuse](https://github.com/BioDream-LLC/perfuse) | **Apache-2.0 verificada por bytes** (11.358 B) | Motor de integración sanitaria con **HL7 v2, FHIR, DICOM, X12 y CDA en un solo binario estático**. X12 es lo que importa aquí: es el formato de la facturación de hospice. Pusheado el 2026-12-04 | 3 | 2026-12-04 | Global |
+| [Coronasafe/arike](https://github.com/Coronasafe/arike) | **MIT verificada por bytes** (1.075 B) | **El único sistema de PROGRAMA de cuidados paliativos del mundo con licencia permisiva.** Gestión de visitas domiciliarias, equipos y seguimiento, construido para el programa de paliativos de Kerala (India). **456 ficheros, 218 de código** — substancia real. ⚠️ **Parado desde 2023-01-07** | 12 | 2023-01-07 | APAC |
+| [kmcconeghy/mdsR](https://github.com/kmcconeghy/mdsR) | **GPL-3.0 verificada por bytes** (34.904 B, variante markdown) | Paquete R para trabajar con las valoraciones **MDS** de residencias. **Copyleft fuerte: sirve para analizar, no para empotrar.** Es el único paquete nombrado del dato de valoración de larga duración | 1 | 2019-03-17 | North America |
+| [sdhealthconnect/leap-consent-ui](https://github.com/sdhealthconnect/leap-consent-ui) | **GPL-3.0 verificada por bytes** (35.149 B, texto plano) | Interfaz de gestión de **consentimiento** del proyecto LEAP, que cubre directivas anticipadas. GPL-3.0: despliegue sí, empotrado no | 9 | 2022-11-08 | North America |
+| [thoughtworks/lcm-sayu](https://github.com/thoughtworks/lcm-sayu) | **Apache-2.0 verificada por bytes** (10.759 B — **APÉNDICE ELIMINADO**, 598 B menos que el canónico) | Herramienta de cuidados paliativos publicada por **Thoughtworks**. **El único activo de este plano publicado por una consultora global, y el único de origen hispanohablante con licencia permisiva.** Parado desde 2021-01-08 | 1 | 2021-01-08 | LATAM |
+| [COVID19Tracking/ltc-data-processing](https://github.com/COVID19Tracking/ltc-data-processing) | **Apache-2.0 verificada por bytes** (11.357 B canónicos) | API de procesamiento de los datos de **centros de larga duración** del COVID Tracking Project. Archivado de hecho (2022), pero es el mejor ejemplo medido de tubería permisiva sobre dato público de residencias | 4 | 2022-03-14 | North America |
+| [claudiumio/geronticare](https://github.com/claudiumio/geronticare) | **MIT verificada por bytes** (1.070 B) | EHR especializado en **cuidado geriátrico**. Joven y vivo (2026-11-19). Es el candidato más limpio a base empotrable del plano residencial | 4 | 2026-11-19 | Global |
+| [RegioneUmbria-RCB/SISO](https://github.com/RegioneUmbria-RCB/SISO) | **EUPL-1.2 verificada por bytes** (13.865 B, en `LICENSE.md`) | *Sistema Informativo Servizi Sociali* de la **Regione Umbria** (Italia). **Un gobierno regional europeo publicando el sistema de servicios sociales — el acto de licenciamiento más limpio de EMEA en este plano**, aunque el repo esté a 0★ | 0 | 2026-06-17 | EMEA |
+
+**Quince repos de substrato, y la cuenta de licencias es el dato:** 6 Apache-2.0 (todos del mismo
+grupo de trabajo), 4 MIT, 2 GPL-3.0, 1 EUPL-1.2, 1 CC0-1.0 y **1 sin licencia que es justamente la
+norma central del plano**.
+
+### Substrato EMEA y APAC: existe, y está peor licenciado que el de NA
+
+Tabulado aparte porque **ninguno de los cuatro es adoptable y los cuatro son el mejor activo de su
+país** — es el patrón que c19 vio en el simulador de Eurotransplant, repetido en cuatro países:
+
+| Repo | Licencia (medida) | Qué es | ★ | Push | Región |
+|---|---|---|---|---|---|
+| [IKNL/PZP-FHIR-R4](https://github.com/IKNL/PZP-FHIR-R4) | **SIN LICENCIA** | IG FHIR R4 de **Proactieve Zorgplanning** (planificación anticipada de cuidados) del IKNL, el instituto del cáncer de Países Bajos. **Es la IG nacional de ACP de un país entero** | 3 | 2026-08-18 | EMEA |
+| [jokkehasathl/icare4old_crosswalks](https://github.com/jokkehasathl/icare4old_crosswalks) | **SIN LICENCIA** | **Crosswalk MDS ↔ interRAI** desarrollado en el proyecto **I-CARE4OLD** (Horizonte Europa). La pieza que permitiría comparar valoraciones entre EEUU y Europa, y no se puede redistribuir | 1 | 2023-08-10 | EMEA |
+| [connexiadev/Vodamep](https://github.com/connexiadev/Vodamep) | **SIN LICENCIA** (NOASSERTION en el escáner) | *Vorarlberger Datenmeldung Pflege*: el **reporte obligatorio de datos de cuidados del Land de Vorarlberg** (Austria). **El ÚNICO repo del mundo que implementa una presentación regulatoria real de este plano** — y no tiene licencia. Vivo (2026-02-11) | 1 | 2026-02-11 | EMEA |
+| [YuriCrystal/caretaiwan](https://github.com/YuriCrystal/caretaiwan) | **MIT verificada por bytes** (1.080 B) | PWA de larga duración + bot de LINE del lado familiar **para cuidadoras migrantes en Taiwán**. Permisivo, vivo y resuelve una barrera real de APAC | 10 | 2026-07-18 | APAC |
+
+⇒ **`connexiadev/Vodamep` merece un correo.** Es, literalmente, el único precedente abierto de la
+cosa que todo el plano necesita (presentar la valoración obligatoria al ingestor del regulador), y el
+bloqueo es administrativo, no técnico. **Acción de mayor valor que deja este pase.**
+
+### Nota de instrumento — dos constantes confirmadas y una trampa NUEVA de signo contrario
+
+1. **Apache-2.0 canónico a 11.357 B se replica a través de industrias: 9 de 9 medidos en este pase**
+   (6 de `paciowg`, `OpenHCOS/corpus-ltc`, `COVID19Tracking/ltc-data-processing`,
+   `Mareep-YANG/ws63-elderly-care-system`), más `BioDream-LLC/perfuse` a 11.358 B. **Es el mismo par
+   11.357/11.358 que financial 22 midió.** La constante del BYTE sirve; el hash de 12 hex no.
+2. **Segunda instancia medida de Apache con el APÉNDICE eliminado, y NO converge con la primera.**
+   `thoughtworks/lcm-sayu` da 10.759 B: `grep -c APPENDIX` = 0 y el fichero termina en
+   *«limitations under the License.»*, exactamente 598 B por debajo del canónico. financial 22 midió
+   el mismo defecto en `iuriikogan/Audit-Agent` a **10.173 B**. ⇒ **Las variantes truncadas NO tienen
+   constante propia: el punto de corte cambia. Sólo el canónico es constante.**
+3. **★ TRAMPA NUEVA, y es la primera que INFLA el contador en vez de encogerlo.**
+   `samrickman/evaluate-llm-gender-bias-ltc` sirve un `LICENSE` de **47.701 B** — **46 veces** la
+   constante MIT — que **empieza con el grant MIT canónico íntegro** y después dice *«This project
+   also makes use of the following libraries, which are licensed as follows»* seguido de **85
+   encabezados de licencia** de sus dependencias. **El proyecto ES MIT y el efecto legal está
+   intacto.** GitHub lo reporta **NOASSERTION**: una mentira de escáner por un fichero *demasiado
+   completo*. ⇒ **Quinta causa medida de un MIT no canónico, tras cosecha (gaming 37), replegado
+   (legal 25), truncamiento (financial 22) y BOM (este pase, `dungnotnull/elderly-tech-...`, 1.120 B).
+   CUATRO de las cinco son benignas y UNA cambia el efecto legal. El recuento de bytes acota el
+   conjunto de candidatos; NUNCA identifica la licencia. Leed la primera línea y buscad el verbo de
+   concesión.**
+4. **`gh api repos/{owner}/{repo}` sigue BLOQUEADO para repos fuera del alcance de la sesión**
+   («GitHub access to this repository is not enabled»), tal como avisó financial 22 — y lo volví a
+   pagar con una llamada perdida de 40 repos. **El sustituto que SÍ funciona y que esta KB debe usar
+   siempre: `search/repositories` con `repo:owner/name` concatenado, hasta ~20 por consulta**, que
+   devuelve `stargazers_count` y `pushed_at` en una sola llamada.
+5. **Rama por `git ls-remote --symref`, otra vez imprescindible: 9 de los 19 repos verificados por
+   bytes están en `master`** (los 4 de `HL7`, `paciowg/del`, `paciowg/PACIO-Project`,
+   `paciowg/CSV-to-FSH-app`, `paciowg/sample-data`, `thoughtworks/lcm-sayu`, `kmcconeghy/mdsR`,
+   `sdhealthconnect/leap-consent-ui`, `OpenHCOS/corpus-ltc`, `connexiadev/Vodamep`,
+   `RegioneUmbria-RCB/SISO`, `caxambas/multiprog`, `kmacman/Palliative-Consult-NLP`,
+   `Tang1705/Intelligent-Elderly-Care`). **Usar `HEAD` en la URL de `raw` evita el problema de raíz y
+   es lo que hace esta KB desde c21: no fijéis `main`.**

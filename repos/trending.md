@@ -1,12 +1,58 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-12-05 (c22) — el utillaje del grupo de normalización es Apache-2.0 en 6 de 6, y sus NORMAS son sin-licencia en 3 de 3
+
+**El contraste de la semana, y no es entre dos repos sino entre dos organizaciones del MISMO
+programa.** PACIO (Post-Acute Care Interoperability) es el esfuerzo que define cómo viajan las
+valoraciones obligatorias de hospice, residencia y home health en EEUU. Publica en dos orgs:
+
+| Repo | Licencia (medida) | ★ | Push |
+|---|---|---|---|
+| [paciowg/PACIO-Project](https://github.com/paciowg/PACIO-Project) | Apache-2.0 canónico (11.357 B) | 7 | 2026-11-24 |
+| [paciowg/pseudo-ehr](https://github.com/paciowg/pseudo-ehr) | Apache-2.0 canónico (11.357 B) | 6 | 2026-08-25 |
+| [paciowg/del](https://github.com/paciowg/del) | Apache-2.0 canónico (11.357 B) | 4 | 2022-12-09 |
+| [paciowg/sample-data](https://github.com/paciowg/sample-data) | Apache-2.0 canónico (11.357 B) | 3 | 2025-02-04 |
+| [paciowg/CSV-to-FSH-app](https://github.com/paciowg/CSV-to-FSH-app) | Apache-2.0 canónico (11.357 B) | 2 | 2023-07-06 |
+| [paciowg/pacio-test-kit](https://github.com/paciowg/pacio-test-kit) | Apache-2.0 canónico (11.357 B) | 1 | 2026-01-05 |
+| [HL7/fhir-pacio-adi](https://github.com/HL7/fhir-pacio-adi) | **SIN LICENCIA** | 7 | **2026-12-04** |
+| [HL7/fhir-pacio-cognitive-status](https://github.com/HL7/fhir-pacio-cognitive-status) | **SIN LICENCIA** | 2 | 2021-10-26 |
+| [HL7/fhir-pacio-functional-status](https://github.com/HL7/fhir-pacio-functional-status) | **SIN LICENCIA** | 2 | 2021-10-26 |
+| [paciowg/PQRS](https://github.com/paciowg/PQRS) | **SIN LICENCIA** | 0 | 2020-12-03 |
+
+⇒ **6 de 6 en Apache-2.0 a la misma cifra de bytes, y 3 de 3 de HL7 sin licencia.** La excepción
+`paciowg/PQRS` es la que más duele: es la **IG FHIR para el sistema iQIES de CMS** — el ingestor al
+que hay que presentar la valoración — y es el único repo de la org `paciowg` sin licencia,
+**abandonado desde 2020-12-03**.
+
+**Lo que se pusheó esta semana en el plano (2026-12-04, tres repos, y ninguno hace cuidado):**
+`HL7/fhir-pacio-adi` (norma, sin licencia), `clarvia-org/clarvia-graph` (trámites de duelo,
+EUPL-1.2), `BioDream-LLC/perfuse` (motor de integración X12, Apache-2.0, 11.358 B).
+
+**APAC es la oferta más grande del plano y se pusheó entera fuera del inglés.** Medido por API con
+consultas por idioma, no por traducción: `palliative in:name,description` 512 brutos con cabeza a
+**12★**, frente a `"elderly care"` con cabeza a **205★** y una población entera de sistemas de
+gestión en chino (智慧养老 / 养老院). **La cabeza del plano estaba invisible a toda consulta inglesa.**
+Licencias de esa población, medidas una a una: `Tang1705/Intelligent-Elderly-Care` 205★ **sin
+licencia**, `marspal-ai/smart-elderly-care` 24★ **sin licencia**,
+`zongjixiaoai66/CommunityElderlyCareServiceSystem` 21★ **MIT (1.073 B)**,
+`Mareep-YANG/ws63-elderly-care-system` 8★ **Apache-2.0 (11.357 B)**,
+`bylmdada/changfu-attendance-system` 3★ **MIT (1.065 B)**.
+
+**Conteos por idioma de este pase, para que nadie los repita:** `"cuidados paliativos"` 56,
+`palliativ` (DE) 353, `"soins palliatifs"` 4, `緩和ケア` 4, `安宁疗护` 10, `临终关怀` 11, `호스피스` 2,
+`"cure palliative"` 1, `palliatieve` 3. ⇒ **El japonés y el coreano del paliativo son casi cero,
+pero el coreano de la LARGA DURACIÓN (`장기요양`) sí tiene oferta** — pequeña, nueva y sin licencia
+(`dlthdl321-rgb/long-term-care-resource-allocation-simulation`, simulación de brecha de oferta de
+larga duración sobre datos públicos de 76 condados, 2026-08-19). **La barrera no era el idioma: era
+el término. Paliativo y larga duración NO son el mismo mercado en APAC.**
 
 ## 2026-12-04 (c21) — DOS LIS se pushearon HOY y son el MISMO código con licencias incompatibles
 

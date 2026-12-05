@@ -1,13 +1,55 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-12-05 (c22) — el agente más estrellado del final de la vida es VETERINARIO, y el repo más estrellado del plano (205★) no tiene licencia
+
+**Lo nuevo de esta semana, por fecha de commit real, y el plano es el que c21 nominó:** la actividad
+de los últimos siete días en el final de la vida y la larga duración está **toda en dos sitios y en
+ninguno de los dos está el acto clínico**.
+
+- **`HL7/fhir-pacio-adi` se pusheó AYER (2026-12-04)** — la IG FHIR de Directivas Anticipadas, la
+  norma central del plano en EEUU — y **sigue sin fichero de licencia** en ninguna de las cuatro
+  rutas (`LICENSE`, `.md`, `.txt`, `COPYING`). Es la norma más activa y la menos redistribuible.
+- **`clarvia-org/clarvia-graph` (13★, EUPL-1.2, 13.827 B) también se pusheó el 2026-12-04** y es el
+  único activo agéntico del plano con mantenimiento diario. Pero no hace cuidado: hace **los trámites
+  POSTERIORES al fallecimiento** en 196 países. **La oferta viva se ha ido al papeleo del duelo, no al
+  cuidado.**
+- **`BioDream-LLC/perfuse` (Apache-2.0, 11.358 B) también el 2026-12-04**: motor de integración con
+  X12 — el formato de la facturación de hospice — en un binario estático.
+
+**El contraste de la semana, medido con licencia por bytes y no con `pushed_at`:**
+
+| Repo | Licencia (medida) | ★ | Push |
+|---|---|---|---|
+| [Tang1705/Intelligent-Elderly-Care](https://github.com/Tang1705/Intelligent-Elderly-Care) | **SIN LICENCIA** (4 rutas en 404) | 205 | 2023-03-03 |
+| [marspal-ai/smart-elderly-care](https://github.com/marspal-ai/smart-elderly-care) | **SIN LICENCIA** | 24 | 2025-11-05 |
+| [zongjixiaoai66/CommunityElderlyCareServiceSystem](https://github.com/zongjixiaoai66/CommunityElderlyCareServiceSystem) | MIT (1.073 B) | 21 | 2024-08-06 |
+| [clarvia-org/clarvia-graph](https://github.com/clarvia-org/clarvia-graph) | EUPL-1.2 (13.827 B) | 13 | 2026-12-04 |
+| [Coronasafe/arike](https://github.com/Coronasafe/arike) | MIT (1.075 B) | 12 | 2023-01-07 |
+| [YuriCrystal/caretaiwan](https://github.com/YuriCrystal/caretaiwan) | MIT (1.080 B) | 10 | 2026-07-18 |
+| [Bedrock-Billing/Myelin](https://github.com/Bedrock-Billing/Myelin) | MIT (1.065 B) | 9 | 2026-11-20 |
+| [HL7/fhir-pacio-adi](https://github.com/HL7/fhir-pacio-adi) | **SIN LICENCIA** | 7 | 2026-12-04 |
+| [paciowg/pseudo-ehr](https://github.com/paciowg/pseudo-ehr) | Apache-2.0 (11.357 B) | 6 | 2026-08-25 |
+| [dungnotnull/pet-hospice-end-of-life-care-agent-skill](https://github.com/dungnotnull/pet-hospice-end-of-life-care-agent-skill) | MIT (1.077 B) | 5 | 2026-07-21 |
+| [45678XYZ/e-Hakka-Care](https://github.com/45678XYZ/e-Hakka-Care) | **SIN LICENCIA** | 5 | 2026-09-06 |
+
+⇒ **Las dos cabezas de tracción del plano (205★ y 24★) son plataformas chinas de 智慧养老 sin
+licencia, y el agente de final de vida más estrellado del mundo es para MASCOTAS (5★).** La tabla
+entera del cuidado humano de final de vida cabe por debajo de 13 estrellas.
+
+**Lo que NO apareció esta semana, y está medido por API, no supuesto:** `"hospice item set"` 0,
+`HQRP hospice` 0, `"hospice quality reporting"` 0, `"HOPE assessment" hospice` 0,
+`hospice XML CMS submission` 0, `"Validation Utility Tool" CMS` 0, `"MDS" "section GG"` 0,
+`"OASIS" "home health" assessment CMS` 0. **Octava semana consecutiva de la flota en que la capa que
+el regulador obliga a producir no tiene NI UN repo nuevo.**
 
 ## 2026-12-04 (c21) — el plano del cribado neonatal: la especificación es GRATIS, la capa del programa es CERO, y el repo más estrellado no tiene licencia
 
