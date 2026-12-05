@@ -600,6 +600,57 @@ leyó **ningún texto primario**: ni las especificaciones de HOPE, ni el manual 
 v1.00.3 (`cms.gov` **no resuelve desde esta red**). La afirmación de terceros de que existe una
 **cuarta errata** no se pudo confirmar en la propia página de CMS y **queda marcada como no citable**.
 
+#### Sepsis y SEP-1 (c23, 2026-12-05) — ★ LA ÚNICA MEDIDA DE ABSTRACCIÓN HUMANA QUE QUEDA, Y AHORA CON DINERO DETRÁS
+
+**El estado medido, y es la región donde la obligación es más fuerte de todo el plano:** **SEP-1
+—*Severe Sepsis and Septic Shock: Management Bundle (Composite Measure)*— es la ÚNICA medida de
+abstracción de historia clínica (*chart-abstracted*) que sigue viva en el Hospital IQR Program.** Su
+fuente de datos es **la historia**, y la rellena una persona. Aplica el **Specifications Manual
+v5.18** a altas del **1-ene-2026 al 31-dic-2026**; el aviso de CMS dice que la actualización de
+medidas de abstracción **cubre sólo el *bundle* de sepsis** y retira la exclusión por COVID-19 de la
+población inicial. **Y la medida entró en el Hospital Value-Based Purchasing en el FY 2026**, en el
+**dominio de Seguridad**, como su única medida de proceso: **ya no se reporta, se cobra.** Validación:
+**hasta 8 casos por trimestre y hospital**, y **fallo por debajo del 75%**, con impacto en el APU y
+entrada en la muestra dirigida del año siguiente.
+
+**La oferta abierta de esa capa es CERO, y está medida por API:** `sepsis core measure abstraction`
+**0**, `sepsis quality reporting` **0**, `CMS SEP-1 measure` **1**, `SEP-1 bundle CMS` **1**. Lo único
+que nombra SEP-1 como medida en el mundo es
+[`billyto06/SEP-1-eCQM`](https://github.com/billyto06/SEP-1-eCQM): **1★, SIN LICENCIA** (12 variantes
+sobre `main`), lógica en BigQuery SQL y T-SQL con cuadro Power BI, **y sólo sobre datos sintéticos**;
+su README se declara «analítica reproducible, **no guía clínica**».
+
+**EL ENCARGO, Y HAY QUE ESCRIBIRLO AL REVÉS DE COMO LO PIDE EL CLIENTE:**
+1. 🔴 **NO vendáis un «motor SEP-1» ni una tubería de presentación. No hay artefacto que enviar.** La
+   medida se construye leyendo prosa; un producto que prometa automatizar el envío está prometiendo
+   algo que la norma no define. **Esto es el error comercial más caro disponible en este plano.**
+2. ★ **Vended APOYO AL ABSTRACTOR y DEFENSA DE VALIDACIÓN.** Las dos cifras son el producto: **8 casos
+   por trimestre** y **umbral del 75%**. Un sistema que prepare el caso para el abstractor, señale
+   dónde está cada elemento del *bundle* en la historia y **deje traza de por qué**, se vende contra un
+   riesgo de pago cuantificado, no contra una obligación de formato.
+3. ★★ **La extracción de prosa es el verdadero producto, y la prueba de concepto ya existe — en
+   tailandés y en MIT.** Ver Trend 48 y `nopneo/sepsis-bundle-hosxp`: la hora real de administración
+   está en la nota de enfermería, y **la tabla de órdenes no es el registro de administración**.
+   Reimplementar esa idea sobre nota clínica en inglés es **el activo más defendible de esta región**:
+   hoy la competencia abierta es **0**.
+4. ★ **El arma pediátrica está lista y es MIT:** [`CU-DBMI-Peds/phoenix`](https://github.com/CU-DBMI-Peds/phoenix)
+   (criterios **Phoenix/Phoenix-8**, consenso internacional JAMA 2024, en R, Python y SQL, en CRAN).
+   **No reimplementéis el criterio pediátrico: llamadlo.**
+5. **VIGILAD EL eCQM, es el falsador con fecha.** CMS desarrolla un **eCQM de mortalidad a 30 días por
+   sepsis de origen comunitario** (borrador 2022, **estado 2026 NO LOCALIZADO**), y hay una **medida
+   nueva de readmisión por sepsis con primer periodo determinante de pago desde el 1-jul-2026**
+   (fuente secundaria). **Un eCQM es por definición legible por máquina: si se finaliza, la
+   precondición que hoy falla se cumple y el Trend 46 predice que ENTONCES aparece oferta de
+   presentación.** Es trabajo de re-medición con fecha, y es vendible como vigilancia regulatoria.
+
+**HUECOS DECLARADOS DE NORTH AMERICA EN ESTE PLANO:** **CANADÁ NO MEDIDO** — no se buscó ni se
+localizó ningún análogo canadiense (ni norma provincial ni medida equivalente). **El estado 2026 del
+eCQM de sepsis NO SE PUDO CONFIRMAR** (`cms.gov` **no resuelve desde esta red**): la versión v5.18, el
+umbral del 75%, los 8 casos y la entrada en HVBP **son resultados de búsqueda con fuente nombrada, NO
+lectura primaria**. **El reparto de pesos de SEP-1 dentro del dominio de Seguridad del HVBP no se
+encontró en ninguna fuente.**
+
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -1088,6 +1139,49 @@ la capa de oferta de este plano (`"soins palliatifs"` **4**, `palliatieve` **3**
 *Palliativ-* en literatura y por `Pflege`=cuidado en contextos no sanitarios). **No se midió
 Oriente Medio ni África.** No se leyó el texto primario de ninguna norma, ni el informe de la
 OMS/Europa de 2026 (**`who.int` no resuelve desde esta red**).
+
+#### Sepsis (c23, 2026-12-05) — LA REGIÓN TIENE EL MEJOR *BUNDLE* DEL MUNDO Y CASI NINGÚN CÓDIGO, Y ALEMANIA ESTÁ EN CERO
+
+**Lo que la región aporta al plano es el CRITERIO, no el software.** El **Sepsis Six** británico es el
+*bundle* más usado del plano fuera de Estados Unidos —es el que implementa el único sistema permisivo
+real del mundo, y lo implementa **en Tailandia**— y el **NEWS2** del *Royal College of Physicians* es
+la escala de deterioro de referencia. **Medido: `sepsis six` 15 repos, y el único vivo y permisivo que
+calcula NEWS2 según la especificación del RCP es
+[`Eddiegah/harbinger`](https://github.com/Eddiegah/harbinger) — MIT verificada por bytes (1.072 B →
+1.020 B / fe2a9817987f), 2026-09-02, 1★.** Es poco, pero es correcto y es adoptable.
+
+**Y el dato que ordena la región: ALEMANIA, su mayor mercado sanitario, está en CERO.** `Sepsis-Leitlinie`
+**0** y `Sepsis Bundle Deutschland` **0**. **España tiene tres** (`Código Sepsis` **3**), que es el
+nombre del programa español, y la academia europea aporta los dos modelos de referencia
+([`BorgwardtLab/mgp-tcn`](https://github.com/BorgwardtLab/mgp-tcn) BSD-3, 71★, y
+[`mmr12/MGP-AttTCN`](https://github.com/mmr12/MGP-AttTCN) MIT, 25★) — **los dos parados**.
+`NICE sepsis NG51` **0**.
+
+**EL ENCARGO:**
+1. ★ **El activo regional es el CRITERIO FORMALIZADO, y nadie lo ha empaquetado.** Sepsis Six y NEWS2
+   están publicados y son estables; **no hay librería de referencia mantenida de ninguno de los dos**
+   (frente al pediátrico, donde `phoenix` sí existe). **Una librería NEWS2 + Sepsis Six, permisiva,
+   probada y versionada contra la especificación del RCP es un activo pequeño, barato y sin
+   competencia abierta** — y es reutilizable en todos los encargos del plano, incluidos los de otras
+   regiones, porque el *bundle* viajó.
+2. **Alemania es el encargo greenfield de la región**, y hay que entrar por el criterio, no por el
+   producto: cero oferta abierta, mercado grande, y una vía de entrada clara vía las guías de la AWMF
+   (**no leídas**, ver huecos).
+3. ⚠️ **NO fechéis el AI Act en material de cliente.** Las fuentes de este pase **se contradicen**: la
+   aplicación general del Reglamento de IA es el **2-ago-2026**, varios boletines dan por efectivas las
+   obligaciones de alto riesgo sanitario en esa fecha, **y una guía posterior (9-sep-2026) sostiene que
+   el Digital Omnibus las desplazó al 2-dic-2027 (Anexo III) y al 2-ago-2028 (Anexo I, producto
+   sanitario)**. **Conflicto sin resolver, y lo dejo como conflicto.** El EHDS está en vigor desde
+   marzo de 2025 y se solapa con MDR y AI Act.
+
+**HUECOS DECLARADOS DE EMEA EN ESTE PLANO:** **no se leyó NINGÚN texto primario** — ni NICE NG51, ni
+las guías de la AWMF alemanas, ni el programa Código Sepsis español, ni el *Sepsis Six* original del UK
+Sepsis Trust (**ninguno de esos hosts resuelve desde esta red**). **FRANCIA, ITALIA, NÓRDICOS, PAÍSES
+BAJOS, POLONIA Y ORIENTE MEDIO Y ÁFRICA: NO MEDIDOS.** **Consultas en alemán, francés, italiano y
+neerlandés: NO EJECUTADAS salvo `Sepsis-Leitlinie` y `Sepsis Bundle Deutschland`** — y dado que la
+oferta alemana midió 0 con dos consultas, **ese 0 es débil y hay que reconfirmarlo con terminología
+clínica alemana real antes de venderlo como greenfield.**
+
 
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
@@ -1591,6 +1685,68 @@ notas técnicas. **La capa de presentación sigue vacía igualmente.** Dos juris
 P68, porque todo el análisis existente es académico y sin licencia, y el proveedor necesita el ANTES
 del envío, no el envío.** **NUEVA ZELANDA: NO MEDIDA** (usa interRAI de forma generalizada según
 fuentes secundarias, **no verificado**).
+
+#### Sepsis (c23, 2026-12-05) — ★★★ LA ÚNICA IMPLEMENTACIÓN REAL DEL MUNDO ESTÁ AQUÍ, ES MIT, Y LA ESCRIBIÓ UNA PERSONA EN UN HOSPITAL DE DISTRITO
+
+**Esta región se lleva el hallazgo del pase, y es una inversión completa del mapa de incentivos.**
+Estados Unidos tiene la obligación, el dinero y la validación con umbral; **y el único sistema abierto
+del mundo que de verdad mide un *bundle* de sepsis sobre datos clínicos reales está en Tailandia, en
+un hospital de distrito, bajo MIT, con 1 estrella**:
+[`nopneo/sepsis-bundle-hosxp`](https://github.com/nopneo/sepsis-bundle-hosxp) (1.172 B → **1.020 B /
+fe2a9817987f**, empujado **2026-11-24**). Hace lo que la medida estadounidense necesita y nadie ha
+escrito en inglés: **recupera la hora de administración real parseando la nota de enfermería en texto
+libre**, corrige la hora cero contra las constantes vitales vía SOS Score, extrae lactato,
+hemocultivo, antibiótico y fluidos de donde realmente están en el esquema, **avisa por LINE vía MOPH
+Notify**, y **documenta sus propios límites contra datos reales de oct-2026** (incluido que `ipd_mar`
+es tabla de órdenes y no registro de administración). Detalle completo en `intel/trends.md`, Trend 48.
+
+**Y existe porque existe el punto de integración, no porque exista una norma:** **`HOSxP` devuelve 121
+repos** de utillaje abierto alrededor del EMR dominante de los hospitales públicos tailandeses, con
+piezas vivas como [`ratchanonnoknoy/hosxp-schema-explorer`](https://github.com/ratchanonnoknoy/hosxp-schema-explorer)
+(**2026-12-04**, sin licencia) y [`suradet-ps/med-recon`](https://github.com/suradet-ps/med-recon)
+(**MIT canónica**, 2026-11-28).
+
+**El resto de la región, medido y pequeño:** `脓毒症` **13** y `敗血症` **6** —con colisión brutal: el
+primer resultado de ambas es un repo irrelevante de 26.938★ y 45★ respectivamente— y **los reales son
+de 0-3 estrellas y NINGUNO tiene licencia** (`2143616/sepsis_yolo`, detección morfológica con YOLOv8;
+`junf15june84-afk/phoenix-sepsis-score`, «フェニックス敗血症スコア2024»;
+`mantour/pssc-qps4-demo`, cribado pediátrico en chino tradicional). **Corea: `세프시스 패혈증` 0.**
+La región aporta además el **ensayo controlado** [`BenchCouncil/AI.vs.Clinician`](https://github.com/BenchCouncil/AI.vs.Clinician)
+(**Apache-2.0 byte-idéntica al canónico, 11.357 B / c71d239df917**) y el banco **SOFA-2 vs SOFA-1**
+[`wzwxh2023/SaAki_Sofa_benchmark`](https://github.com/wzwxh2023/SaAki_Sofa_benchmark) (MIT, 2026-07-02).
+Y el agente más estrellado del plano, [`FreedomIntelligence/SepsisAgent`](https://github.com/FreedomIntelligence/SepsisAgent)
+(36★), **es de la región y NO TIENE LICENCIA.**
+
+**EL ENCARGO:**
+1. ★★★ **LA ACCIÓN DE MAYOR RETORNO POR CORREO ENVIADO DE TODO EL PASE: hablar con el autor de
+   `nopneo/sepsis-bundle-hosxp`.** Ya es MIT, así que **no hay que pedir licencia: hay que pedir
+   COLABORACIÓN.** Es el único diseño validado contra datos reales del problema que la medida
+   estadounidense no sabe automatizar, y su autor ya documentó los modos de fallo. **Portarlo a nota
+   clínica en inglés es un producto con cero competencia abierta.**
+2. ⚠️ **Y decirlo honestamente en la propuesta: es la obra de UNA PERSONA en UN hospital.** Excelente
+   activo técnico, riesgo de continuidad evidente. No se vende como «ecosistema».
+3. **Tailandia como puerta de entrada regional de pleno derecho:** 121 repos alrededor de HOSxP
+   significan integradores locales y esquema conocido. Es el mercado donde un módulo de *bundle* se
+   despliega sin pelear con un oligopolio de EMR.
+4. **Australia es el control del pase y NO SE PUDO MEDIR BIEN** (ver huecos): su **Sepsis Clinical Care
+   Standard sigue siendo el de 2022** según las fuentes localizadas, con indicadores de implementación
+   y un **National Sepsis Program**, y **existe una página de la standard en un portal de
+   DESARROLLADOR de salud digital** — lo que haría de Australia el primer caso del plano con artefacto
+   digital publicado. **No se pudo abrir.** 🔴 **Es la comprobación más valiosa que dejo abierta en
+   esta región: si ese portal publica perfiles FHIR o conjuntos de valores del estándar de sepsis,
+   Australia pasa a ser el caso donde (a) se cumple SIN obligación de pago, y el Trend 46 gana su
+   control limpio.**
+
+**HUECOS DECLARADOS DE APAC EN ESTE PLANO:** **`developer.digitalhealth.gov.au` NO RESUELVE desde esta
+red** (ENOTFOUND, un solo intento, no reintentado) ⇒ **el estado machine-readable del estándar
+australiano es DESCONOCIDO, no ausente.** **JAPÓN, CHINA, INDIA, SINGAPUR, COREA Y NUEVA ZELANDA: sin
+medición regulatoria específica de sepsis** — lo localizado es marco general de IA (CDSCO 21-jul-2026
+para software sanitario en India; PMDA en Japón; 12 servicios diagnósticos en el catálogo del seguro
+chino en abr-2026; Ley Marco de IA coreana vigente ene-2026; AIHGle 2.0 de MOH/HSA en Singapur en
+mar-2026), **nada de ello específico de sepsis**. **Consultas en tailandés: NO EJECUTADAS** — y dado
+que el activo central del plano es tailandés, **ese es el hueco de idioma más probable de toda la
+flota en este plano.**
+
 
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
@@ -2153,6 +2309,57 @@ primario**: ni la Ley 20.179 ni su decreto de 8-oct-2025, ni la 27.678/Decreto 3
 Cuidados Paliativos de las Américas 2025** apareció en las búsquedas y **NO se leyó: lectura
 pendiente y es la de mayor valor para el próximo pase de esta región.** La **larga duración**
 (residencias, seguro de dependencia) **NO SE MIDIÓ en LATAM**: es un hueco entero.
+
+#### Sepsis (c23, 2026-12-05) — ★ LA REGIÓN TIENE EL CORPUS MÁS GRANDE DEL PLANO Y CERO CÓDIGO, Y EL CORPUS NO ES ABIERTO: ESTÁ EN UNA ONG
+
+**El dato de la región, y es grande:** el **ILAS (Instituto Latino-Americano de Sepse)**, ONG brasileña
+fundada en 2004-2005 (las fuentes difieren), opera **`ILAS Online®`**, donde los hospitales
+participantes introducen y siguen datos de pacientes. **En 2025 se incorporaron 13.687 pacientes
+nuevos, hasta un total de 178.633 pacientes en su base de datos.** Los protocolos hospitalarios
+brasileños (p. ej. el del HCor) siguen los *bundles* de la **Surviving Sepsis Campaign**, con
+instrucciones operativas tan concretas como **hemocultivo en 30 minutos y antibiótico en la primera
+hora**, y se apoyan en protocolos del Ministério da Saúde de 2015 y 2021.
+
+**Y la oferta abierta es CERO. Medido, no supuesto:** `sepse protocolo gerenciado` **0**,
+`sepsis sepse protocolo` **0**, `ILAS sepse` **0**. Lo único de la región en todo el plano es
+[`jselandari/qps4`](https://github.com/jselandari/qps4) — **qPS4, cribado de sepsis pediátrica, en
+español, 2026-09-29, SIN LICENCIA, 0★**.
+
+⇒ ★ **LA LECTURA COMERCIAL, Y CORRIGE LA LÍNEA QUE LA FLOTA VENÍA USANDO.** financial 23 encontró que
+«LATAM es la única región donde el corpus existe» porque Brasil publica la población entera en abierto
+(los ZIP mensuales de la CVM). **Aquí el corpus también existe y es el mayor del plano, pero NO ES
+ABIERTO: es la base de datos de una ONG, alimentada por hospitales socios.** ⇒ **La línea de venta no
+es «descargad el corpus», es «negociad el acceso al corpus». El activo de esta región se consigue por
+CONVENIO, no por `wget`.** Y eso cambia el entregable: lo que se vende en LATAM es **una alianza de
+datos con el ILAS más la capa analítica que esa base no tiene**, no una descarga.
+
+**EL ENCARGO:**
+1. ★★ **Abrir conversación con el ILAS.** 178.633 pacientes con protocolo gerenciado y **cero código
+   abierto encima** es la asimetría más limpia del pase. Tienen el corpus y la red de hospitales; les
+   falta exactamente lo que un estudio aporta.
+2. ★ **El cribado pediátrico es un activo de un correo:** `jselandari/qps4` es **la única herramienta
+   en español del plano** y no tiene licencia. **Pedir licencia es trámite**, y combinada con
+   `CU-DBMI-Peds/phoenix` (MIT, criterios Phoenix/Phoenix-8) da una vertical pediátrica regional
+   completa y permisiva.
+3. **Marco regulatorio brasileño que SÍ aplica al producto:** la **Resolución CFM 2.454/2026**
+   (publicada en el Diário Oficial el **27-feb-2026**) clasifica la IA médica por riesgo y **exige
+   registrar su uso en la historia e informar al paciente**. ⚠️ **CONFLICTO DE FECHA SIN RESOLVER: una
+   fuente da entrada en vigor el 10-ago-2026 (180 días) y otra el 26-ago-2026. No fechar en material
+   de cliente.** El **PL 2338/2023** de IA general **sigue sin ser ley** (aprobado en el Senado en
+   dic-2024, en la Cámara, votación de plenario de finales de mayo de 2026 **postergada**). ANVISA
+   marca la reescritura de sus reglas de software como dispositivo como prioridad 2026-2027.
+4. **Y un aviso de alcance, porque esta KB ya tiene esa receta:** la P4 de `compose/patterns.md`
+   construye sobre RNDS y CFM 2.454/2026. **Un módulo de sepsis se cuelga de ahí; no se empieza de cero.**
+
+**HUECOS DECLARADOS DE LATAM EN ESTE PLANO:** **MÉXICO, COLOMBIA, CHILE, ARGENTINA Y PERÚ: NO MEDIDOS**
+— no se localizó norma ni programa de sepsis de ninguno. **No se leyó ningún texto primario** (ni la
+Resolución CFM, ni los protocolos del Ministério da Saúde, ni el material del ILAS: **esos hosts no
+resuelven desde esta red**); **todas las cifras del ILAS son resultado de búsqueda con fuente nombrada.**
+⚠️ **NO VERIFICADO Y ES LO QUE MÁS IMPORTA: si `ILAS Online®` permite algún acceso investigador o
+exportación. Lo supongo cerrado y NO lo comprobé.** ⚠️ **COLISIÓN DE CONSULTA QUE COSTÓ UNA BÚSQUEDA Y
+HAY QUE EVITAR: `registro nacional` + `sepse` en portugués devuelve ÍNTEGRAMENTE el REGISTRO CIVIL
+brasileño — el plano de c17. Usad `protocolo gerenciado de sepse`, nunca `registro`.**
+
 
 ## Gaps verificados — por función, no por silencio
 
@@ -3966,3 +4173,124 @@ dispositivo (c10).
 7. **Vigilar el falsador del Trend 42:** un validador o presentador permisivo de HOPE/OASIS/MDS,
    mantenido, **>25★ y publicado por alguien que NO sea proveedor de EMR**. Si aparece, la cuarta
    precondición cae y hay que preferir la versión de tres términos de financial 22.
+
+## Pase 2026-12-05 (c23) — el plano de la sepsis: la obligación más fuerte del plano NO produce artefacto, y por eso la capacidad de ingeniería se redirige al modelo
+
+### Tamaño de mercado — y aquí la dispersión es entre DOS CASAS QUE DICEN MEDIR LO MISMO
+
+| Fuente | Mercado nominal | Cifra 2026 | CAGR declarado |
+|---|---|---|---|
+| Persistence Market Research | «AI in sepsis warning systems» | **803,4 M$** | 15,8% a 2033 |
+| Grand View Research | **«AI in sepsis warning systems»** (el MISMO nombre) | **251,9 M$** | 24,6% a 2033 |
+| nextmsc | «AI sepsis detection» | 749,3 M$ (desde 575,3 M$ en 2025) | 30,2% a 2035 |
+| Market Intelo | «Sepsis prediction AI» | 0,95 B$ ⚠️ **incoherente con su propio CAGR del 18,5%** | — |
+| varias | Diagnóstico de sepsis (todo, incluido laboratorio) | 1,16-2,09 B$ | — |
+
+⇒ **La dispersión relevante no es entre definiciones: es de 803,4 frente a 251,9 M$ para un mercado
+con EL MISMO NOMBRE, es decir 3,19x entre dos casas.** ⇒ **USAD LA DIRECCIÓN, NUNCA EL PUNTO, y si hay
+que dar un número, dad el rango y la casa.** Sobre el reparto por componente las dos que lo abren
+coinciden en el signo: **software es la mayor porción** (≈58% en 2026 según Persistence; 45,2% en 2025
+según Market Intelo). ⚠️ **Ninguna de estas casas es fuente primaria y ninguna se pudo leer entera.**
+
+### Players del plano — y por SÉPTIMA vez el mejor licenciante NO es el regulador
+
+**El regulador (CMS) publica una medida de abstracción humana y CERO artefacto.** Quien publica
+implementación de referencia permisiva es, por orden de valor:
+
+1. **Una sociedad científica, vía universidad:** los criterios **Phoenix/Phoenix-8** (consenso
+   internacional de sepsis pediátrica, JAMA 2024) tienen implementación de referencia en **R, Python y
+   SQL** en [`CU-DBMI-Peds/phoenix`](https://github.com/CU-DBMI-Peds/phoenix) (CU Anschutz),
+   **MIT, en CRAN, viva (2026-11-20)**. **Es el mejor activo del plano.**
+2. **Un hospital de distrito tailandés:** [`nopneo/sepsis-bundle-hosxp`](https://github.com/nopneo/sepsis-bundle-hosxp),
+   **MIT**, el único sistema del mundo que mide el *bundle* sobre historia real.
+3. **Un colegio profesional:** el **NEWS2** del *Royal College of Physicians*, implementado en
+   [`Eddiegah/harbinger`](https://github.com/Eddiegah/harbinger) (**MIT**).
+4. **Una ONG, pero sin código:** el **ILAS** brasileño, con **178.633 pacientes** y cero repos.
+5. **Un laboratorio de IA, pero sin licencia:** [`FreedomIntelligence/SepsisAgent`](https://github.com/FreedomIntelligence/SepsisAgent)
+   (**36★, el más estrellado del plano, SIN LICENCIA**).
+
+### ⚠️ Nota de instrumento — una trampa nueva de censo, y dos de consulta
+
+1. **El defecto de autoenvenenamiento se disparó exactamente como c22 avisó, y con esta magnitud:
+   `sepsis` daba 9 ocurrencias en la KB y LAS NUEVE eran filas de registro de huecos.** El censo
+   limpio es **0**. ⇒ **El filtro que hay que aplicar no es «excluid la última sección de registro»
+   sino «excluid TODAS», y hay que MUESTREAR.** Mi censo enmascara por título de sección
+   (`gap register` / `registro de hueco` / `censo` / `vírgenes`) y es reutilizable.
+2. 🔴 **`SEP-1` COMO CONSULTA ES INSERVIBLE: devuelve 17.804 y es homónimo total** (casa `sep`,
+   separadores, números de versión). **Hay que consultar `CMS SEP-1 measure` (1) o `SEP-1 bundle CMS`
+   (1).** Lo mismo con **`NEWS2` → 1.925, homónimo de «news»**.
+3. 🔴 **La consulta LATAM con `registro` devuelve ÍNTEGRAMENTE el plano del registro civil de c17.**
+   Una KB con 23 planos **se interfiere a sí misma en las consultas**: hay que elegir términos que no
+   colisionen con planos ya cubiertos. **Es un modo de fallo nuevo y va a reaparecer.**
+4. **La colisión CJK es la peor medida hasta ahora:** el primer resultado de `脓毒症` es una lista de
+   libros con **26.938★** y el de `敗血症` un manifiesto político con 45★. **Nunca se cita un
+   `total_count` CJK sin mirar la cabeza.**
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase
+
+- **Todo texto regulatorio primario.** `cms.gov`, `developer.digitalhealth.gov.au`, NICE, AWMF,
+  ILAS, CFM y Ministério da Saúde **no resuelven desde esta red** — 20º pase consecutivo de la flota.
+  **v5.18, el umbral del 75%, los 8 casos/trimestre, la entrada de SEP-1 en HVBP FY 2026, la medida de
+  readmisión del 1-jul-2026, el eCQM borrador de 2022, CFM 2.454/2026, CDSCO 21-jul-2026 y el estándar
+  australiano de 2022 son TODOS resultados de búsqueda con fuente nombrada, NO lecturas primarias.**
+- **Las cuatro cifras de mercado** (ninguna fuente primaria, ninguna leída entera).
+- **Las cifras del ILAS** (178.633 / 13.687): fuente secundaria nombrada, no verificada en origen.
+- **La fecha de vigencia de CFM 2.454/2026**: conflicto 10-ago vs 26-ago-2026 **sin resolver**.
+- **Las fechas del AI Act para sanidad**: conflicto 2-ago-2026 vs 2-dic-2027 / 2-ago-2028 (Digital
+  Omnibus) **sin resolver. NO FECHAR EN MATERIAL DE CLIENTE.**
+- **El 0 de Alemania**: medido con **sólo dos consultas en alemán**. Es un 0 DÉBIL.
+- **Que `FreedomIntelligence/SepsisAgent` funcione** como describe, y **la licencia de sus pesos en
+  Hugging Face: NO LEÍDA.**
+- **Que `ILAS Online®` esté cerrado a investigadores: SUPUESTO, NO COMPROBADO.**
+
+### 📋 Gap register — censos YA HECHOS para el próximo pase de healthcare (NO los repitáis)
+
+**LEED PRIMERO el defecto de autoenvenenamiento y EXCLUID TODAS las secciones de registro, no sólo la
+última. MUESTREAD, no contéis. En este pase `sepsis` daba 9 y los nueve eran filas de registro.**
+
+**VÍRGENES CONFIRMADOS (0 real descontando filas de registro, censados por mí este pase):**
+- **★ NOMINADO: control de infección / infección asociada a la asistencia** — `infection control` **0**
+  real. **Es el candidato más fuerte y es el experimento que este pase deja abierto, porque invierte
+  la variable que el Trend 46 aisló.** En EE. UU. las IAAS se reportan vía **NHSN del CDC**, que
+  —al contrario que SEP-1— **sí tiene formato de envío y validación**, y además hay penalización de
+  pago (HAC Reduction Program). ⇒ **Trend 46 predice que AQUÍ SÍ debe aparecer oferta permisiva de
+  presentación, porque (a) se cumple con (b), (c) y (d). Si NHSN tiene artefacto y la oferta sigue
+  siendo cero, el Trend 46 cae y hay que volver a la cuarta precondición de c22.** Ese es el motivo de
+  la nominación: **es el control que SEP-1 no pudo ser.**
+- **registro de tumores** (`tumor registry`), **enfermedad rara** (`rare disease`), **nutrición**,
+  **rehabilitación** (`rehabilitat`), **oftalmología** (`ophthalmolog`).
+- **odontología** — `dental` sigue **0 real**; la colisión española se reproduce por cuarto pase
+  (`occidental`/`incidental`/`accidental`). Virgen.
+
+**YA CUBIERTOS — NO SON PLANOS NUEVOS:** **sepsis, SEP-1, SOFA/qSOFA, Sepsis-3, Phoenix/Phoenix-8,
+qPS4, NEWS2, early warning, deterioro clínico, Sepsis Six, lactato, hemocultivo y la abstracción de
+medida (ESTE PASE)**; final de vida y larga duración (c22), cribado neonatal (c21), sangre/transfusión
+(c20), órgano y trasplante (c19), prehospitalario (c18), registro civil (c17), cadena de suministro
+(c16), plantilla (c15), salud conductual (c14), población y resistencias (c13), diagnóstico (c12),
+medicamento y *stewardship* (c11), dispositivo (c10).
+
+**Acciones concretas que quedan abiertas, la primera es la de mayor valor:**
+1. **★★★ ESCRIBIR AL AUTOR DE `nopneo/sepsis-bundle-hosxp`. YA ES MIT: no se pide licencia, se pide
+   COLABORACIÓN.** Es el único diseño del mundo validado contra historia real para el problema que
+   SEP-1 no sabe automatizar, y su autor ya publicó sus modos de fallo. **Mayor retorno por correo
+   enviado de todo el pase.**
+2. **★★ Abrir conversación de datos con el ILAS** (Brasil): **178.633 pacientes, cero código encima.**
+3. **★ Leer la página del estándar australiano en `developer.digitalhealth.gov.au`** — **no resuelve
+   desde esta red**. **Si publica perfiles FHIR o conjuntos de valores, Australia es el control limpio
+   del Trend 46 y hay que re-escribir la lectura de APAC.**
+4. **★ Pedir licencia a `jselandari/qps4`** (única herramienta en español del plano) y a
+   `FreedomIntelligence/SepsisAgent` (36★). **Y antes que eso, LEER LA LICENCIA DE LOS PESOS
+   `SepsisAgent-4B` EN HUGGING FACE: es gratis y puede que el modelo sea usable aunque el código no.**
+5. **★ Resolver el estado 2026 del eCQM de sepsis de CMS.** **Es el falsador con fecha del Trend 46:
+   si se finaliza, (a) pasa a cumplirse con (b), (c) y (d) ya dadas, y la predicción es que aparezca
+   oferta de presentación. RE-MEDID `sepsis quality reporting` y `sepsis core measure abstraction`
+   (hoy 0 y 0).**
+6. **Ejecutar consultas en TAILANDÉS** (el activo central del plano es tailandés y no se consultó en
+   su idioma) **y en alemán clínico real** (el 0 de Alemania se midió con dos consultas y es débil).
+7. Sigue pendiente de c22: **pedir licencia a `connexiadev/Vodamep`**, los tres `LICENSE` a HL7
+   (`fhir-pacio-adi`, `fhir-pacio-cognitive-status`, `fhir-pacio-functional-status`) y `paciowg/PQRS`,
+   y **leer el Atlas de Cuidados Paliativos de las Américas 2025**; de c21: la licencia del dataset
+   CTU-UHB en PhysioNet; de c19: `hansdeferrante/Eurotransplant_ETKidney_simulator`.
+8. **Vigilar el falsador del Trend 48:** un extractor permisivo de tiempos de *bundle* desde nota
+   clínica **en inglés**, mantenido, **>25★ y de alguien que NO sea proveedor de EMR**. Hoy
+   `sepsis core measure abstraction` = 0.

@@ -826,3 +826,36 @@ parada desde 2023, y **(d)** una población grande de gestores de residencia en 
 licencia. **Octava industria de la flota con la misma forma — substrato permisivo vivo + capa
 vertical vacía — pero la PRIMERA en la que el hueco está defendido por un oligopolio con la
 obligación regulatoria a favor.**
+
+## Pase 2026-12-05 (c23) — la vertical de la sepsis: no hay «Odoo de la sepsis» y NO DEBE HABERLO, porque la sepsis no es un sistema, es un CRONÓMETRO dentro de otro sistema
+
+**Conclusión primero, porque ahorra una mala propuesta:** en los planos anteriores esta sección busca
+la plataforma customizable (OpenMRS, Odoo, Moodle). **Aquí la búsqueda da cero y el cero es correcto,
+no un hueco.** La sepsis **no tiene vertical propia y no puede tenerla**: es un *bundle* de cuatro
+actos con reloj que ocurre **dentro** del EMR, el laboratorio y la farmacia que ya están instalados.
+Un producto «plataforma de sepsis» obliga a duplicar la historia clínica — que es exactamente lo que
+ningún hospital va a hacer. ⇒ **La vertical de este plano es SIEMPRE un módulo sobre un sistema ajeno.**
+
+### Las plataformas reales sobre las que se monta, medidas
+
+| Plataforma | Licencia | Por qué es el anfitrión correcto | Adopción medida |
+|---|---|---|---|
+| **HOSxP** (Tailandia) | ⚠️ **propietario**, pero con esquema MySQL accesible | ★ **El único caso del mundo con un módulo de sepsis permisivo REAL encima** (`nopneo/sepsis-bundle-hosxp`, MIT). Domina los hospitales públicos tailandeses | **121 repos** de utillaje abierto alrededor, incluido un explorador de esquema empujado el 2026-12-04 |
+| [`openmrs/openmrs-core`](https://github.com/openmrs/openmrs-core) | **MPL-2.0 + disclaimer sanitario** | Plataforma EMR modular pensada para construir encima; ya en esta KB | 2.002★ |
+| [`openemr/openemr`](https://github.com/openemr/openemr) | ⚠️ **GPL-3.0** | EMR certificado ONC completo — **relevante para SEP-1 porque es el único EMR abierto con certificación estadounidense**, pero copyleft | 5.614★ |
+| **Bahmni** (distribución) | compuesta (OpenMRS + OpenELIS + Odoo) | **El único paquete que trae ya el laboratorio (OpenELIS)**, que es donde viven lactato y hemocultivo — los dos elementos del *bundle* que más cuesta cablear | — |
+| [`CU-DBMI-Peds/phoenix`](https://github.com/CU-DBMI-Peds/phoenix) | **MIT** (vía `DESCRIPTION`) | No es plataforma: es **la librería de criterio** que cualquier vertical pediátrica debe llamar en lugar de reimplementar | 6★, en CRAN |
+
+### ⚠️ El hueco de vertical que sí existe, y es concreto
+
+**El laboratorio es el eslabón que decide SEP-1 y nadie lo ha empaquetado.** Los dos elementos de las
+tres horas que fallan en la práctica son **lactato** y **hemocultivo antes del antibiótico**, y los dos
+viven en el LIS, no en el EMR. El caso tailandés lo demuestra por la vía dura: en ese hospital
+**el hemocultivo no se pide por el sistema de laboratorio, sino como un código de cargo (`icode`
+3071625)**, y el autor tuvo que descubrirlo leyendo el esquema. ⇒ **Producto vendible y sin competencia
+abierta: un módulo de *bundle* que se conecte a OpenELIS/LIS y resuelva la SECUENCIA (cultivo → ATB),
+no sólo la presencia.** `sepsis bundle` da **3 repos reales en todo el mundo** y ninguno hace esto.
+
+**Y lo que NO hay que vender, dicho igual de claro:** una «plataforma SEP-1». La medida es de
+**abstracción humana** (ver `intel/trends.md`, Trend 46), así que no existe un envío que automatizar.
+Lo que se vende es **apoyo al abstractor y defensa de validación**, no una tubería de presentación.

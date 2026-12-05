@@ -8,6 +8,54 @@ updated: 2026-12-05
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-05 (c23) — el utillaje vivo del plano de la sepsis es de UN SOLO AUTOR tailandés, y los tres repos de cabeza están parados desde 2017-2023
+
+**El contraste de la semana no es entre dos repos, es entre la TRACCIÓN y la VIDA del plano.** Medido
+por API: `sepsis prediction` devuelve **1.211** repos y `sepsis` **4.468**, pero los tres más
+estrellados —[`alistairewj/sepsis3-mimic`](https://github.com/alistairewj/sepsis3-mimic) **203★**,
+[`microsoft/mimic_sepsis`](https://github.com/microsoft/mimic_sepsis) **131★**,
+[`aniruddhraghu/sepsisrl`](https://github.com/aniruddhraghu/sepsisrl) **107★**— están **parados desde
+2022-06, 2023-07 y 2017-12**, y el tercero **sin licencia**. ⇒ **«1.211 repos» es un número que no se
+debe llevar a un pitch: es literatura con código, no cimiento.**
+
+**Y lo que SÍ está vivo es un hallazgo de estructura: una sola persona.** `nopneo` ha empujado
+**cuatro repos MIT sobre HOSxP en dos días** — [`er-dashboard-wnk`](https://github.com/nopneo/er-dashboard-wnk)
+(13★, 2026-11-25), [`opd-dashboard-wnk`](https://github.com/nopneo/opd-dashboard-wnk) (2★, 2026-11-24),
+[`ipd-dashboard-wnk`](https://github.com/nopneo/ipd-dashboard-wnk) (1★, 2026-11-24) y
+[`sepsis-bundle-hosxp`](https://github.com/nopneo/sepsis-bundle-hosxp) (1★, 2026-11-24) — **los tres
+dashboards con `LICENSE` byte-idénticos entre sí (1.100 B), que es ancestría compartida dentro de un
+mismo autor, la lectura establecida de esta flota, NO fraude.**
+⇒ ⚠️ **DECIRLO EN CLARO ANTES DE QUE ALGUIEN LO VENDA COMO ECOSISTEMA: el «ancla APAC» de este plano
+es la obra de UNA PERSONA en UN hospital, no de una institución. Es un activo técnico excelente y un
+riesgo de continuidad obvio.**
+
+**El ecosistema que lo rodea sí es ancho, y es la razón por la que ese código existe:** `HOSxP`
+—el EMR dominante en los hospitales públicos tailandeses— devuelve **121 repos**, con herramientas
+vivas como [`ratchanonnoknoy/hosxp-schema-explorer`](https://github.com/ratchanonnoknoy/hosxp-schema-explorer)
+(ingeniería inversa del esquema, **2026-12-04**, sin licencia) y
+[`suradet-ps/med-recon`](https://github.com/suradet-ps/med-recon) (**MIT canónica**, 2026-11-28). ⇒
+**LEY APLICADA: la oferta abierta sigue al PUNTO DE INTEGRACIÓN REAL, no a la obligación. Donde hay un
+EMR con esquema accesible hay utillaje abierto; donde hay una medida de pago sin artefacto, no hay
+nada.**
+
+**Medidas de mercado de este pase, primera mano (`total_count`), para que no haya que repetirlas:**
+`sepsis` 4.468 · `sepsis prediction` 1.211 · `sepsis machine learning` 373 · `MIMIC-IV sepsis` 137 ·
+`physionet sepsis challenge` 55 · `qSOFA` 51 · `physionet 2019 challenge sepsis` 50 · `eICU sepsis` 30 ·
+`sepsis FHIR` 24 · `sepsis sofa`→`SOFA score` 181 · `sepsis six` 15 · `脓毒症` 13 · `sepsis agent LLM` 11 ·
+`sepsis-3 criteria` 7 · `敗血症` 6 · `sepsis early detection stars:>=10` **4** · `sepsis registry` 4 ·
+`Código Sepsis` 3 · `sepsis bundle compliance` 3 · `Surviving Sepsis Campaign` 2 · `CMS SEP-1 measure` 1 ·
+`SEP-1 bundle CMS` 1 · `sepsis alert EHR` 1 · **`sepsis core measure abstraction` 0 · `sepsis quality
+reporting` 0 · `sepsis MCP FHIR` 0 · `NICE sepsis NG51` 0 · `sepsis clinical care standard Australia` 0 ·
+`Sepsis-Leitlinie` 0 · `Sepsis Bundle Deutschland` 0 · `sepse protocolo gerenciado` 0 · `ILAS sepse` 0 ·
+`세프시스 패혈증` 0.**
+
+⚠️ **COLISIONES MEDIDAS — NO USÉIS ESTAS CIFRAS SIN MUESTREAR:** **`SEP-1` devuelve 17.804 y es
+HOMÓNIMO TOTAL** (casa separadores, `sep`, versiones); **`NEWS2` devuelve 1.925 y es homónimo de
+«news»**; **`early warning score` 456** se mezcla con alerta no clínica. Y en CJK la colisión es
+brutal: el primer resultado de **`脓毒症` es `Dujltqzv/Some-Many-Books` con 26.938★ (una lista de
+libros)** y el de **`敗血症` es un manifiesto político con 45★**. **Los reales de CJK son de 0-3
+estrellas y ninguno tiene licencia.**
+
 ## 2026-12-05 (c22) — el utillaje del grupo de normalización es Apache-2.0 en 6 de 6, y sus NORMAS son sin-licencia en 3 de 3
 
 **El contraste de la semana, y no es entre dos repos sino entre dos organizaciones del MISMO

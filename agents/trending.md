@@ -9,6 +9,48 @@ updated: 2026-12-05
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-05 (c23) — el agente más estrellado del plano de la sepsis no tiene licencia (36★), y el sistema que de verdad funciona es tailandés, MIT y tiene 1 estrella
+
+**Lo nuevo de esta semana, por fecha de commit real, sobre el plano que c22 nominó:** la actividad del
+plano de la sepsis se concentra en **dos extremos que no se tocan**. Arriba,
+[`FreedomIntelligence/SepsisAgent`](https://github.com/FreedomIntelligence/SepsisAgent) (**36★**,
+2026-10-14): agente LLM con **modelo del mundo clínico** y ciclo *propose-simulate-refine* sobre
+MIMIC-IV, con paper en arXiv y pesos `SepsisAgent-4B` en Hugging Face — **y SIN LICENCIA, probado con
+12 variantes de nombre sobre la rama por defecto verificada**. Abajo,
+[`nopneo/sepsis-bundle-hosxp`](https://github.com/nopneo/sepsis-bundle-hosxp) (**1★**, 2026-11-24):
+**MIT verificada por bytes** (1.172 B → 1.020 B / fe2a9817987f), en producción en un hospital de
+distrito tailandés, que **parsea notas de enfermería en texto libre para recuperar la hora real de
+administración del antibiótico** y avisa por LINE. **La distancia entre ambos es la del plano: 36
+estrellas para lo que no se puede usar, 1 para lo que resuelve el problema obligatorio.**
+
+**Nuevo esta semana (y «nuevo» aquí es real: contra `pushed_at`, no contra la fecha de creación):**
+
+| Repo | Licencia (bytes) | Qué aporta | ★ | Push |
+|---|---|---|---|---|
+| [`ratchanonnoknoy/hosxp-schema-explorer`](https://github.com/ratchanonnoknoy/hosxp-schema-explorer) | ⛔ sin licencia | Ingeniería inversa del esquema de HOSxP — **empujado AYER** | 2 | **2026-12-04** |
+| [`suradet-ps/med-recon`](https://github.com/suradet-ps/med-recon) | **MIT canónica** (`LICENSE-MIT`) — API dice `NOASSERTION` | Consulta inter-hospitalaria de medicación, sólo lectura | 2 | **2026-11-28** |
+| [`nopneo/er-dashboard-wnk`](https://github.com/nopneo/er-dashboard-wnk) | **MIT** (1.100 B → 1.020 B) | Cuadro de urgencias sobre HOSxP | 13 | **2026-11-25** |
+| [`nopneo/sepsis-bundle-hosxp`](https://github.com/nopneo/sepsis-bundle-hosxp) | **MIT** (1.172 B → 1.020 B) | Seguimiento del Sepsis Six Bundle en producción | 1 | **2026-11-24** |
+| [`CU-DBMI-Peds/phoenix`](https://github.com/CU-DBMI-Peds/phoenix) | **MIT vía `DESCRIPTION`** (`MIT + file LICENSE`) | Criterios **Phoenix/Phoenix-8** en R, Python y SQL | 6 | **2026-11-20** |
+| [`karnadsp/mimic-sepsis-ews`](https://github.com/karnadsp/mimic-sepsis-ews) | **MIT** (1.071 B → 1.020 B) | Alerta precoz pre-tratamiento sobre MIMIC-IV | 1 | 2026-10-08 |
+
+⚠️ **CORRECCIÓN DE INSTRUMENTO QUE CASI PUBLIQUÉ AL REVÉS, y la declaro como manda la regla de la
+flota:** iba a marcar `CU-DBMI-Peds/phoenix` como **no adoptable** porque la API devuelve
+`NOASSERTION` y su `LICENSE` son **121 B sin una sola línea de texto de licencia**. **Es MIT.** La
+concesión está en `DESCRIPTION` (`License: MIT + file LICENSE`): es la **convención de empaquetado de
+R/CRAN**, donde el texto vive en la base compartida de R. ⇒ 🔴 **Para cualquier paquete de R hay que
+leer `DESCRIPTION`. Un barrido de 12 variantes sobre `LICENSE*` da un «sin licencia» confiado y FALSO
+para todo un ecosistema de lenguaje.** Y en el mismo pase `NOASSERTION` cubrió además **una MIT
+canónica con nombre no estándar** (`suradet-ps/med-recon`, `LICENSE-MIT`) y **una ausencia real**
+(`wenMD/Sepsis-Tool`). **Tres causas, un valor de API: `NOASSERTION` no predice nada.**
+
+**Dos falsos negativos NUEVOS de la constante MIT, los dos cerrados por aritmética:**
+`alistairewj/sepsis3-mimic` **+22 B** = su título es `The MIT License (MIT)`, que el filtro no
+descartaba (21 caracteres + 1 espacio de unión = 22 exactos); `microsoft/mimic_sepsis` **−1 B** = le
+**falta el punto final** de `SOFTWARE.`, y el *diff* palabra por palabra confirma MIT canónico.
+**Filtro corregido y verificado estrictamente mejor** (recupera uno, no mueve el control positivo):
+descartad también `^\s*(The )?MIT Licen[sc]e( \(MIT\))?\s*$`.
+
 ## 2026-12-05 (c22) — el agente más estrellado del final de la vida es VETERINARIO, y el repo más estrellado del plano (205★) no tiene licencia
 
 **Lo nuevo de esta semana, por fecha de commit real, y el plano es el que c21 nominó:** la actividad

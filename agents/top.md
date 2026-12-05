@@ -1411,3 +1411,102 @@ está medido con censo por API en la sección de `intel/market.md` de este pase.
   agéntico y no es adoptable.
 - **`gmilano/hospice-hope-validator-does-not-exist`** — control negativo inventado,
   correctamente muerto (`git ls-remote` sin respuesta).
+
+## Pase 2026-12-05 (c23) — el plano de la sepsis: la obligación tiene DINERO detrás y sigue siendo de ABSTRACCIÓN HUMANA, y el único código que resuelve lo difícil es tailandés
+
+**El plano lo nominó c22 en su propio registro de huecos, y lo nominó como experimento: «el obligado
+sí es productor de software, el artefacto es clínico y de minutos, existe medida obligatoria de CMS
+(SEP-1) y existen datasets públicos». Censo propio antes de buscar, excluyendo TODAS las secciones de
+registro: `sepsis` 0 reales / 9 en filas de registro** — exactamente el defecto de autoenvenenamiento
+que c20 documentó y que c22 avisó. Virgen confirmado. También virgen: `SEP-1`, `SOFA`, `qSOFA`,
+`sepsis-3`, `lactate`, `blood culture`, `early warning`, `NEWS2`, `rapid response`, `antibiotic`.
+
+**ATRIBUCIÓN DE LOS NO CEROS, y es el paso que cambió la lectura del plano:** `MIMIC` 6 reales y
+`eICU` 2 son **todos substrato genérico ya en esta KB** (`sunlabuiuc/PyHealth`, `OHDSI/MIMIC`,
+`MIT-LCP/mimic-code`, `MIT-LCP/wfdb-python`): la capa de **dato de UCI está ocupada, pero por utillaje
+GENÉRICO, no por nada de sepsis**. `antimicrobial` 3 son vigilancia de resistencias (c13) y
+*stewardship* (c11) — **adyacente y distinto: la resistencia no es la hora cero**. ⇒ El plano abre, y
+abre con la capa de abajo ya resuelta por terceros.
+
+### Agentes y sistemas verificados de este plano
+
+Existencia por `git ls-remote` (**15/15 vivos, y 3 controles negativos inventados —
+`ilas/sepsis-brasil-registry`, `cms/sep1-validator`, `surviving-sepsis/bundle-reference-impl` —
+correctamente MUERTOS**). Licencia **por bytes** con `default_branch` leído del *payload* ANTES de
+cualquier sondeo. Ausencias probadas con **12 variantes de nombre sobre la rama por defecto verificada**.
+
+| Agente / sistema | Licencia (por bytes) | Qué hace | ★ | Push | Región |
+|---|---|---|---|---|---|
+| [`FreedomIntelligence/SepsisAgent`](https://github.com/FreedomIntelligence/SepsisAgent) | ⛔ **SIN LICENCIA** (12 variantes en `main`) | Agente LLM con **modelo del mundo clínico**: *propose-simulate-refine* sobre trayectorias de MIMIC-IV; currículo de 3 etapas; pesos `SepsisAgent-4B` en HF | **36** | 2026-10-14 | APAC |
+| [`icu-sepsis/icu-sepsis`](https://github.com/icu-sepsis/icu-sepsis) | **MIT** (1.105 B → **1.020 B / fe2a9817987f**) | Entorno de RL ligero que modela el tratamiento de sepsis en UCI; el único entorno estándar del plano | **49** | 2024-10-23 | North America |
+| [`hanashwanis/SEPSIS-GUARD-AI`](https://github.com/hanashwanis/SEPSIS-GUARD-AI) | ⛔ **SIN LICENCIA** | Modelo predictivo de detección de sepsis | 19 | 2026-03-31 | Global |
+| [`nopneo/sepsis-bundle-hosxp`](https://github.com/nopneo/sepsis-bundle-hosxp) | **MIT** (1.172 B → **1.020 B / fe2a9817987f**) | ★ **El sistema más real del plano.** Seguimiento del **Sepsis Six Bundle** sobre HOSxP en producción, con aviso a LINE vía MOPH Notify. **Lee notas de enfermería en texto libre para recuperar la hora de administración real** | 1 | **2026-11-24** | APAC |
+| [`ajk77/SepsisOnFHIR`](https://github.com/ajk77/SepsisOnFHIR) | **MIT** (1.082 B → **1.020 B / fe2a9817987f**) | La **única** pieza nativa FHIR permisiva del plano: biblioteca Python que recupera del servidor FHIR los datos del paciente para criterios de sepsis | 1 | 2025-08-27 | North America |
+| [`karnadsp/mimic-sepsis-ews`](https://github.com/karnadsp/mimic-sepsis-ews) | **MIT** (1.071 B → **1.020 B / fe2a9817987f**) | Sistema de alerta precoz pre-tratamiento sobre MIMIC-IV (Random Forest) | 1 | 2026-10-08 | Global |
+| [`chaitralikher/agentic-sepsis-patient-similarity`](https://github.com/chaitralikher/agentic-sepsis-patient-similarity) | **MIT** (1.079 B → **1.020 B / fe2a9817987f**) | Sistema LLM agéntico de similitud de pacientes de UCI con datos multimodales | 1 | 2026-03-10 | Global |
+| [`evanc-hane/sepsis-early-warning`](https://github.com/evanc-hane/sepsis-early-warning) | **MIT** (1.066 B → **1.020 B / fe2a9817987f**) | Tubería de series temporales **a prueba de fuga de datos** para predicción a seis horas | 1 | 2026-07-26 | Global |
+| [`abusuraihsakhri/sepsis-bundle-timer`](https://github.com/abusuraihsakhri/sepsis-bundle-timer) | **MIT** (1.071 B → **1.020 B / fe2a9817987f**) | Cronómetro de las tareas del *bundle* sensibles al tiempo e intervalos transcurridos | 0 | 2026-10-13 | Global |
+| [`Eddiegah/harbinger`](https://github.com/Eddiegah/harbinger) | **MIT** (1.072 B → **1.020 B / fe2a9817987f**) | Calculadora de deterioro clínico: **NEWS2 calculado según el Royal College of Physicians** | 1 | 2026-09-02 | EMEA |
+| [`BenchCouncil/AI.vs.Clinician`](https://github.com/BenchCouncil/AI.vs.Clinician) | **Apache-2.0** (**11.357 B / c71d239df917**, byte-idéntico al canónico) | Ensayo prospectivo multicéntrico, ciego mixto, aleatorizado y controlado de IA frente a clínico sobre sepsis | 2 | 2024-12-01 | APAC |
+| [`4f4d/Project-Chronos`](https://github.com/4f4d/Project-Chronos) | ⚠️ **AGPL-3.0** (34.020 B) — **copyleft de red, NO adoptable para producto cerrado** | Alerta precoz de UCI que predice sepsis e hipotensión | 2 | 2026-03-15 | Global |
+| [`billyto06/SEP-1-eCQM`](https://github.com/billyto06/SEP-1-eCQM) | ⛔ **SIN LICENCIA** (12 variantes en `main`) | **El ÚNICO repo del mundo que nombra SEP-1 como medida**: lógica del *bundle* en BigQuery SQL + T-SQL y cuadro Power BI — **sólo con datos sintéticos**, y su README dice «analítica reproducible, no guía clínica» | 1 | 2025-11-18 | North America |
+| [`Persius-Bodzaku/sepsis-bundle-compliance-tracker`](https://github.com/Persius-Bodzaku/sepsis-bundle-compliance-tracker) | ⛔ **SIN LICENCIA** | Seguimiento del *bundle* de 1 hora: análisis SQL sobre 1.800 encuentros sintéticos | 0 | 2026-10-03 | Global |
+| [`jselandari/qps4`](https://github.com/jselandari/qps4) | ⛔ **SIN LICENCIA** | **En español**: qPS4, herramienta de cribado para identificar precozmente sepsis pediátrica | 0 | 2026-09-29 | LATAM |
+
+**Son 15 filas reales y ninguna inventada. Cinco no tienen licencia, una es AGPL-3.0, y nueve son
+permisivas verificadas por bytes.** El reparto no es casual y es el hallazgo del pase: **las nueve
+permisivas están todas en DETECCIÓN, INVESTIGACIÓN u OPERACIÓN DE PLANTA; las que tocan la MEDIDA
+REGULATORIA (`billyto06/SEP-1-eCQM`, `Persius-Bodzaku/...`) no tienen licencia y corren sobre datos
+sintéticos.**
+
+### ⚠️ Nota de instrumento — dos falsos negativos NUEVOS de la constante MIT, y los dos cierran por aritmética
+
+La constante se mantuvo: **filtro verbatim (quitar líneas iguales a `MIT License` y líneas que
+empiezan por `Copyright`; colapsar cada carrera de espacios a uno; `strip`) ⇒ 1.020 B /
+`fe2a9817987f`**. Controles positivos **ACERTADOS los dos**: `rust-lang/rust` `LICENSE-MIT` (1.068 B
+→ 1.020 B / fe2a9817987f) y `apache/.github` (**11.357 B / c71d239df917**). **12 de 12 especímenes
+permisivos de este plano normalizaron a la constante o al canónico Apache.** Pero dos quedaron fuera
+y **los dos son MIT de verdad**:
+
+1. **`alistairewj/sepsis3-mimic` → +22 B.** Causa medida, no supuesta: su título es
+   **`The MIT License (MIT)`**, no `MIT License`. El filtro sólo descarta la cadena exacta
+   `MIT License`, así que la variante **sobrevive al filtro**. `len('The MIT License (MIT)')` = 21,
+   más el espacio de unión del colapso = **22 B exactos**. **EL DELTA CIERRA AL BYTE.**
+2. **`microsoft/mimic_sepsis` → −1 B.** El *diff* palabra por palabra contra el control positivo
+   devuelve **una sola diferencia: `SOFTWARE.` → `SOFTWARE`**. Le falta **el punto final**. Palabra
+   por palabra es MIT canónico, y el fichero va además indentado 4 espacios (eso sí lo absorbe el
+   colapso). **−1 B = el punto que falta. CIERRA AL BYTE.**
+
+⇒ 🔴 **FILTRO CORREGIDO, VERIFICADO ESTRICTAMENTE MEJOR, COPIADLO: descartad además toda línea que
+case `^\s*(The )?MIT Licen[sc]e( \(MIT\))?\s*$`.** Con él, `sepsis3-mimic` **pasa a dar 1.020 B /
+fe2a9817987f exacto** y **el control positivo no se mueve**. `mimic_sepsis` sigue en 1.019 B **y eso
+es correcto**: el punto que falta es texto operativo, y el filtro no debe taparlo — lo que lo absuelve
+es **el diff**, no el filtro. **Esto confirma la regla de financial 26: para un recuento no canónico
+sólo decide el DIFF.** Modos de falso negativo declarados de la constante: **ahora CINCO** — (1) sin
+línea de título `MIT License` [heredado], (2) comillas tipográficas [financial], (3) incorporación por
+referencia [financial/Arelle], (4) 🆕 **línea de título variante `The MIT License (MIT)`**, (5) 🆕
+**punto final ausente**.
+
+### ⚠️ Corrección de instrumento MAYOR — `NOASSERTION` tiene un CUARTO mecanismo, y es de ECOSISTEMA
+
+**`CU-DBMI-Peds/phoenix` (6★, `NOASSERTION` en la API) ES MIT, y por poco no lo escribo al revés.**
+Su `LICENSE` son **121 B / `6bfb6eefd752`** y contiene **sólo dos líneas**: `YEAR: 2024` y
+`COPYRIGHT HOLDER: Peter E. DeWitt, Seth Russell, Marget N. Rebull, L. Nelson Sanchez-Pinto, Tellen
+D. Bennett`. **Cero texto de licencia.** La concesión está en **`DESCRIPTION`**, y la leí:
+**`License: MIT + file LICENSE`**. Es **la convención de empaquetado de R/CRAN**: el texto MIT vive en
+la base de licencias compartida de R y el `LICENSE` del paquete lleva sólo año y titular. `cran/phoenix`
+tiene el fichero **byte-idéntico** (121 B / `6bfb6eefd752`), como corresponde a un espejo del mismo paquete.
+
+⇒ **CUARTO MECANISMO DE `NOASSERTION`: incorporación por referencia a una CONVENCIÓN DE ECOSISTEMA.
+No es descuido ni riesgo — es política de CRAN. Y generaliza más allá de este repo: para CUALQUIER
+paquete de R la concesión está en `DESCRIPTION`, no en `LICENSE`.** Un barrido de 12 variantes sobre
+`LICENSE*` produce un «sin licencia» o un «NOASSERTION sospechoso» **confiado y falso para todo un
+ecosistema de lenguaje**. 🔴 **AÑADID `DESCRIPTION` AL SONDEO Y LEEDLO CUANDO EL REPO SEA DE R.**
+(Esta KB ya lo intuía sin nombrarlo: `repos/foundations.md` anota `OHDSI/DatabaseConnector` como
+«Apache-2.0 (`DESCRIPTION`)». Queda codificado, con mecanismo y con bytes.)
+
+**Y confirma por tercera vez la regla SIMÉTRICA de financial 26:** en este pase `NOASSERTION` cubrió
+**una concesión MIT válida por convención** (`phoenix`), **una concesión MIT canónica con nombre de
+fichero no estándar** (`suradet-ps/med-recon`, `LICENSE-MIT`, 1.067 B → **1.020 B / fe2a9817987f**) y
+**una ausencia real** (`wenMD/Sepsis-Tool`, 13 variantes, nada). **Tres casos, tres causas, un solo
+valor de API. `NOASSERTION` NO PREDICE NADA. Sólo deciden los bytes, y hay que saber QUÉ fichero leer.**

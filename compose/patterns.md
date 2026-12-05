@@ -2511,3 +2511,109 @@ LATAM **no hay oligopolio de EMR post-agudo**, así que aquí sí se puede monta
 composición del equipo especializado frente a lo que pide el decreto, y **tiempo desde derivación
 hasta primera visita** — que es la cifra que un ministerio puede defender en público y la que el
 plazo de 2027 obliga a demostrar.
+
+## Pase 2026-12-05 (c23) — recetas del plano de la sepsis (P70-P73)
+
+Las cuatro salen de lo medido en este pase y **ninguna promete automatizar el envío de SEP-1**, porque
+ese envío no existe (ver `intel/trends.md`, Trend 46). Licencias verificadas por bytes.
+
+## P70 — Apoyo al abstractor de SEP-1 y defensa de validación (North America)
+
+**El encargo correcto en la región donde la obligación tiene dinero detrás.** SEP-1 es la **única
+medida de abstracción humana** que queda en el Hospital IQR, está en **HVBP desde el FY 2026** (dominio
+de Seguridad), y se valida con **hasta 8 casos por trimestre** y **umbral del 75%**. No hay artefacto
+que producir, así que el producto es **el expediente del caso, no la tubería**.
+
+**Cableado:**
+1. **Criterio adulto:** reimplementad Sepsis-3 leyendo
+   [`alistairewj/sepsis3-mimic`](https://github.com/alistairewj/sepsis3-mimic) (**MIT**, 203★) como
+   especificación de referencia — **no como dependencia: está parado desde 2022-06**. La cohorte se
+   construye con [`microsoft/mimic_sepsis`](https://github.com/microsoft/mimic_sepsis) (**MIT**).
+2. **Lectura del dato:** [`sunlabuiuc/PyHealth`](https://github.com/sunlabuiuc/PyHealth) (**MIT**, ya
+   en esta KB) sobre MIMIC/eICU/OMOP para el banco de pruebas, y
+   [`ajk77/SepsisOnFHIR`](https://github.com/ajk77/SepsisOnFHIR) (**MIT**) para el acceso FHIR en vivo.
+3. **Extracción de la prosa**, que es el paso que de verdad decide: NLP clínico con
+   [`medspacy/medspacy`](https://github.com/medspacy/medspacy) (**MIT**) o
+   [`apache/ctakes`](https://github.com/apache/ctakes) (**Apache-2.0**) para localizar en la historia
+   la hora de lactato, hemocultivo, antibiótico y fluidos, **con la lógica de P71**.
+4. **Desidentificación** antes de cualquier evaluación fuera del perímetro:
+   [`maziyarpanahi/openmed`](https://github.com/maziyarpanahi/openmed) (**Apache-2.0**).
+
+**Qué evidencia produce, y es lo que se cobra:** por cada caso, **un expediente con la cita textual de
+la historia que sostiene cada elemento del *bundle* y su hora**, más el cálculo de cumplimiento
+todo-o-nada. ⇒ **Eso es exactamente lo que un abstractor necesita y lo que defiende el 75% en una
+validación dirigida.** 🔴 **Frontera que hay que escribir en el contrato: el sistema PREPARA y
+JUSTIFICA; el abstractor humano DECIDE. No se vende sustitución de la abstracción.**
+
+## P71 — Extractor de horas del *bundle* desde nota de enfermería (el activo diferencial, portado del caso tailandés)
+
+**La receta más defendible del pase: hoy la competencia abierta es CERO**
+(`sepsis core measure abstraction` **0**). El diseño no hay que inventarlo — **hay que portarlo**:
+[`nopneo/sepsis-bundle-hosxp`](https://github.com/nopneo/sepsis-bundle-hosxp) (**MIT**, 1.172 B →
+1.020 B / fe2a9817987f) ya lo resolvió sobre HOSxP y en tailandés.
+
+**Cableado, siguiendo sus cuatro decisiones de diseño (todas leídas en su README):**
+1. **Definición de caso por código**, sabiendo cómo lo guarda vuestro EMR (en HOSxP, ICD-10 sin punto:
+   `A419`, `R572`).
+2. **Hora cero con cadena de reserva Y CORRECCIÓN.** Nunca la hora de registro a secas: comparadla con
+   **la primera hora en que las constantes cruzan un umbral de deterioro** (él usa SOS Score; en EMEA
+   usad **NEWS2 vía [`Eddiegah/harbinger`](https://github.com/Eddiegah/harbinger), MIT**) y quedaos
+   con la más temprana. **Sin esto aparecen «tiempos negativos»** porque enfermería registra la
+   llegada después de actuar.
+3. **Cada elemento desde donde REALMENTE está**, no desde donde debería: lactato del laboratorio,
+   **hemocultivo posiblemente desde un código de cargo si no pasa por el LIS**, antibiótico del
+   catálogo de fármacos, y fluidos **excluyendo los volúmenes de dilución** (NSS 100 ml no cuenta;
+   NSS 1.000 ml y LRS sí).
+4. **Parseo de la nota libre para la hora de administración REAL**, contando sólo con marcador
+   explícito de hora, y **mostrando siempre el texto de origen para revisión humana**.
+
+**Qué evidencia produce:** la hora de administración **con su cita y su procedencia** (orden, nota de
+ER, nota de planta), que es la diferencia entre un número y un número defendible.
+🔴 **El límite que el autor documentó y que hay que heredar literalmente: la tabla de órdenes NO es el
+registro de administración.** Si sólo tenéis la orden, decid que es la orden.
+
+## P72 — Vertical pediátrica permisiva, de criterio a cribado (global, con ancla LATAM)
+
+**La única parte del plano donde existe implementación de referencia permisiva y mantenida.**
+
+**Cableado:**
+1. **Criterio:** [`CU-DBMI-Peds/phoenix`](https://github.com/CU-DBMI-Peds/phoenix) — **MIT** (la
+   concesión está en `DESCRIPTION`: `License: MIT + file LICENSE`; la API dice `NOASSERTION` **y se
+   equivoca**). Criterios **Phoenix y Phoenix-8** del consenso internacional (JAMA 2024), **en R,
+   Python y SQL**, en CRAN, v1.1.3.9000. **Llamadlo, no lo reimplementéis.**
+2. **Cribado previo:** `qPS4`. Las dos implementaciones existentes —
+   [`jselandari/qps4`](https://github.com/jselandari/qps4) (**en español**) y
+   [`mantour/pssc-qps4-demo`](https://github.com/mantour/pssc-qps4-demo) (chino tradicional) —
+   **NO TIENEN LICENCIA**: ⇒ **pedidla antes de empezar, o reimplementad desde la publicación.**
+3. **Despliegue:** sobre OpenMRS/Bahmni (ver `verticals/solutions.md`), que trae **OpenELIS** y por
+   tanto el laboratorio donde viven lactato y hemocultivo.
+4. **Para Brasil:** colgadlo de la **P4** de este fichero (RNDS + evidencia CFM 2.454/2026). **No
+   empecéis de cero.**
+
+**Qué evidencia produce:** clasificación con el **criterio de consenso internacional citable**, con
+versión de la librería y trazabilidad al DOI de la publicación. ⇒ **En una conversación clínica eso
+vale más que un AUROC propio.**
+
+## P73 — Banco de evaluación honesto antes de prometer un modelo (global)
+
+**Receta defensiva, y este plano la necesita más que ninguno:** `sepsis prediction` da **1.211** repos,
+y los tres más estrellados están **parados desde 2017-2023** (uno **sin licencia**). **Nada de eso es
+cimiento.** Antes de comprometer una métrica, montad el banco:
+
+1. **Entorno estándar:** [`icu-sepsis/icu-sepsis`](https://github.com/icu-sepsis/icu-sepsis)
+   (**MIT**, 49★) — el único entorno de referencia del plano.
+2. **Líneas base académicas reales:** [`BorgwardtLab/mgp-tcn`](https://github.com/BorgwardtLab/mgp-tcn)
+   (**BSD-3**) y [`mmr12/MGP-AttTCN`](https://github.com/mmr12/MGP-AttTCN) (**MIT**, interpretable).
+3. **Elección de score explícita:** [`wzwxh2023/SaAki_Sofa_benchmark`](https://github.com/wzwxh2023/SaAki_Sofa_benchmark)
+   (**MIT**) compara **SOFA-2 frente a SOFA-1** — **decidid con datos cuál usáis, no por costumbre.**
+4. **Control anti-fuga obligatorio:** [`evanc-hane/sepsis-early-warning`](https://github.com/evanc-hane/sepsis-early-warning)
+   (**MIT**) es explícitamente *leakage-safe*. **En este plano la fuga temporal es el modo de fallo
+   dominante: el lactato que «predice» la sepsis se pidió PORQUE alguien ya sospechaba sepsis.**
+5. **Contraste con clínico, si hay que justificar despliegue:**
+   [`BenchCouncil/AI.vs.Clinician`](https://github.com/BenchCouncil/AI.vs.Clinician) (**Apache-2.0
+   byte-idéntica al canónico**) es el único ensayo aleatorizado del plano.
+
+**Qué evidencia produce:** una métrica con **split temporal declarado, fuga controlada y línea base
+publicada**. ⚠️ **Y lo que NO hay que usar: [`4f4d/Project-Chronos`](https://github.com/4f4d/Project-Chronos)
+es AGPL-3.0 (copyleft de red) y `FreedomIntelligence/SepsisAgent` NO TIENE LICENCIA pese a sus 36★ —
+es el más estrellado del plano y no es adoptable.**

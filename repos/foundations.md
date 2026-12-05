@@ -1548,3 +1548,46 @@ bloqueo es administrativo, no técnico. **Acción de mayor valor que deja este p
    `RegioneUmbria-RCB/SISO`, `caxambas/multiprog`, `kmacman/Palliative-Consult-NLP`,
    `Tang1705/Intelligent-Elderly-Care`). **Usar `HEAD` en la URL de `raw` evita el problema de raíz y
    es lo que hace esta KB desde c21: no fijéis `main`.**
+
+## Pase 2026-12-05 (c23) — el substrato de la sepsis: la capa de dato ya estaba resuelta por utillaje GENÉRICO, y por eso el plano abre arriba
+
+**Lo primero que midió este pase no fue oferta, fue OCUPACIÓN.** El censo de términos dio `sepsis` 0
+reales, pero `MIMIC` **6** y `eICU` **2**, y **atribuí todos**: son `sunlabuiuc/PyHealth`,
+`OHDSI/MIMIC`, `MIT-LCP/mimic-code` y `MIT-LCP/wfdb-python`, **ya en esta KB desde los pases
+fundacionales**. ⇒ **La capa de dato de UCI está ocupada, pero por herramienta GENÉRICA sin nada de
+sepsis dentro.** Es la misma estructura que financial 23 midió en XBRL (*«un formato prescrito que
+instancia un estándar de propósito general no recluta código específico, porque la cadena genérica ya
+lo cubre»*) **y aquí se replica en una industria distinta y sobre un dato distinto: el substrato
+genérico cubre la lectura, así que el trabajo específico del plano tiene que estar por ENCIMA.**
+
+### Cimientos verificados de este plano
+
+Licencia **por bytes**; existencia por `git ls-remote`; `default_branch` leído del *payload* antes de
+sondear. **Filtro MIT corregido** (ver `agents/top.md`): descarta también `The MIT License (MIT)`.
+
+| Repo | Qué resuelve | Licencia (por bytes) | ★ | Push | Región |
+|---|---|---|---|---|---|
+| [`CU-DBMI-Peds/phoenix`](https://github.com/CU-DBMI-Peds/phoenix) | ★ **El mejor activo del plano.** Criterios **Phoenix y Phoenix-8** (consenso internacional de sepsis pediátrica, JAMA 2024) en **R, Python y SQL**. En CRAN, con `R-CMD-check` y `codecov`, v1.1.3.9000 | **MIT** — y hay que saber dónde mirar: `DESCRIPTION` dice `License: MIT + file LICENSE`; el `LICENSE` son **121 B / 6bfb6eefd752** con sólo año y titular (convención CRAN). **La API dice `NOASSERTION` y se equivoca** | 6 | **2026-11-20** | North America |
+| [`alistairewj/sepsis3-mimic`](https://github.com/alistairewj/sepsis3-mimic) | Evaluación de las guías **Sepsis-3** sobre MIMIC-III: la referencia de cómo se operacionaliza el criterio adulto | **MIT** (1.083 B → 1.042 B con el filtro viejo, **+22 B por el título `The MIT License (MIT)`**; **1.020 B / fe2a9817987f con el filtro corregido**) | **203** | ⚠️ 2022-06-21 **parado** | North America |
+| [`microsoft/mimic_sepsis`](https://github.com/microsoft/mimic_sepsis) | Cohorte de sepsis extraída de MIMIC: el paso que todo el mundo reimplementa | **MIT** (1.141 B → **1.019 B, −1 B: le falta el punto final de `SOFTWARE.`**; *diff* palabra por palabra = MIT canónico) | **131** | ⚠️ 2023-07-06 **parado** | North America |
+| [`aniruddhraghu/sepsisrl`](https://github.com/aniruddhraghu/sepsisrl) | Aprendizaje por refuerzo para políticas óptimas de tratamiento de sepsis | ⛔ **SIN LICENCIA** (12 variantes en `master`) | **107** | ⚠️ 2017-12-18 **parado** | North America |
+| [`BorgwardtLab/mgp-tcn`](https://github.com/BorgwardtLab/mgp-tcn) | Predicción de sepsis con procesos gaussianos multitarea + TCN: el modelo académico de referencia | **BSD-3-Clause** (1.471 B; abre en `Copyright 2019 Michael Moor` + «Redistribution and use in source and binary forms» = plantilla BSD genuina) | 71 | ⚠️ 2021-11-10 **parado** | EMEA |
+| [`nerajbobra/sepsis-prediction`](https://github.com/nerajbobra/sepsis-prediction) | Predicción sobre el **PhysioNet Computing in Cardiology Challenge**: la vía de entrada al plano | **MIT** (1.068 B → **1.020 B / fe2a9817987f**) | 32 | 2021-06-12 | Global |
+| [`cbmi-uthsc/sepsisPrediction`](https://github.com/cbmi-uthsc/sepsisPrediction) | Predicción desde datos de alta frecuencia (grupo de informática biomédica de UTHSC) | ⚠️ **GPL-3.0** (35.149 B) — **copyleft, no adoptable para producto cerrado** | 33 | 2022-01-13 | North America |
+| [`mmr12/MGP-AttTCN`](https://github.com/mmr12/MGP-AttTCN) | Modelo **interpretable** de predicción de sepsis (atención sobre MGP-TCN) | **MIT** (1.067 B → **1.020 B / fe2a9817987f**) | 25 | 2023-03-25 | EMEA |
+| [`wzwxh2023/SaAki_Sofa_benchmark`](https://github.com/wzwxh2023/SaAki_Sofa_benchmark) | **SOFA-2 frente a SOFA-1**: banco de mortalidad en sepsis de UCI sobre MIMIC-IV. El único que compara las dos versiones del score | **MIT** (1.088 B → **1.020 B / fe2a9817987f**) | 16 | **2026-07-02** | APAC |
+| [`suradet-ps/med-recon`](https://github.com/suradet-ps/med-recon) | Aplicación de escritorio de **sólo lectura** para consultas inter-hospitalarias sobre medicación de un paciente (ecosistema HOSxP) | **MIT canónica** (`LICENSE-MIT`, 1.067 B → **1.020 B / fe2a9817987f**) — **la API dice `NOASSERTION` por el nombre del fichero** | 2 | **2026-11-28** | APAC |
+| [`nopneo/er-dashboard-wnk`](https://github.com/nopneo/er-dashboard-wnk) | Cuadro de mando de urgencias sobre HOSxP (el repo más estrellado del ecosistema HOSxP) | **MIT** (1.100 B → **1.020 B / fe2a9817987f**) | 13 | **2026-11-25** | APAC |
+| [`ratchanonnoknoy/hosxp-schema-explorer`](https://github.com/ratchanonnoknoy/hosxp-schema-explorer) | CLI Python para **ingeniería inversa del esquema de HOSxP** — la pieza que hace integrable un EMR sin documentación pública | ⛔ **SIN LICENCIA** (12 variantes en `main`) | 2 | **2026-12-04** | APAC |
+
+**Son 12 filas reales.** Nueve permisivas (ocho MIT verificadas contra la constante, una BSD-3), dos
+sin licencia y una GPL-3.0 marcada.
+
+### ⚠️ Lo que estas cifras NO dicen, y hay que decirlo antes de que alguien construya sobre ellas
+
+**Los tres repos más estrellados del plano están PARADOS** (2022-06, 2023-07, 2017-12) y el tercero no
+tiene licencia. **La tracción de este plano es histórica, no actual.** Lo vivo es pequeño: los repos
+empujados en las últimas semanas tienen **1, 2, 6, 13 y 16 estrellas**. ⇒ **Para un encargo, el
+substrato reutilizable real de este plano son `CU-DBMI-Peds/phoenix` (pediátrico, vivo, MIT, en CRAN) y
+el utillaje genérico de UCI que ya estaba en esta KB (`PyHealth`, `mimic-code`). El resto son papers
+con código: se leen, no se despliegan.**

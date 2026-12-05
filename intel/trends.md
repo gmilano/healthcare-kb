@@ -1691,3 +1691,179 @@ Dos jurisdicciones independientes, misma forma, misma causa.
   byte.** El defecto de red de los nueve pases anteriores sigue vigente (`cms.gov`, `who.int`,
   `legislation.gov.au`, `gen-agedcaredata.gov.au` y los portales oficiales **no resuelven desde esta
   red**). No se reintentó: legal 25 lo zanjó.
+
+## Pase 2026-12-05 (c23) — el plano de la sepsis: el experimento que c22 diseñó NO SE PUEDE CORRER, porque este plano falla la precondición (a), no la (d)
+
+### Trend 46 — ★★★ EL EXPERIMENTO NOMINADO SE CAE, Y AL CAERSE DA UN RESULTADO MEJOR: LA CAPACIDAD DE INGENIERÍA NO FABRICA UN ARTEFACTO
+
+c22 nominó la sepsis como **el experimento que invierte las dos variables a la vez** y escribió la
+predicción: «el obligado sí es productor de software (hospitales grandes con ingeniería propia, al
+contrario que los ~5.800 hospices) (…) **Si la capa de presentación de SEP-1 tiene oferta permisiva,
+la cuarta precondición del Trend 42 CAE**». Lo he corrido. **No cae. Pero el experimento tampoco es
+el que c22 creía haber diseñado, y eso es el hallazgo.**
+
+**La precondición que falla aquí es la (a), no la (d).** Medido:
+
+- **(a) Artefacto legible por máquina: NO EXISTE.** **SEP-1 —*Severe Sepsis and Septic Shock:
+  Management Bundle (Composite Measure)*— es la ÚNICA medida de abstracción de historia (*chart-abstracted*)
+  que queda viva en el Hospital IQR Program.** Su fuente de datos es **la historia clínica**, y la
+  rellena **una persona**. La versión aplicable es el **Specifications Manual v5.18**, para altas de
+  **1-ene-2026 a 31-dic-2026**, y el aviso de CMS dice que la actualización de medidas de abstracción
+  **cubre sólo el *bundle* de sepsis** y elimina la exclusión por COVID-19 de la población inicial.
+  **No hay XML, no hay taxonomía, no hay esquema. Hay un abstractor leyendo prosa.**
+- **(b) Contraparte obligada a ingerirlo: SÍ.** CMS, vía Hospital IQR, con **validación de hasta
+  **ocho casos por trimestre y hospital** y **fallo de validación por debajo del 75%**, con impacto
+  en el APU y entrada en la muestra dirigida del año siguiente.
+- **(c) Test de fallo público: PARCIAL** — hay umbral publicado (75%) y hay reporte público, pero
+  **no hay validador ejecutable** como el VUT que c22 midió en HOPE.
+- **(d) El obligado es productor de software: SÍ, Y CON DINERO DETRÁS.** Son hospitales de agudos con
+  ingeniería propia, y **SEP-1 entró en el Hospital Value-Based Purchasing en el FY 2026, en el
+  dominio de Seguridad**, como su única medida de proceso. **Es la precondición que c22 señalaba como
+  decisiva, y aquí se cumple con holgura.**
+
+**Y la oferta permisiva de la capa de la MEDIDA sigue siendo CERO.** Medido por API, no inferido:
+`sepsis core measure abstraction` **0**, `sepsis quality reporting` **0**, `CMS SEP-1 measure` **1**,
+`SEP-1 bundle CMS` **1**, `sepsis bundle compliance` **3**. Lo único que nombra SEP-1 como medida en
+todo el mundo es [`billyto06/SEP-1-eCQM`](https://github.com/billyto06/SEP-1-eCQM): **1★, SIN LICENCIA
+(12 variantes sobre `main`), sólo datos sintéticos**, y su propio README se define como «analítica
+reproducible, **no guía clínica**».
+
+⇒ ★★★ **LEY CORREGIDA, Y SUSTITUYE A LA LECTURA DE c22: la cuarta precondición del Trend 42 es NECESARIA
+PERO NO SUFICIENTE, Y NO ES LA DOMINANTE. La capacidad de ingeniería del obligado no fabrica un
+artefacto que la norma no define. Cuando (a) falla, da igual que (b), (c) y (d) se cumplan y que haya
+dinero en juego: la oferta de la capa de presentación es CERO.** El orden de las precondiciones
+importa, y **(a) es la que manda**: HOPE tenía artefacto y le faltaba obligado capaz ⇒ 0. SEP-1 tiene
+obligado capaz, contraparte y dinero, y le falta artefacto ⇒ 0. **Dos ceros por dos causas distintas,
+medidos en dos pases consecutivos sobre la misma ley.**
+
+### Trend 47 — ★★ ADÓNDE SE VA LA CAPACIDAD CUANDO NO HAY ARTEFACTO: SE REDIRIGE, NO DESAPARECE — Y AQUÍ SE MIDE EN 1.211 REPOS
+
+c22 encontró un cero y lo explicó por incapacidad del obligado. Aquí el obligado **sí** es capaz, y el
+cero de la capa de presentación convive con **la mayor oferta bruta que esta KB ha medido en un
+sub-plano clínico**:
+
+| Capa | Oferta medida (API, primera mano) | Licencias de cabeza | Causa |
+|---|---|---|---|
+| **Predicción / detección** | `sepsis prediction` **1.211**, `sepsis` 4.468, `sepsis machine learning` 373, `MIMIC-IV sepsis` 137 | **MIT / BSD-3 con tracción real** (203★, 131★, 71★) | **Dataset público** (MIMIC, eICU, PhysioNet) ⇒ ley de c21 |
+| **Reto / benchmark** | `physionet sepsis challenge` **55**, `physionet 2019 challenge sepsis` 50 | MIT | Un reto con *leaderboard* fabrica código por diseño |
+| **Agéntica / LLM** | `sepsis agent LLM` **11**, `sepsis LLM clinical decision support` 3 | **el de cabeza SIN LICENCIA** (36★) | Capa nueva, aún académica |
+| **Interoperabilidad** | `sepsis FHIR` **24**, `sepsis MCP FHIR` **0** | 1 MIT (1★) | **No hay perfil FHIR obligatorio del *bundle*** |
+| **Medida regulatoria (SEP-1)** | **~0** (1 repo, sintético, sin licencia) | — | **No hay artefacto (Trend 46)** |
+| **Operación de planta** | `sepsis bundle` **3 reales**; `HOSxP` **121** | **MIT, viva, 1★** | Demanda real sin artefacto ⇒ código local |
+
+⇒ **LEY: la capacidad de ingeniería del obligado, cuando no encuentra un artefacto regulatorio que
+producir, NO se queda quieta: se redirige a la capa donde sí puede expresarse — el MODELO. Produce
+1.211 repos de investigación y CERO de cumplimiento.** Y esa oferta redirigida es **abundante en
+volumen y pobre en tracción y frescura**: los tres repos más estrellados del plano
+(`alistairewj/sepsis3-mimic` **203★**, `microsoft/mimic_sepsis` **131★**,
+`aniruddhraghu/sepsisrl` **107★**) están **todos parados desde 2017-2023**, y el tercero **no tiene
+licencia**. ⇒ 🔴 **CONSECUENCIA COMERCIAL DIRECTA: en este plano «hay 1.211 repos» es un dato ENGAÑOSO
+para un pitch. Son papers con código, no cimientos. No prometáis reutilización sobre ellos; prometed
+reimplementación con criterio.**
+
+### Trend 48 — ★★★ POR QUÉ SEP-1 NO PUEDE AUTOMATIZARSE, Y QUIÉN RESOLVIÓ LO DIFÍCIL: UN HOSPITAL DE DISTRITO EN TAILANDIA, EN MIT, CON 1 ESTRELLA
+
+Esta es la respuesta mecánica a la pregunta del Trend 46, y es la observación más vendible del pase.
+**SEP-1 sigue siendo de abstracción humana no por inercia burocrática, sino porque la información que
+la medida necesita NO ESTÁ EN CAMPOS ESTRUCTURADOS: las horas de ejecución del *bundle* viven en
+PROSA** — en la nota de enfermería. Un sistema no puede decir «el antibiótico entró a los 47 minutos»
+leyendo una tabla de órdenes, porque **la tabla de órdenes no es el registro de administración**.
+
+**Y el único código abierto del mundo que ataca ese problema exacto es
+[`nopneo/sepsis-bundle-hosxp`](https://github.com/nopneo/sepsis-bundle-hosxp) — MIT verificada por
+bytes (1.172 B → 1.020 B / fe2a9817987f), 1★, empujada el 2026-11-24.** Leí su README completo. Lo que
+hace, y es ingeniería real, no un *notebook*:
+
+- **Define el caso** por ICD-10 `A40.x` / `A41.x` / `R57.2` en `ovstdiag` (ER/OPD) o `iptdiag` (tras
+  ingreso), **sabiendo que HOSxP guarda los códigos sin punto** (`A419`, `R572`).
+- **Construye la hora cero con una cadena de reserva** (`sepsis_recognition_datetime` →
+  `triage_datetime` → `enter_er_time` → registro de la visita) **y la CORRIGE**: como enfermería
+  rellena `enter_er_time` *después* de actuar, compara con la primera hora en que las constantes de
+  `er_regist_vital_sign_list` cruzan un **SOS Score** y **se queda con la más temprana** — para que
+  lactato/hemocultivo/fluidos no aparezcan con «tiempo negativo».
+- **Extrae los cuatro elementos del *bundle*** de donde realmente están: lactato de
+  `lab_head.order_time` (`lab_items` 2240), **hemocultivo de un código de cargo (`icode` 3071625)
+  porque ese hospital no lo pide por el sistema de laboratorio**, antibiótico de
+  `drugitems.antibiotic='Y'`, y fluidos **sólo NSS 1.000 ml / LRS, excluyendo el NSS de 100 ml que se
+  usa para diluir medicación**.
+- **Y lo decisivo: parsea la nota de enfermería en texto libre** (`opdscreen.hpi` y, en planta,
+  `kips_ipd_nurse_focus_detail` de KIPS) para recuperar **la hora de administración REAL**
+  (`Cef -3 2 g iv drip at 13.40 น.`), contando sólo cuando hay marcador de hora, **y mostrando
+  siempre el texto de origen en el panel para que un humano lo revise**.
+- **Declara sus propios límites contra datos reales (oct-2026)**, incluido el que importa:
+  **«`ipd_mar` es la tabla de órdenes, no el registro de administración»**.
+
+⇒ ★★★ **TRES CONCLUSIONES, Y LAS TRES SON ACCIONABLES:**
+**(1) EL CUELLO DE BOTELLA DE SEP-1 ES EXTRACCIÓN DE PROSA CLÍNICA, NO MODELADO PREDICTIVO.** Los
+1.211 repos de predicción resuelven el problema que *no* es el obligatorio.
+**(2) LA SOLUCIÓN EXISTE, ES PERMISIVA Y ESTÁ EN EL SITIO «EQUIVOCADO»: la escribió un hospital de
+distrito tailandés SIN NINGUNA obligación SEP-1, para un EMR tailandés, en tailandés.** El incentivo
+regulatorio y la producción de código abierto **están en regiones distintas**.
+**(3) ⇒ REFINA EL Trend 42 CON UNA CUARTA PRECONDICIÓN RIVAL: lo que recluta código no es que el
+obligado sepa programar, sino que el artefacto sea EXTRAÍBLE. Un artefacto cuya materia prima es
+prosa libre no se automatiza aunque lo mande la ley y aunque pague.** Falsador explícito y con
+criterio: **si aparece un extractor permisivo de tiempos de *bundle* desde nota clínica en inglés,
+mantenido, >25★ y publicado por alguien que NO sea proveedor de EMR, este Trend cae.** Hoy
+`sepsis core measure abstraction` = **0**.
+
+### Trend 49 — ★★ EL ACTIVO MÁS VALIOSO DEL PLANO ES PEDIÁTRICO, ES LA IMPLEMENTACIÓN DE REFERENCIA DE UN CONSENSO INTERNACIONAL, Y LA API LO ETIQUETA MAL
+
+**[`CU-DBMI-Peds/phoenix`](https://github.com/CU-DBMI-Peds/phoenix) es MIT, y es lo mejor que hay en
+este plano para construir encima.** Implementa los **criterios Phoenix y Phoenix-8**, que son el
+**consenso internacional de sepsis pediátrica publicado en JAMA en 2024**
+(`doi:10.1001/jama.2024.0196` y `doi:10.1001/jama.2024.0179`) y que **sustituyen a los criterios SIRS
+de 2005**. Y lo implementa **en R, Python y SQL** a la vez, está **en CRAN**, lleva `R-CMD-check`,
+`codecov` y `repostatus: active`, versión **1.1.3.9000**, empujado el **2026-11-20**.
+
+**Y la API de GitHub dice `NOASSERTION`.** La causa está medida en `agents/top.md`: es la convención
+`MIT + file LICENSE` de R/CRAN. ⇒ **Tres de las reglas de instrumento de esta propia KB lo habrían
+etiquetado como no adoptable, y es adoptable.**
+
+**El contraste con el adulto es el dato estructural, y se mide en una línea:** el criterio pediátrico
+es **nuevo (2024), de consenso internacional, con implementación de referencia permisiva y
+multilenguaje**; el criterio adulto que la norma estadounidense premia (**SEP-1**) es **de abstracción
+humana, sin implementación de referencia alguna y con un único repo sintético sin licencia**. ⇒
+**LEY: un criterio clínico publicado por una SOCIEDAD CIENTÍFICA con implementación de referencia
+genera comunes; una MEDIDA DE PAGO publicada por un REGULADOR sin artefacto, no.** Es la inversión de
+lo que un estudio esperaría, y es comprobable en una tarde.
+**Sub-plano pediátrico, además, con un hueco limpio:** `qPS4` —herramienta de cribado— tiene **dos
+implementaciones en dos idiomas y NINGUNA con licencia**: [`jselandari/qps4`](https://github.com/jselandari/qps4)
+(**en español**, 2026-09-29) y [`mantour/pssc-qps4-demo`](https://github.com/mantour/pssc-qps4-demo)
+(chino tradicional, 2025-12-14). Y [`junf15june84-afk/phoenix-sepsis-score`](https://github.com/junf15june84-afk/phoenix-sepsis-score)
+(**en japonés**, «フェニックス敗血症スコア2024») **tampoco tiene licencia**.
+
+### Trend 50 — el repo de más tracción del plano no tiene licencia: QUINTA VEZ EXPLÍCITA, Y YA NO ES ANÉCDOTA
+
+[`FreedomIntelligence/SepsisAgent`](https://github.com/FreedomIntelligence/SepsisAgent) — **36★, el
+agente más estrellado del plano, SIN LICENCIA** (12 variantes sobre `main` verificada). No es un
+*notebook*: es un agente LLM aumentado con **modelo del mundo clínico** que sigue un ciclo
+*propose-simulate-refine*, entrenado con un currículo de tres etapas sobre trayectorias de sepsis de
+MIMIC-IV, con **paper en arXiv y pesos `SepsisAgent-4B` publicados en Hugging Face**.
+
+**El patrón, explícito en esta KB: c18 (ambulancia, el de más tracción sin licencia), c19 (órgano,
+nueve sistemas y CERO licencias), c21 (cribado neonatal, el más estrellado sin licencia), c22 (final
+de la vida, 205★ sin licencia) y ahora c23. Cinco planos consecutivos.** ⇒ **Esto deja de ser una
+observación y pasa a ser un supuesto de planificación: en salud, asumid por defecto que el mejor
+activo del plano NO es redistribuible hasta que los bytes digan lo contrario, y presupuestad la
+conversación de relicenciamiento como una TAREA, no como una esperanza.**
+⚠️ **Asimetría que hay que mirar y que NO verifiqué: el CÓDIGO está sin licencia pero los PESOS están
+en Hugging Face, que tiene su propio campo de licencia. No lo leí.** Puede que el modelo sea usable y
+el código no, y eso cambia el encargo. **Es la comprobación más barata que dejo abierta.**
+
+### Trend 51 — la obligación estadounidense no mandó, pero el DINERO se movió: y hay una medida NUEVA que ya está contando
+
+**SEP-1 entró en el Hospital Value-Based Purchasing en el FY 2026** (dominio de Seguridad, única
+medida de proceso de ese dominio), tras el *final rule* del IPPS FY 2024 — es decir, **la medida pasó
+de «reportar» a «cobrar o no cobrar»**. Y por separado, una **medida nueva de readmisión por sepsis**
+tiene su **primer periodo determinante de pago abierto desde el 1-jul-2026** (fuente secundaria).
+Además, CMS lleva años desarrollando un **eCQM de mortalidad a 30 días por sepsis de origen
+comunitario** cuyas especificaciones borrador se publicaron en 2022 y **del que NO encontré estado en
+2026**.
+
+⇒ **ESTO ES LO QUE HAY QUE VIGILAR, Y ES EL FALSADOR CON FECHA DE TODO ESTE PASE: el eCQM es, por
+definición, un artefacto legible por máquina. Si CMS finaliza un eCQM de sepsis, la precondición (a)
+pasa de FALLAR a CUMPLIRSE con (b), (c) y (d) ya cumplidas — y el Trend 46 predice que ENTONCES Y SÓLO
+ENTONCES aparecerá oferta permisiva de presentación.** Es la predicción más limpia que esta KB puede
+hacer sobre sí misma: **mismo plano, misma región, mismo obligado, una sola variable cambiada.**
+**RE-MEDID `sepsis quality reporting` y `sepsis core measure abstraction` (hoy 0 y 0) cuando el eCQM
+se finalice.**
