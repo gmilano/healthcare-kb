@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -1510,3 +1510,107 @@ ecosistema de lenguaje**. 🔴 **AÑADID `DESCRIPTION` AL SONDEO Y LEEDLO CUANDO
 fichero no estándar** (`suradet-ps/med-recon`, `LICENSE-MIT`, 1.067 B → **1.020 B / fe2a9817987f**) y
 **una ausencia real** (`wenMD/Sepsis-Tool`, 13 variantes, nada). **Tres casos, tres causas, un solo
 valor de API. `NOASSERTION` NO PREDICE NADA. Sólo deciden los bytes, y hay que saber QUÉ fichero leer.**
+
+## Pase 2026-12-06 (c24) — el plano de la infección asociada a la asistencia: la ley manda, el dinero pesa, y el código permisivo lo escriben Japón y China
+
+**El plano lo nominó c23 con ★ en su propio registro de huecos, y lo nominó COMO EXPERIMENTO: «es el
+control que SEP-1 no pudo ser», porque a diferencia de SEP-1 la notificación NHSN **sí tiene formato
+de envío y validación**, y además hay penalización de pago (HAC Reduction Program). La predicción del
+Trend 46 era explícita: aquí SÍ debe aparecer oferta permisiva de presentación.**
+
+**Censo propio antes de buscar, excluyendo TODAS las secciones de registro** (máscara por título de
+sección: `gap register` / `registro de hueco` / `censo` / `vírgenes` / `YA CUBIERTOS` / `NOMINADO`):
+`infection control` **0**, `IAAS` **0**, `HAC Reduction` **0**, `healthcare-associated` **0**,
+`nosocomial` **0**, `hand hygiene` **0**, `higiene de manos` **0**, `CLABSI` **0**, `CAUTI` **0**,
+`MRSA` **0**, `C. difficile` **0**. Virgen confirmado.
+
+🆕 **LA TRAMPA DE CENSO DE ESTE PASE ES NUEVA Y ES DE SUBCADENA, NO DE REGISTRO: `SSI` dio 48 y los
+48 eran colisión** (`suman`, `Assistant`, `necessity`, `Shift-Scheduling`). **Valor real: 0.** ⇒ **La
+máscara de secciones de registro que heredé de c23 funcionó, pero no protege de un acrónimo de tres
+letras. Para siglas cortas hay que exigir frontera de palabra Y MUESTREAR, nunca contar.**
+
+**ATRIBUCIÓN DE LOS NO CEROS, y otra vez cambió la lectura:** `NHSN` dio **1** y es una **fila de
+medición de c13** que ya registró `NHSN` → 0 repos; `infección asociada` dio **4**: dos son
+`CDCgov/phoenix` (tubería genómica de resistencias, c13) y dos son menciones en `compose/patterns.md`
+al hospital **como parte obligada** del plano de población (P35). `surveillance` dio **10**, todo
+vigilancia poblacional (c13) y `CDCgov/Rnssp`. ⇒ **Adyacente y distinto: c13 cubrió la vigilancia de
+POBLACIÓN y la genómica de resistencias, c11 el *stewardship* antimicrobiano. La notificación de
+IAAS y su capa de presentación NO estaban. El plano abre, y abre con el dato microbiológico ya
+cubierto por debajo.** Quinto pase consecutivo en que la atribución cambia la decisión.
+
+### Agentes y sistemas verificados de este plano
+
+Existencia por `git ls-remote` (**18/18 vivos, y 3 controles negativos inventados —
+`cdc/nhsn-cda-validator`, `anvisa/iras-notificacao`, `ecdc/hai-net-reference` — correctamente
+MUERTOS**). Licencia **por bytes** con `default_branch` leído del *payload* de `search/repositories`.
+Ausencias probadas con **14 variantes de nombre sobre la rama por defecto verificada** — ⚠️ **y una
+de esas pruebas de ausencia era MÍA Y FALSA: ver la nota de instrumento.**
+
+| Agente / sistema | Licencia (por bytes) | Qué hace | ★ | Push | Región |
+|---|---|---|---|---|---|
+| [`chasebuilds/hai-rates`](https://github.com/chasebuilds/hai-rates) | **MIT** (1.084 B → **1.020 B / fe2a9817987f**) | ★★★ **El activo central del plano.** Motor de vigilancia estilo NHSN: tasas por 1.000 días-dispositivo y 10.000 días-paciente con **intervalos de Poisson exactos y mid-p**, **SIR con intervalo**, razones de utilización, gráficos **u y g** con reglas de causa especial, 12 reglas de calidad citables `HR001`–`HR012`, marca «no interpretar» si el predicho < 1. **Sólo *stdlib*.** Datos sintéticos, PHI declarado ausente | **0** | **2026-12-06** | North America |
+| [`nexorin9/ssi-surveillance-review`](https://github.com/nexorin9/ssi-surveillance-review) | **MIT** (1.093 B → **1.020 B / fe2a9817987f**) | ★★★ **El único juicio-Y-ENVÍO regulatorio del mundo en este plano.** Determinación de infección de sitio quirúrgico contra **WS/T 312—2023 附录B**, **WS 670—2021** y **卫医发〔2001〕9号**; ordena **lo más dudoso primero**; la evidencia que falta es **columna propia y NO cuenta como negativo**; escritura **con compuerta** (「确认上报」); corrección sin borrado; **degrada a reglas y lo declara** si el modelo cae; **cada juicio cita cláusula, lugar del código y test** | **0** | 2026-11-17 | APAC |
+| [`genkidesu7/agentic-star-hospital-infection-control-outbreak-investigation-report-agent`](https://github.com/genkidesu7/agentic-star-hospital-infection-control-outbreak-investigation-report-agent) | ⚠️ **MIT** (1.071 B → **1.020 B / fe2a9817987f**) **PERO CAUTIVO DE PLATAFORMA** | Informes de investigación de brote en **formato MHLW**: tasa de ataque, cronología, exposición, clasificación **感染症法/JANIS**, base de conocimiento **NIID/JANIS**, **nodo obligatorio de purga de PII** y salida con compuerta. ⛔ **Levanta `PlatformRequired` sin AGENTIC STAR (SoftBank). Se adopta el DISEÑO, no el software** | **0** | 2026-09-24 | APAC |
+| [`anandapurva55/antimicrobial-stewardship-causal-inference-llm-agent-benchmark`](https://github.com/anandapurva55/antimicrobial-stewardship-causal-inference-llm-agent-benchmark) | **MIT** (1.069 B → **1.020 B / fe2a9817987f**) | ★★ **El más estrellado permisivo del plano, y es un BANCO, no un producto.** Mide si un agente LLM sabe evaluar un programa de *stewardship*: supervivencia (KM, Cox), **diferencias en diferencias (Callaway–Sant'Anna)**, T-learner y X-learner, mixtos. 11.830 ingresos sintéticos, 15 hospitales, 2017-2022. Solución de referencia: **14/14 tests, estima 2,96 días ahorrados contra 3,18 reales** | **23** | 2026-12-01 | Global |
+| [`yuriak/AMSAgent`](https://github.com/yuriak/AMSAgent) | **Apache-2.0** (10.280 B → **10.178 B / 0649bc87ac07**) | Marco agéntico de extremo a extremo para **revisión de hemocultivo** y *stewardship* antimicrobiano | **0** | **2026-12-05** | Global |
+| [`abusuraihsakhri/antimicrobial-steward-agent`](https://github.com/abusuraihsakhri/antimicrobial-steward-agent) | **MIT** (1.078 B → **1.020 B / fe2a9817987f**) | Revisa la terapia antimicrobiana contra microbiología, espectro y criterios de *stewardship*. Rama `master` | **0** | 2026-09-03 | Global |
+| [`ian-mungai/healthcare-hai-prediction`](https://github.com/ian-mungai/healthcare-hai-prediction) | **MIT** (1.067 B → **1.020 B / fe2a9817987f**) | Predice tasas de IAAS a partir de datos públicos de **CMS, Census y BLS** — es decir, **sin datos clínicos** | **0** | **2026-12-06** | North America |
+| [`zkleong/mdr_dashboard_xls`](https://github.com/zkleong/mdr_dashboard_xls) | **MIT** (1.072 B → **1.020 B / fe2a9817987f**), rama **`master`** | **El competidor real de cualquier propuesta: un LIBRO DE EXCEL.** Se teclea cada aislamiento MDRO y el total de ingresos del mes; devuelve incidencia y prevalencia mensual por microorganismo, gráficos y un informe de una página para imprimir. **Sin cuenta de GitHub, sin instalación** | **0** | 2026-12-03 | Global |
+| [`matteospata/Early-Warning-of-New-Healthcare-Associated-Infections-in-Long-Term-Care-Facilities`](https://github.com/matteospata/Early-Warning-of-New-Healthcare-Associated-Infections-in-Long-Term-Care-Facilities) | **MIT** (1.068 B → **1.020 B / fe2a9817987f**) | Cuaderno que **simula** IAAS en centros de larga estancia para alerta precoz. ⚠️ **Es simulación, no vigilancia** | **0** | 2026-11-30 | Global |
+| [`cailanga/dcims`](https://github.com/cailanga/dcims) | **Apache-2.0** (11.357 B → **10.178 B / 0649bc87ac07**) | Sistema completo de monitorización de información de infección hospitalaria (SpringBoot + Vue + ElementUI, Redis, Solr) con manual de operación. ⚠️ **Proyecto de fin de carrera, dos años sin tocar**. Rama `master` | 1 | 2024-03-22 | APAC |
+| [`sechan9999/infection-prevention-ai`](https://github.com/sechan9999/infection-prevention-ai) | ⛔ **SIN LICENCIA** (14 variantes en `main` verificado) | ★★ **La mejor ARQUITECTURA del plano, y no es redistribuible.** `skills/` (`infection-prevention-fde` con SKILL.md + knowledge.md + safety_rules.md + output_templates.md; `clabsi-retrospective-validation` con compuertas pre-registradas) y `agents/` (vigilancia; **brote con investigación de 12 pasos**; *stewardship* con **14 tipos de aviso**). Premisa declarada: **el PCI de un hospital comunitario corre con 0,5–2,0 FTE** | **0** | 2026-08-20 | Global |
+| [`nexorin9/nosocomial-infection-warning`](https://github.com/nexorin9/nosocomial-infection-warning) | ⛔ **SIN LICENCIA** (14 variantes en `main`) | Aviso en tiempo real de 院感 desde el LIS (cultivos y antimicrobianos), motor de reglas configurable con **niveles de alerta R1–R4**, desglose por servicio/sala/patógeno, informes automáticos | **0** | 2026-04-08 | APAC |
+| [`nexorin9/infection-spc-monitor`](https://github.com/nexorin9/infection-spc-monitor) | ⛔ **SIN LICENCIA** (14 variantes en `main`) | Detección de anomalías en indicadores de 院感 con **gráficos de control SPC**: series por servicio de UTI/CLABSI/VAP, aviso de deriva y de brote, ensayo con datos sintéticos | **0** | 2026-04-15 | APAC |
+| [`nexorin9/hand-sanitizer-spc-monitor`](https://github.com/nexorin9/hand-sanitizer-spc-monitor) | ⛔ **SIN LICENCIA** (14 variantes en `main`) | Adherencia a higiene de manos medida por **consumo de solución hidroalcohólica** con **reglas Western Electric**, correlacionada con el cuadrante de turnos para localizar el turno responsable | **0** | 2026-05-13 | APAC |
+| [`nexorin9/infection-contact-chain-visualizer`](https://github.com/nexorin9/infection-contact-chain-visualizer) | ⛔ **SIN LICENCIA** (14 variantes en `main`) | Cadena de contacto intrahospitalaria **al estilo de un plano de metro** desde los traslados del HIS: grafo dirigido, marcado automático de contactos de alto riesgo, informe de rastreo | **0** | 2026-05-08 | APAC |
+| [`XaraKar/AID4HAI`](https://github.com/XaraKar/AID4HAI) | ⛔⛔ **USO ACADÉMICO ÚNICAMENTE** — `LICENSE.txt` de **90 B** | Detección automática de ideas para control de IAAS. ⚠️ **Ver la nota de instrumento: la API dice `NOASSERTION` y aquí eso NO significa «desconocido», significa PROHIBIDO COMERCIALMENTE** | 1 | 2022-11-11 | EMEA |
+| [`dplachouras/HAINET-ICU-surveillance-analysis`](https://github.com/dplachouras/HAINET-ICU-surveillance-analysis) | ⛔ **SIN LICENCIA** (14 variantes en `main`) | El único repo del mundo que nombra **HAI-Net** en su título: análisis de vigilancia de UCI | **0** | 2026-10-15 | EMEA |
+| [`UKHSA-Internal/coronavirus-hospital-onset-dashboard`](https://github.com/UKHSA-Internal/coronavirus-hospital-onset-dashboard) | **MIT** (1.078 B → **1.020 B / fe2a9817987f**), rama **`master`** | Panel R Shiny con recuentos **a nivel de *Trust*** de COVID de inicio hospitalario. ⚠️ **El único repo de agencia sanitaria europea con licencia permisiva del plano, y está PARADO desde 2020** | 3 | 2020-09-03 | EMEA |
+
+**Son 18 filas reales y ninguna inventada. Nueve son permisivas verificadas por bytes, ocho no
+tienen licencia y una prohíbe el uso comercial.** Y el reparto vuelve a no ser casual, pero esta vez
+**el patrón de c23 se INVIERTE y hay que decirlo**: en sepsis las permisivas estaban en detección y
+las que tocaban la medida regulatoria no tenían licencia. **Aquí las DOS que tocan directamente al
+regulador —`nexorin9/ssi-surveillance-review` (WS/T 312) y `genkidesu7/...` (MHLW)— SÍ son MIT, y
+las que no tienen licencia son las de monitorización interna.** ⇒ **Lo que se licencia es lo que
+tiene que ser auditado por un tercero.**
+
+### ⚠️ Nota de instrumento — me falsifiqué una prueba de ausencia y la cacé
+
+🔴 **Declaré `zkleong/mdr_dashboard_xls` SIN LICENCIA con 14 variantes, y la API decía `MIT`. La API
+tenía razón: su rama por defecto es `master`, mi sonda asumió `main`, y mis 14 variantes eran
+CATORCE 404 FABRICADOS POR MÍ.** Lo cacé porque `git ls-remote --heads` devolvió **sólo**
+`refs/heads/master`; cloné y el `LICENSE` estaba ahí, **1.072 B → 1.020 B / `fe2a9817987f`, MIT
+canónica.** Re-sondeé **las 15 ausencias** contra `default_branch` leído del *payload*: **14 se
+sostienen, 1 era mía.** ⇒ 🔴 **UNA PRUEBA DE AUSENCIA SÓLO VALE SOBRE LA RAMA POR DEFECTO
+*VERIFICADA*, Y CUANDO LA API AFIRMA LICENCIA Y TUS BYTES DICEN QUE NO, SOSPECHA DE TU RAMA ANTES
+QUE DE LA API.** La regla de financial 26 («`NOASSERTION` no predice nada») necesita su simétrica:
+**un SPDX POSITIVO tampoco predice nada, pero falla en la dirección que te hace DESCARTAR un activo
+bueno — que es la dirección caraepeor.**
+
+### ⛔ Corrección de instrumento MAYOR — `NOASSERTION` tiene un QUINTO mecanismo y es el PRIMERO PELIGROSO
+
+**`XaraKar/AID4HAI` aparece como `NOASSERTION`. Su `LICENSE.txt` son 90 B y dice, entero:**
+«*Usage of the data and code shared in this repository is free only for academic purposes.*»
+
+⇒ ⛔⛔ **Eso NO es una licencia ausente ni una concesión válida por convención: es una PROHIBICIÓN
+COMERCIAL EXPLÍCITA, y la API la etiqueta IGUAL que una MIT válida escrita a la manera de R.** Los
+cinco mecanismos de `NOASSERTION` conocidos hasta hoy:
+
+1. concesión MIT válida **por convención de R/CRAN** (grant en `DESCRIPTION`) — c23, `CU-DBMI-Peds/phoenix`
+2. MIT canónica con **nombre de fichero no estándar** (`LICENSE-MIT`) — c23, `suradet-ps/med-recon`
+3. **ausencia real** probada con N variantes — c23, `wenMD/Sepsis-Tool`
+4. **incorporación por referencia** — financial/Arelle
+5. 🆕 **concesión propia RESTRICTIVA de uso académico** — **c24, `XaraKar/AID4HAI`**
+
+🔴 **CONSECUENCIA OPERATIVA: un `NOASSERTION` sin leer no es un riesgo de «quizá no se pueda
+redistribuir». Es un riesgo de «quizá esté prohibido usarlo en un cliente». Son 90 bytes. Léelos.**
+
+### ⚠️ Y el mecanismo de `DESCRIPTION` de c23 tiene su INVERSO, que también es nuevo
+
+c23 añadió `DESCRIPTION` a la sonda para los paquetes de R, y acertó. **Pero `areedv/epivakt`
+(Noruega, vigilancia de IAAS) devuelve `DESCRIPTION` y dentro está el ESQUELETO SIN EDITAR de
+`usethis`:** `License: \`use_mit_license()\`, \`use_gpl3_license()\` or friends to pick a license`,
+con `Title: What the Package Does (One Line, Title Case)`. ⇒ **La regla de c23 es correcta pero
+INSUFICIENTE: hay que comprobar si el valor de `License:` es una CONCESIÓN o la propia instrucción
+de la plantilla. `epivakt` no tiene licencia; tiene un `DESCRIPTION` recién generado.**

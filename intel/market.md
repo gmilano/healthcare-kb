@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -651,6 +651,75 @@ lectura primaria**. **El reparto de pesos de SEP-1 dentro del dominio de Segurid
 encontró en ninguna fuente.**
 
 
+
+#### Infección asociada a la asistencia y notificación NHSN (c24, 2026-12-06) — ★★★ EL ARTEFACTO EXISTE, EL DINERO EXISTE, Y LA OFERTA PERMISIVA APARECIÓ **ANTEAYER**
+
+**Este es el experimento que el registro de huecos de c23 dejó nominado, y ha dado un resultado que
+corrige el Trend 46 en vez de confirmarlo o tumbarlo.** La IAAS era «el control que SEP-1 no pudo
+ser»: a diferencia de SEP-1, la notificación NHSN **sí tiene formato de envío**.
+
+**Lo que se midió del lado de la obligación (resultado de búsqueda con fuente nombrada, NO lectura
+primaria — ver la nota de instrumento):**
+
+- **El artefacto no sólo existe: hay cuatro.** `HL7 FHIR IG: Healthcare Associated Infection (HAI)
+  Reports` **STU 2.1 sobre FHIR R4** (versión publicada vigente); `HL7 CDA R2 IG: HAI Reports
+  Release 3` (fecha de estado **2020-03-31**, estándar **aprobado en ONC SVAP 2022**); `NHSN Digital
+  Quality Measure Reporting IG, Edition 1, US Realm`; y un par **FHIR + CDA específico para
+  centros de larga estancia** (`HAI-LTCF`). Los estándares declarados de la aplicación FHIR del
+  NHSN son **QI-Core 6.0.0, US Core 6.1.0, FHIR 4.0.1 y Da Vinci DEQM**.
+- **Hay canal y hay calendario.** El CDC celebra un **webinar de PROVEEDORES** (*Spring 2026 NHSN
+  Vendor Webinar*, 2026-04-29) y mantiene portales separados `cdc.gov/nhsn/fhirportal` y
+  `cdc.gov/nhsn/cdaportal`. Ese webinar sitúa la **importación vía CDA (R4-D4) en la versión
+  14.2.0, junio de 2026**. ⚠️ **No pude confirmar que se haya entregado.**
+- **Hay dinero, y no es teórico**: el **HAC Reduction Program** penaliza en pago, y las medidas
+  NHSN entran además en Hospital IQR. Las cuatro precondiciones de c22/c23 —(a) artefacto,
+  (b) validación, (c) contraparte, (d) dinero— **se cumplen todas aquí.**
+
+**Lo que se midió del lado de la oferta (primera mano, `gh api search/repositories`, 2026-12-06):**
+
+| Consulta | `total_count` | Lectura |
+|---|---|---|
+| `NHSN CDA` | **0** | **la capa de ENVÍO sigue vacía** |
+| `standardized infection ratio` | **3** | los tres son análisis de alumno, 0★, sin licencia |
+| `device days infection` | **0** | — |
+| `HAI surveillance` | 11 | ninguno es utillaje de envío |
+| `NHSN` | 108 | ⚠️ **homónimo** (ver nota de consulta) |
+| `NHSN CDC` | 10 | análisis de datasets COVID/respiratorio, no IAAS |
+
+⇒ **Y SIN EMBARGO LA OFERTA PERMISIVA SÍ APARECIÓ — EN LA CAPA DE MEDIDA, Y TIENE UN DÍA DE VIDA.**
+**`chasebuilds/hai-rates`** (**MIT**, 1.084 B → 1.020 B / `fe2a9817987f`, **0★**, push
+**2026-12-06**) es un motor completo de matemática de vigilancia al estilo NHSN: denominadores
+mensuales por unidad (días-paciente, días-catéter central, días-sonda urinaria, días-ventilador),
+eventos CLABSI/CAUTI/VAE/*C. difficile*/bacteriemia por SARM con bandera de **presente al ingreso**
+y unidad de atribución; tasas por 1.000 días-dispositivo y por 10.000 días-paciente con
+**intervalos de Poisson exactos y mid-p**, razones de utilización de dispositivo, **SIR
+(observado/predicho) con intervalo**, agregados por unidad y hospital, tendencias mes y trimestre,
+y **gráficos u y g con reglas de causa especial**. **Sólo biblioteca estándar** (Python 3.11+, sin
+numpy/pandas/scipy: los cuantiles gamma y chi-cuadrado están escritos en el repo y probados contra
+valores publicados). Doce reglas de calidad etiquetadas `HR001`–`HR012` para poder **citar** un
+aviso. Marca «no interpretar» cuando el predicho es < 1. Datos de demostración **sintéticos y
+declarados libres de PHI**. Declara explícitamente que **no es una implementación oficial**.
+
+⇒ 🔴 **CORRECCIÓN AL TREND 46, Y HAY QUE SEPARAR DOS CAPAS QUE LA LEY NO SEPARA: donde el
+regulador define una MEDIDA, aparece código permisivo; donde define un FORMATO DE CABLE **y
+organiza un canal acreditado de PROVEEDORES para él**, no aparece.** El CDC convoca a los
+*vendors*, no a los hospitales: el artefacto de envío lo fabrica un oligopolio comercial de módulos
+de vigilancia, no el obligado. **Eso es una QUINTA precondición, y es falsable: el regulador no
+debe haber organizado un canal acreditado de proveedores para el artefacto.**
+
+**Segunda medida de la región, y acota el entusiasmo:** una revisión de 2026 en *Journal of
+Hospital Infection* sobre IA en prevención y control de infecciones halla que **27 de 59 estudios
+(46%) son norteamericanos** y concluye que **muy pocos se han implantado y evaluado en flujo de
+trabajo rutinario con impacto demostrable**. Una revisión aparte sobre IA generativa reporta
+**sensibilidades agrupadas > 90%** en vigilancia de IAAS y que los modelos rinden mejor
+**aumentando, no sustituyendo**, la revisión experta. En el **APIC 2026 AI Summit** se presentó un
+*chatbot* centralizado de prevención de infecciones que **estandariza la guía en 13 hospitales**, y
+la Universidad de Michigan describió un **paquete de prevención de *C. difficile* guiado por IA**.
+
+**Línea de venta de la región, en una frase:** el hospital estadounidense tiene exposición de pago
+**hoy** y tiene el artefacto **publicado**; lo que no tiene es nada abierto entre su EHR y el
+envío. **Se vende la capa de medida auditable (`hai-rates` como núcleo y no como producto) y el
+puente al artefacto como ingeniería, nunca como reutilización.**
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -1183,6 +1252,64 @@ oferta alemana midió 0 con dos consultas, **ese 0 es débil y hay que reconfirm
 clínica alemana real antes de venderlo como greenfield.**
 
 
+
+#### Infección asociada a la asistencia y vigilancia IAAS (c24, 2026-12-06) — LA REGIÓN PIDE AUTOMATIZAR POR ESCRITO Y NO TIENE **NADA** ABIERTO: EL CONTROL SIN DINERO
+
+**EMEA es el contraste limpio de Norteamérica en esta plano, y lo es por una variable sola: hay
+mandato de MÉTODO pero no hay palanca de PAGO.**
+
+**Lo que existe del lado de la obligación (resultado de búsqueda con fuente nombrada):**
+
+- El **ECDC** publicó el **2026-05-05** una **propuesta de guía de la UE para el establecimiento y
+  la implementación de programas de prevención y control de infecciones** en asistencia sanitaria.
+  Un resumen de esa guía sostiene que coloca la **vigilancia de IAAS en el centro** del PCI y
+  **reclama más digitalización, más automatización y acceso oportuno a datos de calidad**.
+  ⚠️ **Ese resumen es un blog de tercero: la guía primaria NO se pudo leer desde esta red** (ver
+  el bloque de no citables).
+- La red de vigilancia es **HAI-Net**, junto a ESAC-Net, EARS-Net y EURGen-Net. **La encuesta de
+  prevalencia puntual (PPS) de hospitales de agudos más reciente que se localizó cubre 2022-2023 y
+  se publicó en mayo de 2024; NO se localizó una ronda de 2026.**
+- El ECDC mantiene **`hyFive`**, herramienta digital de monitorización de higiene de manos.
+- ⚠️ **La fecha de aplicación del AI Act a sanidad sigue siendo un conflicto de fuentes sin
+  resolver, heredado de c23. NO SE DATA EN MATERIAL DE CLIENTE.**
+
+**Lo que existe del lado de la oferta (primera mano, 2026-12-06):**
+
+| Consulta | `total_count` |
+|---|---|
+| `HAI-Net ECDC` | **0** |
+| `ECDC surveillance infection` | **1** |
+| `Krankenhausinfektion Surveillance` | **0** |
+| `KISS Surveillance Krankenhaus` | **0** |
+| `Hygiene Surveillance Klinik Infektion` | **0** |
+| `infection nosocomiale surveillance` | **1** |
+| `WHO infection prevention control` | **1** |
+
+**Los dos únicos activos regionales localizados, y hay que decir lo que son:**
+
+- **`UKHSA-Internal/coronavirus-hospital-onset-dashboard`** — **MIT**, leído por bytes (1.078 B →
+  1.020 B / `fe2a9817987f`), 3★, rama `master`, **push 2020-09-03**. Panel R Shiny que produce
+  recuentos **a nivel de *Trust*** de COVID de inicio hospitalario. ⚠️ **Es el único repo de
+  agencia sanitaria europea con licencia permisiva del plano, y está PARADO desde 2020.** Es
+  precedente de método y de licencia, **no base de código viva**.
+- **`dplachouras/HAINET-ICU-surveillance-analysis`** — el único repo del mundo que nombra
+  **HAI-Net** en su título. **SIN LICENCIA** (14 variantes probadas en la rama por defecto
+  verificada `main`), 0★, push 2026-10-15. ⛔ **No adoptable.**
+
+**Y el que parecía serlo y NO lo es — ⚠️ corrección de instrumento de esta región:**
+**`areedv/epivakt`** (Noruega, «el objetivo de epivakt es apoyar el análisis en vigilancia de
+IAAS») aparece como `NOASSERTION` y **tiene `DESCRIPTION`**, que es exactamente donde c23 enseñó a
+buscar la concesión en los paquetes de R. **Se leyó, y lo que hay dentro es el ESQUELETO SIN EDITAR
+de `usethis`:** `License: \`use_mit_license()\`, \`use_gpl3_license()\` or friends to pick a license`,
+con el `Title` todavía en `What the Package Does (One Line, Title Case)`. ⇒ ⛔ **No concesión. Es
+un paquete sin empezar.**
+
+**Línea de venta de la región, y es distinta de la de Norteamérica:** aquí nadie paga una multa por
+no notificar, así que **el argumento no es exposición financiera, es coste de PPS**. La región mide
+por **encuestas de prevalencia puntual**, que son campañas manuales periódicas; el producto que
+compra un hospital europeo es el que **convierte una campaña de PPS en vigilancia continua con el
+mismo personal**. El regulador ya lo pidió por escrito en mayo de 2026 — **se cita la petición del
+ECDC, no una penalización que no existe.**
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -1748,6 +1875,82 @@ que el activo central del plano es tailandés, **ese es el hueco de idioma más 
 flota en este plano.**
 
 
+
+#### Infección asociada a la asistencia, JANIS y 院感 (c24, 2026-12-06) — ★★★ LA REGIÓN NO TIENE DINERO EN LA OBLIGACIÓN Y TIENE **LOS DOS ÚNICOS GENERADORES PERMISIVOS DE FORMATO REGULATORIO DEL MUNDO**
+
+**Este es el hallazgo que invierte el argumento del dinero, y se midió en dos países distintos.**
+
+**Japón — la obligación es VOLUNTARIA y aun así produjo el artefacto.** **JANIS** (*Japan
+Nosocomial Infections Surveillance*) lo opera el **MHLW** desde **2000**; la participación es
+**voluntaria** y el sitio del programa declara **más de 2.000 hospitales** miembros. Divisiones:
+laboratorio clínico (CL), infección por bacterias resistentes (ARBI) y UCI, más SSI y NICU. El
+informe de retorno (*Feedback Report*) **se entrega sólo a los hospitales miembros que han enviado
+datos** — es decir, **el incentivo es el dato devuelto, no el pago**. Existe extensión regional:
+**ASIARS-Net**, sistema web de vigilancia de RAM **basado en JANIS**. El **Nippon AMR One Health
+Report (NAOR) 2025**, publicado el **2026-07-10**, toma de JANIS sus datos del ámbito humano.
+
+⇒ **`genkidesu7/agentic-star-hospital-infection-control-outbreak-investigation-report-agent`** —
+**MIT** leída por bytes (1.071 B → 1.020 B / `fe2a9817987f`), **0★**, push **2026-09-24**. Genera
+**informes de investigación de brote en FORMATO MHLW** a partir de datos de brote estructurados y
+sin PII: calcula el resumen epidemiológico (tasa de ataque, cronología, análisis de exposición),
+**clasifica el patógeno bajo la taxonomía 感染症法/JANIS**, recupera medidas de control específicas
+de una base de conocimiento **alineada con NIID/JANIS**, y redacta con LLM el informe estructurado,
+**purgando identificadores en un nodo explícito OBLIGATORIO** antes de un paso de salida con
+compuerta que añade descargo. ⚠️⛔ **PERO NO SE EJECUTA SOLO — ver el Trend 54: exige la plataforma
+comercial AGENTIC STAR de SoftBank y levanta `PlatformRequired` sin ella. Se adopta como DISEÑO,
+no como software.**
+
+**China — y aquí está el activo más completo del plano, invisible en inglés.** La consulta
+`院感 监测` devuelve **8** repos y **seis están en el plano**; `infection control` devuelve 437 y
+**ninguno de estos seis aparece**. El mejor:
+
+- **`nexorin9/ssi-surveillance-review`** (手术部位感染监测判定系统) — **MIT** leída por bytes
+  (1.093 B → 1.020 B / `fe2a9817987f`), **0★**, push **2026-11-17**. Herramienta de **juicio y
+  de 填报 (CUMPLIMENTACIÓN Y ENVÍO)** para el 感控科 (servicio de control de infecciones), con el
+  criterio implementado desde **tres instrumentos nacionales nombrados**: 《医院感染诊断标准（试行）》
+  **卫医发〔2001〕9号**, 《医院感染监测标准》 **WS/T 312—2023 附录B** y 《医疗机构感染监测基本数据集》
+  **WS 670—2021**. Residente en un PC del hospital, barre a diario altas quirúrgicas nuevas y
+  ventanas de seguimiento vencidas. Por intervención devuelve **infección sí/no, clase, índice de
+  riesgo, puntuación de juicio, INCERTIDUMBRE y los registros en que se apoya**, y **ordena lo más
+  dudoso primero** para concentrar la revisión humana en las decenas de casos con más riesgo de
+  error. **La evidencia que falta es una COLUMNA PROPIA y NO cuenta como «no infectado»**: las
+  ventanas vencidas sin evidencia van a una cola de «no seguidos» y no entran como negativos en el
+  denominador. **La escritura está con compuerta**: el resultado queda en borrador confirmado y
+  sólo 「确认上报」 lo escribe en el registro de vigilancia, sin duplicar. **El error se corrige sin
+  borrar**: genera registro de corrección, marca el original como corregido y realimenta el caso.
+  **Si el modelo no está disponible, degrada a la línea base de reglas y LO DECLARA**, dejando el
+  caso pendiente en vez de pasarlo en silencio. **Cada juicio cita la cláusula del estándar, el
+  lugar del código y el test correspondiente**, con tabla de correspondencia para re-verificar
+  cláusula a cláusula cuando la norma cambie. Informes: tasa por estrato de índice de riesgo, por
+  clase de incisión, **tasa específica por cirujano**, **tasa de subnotificación** y lista de no
+  seguidos. Stack: Python 3.11+, PySide6, integración HIS/EMR/LIS/PACS, credenciales sólo por
+  variable de entorno, endpoint de modelo compatible con OpenAI.
+- **`cailanga/dcims`** — **Apache-2.0** leída por bytes (11.357 B → 10.178 B / `0649bc87ac07`),
+  1★, rama `master`, push 2024-03-22. Sistema completo de monitorización de información de
+  infección hospitalaria (SpringBoot + Vue + ElementUI, Redis, Solr) con manual de operación. **Es
+  un proyecto de fin de carrera y lleva dos años sin tocarse** — se cita como prueba de que la
+  arquitectura de módulo 院感 está escrita en abierto, no como base viva.
+- **⛔ Y el mismo autor dejó CUATRO sin licencia** (14 variantes cada uno en `main` verificado):
+  `nexorin9/nosocomial-infection-warning` (aviso en tiempo real desde LIS de cultivos y
+  antimicrobianos, motor de reglas configurable con niveles R1–R4),
+  `nexorin9/infection-spc-monitor` (SPC para UTI/CLABSI/VAP por servicio),
+  `nexorin9/hand-sanitizer-spc-monitor` (adherencia de higiene de manos por **consumo de solución
+  hidroalcohólica** con reglas Western Electric, correlacionado con el cuadrante de turnos) y
+  `nexorin9/infection-contact-chain-visualizer` (cadena de contacto intrahospitalaria **al estilo
+  de un plano de metro** desde los traslados del HIS). ⇒ **Un solo autor escribió cinco
+  herramientas del plano y licenció EXACTAMENTE LA QUE TOCA AL REGULADOR.**
+
+**Resto de la región, medido y vacío:** `JANIS infection` **2** (el agente MIT y una comparación
+GLASS–JANIS de 2020 sin licencia); `의료관련감염 감시` (coreano) **0**;
+`การติดเชื้อในโรงพยาบาล` (tailandés) **0**; `院内感染 サーベイランス` (japonés) **0**.
+⚠️ **Los ceros de japonés y tailandés son reales pero ENGAÑOSOS: el activo japonés del plano
+existe y está nombrado EN INGLÉS.** No se puede concluir ausencia de un idioma sin consultar
+también el inglés con el término regulatorio local.
+
+**Línea de venta de la región:** APAC es el único sitio donde ya hay **referencia de formato
+regulatorio en abierto** — y en dos jurisdicciones. **Se vende la adaptación de una arquitectura
+ya probada contra una norma nacional**, con el aviso de que el activo japonés es cautivo de
+plataforma y el chino está en chino, sin estrellas y con un solo autor.
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -2361,6 +2564,63 @@ HAY QUE EVITAR: `registro nacional` + `sepse` en portugués devuelve ÍNTEGRAMEN
 brasileño — el plano de c17. Usad `protocolo gerenciado de sepse`, nunca `registro`.**
 
 
+
+#### Infección asociada a la asistencia e IRAS/ANVISA (c24, 2026-12-06) — ★★★ EL MANDATO MÁS NUEVO DEL MUNDO EN ESTE PLANO, CON FECHA DE 2026, Y **CERO** CÓDIGO ENCIMA
+
+**Brasil acaba de reescribir la vigilancia nacional de IRAS, el propio regulador pide por escrito
+que se automatice, y la oferta abierta de la región es literalmente nada. Es el hueco mejor
+fechado de este pase.**
+
+**Lo que existe del lado de la obligación — notas técnicas GVIMS/GGTES/DIRE3/ANVISA, todas con
+fecha 2026-01-02** (resultado de búsqueda con fuente nombrada, NO lectura primaria):
+
+| Nota técnica | Qué hace |
+|---|---|
+| **NT 01/2026** | Marco general de vigilancia de IRAS. **Impulsa el paso a sistemas informatizados con búsqueda activa AUTOMATIZADA y análisis de datos en tiempo real, para reducir el trabajo manual.** |
+| **NT 02/2026** | Notificación de IRAS y RAM. Pasa del análisis genérico a la **estratificación OBLIGATORIA de las UCI**. |
+| **NT 03/2026** | Consolida los criterios diagnósticos brasileños de IRAS. |
+| **NT 04/2026** | Notificación en **diálisis**. |
+| **NT 05/2026** | **IRAS en OFTALMOLOGÍA**, que desde 2026 se suma a hospitales, diálisis y otros servicios. |
+
+Según la NT 05, **la notificación se hace por un formulario electrónico de ANVISA** y los datos los
+reciben **ANVISA y las coordinaciones estatales de control de infecciones**.
+🆕 **Nota cruzada con el registro de huecos: c23 había nominado «oftalmología» como plano virgen. La
+NT 05/2026 la convierte en obligación notificable. El hueco virgen y el mandato nuevo son el MISMO
+tema, y eso sube su prioridad.**
+
+**Lo que existe del lado de la oferta (primera mano, 2026-12-06):**
+
+| Consulta | `total_count` | Qué hay realmente |
+|---|---|---|
+| `IRAS notificacao ANVISA` | **0** | nada |
+| `infeccion asociada atencion salud` | **0** | nada |
+| `controle de infeccao hospitalar` | **1** | `zeliavieira1/Clinica-Cir-rgica`, MIT, 2025-04-10, **un desafío de clase**, no una herramienta |
+
+⇒ **CERO. Con un mandato de once meses de edad, cinco notas técnicas vigentes, un formulario
+electrónico nacional y el regulador pidiendo automatización por escrito.**
+
+**Comparación de las cuatro regiones, que es la conclusión del plano y no cabe en una sola región:**
+
+| Región | Artefacto | Dinero/penalización | Oferta permisiva de presentación |
+|---|---|---|---|
+| North America | **4 IG publicados** (FHIR HAI STU 2.1, CDA R2 R3, dQM Ed.1, HAI-LTCF) | **sí** (HAC Reduction, IQR) | **capa de medida: 1 repo de 1 día. Capa de envío: 0** |
+| EMEA | guía propuesta 2026-05-05, PPS | **no** | **0** (el único MIT regional está parado desde 2020) |
+| APAC | taxonomía 感染症法/JANIS; **WS/T 312—2023 + WS 670—2021** | **no** (JANIS es voluntario) | **2 generadores de formato regulatorio, ambos MIT** |
+| LATAM | **NT 01–05/2026 + formulario electrónico** | parcial (obligación sin multa localizada) | **0** |
+
+⇒ 🔴 **EL DINERO NO ES LO QUE RECLUTA CÓDIGO DE PRESENTACIÓN. Las dos únicas jurisdicciones del
+mundo con generador permisivo de formato regulatorio en este plano son las DOS que no pagan por
+cumplir.** Lo que correlaciona no es el incentivo: es que **la norma esté publicada como cláusulas
+citables y el obligado sea un servicio pequeño que programa para sobrevivir al volumen.**
+
+**Línea de venta de LATAM, y hay que decirla con cuidado:** este es un hueco de **fecha**, no de
+fondo. El hospital brasileño tiene una norma nueva que no sabe cumplir con el personal que tiene, y
+el regulador le ha dicho que automatice. El activo a reutilizar **no está en la región**: está en
+`nexorin9/ssi-surveillance-review` (MIT, chino) como arquitectura y en `chasebuilds/hai-rates` (MIT)
+como motor de cálculo. ⇒ **La propuesta LATAM de este plano es una TRADUCCIÓN DE CRITERIO: el
+armazón de juicio trazable por cláusula ya está escrito en abierto; lo que no existe es su mapeo a
+los criterios de la NT 03/2026 y al formulario de ANVISA.** Eso es trabajo de ingeniería acotado y
+fechado, y es exactamente lo que un estudio puede vender sin prometer reutilización.
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -4294,3 +4554,149 @@ medicamento y *stewardship* (c11), dispositivo (c10).
 8. **Vigilar el falsador del Trend 48:** un extractor permisivo de tiempos de *bundle* desde nota
    clínica **en inglés**, mantenido, **>25★ y de alguien que NO sea proveedor de EMR**. Hoy
    `sepsis core measure abstraction` = 0.
+
+## Pase 2026-12-06 (c24) — el plano de la infección asociada a la asistencia: la ley manda, el dinero pesa, y el código permisivo lo escriben Japón y China
+
+**Plano cubierto:** **infección asociada a la asistencia (IAAS / HAI / IRAS / 院感), prevención y
+control de infecciones (PCI/IPC), notificación NHSN, CLABSI, CAUTI, VAE, infección de sitio
+quirúrgico, SARM, *C. difficile*, MDRO, higiene de manos, SIR, encuestas de prevalencia puntual y
+los formatos de envío FHIR/CDA.** Era **la nominación ★ que c23 dejó abierta** en su registro de
+huecos, y nadie la había cerrado: `fb2bb53` seguía siendo el HEAD de la KB al empezar este pase.
+
+### Tamaño de mercado
+
+⚠️ **NO SE MIDIÓ EN ESTE PASE Y NO SE INVENTA.** Se gastaron las llamadas en medición de oferta y
+de obligación, que es donde los pases anteriores demostraron que está el retorno. **Sigue vigente
+la regla de c23: en este sector dos casas dan 3,19x de diferencia para un mercado con el MISMO
+NOMBRE. Se usa la dirección, nunca el punto.**
+
+### Players del plano — y por OCTAVA vez el mejor licenciante NO es el regulador
+
+| Quién | Papel real medido | Licencia de lo que publica |
+|---|---|---|
+| **CDC / NHSN** (EE. UU.) | define 4 IG, valida, penaliza vía HAC Reduction, y **convoca a PROVEEDORES** | publica especificación, **no publica implementación** |
+| **ECDC** (UE) | HAI-Net, PPS 2022-2023, propuesta de guía PCI 2026-05-05, `hyFive` | **nada en GitHub: `HAI-Net ECDC` = 0** |
+| **MHLW / NIID** (Japón) | JANIS desde 2000, **voluntario**, > 2.000 hospitales, taxonomía 感染症法 | el formato está publicado; **lo implementa un tercero en MIT** |
+| **Comisión Nacional de Salud** (China) | **WS/T 312—2023**, **WS 670—2021**, 卫医发〔2001〕9号 | norma citable por cláusula; **la implementa un autor individual en MIT** |
+| **ANVISA** (Brasil) | **NT 01–05/2026**, formulario electrónico nacional | **nada: `IRAS notificacao ANVISA` = 0** |
+| **`nexorin9`** (individuo, China) | 5 herramientas del plano, **licenció 1: la que toca al regulador** | **MIT** (`ssi-surveillance-review`) |
+| **`chasebuilds`** (individuo) | motor de SIR/tasas/SPC, sólo *stdlib*, 0★, **1 día** | **MIT** |
+| **SoftBank / AGENTIC STAR** | plataforma comercial bajo el agente MHLW | **MIT en el código, propietaria en el RUNTIME** |
+
+### ⚠️ Nota de instrumento — una proposición de ausencia que me falsifiqué a mí mismo
+
+🔴 **LA LECCIÓN PROCEDIMENTAL MÁS IMPORTANTE DEL PASE, Y ES UN ERROR MÍO QUE CACÉ: declaré
+`zkleong/mdr_dashboard_xls` SIN LICENCIA con 14 variantes probadas, y la API decía `MIT`. La API
+tenía razón y yo no: su rama por defecto es `master`, mi sonda asumió `main`, y mis 14 variantes
+eran CATORCE 404 FABRICADOS POR MÍ.** Lo detecté porque `git ls-remote --heads` devolvió **sólo**
+`refs/heads/master`, cloné y el `LICENSE` estaba ahí: **1.072 B → 1.020 B / `fe2a9817987f`, MIT
+canónica.** ⇒ 🔴 **UNA PRUEBA DE AUSENCIA SÓLO VALE SOBRE LA RAMA POR DEFECTO *VERIFICADA*. Y
+cuando la API afirma una licencia y tus bytes dicen que no hay, SOSPECHA DE TU RAMA ANTES QUE DE LA
+API.** Re-sondeé las 15 ausencias contra `default_branch` leído del *payload* de
+`search/repositories`: **14 de 15 se sostienen, 1 era mía.** La regla heredada de financial 26
+(«`NOASSERTION` no predice nada») **necesita su simétrica: un SPDX POSITIVO tampoco predice nada,
+pero falla en la dirección contraria y te hace descartar un activo bueno.**
+
+**Y la constante de Apache reprodujo EXACTAMENTE la de c23:** `CDCgov/nowcastNHSN` `LICENSE` y
+`apache/.github` `LICENSE` son **byte a byte idénticos**, sha256 `c71d239df917`, 11.357 B. **Mismo
+hash que anotó c23.** ⚠️ Pero `nowcastNHSN` lleva **TRES** declaraciones del mismo permiso:
+`LICENSE` (11.357 B, texto plano), `LICENSE.md` (**10.480 B, con 16 comillas tipográficas** — la
+variante Markdown) y `DESCRIPTION` (`License: Apache License (>= 2)`). ⇒ **El modo «comillas
+curvas» de financial aplica también a APACHE, no sólo a MIT. Al comparar Apache por bytes, el
+canónico es el `LICENSE` en TEXTO PLANO.**
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase
+
+**CANAL: 21.º PASE CONSECUTIVO DE LA FLOTA SIN TEXTO REGULATORIO PRIMARIO. Gasté UNA llamada y no
+reintenté**, como manda c23. Intenté `hl7.org/fhir/us/hai/STU1/` —el IG primario, no un PDF de
+regulador— y devolvió **ENOTFOUND**: `hl7.org` no resuelve desde esta red y **habría que
+habilitarlo en los ajustes de red de la sesión**. ⇒ **CONSECUENCIA, DICHA AQUÍ Y NO ENTERRADA:
+TODA cifra regulatoria de este pase es RESULTADO DE BÚSQUEDA CON FUENTE NOMBRADA, NO LECTURA
+PRIMARIA.** Afecta a: las versiones y fechas de los cuatro IG (FHIR HAI STU 2.1, CDA R2 R3 con
+fecha de estado 2020-03-31 y SVAP 2022, NHSN dQM Ed. 1, HAI-LTCF), los estándares declarados
+(QI-Core 6.0.0 / US Core 6.1.0 / FHIR 4.0.1 / DEQM), **la importación CDA R4-D4 en 14.2.0 de junio
+de 2026 (que NO pude confirmar que se haya entregado)**, el HAC Reduction Program, la guía ECDC del
+2026-05-05 y su contenido (**leído en un blog de tercero, no en el ECDC**), la PPS 2022-2023, el
+`hyFive`, todo JANIS (año 2000, > 2.000 hospitales, divisiones, Feedback Report sólo a miembros),
+ASIARS-Net, el NAOR 2025 del 2026-07-10, **las cinco notas técnicas de ANVISA y el contenido del
+formulario electrónico**, y las tres cifras de literatura (27/59 = 46%, sensibilidad agrupada
+> 90%, el *chatbot* de 13 hospitales del APIC 2026 y el paquete de *C. difficile* de Michigan).
+
+**NO verificado, y se dice:** que `hai-rates` produzca números correctos (**leí su README completo,
+no ejecuté nada**); que `nexorin9/ssi-surveillance-review` funcione (**leí su README completo, no
+compilé ni leí un fichero de código**); que el agente MHLW funcione (**no tengo acceso a AGENTIC
+STAR, que es precisamente el problema**); que exista una ronda PPS del ECDC posterior a 2022-2023
+(**no localizada, que no es lo mismo que ausente**); que las NT de ANVISA sigan todas vigentes
+(⚠️ **las fechas de los resultados eran inconsistentes con la fecha actual y conviene verificarlas
+en gov.br/anvisa**); y la sensibilidad real de cualquiera de los modelos citados.
+
+**Conflictos de fuente sin resolver, registrados COMO conflictos:** (a) **la fecha de aplicación
+del AI Act a sanidad sigue en conflicto desde c23 — NO SE DATA EN MATERIAL DE CLIENTE**; (b) si la
+importación CDA del NHSN entró en producción en junio de 2026 (anunciada, no confirmada); (c) si la
+guía PCI del ECDC es propuesta o ya adoptada (la fuente primaria no resolvió).
+
+### 📋 Gap register — censos YA HECHOS para el próximo pase de healthcare (NO los repitáis)
+
+**LEED PRIMERO el defecto de autoenvenenamiento y EXCLUID TODAS las secciones de registro, no sólo
+la última. MUESTREAD, no contéis. En este pase el censo interno dio `SSI` = 48 y los 48 eran
+colisión de subcadena (`suman`, `Assistant`, `necessity`): el valor real era 0.**
+
+**VÍRGENES CONFIRMADOS (0 real descontando filas de registro, censados por mí este pase):**
+- **★★ NOMINADO: la capa de ENVÍO, no el plano — un emisor permisivo de NHSN HAI CDA o del *bundle*
+  FHIR del dQM del NHSN, hecho por alguien que NO sea proveedor de vigilancia.** Hoy `NHSN CDA`
+  = **0**. **Es el falsador con fecha de la QUINTA precondición de este pase** (ver Trend 52): si
+  aparece, el canal acreditado de proveedores NO es lo que bloquea y hay que volver a buscar la
+  causa. **Y si la importación CDA 14.2.0 entró en producción en junio de 2026, este cero tiene
+  una fecha de caducidad corta.**
+- **★ NOMINADO: registro de tumores** (`tumor registry`) — sigue virgen tras cuatro pases de
+  nominación y es el único que combina obligación estatal, criterio codificado y cero oferta.
+- **enfermedad rara** (`rare disease`), **nutrición**, **rehabilitación** (`rehabilitat`).
+- **oftalmología** (`ophthalmolog`) — ⚠️ **SIGUE VIRGEN PERO YA NO ES NEUTRAL: la NT 05/2026 de
+  ANVISA la convierte en IRAS notificable en Brasil.** Sube de prioridad.
+- **odontología** — `dental` sigue **0** real; la colisión española se reproduce por quinto pase
+  (`occidental`/`incidental`/`accidental`). Virgen.
+
+**YA CUBIERTOS — NO SON PLANOS NUEVOS:** **IAAS/HAI/IRAS/院感, PCI/IPC, NHSN y sus cuatro IG,
+CLABSI, CAUTI, VAE, infección de sitio quirúrgico, SARM, *C. difficile*, MDRO, higiene de manos,
+SIR, días-dispositivo, encuestas de prevalencia puntual, HAI-Net, JANIS, WS/T 312—2023, WS 670—2021
+y las NT 01–05/2026 de ANVISA (ESTE PASE)**; sepsis y SEP-1 (c23); final de vida y larga duración
+(c22); cribado neonatal (c21); sangre y transfusión (c20); órgano y trasplante (c19);
+prehospitalario (c18); registro civil (c17); cadena de suministro (c16); plantilla (c15); salud
+conductual (c14); población y resistencias (c13); diagnóstico (c12); medicamento y *stewardship*
+(c11); dispositivo (c10).
+
+**Acciones concretas que quedan abiertas, la primera es la de mayor valor:**
+1. **★★★ ESCRIBIR A `nexorin9`.** Ya es MIT en el repo que importa: **no se pide licencia, se pide
+   colaboración Y SE PIDEN LOS OTROS CUATRO.** Un solo autor tiene el armazón de juicio trazable
+   por cláusula, el SPC por servicio, la adherencia de higiene de manos por consumo y el
+   visualizador de cadena de contacto. **Cuatro de los cinco no son redistribuibles hoy. Es el
+   mayor retorno por correo enviado de este pase.**
+2. **★★★ CONTRIBUIR A `chasebuilds/hai-rates` AHORA, no después.** Tiene **un día y cero
+   estrellas**: es el único momento en que un estudio puede ser el segundo colaborador de la
+   referencia de cálculo de un plano entero. **Y el hueco está declarado por el propio repo: no
+   emite el artefacto de envío.**
+3. **★★ Pedir licencia a `sechan9999/infection-prevention-ai`** — la mejor ARQUITECTURA del plano
+   (SKILL.md + AGENT.md, 12 pasos de investigación de brote, 14 tipos de aviso de *stewardship*)
+   y **sin licencia es inútil: ni se puede citar.**
+4. **★★ Leer la licencia de los PESOS en Hugging Face antes que el código**, regla heredada de c23
+   y **todavía sin ejecutar** para `SepsisAgent-4B`. Aplica igual aquí a cualquier modelo del plano.
+5. **★ Habilitar `hl7.org` en los ajustes de red de la sesión.** Es el bloqueo de canal más
+   barato de arreglar de toda la flota: **los cuatro IG de este plano son documentos técnicos
+   públicos y legibles por máquina**, y 21 pases seguidos han escrito «fuente nombrada, no lectura
+   primaria» por no tenerlo.
+6. **★ Verificar en `gov.br/anvisa` la vigencia de las NT 01–05/2026** y si el formulario
+   electrónico tiene esquema publicado. **Si lo tiene, LATAM pasa de hueco a plano con artefacto.**
+7. **★ Resolver si la importación CDA 14.2.0 del NHSN entró en producción en junio de 2026.** Es la
+   variable que decide si el cero de `NHSN CDA` es estructural o sólo temprano.
+8. **Consultas NO corridas en este plano:** alemán clínico real (más allá de las dos que dieron 0),
+   italiano, árabe e hindi. **El tailandés SÍ se corrió** —acción abierta de c23, ya cerrada— y dio
+   **0**; el japonés dio 0 **y es un cero engañoso** porque el activo japonés está nombrado en
+   inglés.
+9. Sigue pendiente de c23: escribir al autor de `nopneo/sepsis-bundle-hosxp`, abrir conversación
+   de datos con el **ILAS** (Brasil), el estándar australiano en `developer.digitalhealth.gov.au`,
+   la licencia de `jselandari/qps4` y el estado 2026 del eCQM de sepsis de CMS; de c22: licencia a
+   `connexiadev/Vodamep`, los `LICENSE` de HL7 (`fhir-pacio-*`) y `paciowg/PQRS`; de c21: el
+   dataset CTU-UHB en PhysioNet; de c19: `hansdeferrante/Eurotransplant_ETKidney_simulator`.
+10. **Sigue pendiente, SEXTO pase consecutivo: el informe 2026 de Linux Foundation / FINOS sobre IA
+    y código abierto en servicios financieros** (localizado el 2026-08-31, nunca leído). **Es el
+    documento más directamente sobre el objeto de esta flota y nadie lo ha abierto.**

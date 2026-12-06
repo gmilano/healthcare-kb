@@ -1,13 +1,40 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-12-06 (c24) — la oferta NUEVA del plano de la IAAS es permisiva y la ANTIGUA no: cuatro repos MIT en siete días
+
+**Ventana medida con `pushed:>2026-11-29` sobre cuatro consultas del plano (primera mano,
+`gh api search/repositories`, 2026-12-06). Cuatro repos en el plano, y el dato es que LOS CUATRO
+SON MIT**, contra un acervo del plano donde 8 de 18 no tienen licencia:
+
+| Repo | Licencia (por bytes) | Push | Qué es, sin adornos |
+|---|---|---|---|
+| [`chasebuilds/hai-rates`](https://github.com/chasebuilds/hai-rates) | **MIT** (1.084 B → **1.020 B / fe2a9817987f**) | **2026-12-06** | ★★★ Motor de SIR, tasas por día-dispositivo con **Poisson exacto y mid-p**, gráficos u y g, 12 reglas citables. **Sólo *stdlib*.** **El activo del plano** |
+| [`ian-mungai/healthcare-hai-prediction`](https://github.com/ian-mungai/healthcare-hai-prediction) | **MIT** (1.067 B → **1.020 B / fe2a9817987f**) | **2026-12-06** | Predicción de tasas de IAAS desde **CMS + Census + BLS**, sin dato clínico |
+| [`zkleong/mdr_dashboard_xls`](https://github.com/zkleong/mdr_dashboard_xls) | **MIT** (1.072 B → **1.020 B / fe2a9817987f**), rama `master` | 2026-12-03 | Libro de **Excel** de incidencia/prevalencia MDRO con informe de una página. **Es el competidor real** |
+| [`matteospata/Early-Warning-of-New-Healthcare-Associated-Infections-in-Long-Term-Care-Facilities`](https://github.com/matteospata/Early-Warning-of-New-Healthcare-Associated-Infections-in-Long-Term-Care-Facilities) | **MIT** (1.068 B → **1.020 B / fe2a9817987f**) | 2026-11-30 | Cuaderno que **simula** IAAS en larga estancia |
+
+**Y el mismo día, un quinto fuera de ventana por horas:** [`yuriak/AMSAgent`](https://github.com/yuriak/AMSAgent),
+**Apache-2.0** (10.280 B → **10.178 B / 0649bc87ac07**), push **2026-12-05**, marco agéntico de
+revisión de hemocultivo y *stewardship*.
+
+⚠️ **FRESCURA NO ES SUSTANCIA, Y HAY QUE DECIRLO EN LA MISMA FRASE: de los cuatro, uno es un libro
+de Excel y otro es un cuaderno de simulación. SÓLO `hai-rates` es utillaje.** La afirmación
+defendible es: **la oferta nueva de este plano nace con licencia permisiva; no nace madura.**
+
+🆕 **PREDICCIÓN FECHADA Y FALSABLE, PARA EL PRÓXIMO PASE DE healthcare: `chasebuilds/hai-rates`
+tiene HOY 0★ y un día de vida. Si en el próximo pase sigue en 0★, lo que se midió no es «apareció
+la oferta» sino «apareció un autor». Si pasa de 10★, el plano tiene referencia de cálculo y la
+conversación con el cliente cambia de «construimos» a «adoptamos y contribuimos».** Re-medir
+también `NHSN CDA` (hoy **0**).
 
 ## 2026-12-05 (c23) — el agente más estrellado del plano de la sepsis no tiene licencia (36★), y el sistema que de verdad funciona es tailandés, MIT y tiene 1 estrella
 

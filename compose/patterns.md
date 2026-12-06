@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -2617,3 +2617,185 @@ cimiento.** Antes de comprometer una métrica, montad el banco:
 publicada**. ⚠️ **Y lo que NO hay que usar: [`4f4d/Project-Chronos`](https://github.com/4f4d/Project-Chronos)
 es AGPL-3.0 (copyleft de red) y `FreedomIntelligence/SepsisAgent` NO TIENE LICENCIA pese a sus 36★ —
 es el más estrellado del plano y no es adoptable.**
+
+## Pase 2026-12-06 (c24) — recetas del plano de la IAAS (P74-P78)
+
+Las cinco salen de lo medido en este pase. **Ninguna promete automatizar el envío al NHSN**, porque
+no existe código abierto que lo haga y el canal está organizado alrededor de proveedores acreditados
+(ver `intel/trends.md`, Trend 52). Licencias verificadas por bytes. ⚠️ **Y todas comparten una
+restricción que hay que decir en la primera reunión: en IAAS NO HAY CORPUS PÚBLICO. Se trabaja
+contra el dato vivo del cliente o contra datos sintéticos declarados como tales.**
+
+## P74 — Cola de revisión ordenada por incertidumbre para un servicio de PCI de 0,5 a 2,0 FTE (global, ancla North America)
+
+**El encargo correcto, y lo es porque las tres fuentes independientes de este pase dicen lo mismo:**
+la literatura (revisión 2026 del *Journal of Hospital Infection*: muy pocos modelos implantados,
+prioridad en gobernanza y propiedad del flujo; IA generativa **mejor aumentando que sustituyendo**),
+el único código de cumplimiento real del mundo (`nexorin9/ssi-surveillance-review`, que **ordena lo
+más dudoso primero**) y la mejor arquitectura abierta (`sechan9999/infection-prevention-ai`, cuya
+premisa declarada es que **el PCI de un hospital comunitario corre con 0,5–2,0 FTE y revisión manual
+de historias**). ⇒ **El producto NO es el clasificador. Es la cola.**
+
+**Cableado:**
+1. **Motor de cálculo:** [`chasebuilds/hai-rates`](https://github.com/chasebuilds/hai-rates)
+   (**MIT**, 1.020 B / `fe2a9817987f`) como **núcleo embebido**. Da SIR observado/predicho con
+   intervalo, tasas por 1.000 días-dispositivo, razones de utilización y gráficos **u y g** con
+   reglas de causa especial. **Sólo biblioteca estándar: entra en cualquier servicio sin arrastrar
+   numpy ni pandas**, lo que importa en un hospital donde el despliegue lo aprueba Informática.
+2. **Reglas de calidad como ciudadanos de primera:** sus doce reglas `HR001`–`HR012` ya están
+   etiquetadas para poder **citar, filtrar y seguir** un aviso. Enganchad la cola a ellas en vez de
+   inventar un *scoring* propio: 244 eventos leídos → 200 contados → 19 presentes al ingreso → 25
+   excluidos, con 45 avisos, es la traza que un auditor pide.
+3. **Arquitectura de agentes:** tomad el DISEÑO de
+   [`sechan9999/infection-prevention-ai`](https://github.com/sechan9999/infection-prevention-ai)
+   (⛔ **SIN LICENCIA — pedidla; hoy no se puede ni citar**): separación `skills/` (principios,
+   definiciones de vigilancia, **reglas de seguridad que anulan todo lo demás**, plantillas de
+   salida con esquema de registro de auditoría) y `agents/` (vigilancia, brote con **investigación
+   de 12 pasos**, *stewardship* con **14 tipos de aviso**).
+4. **NLP clínico** para el primer barrido sobre notas: [`medspacy/medspacy`](https://github.com/medspacy/medspacy)
+   (**MIT**) o [`apache/ctakes`](https://github.com/apache/ctakes) (**Apache-2.0**), ya en esta KB.
+5. **Desidentificación** antes de cualquier evaluación fuera del perímetro:
+   [`maziyarpanahi/openmed`](https://github.com/maziyarpanahi/openmed) (**Apache-2.0**).
+
+**Métrica de éxito que se firma, y NO es la precisión:** **horas de enfermera de control de
+infecciones ahorradas por cada 100 casos revisados**, con la precisión como restricción mínima, no
+como objetivo. 🔴 **Y la frontera en el contrato: cada salida es un HALLAZGO CANDIDATO enrutado a un
+humano NOMBRADO, con su evidencia y su registro de auditoría. El sistema prepara; el profesional de
+PCI decide.**
+
+## P75 — Juicio trazable por cláusula, portado del caso chino a la norma del cliente (LATAM primero, luego EMEA)
+
+**La receta más diferencial de este pase, y existe porque alguien ya la escribió.**
+[`nexorin9/ssi-surveillance-review`](https://github.com/nexorin9/ssi-surveillance-review) (**MIT**,
+1.020 B / `fe2a9817987f`) implementa el juicio de infección de sitio quirúrgico contra **tres
+instrumentos nacionales chinos nombrados** —《医院感染诊断标准（试行）》**卫医发〔2001〕9号**,
+《医院感染监测标准》**WS/T 312—2023 附录B** y 《医疗机构感染监测基本数据集》**WS 670—2021**— y lo
+hace con una propiedad que no tiene nada que ver con China: **tabla de correspondencia cláusula →
+lugar del código → test, para re-verificar cláusula a cláusula cuando la norma cambie.**
+
+**Cableado, y el trabajo real es el paso 2:**
+1. **Adoptad el armazón**, no el criterio: cuatro bloques —ingesta por endpoint, motor de reglas con
+   puntuación e incertidumbre, cola ordenada, escritura con compuerta— más los cinco invariantes que
+   lo hacen auditable: **(a)** la evidencia que falta es **columna propia y NO cuenta como
+   negativo**; **(b)** la escritura al registro oficial requiere acto explícito y es idempotente;
+   **(c)** el error genera **registro de corrección sin borrar el original**, y el caso realimenta;
+   **(d)** si el modelo cae, **degrada a reglas y LO DECLARA**, dejando el caso pendiente en vez de
+   pasarlo en silencio; **(e)** cada juicio **cita cláusula, código y test**.
+2. **Sustituid el criterio por el del cliente.** En LATAM: los criterios diagnósticos brasileños de
+   la **NT 03/2026** de ANVISA y la notificación de la **NT 02/2026** con **estratificación
+   obligatoria de UCI**; en EMEA: los protocolos **HAI-Net** del ECDC. **Eso es el entregable, y es
+   ingeniería acotada: la tabla de correspondencia convierte «traducir la norma» en una lista de
+   cláusulas con test.**
+3. **Cálculo:** `chasebuilds/hai-rates` (**MIT**) para tasas, SIR y SPC; **no reimplementéis los
+   intervalos de Poisson.**
+4. **Dato microbiológico:** **WHONET** (gratuito, de escritorio) como fuente de laboratorio, y si el
+   cliente corre **Bahmni**, **OpenELIS** ya está dentro. ⛔ **Los dos puentes WHONET→DHIS2 que
+   existen NO tienen licencia** (`Julhas08/whonet-dhis2-importer-app`, `hispindia/whonet-importer`):
+   ese tramo se escribe.
+5. **Endpoints que hay que cablear**, tomados tal cual del caso real: **HIS** (intervenciones,
+   medicación, antimicrobianos), **EMR** (episodios, signos, traslados, seguimiento tras el alta),
+   **LIS** (analítica, cultivo, sensibilidad), **PACS** (informes de imagen) y **el sistema de
+   vigilancia** para la escritura. **Credenciales sólo por variable de entorno.**
+
+**Qué se cobra:** la tabla cláusula → código → test de la norma del cliente, y el expediente por
+caso. 🔴 **Lo que NO se promete: reutilizar el criterio chino. Se reutiliza el ARMAZÓN; el criterio
+se reescribe y ése es el proyecto.**
+
+## P76 — De campaña de prevalencia puntual a vigilancia continua, con el mismo personal (EMEA)
+
+**El encargo que la región pidió por escrito.** El ECDC publicó el **2026-05-05** una propuesta de
+guía de la UE para programas de PCI que, según el resumen localizado, **coloca la vigilancia de IAAS
+en el centro y reclama más digitalización, automatización y acceso oportuno a datos de calidad**
+(⚠️ **leído en fuente de tercero, no en el ECDC**). Y la región mide por **encuestas de prevalencia
+puntual**: la última PPS de agudos localizada cubre **2022-2023**. ⇒ **Campañas manuales periódicas.
+El producto es convertirlas en continuo sin añadir plantilla.**
+
+**Cableado:**
+1. **El denominador es el problema, no el numerador.** Una PPS da prevalencia en un día; la
+   vigilancia continua necesita **días-dispositivo y días-paciente**. `chasebuilds/hai-rates`
+   (**MIT**) ya pide y modela exactamente eso por unidad y mes, con **razones de utilización de
+   dispositivo** como subproducto — que es la métrica de gestión que un jefe de servicio europeo
+   puede usar sin discutir de IA.
+2. **SPC antes que predicción**, y hay precedente abierto de los dos lados:
+   `nexorin9/infection-spc-monitor` (⛔ sin licencia, **léase como diseño**) hace series por
+   servicio de UTI/CLABSI/VAP con aviso de deriva, y `hai-rates` trae gráficos **u y g** con reglas
+   de causa especial **ya con licencia MIT**. ⇒ **Usad `hai-rates`; el chino sirve de confirmación
+   de que el enfoque es el del dominio.**
+3. **Higiene de manos sin sensores, que es la pieza barata que nadie propone:**
+   `nexorin9/hand-sanitizer-spc-monitor` (⛔ sin licencia, **diseño**) mide adherencia por
+   **consumo de solución hidroalcohólica** con **reglas Western Electric** y lo cruza con el
+   cuadrante de turnos para localizar el turno responsable. **El ECDC publica `hyFive` para
+   monitorización de higiene de manos**: el encaje con la herramienta oficial es el argumento de
+   venta.
+4. **Precedente de agencia pública que se puede citar:**
+   [`UKHSA-Internal/coronavirus-hospital-onset-dashboard`](https://github.com/UKHSA-Internal/coronavirus-hospital-onset-dashboard)
+   (**MIT**, rama `master`) hizo recuentos de inicio hospitalario **a nivel de *Trust***. ⚠️ **Está
+   parado desde 2020: es precedente de método y de licencia, no base de código.**
+
+🔴 **Lo que NO se vende aquí: exposición financiera. En EMEA no hay penalización de pago localizada
+en este plano. Se cita la petición del ECDC de mayo de 2026 y el coste de las campañas de PPS, nunca
+una multa que no existe.** ⚠️ **Y NO se data el AI Act: sigue siendo un conflicto de fuentes sin
+resolver desde c23.**
+
+## P77 — Generador de informe en formato del regulador, con el diseño japonés y sin su plataforma (APAC, reutilizable en LATAM)
+
+**Existe una referencia abierta y hay que usarla sabiendo lo que es.**
+[`genkidesu7/agentic-star-hospital-infection-control-outbreak-investigation-report-agent`](https://github.com/genkidesu7/agentic-star-hospital-infection-control-outbreak-investigation-report-agent)
+tiene **MIT canónica verificada por bytes** y produce informes de investigación de brote en
+**formato MHLW**. ⛔ **Y NO ARRANCA sin la plataforma comercial AGENTIC STAR de SoftBank: levanta
+`PlatformRequired` en el *preflight*** (ver Trend 54). ⇒ **Se porta el GRAFO, no el código.**
+
+**Cableado — los seis nodos, en orden, tal como el original los encadena:**
+1. **Ingesta estructurada y SIN PII** de los datos del brote: recuentos de casos, planta, patógeno,
+   fechas de inicio. **La ausencia de PII es precondición de entrada, no un filtro posterior.**
+2. **Resumen epidemiológico calculado, no redactado**: tasa de ataque, cronología, análisis de
+   exposición. **Esto no lo hace el LLM.**
+3. **Clasificación del patógeno contra una taxonomía OFICIAL** (en Japón, 感染症法/JANIS; en Brasil,
+   los criterios de la **NT 03/2026**; en China, **WS 670—2021**).
+4. **Recuperación de medidas de control desde una base de conocimiento alineada con el organismo
+   normativo** (NIID/JANIS en el original) — RAG sobre la guía oficial, no sobre la web.
+5. **Redacción con LLM del informe estructurado**, y **sólo aquí** entra el modelo.
+6. **Nodo OBLIGATORIO y explícito de purga de identificadores**, y después **paso de salida con
+   compuerta** que añade el descargo.
+
+**Sustitución de plataforma:** el original depende de `agenticstar-agentcore`. Reimplementad el grafo
+sobre cualquier orquestador que el cliente ya tenga; lo que se reutiliza es **el orden de los nodos
+y las dos compuertas**, que es donde está el valor de auditoría.
+
+**Para LATAM, el mismo grafo con otra salida:** el destino no es un informe MHLW sino el
+**formulario electrónico de ANVISA** de las **NT 01–05/2026**. ⚠️ **Y hay que verificar antes si ese
+formulario tiene esquema publicado: si lo tiene, esto deja de ser generación de texto y pasa a ser
+emisión de artefacto, que es un proyecto distinto y mejor.**
+
+## P78 — Banco de evaluación de inferencia causal antes de prometer que un programa funciona (global)
+
+**La receta que impide la peor factura del plano: afirmar un ahorro que no se puede sostener.**
+Juzgar si un programa de PCI o de *stewardship* funciona es un problema **causal**, no predictivo —
+cada hospital elige si lo adopta y cuándo, y los primeros en adoptar son distintos del resto, así
+que un antes-y-después da la respuesta equivocada.
+
+**Cableado:**
+1. **Banco:** [`anandapurva55/antimicrobial-stewardship-causal-inference-llm-agent-benchmark`](https://github.com/anandapurva55/antimicrobial-stewardship-causal-inference-llm-agent-benchmark)
+   (**MIT**, 1.020 B / `fe2a9817987f`, **23★** — **el más estrellado permisivo del plano**). Trae
+   **11.830 ingresos sintéticos de 15 hospitales (2017-2022)** y una **solución de referencia que
+   pasa 14/14 tests** y estima **2,96 días** de antibiótico ahorrados contra **3,18 reales**.
+2. **Los cuatro métodos que hay que ejecutar, y están ya emparejados a su pregunta:** ¿mejoran antes
+   los pacientes? → **supervivencia (Kaplan-Meier, Cox)**. ¿Cuántos días de antibiótico ahorra? →
+   **diferencias en diferencias (Callaway–Sant'Anna)**, que es la que resuelve la adopción
+   escalonada. ¿Quién se beneficia más? → **T-learner y X-learner**. ¿Cuánto difieren los
+   hospitales? → **modelo mixto**.
+3. **Agente de ejecución:** el banco mide agentes que **escriben su propio código, lo corren y
+   corrigen sus propios errores**. Usadlo como criba antes de dejar a un agente tocar el análisis
+   del cliente.
+4. **Operación clínica adyacente**, si el encargo incluye *stewardship*:
+   [`yuriak/AMSAgent`](https://github.com/yuriak/AMSAgent) (**Apache-2.0**, push **2026-12-05**)
+   para revisión de hemocultivo, y
+   [`abusuraihsakhri/antimicrobial-steward-agent`](https://github.com/abusuraihsakhri/antimicrobial-steward-agent)
+   (**MIT**, rama `master`) para revisión de terapia contra espectro y criterios.
+
+⚠️ **DOS LÍMITES DEL BANCO QUE HAY QUE REPETIR AL CLIENTE, y el primero lo declara el propio repo:
+«los tests son demasiado fáciles para separar los cuatro mejores modelos» — cuatro de seis modelos
+Gemini pasan 14/14. Y SÓLO SE PROBARON MODELOS GEMINI: no hay resultado para ningún otro
+proveedor.** ⇒ **Pasar este banco demuestra competencia mínima, NO superioridad. Y el dato es
+sintético, con efecto verdadero conocido: un buen resultado aquí no transfiere a los datos del
+cliente sin re-validación.**

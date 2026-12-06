@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -859,3 +859,55 @@ no sólo la presencia.** `sepsis bundle` da **3 repos reales en todo el mundo** 
 **Y lo que NO hay que vender, dicho igual de claro:** una «plataforma SEP-1». La medida es de
 **abstracción humana** (ver `intel/trends.md`, Trend 46), así que no existe un envío que automatizar.
 Lo que se vende es **apoyo al abstractor y defensa de validación**, no una tubería de presentación.
+
+## Pase 2026-12-06 (c24) — la vertical de la IAAS SÍ existe, se llama «módulo 院感», y el competidor real al que hay que ganar es un LIBRO DE EXCEL
+
+**Conclusión primero, porque invierte la de c23 y ahorra dos malas propuestas.** En sepsis la
+respuesta fue «no hay vertical y no debe haberla». **Aquí hay vertical, está escrita en abierto, y
+no es la que se esperaba:** el control de infecciones **sí es un sistema propio** —tiene su propio
+servicio (el 感控科 chino, la *IPC team* anglosajona, la CCIH brasileña), su propio registro, su
+propio calendario de seguimiento y su propia notificación al Estado. **`cailanga/dcims` es
+literalmente eso, en Apache-2.0: un sistema de información de infección hospitalaria completo.**
+
+⚠️ **Y la segunda mitad de la conclusión es la que de verdad decide una propuesta: el competidor en
+un hospital comunitario NO es un proveedor. Es un fichero `.xlsx`.** `zkleong/mdr_dashboard_xls`
+(**MIT**, 1.072 B → **1.020 B / fe2a9817987f**, rama `master`, push **2026-12-03**) hace incidencia
+y prevalencia MDRO mensual por microorganismo con gráficos y un informe de una página para
+imprimir, **sin instalación y sin cuenta de GitHub**. Y la premisa declarada por
+`sechan9999/infection-prevention-ai` explica por qué gana: **el PCI de un hospital comunitario corre
+con 0,5 a 2,0 FTE y revisión manual de historias.** ⇒ 🔴 **Toda propuesta en este plano se mide
+contra Excel, no contra Epic. Si no ahorra horas de enfermera de control de infecciones en la
+primera semana, pierde contra un fichero que ya funciona.**
+
+### Las plataformas reales sobre las que se monta, medidas
+
+| Plataforma | Licencia | Por qué es el anfitrión correcto | Adopción medida |
+|---|---|---|---|
+| [`cailanga/dcims`](https://github.com/cailanga/dcims) | **Apache-2.0** (11.357 B → **10.178 B / 0649bc87ac07**) | ★ **La única vertical de 院感 completa en abierto del mundo**: SpringBoot + Vue + ElementUI, Redis, Solr, con manual de operación. ⚠️ **Fin de carrera y parado desde 2024-03** — se usa como **mapa del dominio**, no como base | 1★ |
+| [`nexorin9/ssi-surveillance-review`](https://github.com/nexorin9/ssi-surveillance-review) | **MIT** (→ **1.020 B / fe2a9817987f**) | No es plataforma: es **el módulo de juicio-y-envío** que una vertical debe llamar. Implementa **WS/T 312—2023 附录B** y **WS 670—2021** con trazabilidad cláusula → código → test | 0★, push 2026-11-17 |
+| [`chasebuilds/hai-rates`](https://github.com/chasebuilds/hai-rates) | **MIT** (→ **1.020 B / fe2a9817987f**) | Tampoco es plataforma: es **el motor de cálculo** (SIR, Poisson exacto, gráficos u y g). **Sólo *stdlib*, así que entra en cualquier anfitrión sin arrastrar dependencias** | 0★, push **2026-12-06** |
+| [`openmrs/openmrs-core`](https://github.com/openmrs/openmrs-core) | **MPL-2.0 + disclaimer sanitario** | Anfitrión EMR modular, ya en esta KB. ⚠️ **`openmrs infection module` = 0: NO hay módulo de IAAS para OpenMRS. Es hueco, no solución** | 2.002★ |
+| **Bahmni** (distribución) | compuesta (OpenMRS + OpenELIS + Odoo) | **Trae el laboratorio (OpenELIS)**, que es de donde salen los cultivos y las sensibilidades: el dato que define una IAAS | — |
+| **WHONET** (WHO) | ⚠️ **gratuito, de escritorio, NO en GitHub** | **El estándar de facto mundial del dato microbiológico de laboratorio**, y la puerta a GLASS. Es el anfitrión del dato, no del proceso | **28 repos** a su alrededor y ⛔ **los puentes a DHIS2 (`Julhas08/whonet-dhis2-importer-app`, `hispindia/whonet-importer`) NO tienen licencia** (14 variantes en `master`) |
+| **`hyFive`** (ECDC) | ⚠️ **no localizado en GitHub** | Herramienta digital oficial de monitorización de **higiene de manos** de la UE: el único artefacto de software que publica el regulador europeo en este plano | — |
+
+**Son 7 filas reales y ninguna inventada.**
+
+### ⚠️ El hueco de vertical que sí existe, y es doble
+
+1. **No hay módulo de IAAS para ninguna plataforma de salud abierta.** Medido:
+   `openmrs infection module` **0**, `dhis2 AMR module` **0**, `IPC surveillance DHIS2` **0**. Y los
+   dos puentes WHONET→DHIS2 que existen **no tienen licencia**, lo que los hace inútiles como base.
+   ⇒ **Producto vendible y sin competencia abierta: un módulo de vigilancia de IAAS para OpenMRS o
+   Bahmni que lea cultivos de OpenELIS y calcule con `hai-rates`.** Las tres piezas existen
+   permisivas y **nadie las ha unido**.
+2. **La capa de ENVÍO no existe en ninguna jurisdicción occidental.** `NHSN CDA` **0**,
+   `IRAS notificacao ANVISA` **0**, `HAI-Net ECDC` **0** — mientras el CDC publica cuatro
+   *implementation guides* y ANVISA un formulario electrónico nacional.
+
+**Y lo que NO hay que vender, dicho igual de claro:** una «plataforma de prevención de infecciones»
+nueva. El hospital ya tiene HIS, EMR, LIS y PACS, y `nexorin9/ssi-surveillance-review` demuestra que
+el trabajo real es **cablear cuatro endpoints y hacer el juicio trazable**, no sustituir nada.
+**Tampoco hay que vender «vigilancia con datos abiertos»: en IAAS no existe corpus público** (ver
+`repos/foundations.md`) — se trabaja contra el dato vivo del cliente o contra datos sintéticos
+declarados como tales.

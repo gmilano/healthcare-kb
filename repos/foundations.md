@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -1591,3 +1591,57 @@ empujados en las últimas semanas tienen **1, 2, 6, 13 y 16 estrellas**. ⇒ **P
 substrato reutilizable real de este plano son `CU-DBMI-Peds/phoenix` (pediátrico, vivo, MIT, en CRAN) y
 el utillaje genérico de UCI que ya estaba en esta KB (`PyHealth`, `mimic-code`). El resto son papers
 con código: se leen, no se despliegan.**
+
+## Pase 2026-12-06 (c24) — el substrato de la IAAS NO existe: este plano no tiene «MIMIC de la infección», y lo que hay son NORMAS y HOJAS DE CÁLCULO
+
+**Lo primero que midió este pase fue OCUPACIÓN, como c23, y el resultado es el OPUESTO.** En sepsis
+la capa de dato estaba resuelta por utillaje genérico (MIMIC, PyHealth, OHDSI) y por eso el plano
+abría arriba. **Aquí NO hay capa de dato: la vigilancia de IAAS se alimenta de HIS/EMR/LIS/PACS en
+vivo, no de un corpus público.** `MDRO surveillance` **2**, `device days infection` **0**,
+`IPC surveillance DHIS2` **0**, `dhis2 AMR module` **0**, `openmrs infection module` **0**,
+`AMR dictionary R package` **0**, `epidemiology control chart SPC healthcare` **0**.
+
+⇒ 🔴 **CONSECUENCIA DE DISEÑO, Y HAY QUE DECIRLA ANTES DE QUE ALGUIEN PROMETA UN PILOTO: en este
+plano no se puede hacer la demo con un dataset público. El `hai-rates` resuelve esto generando datos
+sintéticos con semilla, y `nexorin9/ssi-surveillance-review` lo resuelve exigiendo cuatro endpoints
+internos. NO HAY TERCERA VÍA. Cualquier propuesta que diga «empezamos con datos abiertos» en IAAS
+está prometiendo algo que no existe.**
+
+### Cimientos verificados de este plano
+
+Licencia **por bytes**; existencia por `git ls-remote` (**18/18 vivos, 3 controles negativos
+inventados correctamente muertos**); `default_branch` leído del *payload* **antes** de sondear
+— ⚠️ **y en una fila fallé y lo registro: ver la nota de instrumento.**
+
+| Repo | Qué resuelve | Licencia (por bytes) | ★ | Push | Región |
+|---|---|---|---|---|---|
+| [`chasebuilds/hai-rates`](https://github.com/chasebuilds/hai-rates) | ★★★ **El único cimiento de CÁLCULO del plano.** SIR observado/predicho con intervalo, tasas por 1.000 días-dispositivo y 10.000 días-paciente con **Poisson exacto y mid-p**, razones de utilización, gráficos **u y g** con reglas de causa especial, agregados y tendencias. **Cuantiles gamma y chi-cuadrado escritos en el repo y probados contra valores publicados** | **MIT** (1.084 B → **1.020 B / fe2a9817987f**) | **0** | **2026-12-06** | North America |
+| [`nexorin9/ssi-surveillance-review`](https://github.com/nexorin9/ssi-surveillance-review) | ★★★ **El único cimiento de CRITERIO TRAZABLE.** Implementa **WS/T 312—2023 附录B**, **WS 670—2021** y **卫医发〔2001〕9号** con tabla de correspondencia cláusula → código → test, para re-verificar cuando la norma cambie | **MIT** (1.093 B → **1.020 B / fe2a9817987f**) | **0** | 2026-11-17 | APAC |
+| [`cailanga/dcims`](https://github.com/cailanga/dcims) | Arquitectura completa de un módulo 院感 escrita en abierto: SpringBoot + Vue + ElementUI, Redis, Solr, con manual de operación. ⚠️ **Proyecto de fin de carrera, dos años parado — es PRECEDENTE, no base** | **Apache-2.0** (11.357 B → **10.178 B / 0649bc87ac07**) | 1 | ⚠️ 2024-03-22 **parado** | APAC |
+| [`CDCgov/nowcastNHSN`](https://github.com/CDCgov/nowcastNHSN) | *Nowcasting* de las señales de hospitalización del NHSN: **el único repo del propio CDC en este plano**, y es de señal poblacional, no de IAAS | **Apache-2.0** — ⚠️ **tres declaraciones del mismo permiso**: `LICENSE` 11.357 B (**byte-idéntico a `apache/.github`, sha256 `c71d239df917`**), `LICENSE.md` 10.480 B (**variante Markdown con 16 comillas tipográficas**) y `DESCRIPTION` (`Apache License (>= 2)`) | 6 | **2026-11-17** | North America |
+| [`anandapurva55/antimicrobial-stewardship-causal-inference-llm-agent-benchmark`](https://github.com/anandapurva55/antimicrobial-stewardship-causal-inference-llm-agent-benchmark) | ★★ **El cimiento de EVALUACIÓN**: banco de inferencia causal (KM, Cox, **Callaway–Sant'Anna**, T/X-learner, mixtos) sobre 11.830 ingresos sintéticos de 15 hospitales, con **solución de referencia que pasa 14/14** | **MIT** (1.069 B → **1.020 B / fe2a9817987f**) | **23** | **2026-12-01** | Global |
+| [`zkleong/mdr_dashboard_xls`](https://github.com/zkleong/mdr_dashboard_xls) | **El cimiento que nadie quiere admitir: una hoja de cálculo.** Incidencia y prevalencia MDRO mensual por microorganismo con informe imprimible, sin instalación ni cuenta | **MIT** (1.072 B → **1.020 B / fe2a9817987f**), rama **`master`** | **0** | 2026-12-03 | Global |
+| [`UKHSA-Internal/coronavirus-hospital-onset-dashboard`](https://github.com/UKHSA-Internal/coronavirus-hospital-onset-dashboard) | Precedente de agencia pública europea: panel R Shiny de recuentos de inicio hospitalario **a nivel de *Trust***. ⚠️ **Parado desde 2020** | **MIT** (1.078 B → **1.020 B / fe2a9817987f**), rama **`master`** | 3 | ⚠️ 2020-09-03 **parado** | EMEA |
+| [`yuriak/AMSAgent`](https://github.com/yuriak/AMSAgent) | Marco agéntico de extremo a extremo de revisión de hemocultivo y *stewardship*: la pieza adyacente que conecta el plano con c11 | **Apache-2.0** (10.280 B → **10.178 B / 0649bc87ac07**) | **0** | **2026-12-05** | Global |
+
+**Son 8 filas reales y ninguna inventada.** ⚠️ **Y la honestidad obliga a decir lo que esta tabla
+NO es: de los ocho, DOS están parados, UNO es una hoja de Excel, UNO es un trabajo de fin de carrera
+y UNO es del CDC pero no trata de IAAS. Los cimientos VIVOS Y ESPECÍFICOS del plano son TRES
+(`hai-rates`, `ssi-surveillance-review`, el banco de `anandapurva55`), y los tres tienen menos de
+tres semanas de push.** Esa es la frase defendible, no «hay ocho cimientos».
+
+### ⚠️ Lo que estas cifras NO dicen, y hay que decirlo antes de que alguien construya sobre ellas
+
+- **`infection control` = 437 NO es el tamaño del plano. Es un homónimo casi total**: domina
+  *malware*/*ransomware* («prevent an **infection** with Bad Rabbit and Petya»), epidemiología COVID,
+  y hasta **cribado forestal** (`bcgov/silviculture-ipc`, que usa literalmente las siglas IPC para
+  *Infection Prevention and Control* en el **sector maderero**). Ninguno de los ocho cimientos de
+  arriba aparece en esa consulta.
+- **`CAUTI` = 16.467 es el peor homónimo medido por esta KB en 24 pases**, peor que el `SEP-1`
+  = 17.804 de c23, y por la misma razón: es una subcadena de palabras comunes. **Inservible.**
+- **`NHSN` = 108 y los CINCO primeros por estrellas son validadores del *NHS Number* británico**
+  (`pfwd/NHSNumber-Validation` 13★, `sellorm/nhsnumber` 10★, `mattseymour/NhsNumberValidation`,
+  `rowellx68/valid-nhsnum`). ⇒ **Para medir NHSN hay que usar `NHSN CDC` (10) o `NHSN CDA` (0), y
+  los 10 de `NHSN CDC` son análisis de datasets COVID, no notificación de IAAS.**
+- **El ÚNICO número de este plano que soporta un *pitch* es un CERO: `NHSN CDA` = 0.** Lo demás son
+  recuentos contaminados.

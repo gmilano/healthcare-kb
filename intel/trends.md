@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 📡 Tendencias — Healthcare
@@ -1867,3 +1867,223 @@ ENTONCES aparecerá oferta permisiva de presentación.** Es la predicción más 
 hacer sobre sí misma: **mismo plano, misma región, mismo obligado, una sola variable cambiada.**
 **RE-MEDID `sepsis quality reporting` y `sepsis core measure abstraction` (hoy 0 y 0) cuando el eCQM
 se finalice.**
+
+## Pase 2026-12-06 (c24) — el plano de la IAAS: el experimento que c23 diseñó ha corrido, y el Trend 46 se salva por UN DÍA y hay que partirlo en dos capas
+
+### Trend 52 — ★★★ EL TREND 46 SE SALVA POR UN DÍA, Y LA CORRECCIÓN ES QUE LA LEY NO PREDICE UNA COSA, PREDICE DOS
+
+**c23 dejó este plano nominado con ★ y con una predicción explícita:** la IAAS «es el control que
+SEP-1 no pudo ser», porque a diferencia de SEP-1 la notificación NHSN **sí tiene formato de envío y
+validación**, y además hay penalización de pago. Si el artefacto existía y la oferta permisiva
+seguía siendo cero, el Trend 46 caía. **El experimento ha corrido y el resultado no es ninguna de
+las dos salidas previstas.**
+
+**(a) EL ARTEFACTO NO SÓLO EXISTE: HAY CUATRO.** `HL7 FHIR IG: Healthcare Associated Infection
+(HAI) Reports` **STU 2.1** sobre FHIR R4; `HL7 CDA R2 IG: HAI Reports Release 3` (fecha de estado
+**2020-03-31**, **aprobado en ONC SVAP 2022**); `NHSN Digital Quality Measure Reporting IG,
+Edition 1, US Realm`; y el par **FHIR + CDA de larga estancia** (`HAI-LTCF`). Estándares declarados
+de la aplicación FHIR del NHSN: **QI-Core 6.0.0, US Core 6.1.0, FHIR 4.0.1, Da Vinci DEQM**.
+**(b) validación y (c) contraparte:** el CDC mantiene portales separados de FHIR y de CDA y celebra
+un **webinar de PROVEEDORES** (*Spring 2026 NHSN Vendor Webinar*, 2026-04-29), que sitúa la
+importación vía CDA (R4-D4) en la **versión 14.2.0, junio de 2026** (⚠️ no confirmado que se haya
+entregado). **(d) dinero:** **HAC Reduction Program** con penalización en pago, más Hospital IQR.
+⇒ **Las cuatro precondiciones se cumplen. Es el caso más favorable que esta KB ha medido.**
+
+**Y LA OFERTA PERMISIVA APARECIÓ — PERO SÓLO EN UNA DE LAS DOS CAPAS, Y TIENE UN DÍA.**
+`chasebuilds/hai-rates` (**MIT**, 1.020 B / `fe2a9817987f`, **0★**, push **2026-12-06**) calcula
+SIR, tasas por día-dispositivo, intervalos de Poisson exactos y mid-p y gráficos u y g, sólo con
+biblioteca estándar. **Pero no emite el artefacto.** Medido el mismo día: **`NHSN CDA` = 0**,
+`standardized infection ratio` = 3 (los tres, análisis de alumno sin licencia),
+`device days infection` = 0.
+
+⇒ 🔴 **CORRECCIÓN AL TREND 46, Y HAY QUE ESCRIBIRLA ASÍ PARA QUE SEA USABLE: una obligación
+regulatoria recluta código permisivo en la capa de MEDIDA y NO lo recluta en la capa de ENVÍO. Son
+dos predicciones distintas sobre el mismo mandato y hasta hoy esta KB las había confundido en una.**
+La medida es matemática publicada que cualquiera puede reimplementar y verificar contra valores
+conocidos. El envío es un formato de cable **cuyo canal el regulador ha organizado alrededor de
+PROVEEDORES ACREDITADOS**: el CDC convoca *vendors*, no hospitales.
+
+⇒ **QUINTA PRECONDICIÓN, FALSABLE Y CON FALSADOR DECLARADO: el regulador no debe haber organizado
+un canal acreditado de proveedores para el artefacto.** Donde lo ha hecho, el cumplimiento es un
+producto comercial y no aparece oferta abierta, **aunque el formato sea público y haya dinero en
+juego**. **Falsador:** un repo permisivo, mantenido, que emita un NHSN HAI CDA válido o el *bundle*
+FHIR del dQM, **publicado por alguien que NO sea proveedor de vigilancia**. Hoy `NHSN CDA` = **0**.
+⚠️ **Y este falsador tiene fecha corta: si la importación CDA 14.2.0 entró en producción en junio
+de 2026, el cero puede ser TEMPRANO y no estructural. RESOLVEDLO.**
+
+### Trend 53 — ★★★ EL DINERO NO ES LO QUE RECLUTA CÓDIGO DE PRESENTACIÓN, Y ESTÁ MEDIDO EN CUATRO REGIONES A LA VEZ
+
+**La tabla que lo dice, y es el resultado más limpio de este pase:**
+
+| Región | Artefacto publicado | ¿Dinero? | Oferta permisiva de formato regulatorio |
+|---|---|---|---|
+| **North America** | **4 IG** (FHIR HAI STU 2.1, CDA R2 R3, dQM Ed. 1, HAI-LTCF) | **SÍ** (HAC Reduction, IQR) | **0** |
+| **EMEA** | guía PCI propuesta 2026-05-05, PPS, `hyFive` | **NO** | **0** |
+| **APAC** | taxonomía 感染症法/JANIS; **WS/T 312—2023**, **WS 670—2021** | **NO** (JANIS es **voluntario**) | **2, las dos MIT** |
+| **LATAM** | **NT 01–05/2026 de ANVISA + formulario electrónico** | parcial | **0** |
+
+⇒ **Las DOS únicas jurisdicciones del planeta con un generador permisivo de formato regulatorio en
+este plano son precisamente las DOS que no pagan por cumplir.** Japón: `genkidesu7/agentic-star-...`
+(MIT) produce informes de brote en **formato MHLW** bajo un programa **voluntario** cuyo único
+incentivo es el informe de retorno a los miembros que envían datos. China:
+`nexorin9/ssi-surveillance-review` (MIT) hace juicio **y 填报** contra tres instrumentos nacionales
+nombrados. **Estados Unidos, con penalización de pago activa y cuatro IG publicados: cero.**
+
+⇒ 🔴 **Lo que correlaciona no es el incentivo económico. Es (1) que la norma esté publicada como
+CLÁUSULAS CITABLES y (2) que el obligado sea un servicio pequeño que programa para sobrevivir al
+volumen.** `ssi-surveillance-review` cita cláusula, lugar del código y test para cada juicio
+**porque su autor necesita re-verificar cuando la norma cambie** — ése es el motivo real, y no
+tiene nada que ver con una multa.
+
+### Trend 54 — ★★ UNA CLASE NUEVA DE NO-ADOPTABILIDAD QUE LA SONDA DE LICENCIAS NO PUEDE VER: EL TEMPLATE CAUTIVO DE PLATAFORMA
+
+**`genkidesu7/agentic-star-hospital-infection-control-outbreak-investigation-report-agent` tiene una
+MIT canónica verificada por bytes (1.071 B → 1.020 B / `fe2a9817987f`) y NO SE PUEDE EJECUTAR.** Su
+README lo dice sin ambigüedad: *«This template does not run standalone»*; exige la plataforma
+comercial **AGENTIC STAR** de SoftBank y el paquete `agenticstar-agentcore`; y si la plataforma no
+está accesible **levanta `PlatformRequired` en el *preflight* de arranque**, por diseño, para no
+quedarse a medias. Los tests corren sin plataforma; **el agente no.**
+
+⇒ 🔴 **AÑADIR UN PASO A LA SONDA, Y VA DESPUÉS DE LOS BYTES DE LICENCIA: leer el README buscando
+dependencia de plataforma o *runtime* propietario.** Una auditoría que se detenga en el fichero
+`LICENSE` certifica este repo como adoptable **y se equivoca**. La licencia cubre el código; el
+código no es el producto. ⇒ **Se adopta el DISEÑO (el nodo obligatorio de purga de PII, la
+compuerta de salida con descargo, la clasificación por taxonomía oficial), no el software.** Y es
+una categoría distinta de las que esta KB ya tenía: no es copyleft, no es ausencia, no es
+restricción de uso. **Es una concesión válida sobre algo que no arranca.**
+
+### Trend 55 — ★★★ `NOASSERTION` TIENE UN QUINTO MECANISMO Y ES EL PRIMERO QUE PUEDE METER A UN CLIENTE EN UN PROBLEMA
+
+**`XaraKar/AID4HAI` figura como `NOASSERTION`. Su `LICENSE.txt` son NOVENTA BYTES y dice, completo:**
+*«Usage of the data and code shared in this repository is free only for academic purposes.»*
+
+**Los cinco mecanismos conocidos de `NOASSERTION`, y el quinto es de otra naturaleza:**
+
+1. concesión **MIT válida por convención R/CRAN** (grant en `DESCRIPTION`) — c23, `CU-DBMI-Peds/phoenix`
+2. **MIT canónica con nombre de fichero no estándar** (`LICENSE-MIT`) — c23, `suradet-ps/med-recon`
+3. **ausencia real**, probada con N variantes — c23, `wenMD/Sepsis-Tool`
+4. **incorporación por referencia** — financial/Arelle
+5. 🆕 **concesión propia RESTRICTIVA: uso académico únicamente** — **c24, `XaraKar/AID4HAI`**
+
+⇒ 🔴 **Los cuatro primeros mecanismos se equivocan en la dirección de «quizá no puedas
+redistribuirlo». El quinto se equivoca en la dirección de «quizá esté PROHIBIDO usarlo en un
+cliente». Son 90 bytes y cambian la respuesta legal. LÉELOS SIEMPRE.** Y confirma por cuarta vez la
+regla simétrica de financial 26: **`NOASSERTION` no predice nada — ahora con cinco causas probadas y
+una de ellas peligrosa.**
+
+**Y el mecanismo de `DESCRIPTION` de c23 tiene su INVERSO, descubierto en el mismo pase:**
+`areedv/epivakt` (Noruega, vigilancia de IAAS) devuelve `DESCRIPTION` —exactamente donde c23 enseñó
+a mirar— y dentro está el **esqueleto SIN EDITAR de `usethis`**: `License: \`use_mit_license()\`,
+\`use_gpl3_license()\` or friends to pick a license`, con `Title: What the Package Does (One Line,
+Title Case)`. ⇒ **La regla de c23 es correcta pero INSUFICIENTE: hay que comprobar si el valor de
+`License:` es una concesión o la instrucción de la plantilla.**
+
+### Trend 56 — SEXTO MODO DE FALSO NEGATIVO DE LA CONSTANTE MIT, Y UNA PRUEBA DE AUSENCIA MÍA QUE ERA FALSA
+
+**c23 pidió explícitamente reconfirmar su cuarto mecanismo. Hecho, y con un repo distinto:**
+`sellorm/nhsnumber` tiene `LICENSE` de **42 B** con sólo `YEAR: 2019` y `COPYRIGHT HOLDER: Mark
+Sellors`, el grant en `DESCRIPTION` (`License: MIT + file LICENSE`) y el texto completo en
+`LICENSE.md`. **Segunda confirmación del mecanismo 1, como c23 predijo.**
+
+**Y su `LICENSE.md` normaliza a 1.034 B, no a 1.020 B. El *diff* palabra por palabra contra la
+constante devuelve TRES tokens: `#`, `MIT`, `License`.** Es un **título de Markdown**
+(`# MIT License`) que la expresión regular heredada no captura por el prefijo `# `. **Aritmética
+exacta: 1.034 − 1.020 = 14 = `len('# MIT License')` + 1 espacio de unión = 14.** ⇒ **SEXTO modo
+declarado: TÍTULO ENCABEZADO EN MARKDOWN. Filtro extendido:
+`^\s*#{0,6}\s*(The )?MIT Licen[sc]e( \(MIT\))?\s*$`.** Los seis modos: (1) sin línea de título,
+(2) comillas curvas, (3) incorporación por referencia, (4) `The MIT License (MIT)`, (5) sin punto
+final, (6) 🆕 **título Markdown**.
+
+**La constante de Apache reprodujo EXACTAMENTE la de c23, con un tercero como testigo:**
+`CDCgov/nowcastNHSN`/`LICENSE` y `apache/.github`/`LICENSE` son **byte a byte idénticos**, sha256
+**`c71d239df917`**, 11.357 B — **el mismo hash que anotó c23.** ⚠️ **Pero `nowcastNHSN` lleva TRES
+declaraciones del mismo permiso, y dos divergen en bytes:** `LICENSE` (texto plano),
+`LICENSE.md` (**10.480 B con 16 comillas tipográficas**) y `DESCRIPTION`. ⇒ **El modo «comillas
+curvas» aplica también a APACHE. Al comparar Apache por bytes, el canónico es el `LICENSE` en texto
+plano.**
+
+🔴 **Y EL ERROR PROPIO, QUE ES LA LECCIÓN PROCEDIMENTAL MÁS IMPORTANTE DEL PASE: declaré
+`zkleong/mdr_dashboard_xls` SIN LICENCIA con 14 variantes probadas, mientras la API decía `MIT`. La
+API tenía razón. Su rama por defecto es `master`, mi sonda asumió `main`, y mis 14 variantes eran
+CATORCE 404 FABRICADOS POR MÍ.** Lo cacé porque `git ls-remote --heads` devolvió **sólo**
+`refs/heads/master`. Re-sondeé **las 15 ausencias** contra `default_branch` leído del *payload*:
+**14 se sostienen, 1 era mía.** ⇒ **UNA PRUEBA DE AUSENCIA SÓLO VALE SOBRE LA RAMA POR DEFECTO
+VERIFICADA. Y cuando la API afirma licencia y tus bytes dicen que no hay, SOSPECHA DE TU RAMA ANTES
+QUE DE LA API: ese fallo te hace DESCARTAR un activo bueno, que es la dirección peor.**
+
+### Trend 57 — LOS PEORES HOMÓNIMOS QUE HA MEDIDO ESTA KB EN 24 PASES, Y UNO VALE 16.467
+
+**Tres modos de colisión, y el primero bate el récord anterior (`SEP-1` = 17.804 de c23 era un
+homónimo total; éste es casi igual de grande y MUCHO más tentador de usar):**
+
+1. **`CAUTI` → 16.467.** Subcadena de palabras comunes. **Inservible, y es un término clínico
+   central del plano.**
+2. **`infection control` → 437, y es casi todo *malware*.** El segundo por estrellas es
+   `NuclearPhoenixx/ransom-prevention` («prevent an **infection** with Bad Rabbit and
+   Petya/NotPetya»). Y aparece **cribado FORESTAL**: `bcgov/silviculture-ipc` usa literalmente las
+   siglas **IPC** por *Infection Prevention and Control* en el sector maderero. **Ninguno de los 18
+   activos reales del plano aparece en esa consulta.**
+3. **`NHSN` → 108, y los CINCO primeros por estrellas son validadores del *NHS Number* británico**
+   (`pfwd/NHSNumber-Validation` 13★, `sellorm/nhsnumber` 10★, `mattseymour/NhsNumberValidation`,
+   `rowellx68/valid-nhsnum`). ⇒ **Usa `NHSN CDC` (10) o `NHSN CDA` (0); y los 10 de `NHSN CDC` son
+   análisis de datasets COVID, no notificación de IAAS.**
+
+🆕 **Y UN MODO NUEVO QUE ES EL INVERSO DE LA COLISIÓN Y CUESTA MÁS CARO: EL CERO POR IDIOMA.**
+`院感 监测` devuelve **8** y **seis están en el plano**; **ninguno de esos seis aparece en ninguna
+consulta inglesa**, incluida la de 437 resultados. ⇒ **El utillaje más completo del plano era
+invisible a todo el método inglés.** Y el espejo: `院内感染 サーベイランス` (japonés) = **0** aunque
+el activo japonés del plano **existe y está nombrado en inglés**. ⇒ 🔴 **NO SE CONCLUYE AUSENCIA EN
+UN IDIOMA SIN CONSULTAR TAMBIÉN EL INGLÉS CON EL TÉRMINO REGULATORIO LOCAL, NI PRESENCIA EN INGLÉS
+SIN CONSULTAR EL IDIOMA DEL REGULADOR.** Acción de c23 cerrada: el **tailandés**
+(`การติดเชื้อในโรงพยาบาล`) da **0** real.
+
+### Trend 58 — LATAM TIENE EL MANDATO MÁS NUEVO DEL MUNDO EN ESTE PLANO, CON FECHA, Y CERO CÓDIGO
+
+**ANVISA reescribió la vigilancia nacional de IRAS con cinco notas técnicas
+GVIMS/GGTES/DIRE3/ANVISA, todas fechadas 2026-01-02:** **NT 01/2026** (marco general, y
+**impulsa expresamente sistemas informatizados con búsqueda activa AUTOMATIZADA y análisis en
+tiempo real para reducir trabajo manual**), **NT 02/2026** (notificación de IRAS y RAM, con
+**estratificación OBLIGATORIA de UCI**), **NT 03/2026** (criterios diagnósticos brasileños),
+**NT 04/2026** (diálisis) y **NT 05/2026** (**oftalmología**, que se suma en 2026 a hospitales y
+diálisis). La notificación se hace por **formulario electrónico de ANVISA**, y lo reciben ANVISA y
+las coordinaciones estatales.
+
+**Oferta medida: `IRAS notificacao ANVISA` 0, `infeccion asociada atencion salud` 0,
+`controle de infeccao hospitalar` 1 — y ese 1 es un desafío de clase.** ⇒ **Un mandato de once
+meses, cinco notas vigentes, un formulario nacional, el regulador pidiendo automatización por
+escrito, y nada encima.**
+
+🆕 **Y un cruce con el propio registro de huecos que sube la prioridad: c23 había nominado
+«oftalmología» como plano VIRGEN. La NT 05/2026 la convierte en IRAS notificable en Brasil. El
+hueco virgen y el mandato nuevo son el MISMO tema.**
+
+⚠️ **Lo honesto sobre LATAM: el activo a reutilizar NO está en la región.** Está en
+`nexorin9/ssi-surveillance-review` (arquitectura de juicio trazable, en chino) y en
+`chasebuilds/hai-rates` (cálculo). ⇒ **La propuesta LATAM de este plano es una TRADUCCIÓN DE
+CRITERIO** —mapear un armazón ya escrito a la NT 03/2026 y al formulario de ANVISA—, **que es
+ingeniería acotada y fechada, y no promete reutilización que no existe.**
+
+### Trend 59 — LA REGIÓN QUE MÁS PUBLICA SOBRE ESTO ES LA QUE MENOS LO HA IMPLANTADO, Y ESTÁ CUANTIFICADO
+
+**Una revisión de 2026 en *Journal of Hospital Infection* sobre IA en prevención y control de
+infecciones halla que 27 de 59 estudios (46%) son NORTEAMERICANOS, y concluye que muy pocos se han
+implantado y evaluado en flujo de trabajo rutinario con impacto demostrable.** Sus prioridades
+declaradas son **evaluación robusta, gobernanza transparente, propiedad explícita del flujo de
+trabajo y monitorización continua** — es decir, **todo lo que no es el modelo**.
+
+**Y la literatura ya sabe cuál es la forma correcta del producto:** una revisión sobre IA
+generativa reporta **sensibilidades agrupadas superiores al 90%** en vigilancia de IAAS y que los
+modelos **rinden mejor AUMENTANDO que sustituyendo** la revisión experta. Lo implantado que se
+localizó es modesto y revelador: en el **APIC 2026 AI Summit**, un *chatbot* centralizado que
+**estandariza la guía de PCI en 13 hospitales**; y en la Universidad de Michigan, un **paquete de
+prevención de *C. difficile* guiado por IA**. Barreras nombradas: **interoperabilidad de datos y
+variación de flujo de trabajo**.
+
+⇒ **Y las dos piezas abiertas del plano coinciden con esa conclusión sin haberla leído:
+`nexorin9/ssi-surveillance-review` ordena lo más dudoso primero y deja la decisión al humano; y
+`sechan9999/infection-prevention-ai` declara que «la IA no sustituye al profesional de PCI» y que
+cada salida es **un hallazgo candidato enrutado a un humano nombrado, con su evidencia y su registro
+de auditoría**.** ⇒ 🔴 **El consenso de la literatura, el único código de cumplimiento real del
+mundo y la mejor arquitectura abierta dicen LO MISMO: el producto es la COLA DE REVISIÓN ORDENADA
+POR INCERTIDUMBRE, no el clasificador. Cualquier propuesta que venda precisión en vez de horas de
+enfermera ahorradas está vendiendo la métrica equivocada.**

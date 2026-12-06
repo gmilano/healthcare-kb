@@ -1,12 +1,73 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-12-06 (c24) — el plano de la IAAS tiene su utillaje vivo en CHINO y en un SOLO AUTOR, y es el segundo pase seguido con esa misma forma
+
+**El contraste de la semana es de IDIOMA, y es el más grande que ha medido esta KB.** Primera mano,
+`gh api search/repositories`, 2026-12-06:
+
+| Consulta | `total_count` | Qué devuelve de verdad |
+|---|---|---|
+| `infection control` | **437** | ⚠️ *malware*, COVID, **y cribado FORESTAL** (`bcgov/silviculture-ipc`) |
+| `infection prevention` | **124** | ⚠️ `ransom-prevention`, juegos educativos, modelos SIR |
+| `HAI surveillance` | **11** | ninguno con licencia y utillaje a la vez |
+| **`院感 监测`** | **8** | ✅ **SEIS en el plano, y NINGUNO aparece en las consultas inglesas** |
+| `院内感染 サーベイランス` (japonés) | **0** | ⚠️ cero engañoso: el activo japonés existe **nombrado en inglés** |
+| `การติดเชื้อในโรงพยาบาล` (tailandés) | **0** | ✅ **acción abierta de c23, CERRADA: cero real** |
+| `의료관련감염 감시` (coreano) | **0** | cero |
+| `Krankenhausinfektion Surveillance` / `KISS Surveillance Krankenhaus` | **0** / **0** | cero |
+| `infection nosocomiale surveillance` | **1** | cero útil |
+| `IRAS notificacao ANVISA` | **0** | cero, con mandato de 2026 encima |
+
+**Los seis repos chinos, y cinco son del MISMO AUTOR:**
+
+| Repo | Licencia (por bytes) | Push | Qué es |
+|---|---|---|---|
+| [`nexorin9/ssi-surveillance-review`](https://github.com/nexorin9/ssi-surveillance-review) | **MIT** (1.093 B → **1.020 B / fe2a9817987f**) | 2026-11-17 | ★★★ Juicio **y 填报** de infección de sitio quirúrgico contra **WS/T 312—2023** y **WS 670—2021** |
+| [`nexorin9/nosocomial-infection-warning`](https://github.com/nexorin9/nosocomial-infection-warning) | ⛔ **SIN LICENCIA** (14 variantes, `main`) | 2026-04-08 | Aviso en tiempo real desde el LIS, reglas R1–R4 |
+| [`nexorin9/infection-spc-monitor`](https://github.com/nexorin9/infection-spc-monitor) | ⛔ **SIN LICENCIA** (14 variantes, `main`) | 2026-04-15 | SPC de UTI/CLABSI/VAP por servicio |
+| [`nexorin9/hand-sanitizer-spc-monitor`](https://github.com/nexorin9/hand-sanitizer-spc-monitor) | ⛔ **SIN LICENCIA** (14 variantes, `main`) | 2026-05-13 | Higiene de manos por **consumo de solución**, reglas Western Electric, cruzado con turnos |
+| [`nexorin9/infection-contact-chain-visualizer`](https://github.com/nexorin9/infection-contact-chain-visualizer) | ⛔ **SIN LICENCIA** (14 variantes, `main`) | 2026-05-08 | Cadena de contacto **estilo plano de metro** desde traslados del HIS |
+| [`cailanga/dcims`](https://github.com/cailanga/dcims) | **Apache-2.0** (11.357 B → **10.178 B / 0649bc87ac07**) | ⚠️ 2024-03-22 | Sistema 院感 completo, **fin de carrera, parado** |
+
+⇒ 🔴 **UN SOLO AUTOR ESCRIBIÓ CINCO HERRAMIENTAS DEL PLANO Y LICENCIÓ EXACTAMENTE UNA: LA QUE TOCA
+AL REGULADOR.** Las cuatro de monitorización interna no son redistribuibles. **Esa asimetría es
+información, no descuido: se licencia lo que un tercero tiene que poder auditar.**
+
+⇒ ★★ **Y ES LA SEGUNDA VEZ CONSECUTIVA CON LA MISMA FORMA, EN OTRO PAÍS Y OTRO PLANO: c23 encontró
+que el único código del mundo que atacaba la abstracción de SEP-1 era `nopneo/sepsis-bundle-hosxp`,
+MIT, de un hospital de distrito TAILANDÉS, un autor, 1★. Hoy el único código del mundo que hace
+juicio-y-envío de IAAS contra una norma nacional es MIT, de un autor CHINO, 0★. Y los dos comparten
+la MISMA arquitectura: no intentan acertar, SACAN EL TEXTO FUENTE Y SE LO DAN A UN HUMANO.** ⇒ **Ha
+dejado de ser anécdota: en healthcare, el utillaje de cumplimiento regulatorio del mundo real lo
+escribe un individuo de Asia oriental o sudoriental, en su idioma, contra su norma, y casi nunca
+tiene tracción. BÚSCALO EN SU IDIOMA O NO LO ENCONTRARÁS.**
+
+### Alta actividad — push en los últimos siete días
+
+`chasebuilds/hai-rates` **2026-12-06** · `ian-mungai/healthcare-hai-prediction` **2026-12-06** ·
+`yuriak/AMSAgent` **2026-12-05** · `zkleong/mdr_dashboard_xls` 2026-12-03 ·
+`anandapurva55/antimicrobial-...-benchmark` 2026-12-01 ·
+`matteospata/Early-Warning-...-LTCF` 2026-11-30. **Los cinco primeros son permisivos verificados por
+bytes.**
+
+### Degradados por medición
+
+- ⛔⛔ **`XaraKar/AID4HAI`** baja a **NO ADOPTABLE**: `LICENSE.txt` de **90 B** que concede uso
+  **sólo académico**. La API dice `NOASSERTION` y aquí eso significa **prohibido comercialmente**.
+- ⛔ **`areedv/epivakt`** baja a **SIN LICENCIA**: su `DESCRIPTION` es el esqueleto sin editar de
+  `usethis` (`License: use_mit_license()...`).
+- ⚠️ **`genkidesu7/agentic-star-...`** se mantiene MIT pero se marca **CAUTIVO DE PLATAFORMA**:
+  no arranca sin AGENTIC STAR de SoftBank.
+- ✅ **CORRECCIÓN AL ALZA, y el error era mío: `zkleong/mdr_dashboard_xls` SÍ es MIT.** Lo declaré
+  sin licencia sondeando `main`; su rama es `master`.
 
 ## 2026-12-05 (c23) — el utillaje vivo del plano de la sepsis es de UN SOLO AUTOR tailandés, y los tres repos de cabeza están parados desde 2017-2023
 
