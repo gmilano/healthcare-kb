@@ -911,3 +911,45 @@ el trabajo real es **cablear cuatro endpoints y hacer el juicio trazable**, no s
 **Tampoco hay que vender «vigilancia con datos abiertos»: en IAAS no existe corpus público** (ver
 `repos/foundations.md`) — se trabaja contra el dato vivo del cliente o contra datos sintéticos
 declarados como tales.
+
+## Pase 2026-12-06 (c25) — la vertical del registro de tumores SÍ existe y tiene nombre propio: `CanReg5` es el «Odoo» de este plano, y por primera vez en esta KB el nivel de entrada lo ocupa un organismo de la ONU en copyleft
+
+**c22 halló que la vertical del final de la vida no tenía «Odoo» porque el nivel de entrada lo ocupaba
+un OLIGOPOLIO de cuatro privados; c23 que la sepsis no debía tener «Odoo» porque no es un sistema
+sino un cronómetro; c24 que la vertical de la IAAS era un módulo 院感 compitiendo contra un libro de
+Excel. Este plano tiene un «Odoo» real, oficial y gratuito — y la pregunta cambia de «¿existe?» a
+«¿qué licencia tiene y qué se puede poner encima?».**
+
+| Plataforma | Licencia (por bytes) | Qué es | Tracción | Push | Región |
+|---|---|---|---|---|---|
+| [`IARC-CSU/CanReg5`](https://github.com/IARC-CSU/CanReg5) | ⚠️ **GPL-3.0** (35.141 B / `589ed823e9a8`) | **La vertical de referencia MUNDIAL del registro poblacional de cáncer, de la IARC (OMS):** entrada de casos, almacenamiento, **control de calidad**, *deduplicación* y análisis. Multiusuario y multiplataforma (Java) | **38★ / 19 forks** — el más adoptado del plano | **2026-12-01** | Global |
+| [`CCQResearch/CaRDO`](https://github.com/CCQResearch/CaRDO) | ⛔ **CC BY-NC-SA 4.0** (1.600 B / `741d0c770617`) | Cuadros de mando **Shiny** para publicar datos poblacionales de cáncer, del **Cancer Council Queensland** | 3★ | **2026-11-30** | APAC |
+| [`yeeeeeehhh/jiangxi-tumor-platform-new`](https://github.com/yeeeeeehhh/jiangxi-tumor-platform-new) | ⛔ **SIN LICENCIA** | **Plataforma provincial china completa** (江西肿瘤登记平台): vigilancia, alerta, control de calidad, informe anual, base de conocimiento y compartición de datos | 0★ | **2026-11-30** | APAC |
+| [`VigilanciaOIIS/regina`](https://github.com/VigilanciaOIIS/regina) | **MIT** (1.126 B → 1.020 B / `fe2a9817987f`) | **Metodología** de registro de cáncer publicada por una oficina de inteligencia sanitaria. No es un sistema: es el *cómo* | 0★ | 2026-01-26 | LATAM |
+
+### Cómo se pone IA encima de `CanReg5` sin tocar su licencia
+
+**`CanReg5` es GPL-3.0, que es copyleft fuerte: enlazar contra él contagia.** Y es, a la vez, el
+sistema que los registros poblacionales de medio mundo ya corren, incluidos los de la red de la
+**GICR** de la IARC, cuyo nodo regional latinoamericano apoya registros en **19 países de habla
+hispana y portuguesa**. ⇒ **La arquitectura correcta no es negociable y es la misma que esta KB ya
+aplicó a `iHRIS` y a DHIS2:**
+
+1. **`CanReg5` se queda como SISTEMA DE REGISTRO.** No se forkea, no se enlaza, no se vendoriza.
+2. **El agente vive en un proceso aparte** y se comunica por **exportaciones e importaciones de
+   ficheros** — que es el modo nativo de trabajo de un registro poblacional, no un apaño.
+3. **El entregable propietario del studio es el orquestador**, construido sobre las librerías
+   **BSD-3-Clause de IMS** y **Apache-2.0 del CDC**, que no contagian.
+4. **El control de calidad de `CanReg5` se usa como ORÁCULO**, no se reimplementa: si el borrador que
+   propone el agente no pasa el QC del propio CanReg5, no se le presenta al registrador.
+
+⚠️ **`CaRDO` queda FUERA para trabajo de cliente** — **NonCommercial + ShareAlike** — y conviene
+decirlo con precisión porque es una decisión y no un olvido: su propia licencia **invita** a registros
+de bajos recursos y **ofrece personalización bajo «acuerdos de recuperación de costes» por correo**.
+⇒ **El NC es un foso comercial deliberado. Se puede LEER para diseño de panel; no se puede entregar.**
+
+⚠️ **Y el aviso de alcance que este plano obliga a hacer: `CanReg5` es registro POBLACIONAL
+(incidencia de una población definida), y la obligación que paga en Norteamérica es la del registro
+HOSPITALARIO/CENTRAL que abstrae y notifica caso a caso. SON DOS VERTICALES, NO UNA. CanReg5 no
+abstrae historias clínicas: recibe casos ya abstraídos. No se propone CanReg5 como respuesta a un
+encargo de auto-abstracción.**

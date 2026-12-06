@@ -1645,3 +1645,46 @@ tres semanas de push.** Esa es la frase defendible, no «hay ocho cimientos».
   los 10 de `NHSN CDC` son análisis de datasets COVID, no notificación de IAAS.**
 - **El ÚNICO número de este plano que soporta un *pitch* es un CERO: `NHSN CDA` = 0.** Lo demás son
   recuentos contaminados.
+
+## Pase 2026-12-06 (c25) — el substrato del registro de tumores SÍ existe, es BSD-3-Clause, y lo publica el contratista del propio regulador: es el primer plano de esta KB cuyo substrato obligatorio es permisivo de origen
+
+**c24 cerró diciendo que el plano de la IAAS NO TENÍA substrato («no hay MIMIC de la infección»).
+Este plano es el contrario exacto: el substrato está completo, es oficial y es permisivo — y aun así
+la capa de arriba está vacía. Los dos planos juntos prueban que la ausencia de substrato NO es la
+causa del hueco agéntico.**
+
+### El substrato obligatorio, verificado por bytes
+
+| Repo | Licencia (por bytes) | Qué aporta | ★ / forks | Push | Región |
+|---|---|---|---|---|---|
+| [`imsweb/naaccr-xml`](https://github.com/imsweb/naaccr-xml) | **BSD-3-Clause** (1.699 B / `ac454d7a0261`; **API dice `NOASSERTION`**) | **El formato de cable del plano.** Lectura y escritura de **NAACCR XML**, el artefacto que los registros centrales deben producir. Del contratista de NCI/SEER | **21★** / 7f | 2026-10-07 | North America |
+| [`imsweb/staging-client-java`](https://github.com/imsweb/staging-client-java) | **BSD-3-Clause** (1.577 B / `71bb86b05984`) | **El criterio codificado**: estadificación TNM / EOD / CS como librería. **Pusheado hace 4 días** | **19★** / 5f | **2026-12-02** | North America |
+| [`imsweb/staging-client-csharp`](https://github.com/imsweb/staging-client-csharp) | **BSD-3-Clause** (1.537 B / `4306d482143f`; **API SÍ lo reconoce**) | La misma estadificación en .NET. **Control interno del hallazgo de licencia del pase** | 4★ / 4f | 2026-09-30 | North America |
+| [`imsweb/data-generator`](https://github.com/imsweb/data-generator) | **BSD-3-Clause** (1.577 B / `71bb86b05984`) | **Ficheros NAACCR sintéticos.** Permite construir y probar el canal entero **sin PHI y sin BAA** | 7★ / 1f | 2026-10-09 | North America |
+| [`CDCgov/cancer-report-validator`](https://github.com/CDCgov/cancer-report-validator) | **Apache-2.0** (11.325 B / `cb5e8e7e5f4a`; −32 B de formato, `APPENDIX`=1, otorgamiento intacto) | **La compuerta de salida, publicada por el regulador.** Valida el contenido de informes electrónicos de cáncer | 4★ / 6f | 2026-11-03 | North America |
+| [`DeepPhe/DeepPhe-Release`](https://github.com/DeepPhe/DeepPhe-Release) | **Apache-2.0** (11.357 B / `c71d239df917`, canónico exacto) | **La extracción.** Fenotipo profundo de cáncer desde patología y notas clínicas; la variante **DeepPhe-CR** es para abstracción por registradores | **31★** / 11f | 2026-07-22 | North America |
+| [`WerthPADOH/naaccr`](https://github.com/WerthPADOH/naaccr) | **MIT por `stub` de CRAN** (63 B: `YEAR` + `COPYRIGHT HOLDER: Pennsylvania Department of Health`; `DESCRIPTION` = `MIT + file LICENSE`) | Lectura de registros NAACCR **en R** (v3.2.0), que es el idioma real de la epidemiología de registro | **10★** / 2f | 2026-09-03 | North America |
+| [`IARC-CSU/CanReg5`](https://github.com/IARC-CSU/CanReg5) | ⚠️ **GPL-3.0** (35.141 B / `589ed823e9a8`) | **El sistema de registro POBLACIONAL de referencia mundial, de la IARC (OMS):** entrada, almacenamiento, control de calidad y análisis. **El repo más adoptado y más vivo del plano** | **38★** / **19f** | **2026-12-01** | Global |
+| [`IHE-SDC-WG/NAACCRVolV-SDCtoolkit`](https://github.com/IHE-SDC-WG/NAACCRVolV-SDCtoolkit) | **Apache-2.0** (11.357 B / `c71d239df917`) | Conversión y validación de **SDC + NAACCR Vol V** (patología estructurada). ⚠️ **Un commit, 0★, parado desde 2024** | 0★ / 0f | 2024-05-13 | North America |
+| [`UNMC-CRANE/PCORNET_CDM_TUMOR_Load`](https://github.com/UNMC-CRANE/PCORNET_CDM_TUMOR_Load) | **MIT** | Carga la tabla `TUMOR` del **CDM de PCORnet** desde NAACCR XML: el puente registro → red de investigación | 1★ | 2022-08-30 | North America |
+| [`kumc-bmi/naaccr-tumor-data`](https://github.com/kumc-bmi/naaccr-tumor-data) | ⛔ **SIN LICENCIA** | Usa dato NAACCR en **i2b2 / PCORnet CDM**. ⚠️ **Parado desde 2022-12-08 y su propia nota dice que el ETL se basaba en una base Access de NAACCR v12 que ya no se mantiene** | 5★ / 3f | 2022-12-08 | North America |
+| [`HL7/fhir-mCODE-ig`](https://github.com/HL7/fhir-mCODE-ig) | ⛔ **SIN LICENCIA** (11 variantes, `README`=200 de control) | **La NORMA del plano**: *Minimal Common Oncology Data Elements*. ⚠️ **Parado más de un año** | **27★** / **15f** | 2025-08-20 | Global |
+
+### Lo que el substrato NO tiene, y es la medida que abre el encargo
+
+**El substrato cubre el FORMATO (`naaccr-xml`), el CRITERIO (`staging-client`), la PRUEBA SIN PHI
+(`data-generator`), la EXTRACCIÓN (`DeepPhe`) y la VALIDACIÓN DE SALIDA (`cancer-report-validator`).
+Lo que NO existe permisivo es la PIEZA QUE LOS UNE: el flujo «hallazgo de caso → borrador de
+abstracción citado → confirmación del registrador → NAACCR XML → validación → envío».** Ese orquestador
+es lo que venden los seis proveedores comerciales del Trend 60, y el único abierto del mundo
+([`hls-frontier-ai/cancer-registry-agent-harness`](https://github.com/hls-frontier-ai/cancer-registry-agent-harness))
+**no tiene licencia.**
+
+⇒ **Encargo, en una frase: el orquestador permisivo entre cinco piezas permisivas que ya existen. No
+hay que escribir el formato, ni la estadificación, ni la extracción, ni el validador. Hay que
+escribir el pegamento y la traza, y eso es ingeniería de semanas, no de años.**
+
+⚠️ **AVISO DE LICENCIA SOBRE ESTE SUBSTRATO, Y ES CONTRAINTUITIVO: `CanReg5` es GPL-3.0 y es el
+sistema más adoptado del plano, mientras las librerías BSD-3-Clause de IMS son las que un filtro
+automático habría DESCARTADO por decir `NOASSERTION` (Trend 61). El reparto correcto es: se CONSTRUYE
+sobre las de IMS, y se corre AL LADO de CanReg5 hablando por sus exportaciones, nunca forkeándolo.**

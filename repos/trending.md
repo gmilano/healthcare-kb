@@ -8,6 +8,43 @@ updated: 2026-12-06
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-06 (c25) — el substrato del plano se pusheó esta semana y es BSD-3-Clause que la API no reconoce; la NORMA lleva más de un año parada y sin licencia
+
+**Lo vivo del plano del registro de tumores, por `pushed_at`, y la asimetría es la noticia:**
+
+| Repo | Licencia (por bytes) | Push | ★ / forks | Qué es |
+|---|---|---|---|---|
+| [`imsweb/staging-client-java`](https://github.com/imsweb/staging-client-java) | **BSD-3-Clause** 1.577 B (API: `NOASSERTION`) | **2026-12-02** | 19★ / 5f | Estadificación TNM/EOD/CS |
+| [`IARC-CSU/CanReg5`](https://github.com/IARC-CSU/CanReg5) | **GPL-3.0** 35.141 B | **2026-12-01** | **38★ / 19f** | Registro poblacional de la IARC |
+| [`CCQResearch/CaRDO`](https://github.com/CCQResearch/CaRDO) | ⛔ **CC BY-NC-SA 4.0** 1.600 B | **2026-11-30** | 3★ | Paneles poblacionales (R/Shiny) |
+| [`yeeeeeehhh/jiangxi-tumor-platform-new`](https://github.com/yeeeeeehhh/jiangxi-tumor-platform-new) | ⛔ sin licencia | **2026-11-30** | 0★ | Plataforma provincial china |
+| [`nexorin9/tumor-registry-sync`](https://github.com/nexorin9/tumor-registry-sync) | **MIT** 1.020 B / `fe2a9817987f` | 2026-11-17 | 0★ | Reconciliación registro ↔ FHIR |
+| [`uc-cdis/gdc-qag`](https://github.com/uc-cdis/gdc-qag) | **Apache-2.0** 11.357 B | 2026-11-04 | 1★ | QAG sobre el GDC del NCI |
+| [`CDCgov/cancer-report-validator`](https://github.com/CDCgov/cancer-report-validator) | **Apache-2.0** 11.325 B | 2026-11-03 | 4★ / 6f | Validador de informe electrónico |
+| [`imsweb/data-generator`](https://github.com/imsweb/data-generator) | **BSD-3-Clause** 1.577 B | 2026-10-09 | 7★ | NAACCR sintético (sin PHI) |
+| [`imsweb/naaccr-xml`](https://github.com/imsweb/naaccr-xml) | **BSD-3-Clause** 1.699 B | 2026-10-07 | 21★ / 7f | El formato de cable NAACCR XML |
+| [`WerthPADOH/naaccr`](https://github.com/WerthPADOH/naaccr) | **MIT** por `stub` de CRAN (63 B) | 2026-09-03 | 10★ | Lectura NAACCR en R |
+| [`DeepPhe/DeepPhe-Release`](https://github.com/DeepPhe/DeepPhe-Release) | **Apache-2.0** 11.357 B | 2026-07-22 | **31★ / 11f** | Fenotipo de cáncer desde texto |
+
+**⚠️ LO PARADO, y es justo lo que un cliente debe implementar:**
+
+- [`HL7/fhir-mCODE-ig`](https://github.com/HL7/fhir-mCODE-ig) — **27★ / 15 forks**, **sin licencia** en
+  11 variantes, **último push 2025-08-20: más de un año.** Es la **NORMA** del plano.
+- [`ExaNLP/sket`](https://github.com/ExaNLP/sket) — **MIT**, 13★, **parado desde 2023-04-18**. Era la
+  pieza EMEA del plano.
+- [`tatonetti-lab/tnm-stage-classifier`](https://github.com/tatonetti-lab/tnm-stage-classifier) —
+  **MIT**, 15★, **parado desde 2024-08-02**.
+- [`IHE-SDC-WG/NAACCRVolV-SDCtoolkit`](https://github.com/IHE-SDC-WG/NAACCRVolV-SDCtoolkit) —
+  **Apache-2.0**, **un solo commit, 0★**, 2024-05-13.
+- [`kumc-bmi/naaccr-tumor-data`](https://github.com/kumc-bmi/naaccr-tumor-data) — **sin licencia**,
+  2022-12-08, y **su propia nota dice que el ETL se basaba en una base Access de NAACCR v12 que ya no
+  se mantiene.**
+
+⇒ ***!!! **LA FORMA: EL SUBSTRATO OFICIAL ESTÁ VIVO (cuatro pushes en nueve semanas, tres de ellos del
+contratista del regulador y uno de la OMS) Y LA NORMA QUE TODOS DEBEN IMPLEMENTAR LLEVA MÁS DE UN AÑO
+PARADA Y SIN LICENCIA. Es el inverso del pase c24, donde el estándar sobrevivía al código. Aquí el
+código oficial sobrevive al estándar** !!!***
+
 ## 2026-12-06 (c24) — el plano de la IAAS tiene su utillaje vivo en CHINO y en un SOLO AUTOR, y es el segundo pase seguido con esa misma forma
 
 **El contraste de la semana es de IDIOMA, y es el más grande que ha medido esta KB.** Primera mano,

@@ -720,6 +720,51 @@ la Universidad de Michigan describió un **paquete de prevención de *C. diffici
 **hoy** y tiene el artefacto **publicado**; lo que no tiene es nada abierto entre su EHR y el
 envío. **Se vende la capa de medida auditable (`hai-rates` como núcleo y no como producto) y el
 puente al artefacto como ingeniería, nunca como reutilización.**
+#### Registro de tumores y notificación NAACCR (c25, 2026-12-06) — ★★★ LA OBLIGACIÓN MÁS COMPLETA Y EL SUBSTRATO MÁS PERMISIVO QUE ESTA KB HA MEDIDO, Y LA CAPA AGÉNTICA SIGUE VACÍA PORQUE EL REGULADOR YA CONVOCÓ A LOS PROVEEDORES
+
+**La obligación.** El cáncer es enfermedad de notificación obligatoria y los registros centrales de
+EEUU y Canadá entregan un formato concreto bajo los **estándares de consenso NAACCR / CDC NPCR**, cuya
+**edición 2026 ya está vigente** (un manual de adquisición de datos de registro declara su edición
+2026 compatible con los estándares de consenso de 2026 de NAACCR y del *National Program of Cancer
+Registries* del CDC). ⚠️ **No pude verificar el número de versión «v26» directamente: cito el
+estándar de consenso por año, no por número.**
+
+**El substrato — y es el mejor del sector:** cuatro librerías **BSD-3-Clause** del contratista de
+NCI/SEER ([`imsweb/naaccr-xml`](https://github.com/imsweb/naaccr-xml) 1.699 B,
+[`staging-client-java`](https://github.com/imsweb/staging-client-java) 1.577 B **pusheado 2026-12-02**,
+[`staging-client-csharp`](https://github.com/imsweb/staging-client-csharp) 1.537 B,
+[`data-generator`](https://github.com/imsweb/data-generator) 1.577 B), el validador de envío
+**Apache-2.0 del propio CDC**
+([`CDCgov/cancer-report-validator`](https://github.com/CDCgov/cancer-report-validator) 11.325 B) y la
+extracción **Apache-2.0**
+([`DeepPhe/DeepPhe-Release`](https://github.com/DeepPhe/DeepPhe-Release) 11.357 B canónico exacto, con
+**DeepPhe-CR** hecho para registradores). ⚠️ **Tres de las cuatro de IMS las reporta la API como
+`NOASSERTION` y son permisivas: un filtro automático descarta el substrato entero (Trend 61).**
+
+**La capa agéntica.** `cancer registry agent LLM` = **0**. `cancer registry abstraction` = **1**, y es
+[`hls-frontier-ai/cancer-registry-agent-harness`](https://github.com/hls-frontier-ai/cancer-registry-agent-harness),
+**SIN LICENCIA**. **Lo que ocupa esa capa son SEIS proveedores comerciales** — Inspirata *E-Path Plus*
+(«220+ elementos NAACCR»), Oncora («>95% de exactitud en codificación NAACCR»), Onvera (**ceñido a
+diseños NAACCR v22–v25**), Samba Scientific, John Snow Labs y **Synapsis AI de Dyania Health**, con
+resumen en **ASCO 2026** comparando su abstracción de cáncer colorrectal contra la del registrador.
+
+**La gobernanza, y es lo más vendible de la región.** **No existe norma federal ni estatal sobre IA en
+abstracción** (buscada, no localizada). Lo que hay es la **declaración de NAACCR sobre uso responsable
+de IA**: la IA **apoya** al registrador y no lo sustituye; **el proveedor NO asume los deberes legales
+ni de notificación del registro**; y **los registradores deben estar en la evaluación y la compra**
+antes del despliegue. Programa público real: **MOSSAIC** (**NCI–CDC**) y el registro de **Columbia
+Británica** usando canales de modelos de lenguaje. ⚠️ **Cambio de estándar de DATO, no regla de IA:
+desde 2026 los registros financiados por CDC/NCI codifican sexo sólo como masculino, femenino o no
+declarado/desconocido.**
+
+**Línea de venta de la región, en una frase:** el registro estadounidense **retiene la
+responsabilidad por escrito** y tiene **todo el substrato publicado y permisivo**; lo que no tiene es
+el orquestador abierto entre la historia clínica y el envío. ⇒ **Se vende abstracción ASISTIDA con el
+registrador como FIRMANTE (`P79`), construida sobre BSD-3-Clause de IMS y Apache-2.0 del CDC, y
+desarrollada sin PHI gracias a `data-generator`. NUNCA se vende «abstracción autónoma»: la descartó
+el cuerpo que define el formato.** ⚠️ **Ventana concreta que hay que comprobar antes de prometer: un
+proveedor declara cobertura sólo hasta NAACCR v25 mientras los estándares de 2026 ya rigen.**
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -1310,6 +1355,50 @@ por **encuestas de prevalencia puntual**, que son campañas manuales periódicas
 compra un hospital europeo es el que **convierte una campaña de PPS en vigilancia continua con el
 mismo personal**. El regulador ya lo pidió por escrito en mayo de 2026 — **se cita la petición del
 ECDC, no una penalización que no existe.**
+#### Registro de tumores, mCODE y EHDS (c25, 2026-12-06) — LA REGIÓN TIENE EL MARCO DE DATOS MÁS AMBICIOSO DEL MUNDO, SU ÚNICA PIEZA PERMISIVA DEL PLANO LLEVA TRES AÑOS PARADA, Y LA RED DE REGISTROS NO PUBLICA CÓDIGO
+
+**La oferta abierta del plano en EMEA es UNA pieza y está muerta de actividad:**
+[`ExaNLP/sket`](https://github.com/ExaNLP/sket) (**MIT** 1.063 B → 1.020 B / `fe2a9817987f`, **13★**),
+extracción semántica de informes de **patología** del proyecto europeo **ExaMode** — **sin push desde
+2023-04-18.** ⇒ **Una sola pieza, permisiva, de un consorcio europeo financiado, y parada hace más de
+tres años: la región aportó el método y no lo mantuvo.**
+
+⛔⛔ **AUSENCIA MEDIDA Y DECLARADA, PORQUE UN HUECO INFORMADO VALE MÁS QUE EL SILENCIO:
+`ENCR cancer registry europe` devuelve **0 repositorios**. La **European Network of Cancer
+Registries** —el cuerpo que coordina los registros del continente— **no tiene presencia de código
+localizable en GitHub.** Y `cancer registry` restringido a instrumentos europeos no devolvió ninguna
+agencia nacional con herramienta publicada. ⇒ **La región que más regula el dato sanitario es la que
+menos código de registro publica.**
+
+**El marco regulatorio, con las fechas EN CONFLICTO LISTADAS Y NO PROMEDIADAS:**
+
+- **EHDS (Espacio Europeo de Datos Sanitarios):** **en vigor el 26 de marzo de 2025.** Una fuente dice
+  que **empezó a aplicarse en marzo de 2026** con calendario escalonado «que se extiende a la próxima
+  década»; otra sitúa la obligación de compartir para **uso secundario desde 2029**. ⚠️ **Tres
+  lecturas, ninguna reconciliada. NO SE CODIFICA UNA FECHA.**
+- **«Digital Omnibus on AI»: en vigor en julio de 2026, y APLAZA los requisitos de alto riesgo** —
+  sistemas autónomos a **diciembre de 2027**, IA dentro de productos regulados como los **dispositivos
+  médicos** a **agosto de 2028**.
+- **Cancer Image Europe:** acceso previsto a **60 millones de imágenes de cáncer para finales de
+  2026** como recurso transfronterizo. ⚠️ **Fuente secundaria (boletín), sin confirmar contra material
+  de la Comisión.**
+- La **European Cancer Organisation** pide por escrito **acceso estandarizado a datos entre registros
+  de cáncer**; y una declaración de posición sobre IA en cáncer de pulmón sitúa la IA aún en fase
+  temprana **porque el dato está protegido y repartido entre clínicas y países**.
+
+**Línea de venta de la región, en una frase:** el aplazamiento del Omnibus **da una ventana de
+ingeniería, no una excusa**. ⇒ **Se vende conformidad mCODE sin redistribuir la norma (`P83`): perfiles
+propios del cliente generados desde la especificación, `mcode-coverage-checker` (Apache-2.0) como
+puerta en CI, y diseño para uso secundario desde el primer día.** ⚠️ **Y el aviso de licencia que en
+esta región es decisivo: la IG de mCODE NO TIENE LICENCIA (Trend 64), así que el artefacto conforme
+tiene que ser del cliente, no una copia de la norma. En Alemania esta KB puede anclar en `gematik`
+porque su spec es Apache-2.0; aquí NO existe ese ancla.**
+
+⚠️ **HUECOS DE ESTA REGIÓN QUE DECLARO SIN RESOLVER: África no medida (TERCER pase consecutivo de la
+flota); Alemania, Francia e Italia no medidas por separado en este plano; y queda sin buscar si algún
+registro nacional europeo (los nórdicos son los candidatos obvios por su tradición de registro
+poblacional) publica su conector como open source.**
+
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -1951,6 +2040,52 @@ también el inglés con el término regulatorio local.
 regulatorio en abierto** — y en dos jurisdicciones. **Se vende la adaptación de una arquitectura
 ya probada contra una norma nacional**, con el aviso de que el activo japonés es cautivo de
 plataforma y el chino está en chino, sin estrellas y con un solo autor.
+#### Registro de tumores, 肿瘤登记 y がん登録 (c25, 2026-12-06) — ★★★ LA REGIÓN TIENE EL MAYOR SISTEMA DE REGISTRO DEL MUNDO Y EL ÚNICO ARTEFACTO PERMISIVO DEL PLANO, Y EL IDIOMA QUE NO DEVUELVE NADA ES EL JAPONÉS
+
+**La medida que ordena la región:** China opera, según fuente secundaria, **2.806 registros
+poblacionales de cáncer que cubren más del 98% de la población** a 2025. **Es, con diferencia, el
+mayor despliegue de registro del plano en el mundo.**
+
+**Y el único artefacto permisivo del plano también es chino y es de UN AUTOR:**
+[`nexorin9/tumor-registry-sync`](https://github.com/nexorin9/tumor-registry-sync) (**MIT canónico
+palabra por palabra**, 1.094 B → 1.020 B / 162 palabras / `fe2a9817987f`, 2026-11-17): diff campo a
+campo contra el FHIR autoritativo del hospital por índice maestro de registro y **escritura
+idempotente sólo del delta tras confirmación humana**, con interfaz de **macro de Excel/WPS**.
+★★★ **ES EL MISMO AUTOR QUE c24 DEJÓ COMO ACCIÓN ABIERTA Nº1 EN EL PLANO DE LA IAAS (Trend 68).**
+Junto a él, la plataforma provincial completa
+[`yeeeeeehhh/jiangxi-tumor-platform-new`](https://github.com/yeeeeeehhh/jiangxi-tumor-platform-new)
+(江西肿瘤登记平台: vigilancia, alerta, QC, informe anual, compartición) — **sin licencia**, pusheada
+**2026-11-30**.
+
+⛔ **JAPÓN: EL HUECO MÁS LLAMATIVO DE LA REGIÓN, Y ESTÁ MEDIDO EN SU PROPIO IDIOMA.** Japón tiene
+registro nacional **obligatorio** desde la **Ley de Promoción del Registro de Cáncer
+(がん登録推進法)**, y su base de datos de registro figura entre las **nueve bases públicas** del país
+(junto a NDB y KDB); una revisión de **diciembre de 2025** de la ley marco de prestación sanitaria
+refuerza la infraestructura de datos médicos. **Y `がん登録` devuelve 38 repositorios de los que
+NINGUNO es del plano**: todos son 登録 en su sentido genérico de «alta/registro» (reseñas de
+mandarinas, sitios de chat, un bot de Discord). ⇒ ***!!! **c24 concluyó «el código permisivo lo
+escriben Japón y China»; EN ESTE PLANO SÓLO LO ESCRIBE CHINA. La conclusión de c24 era del PLANO, no
+de la REGIÓN** !!!***
+
+⚠️⚠️ **LA RESTRICCIÓN QUE DECIDE LA ARQUITECTURA EN APAC NO ES DE LICENCIA, ES DE REGULADOR: la
+**PMDA** japonesa **prefiere algoritmos BLOQUEADOS frente a los de aprendizaje continuo**, y pide
+datos clínicos locales con **vigilancia post-comercialización de todos los casos** cuando el dato
+local es escaso. ⇒ Un agente que reaprende en producción NO se vende en Japón; uno con modelo
+congelado y versionado, sí.** China añade **localización de datos**, responsabilidad algorítmica y
+**registro de sistemas de alto riesgo**, y la **NMPA** trata el software diagnóstico con IA como
+**Clase III** con dato clínico en país — **una autorización extranjera no viaja**. India: la **DPDP
+Act** en vigor desde 2025 por fases, y **CDSCO** finalizó su guía de software como dispositivo
+(**CDSCO/MD/GD/MDSW/01/2026**) que formaliza un **protocolo de cambio de algoritmo** para IA/ML.
+
+**Línea de venta de la región, en una frase:** China tiene la escala y el artefacto; Japón tiene la
+obligación y cero código. ⇒ **Se porta el DISEÑO de `tumor-registry-sync` (`P81`), que es
+redistribuible y además satisface la preferencia de la PMDA por lo bloqueado porque quien decide es
+una persona sobre un diff, no un modelo que reaprende.** ⚠️ **HUECOS DECLARADOS: India — `NCRP`
+(National Cancer Registry Programme) buscado y NO localizado como fuente; no cito cifra. Corea
+(KCCR), Taiwán, Hong Kong y ASEAN sin capa open source medida. Y `CaRDO` (Australia) queda fuera por
+NonCommercial.** Una síntesis publicada en ASCO señala que **persisten huecos de interoperabilidad
+entre registros de cáncer de APAC.**
+
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -2621,6 +2756,69 @@ como motor de cálculo. ⇒ **La propuesta LATAM de este plano es una TRADUCCIÓ
 armazón de juicio trazable por cláusula ya está escrito en abierto; lo que no existe es su mapeo a
 los criterios de la NT 03/2026 y al formulario de ANVISA.** Eso es trabajo de ingeniería acotado y
 fechado, y es exactamente lo que un estudio puede vender sin prometer reutilización.
+#### Registro de tumores, Ley 21.258 y RHC/INCA (c25, 2026-12-06) — ★★★ POR PRIMERA VEZ EN ESTA KB EL HUECO NO LO INFERIMOS NOSOTROS: LO CERTIFICA LA CONTRALORÍA DEL PROPIO ESTADO
+
+**Chile tiene la cadena normativa completa y el fallo documentado por el Estado.** La **Ley 21.258**
+(publicada el **2 de septiembre de 2020**, Ley Nacional del Cáncer, en homenaje al doctor Claudio
+Mora) **convierte el cáncer en enfermedad de notificación obligatoria** y encarga a la
+**Subsecretaría de Redes Asistenciales** desarrollar el **Registro Nacional de Cáncer**, que debe
+sostener el diseño del Plan Nacional. El **Decreto 42 de 2021** es su reglamento, y el registro de
+pacientes **opera una vez que el Ministerio de Salud publique la norma técnica que lo regula** — una
+condición de activación, no una fecha. **Y la Contraloría constató que la plataforma del registro está
+FUERA DE USO por defectos de construcción, con base de datos incompleta y desactualizada.**
+
+⇒ ***!!! **TODO HALLAZGO LATAM ANTERIOR DE ESTA KB TENÍA LA FORMA «la obligación existe, la oferta no,
+LO DEDUCIMOS NOSOTROS». AQUÍ EL ÓRGANO DE CONTROL DEL ESTADO LO DICE POR ESCRITO, Y EN UNA VENTA
+PÚBLICA ESO VALE MÁS QUE CUALQUIER MEDICIÓN NUESTRA** !!!*** ⚠️⚠️ **ESTADO A 2026 NO CONFIRMADO: las
+fuentes son de 2020–2023 y no establecí si la norma técnica se publicó, si la plataforma se repuso ni
+si corre hoy. NO SE VENDE CONTRA ESTO SIN VERIFICARLO — es la acción nº1 que dejo abierta.**
+
+**La oferta abierta de la región, medida:**
+
+- [`VigilanciaOIIS/regina`](https://github.com/VigilanciaOIIS/regina) — **MIT canónico** (1.126 B →
+  1.020 B / `fe2a9817987f`), «Metodología para registro de cáncer». **La única pieza LATAM del plano
+  con licencia permisiva limpia, y es METODOLOGÍA, no sistema.**
+- [`syslab-cl/CIE-O-3.1`](https://github.com/syslab-cl/CIE-O-3.1) (Chile) — catálogos oficiales de
+  **topografía y morfología de la CIE-O 3.1**. ⛔⛔ **Su `LICENSE` son 132 BYTES TRUNCADOS en unos
+  puntos suspensivos literales: 14 palabras donde MIT tiene 162 (Trend 62).** El README afirma MIT en
+  prosa y declara publicar sólo «datos derivados». ⚠️ **Y la CIE-O es obra de la OMS/IARC, así que el
+  derecho del CONTENIDO es una pregunta aparte y mayor. NO REDISTRIBUIR hasta resolver ambas.**
+- **Brasil, el mayor volumen de la región, con el dato del RHC del INCA ya trabajado por la comunidad
+  y SIN LICENCIA en los dos casos:**
+  [`natpaiva/qualidadedados_rhc`](https://github.com/natpaiva/qualidadedados_rhc) (completitud e
+  inconsistencias de los **Registros Hospitalares de Câncer**) y
+  [`dnksaraiva/painel-cancer-ovario`](https://github.com/dnksaraiva/painel-cancer-ovario) (RHC
+  2008–2022, pusheado **2026-11-30**). ⇒ **El análisis de CALIDAD del dato del RHC ya existe: el hueco
+  es el CANAL, no el panel.**
+- [`Analytics-Unisanitas/breast-cancer-pathology-information-extraction`](https://github.com/Analytics-Unisanitas/breast-cancer-pathology-information-extraction)
+  (Colombia, **sin licencia**, 2026-08-25) — extracción estructurada de patología de mama en texto
+  libre. **Es la tarea de `P79` resuelta académicamente y no redistribuible.**
+- [`estebannl/cancer-chile`](https://github.com/estebannl/cancer-chile) (**sin licencia**) sobre los
+  **Registros Poblacionales de Cáncer de Chile 1998-2019**, y
+  [`GuiAlDuS/CancerCR`](https://github.com/GuiAlDuS/CancerCR) (**GPL-3.0**, parado desde 2018) sobre el
+  **Registro Nacional de Tumores de Costa Rica**.
+
+**La red que hace la región invertible:** el nodo latinoamericano de la **GICR** de la **IARC** apoya
+registros en **19 países de habla hispana y portuguesa**, con el **INCA** de Brasil entre los
+institutos nacionales. ⇒ **Un entregable sobre `CanReg5` no es una apuesta local: es la red que la
+región ya usa (`P84`).**
+
+**Investigación regional reciente, con su tamaño declarado para que nadie la infle:** investigadores
+de la **Universidad de Chile** y la **Universidad de Concepción** publicaron (abril de 2026) la
+primera base latinoamericana de imagen para seguimiento tumoral con IA — **1.246 lesiones segmentadas
+de 58 tomografías de 22 pacientes**, y **la propia nota dice que no entrega aún una herramienta
+clínica lista para usar**. ⚠️ **22 pacientes: es una semilla, no un activo de producto. NO SE CITA
+COMO CAPACIDAD REGIONAL.** Carga de enfermedad para dimensionar: Brasil **60.118** casos nuevos y
+**28.884** muertes de cáncer colorrectal; Argentina **15.863** casos nuevos; Chile **6.778**.
+
+**Línea de venta de la región, en una frase:** Chile tiene la ley, el reglamento y **un fallo
+certificado por su propio auditor**; Brasil tiene el volumen y la comunidad de calidad de dato ya
+activa. ⇒ **Se entra por el canal de notificación obligatoria (`P82`), nunca por el panel.**
+⚠️ **HUECOS DECLARADOS: Argentina sin marco de registro localizado en este plano (y `AtemisIA`, la
+herramienta de mamografía citada como integrada a programas públicos de tamizaje, viene de un blog
+comercial y NO la verifiqué contra la fuente de OPS); México, Perú y Colombia sin medir en este
+plano; y la vigencia 2026 del registro chileno sin resolver.**
+
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -4700,3 +4898,156 @@ conductual (c14); población y resistencias (c13); diagnóstico (c12); medicamen
 10. **Sigue pendiente, SEXTO pase consecutivo: el informe 2026 de Linux Foundation / FINOS sobre IA
     y código abierto en servicios financieros** (localizado el 2026-08-31, nunca leído). **Es el
     documento más directamente sobre el objeto de esta flota y nadie lo ha abierto.**
+
+## Pase 2026-12-06 (c25) — el plano del registro de tumores: las cuatro precondiciones se cumplen, el substrato es permisivo y oficial, y la capa agéntica sigue vacía — la quinta precondición de c24 queda CONFIRMADA
+
+**El plano lo nominó c24 con ★ como «el único que combina obligación estatal, criterio codificado y
+cero oferta», y llevaba CUATRO pases nominado sin abrir. Se abre aquí y resulta ser el mejor control
+que esta KB podía correr sobre su propia ley, porque cumple las cuatro precondiciones clásicas MEJOR
+que ningún plano anterior y aun así la oferta permisiva de la tarea que paga es CERO.**
+
+### El hallazgo central: la causa del hueco no es ninguna de las cuatro precondiciones
+
+| Precondición | Estado en este plano | Medida |
+|---|---|---|
+| (a) Obligación | ✅ **La más completa medida** | Notificación obligatoria + estándares de consenso **NAACCR / CDC NPCR** edición **2026** |
+| (b) Artefacto publicado | ✅ **Formato abierto con librería oficial** | **NAACCR XML** + `imsweb/naaccr-xml` (BSD-3-Clause) |
+| (c) Criterio codificado | ✅ **Reglas, no juicio** | Estadificación **TNM / EOD / CS** en `staging-client-java` |
+| (d) Capacidad de ingeniería | ✅ **Existe y es grande** | 291 repos bajo `SEER`, 234 bajo `cancer registry`, 26 bajo `NAACCR` |
+| **(e) Canal de proveedores NO organizado** | ⛔ **FALLA** | **SEIS** casas con auto-abstracción NAACCR comercial |
+
+⇒ ***!!! **LAS CUATRO PRIMERAS PREDICEN QUE ALGUIEN ESCRIBIRÁ EL CÓDIGO. NO PREDICEN QUE SEA ABIERTO.
+LO QUE DECIDE SI ES ABIERTO ES LA (e): SI EL REGULADOR YA CONVOCÓ UN MERCADO DE PROVEEDORES PARA ESA
+TAREA EXACTA, LA CAPACIDAD DE INGENIERÍA SE VENDE Y NO SE PUBLICA. c24 formuló la (e) sobre el NHSN y
+la declaró falsable; ESTE PLANO ES LA SEGUNDA INSTANCIA, EN OTRO PLANO Y CON CANAL MÁS DENSO. DEJA DE
+SER ANÉCDOTA** !!!*** 🧪 **FALSADOR VIVO Y CON FECHA DE CADUCIDAD CORTA: un proveedor declara cobertura
+sólo hasta **NAACCR v25** mientras los estándares de **2026** ya rigen. Ese desajuste de versión es
+exactamente el hueco por donde un actor abierto entraría. Si aparece un abstractor NAACCR permisivo
+hecho por alguien ajeno al canal, la regla cae.**
+
+### Estructura de la oferta de este plano, medida
+
+**26 filas reales verificadas**, **33/33 slugs vivos por `git ls-remote`** con **3 controles negativos
+correctamente muertos**, licencias **por bytes y por secuencia de palabras**:
+
+- **9 permisivas limpias**: 4 Apache-2.0 (tres a **11.357 B / `c71d239df917`** canónico exacto, una a
+  11.325 B con otorgamiento intacto), 4 MIT canónicas (**1.020 B / 162 palabras / `fe2a9817987f`**), 1
+  MIT por `stub` de CRAN (63 B).
+- **4 BSD-3-Clause que la API no reconoce** (las de IMS, el contratista de NCI/SEER).
+- **1 GPL-3.0** — y es el sistema **más adoptado** del plano (`CanReg5`, de la IARC/OMS).
+- **1 CC BY-NC-SA** descartable para cliente (`CaRDO`).
+- **3 con licencia defectuosa, en TRES formas distintas** (ver Trends 61–63).
+- **7 SIN LICENCIA**, entre ellas **la NORMA del plano** (`HL7/fhir-mCODE-ig`) y **el ÚNICO arnés
+  agéntico del mundo** (`hls-frontier-ai/cancer-registry-agent-harness`).
+
+### Posicionamiento Globant para este plano
+
+**Lo vendible, en orden de madurez:** **(1)** abstracción **asistida** con el registrador como
+firmante (`P79`) en Norteamérica, sobre substrato BSD-3-Clause + Apache-2.0 y **desarrollada sin PHI**;
+**(2)** reconciliación registro↔EHR por diff confirmado (`P81`), que satisface a la vez la postura de
+NAACCR y la preferencia de la PMDA por algoritmos bloqueados; **(3)** conformidad mCODE sin
+redistribuir la norma (`P83`) en EMEA; **(4)** reposición del canal chileno (`P82`) **previa
+verificación de vigencia**; **(5)** analítica sobre `CanReg5` como oráculo (`P84`) en LATAM y APAC.
+
+**Lo que NO se vende, y conviene tenerlo escrito:** abstracción **autónoma** (descartada por NAACCR,
+y quien la ofrezca pierde la compra en comité); nada que **forkee** `CanReg5`; nada que
+**redistribuya** la IG de mCODE, los catálogos CIE-O o el `LICENSE` recortado de
+`databricks-cancer-registrar-app`.
+
+### 📋 Gap register — censos YA HECHOS para el próximo pase de healthcare (NO los repitáis)
+
+**LEED PRIMERO el defecto de autoenvenenamiento y EXCLUID TODAS las secciones de registro, no sólo la
+última. MUESTREAD, no contéis. Y censad con el NOMBRE DEL INSTRUMENTO, nunca con el acrónimo del
+programa: en este pase `SEER` dio 291 filas con las tres primeras de OTRO DOMINIO Y CON MÁS ESTRELLAS
+que las reales (Trend 66), mientras `NAACCR` dio 26 casi todas buenas.**
+
+**VÍRGENES CONFIRMADOS (0 real descontando filas de registro, censados por mí este pase):**
+- **★★ NOMINADO: la capa de ENVÍO del registro, no el plano — un abstractor o emisor NAACCR permisivo
+  hecho por alguien que NO sea proveedor de registros.** Es **el falsador con fecha** de la quinta
+  precondición (Trend 60), y la ventana concreta es el desajuste **v25 → estándares 2026**.
+- **★★ NOMINADO: registro de tumores de EMEA — los países nórdicos.** Tienen la tradición de registro
+  poblacional más antigua del mundo y **`ENCR` dio 0 repos**; **no busqué por país** (Dinamarca,
+  Suecia, Noruega, Finlandia, Islandia) **ni en sus idiomas**. Es el hueco más barato que dejo.
+- **★ NOMINADO: `rare disease` (enfermedad rara), `nutrición`, `rehabilitat`** — heredados vírgenes de
+  c24 y **no censados por mí**: comprobadlos antes de usarlos.
+- **★ `ophthalmolog` (oftalmología)** — heredado de c24, que lo subió de prioridad porque la **NT
+  05/2026 de ANVISA** la convierte en IRAS notificable en Brasil. **No censado por mí.**
+- **`dental` / odontología** — heredado; c24 avisó de la colisión española (`occidental` /
+  `incidental` / `accidental`). **No censado por mí.**
+
+**YA CUBIERTOS — NO SON PLANOS NUEVOS:** **registro de tumores / cancer registry, NAACCR y su XML,
+NAACCR Vol V y SDC, estadificación TNM/EOD/CS, SEER, NCDB, ICD-O / CIE-O, mCODE, DeepPhe y DeepPhe-CR,
+CanReg5 y la GICR/IARC, RHC y RCBP (Brasil), Ley 21.258 y Decreto 42 (Chile), がん登録推進法 (Japón),
+肿瘤登记 y los PBCR chinos, la declaración de IA de NAACCR, MOSSAIC (ESTE PASE)**; IAAS/HAI/IRAS/院感 y
+NHSN (c24); sepsis y SEP-1 (c23); final de vida y larga duración (c22); cribado neonatal (c21); sangre
+y transfusión (c20); órgano y trasplante (c19); prehospitalario (c18); registro civil (c17); cadena de
+suministro (c16); plantilla (c15); salud conductual (c14); población y resistencias (c13);
+diagnóstico (c12); medicamento y *stewardship* (c11); dispositivo (c10).
+
+**Acciones concretas que quedan abiertas, la primera es la de mayor valor:**
+1. **★★★ VERIFICAR LA VIGENCIA 2026 DEL REGISTRO CHILENO.** Es la acción más valiosa y más barata del
+   pase: si la norma técnica de la **Ley 21.258** sigue sin publicarse y la plataforma sigue fuera de
+   uso, LATAM pasa de hueco a **encargo con fallo certificado por la Contraloría** (Trend 65). Mis
+   fuentes son de **2020–2023**. **Fuente a abrir: `bcn.cl` y el sitio de la Contraloría.**
+2. **★★★ ESCRIBIR A `nexorin9`, Y AHORA POR DOS PLANOS A LA VEZ.** Era la acción nº1 de c24 por sus
+   cuatro repos de IAAS sin licencia; ahora tiene además `tumor-registry-sync` **en MIT**. **Un solo
+   autor suministra el artefacto permisivo en dos planos consecutivos de esta KB (Trend 68): se le
+   pide colaboración, no licencia.**
+3. **★★★ PEDIR LICENCIA A `hls-frontier-ai/cancer-registry-agent-harness`.** Es **el único arnés
+   agéntico de registro de cáncer del mundo**, hace exactamente lo que NAACCR exige (borradores
+   citados para revisión humana) y **sin licencia no se puede ni citar como base.**
+4. **★★ PEDIR EL TEXTO CANÓNICO a `Shashank-Sund/databricks-cancer-registrar-app`** (su «Apache
+   License» tiene la 4(d) recortada y el apéndice suprimido, Trend 63) **y ACLARACIÓN DE LICENCIA a
+   `syslab-cl/CIE-O-3.1`** (132 B truncados, Trend 62). ⚠️ **En el segundo caso hay además una capa
+   de derechos de CONTENIDO: la CIE-O es obra de la OMS/IARC. Son dos preguntas, no una.**
+5. **★★ PREGUNTAR A HL7 POR SUS `LICENSE`, TERCER PLANO CONSECUTIVO.** `fhir-mCODE-ig` no tiene
+   licencia (Trend 64), y sigue pendiente de c24 lo mismo para `fhir-pacio-*` y `paciowg/PQRS`.
+   **Misma organización, misma pregunta, tres planos.**
+6. **★ Confirmar el número de versión de los estándares de consenso NAACCR de 2026** («v26» no
+   verificado directamente) y **qué versión exige el registro de un cliente concreto**, porque es la
+   variable de la ventana del falsador.
+7. **★ Medir los registros nórdicos** (ver nominación ★★ arriba) y **si algún registro nacional
+   europeo publica su conector** como open source.
+8. **★ India: `NCRP` buscado y NO localizado.** No citéis cifra de India en este plano hasta abrirlo.
+9. **Consultas NO corridas en este plano:** alemán, francés, italiano, portugués de Brasil clínico,
+   coreano y los idiomas nórdicos. **El japonés SÍ se corrió** y dio **0 real** — y el chino dio **3
+   de 4 reales**, que es la asimetría del Trend 67.
+10. **Sigue pendiente de c24:** leer la licencia de los PESOS en Hugging Face antes que el código
+    (regla de c23, **aún sin ejecutar**); verificar en `gov.br/anvisa` las NT 01–05/2026; resolver si
+    la importación **CDA 14.2.0 del NHSN** entró en producción en junio de 2026; y **habilitar
+    `hl7.org` en los ajustes de red de la sesión** — **este pase vuelve a chocar con ello, porque la
+    IG de mCODE es el documento central del Trend 64 y no pude leer su publicación oficial.**
+11. **Sigue pendiente, SÉPTIMO pase consecutivo: el informe 2026 de Linux Foundation / FINOS sobre IA
+    y código abierto en servicios financieros** (localizado el 2026-08-31, nunca leído).
+
+### ⚠️ Items que declaro abiertos sobre MI PROPIO trabajo en este pase
+
+- **NINGÚN TEXTO NORMATIVO PRIMARIO FUE LEÍDO.** Los estándares de consenso NAACCR/NPCR, la
+  declaración de IA de NAACCR, la Ley 21.258 y el Decreto 42, el EHDS, el Digital Omnibus y la
+  がん登録推進法 son **TODOS canal secundario**. Es el mismo item de configuración que la flota arrastra
+  desde c?: **una ejecución con otra política de red cierra la mitad de los conflictos de este pase
+  sin más investigación.**
+- **NO EJECUTÉ NADA.** La prueba de aceptación de `P79` (generar N ficheros con `imsweb/data-generator`,
+  degradarlos, reconstruir el XML y exigir que valide con `CDCgov/cancer-report-validator`) **está SIN
+  EJECUTAR.** ⚠️ **Y este plano, como el de `financial` 25, trae su propio banco de pruebas: el
+  generador sintético y el validador son AMBOS permisivos y oficiales, así que «no hay con qué probar»
+  NO APLICA. Es el QUINTO pase consecutivo de la flota dejando la receta sin probar, y el primero en
+  que las dos piezas necesarias están en el mismo pase.**
+- **NO CLONÉ NINGÚN REPO OBJETIVO**, y por tanto la afirmación de `Lazy-Jack`-tipo «es un superconjunto»
+  no se da aquí: las descripciones funcionales de las 26 filas vienen de **README y metadatos**, no de
+  ejecución. **Lo verificado por bytes son las LICENCIAS.**
+- **DESCUADRES PREEXISTENTES NO MEDIDOS:** mi detector dio 0 defectos **SOBRE MIS BLOQUES**; **no
+  escaneé los 8 ficheros completos** buscando defectos ajenos.
+- ⚠️ **DEFECTO PREEXISTENTE QUE SÍ MEDÍ Y DEJO INTACTO Y DECLARADO: `compose/patterns.md` tiene
+  SIETE DEFINICIONES DUPLICADAS DE PATRÓN — `P25`, `P26`, `P27`, `P28`, `P37`, `P38` y `P39`, cada
+  una definida DOS veces — porque pases tempranos reiniciaron la numeración dentro de su propio
+  bloque. ⚠️ **Y UNA TRAMPA DE MEDICIÓN QUE CAÍ Y CORREGÍ, PROPAGADLA: mi primer censo dio además
+  `P8` ×3, `P11` ×3 y `P57` ×2, y eran FALSOS POSITIVOS — el regex capturaba identificadores `P<n>`
+  que aparecían MÁS ADELANTE EN LA MISMA LÍNEA de encabezado (referencias cruzadas dentro del
+  titular), no al principio. ANCLAD EL IDENTIFICADOR AL COMIENZO DEL ENCABEZADO (`^#{2,4} P(\d+)`) Y
+  TOMAD SÓLO EL PRIMER GRUPO.** **NO LO REESTRUCTURÉ: reescribir contenido ajeno cuesta deleciones y no es mi bloque.** Mis
+  recetas van de **P79 a P84** y la serie 1..84 queda sin huecos por arriba. **Si alguien lo arregla,
+  que sea un pase dedicado y declarado.**
+- ⚠️ **Y el hueco de contadores heredado: `intel/trends.md` numera sus tendencias como `Trend <n>`
+  sólo desde `Trend 34`; lo anterior son numeraciones LOCALES de pase (`## 1.`…`### 7.`). **COMPROBAD
+  EN QUÉ FORMA ESTÁN ANTES DE «ARREGLAR» NADA.** Mis entradas son **Trend 60 a Trend 69**.

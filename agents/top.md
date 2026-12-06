@@ -1614,3 +1614,90 @@ c23 añadió `DESCRIPTION` a la sonda para los paquetes de R, y acertó. **Pero 
 con `Title: What the Package Does (One Line, Title Case)`. ⇒ **La regla de c23 es correcta pero
 INSUFICIENTE: hay que comprobar si el valor de `License:` es una CONCESIÓN o la propia instrucción
 de la plantilla. `epivakt` no tiene licencia; tiene un `DESCRIPTION` recién generado.**
+
+## Pase 2026-12-06 (c25) — el plano del registro de tumores: la obligación está COMPLETA en las cuatro regiones, el formato está PUBLICADO, y la capa permisiva de abstracción es CERO porque el canal de proveedores ya la ocupa
+
+**El plano lo nominó c24 con ★ en su registro de huecos, y era el ÚNICO candidato que combinaba
+obligación estatal, criterio codificado y cero oferta. Llevaba CUATRO pases nominado sin que nadie
+lo abriera.** Se abre aquí, y **confirma la QUINTA precondición que c24 formuló sobre la IAAS, en un
+plano independiente**.
+
+**Censo propio antes de buscar, con la máscara de secciones de registro de c24** (`gap register` /
+`registro de hueco` / `censo` / `vírgenes` / `YA CUBIERTOS` / `NOMINADO` / `Capa de corrección`, cada
+sección excluida desde su encabezado hasta el siguiente de profundidad igual o menor): **23 de 25
+términos a CERO** — `tumor registry` 0, `cancer registry` 0, `registro de tumores` 0, `registro de
+cáncer` 0, `NAACCR` 0, `SEER` 0, `NCDB` 0, `ICD-O` 0, `ENCR` 0, `IARC` 0, `CanReg` 0, `RCBP` 0,
+`AJCC` 0, `TNM` 0, `staging` 0, `histolog` 0, `morpholog` 0, `neoplas` 0, `abstracting` 0,
+`Commission on Cancer` 0, `cancer surveillance` 0, `tumour registry` 0, `RHC` 0. **Virgen
+confirmado.**
+
+**ATRIBUCIÓN DE LOS DOS NO CEROS, y el segundo es una colisión de nombre propio que había que
+mirar:** `oncolog` dio **2** y las dos son la oncología de precisión como SEGMENTO DE CLIENTE
+(`compose/patterns.md:616` y `:1025`), no el registro. `registrar` dio **13** y son **el verbo
+castellano «registrar»** más —y esto es lo que obligaba a abrir la fila—
+[`bochen2029-pixel/REGISTRAR`](https://github.com/bochen2029-pixel/REGISTRAR) en `intel/market.md:460`,
+que **NO es un registro de tumores: es el gestor de expediente de DONANTE del plano del órgano (c19),
+citado por 42 CFR 486.330.** Colisión de nombre, plano distinto. Y el control más fino:
+`cancer`/`cáncer` dio **6** y ninguna es un registro — MatchMiner-AI (emparejamiento a ensayos, c9),
+`sigven/pcgr` (interpretación de variantes), dosificación, y
+[`IKNL/PZP-FHIR-R4`](https://github.com/IKNL/PZP-FHIR-R4) del plano del final de la vida (c22).
+⚠️ **IKNL ES la organización que opera el Registro de Cáncer de Países Bajos: esta KB ya había
+tocado a la ENTIDAD por otro plano y nunca su registro.** ⇒ **Adyacencia máxima sin solapamiento.
+Sexto pase consecutivo en que la atribución cambia la decisión.**
+
+### Agentes y sistemas verificados de este plano
+
+Existencia por `git ls-remote --exit-code -h`: **33/33 vivos, y 3 controles negativos inventados —
+`naaccr/naaccr-reference-abstractor`, `iarc/canreg6-core`, `encr/encr-registry-toolkit` —
+correctamente MUERTOS.** Licencia **por bytes** (`curl -s -o f; wc -c < f; sha256sum f`, nunca por
+variable de shell) y **por SECUENCIA DE PALABRAS tras colapsar espacios**, no por longitud.
+Ausencias probadas con **11 variantes de nombre sobre `HEAD`** más `README.md` como control positivo.
+⚠️ **Este pase halló TRES formas distintas de defecto de licencia y las dos comprobaciones de
+contenido heredadas dispararon, cada una sobre una forma diferente: ver las notas de instrumento.**
+
+| Agente / sistema | Licencia (por bytes) | Qué hace | ★ | Push | Región |
+|---|---|---|---|---|---|
+| [`DeepPhe/DeepPhe-Release`](https://github.com/DeepPhe/DeepPhe-Release) | **Apache-2.0** (11.357 B / `c71d239df917`, **canónico EXACTO**) | ★★★ **El activo central del plano y el único con pedigrí de registro.** Extracción de fenotipo profundo de cáncer desde texto de patología e informes clínicos: resumen por paciente, por cáncer y por tumor, con ontología propia. La variante **DeepPhe-CR** está construida explícitamente **para la abstracción de casos por registradores de cáncer** | **31** | 2026-07-22 | North America |
+| [`imsweb/naaccr-xml`](https://github.com/imsweb/naaccr-xml) | ⚠️ **BSD-3-Clause leído por bytes** (1.699 B / `ac454d7a0261`) — **la API dice `NOASSERTION` y se equivoca: ver nota de instrumento** | ★★★ **El lector/escritor del formato obligatorio.** Librería Java del formato **NAACCR XML**, el artefacto que todo registro central de EEUU y Canadá debe producir. Publicada por **IMS**, el contratista de NCI/SEER. ⚠️ Lleva un párrafo extra sobre el **JRE empaquetado** (OpenJDK), que es lo que rompe el reconocimiento de plantilla | **21** | 2026-10-07 | North America |
+| [`imsweb/staging-client-java`](https://github.com/imsweb/staging-client-java) | ⚠️ **BSD-3-Clause por bytes** (1.577 B / `71bb86b05984`) — **API dice `NOASSERTION`** | ★★★ **La estadificación, que es la parte del trabajo con criterio codificado.** Cliente de estadificación de cáncer (TNM, EOD, CS) en Java. **Pusheado hace 4 días.** La cláusula de no-endoso nombra **«the National Cancer Institute, the SEER program, Information Management Services»** | **19** | **2026-12-02** | North America |
+| [`imsweb/data-generator`](https://github.com/imsweb/data-generator) | ⚠️ **BSD-3-Clause por bytes** (1.577 B / `71bb86b05984`, **idéntico al anterior**) | ★★ **Cómo se desarrolla este plano sin PHI, y eso decide la arquitectura del encargo.** Genera ficheros **NAACCR sintéticos (fabricados)**. ⇒ Un estudio puede construir y probar el canal completo **sin tocar un dato de paciente ni firmar un BAA** | **7** | 2026-10-09 | North America |
+| [`imsweb/staging-client-csharp`](https://github.com/imsweb/staging-client-csharp) | **BSD-3-Clause** (1.537 B / `4306d482143f`) — **y aquí la API SÍ lo reconoce** | La misma estadificación para Windows/.NET. **Es el control interno del hallazgo de licencia: mismo editor, mismo otorgamiento, veredicto de API distinto** | 4 | 2026-09-30 | North America |
+| [`CDCgov/cancer-report-validator`](https://github.com/CDCgov/cancer-report-validator) | **Apache-2.0** (11.325 B / `cb5e8e7e5f4a`, **−32 B por formato, otorgamiento intacto, `APPENDIX`=1**) | ★★★ **El validador del ENVÍO, publicado por el propio regulador.** Cancer Report Validator (CRV): valida el contenido de informes electrónicos de cáncer. ⇒ **La compuerta de salida del canal existe, es permisiva y es del CDC** | 4 | 2026-11-03 | North America |
+| [`nexorin9/tumor-registry-sync`](https://github.com/nexorin9/tumor-registry-sync) | **MIT** (1.094 B → **1.020 B / 162 palabras / `fe2a9817987f`**, canónico palabra por palabra) | ★★★ **EL MISMO AUTOR QUE c24 PUSO COMO ACCIÓN Nº1, UN PLANO DESPUÉS, Y OTRA VEZ EN MIT.** Sincronización incremental de registro de tumores: macro de **Excel/WPS** más motor local Node/TS; busca por lotes el registro FHIR autoritativo del hospital por índice maestro de registro, **marca la diferencia campo a campo con valor sugerido**, y **sólo escribe los campos cambiados, de forma idempotente, tras confirmación humana** | **0** | 2026-11-17 | APAC |
+| [`ExaNLP/sket`](https://github.com/ExaNLP/sket) | **MIT** (1.063 B → **1.020 B / `fe2a9817987f`**) | ★★ **La pieza EMEA del plano.** *Semantic Knowledge Extractor Tool*: extracción de conocimiento semántico de informes de **patología** con enlace a ontologías, del proyecto europeo **ExaMode**. ⚠️ **Parado desde 2023-04-18** | **13** | 2023-04-18 | EMEA |
+| [`tatonetti-lab/tnm-stage-classifier`](https://github.com/tatonetti-lab/tnm-stage-classifier) | **MIT** (1.070 B → **1.020 B / `fe2a9817987f`**) | ★★ Extrae la **estadificación TNM** desde notas de patología en texto libre. Es la tarea de abstracción más citada del plano resuelta como clasificador. ⚠️ **Parado desde 2024-08-02** | **15** | 2024-08-02 | North America |
+| [`uc-cdis/gdc-qag`](https://github.com/uc-cdis/gdc-qag) | **Apache-2.0** (11.357 B / `c71d239df917`, **canónico EXACTO**) | ★★ **Lo más cercano a un agente permisivo sobre dato oncológico nacional.** *Query Augmented Generation* sobre el **Genomic Data Commons** del NCI | 1 | 2026-11-04 | North America |
+| [`mcode/mcode-coverage-checker`](https://github.com/mcode/mcode-coverage-checker) | **Apache-2.0** (11.357 B / `c71d239df917`) | Comprueba la **cobertura mCODE** de un *bundle* FHIR de paciente. ⚠️ **La HERRAMIENTA es Apache; la NORMA que comprueba no tiene licencia — ver `HL7/fhir-mCODE-ig` abajo** | 2 | 2023-08-02 | Global |
+| [`mcode/mcode-omop`](https://github.com/mcode/mcode-omop) | **Apache-2.0** (11.357 B / `c71d239df917`) | Correspondencia de **mCODE a OMOP Oncology CDM**. El puente entre el modelo clínico oncológico y el modelo común de investigación | 2 | 2022-07-22 | Global |
+| [`WerthPADOH/naaccr`](https://github.com/WerthPADOH/naaccr) | **MIT, y el fichero son 63 BYTES** (`a17056999822`: sólo `YEAR` + `COPYRIGHT HOLDER: Pennsylvania Department of Health`) — **`DESCRIPTION` dice `License: MIT + file LICENSE`, convención de CRAN. ES MIT** | ★★ Paquete R que **lee registros de cáncer en formato NAACCR** (v3.2.0). ⇒ **Confirma el «stub de licencia de R» que esta KB catalogó en c20, ahora en un plano nuevo y con un departamento de salud estatal como titular** | **10** | 2026-09-03 | North America |
+| [`IHE-SDC-WG/NAACCRVolV-SDCtoolkit`](https://github.com/IHE-SDC-WG/NAACCRVolV-SDCtoolkit) | **Apache-2.0** (11.357 B / `c71d239df917`, **canónico EXACTO**) | Utillaje Python para convertir, validar y usar **SDC y NAACCR Vol V** — el volumen de **patología estructurada**. ⚠️ **Un solo commit, parado desde 2024-05-13, 0★** | **0** | 2024-05-13 | North America |
+| [`UNMC-CRANE/PCORNET_CDM_TUMOR_Load`](https://github.com/UNMC-CRANE/PCORNET_CDM_TUMOR_Load) | **MIT** | Carga la tabla `TUMOR` del **CDM de PCORnet** desde ficheros **NAACCR XML**. La pieza que lleva el dato del registro a la red de investigación | 1 | 2022-08-30 | North America |
+| [`IARC-CSU/CanReg5`](https://github.com/IARC-CSU/CanReg5) | ⚠️ **GPL-3.0** (35.141 B / `589ed823e9a8`) — **copyleft fuerte** | ★★★ **El sistema de registro poblacional de referencia MUNDIAL, y es de la IARC (OMS).** Multiusuario y multiplataforma: entrada, almacenamiento, **control de calidad** y análisis de datos de cáncer poblacional. **Pusheado 2026-12-01, 38★/19 forks — el más vivo y más adoptado del plano.** ⛔ **No forkear: correr al lado** | **38** | **2026-12-01** | Global |
+| [`hls-frontier-ai/cancer-registry-agent-harness`](https://github.com/hls-frontier-ai/cancer-registry-agent-harness) | ⛔ **SIN LICENCIA** (11 variantes en `HEAD`, `README.md`=200 como control) | ★★★ **EL ÚNICO ARNÉS AGÉNTICO DEL PLANO EN TODO GITHUB, Y NO ES REDISTRIBUIBLE.** Identifica casos **potencialmente notificables** y prepara **borradores de abstracción CITADOS** para revisión del registrador. ⇒ **Es exactamente la arquitectura que pide NAACCR, y la licencia lo deja inutilizable: ni se puede citar como base** | **0** | 2026-09-15 | Global |
+| [`Shashank-Sund/databricks-cancer-registrar-app`](https://github.com/Shashank-Sund/databricks-cancer-registrar-app) | ⛔⚠️ **DICE «Apache License» Y NO ES Apache-2.0 CANÓNICO: 10.012 B / `c9a52096af66`, `APPENDIX`=0 y la CLÁUSULA 4(d) RECORTADA** — ver nota de instrumento | Implementación de referencia de abstracción de **cáncer de mama** contra ítems **NAACCR v25**. ⚠️ **No adoptar la licencia tal cual: las condiciones de redistribución están editadas** | **0** | 2026-11-03 | North America |
+| [`CCQResearch/CaRDO`](https://github.com/CCQResearch/CaRDO) | ⛔ **CC BY-NC-SA 4.0** (1.600 B / `741d0c770617`, licencia en prosa Markdown — de ahí el `NOASSERTION`) | Paquete R para cuadros de mando Shiny de datos **poblacionales** de cáncer, del **Cancer Council Queensland**. ⛔⛔ **NonCommercial + ShareAlike: INUTILIZABLE para trabajo de cliente.** ⚠️ **Y la licencia INVITA a registros de bajos recursos y ofrece personalización «de recuperación de costes» por correo: el NC es un foso comercial deliberado, no un descuido** | 3 | **2026-11-30** | APAC |
+| [`HL7/fhir-mCODE-ig`](https://github.com/HL7/fhir-mCODE-ig) | ⛔ **SIN LICENCIA** (11 variantes en `HEAD`, `README.md`=200; **el README tampoco declara licencia**) | ★★★ **La NORMA del plano — *Minimal Common Oncology Data Elements* — y es la pieza sin licencia.** 27★/15 forks. ⚠️ **Parado desde 2025-08-20, más de un año** | **27** | 2025-08-20 | Global |
+| [`syslab-cl/CIE-O-3.1`](https://github.com/syslab-cl/CIE-O-3.1) | ⛔⛔ **LICENCIA TRUNCADA: 132 BYTES.** Dice `MIT License`, trae la PRIMERA línea del otorgamiento y **acaba en unos puntos suspensivos literales** (`od -c`: `\n . . .`). **14 palabras donde MIT tiene 162** | Catálogos oficiales de **topografía y morfología de la CIE-O 3.1** (ICD-O-3.1). El README **afirma MIT en prosa** y declara que sólo publica **datos derivados** | 2 | 2025-11-22 | LATAM |
+| [`VigilanciaOIIS/regina`](https://github.com/VigilanciaOIIS/regina) | **MIT** (1.126 B → **1.020 B / `fe2a9817987f`**, canónico) | **La única pieza LATAM del plano con licencia permisiva limpia.** «Metodología para registro de cáncer», de una oficina de **inteligencia e información sanitaria**. ⚠️ **Es METODOLOGÍA (HTML), no un sistema** | **0** | 2026-01-26 | LATAM |
+| [`yeeeeeehhh/jiangxi-tumor-platform-new`](https://github.com/yeeeeeehhh/jiangxi-tumor-platform-new) | ⛔ **SIN LICENCIA** | Frontal de la **plataforma de registro de tumores de Jiangxi** (江西肿瘤登记平台): control de calidad, informe anual, alerta, base de conocimiento, compartición de datos. **Pusheado 2026-11-30** | **0** | **2026-11-30** | APAC |
+| [`am-moffitt/path-report-viewer`](https://github.com/am-moffitt/path-report-viewer) | ⛔ **SIN LICENCIA** (11/11 404 en `HEAD`, `README.md`=200) | «Hackathon 2024 Cancer Registry LLM»: visor de informes de patología. **Del Moffitt Cancer Center** | 3 | 2024-12-14 | North America |
+| [`Analytics-Unisanitas/breast-cancer-pathology-information-extraction`](https://github.com/Analytics-Unisanitas/breast-cancer-pathology-information-extraction) | ⛔ **SIN LICENCIA** | Extracción estructurada desde informes de patología de mama **en texto libre**, con recursos de reproducibilidad. **Colombia** | **0** | 2026-08-25 | LATAM |
+
+**Son 26 filas reales y ninguna inventada. Nueve son permisivas verificadas por bytes y por
+secuencia de palabras** (4 Apache-2.0 canónicas exactas, 4 MIT canónicas, 1 MIT por `stub` de CRAN),
+**cuatro más son BSD-3-Clause que la API no reconoce**, **una es GPL-3.0**, **una es CC BY-NC-SA
+(descartable)**, **tres tienen la licencia defectuosa de tres formas distintas** y **siete no tienen
+licencia ninguna, entre ellas la NORMA del plano y el ÚNICO arnés agéntico.**
+
+⇒ 🥇🥇 **EL HALLAZGO DEL PASE, Y CONFIRMA LA QUINTA PRECONDICIÓN DE c24 EN UN PLANO INDEPENDIENTE:
+aquí la obligación es COMPLETA (ley estatal y estándares de consenso NAACCR/NPCR), el artefacto está
+PUBLICADO (NAACCR XML), el criterio está CODIFICADO (estadificación TNM/EOD), hay DINERO, y la capa
+permisiva de abstracción sigue siendo CERO. La causa no es la dificultad: es que el regulador
+organizó un canal de PROVEEDORES para esa tarea exacta.** Localizados **seis** con producto de
+auto-abstracción comercial (Inspirata *E-Path Plus* — «220+ elementos NAACCR»; Oncora — «>95% de
+exactitud en codificación NAACCR»; Onvera — «AI-native cancer registry», **ceñido a los diseños
+NAACCR v22–v25**; Samba Scientific; John Snow Labs; y **Synapsis AI de Dyania Health, con resumen en
+ASCO 2026** comparando su abstracción de cáncer colorrectal contra la del registrador). **El único
+arnés agéntico abierto del mundo en este plano no tiene licencia. c24 midió esta forma en el NHSN y
+predijo que se repetiría; se repite, y con un canal comercial aún más denso. SEGUNDA INSTANCIA: DEJA
+DE SER ANÉCDOTA.**

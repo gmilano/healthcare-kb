@@ -2799,3 +2799,186 @@ Gemini pasan 14/14. Y SÓLO SE PROBARON MODELOS GEMINI: no hay resultado para ni
 proveedor.** ⇒ **Pasar este banco demuestra competencia mínima, NO superioridad. Y el dato es
 sintético, con efecto verdadero conocido: un buen resultado aquí no transfiere a los datos del
 cliente sin re-validación.**
+
+## P79 — Abstracción NAACCR asistida con el registrador como FIRMANTE, sobre cinco piezas permisivas que ya existen (North America, reutilizable en LATAM)
+
+**Por qué esta forma y no otra.** El cuerpo que define el formato (NAACCR) publicó su postura: la IA
+**apoya** al registrador, **no lo sustituye**; el proveedor **no asume** los deberes legales del
+registro; y los registradores deben estar **en la compra**. ⇒ **«Abstracción autónoma» está
+descalificada por el comprador antes de la demo. Lo que se vende es un copiloto con firma humana.**
+
+**Las piezas, todas verificadas por bytes en el pase c25, ninguna copyleft:**
+
+| Capa | Pieza | Licencia | Papel exacto |
+|---|---|---|---|
+| Extracción | [`DeepPhe/DeepPhe-Release`](https://github.com/DeepPhe/DeepPhe-Release) | Apache-2.0 (11.357 B / `c71d239df917`) | Fenotipo de cáncer desde patología y notas; la variante **DeepPhe-CR** está hecha para registradores |
+| Estadificación | [`imsweb/staging-client-java`](https://github.com/imsweb/staging-client-java) | **BSD-3-Clause** (1.577 B) | TNM / EOD / CS como librería: el criterio **codificado**, no inferido por el modelo |
+| Formato | [`imsweb/naaccr-xml`](https://github.com/imsweb/naaccr-xml) | **BSD-3-Clause** (1.699 B) | Escribe el **NAACCR XML** que el registro debe entregar |
+| Prueba sin PHI | [`imsweb/data-generator`](https://github.com/imsweb/data-generator) | **BSD-3-Clause** (1.577 B) | Ficheros NAACCR **sintéticos**: todo el canal se desarrolla sin BAA |
+| Compuerta | [`CDCgov/cancer-report-validator`](https://github.com/CDCgov/cancer-report-validator) | Apache-2.0 (11.325 B) | Valida el informe **antes** de que lo vea una persona |
+| Diseño del diff | [`nexorin9/tumor-registry-sync`](https://github.com/nexorin9/tumor-registry-sync) | **MIT** (1.020 B / 162 palabras) | De aquí se **porta la forma**: diff campo a campo + escritura idempotente del delta tras confirmación |
+
+**El cableado, en orden, y el orden es la propuesta de valor:**
+
+1. **Hallazgo de caso** sobre el flujo de patología. Sale una lista ordenada por **probabilidad de ser
+   notificable**, nunca un sí/no.
+2. **`DeepPhe` extrae** y cada valor propuesto arrastra **la cita al fragmento del informe** que lo
+   sostiene. **Un valor sin cita no se propone: se marca como ausente.**
+3. **`staging-client-java` calcula la estadificación por reglas.** ⛔ **El modelo NO estadifica.** Si
+   la librería y el modelo discrepan, **gana la librería y la discrepancia se muestra.**
+4. **El registrador ve un DIFF**, no un formulario: valor actual, valor propuesto, cita, y confianza.
+   **Confirma campo a campo** (la forma de `nexorin9`).
+5. **`naaccr-xml` escribe** sólo lo confirmado. **`cancer-report-validator` valida.** Si no valida,
+   **no se envía y vuelve al paso 4.**
+6. **Traza**: por cada campo, quién lo confirmó, contra qué cita, con qué versión de modelo y de
+   librería. **Es el entregable que el registro necesita para retener su responsabilidad con pruebas.**
+
+**Prueba de aceptación, ejecutable y sin PHI:** generar **N** ficheros con `data-generator`,
+degradarlos (quitar campos, meter sinónimos de morfología), pasarlos por el canal y exigir: **(i)** el
+XML reconstruido valida con el validador del CDC; **(ii)** ningún campo llega al XML sin confirmación
+registrada; **(iii)** la estadificación coincide al 100% con la de la librería; **(iv)** todo valor
+propuesto sin cita aparece como ausente, no como negativo.
+
+⚠️ **Desajuste de versión que es una oportunidad y hay que comprobar antes de prometer:** un proveedor
+comercial del plano declara cobertura de diseños **NAACCR v22–v25** y los estándares de consenso de
+**2026** ya están vigentes. **Verificar qué versión exige el registro del cliente ANTES de la
+propuesta.**
+
+## P80 — Puerta de licencia v9: las tres formas nuevas de c25, y por qué NO se recorta la lista de sondas (global)
+
+**c25 halló tres defectos distintos en un solo plano y las dos sondas de contenido heredadas
+dispararon, cada una sobre una forma distinta. Esta es la puerta actualizada.**
+
+| Forma | Caso medido | Qué la delata | Qué NO la delata |
+|---|---|---|---|
+| **1. Hueco rellenado → `NOASSERTION`** (permisiva, ADOPTABLE) | `imsweb/naaccr-xml` 1.699 B, `staging-client-java` + `data-generator` 1.577 B | **Leer el fichero**: las 3 cláusulas BSD y el descargo están verbatim | El campo `license` de la API. **Un filtro automático descarta substrato adoptable** |
+| **2. Otorgamiento TRUNCADO** (NO adoptable) | `syslab-cl/CIE-O-3.1` **132 B, 14 palabras** vs 162 | **`without restriction`** ausente; y el **recuento de palabras** | «¿Dice `MIT License`?» ✅ pasa. «¿Empieza `Permission is hereby granted`?» ✅ pasa |
+| **3. Condiciones EDITADAS** (NO adoptable tal cual) | `Shashank-Sund/databricks-cancer-registrar-app` **10.012 B**, 4(d) recortada | **`APPENDIX` = 0** (canónico = 1) | El **rango de tamaño**: 10.012 B es el 88% del canónico y una comprobación «¿10–11 KB?» lo aprueba |
+
+**El procedimiento, en este orden:**
+
+1. `curl -s URL -o f; wc -c < f; sha256sum f` — **nunca** a una variable de shell (la sustitución de
+   comandos se come el newline final y cuesta un byte).
+2. **Dos normalizaciones, no una.** MIT: desde `^Permission` hasta EOF. Apache: fichero completo
+   menos el placeholder. ⚠️ **Aplicar la de MIT a un Apache devuelve la cadena vacía, cuyo sha empieza
+   por `e3b0c44298fc`: ESO ES «el test no aplica», NO un hallazgo.**
+3. **Comparar SECUENCIA DE PALABRAS tras colapsar espacios, no longitud** (`financial` T156). Los
+   cuatro MIT canónicos de c25 dan **1.020 B / 162 palabras / `fe2a9817987f`**; los Apache canónicos
+   **11.357 B / `c71d239df917`**.
+4. **Reportar el RECUENTO DE PALABRAS, nunca un booleano** — es lo único que detecta un truncado que
+   caiga después de la sonda de contenido.
+5. **Sondas de contenido obligatorias:** `without restriction` + `sublicense` + `WARRANTY` (MIT),
+   `APPENDIX` (Apache), `CC0 1.0 Universal` (CC0). **Las dos primeras familias cazaron una forma cada
+   una en c25: no se recorta la lista.**
+6. **Ausencia probada con 11 variantes sobre `HEAD`** incluidas `LICENCE*` británicas, **más
+   `README.md` = 200 como control positivo.** Sin el control, un 404 de red se lee como ausencia.
+
+## P81 — El patrón «propone diff, confirma persona, escribe sólo el delta» como reconciliación de registro genérica (APAC de origen, global de aplicación)
+
+**Portado de [`nexorin9/tumor-registry-sync`](https://github.com/nexorin9/tumor-registry-sync) (MIT
+canónico, 2026-11-17). Se porta el DISEÑO, y además el código es redistribuible.**
+
+**La forma, abstraída del cáncer:** cuando existe un **registro especializado** que debe concordar con
+un **sistema autoritativo** (el EHR), no se sincroniza — **se reconcilia**:
+
+1. **Índice maestro** como clave de emparejamiento, no heurística de nombre.
+2. **Consulta por lotes** al autoritativo (aquí, FHIR) por ese índice.
+3. **Diff campo a campo con valor sugerido**, no un volcado.
+4. **Confirmación humana** por campo.
+5. **Escritura idempotente SÓLO de los campos cambiados.** Reejecutar no debe producir efecto.
+
+**Por qué importa más allá del plano:** es la arquitectura que satisface simultáneamente la postura de
+NAACCR (humano en el bucle) y la preferencia de la **PMDA** japonesa por **algoritmos bloqueados** —
+porque lo que decide no es un modelo que reaprende, es **una persona sobre un diff**. ⇒ **Un mismo
+diseño vendible en los dos regímenes más exigentes del plano.**
+
+⚠️ **Y el detalle de implantación que explica su adopción: la interfaz es una macro de Excel/WPS.** El
+competidor real de este plano, como en c24, **es una hoja de cálculo**; esta pieza no la combate, **la
+habita.** ⇒ **No se propone sustituir la hoja: se propone ponerle un motor debajo.**
+
+## P82 — LATAM: construir contra un hueco que certifica el órgano de control del Estado (Chile primero, con verificación previa obligatoria)
+
+**La cadena normativa, citable:** **Ley 21.258** (2020-09-02) hace del cáncer **enfermedad de
+notificación obligatoria** y manda a la **Subsecretaría de Redes Asistenciales** desarrollar el
+**Registro Nacional de Cáncer**; **Decreto 42 (2021)** lo reglamenta; el registro **opera una vez que
+MINSAL publique la norma técnica** que lo regula. **Y la Contraloría constató la plataforma FUERA DE
+USO por defectos de construcción, con base incompleta y desactualizada.**
+
+⛔⛔ **PASO 0, NO NEGOCIABLE: VERIFICAR EL ESTADO A 2026.** Las fuentes localizadas son de **2020–2023**
+y **no se estableció** si la norma técnica se publicó, si la plataforma se repuso ni si corre hoy.
+**Esta receta NO se presenta a un cliente sin cerrar eso primero.** Es la acción nº1 del registro de
+huecos de c25.
+
+**Si el hueco sigue abierto, el encargo tiene una forma poco habitual y ventajosa:** no hay que
+convencer al comprador de que existe un problema — **lo dice su propio auditor.** La propuesta se
+estructura como **reposición**, no como innovación:
+
+1. **El canal de notificación obligatoria primero** (es la obligación legal vigente), no el panel.
+2. **`CanReg5` (GPL-3.0) como sistema de registro poblacional**, corriendo al lado — es lo que la red
+   **GICR** de la IARC ya apoya en **19 países** de la región, así que no es una apuesta local.
+3. **Catálogos CIE-O**: existe [`syslab-cl/CIE-O-3.1`](https://github.com/syslab-cl/CIE-O-3.1) con los
+   catálogos oficiales de topografía y morfología. ⛔ **Su `LICENSE` son 132 B truncados (P80, forma 2)
+   y la CIE-O es obra de la OMS/IARC: SE PIDE ACLARACIÓN DE LICENCIA AL AUTOR Y SE RESUELVE EL DERECHO
+   DEL CONTENIDO CON LA IARC ANTES DE REDISTRIBUIR NADA.** Entretanto se usa como referencia de
+   lectura.
+4. **La pieza de metodología LATAM con licencia limpia es
+   [`VigilanciaOIIS/regina`](https://github.com/VigilanciaOIIS/regina)** (MIT canónico) — se cita como
+   método, no como sistema.
+5. **Brasil como segundo mercado por volumen**, con las piezas reales del RHC del **INCA** ya
+   publicadas aunque **sin licencia**:
+   [`natpaiva/qualidadedados_rhc`](https://github.com/natpaiva/qualidadedados_rhc) (completitud e
+   inconsistencias del RHC) y
+   [`dnksaraiva/painel-cancer-ovario`](https://github.com/dnksaraiva/painel-cancer-ovario) (RHC
+   2008–2022, pusheado **2026-11-30**). ⇒ **El análisis de CALIDAD del dato del RHC ya lo hace la
+   comunidad: el hueco es el canal, no el panel.**
+
+## P83 — Conformidad mCODE sin redistribuir la norma (EMEA y Global)
+
+**El problema de licencia, medido:** [`HL7/fhir-mCODE-ig`](https://github.com/HL7/fhir-mCODE-ig) **no
+tiene fichero de licencia en 11 variantes sobre `HEAD`** (`README.md` = 200 como control; el README
+tampoco la declara) y está **parado desde 2025-08-20**. Las herramientas de su órbita sí son
+**Apache-2.0 canónico exacto**.
+
+**La regla operativa, en una línea: la IG se LEE como especificación; no se redistribuye, no se
+vendoriza, no se copia a un repo de cliente.** Lo que se entrega:
+
+1. **Perfiles propios del cliente**, generados desde la lectura de la especificación, con autoría del
+   cliente — la misma maniobra que esta KB ya usa con `gematik` en Alemania, pero **al revés**: allí la
+   spec es Apache y se puede anclar; **aquí no lo es y hay que producir artefacto propio.**
+2. **[`mcode/mcode-coverage-checker`](https://github.com/mcode/mcode-coverage-checker)** (Apache-2.0)
+   como **puerta de conformidad en CI**: cada *bundle* FHIR del cliente se mide contra cobertura mCODE
+   en cada *build*.
+3. **[`mcode/mcode-omop`](https://github.com/mcode/mcode-omop)** (Apache-2.0) cuando el destino es
+   investigación secundaria: lleva el modelo clínico al **OMOP Oncology CDM** sin pasar por el registro.
+4. **El contexto regulatorio EMEA que da urgencia, con sus fechas en conflicto DECLARADAS, no
+   promediadas:** el **EHDS** entró en vigor el **26 de marzo de 2025**; una fuente dice que empezó a
+   aplicarse en **marzo de 2026** con calendario escalonado, y otra que la obligación de compartir
+   para **uso secundario** llega **desde 2029**. ⇒ **Se diseña para uso secundario desde el principio y
+   no se promete una fecha.** Y el **«Digital Omnibus on AI»** (en vigor **julio de 2026**) **aplazó**
+   los requisitos de alto riesgo: sistemas autónomos a **diciembre de 2027**, IA en productos
+   regulados como los dispositivos médicos a **agosto de 2028**.
+
+⇒ **Argumento de venta EMEA: el aplazamiento da una ventana de ingeniería, no una excusa. Quien llegue
+a diciembre de 2027 con la traza ya construida no hace nada; quien llegue sin ella rehace el producto.**
+
+## P84 — Analítica de registro poblacional donde el GPL-3.0 de `CanReg5` es un ACTIVO y no un problema (Global, LATAM y APAC primero)
+
+**La trampa que hay que no pisar:** `CanReg5` es **GPL-3.0** y es, a la vez, el sistema más adoptado
+del plano (**38★ / 19 forks**, push **2026-12-01**) y el de un organismo de la **OMS**. La reacción
+refleja — «copyleft, descartar» — pierde el único sistema con adopción real.
+
+**La arquitectura que lo convierte en activo:**
+
+1. **`CanReg5` es el sistema de registro.** No se forkea ni se enlaza. **Se corre.**
+2. **El agente vive en otro proceso** y habla por **exportaciones** — el modo nativo de un registro
+   poblacional.
+3. **Su control de calidad se usa como ORÁCULO.** Si el borrador del agente no pasa el QC de CanReg5,
+   no llega a la persona. ⇒ **Se obtiene gratis un verificador que el cliente ya acepta como
+   autoridad, y ni una línea de GPL entra en el entregable.**
+4. **Lo propietario es el orquestador**, sobre **BSD-3-Clause de IMS** y **Apache-2.0 del CDC**.
+
+**Por qué es la receta con mejor relación esfuerzo/credibilidad del pase:** el argumento ante un
+ministerio no es «nuestro modelo es bueno», es **«su propio sistema de registro valida nuestra
+salida»**. ⚠️ **Y el límite de alcance, repetido porque es donde se pierde el encargo: CanReg5 es
+POBLACIONAL y recibe casos YA ABSTRAÍDOS. No abstrae historias clínicas. No se propone como respuesta
+a un encargo de auto-abstracción (eso es P79).**

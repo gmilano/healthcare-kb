@@ -2087,3 +2087,264 @@ de auditoría**.** ⇒ 🔴 **El consenso de la literatura, el único código de
 mundo y la mejor arquitectura abierta dicen LO MISMO: el producto es la COLA DE REVISIÓN ORDENADA
 POR INCERTIDUMBRE, no el clasificador. Cualquier propuesta que venda precisión en vez de horas de
 enfermera ahorradas está vendiendo la métrica equivocada.**
+
+## Pase 2026-12-06 (c25) — el plano del registro de tumores: la quinta precondición de c24 se CONFIRMA en un plano independiente, y aparecen TRES formas nuevas de defecto de licencia en un solo pase
+
+### Trend 60 — ★★★ LA QUINTA PRECONDICIÓN DE c24 QUEDA CONFIRMADA, Y AHORA TIENE DOS INSTANCIAS INDEPENDIENTES: EL CANAL DE PROVEEDORES, NO LA DIFICULTAD, ES LO QUE SUPRIME LA OFERTA PERMISIVA
+
+c24 formuló una quinta precondición al cerrar el plano de la IAAS y la declaró **falsable**: *donde el
+regulador define un FORMATO DE CABLE y además organiza un canal acreditado de PROVEEDORES para él, no
+aparece código permisivo.* **Este plano la pone a prueba en condiciones mejores que la IAAS y la
+confirma.**
+
+Las cuatro precondiciones clásicas de esta KB se cumplen **todas**, y mejor que en ningún plano
+anterior: **(a) obligación** — el cáncer es enfermedad de notificación obligatoria y los registros
+centrales de EEUU y Canadá deben producir un formato concreto bajo los estándares de consenso
+**NAACCR / CDC NPCR**; **(b) artefacto publicado** — el **NAACCR XML** es un formato abierto con
+librería de referencia pública; **(c) criterio codificado** — la estadificación (TNM, EOD, CS) es
+reglas, no juicio libre; **(d) capacidad de ingeniería** — existe y está medida: 291 repos bajo
+`SEER`, 26 bajo `NAACCR`, 234 bajo `cancer registry`.
+
+**Y la capa permisiva de abstracción sigue siendo CERO:** `cancer registry agent LLM` = **0**
+resultados; `cancer registry abstraction` = **1**, y es
+[`hls-frontier-ai/cancer-registry-agent-harness`](https://github.com/hls-frontier-ai/cancer-registry-agent-harness),
+**SIN LICENCIA**; `cancer registry MCP server` = **1**, y es un MCP de ensayos clínicos chinos, no un
+registro de cáncer.
+
+**Lo que sí ocupa esa capa son SEIS proveedores comerciales**, localizados por nombre: Inspirata
+*E-Path Plus* («220+ elementos NAACCR»), Oncora («>95% de exactitud en codificación NAACCR»), Onvera
+(«AI-native cancer registry», **ceñido a los diseños NAACCR v22–v25**), Samba Scientific, John Snow
+Labs, y **Synapsis AI de Dyania Health** con resumen en **ASCO 2026** comparando su abstracción de
+cáncer colorrectal contra la del registrador humano.
+
+⇒ ***!!! **LA REGLA, AHORA CON DOS INSTANCIAS Y DOS PLANOS: LAS CUATRO PRECONDICIONES PREDICEN QUE
+ALGUIEN ESCRIBIRÁ EL CÓDIGO; NO PREDICEN QUE SEA ABIERTO. LO QUE DECIDE SI ES ABIERTO ES SI EL
+REGULADOR YA CONVOCÓ UN MERCADO DE PROVEEDORES PARA ESA TAREA EXACTA. Cuando lo hizo, la capacidad de
+ingeniería se vende, no se publica** !!!*** 🧪 **FALSADOR PRE-REGISTRADO, HEREDADO Y AFINADO: si
+aparece un abstractor NAACCR permisivo hecho por alguien que NO sea proveedor de registros, la regla
+cae. Hoy ese cero tiene fecha de caducidad corta por un motivo concreto: Onvera declara cobertura
+sólo hasta v25 y los estándares de consenso de 2026 ya están vigentes, así que hay una ventana de
+desajuste de versión que un actor abierto podría ocupar.**
+
+### Trend 61 — ★★★ EL SEXTO MECANISMO DE `NOASSERTION`, Y ES DE SIGNO OPUESTO AL TREND 55: RELLENAR EL HUECO QUE LA PROPIA LICENCIA MANDA RELLENAR LA DEGRADA
+
+**IMS (Information Management Services, Inc.), el contratista de NCI/SEER, publica cuatro librerías
+del plano y la API de GitHub clasifica tres como `NOASSERTION` y una como `BSD-3-Clause`. Leídas por
+bytes, LAS CUATRO SON BSD-3-Clause EN SUSTANCIA Y SON PERMISIVAS.**
+
+- [`imsweb/staging-client-csharp`](https://github.com/imsweb/staging-client-csharp): **1.537 B /
+  `4306d482143f`** — conserva el título canónico `BSD 3-Clause License` y las viñetas `*`. **La API
+  lo reconoce.**
+- [`imsweb/staging-client-java`](https://github.com/imsweb/staging-client-java) y
+  [`imsweb/data-generator`](https://github.com/imsweb/data-generator): **1.577 B / `71bb86b05984`,
+  el MISMO fichero en los dos.** Sin línea de título, cláusulas sangradas con dos espacios, y la
+  cláusula de no-endoso **rellena con las entidades reales**: «*Neither the name of the National
+  Cancer Institute, the SEER program, Information Management Services, nor the names of its
+  contributors…*». **La API dice `NOASSERTION`.**
+- [`imsweb/naaccr-xml`](https://github.com/imsweb/naaccr-xml): **1.699 B / `ac454d7a0261`** — lo
+  mismo más un párrafo sobre el **JRE empaquetado** (OpenJDK tiene su propia licencia). **La API dice
+  `NOASSERTION`.**
+
+Las tres cláusulas BSD y el descargo completo están presentes y verbatim en los cuatro ficheros.
+
+⇒ ***!!! **BSD-3-Clause INSTRUYE a nombrar al titular en la cláusula de no-endoso. HACERLO ROMPE EL
+RECONOCIMIENTO DE PLANTILLA Y LA API DEVUELVE `NOASSERTION`. ES EL MISMO MECANISMO QUE T164 DE
+`financial` HALLÓ EN EL APÉNDICE DE APACHE, GENERALIZADO A BSD: **LA DESVIACIÓN ES PRUEBA DE USO
+CORRECTO, NO DE MODIFICACIÓN.** Y el remate, que es lo que lo hace accionable: **el Trend 55 de esta
+misma KB halló `NOASSERTION` significando «uso académico únicamente», es decir PROHIBIDO
+comercialmente. Aquí significa «BSD-3-Clause, adoptable». `NOASSERTION` NO ES UNA SEÑAL DE NINGÚN
+SIGNO: ES LA AUSENCIA DE SEÑAL, Y OBLIGA A LEER EL FICHERO SIEMPRE** !!!*** ⇒ **Consecuencia directa:
+las cuatro librerías de IMS, que son el substrato obligatorio del plano en Norteamérica, SON
+ADOPTABLES. Un filtro automático por campo `license` las habría descartado todas.**
+
+### Trend 62 — ★★★ UNA LICENCIA QUE APRUEBA DOS DE TRES COMPROBACIONES Y ENTREGA EL 8,6% DEL OTORGAMIENTO: EL `LICENSE` TRUNCADO CON PUNTOS SUSPENSIVOS
+
+[`syslab-cl/CIE-O-3.1`](https://github.com/syslab-cl/CIE-O-3.1) (Chile; catálogos oficiales de
+topografía y morfología de la CIE-O 3.1) trae un `LICENSE` de **132 BYTES**. Contiene el título `MIT
+License`, la línea de copyright, **la primera línea del otorgamiento** — y ahí **acaba en unos puntos
+suspensivos literales**, probado por `od -c`: los últimos bytes son `\n . . .` en los desplazamientos
+`0200`–`0204`. El README **afirma MIT en prosa** («Este repositorio se distribuye bajo licencia
+**MIT**»).
+
+**Medido con la normalización por secuencia de palabras de `financial` T156:** los cuatro cuerpos MIT
+canónicos de este pase dan **1.020 B / 162 palabras / `fe2a9817987f`**; este da **14 PALABRAS /
+`7c6eb8589ac4`**. **Entrega el 8,6% del otorgamiento.**
+
+**Y el resultado que importa, porque es sobre el instrumento y no sobre el repo:**
+
+| Comprobación | Fichero de 132 B | Control canónico (`ExaNLP/sket`) |
+|---|---|---|
+| `MIT License` | ✅ **PASA** | ✅ PASA |
+| `Permission is hereby granted` | ✅ **PASA** | ✅ PASA |
+| `without restriction` | ⛔ **FALLA** | ✅ PASA |
+| `sublicense` | ⛔ **FALLA** | ✅ PASA |
+| `AS IS` | ⛔ **FALLA** | ✅ PASA |
+| `WARRANTY` | ⛔ **FALLA** | ✅ PASA |
+
+⇒ ***!!! **LAS DOS COMPROBACIONES QUE UN REVISOR HACE POR REFLEJO — «¿dice MIT?» y «¿empieza el
+otorgamiento?» — PASAN LAS DOS. LA QUE DISPARA ES `without restriction`, QUE ES EXACTAMENTE LA
+COMPROBACIÓN DE CONTENIDO QUE LA FLOTA LLEVA PRESCRITA PARA MIT. PRIMERA VEZ EN ESTE PLANO QUE EL
+INSTRUMENTO HEREDADO GANA SU SITIO EN VEZ DE CONFIRMAR LO YA VISIBLE** !!!*** 🧪 **FALSADOR
+PRE-REGISTRADO: si aparece un fichero truncado DESPUÉS de `without restriction` pero antes del
+descargo de garantía, la sonda de contenido única PASA y sólo el recuento de palabras lo detecta.
+⇒ REPORTA EL RECUENTO DE PALABRAS, NUNCA UN BOOLEANO.** ⚠️ **Y una capa aparte que no confundo con
+el defecto de fichero: la CIE-O es obra de la OMS/IARC, así que los derechos del CONTENIDO son una
+pregunta distinta y mayor que la del `LICENSE`. El repo declara publicar sólo «datos derivados».
+NO LO VERIFIQUÉ y no lo presento como resuelto.**
+
+### Trend 63 — ★★★ LA FORMA MÁS CARA DE LAS TRES, PORQUE PARECE COMPLETA: UN «Apache License» DE 10.012 B CON LA CLÁUSULA 4(d) EDITADA Y EL APÉNDICE SUPRIMIDO
+
+[`Shashank-Sund/databricks-cancer-registrar-app`](https://github.com/Shashank-Sund/databricks-cancer-registrar-app)
+(abstracción de referencia de cáncer de mama contra ítems **NAACCR v25**) trae un `LICENSE` titulado
+`Apache License / Version 2.0` de **10.012 B / `c9a52096af66`**, frente al canónico **11.357 B /
+`c71d239df917`**. `diff` contra el canónico aísla **tres** diferencias y la del medio es material:
+
+1. **La cláusula 4(d) está RECORTADA.** El canónico especifica dónde deben ir los avisos de
+   atribución («*within a NOTICE text file distributed as part of the Derivative Works; within the
+   Source form or documentation…; or within a display generated by the Derivative Works*») y aclara
+   que el NOTICE es informativo y no modifica la licencia. Aquí todo eso se reduce a «*pertain to any
+   part of the Derivative Works.*» ⇒ **Desaparece la especificación de COLOCACIÓN del NOTICE, que es
+   una CONDICIÓN de redistribución.**
+2. **El `APPENDIX` completo está suprimido** (`APPENDIX` = **0**, frente a **1** en el canónico) y en
+   su lugar va el aviso ya relleno: «*Copyright 2026 The cancer-registrar-app authors*».
+3. Reajuste de líneas en 4(a). La sección 9 (*Accepting Warranty*) sí está.
+
+⇒ ***!!! **ESTA ES LA PEOR DE LAS TRES FORMAS Y LA RAZÓN ES LA LONGITUD: 10.012 B ES EL 88% DEL
+CANÓNICO, ASÍ QUE UNA COMPROBACIÓN POR RANGO DE TAMAÑO («¿pesa 10–11 KB y dice Apache?») LA APRUEBA,
+Y EL RECORTE ESTÁ EN MITAD DE LA 4(d), DONDE NADIE MIRA. La comprobación de contenido que dispara es
+`APPENDIX`, que es la OTRA sonda heredada de la flota** !!!*** ⇒ **LAS DOS SONDAS DE CONTENIDO
+HEREDADAS DISPARARON EN ESTE PASE, CADA UNA SOBRE UNA FORMA DISTINTA Y NINGUNA SOBRE LA DEL OTRO:
+`without restriction` cazó el MIT truncado (T62) y `APPENDIX` cazó este Apache editado. Es la mejor
+validación de instrumento que ha producido esta KB, y es un argumento para NO recortar la lista de
+sondas.** ⚠️ **Operativamente: un cliente que redistribuya bajo este fichero creyendo que cumple
+Apache-2.0 puede no cumplir las obligaciones de NOTICE reales. SE ADOPTA EL CÓDIGO SÓLO TRAS PEDIR AL
+AUTOR QUE REPONGA EL TEXTO CANÓNICO; el diseño es reutilizable, el fichero no.**
+
+### Trend 64 — ★★ TERCERA RÉPLICA DEL PATRÓN c22 «LA HERRAMIENTA ES APACHE, LA NORMA NO TIENE LICENCIA», Y AQUÍ LA ASIMETRÍA ES MÁS GRAVE PORQUE LA NORMA ES EL ENTREGABLE
+
+[`HL7/fhir-mCODE-ig`](https://github.com/HL7/fhir-mCODE-ig) — la *Minimal Common Oncology Data
+Elements Implementation Guide*, **27★ / 15 forks** — **no tiene fichero de licencia en 11 variantes
+de nombre sobre `HEAD`**, con `README.md` = 200 como control positivo, **y el README no menciona
+licencia en ningún punto**. Último push **2025-08-20: más de un año parado.**
+
+Mientras tanto, las herramientas de su órbita son **Apache-2.0 canónico exacto, las tres a 11.357 B /
+`c71d239df917`**: [`mcode/mcode-omop`](https://github.com/mcode/mcode-omop),
+[`mcode/mcode-coverage-checker`](https://github.com/mcode/mcode-coverage-checker) y
+[`uc-cdis/gdc-qag`](https://github.com/uc-cdis/gdc-qag).
+
+⇒ **c22 halló esta forma en el grupo de normalización del final de la vida, donde la norma era
+OPCIONAL. Aquí la norma es LO QUE EL CLIENTE PAGA POR IMPLEMENTAR, y las herramientas Apache sólo
+COMPRUEBAN conformidad contra ella.** ⇒ **Se lee la IG como especificación y no se redistribuye NADA
+de ella; el entregable se ancla en las herramientas Apache.** ⚠️ **Y queda abierto desde c24 el
+mismo asunto en la misma organización: los `LICENSE` de `fhir-pacio-*` y `paciowg/PQRS`. TERCER PLANO
+con la misma pregunta sin responder a HL7.**
+
+### Trend 65 — ★★★ LATAM: POR PRIMERA VEZ EN ESTA KB, EL HUECO NO LO INFERIMOS NOSOTROS — LO DOCUMENTA EL ÓRGANO DE CONTROL DEL PROPIO ESTADO
+
+Chile tiene la cadena normativa completa de este plano: la **Ley 21.258** (publicada el **2 de
+septiembre de 2020**, Ley Nacional del Cáncer) **convierte el cáncer en enfermedad de notificación
+obligatoria** y encarga a la **Subsecretaría de Redes Asistenciales** desarrollar el **Registro
+Nacional de Cáncer**; el **Decreto 42 de 2021** es su reglamento; y el registro **opera sólo una vez
+que el Ministerio de Salud publique la norma técnica que lo regula** — una condición de activación
+explícita, no una fecha.
+
+**Y el hallazgo:** la **Contraloría** constató que la plataforma del registro está **fuera de uso por
+defectos de construcción**, con **base de datos incompleta y desactualizada**.
+
+⇒ ***!!! **TODO HALLAZGO LATAM ANTERIOR DE ESTA KB TENÍA LA FORMA «existe la obligación, falta la
+oferta, LO DEDUCIMOS NOSOTROS». AQUÍ EL ÓRGANO DE CONTROL DEL ESTADO LO DICE POR ESCRITO. Eso cambia
+la naturaleza del argumento comercial: deja de ser nuestra inferencia y pasa a ser un hallazgo
+público citable, lo que en una venta pública vale más que cualquier medición nuestra** !!!***
+⚠️⚠️ **ESTADO A 2026 NO CONFIRMADO: las fuentes localizadas son de 2020–2023 y NO pude establecer si
+la norma técnica se publicó, si la plataforma se repuso ni si corre hoy. NO SE VENDE CONTRA ESTE
+HALLAZGO SIN VERIFICARLO PRIMERO — es la acción nº1 que dejo abierta.**
+
+### Trend 66 — ★★ LOS HOMÓNIMOS DE ESTE PLANO SON PEORES QUE LOS DE c24 POR UNA RAZÓN NUEVA: NO DEVUELVEN OTRO DOMINIO, DEVUELVEN OTRO DOMINIO **CON MÁS ESTRELLAS**
+
+- **`SEER` → 291 repos.** Las tres primeras filas por estrellas son: un envoltorio de la **Google
+  Visualization API** (**133★**), un script de migración de base de datos de
+  **Overseerr/Jellyseerr** (**66★**) y **FinSeer**, un recuperador para LLM **financieros** (**25★**).
+  Los repos reales de SEER-cáncer aparecen a **20★, 19★ y 14★**. También colisiona con **赛尔号**
+  (*Seer*, un juego chino).
+- **`ICD-O-3` → 174 repos**, y la cabeza la ocupan **`ICD2O`, que es un código de asignatura de
+  bachillerato de Ontario**, y un **3dfx OpenGL ICD** (en gráficos, `ICD` = *Installable Client
+  Driver*).
+- **Control por nombre de instrumento: `NAACCR` → 26 resultados, casi todos reales.**
+
+⇒ ***!!! **c24 catalogó homónimos que devolvían el DOMINIO equivocado. Estos devuelven el dominio
+equivocado Y LE GANAN EN ESTRELLAS, así que un censo ordenado por popularidad deja el activo
+verdadero por debajo del pliegue y el error se parece a un resultado. CENSA CON EL NOMBRE DEL
+INSTRUMENTO (`NAACCR`), NUNCA CON EL ACRÓNIMO DEL PROGRAMA (`SEER`)** !!!*** Sexta y séptima fuente
+de homónimo que cataloga esta KB.
+
+### Trend 67 — ★★ APAC: EL JAPONÉS DEVUELVE 38 FILAS Y CERO SON DEL PLANO; EL CHINO DEVUELVE 4 Y TRES SÍ — ASÍ QUE LA CONCLUSIÓN DE c24 ERA DEL PLANO, NO DE LA REGIÓN
+
+- **`がん登録` = 38 resultados y NINGUNO es el plano.** Todos son 登録 en su sentido genérico de
+  «registro/alta»: reseñas de mandarinas, sitios de chat, un bot de Discord que reproduce un sonido
+  al entrar en un canal de voz. **Cero real.** Y Japón **tiene** registro nacional obligatorio desde
+  la **Ley de Promoción del Registro de Cáncer (がん登録推進法)**, con su base de datos entre las nueve
+  bases públicas del país.
+- **`肿瘤登记` = 4 y TRES son reales:**
+  [`yeeeeeehhh/jiangxi-tumor-platform`](https://github.com/yeeeeeehhh/jiangxi-tumor-platform) y
+  [`-new`](https://github.com/yeeeeeehhh/jiangxi-tumor-platform-new) (**sin licencia**, pusheados
+  2026-11-10 y **2026-11-30**) y
+  [`nexorin9/tumor-registry-sync`](https://github.com/nexorin9/tumor-registry-sync) (**MIT**).
+  Y China opera, según fuente secundaria, **2.806 registros poblacionales de cáncer que cubren más
+  del 98% de la población** a 2025.
+
+⇒ ***!!! **c24 concluyó «el código permisivo lo escriben Japón y China». EN ESTE PLANO SÓLO LO ESCRIBE
+CHINA. La conclusión de c24 era ESPECÍFICA DEL PLANO, NO UNA PROPIEDAD DE LA REGIÓN, y un pase que la
+hubiera dado por regional habría buscado en Japón un activo que no existe** !!!*** ⚠️ **Y la
+restricción APAC que de verdad decide la arquitectura no es de licencia: la PMDA japonesa prefiere
+ALGORITMOS BLOQUEADOS frente a los de aprendizaje continuo, y pide datos clínicos locales con
+vigilancia post-comercialización de todos los casos cuando el dato local es escaso. ⇒ Un agente que
+reaprende no se vende en Japón; uno con modelo congelado y versionado, sí.** China añade
+localización de datos y registro de sistemas de alto riesgo, y la NMPA trata el software diagnóstico
+con IA como **Clase III**.
+
+### Trend 68 — ★★★ EL MISMO AUTOR INDIVIDUAL APARECE UN PLANO DESPUÉS, Y ESO DEJA DE SER CASUALIDAD PARA SER UN HALLAZGO DE OFERTA
+
+c24 cerró con **`nexorin9` como ACCIÓN ABIERTA Nº1 de todo el pase** («escribir a `nexorin9`»: cuatro
+de sus cinco repos de IAAS no eran redistribuibles). **En este plano, un plano distinto, el mismo
+autor vuelve a ser el único con artefacto permisivo:**
+[`nexorin9/tumor-registry-sync`](https://github.com/nexorin9/tumor-registry-sync), **MIT canónico
+palabra por palabra** (1.094 B → 1.020 B / 162 palabras / `fe2a9817987f`), creado y pusheado el
+**2026-11-17**.
+
+**Y el diseño es la respuesta del plano a su propio problema de gobernanza:** macro de **Excel/WPS**
+sobre motor local Node/TS; consulta por lotes el registro **FHIR** autoritativo del hospital por
+índice maestro de registro; **marca la diferencia campo a campo con valor sugerido**; y **escribe sólo
+los campos cambiados, de forma idempotente, tras confirmación humana.**
+
+⇒ ***!!! **UN SOLO AUTOR SUMINISTRA EL ARTEFACTO PERMISIVO EN DOS PLANOS CONSECUTIVOS DE ESTA KB. LA
+CARTA QUE c24 QUERÍA ENVIAR AHORA VALE MÁS Y DEBE PEDIR TAMBIÉN LA HERRAMIENTA DE REGISTRO. Y lo que
+este repo demuestra es más general: la arquitectura «la máquina propone un diff, la persona confirma,
+se escribe sólo el delta» es EXACTAMENTE lo que el cuerpo de normas norteamericano exige (Trend 69),
+y la escribió alguien de FUERA del canal de proveedores — que es precisamente lo que el Trend 60 dice
+que es raro** !!!*** **Es la pieza con mejor relación valor/estrellas del pase: 0★.**
+
+### Trend 69 — ★★ NO HAY NORMA DE IA PARA ESTE PLANO, HAY UNA POSICIÓN DEL CUERPO DE NORMAS — Y ASIGNA RESPONSABILIDAD, QUE ES MÁS ÚTIL QUE UNA REGLA
+
+**Buscada norma federal o estatal que gobierne el uso de IA en la abstracción de registro: NO
+LOCALICÉ NINGUNA.** Lo que existe es la **declaración de NAACCR sobre uso responsable de IA** en la
+recogida de datos de registro, y dice tres cosas con consecuencia directa de arquitectura:
+
+1. **La IA debe APOYAR al registrador, no sustituirlo.**
+2. **El proveedor NO asume los deberes legales ni de notificación del registro** — la
+   responsabilidad se queda en el registro.
+3. **Los registradores deben participar en la evaluación y compra** de cualquier herramienta de IA
+   que afecte al flujo del dato de cáncer, **antes de adquirirla y desplegarla**.
+
+Su junta añade el riesgo en sentido contrario: una IA mal gobernada puede **erosionar la calidad del
+dato, la equidad y la confianza pública**. Y hay programa público real: **MOSSAIC**, colaboración
+**NCI–CDC**, y el registro de **Columbia Británica** usando canales de modelos de lenguaje para
+eficiencia de proceso. ⚠️ **Cambio de estándar de dato, NO regla de IA: desde 2026 los registros
+financiados por CDC y NCI registran sexo sólo como masculino, femenino o no declarado/desconocido.**
+
+⇒ ***!!! **PARA UN STUDIO ESTO ES MEJOR QUE UNA LEY, Y HAY QUE DECIRLO ASÍ: una ley te diría qué
+cumplir; esta declaración te nombra AL COMPRADOR (el registro, que retiene la responsabilidad), LA
+ARQUITECTURA OBLIGATORIA (humano en el bucle, con el registrador como firmante) y EL DESCALIFICADOR
+(el proveedor que dice absorber el deber). ⇒ SE VENDE «ABSTRACCIÓN ASISTIDA CON EL REGISTRADOR COMO
+FIRMANTE». NO SE VENDE «ABSTRACCIÓN AUTÓNOMA»: está descartada por el cuerpo que define el formato,
+y quien la ofrezca pierde la compra en el comité** !!!*** **Es, además, el primer plano de esta KB
+donde el cuerpo de normas publica una postura de IA sobre su propio plano.**

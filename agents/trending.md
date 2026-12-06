@@ -9,6 +9,51 @@ updated: 2026-12-06
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-06 (c25) — el único arnés agéntico de registro de tumores del mundo no tiene licencia, y la oferta permisiva del plano la escriben el contratista del regulador y UN autor individual
+
+**Lo NUEVO de esta semana en el plano del registro de tumores, medido por `pushed_at`:**
+
+- 🆕 **2026-12-02 — [`imsweb/staging-client-java`](https://github.com/imsweb/staging-client-java)**
+  (**BSD-3-Clause por bytes**, 1.577 B / `71bb86b05984`; la API dice `NOASSERTION` y se equivoca,
+  ver Trend 61). **19★.** La estadificación TNM/EOD/CS del plano, pusheada hace cuatro días por el
+  contratista de NCI/SEER. **Es el substrato obligatorio y está vivo.**
+- 🆕 **2026-12-01 — [`IARC-CSU/CanReg5`](https://github.com/IARC-CSU/CanReg5)** (**GPL-3.0**, 35.141 B
+  / `589ed823e9a8`). **38★ / 19 forks: el más adoptado del plano**, y de la IARC (OMS). Copyleft
+  fuerte: se corre al lado, no se forkea.
+- 🆕 **2026-11-30 — [`CCQResearch/CaRDO`](https://github.com/CCQResearch/CaRDO)** (⛔ **CC BY-NC-SA
+  4.0**, 1.600 B / `741d0c770617`). Cuadros de mando de datos poblacionales del Cancer Council
+  Queensland. **NonCommercial: inutilizable para cliente, y el NC es deliberado — la propia licencia
+  ofrece personalización «de recuperación de costes».**
+- 🆕 **2026-11-30 — [`yeeeeeehhh/jiangxi-tumor-platform-new`](https://github.com/yeeeeeehhh/jiangxi-tumor-platform-new)**
+  (⛔ **sin licencia**). Plataforma provincial china completa de registro de tumores.
+- 🆕 **2026-11-17 — [`nexorin9/tumor-registry-sync`](https://github.com/nexorin9/tumor-registry-sync)**
+  (**MIT canónico palabra por palabra**: 1.094 B → 1.020 B / 162 palabras / `fe2a9817987f`). ★★★
+  **EL MISMO AUTOR QUE c24 PUSO COMO ACCIÓN ABIERTA Nº1, UN PLANO DESPUÉS Y OTRA VEZ EN MIT.** Diff
+  campo a campo contra el FHIR autoritativo del hospital y **escritura idempotente sólo del delta tras
+  confirmación humana**. **0★.**
+- 🆕 **2026-11-04 — [`uc-cdis/gdc-qag`](https://github.com/uc-cdis/gdc-qag)** (**Apache-2.0** canónico
+  exacto, 11.357 B / `c71d239df917`). *Query Augmented Generation* sobre el Genomic Data Commons del
+  NCI: lo más cercano a un agente permisivo sobre dato oncológico nacional.
+- 🆕 **2026-11-03 — [`CDCgov/cancer-report-validator`](https://github.com/CDCgov/cancer-report-validator)**
+  (**Apache-2.0**, 11.325 B / `cb5e8e7e5f4a`, −32 B de formato con otorgamiento intacto). **La
+  compuerta de salida la publica el propio regulador.**
+- 🆕 **2026-11-03 — [`Shashank-Sund/databricks-cancer-registrar-app`](https://github.com/Shashank-Sund/databricks-cancer-registrar-app)**
+  — abstracción de referencia contra **NAACCR v25**. ⛔⚠️ **Su `LICENSE` dice «Apache License» y NO es
+  canónico: 10.012 B, `APPENDIX`=0 y la cláusula 4(d) recortada (Trend 63).**
+
+**⛔ LA AUSENCIA, Y ES EL TITULAR DE LA SEMANA:**
+[`hls-frontier-ai/cancer-registry-agent-harness`](https://github.com/hls-frontier-ai/cancer-registry-agent-harness)
+(2026-09-15) **es el ÚNICO arnés agéntico de registro de cáncer de todo GitHub** — identifica casos
+potencialmente notificables y prepara **borradores de abstracción CITADOS** para revisión del
+registrador — **y no tiene licencia en 11 variantes de nombre sobre `HEAD`** (`README.md` = 200 como
+control). **Es exactamente la arquitectura que NAACCR exige por escrito, y es inutilizable: ni se
+puede citar como base.** Censos de respaldo: `cancer registry agent LLM` = **0**;
+`cancer registry MCP server` = **1** y es un MCP de ensayos clínicos chinos.
+
+⇒ **La forma de la semana: en este plano lo permisivo lo publican DOS tipos de actor y ninguno es una
+empresa de producto — el CONTRATISTA DEL REGULADOR (IMS, CDC, NCI) y UN AUTOR INDIVIDUAL. Las seis
+casas comerciales con auto-abstracción no publican nada.**
+
 ## 2026-12-06 (c24) — la oferta NUEVA del plano de la IAAS es permisiva y la ANTIGUA no: cuatro repos MIT en siete días
 
 **Ventana medida con `pushed:>2026-11-29` sobre cuatro consultas del plano (primera mano,
