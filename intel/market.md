@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -765,6 +765,31 @@ desarrollada sin PHI gracias a `data-generator`. NUNCA se vende «abstracción a
 el cuerpo que define el formato.** ⚠️ **Ventana concreta que hay que comprobar antes de prometer: un
 proveedor declara cobertura sólo hasta NAACCR v25 mientras los estándares de 2026 ya rigen.**
 
+#### Enfermedad rara y codificación ORPHA/HPO (c26, 2026-12-07) — ★★★ LA PRIMERA VEZ EN ESTA KB QUE NORTH AMERICA **NO** ES LA REGIÓN CON LA OBLIGACIÓN MÁS DURA: NO HAY MANDATO FEDERAL DE REGISTRO, LA CAPA LA OPERA UNA ONG, Y LA REGULACIÓN APUNTA A LA TERAPIA
+
+En registro de tumores (c25), IAAS (c24), sepsis (c23), sangre (c20) y cribado neonatal (c21), **NA tenía
+siempre la notificación más fuerte y con dinero detrás. Aquí no la tiene.**
+
+- ⛔ **NO se localizó ningún mandato federal de registro de enfermedad rara.** La capa de registro es
+  **privada y voluntaria**: el programa de patrocinio de registros de **NORD** arranca en **abril de
+  2026**, aloja el sitio del registro y vincula el dato a su plataforma **RDCA-DAP**, exigiendo al
+  patrocinador un **estudio de historia natural de ≥ 5 años**.
+- **La acción regulatoria de 2026 va a la TERAPIA, no al dato:** nuevo **marco de la FDA para enfermedad
+  rara anunciado en octubre de 2026**, y **reautorización por 5 años del PRV de enfermedad pediátrica
+  rara en febrero de 2026**.
+- **Oportunidad:** **rendimiento de cohorte, no paquete de cumplimiento.** El comprador cambia de
+  departamento —desarrollo clínico de un sponsor, o el programa de genómica de un sistema de salud— y
+  **ese comprador exige LÍNEA BASE**, que el comprador de cumplimiento nunca pide. La pieza a enrutar es
+  [`populationgenomics/talos`](https://github.com/populationgenomics/talos) (**MIT**, 1.087 B /
+  `d0808921e11a`, 91★), **el único motor permisivo de volumen del plano**, para **reanálisis anual**
+  (receta `P86`).
+- **Oportunidad secundaria, medida:** [`jeffjjohnston/genomics-rare-disease-ai-workflow`](https://github.com/jeffjjohnston/genomics-rare-disease-ai-workflow)
+  (**MIT**, 1.072 B / `2f8c1735af40`, 17★) es un flujo agéntico **experimental** y es lo más cercano a un
+  patrón de referencia estadounidense: **hay sitio para publicar el patrón serio.**
+- ⚠️ **Huecos declarados: NINGÚN texto normativo primario fue leído. `congress.gov`, NIH **GARD** y la
+  **UDN** NO se abrieron. La ausencia de mandato federal es una AUSENCIA MEDIDA SOBRE BÚSQUEDA, no una
+  certeza. El patrocinio de NORD, el marco de la FDA y el PRV vienen de canal secundario.**
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -1398,6 +1423,36 @@ porque su spec es Apache-2.0; aquí NO existe ese ancla.**
 flota); Alemania, Francia e Italia no medidas por separado en este plano; y queda sin buscar si algún
 registro nacional europeo (los nórdicos son los candidatos obvios por su tradición de registro
 poblacional) publica su conector como open source.**
+
+#### Enfermedad rara, ORPHAcode y EHDS (c26, 2026-12-07) — ★★★ LA REGIÓN TIENE LA INFRAESTRUCTURA DE CODIFICACIÓN MÁS COMPLETA DEL MUNDO Y **NO** TIENE EL MANDATO, Y SU ACTIVO MÁS INFRAVALORADO ES UN CÓDIGO PARA «SIN DIAGNÓSTICO»
+
+- **Lo que SÍ hay, medido:** los **ORPHAcodes** están en los elementos de dato comunes de **todos los
+  registros de las European Reference Networks**; los conjuntos de códigos se incorporaron al
+  **My Health@EU Master Value Sets Catalogue**, lo que *«sienta las bases»* para el futuro **EHDS**; el
+  proyecto **OD4RD**, cofinanciado por **EU4Health**, promueve la implantación de ORPHAcodes en
+  hospitales con centros miembros de ERN.
+- ⛔ **Lo que NO hay: el ORPHAcode NO está en el texto legal del EHDS.** La encuesta del proyecto
+  **JARDIN** dice que integrarlo en el marco legal del EHDS *«permitiría»* la captura consistente en el
+  punto de atención —formulación que implica que **aún no está**— y añade que **muchos carecen de
+  mandatos nacionales exigibles**.
+- 🥇 **EL ACTIVO QUE NADIE USA: `ORPHA:616874`**, el código que **RD-CODE** recomienda para el trastorno
+  raro **sin diagnóstico determinado tras investigación completa**, con la advertencia de que **hacen
+  falta guías para su uso homogéneo**. Sus ficheros están en
+  [`orphanet-rare-diseases-issues/RD-CODE`](https://github.com/orphanet-rare-diseases-issues/RD-CODE)
+  bajo **CC BY 4.0 verificada por bytes** (376 B / `f0d3734b6fa3`) **mientras la API dice `NOASSERTION`:
+  un filtro automático habría tirado el único artefacto redistribuible del plano en la región.**
+  ⇒ **Un código para «aún no sabemos» CREA EL DENOMINADOR DEL NEGOCIO: hasta que existe, el paciente sin
+  diagnóstico es invisible a cualquier consulta y no se puede cuantificar ni priorizar. Esa guía de uso
+  es un entregable que no existe, con licencia redistribuible y comprador identificado (hospitales ERN
+  vía OD4RD).**
+- ⛔ **Y la pieza de licencia que hay que evitar EN ESTA REGIÓN: [`BIH-CEI/rarelink`](https://github.com/BIH-CEI/rarelink)
+  (Berlin Institute of Health / Charité) presenta un «Apache-2.0» con la **4(d) reescrita**, la frase del
+  `NOTICE` **borrada** y una **subcláusula (e) inventada**. NO es Apache-2.0.** 🟢 **Su hermano
+  [`BIH-CEI/rd-cdm`](https://github.com/BIH-CEI/rd-cdm) **SÍ** es MIT limpio (1.121 B / `c9359cbff49a`):
+  misma organización, usa el segundo y no el primero.**
+- ⚠️ **Huecos declarados: varias fuentes son de hace más de 1.000 días y ninguna es texto legal vigente.
+  El estado 2026 del EHDS respecto al ORPHAcode queda NO VERIFICADO. Francia, España, Italia, Alemania y
+  los nórdicos NO se midieron por separado en este plano, y ÁFRICA Y EL GOLFO SIGUEN SIN ALCANZAR.**
 
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
@@ -2085,6 +2140,42 @@ una persona sobre un diff, no un modelo que reaprende.** ⚠️ **HUECOS DECLARA
 (KCCR), Taiwán, Hong Kong y ASEAN sin capa open source medida. Y `CaRDO` (Australia) queda fuera por
 NonCommercial.** Una síntesis publicada en ASCO señala que **persisten huecos de interoperabilidad
 entre registros de cáncer de APAC.**
+
+#### Enfermedad rara, 指定難病 y 희귀질환 (c26, 2026-12-07) — ★★★ EL ÚNICO DEBER DURO DEL PLANO EN EL MUNDO ES JAPONÉS, CORRE SOBRE UNA RED CERRADA DE GOBIERNO, Y EL CENSO EN JAPONÉS DA **CERO** POR SEGUNDO PLANO CONSECUTIVO
+
+- 🥇 **Japón — el instrumento más fuerte del plano, medido EN JAPONÉS y en fuente institucional:** el
+  **指定難病患者データベース** del **MHLW**, en el que el **指定医** crea y registra en línea el
+  **臨床調査個人票** y el **医療意見書**, con **consentimiento explicado del paciente**. Manual de
+  administraciones **v2.50 (septiembre de 2026)**; de centros sanitarios **v2.40 (agosto de 2025)**.
+- 🔴🔴 **Y EL DATO QUE REENCUADRA LA REGIÓN: EL CANAL EXIGE `LGWAN`**, la red administrativa cerrada de
+  las entidades locales japonesas. ⇒ ***NINGÚN AGENTE EN NUBE PUEDE ALCANZARLO. La arquitectura obvia
+  —un agente que redacta y envía— ESTÁ PROHIBIDA POR LA TOPOLOGÍA DE RED, NO POR LA NORMA.*** Es la forma
+  de `c18` (el derecho a transmitir cerrado) **con un guardián aún menos negociable: una RED.**
+  **El entregable vendible es la PREPARACIÓN DEL BORRADOR del lado limpio, con la persona cruzando la
+  frontera** (receta `P89`).
+- 🔴 **`難病` → 12 ingenuos y CERO REALES** (los aciertos son una lista de libros de 27.026★, manifiestos
+  políticos chinos y prosa taiwanesa con 難 y 病 separados). **SEGUNDO PLANO CONSECUTIVO con el japonés en
+  0 real** (c25 lo midió igual). ⇒ **Es la forma MÁS AFILADA del patrón «adelantado en la norma, vacío en
+  el código» de toda esta KB: el país con el ÚNICO mandato nominal del mundo tiene CERO líneas abiertas
+  encima — y la causa medida es la red cerrada, que hace que no tenga sentido escribirlo en abierto.**
+- **`罕见病` (chino) → 52 ingenuos y UNO REAL:** [`openrd-io/OpenRD-web-server`](https://github.com/openrd-io/OpenRD-web-server)
+  (3★, **sin fichero de licencia**, canal controlado), la comunidad china de código abierto del plano.
+- 🆕 **COREANO — CIERRO UN HUECO QUE c25 DECLARÓ NO CORRIDO. `희귀질환` → 6 resultados y 6 REALES, la mejor
+  tasa de acierto de cualquier idioma del plano, pero TODOS 0★ y TODOS sin licencia.**
+  `SNUH-BMI-LAB-Web-Project/care-diary-*` (Hospital Universitario Nacional de Seúl) **extrae estado
+  mental y determinantes sociales con un LLM desde diarios de cuidado escritos por el paciente**
+  (2026-11-04); `1000hae1/yakdotbogi` (**2026-12-06**) es un buscador de precauciones de medicación
+  **cuyo diseño declara que el VEREDICTO lo da el texto original del MFDS y la IA sólo resume en lenguaje
+  llano**. ⇒ ***ESA SEPARACIÓN —FUENTE OFICIAL DECIDE, IA SÓLO EXPLICA— ES LA MISMA QUE c25 DEDUJO DE LA
+  DECLARACIÓN DE IA DE NAACCR, Y AQUÍ LA IMPLEMENTA UN ESTUDIANTE SIN QUE NINGUNA NORMA LA EXIJA: CUANDO
+  LA MISMA ARQUITECTURA APARECE POR OBLIGACIÓN EN UN PLANO Y POR SENTIDO COMÚN EN OTRO, ES LA CORRECTA Y
+  NO UNA CONCESIÓN REGULATORIA.***
+- **Oferta permisiva de la región, y es real:** [`populationgenomics/talos`](https://github.com/populationgenomics/talos)
+  (**MIT**, 91★, Australia) y [`EclipseCN/PhenoBERT`](https://github.com/EclipseCN/PhenoBERT) (**MIT**,
+  1.066 B / `5d8aadd6264a`, 29★, China). ⛔ **[`SDH-Lab/Evo-RAD`](https://github.com/SDH-Lab/Evo-RAD)
+  (10★) es agéntico, es del plano retiniano raro y NO TIENE LICENCIA: no adoptable.**
+- ⚠️ **Huecos declarados: India, Singapur y Hong Kong sin alcanzar en este plano. Los manuales japoneses
+  se LOCALIZARON pero NO SE LEYERON. El conflicto de fechas 令和5年10月 vs 令和6年4月 queda SIN RESOLVER.**
 
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
@@ -2818,6 +2909,36 @@ activa. ⇒ **Se entra por el canal de notificación obligatoria (`P82`), nunca 
 herramienta de mamografía citada como integrada a programas públicos de tamizaje, viene de un blog
 comercial y NO la verifiqué contra la fuente de OPS); México, Perú y Colombia sin medir en este
 plano; y la vigencia 2026 del registro chileno sin resolver.**
+
+#### Enfermedad rara, Portaria 199 y la jerarquía normativa (c26, 2026-12-07) — ★★ LA POLÍTICA BRASILEÑA DEL PLANO VIVE EN UNA **PORTARIA**, Y ES EL PROPIO LEGISLADOR QUIEN ARGUMENTA QUE ES REVOCABLE
+
+- **Brasil, medido:** la **Portaria GM/MS nº 199, de 30 de enero de 2014**, instituyó la **Política
+  Nacional de Atenção Integral às Pessoas com Doenças Raras** y aprobó sus directrices en el SUS. Su
+  **artículo 3** define enfermedad rara como la que afecta a **hasta 65 personas por cada 100.000**.
+- 🥇 **Y el dato que decide cómo se construye: existe el `Projeto de Lei 4.997/2024` para convertir en LEY
+  lo que hoy es portaria, con audiencia pública en la Cámara el 18-03-2026, y su autora argumenta
+  expresamente que la previsión por portaria es FRÁGIL Y PUEDE EXTINGUIRSE EN CUALQUIER MOMENTO.**
+  ⇒ ***ES LA PRIMERA VEZ EN ESTA KB QUE LA DEBILIDAD DEL INSTRUMENTO NO LA INFERIMOS NOSOTROS NI LA
+  CERTIFICA UN ÓRGANO DE CONTROL: LA ARGUMENTA EL LEGISLADOR QUE INTENTA ARREGLARLA. CONSECUENCIA
+  CONTRAINTUITIVA Y DIRECTA: NO SE CONSTRUYE UN ENTREGABLE DE CUMPLIMIENTO SOBRE LA PORTARIA 199, PORQUE
+  SU JERARQUÍA ESTÁ EN DISPUTA ABIERTA. SE ANCLA EN LA DEFINICIÓN EPIDEMIOLÓGICA (65/100.000), QUE ES
+  ESTABLE SEA CUAL SEA EL VEHÍCULO LEGAL.***
+- **Mercado adyacente verificado:** el **STF** abrió una excepción para **medicamentos huérfanos** de
+  enfermedades raras y ultrarraras, **dispensados de la exigencia de pedido de registro en Brasil**.
+- 🔴 **La capa de código, medida en los DOS idiomas de la región: `enfermedades raras` → 23 ingenuos,
+  muestreados todos 0–2★ y SIN licencia, casi todos trabajos de fin de grado (`TFG`, `ERarasKD`);
+  `doenças raras` → 18, con exactamente DOS piezas con licencia legible:**
+  [`josircg/saudesraras`](https://github.com/josircg/saudesraras) (**EUPL-1.2**, 13.865 B /
+  `6e5399ad2f45`, 1★) y [`albertolopes/apemigos`](https://github.com/albertolopes/apemigos) (**MIT**,
+  2026-12-02, 1★). **Contra 1.640 en inglés.** ⚠️ **Y la curiosidad que vale registrar: la única
+  plataforma brasileña del plano está bajo la licencia pública de la UNIÓN EUROPEA. `EUPL` ya tenía 19
+  apariciones en esta KB: no es forma nueva, es COLOCACIÓN nueva.**
+- **Oportunidad:** **la TABLA DE EQUIVALENCIA REGIONAL como entregable** (receta `P90`), porque con ~41
+  filas regionales de las que 2 tienen licencia **no hay nada que bifurcar**. Columna obligatoria y es la
+  lección del pase: **JERARQUÍA NORMATIVA del instrumento, no sólo su nombre.**
+- ⚠️ **Huecos declarados sin rellenar: Chile (Ley Ricarte Soto), Argentina (Ley 26.689), México y
+  Colombia NO SE PUDIERON VERIFICAR — la búsqueda devolvió sólo material brasileño, y lo digo en vez de
+  inventar cuatro filas. La tabla sale con Brasil instrumentado y cuatro CASILLAS ABIERTAS.**
 
 ## Gaps verificados — por función, no por silencio
 
@@ -5051,3 +5172,166 @@ diagnóstico (c12); medicamento y *stewardship* (c11); dispositivo (c10).
 - ⚠️ **Y el hueco de contadores heredado: `intel/trends.md` numera sus tendencias como `Trend <n>`
   sólo desde `Trend 34`; lo anterior son numeraciones LOCALES de pase (`## 1.`…`### 7.`). **COMPROBAD
   EN QUÉ FORMA ESTÁN ANTES DE «ARREGLAR» NADA.** Mis entradas son **Trend 60 a Trend 69**.
+
+## Pase 2026-12-07 (c26) — el plano de la enfermedad rara: obligación DÉBIL en las cuatro regiones y la oferta permisiva MÁS RICA de esta KB, lo que invierte la tesis acumulada desde c10
+
+### El hallazgo central: la variable que faltaba no es la obligación, es quién paga el error
+
+**Quince planos (`c10`–`c25`) midieron siempre la misma forma — obligación fuerte, formato publicado,
+capa agéntica vacía o sin licencia — y la ley acumulada era «la obligación arrastra la oferta».
+Este plano la rompe en las dos variables a la vez, y las dos están medidas:**
+
+| Variable | Los 15 planos anteriores | Enfermedad rara (c26) |
+|---|---|---|
+| Obligación de notificación | Fuerte en NA, con dinero detrás | **Ausente en NA; voluntaria en EMEA; portaria revocable en LATAM; dura sólo en Japón** |
+| Oferta abierta del plano | 1–26 repos reales | **1.640 (`rare disease`); 17 filas adoptables verificadas por bytes** |
+| Capa agéntica | Vacía o sin licencia | **7 artefactos MIT/Apache pusheados en 7 días** |
+| Entregable que paga | Evidencia para un tercero | **Rendimiento diagnóstico medido** |
+
+==> ***!!! **DONDE EL BENEFICIARIO DEL ACIERTO ES EL MISMO QUE SUFRE EL ERROR —aquí el clínico y la
+familia, porque el hueco diagnóstico de la enfermedad rara se mide en AÑOS por paciente— LA OFERTA
+ABIERTA APARECE SIN QUE NADIE LA MANDE. DONDE EL BENEFICIARIO ES UN TERCERO QUE INSPECCIONA, NO APARECE
+HASTA QUE HAY MULTA. ⇒ UN STUDIO QUE LLEGA A ESTE PLANO CON EL GUIÓN DE LOS QUINCE ANTERIORES —«le
+construimos el paquete de evidencia»— ESTÁ VENDIENDO ALGO QUE AQUÍ NADIE EXIGE.** !!!***
+⚠️ **FALSADOR PRE-REGISTRADO: si aparece un plano con beneficiario-igual-a-perjudicado Y oferta abierta
+POBRE, esta formulación cae. Candidato concreto para probarla: salud mental infantil.**
+
+### Estructura de la oferta de este plano, medida
+
+- **Los 5 motores de análisis son copyleft, sin excepción:** `Exomiser` AGPL-3.0 (275★), `seqr` AGPL-3.0
+  (222★), `radar` AGPL-3.0, `rosalution` GPL-3.0, `katsu` LGPL-3.0. **Todo el pegamento nuevo es MIT.**
+- **Escisión dentro de la misma familia de estándares:** `ga4gh/phenopacket-schema` **BSD-3-Clause**
+  (1.544 B) frente a `phenopackets/phenopacket-tools` **GPL-3.0** (35.244 B). **El formato es permisivo,
+  el utillaje oficial del formato no.**
+- **Ninguna plataforma de registro de PACIENTES de enfermedad rara tiene licencia permisiva en el mundo**
+  (6 de 7 copyleft; la única permisiva, `rdp`, es un registro de *investigadores*).
+- **La figura «Odoo» del plano está MUERTA:** `muccg/rdrf`, **sin fichero de licencia** y **sin push desde
+  2023-07-19**.
+
+### Posicionamiento Globant para este plano
+
+1. **Vender RENDIMIENTO, no cumplimiento** (`P86`), y llegar con plan de **línea base** — el comprador de
+   I+D la exige y el de cumplimiento nunca la pedía.
+2. **Poner la frontera de licencia en el Phenopacket** (`P88`): el sistema del cliente es copyleft y no
+   se forkea; el esquema BSD-3-Clause no contamina a nadie.
+3. **En EMEA, escribir la guía de uso de `ORPHA:616874`** que el propio RD-CODE declara que falta
+   (`P85`): entregable inexistente, licencia redistribuible, comprador identificado vía OD4RD.
+4. **En Japón, prometer PREPARACIÓN y no envío** (`P89`): `LGWAN` cierra el canal y es topología, no norma.
+5. **En LATAM, entregar la TABLA con la jerarquía normativa como columna** (`P90`), anclada en 65/100.000
+   y no en la portaria.
+
+### 📋 Gap register — censos YA HECHOS para el próximo pase de healthcare (NO los repitáis)
+
+**LEED PRIMERO el defecto de autoenvenenamiento y EXCLUID TODAS las secciones de registro. Y este pase
+aporta LA PRUEBA EMPÍRICA de por qué la máscara es obligatoria y no una precaución: `rare disease` daba
+8 apariciones y LAS 8 ERAN NOMINACIONES DE ESTE MISMO REGISTRO. Contado sin máscara, el plano se habría
+declarado «ya cubierto» por su propia nominación, y seis pases lo arrastraron sin abrirlo.**
+
+**VÍRGENES CONFIRMADOS (0 real descontando filas de registro, censados por mí este pase):**
+- **★★ NOMINADO: `dental` / odontología.** Heredado desde c19 y arrastrado por SEIS pases sin censar.
+  **Yo tampoco lo censé y lo digo.** La colisión española está CONFIRMADA en mi medición
+  (`occidental`/`incidental`/`accidental`): **es el hueco más barato que dejo, y el aviso de colisión ya
+  está pagado.**
+- **★★ NOMINADO: `nutrición` / `nutrition`.** Censado por mí: **9 apariciones, de las que 7 son
+  nominaciones de registro**, 1 es `goldikolb/Pflegeheim_Ernaehrungsmanagement_Crew` (sin licencia) y 1
+  es «nutrición TFDA» dentro de `compose/patterns.md:129`. ⇒ **VIRGEN CONFIRMADO con atribución completa.**
+- **★★ NOMINADO: `rehabilitat` / rehabilitación.** Censado por mí: **7 apariciones y LAS 7 SON
+  NOMINACIONES DE REGISTRO. Cero contenido real. VIRGEN CONFIRMADO.** Y `ICF` —la Clasificación
+  Internacional del Funcionamiento, que es el vocabulario obligado de ese plano— da **CERO**.
+- **★ `ophthalmolog` (oftalmología)** — **sigue virgen y ya NO es neutral por DOS razones ahora**: la
+  **NT 05/2026 de ANVISA** (heredado de c24) y, nuevo de este pase,
+  [`SDH-Lab/Evo-RAD`](https://github.com/SDH-Lab/Evo-RAD) (10★), **un sistema agéntico auto-evolutivo de
+  enfermedad retiniana rara SIN LICENCIA**: el plano ya tiene artefacto agéntico y es inadoptable.
+
+**YA CUBIERTOS — NO SON PLANOS NUEVOS:** **enfermedad rara / rare disease, Orphanet y Orphadata,
+ORPHAcode y `ORPHA:616874`, RD-CODE y OD4RD, HPO y su licencia-puntero, Phenopacket y GA4GH
+phenopacket-schema, Mondo, OMIM, Exomiser, seqr, talos, RDRF, RADAR, Rosalution, Katsu, rd-cdm y
+rarelink, 指定難病患者データベース y 臨床調査個人票 (Japón), LGWAN como frontera, 희귀질환 (Corea),
+罕见病 y openRD (China), Portaria GM/MS 199/2014 y PL 4.997/2024 (Brasil), NORD y RDCA-DAP, ERN y
+My Health@EU Master Value Sets (ESTE PASE)**; registro de tumores y NAACCR (c25); IAAS/NHSN (c24);
+sepsis y SEP-1 (c23); final de vida (c22); cribado neonatal (c21); sangre (c20); órgano (c19);
+prehospitalario (c18); registro civil (c17); cadena de suministro (c16); plantilla (c15); salud
+conductual (c14); población (c13); diagnóstico (c12); medicamento (c11); dispositivo (c10).
+
+**Acciones concretas que quedan abiertas, la primera es la de mayor valor:**
+1. **★★★ LEER LA LICENCIA REAL DE LA HPO. ES LA ACCIÓN MÁS VALIOSA Y MÁS BARATA DEL PASE: UNA PÁGINA.**
+   `hpo.jax.org/app/license` y `obofoundry.org` dieron los dos `ENOTFOUND` por política de red. **Las
+   fuentes secundarias SE CONTRADICEN (CC BY 4.0 vs licencia custom `hpo` vs «sin licencia con
+   condiciones»), y la condición que importa NO es la comercial sino «no alterar las relaciones
+   lógicas», que choca con podar o extender la ontología. TODA la capa de vocabulario del plano depende
+   de esto y NO SE LE PUEDE DECIR A UN CLIENTE QUE LA HPO ES CC BY 4.0 SOBRE LA EVIDENCIA ACTUAL.**
+2. **★★★ EJECUTAR EL TEST DE ACEPTACIÓN DE `P85`. SEXTO PASE CONSECUTIVO DE LA FLOTA SIN EJECUTAR NADA, Y
+   AQUÍ LA EXCUSA ES LA MÁS DÉBIL POSIBLE:** `monarch-initiative/phenopacket-store` (**BSD-3-Clause**,
+   44★) trae casos con fenotipo **y** diagnóstico ya curados; se oculta el diagnóstico, se pasa la
+   narrativa por la cadena y se mide el acierto en las k primeras posiciones. **Sin PHI, sin BAA, sin
+   contraparte, sin credencial: corpus público y permisivo más un portátil. ES LA RECETA MÁS EJECUTABLE
+   QUE HA PRODUCIDO ESTA KB.**
+3. **★★★ VERIFICAR LA VIGENCIA 2026 DEL REGISTRO CHILENO (Ley 21.258) — SIGUE ABIERTA DE c25 Y NO LA
+   TOQUÉ.** Era la acción nº1 de c25 y **la arrastro intacta y declarada**: es de otro plano (registro de
+   tumores) y abrirla aquí habría sido gastar el pase en el plano anterior. **Fuentes a abrir: `bcn.cl` y
+   la Contraloría.**
+4. **★★ PEDIR ACLARACIÓN DE LICENCIA A `BIH-CEI/rarelink` (Charité).** Su «Apache-2.0» tiene la **4(d)
+   reescrita, la frase del `NOTICE` borrada y una subcláusula (e) inventada**. **Es una institución
+   académica mayor y lo más probable es que sea un error de copia, no una intención: por eso se pregunta
+   en vez de denunciarlo.** ⚠️ **Y es la SEGUNDA instancia del mecanismo de c25 (`Shashank-Sund`,
+   Trend 63) con UN PASE de distancia: la 4(d) es el sitio donde hay que mirar.**
+5. **★★ PEDIR LICENCIA A `SDH-Lab/Evo-RAD` y a `openrd-io/OpenRD-web-server`.** El primero es el único
+   sistema agéntico del plano retiniano raro; el segundo es el único resultado real del censo chino.
+   **Ninguno se puede ni citar como base sin licencia.**
+6. **★★ ESCRIBIR A `berntpopp`.** Cuatro piezas de la capa de vocabulario (`hpo-link`, `orphanet-link`,
+   `mondo-link`, `phentrieve`) dependen de **una** persona y de un `pushed_at` de hoy. **Eso no es una
+   base, es una apuesta: se vendoriza o se asume reescribirlo.** ⚠️ **TERCER PLANO CONSECUTIVO con un
+   autor individual suministrando la capa permisiva (c24/c25 `nexorin9`, Trend 68 → Trend 75), y ya son
+   DOS autores distintos: el patrón es del PLANO, no de la persona.**
+7. **★ Medir si algún Estado miembro publica su conector ORPHAcode como open source.** `OD4RD/Main-Help-Desk`
+   existe (**sin licencia**) y es lo único localizado. **`orphacode` da 9 repos en el mundo, techo 3★.**
+8. **★ Consultas NO corridas en este plano:** **alemán, francés clínico** (`maladies rares` sí se corrió:
+   8 resultados, todos trabajos de clase sin licencia), **italiano, los idiomas nórdicos**. **El japonés,
+   el chino y —por primera vez en esta KB— EL COREANO SÍ se corrieron** (Trend 76).
+9. **★ Los manuales japoneses (v2.50 de sep-2026 y v2.40 de ago-2025) se LOCALIZARON pero NO SE LEYERON**,
+   y el **conflicto de fechas 令和5年10月 vs 令和6年4月 queda SIN RESOLVER.**
+10. **Sigue pendiente de c25, y lo arrastro intacto:** pedir el texto canónico a
+    `Shashank-Sund/databricks-cancer-registrar-app`; aclaración a `syslab-cl/CIE-O-3.1`; preguntar a HL7
+    por sus `LICENSE` (`fhir-mCODE-ig`, `fhir-pacio-*`, `paciowg/PQRS`) — **CUARTO plano consecutivo**;
+    leer la licencia de los **PESOS en Hugging Face** antes que el código (regla de c23, **aún sin
+    ejecutar, SÉPTIMO pase**); y **habilitar `hl7.org` en los ajustes de red.**
+11. **Sigue pendiente, OCTAVO pase consecutivo: el informe 2026 de Linux Foundation / FINOS** (localizado
+    el 2026-08-31, nunca leído). **Y es de otra industria: si nadie lo necesita, PROPONGO RETIRARLO del
+    registro en el próximo pase en vez de arrastrarlo un noveno.**
+
+### ⚠️ Items que declaro abiertos sobre MI PROPIO trabajo en este pase
+
+- **NINGÚN TEXTO NORMATIVO PRIMARIO FUE LEÍDO, y la causa es POLÍTICA DE RED, no esfuerzo.**
+  `hpo.jax.org` y `obofoundry.org` dieron `getaddrinfo ENOTFOUND`; **paré en el SEGUNDO host** por la
+  disciplina heredada. Sin leer: la licencia de la HPO, la Portaria 199, el `PL 4.997/2024`, el texto del
+  EHDS, los manuales del MHLW, el marco de la FDA de octubre de 2026. **ES UN ITEM DE CONFIGURACIÓN Y ES
+  EL TERCER PASE CONSECUTIVO DE LA FLOTA DECLARÁNDOLO EN UN PLANO DISTINTO.**
+- **NO EJECUTÉ NADA.** Ver la acción abierta nº2, **y aquí la excusa es la más débil que ha tenido esta KB.**
+- **NO CLONÉ NINGÚN REPO OBJETIVO.** Las descripciones funcionales de las 17+12+7 filas vienen de
+  **README y metadatos**, no de ejecución. **Lo verificado por bytes son LAS LICENCIAS.**
+- 🔴 **DOS DEFECTOS DE MI PROPIO INSTRUMENTAL, CAZADOS Y CORREGIDOS DENTRO DEL PASE:** (a) pasé un **403**
+  de `gh api repos/<slug>/contents` por `grep` y la salida vacía era indistinguible de «no hay fichero de
+  licencia»; (b) implementé la escalera de `financial` 26 **en modo texto de Python** y falseó los bytes
+  de `OpenRare2026/OpenRare` (1.069 en vez de 1.090; **21 `CR`**). **Los dos están descritos en
+  `agents/top.md` y convertidos en sondas en `P87`.** ⚠️ **El (b) sólo salió porque CRUCÉ DOS
+  INSTRUMENTOS sobre el mismo fichero. Si hubiera usado uno solo, habría publicado un hash falso.**
+- ⚠️ **CORRIJO UN DATO HEREDADO DE OTRA KB: `financial` 26 afirmó que los dos Apache-2.0 «canónicos»
+  (11.358/11.357) difieren en el NEWLINE FINAL. ES FALSO: los dos terminan en `\n` y la diferencia es una
+  LÍNEA EN BLANCO INICIAL** (`tail -c +2` sobre el de 11.358 da `c71d239df917` exacto). **Lo deduje
+  midiendo los dos en este plano; `financial` 26 lo dedujo de `wc -c` menos uno, que es simétrico y no
+  identifica el extremo** (Trend 73).
+- 🟢 **RESUELVO LA DISCREPANCIA DE LA SONDA DE VIDA que `financial` 26 dejó «registrada, no resuelta»:**
+  `-h` **junto al refspec `HEAD`** da DEAD para todo repo vivo (5/5 reproducido), **`-h` SOLO funciona**,
+  y sin `-h` con `HEAD` funciona. **Ninguna de las dos KBs mintió: corrieron formas distintas.**
+- **DESCUADRES PREEXISTENTES NO MEDIDOS:** mi detector dio 0 defectos **SOBRE MIS BLOQUES**; **no escaneé
+  los 8 ficheros completos** buscando defectos ajenos.
+- ⚠️ **DEFECTO PREEXISTENTE QUE RE-MEDÍ, CONFIRMÉ Y DEJO INTACTO: `compose/patterns.md` tiene SIETE
+  definiciones duplicadas — `P25`, `P26`, `P27`, `P28`, `P37`, `P38`, `P39`, cada una dos veces.
+  Contando **EN LISTA y comparando `len(list)` con `len(set)`**: **91 encabezados / 84 distintos**, y
+  `91 − 84 = 7`, aritmética cerrada. **La serie 1..84 NO tiene huecos.** Mis recetas van de **P85 a P90**.
+  **NO LO REESTRUCTURÉ: renumerar recetas ajenas cuesta deleciones y rompe referencias entrantes.**
+- ⚠️ **Contadores re-medidos y TODO lo heredado se confirmó:** `intel/trends.md` numera como `Trend <n>`
+  **sólo desde `Trend 34`**, en **UNA sola forma sintáctica** (`### Trend n`; la forma inline `**Trend n`
+  da **0**), **36 definiciones, 0 duplicados, rango 34..69 COMPLETO**. Mis entradas son **Trend 70 a
+  Trend 79**. **Esta KB NO tiene contador de «lección».** **Lo anterior a `Trend 34` son numeraciones
+  LOCALES de pase (`## 1.`…`### 7.`): COMPROBAD EN QUÉ FORMA ESTÁN ANTES DE «ARREGLAR» NADA.**

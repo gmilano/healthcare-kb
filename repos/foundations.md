@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -1688,3 +1688,64 @@ escribir el pegamento y la traza, y eso es ingeniería de semanas, no de años.*
 sistema más adoptado del plano, mientras las librerías BSD-3-Clause de IMS son las que un filtro
 automático habría DESCARTADO por decir `NOASSERTION` (Trend 61). El reparto correcto es: se CONSTRUYE
 sobre las de IMS, y se corre AL LADO de CanReg5 hablando por sus exportaciones, nunca forkeándolo.**
+
+## Pase 2026-12-07 (c26) — el substrato de la enfermedad rara es el más completo de esta KB y su pieza MÁS CENTRAL es la ÚNICA sin concesión legible: la ontología que define el plano tiene un `LICENSE` de 90 BYTES que es un PUNTERO
+
+**`c24` cerró diciendo que el plano de la IAAS NO TENÍA substrato. `c25` midió un substrato completo,
+oficial y permisivo. Este plano tiene el substrato MÁS RICO de los tres — y el defecto se ha mudado al
+VOCABULARIO: el formato es BSD-3-Clause, el corpus es BSD-3-Clause, el modelo común es MIT, y la
+ONTOLOGÍA, que es de lo que dependen todos, no tiene concesión que leer.**
+
+### El substrato del plano, verificado por bytes
+
+| Repo | Licencia (por bytes) | Qué aporta | ★ / forks | Push | Región |
+|---|---|---|---|---|---|
+| [`obophenotype/human-phenotype-ontology`](https://github.com/obophenotype/human-phenotype-ontology) | ⛔ **PUNTERO, NO CONCESIÓN** — `LICENSE.md` = **90 B / `534f0ba30b74`**, cuyo contenido íntegro es *«Please read the license explanation at the [HPO website](https://hpo.jax.org/app/license)»*. **API: `NOASSERTION`, Y LA API TIENE RAZÓN** | **El vocabulario del plano.** La ontología de rasgos clínicos humanos sobre la que se construye TODO lo demás | **391★** | **2026-12-07** | Global |
+| [`ga4gh/phenopacket-schema`](https://github.com/ga4gh/phenopacket-schema) | **BSD-3-Clause** (1.544 B / `e719a5083705`) | **El formato de cable del plano.** Esquema GA4GH de Phenopacket: el paquete de fenotipo + genotipo que se intercambia entre centros | **105★** | **2026-12-07** | Global |
+| [`monarch-initiative/phenopacket-store`](https://github.com/monarch-initiative/phenopacket-store) | **BSD-3-Clause** (1.505 B / `fbf52d70fd8b`) | **El banco de pruebas.** Colección de Phenopackets reales de enfermedad mendeliana: permite construir y evaluar el canal entero **sin PHI** | **44★** | **2026-12-07** | Global |
+| [`BIH-CEI/rd-cdm`](https://github.com/BIH-CEI/rd-cdm) | **MIT** (1.121 B / `c9359cbff49a`) | **El modelo común de datos** de enfermedad rara basado en ontologías, armonizando registros internacionales. Del Berlin Institute of Health / Charité | 9★ | **2026-12-07** | EMEA |
+| [`orphanet-rare-diseases-issues/RD-CODE`](https://github.com/orphanet-rare-diseases-issues/RD-CODE) | **CC BY 4.0** (376 B / `f0d3734b6fa3`; **API dice `NOASSERTION`: FALSO NEGATIVO**) | **Los ficheros de codificación ORPHAcode** del proyecto RD-CODE, incluido el código **`ORPHA:616874`** para el paciente **sin diagnóstico determinado** | 14★ | 2026-07-02 | EMEA |
+| [`exomiser/Exomiser`](https://github.com/exomiser/Exomiser) | ⚠️ **AGPL-3.0** (34.519 B / `d8de517917a5`) | **El priorizador de variantes de referencia mundial.** El motor que convierte fenotipo + exoma en una lista ordenada de genes candidatos | **275★** | 2026-11-04 | Global |
+| [`populationgenomics/talos`](https://github.com/populationgenomics/talos) | **MIT** (1.087 B / `d0808921e11a`) | **REANÁLISIS** de variantes: el caso de uso recurrente del plano. **El único motor permisivo de volumen** | **91★** | 2026-12-06 | APAC |
+| [`anergictcell/pyhpo`](https://github.com/anergictcell/pyhpo) | **MIT** (1.070 B / `6b7254268ea8`) | Librería Python de análisis, filtrado e inspección de la HPO: la dependencia práctica de la capa de arriba | 29★ | 2025-03-09 | Global |
+| [`TheJacksonLaboratory/HPOworkbench`](https://github.com/TheJacksonLaboratory/HPOworkbench) | **BSD-3-Clause** (1.522 B / `ee366a16c6d2`) | Banco de trabajo de la HPO, **del laboratorio que la publica**. ⚠️ **Parado desde 2023-09-17** | 22★ | 2023-09-17 | North America |
+| [`P2GX/ga4ghphetools`](https://github.com/P2GX/ga4ghphetools) | **BSD-3-Clause** (1.501 B / `11c271891b32`) | Implementación en **Rust** del utillaje del esquema Phenopacket | 1★ | 2026-12-02 | Global |
+| [`phenopackets/phenopacket-tools`](https://github.com/phenopackets/phenopacket-tools) | ⚠️ **GPL-3.0** (35.244 B / `692ed23d3940`) | Construcción, conversión y validación de Phenopackets. ⚠️ **MISMA FAMILIA QUE EL ESQUEMA BSD-3 Y LICENCIA INCOMPATIBLE CON UN ENTREGABLE CERRADO** | 21★ | 2026-06-15 | Global |
+| [`Orphanet/Orphadata_aggregated`](https://github.com/Orphanet/Orphadata_aggregated) | ⛔ **SIN FICHERO DE LICENCIA** (18 nombres; `README.md` = 200 de control) | Extracción oficial de la base de conocimiento de **Orphanet**: la nomenclatura de referencia europea | **63★** | 2026-06-29 | EMEA |
+
+**12 filas reales, licencia leída por bytes el 2026-12-07, existencia por `git ls-remote <url> HEAD`.**
+
+### 🔴 El hallazgo de substrato, y es una forma de defecto de licencia que esta KB no tenía
+
+**`pointer` daba CERO apariciones en las 16.922 líneas de esta KB antes de este pase.** El
+`LICENSE.md` de la HPO son **90 bytes** y **no concede nada**: remite a una página web.
+
+==> ***!!! **LA PIEZA MÁS CENTRAL DEL PLANO ES LA ÚNICA QUE NO SE PUEDE RESOLVER POR EL CANAL QUE ESTA KB
+USA PARA TODO LO DEMÁS. Y es peor que «sin licencia»: un repo SIN fichero deja claro que no hay concesión,
+mientras un PUNTERO de 90 B PARECE una licencia, pasa cualquier comprobación de existencia de fichero, y
+sólo se descubre leyendo los bytes.** ⇒ **UN INGESTOR QUE COMPRUEBA «¿existe LICENSE?» MARCA ESTE REPO
+COMO LICENCIADO. UN FILTRO SPDX LO MARCA «SIN LICENCIA». LAS DOS RESPUESTAS SON FALSAS: LA CORRECTA ES
+«LA CONCESIÓN ESTÁ FUERA DEL REPOSITORIO Y HAY QUE IR A BUSCARLA».** !!!***
+
+🔴 **Y NO PUDE IR A BUSCARLA: `hpo.jax.org` da `getaddrinfo ENOTFOUND` por la política de red de la
+sesión, igual que `obofoundry.org`. PARÉ EN EL SEGUNDO HOST por la disciplina heredada en vez de
+acumular fallos.** Lo que sí se midió por canal secundario, **y las fuentes SE CONTRADICEN, así que queda
+como CONFLICTO REGISTRADO Y NO RESUELTO**: una guía describe la HPO como **CC BY 4.0**; **OBO Foundry
+lista la licencia como `hpo`, es decir CUSTOM Y NO ESTÁNDAR**; y texto antiguo reproducido por HL7 y NIF
+dice que se puede usar **«sin licencia para cualquier propósito»** con condiciones de atribución y de
+**no alterar el contenido ni las relaciones lógicas**. ⚠️⚠️ **LA ÚLTIMA CONDICIÓN, SI SIGUE VIGENTE, ES
+LA QUE IMPORTA Y NO TIENE NADA QUE VER CON LO COMERCIAL: «no alterar las relaciones lógicas» CHOCA
+DIRECTAMENTE CON PODAR O EXTENDER LA ONTOLOGÍA, QUE ES LO PRIMERO QUE HACE CUALQUIER PROYECTO DE
+INGENIERÍA SOBRE ELLA. NO SE LE DICE A UN CLIENTE QUE LA HPO ES CC BY 4.0 SOBRE ESTA EVIDENCIA.**
+**ITEM ABIERTO Nº 1 DEL PASE: una ejecución con otra política de red cierra esto leyendo UNA página.**
+
+### ⚠️ Lo que este substrato NO tiene, y es la medida que abre el encargo
+
+- **CERO soporte de la codificación ORPHAcode en el punto de atención.** El substrato cubre
+  INVESTIGACIÓN (esquema, corpus, priorizador) y NO cubre el acto administrativo de **codificar al
+  paciente en el sistema del hospital**. `orphacode` devuelve **9 repos en todo el mundo**, el techo son
+  **3★**, y **ninguno es un conector a un HIS**.
+- **CERO implementaciones del instrumento japonés.** Ni del 臨床調査個人票, ni del canal de registro del
+  指定難病患者データベース. **Es el único deber duro del plano y tiene cero código abierto** (Trend 76).
+- **El `phenopacket-store` es el único banco de pruebas, y es de enfermedad MENDELIANA.** No hay corpus
+  abierto de enfermedad rara NO genética, que es una parte grande del plano.

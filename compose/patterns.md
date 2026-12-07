@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -2982,3 +2982,183 @@ ministerio no es «nuestro modelo es bueno», es **«su propio sistema de regist
 salida»**. ⚠️ **Y el límite de alcance, repetido porque es donde se pierde el encargo: CanReg5 es
 POBLACIONAL y recibe casos YA ABSTRAÍDOS. No abstrae historias clínicas. No se propone como respuesta
 a un encargo de auto-abstracción (eso es P79).**
+
+## P85 — Codificador ORPHAcode asistido con el clínico como FIRMANTE, sobre cinco piezas permisivas que ya existen (EMEA primero)
+
+**El hueco al que responde:** `orphacode` devuelve **9 repos en todo el mundo**, techo **3★**, y
+**ninguno conecta con un HIS**. La infraestructura europea existe (ORPHAcodes en los elementos comunes de
+todos los registros ERN, catálogo My Health@EU, proyecto OD4RD) y **el conector al punto de atención no**.
+
+**Las piezas, todas con licencia leída por bytes el 2026-12-07:**
+
+1. **Vocabulario y nomenclatura** — [`berntpopp/orphanet-link`](https://github.com/berntpopp/orphanet-link)
+   (**MIT**, 1.067 B / `70de6154da63`) como servidor MCP de Orphanet, y
+   [`berntpopp/hpo-link`](https://github.com/berntpopp/hpo-link) (**MIT**, el mismo fichero) para HPO.
+2. **Extracción de fenotipo desde la nota** — [`phentrieve/phentrieve`](https://github.com/phentrieve/phentrieve)
+   (**MIT**, 1.067 B / `45795f67a024`), que mapea texto clínico libre a términos HPO.
+3. **Identidad de enfermedad** — [`andrawaag/rare-disease-reconciliator`](https://github.com/andrawaag/rare-disease-reconciliator)
+   (**MIT**, 1.090 B / `7724fe860772`) para reconciliar Orphanet ↔ OMIM ↔ MONDO, **que es el problema
+   real**: el mismo trastorno tiene tres identificadores y el registro quiere uno concreto.
+4. **Los ficheros de codificación** — [`orphanet-rare-diseases-issues/RD-CODE`](https://github.com/orphanet-rare-diseases-issues/RD-CODE)
+   (**CC BY 4.0**, 376 B / `f0d3734b6fa3`), **que es redistribuible, al contrario que casi todo lo demás**.
+5. **Modelo de datos de destino** — [`BIH-CEI/rd-cdm`](https://github.com/BIH-CEI/rd-cdm) (**MIT**,
+   1.121 B / `c9359cbff49a`). ⛔ **NO uses `BIH-CEI/rarelink` del mismo grupo: su `LICENSE` NO es
+   Apache-2.0 (4(d) reescrita, subcláusula (e) inventada — Trend 72).**
+
+**Cómo se cablea:** nota clínica → `phentrieve` propone términos HPO → `hpo-link` y `orphanet-link`
+resuelven y jerarquizan → el reconciliador propone **un** ORPHAcode con sus equivalentes → **se presenta
+al clínico como BORRADOR CITADO, con el término HPO que lo sostiene y el fragmento de la nota que lo
+originó** → **el clínico firma** → se escribe en el `rd-cdm`.
+
+**Qué evidencia produce:** por cada código asignado, la cadena término HPO → fragmento de origen →
+identificador reconciliado → firmante y sello de tiempo. **Es la guía de uso homogéneo que el propio
+proyecto RD-CODE declara que falta** (Trend 79).
+
+⚠️ **EL LÍMITE DE ALCANCE QUE DECIDE EL ENCARGO: el ORPHAcode NO ESTÁ EN EL TEXTO LEGAL DEL EHDS y muchos
+Estados no tienen mandato exigible. NO se vende esto como cumplimiento del EHDS. Se vende como
+PREPARACIÓN, y el argumento honesto es que el coste de codificar retrospectivamente una cohorte entera
+cuando llegue el mandato es mayor que el de codificar en el flujo desde ahora.**
+
+**TEST DE ACEPTACIÓN (ejecutable, sin contraparte ni credencial):** tomar N casos de
+[`monarch-initiative/phenopacket-store`](https://github.com/monarch-initiative/phenopacket-store)
+(**BSD-3-Clause**, 1.505 B / `fbf52d70fd8b`), que traen fenotipo y diagnóstico ya curados; **ocultar el
+diagnóstico**; pasar la narrativa por la cadena; y medir **en qué proporción el ORPHAcode propuesto en
+las k primeras posiciones coincide con el curado**. ⚠️ **ESTE TEST NO REQUIERE PHI, NI BAA, NI PERMISO DE
+NADIE: el corpus es público y permisivo. NO HAY EXCUSA PARA NO EJECUTARLO.**
+
+## P86 — Reanálisis anual de la cohorte no diagnosticada con el ÚNICO motor permisivo del plano (Global, North America primero)
+
+**Por qué es la receta con mejor relación valor/riesgo del pase:** el paciente de enfermedad rara sin
+diagnóstico no es un caso cerrado, es una **cohorte que se reanaliza** — las ontologías y las bases de
+variantes cambian cada año, así que el mismo exoma rinde distinto en 2027 que en 2026. **Y es un trabajo
+recurrente, que es la forma de ingreso que un studio quiere.**
+
+**La pieza central y la razón de elegirla:** [`populationgenomics/talos`](https://github.com/populationgenomics/talos)
+(**MIT**, 1.087 B / `d0808921e11a`, **91★**, push 2026-12-06) hace exactamente reanálisis **y es el ÚNICO
+motor permisivo de volumen del plano**. ⚠️ **Los alternativos son todos copyleft y eso NO los descarta,
+los COLOCA: `Exomiser` (AGPL-3.0, 34.519 B), `seqr` (AGPL-3.0, 34.520 B, 222★).**
+
+**Cómo se cablea sin contaminar el entregable:** `talos` (MIT) corre como el motor del studio;
+**`seqr`/`Exomiser` se corren AL LADO como SEGUNDA OPINIÓN, hablando por sus interfaces, nunca
+forkeados**; el intercambio entre todo es **Phenopacket** (`ga4gh/phenopacket-schema`, **BSD-3-Clause**,
+1.544 B / `e719a5083705`). ⛔ **NO metas [`phenopackets/phenopacket-tools`](https://github.com/phenopackets/phenopacket-tools)
+en un entregable cerrado: es GPL-3.0 (35.244 B) aunque el esquema sea BSD-3. Usa
+[`P2GX/ga4ghphetools`](https://github.com/P2GX/ga4ghphetools) (BSD-3-Clause, 1.501 B / `11c271891b32`)
+para el utillaje.**
+
+**Qué evidencia produce:** la **línea base**. Rendimiento de la cohorte antes y después, por año de
+reanálisis, con la versión de cada ontología y base de variantes fijada en el informe.
+⚠️⚠️ **Y ESTE ES EL PUNTO DE TODO EL PASE: el comprador de este plano NO es cumplimiento, es desarrollo
+clínico o un programa de genómica (Trend 78), Y ESE COMPRADOR EXIGE UNA LÍNEA BASE, algo que el comprador
+de cumplimiento nunca pide. Un studio que llega sin plan de medición de línea base pierde este encargo
+aunque su pipeline sea mejor.**
+
+**TEST DE ACEPTACIÓN:** congelar dos cortes de ontología separados por ≥12 meses, correr la misma cohorte
+de `phenopacket-store` contra los dos y **demostrar que el delta de rendimiento es atribuible al cambio
+de ontología y no al código**. Si no se puede atribuir, el informe anual no vale nada.
+
+## P87 — Compuerta de licencia v10: las CUATRO formas nuevas de c26, y por qué la lectura en modo texto hay que prohibirla (global)
+
+**`c25` dejó la compuerta en v9. Este pase añade cuatro formas, una de ellas en el PROPIO INSTRUMENTO.**
+
+1. **PUNTERO DE LICENCIA.** Un `LICENSE` que no concede nada y remite a una web.
+   **Sonda:** si el fichero existe y mide **< 400 B** y contiene `http`, **NO ES UNA CONCESIÓN**.
+   Caso: `obophenotype/human-phenotype-ontology`, **90 B / `534f0ba30b74`**. **Clasificar como
+   `CONCESIÓN FUERA DEL REPOSITORIO`, nunca como «licenciado» ni como «sin licencia».**
+2. **OTORGAMIENTO MODIFICADO QUE SE PRESENTA COMO Apache-2.0.** **Sonda:** comparar token a token contra
+   el cuerpo canónico (**1.413 tokens hasta `APPENDIX`**) y **mirar expresamente la 4(d)**; exigir que
+   exista la frase `The contents of the NOTICE file are for informational purposes only` y que **no haya
+   subcláusula `(e)`**. Casos: `BIH-CEI/rarelink` (6 desvíos, 3 sustantivos) y
+   `Wilhelm-Foundation/rare-archive` (3 desvíos).
+3. **`NOASSERTION` VERDADERO SOBRE UN FICHERO QUE DICE «Apache».** **Regla:** un `NOASSERTION` sobre un
+   fichero cuyo encabezado nombra una licencia conocida es **una señal de LEER, no de descartar**.
+4. 🔴 **LECTURA EN MODO TEXTO QUE FALSEA LOS BYTES.** **Sonda:** `open(p,'rb')` **siempre**; y si
+   `len(bytes) != len(texto.encode())`, **el fichero tiene CRLF y cualquier hash calculado en modo texto
+   es una huella del DECODIFICADOR**. Caso: `OpenRare2026/OpenRare`, **1.090 B / `35f14f1cb3bd`** reales
+   contra **1.069 B / `7d8e374e80c6`** en modo texto; **21 `CR`; 1.090 − 21 = 1.069, aritmética exacta.**
+   **1 de 15 ficheros de este pase.**
+
+**Y las dos sondas de canal, corregidas:**
+- ⛔ **`gh api repos/<slug>/contents` da 403 para todo repo no adjuntado, y pasar ese 403 por `grep`
+  produce SILENCIO indistinguible de «no hay fichero».** Sólo `search/*` y `raw.githubusercontent.com`
+  alcanzan repos ajenos. **NUNCA filtres salida de `gh api` sin comprobar el código.**
+- ⛔ **Un control de canal de un solo `README.md` es él mismo un falso negativo:** `muccg/rdrf` da
+  `README.md` = 404 y está VIVO (su fichero es `README.rst`). **Usa varios nombres; basta UNO en 200.**
+
+🟢 **Y la sonda de vida, RESUELTA DEFINITIVAMENTE, que llevaba dos pases en conflicto entre KBs:**
+`financial` 26 midió que `git ls-remote --exit-code -h <url> HEAD` da **DEAD para todo repo vivo**, pero
+`c25` de esta KB reportó **33/33 vivos** con una línea que menciona `-h`. **Reproducido aquí: con `-h` y
+`HEAD` → 5/5 DEAD; sin `-h` y con `HEAD` → 5/5 LIVE; CON `-h` Y SIN `HEAD` → LIVE.** ==> ***!!! **LA
+COMBINACIÓN ROTA ES `-h` JUNTO AL REFSPEC `HEAD`, PORQUE `-h` LIMITA EL LISTADO A *HEADS* Y ENTONCES SE
+PIDE UNA RAMA LLAMADA «HEAD», QUE NO EXISTE NUNCA. `-h` SOLO FUNCIONA. LA DISCREPANCIA ENTRE LAS DOS KBs
+QUEDA CERRADA: NINGUNA MINTIÓ, CORRIERON FORMAS DISTINTAS. FORMA PRESCRITA, UNA SOLA:
+`git ls-remote --exit-code <url> HEAD`, Y SIEMPRE CON CONTROL NEGATIVO.** !!!***
+
+## P88 — El Phenopacket como FRONTERA DE LICENCIA entre el sistema del cliente y el entregable del studio (global)
+
+**El hallazgo de arquitectura que esta receta explota:** las **7** plataformas del plano son copyleft en
+**6** (AGPL ×2, GPL, LGPL, EUPL) y la única permisiva es un registro de *investigadores*, no de
+pacientes. **No existe ninguna plataforma de registro de pacientes de enfermedad rara con licencia
+permisiva en el mundo.**
+
+**La receta, y es de una línea:** poner la frontera de licencia **en el esquema de intercambio**, no en
+el motor. A un lado, el sistema del cliente (`seqr` AGPL-3.0, `radar` AGPL-3.0, `rosalution` GPL-3.0,
+`katsu` LGPL-3.0) **corriendo tal cual, sin fork**. Al otro, el pegamento del studio en **MIT**. En
+medio, **`ga4gh/phenopacket-schema` (BSD-3-Clause, 1.544 B / `e719a5083705`)**, que **ninguno de los dos
+lados contamina** — y que es **exactamente el contrato que `katsu` ya habla de forma nativa**.
+
+**Por qué funciona y no es un truco:** un estándar que nadie puede redistribuir no se adopta, así que
+**el esquema de intercambio es estructuralmente el punto más permisivo de cualquier pila** (Trend 74).
+⇒ **Generalización para cualquier industria: cuando los motores de un plano son copyleft, busca el
+formato de cable; si el formato es permisivo, la frontera del entregable va ahí, y la discusión de
+licencia se termina antes de empezar.**
+
+**Qué evidencia produce:** un diagrama de dependencias en el que **ninguna unidad de compilación del
+studio enlaza con código copyleft**, demostrable con el manifiesto de dependencias y no con una promesa.
+
+## P89 — Preparación de borrador del 臨床調査個人票 del lado LIMPIO de la frontera LGWAN (APAC, Japón)
+
+**La restricción que define la receta, y no es legal sino topológica:** el canal del
+**指定難病患者データベース** exige **`LGWAN`**, la red administrativa cerrada japonesa. **NINGÚN AGENTE EN
+NUBE LA ALCANZA.** Y el censo en japonés da **0 real sobre 12** (Trend 76): el país con el único mandato
+nominal del mundo no tiene código abierto encima.
+
+**La arquitectura obligada:** el agente **nunca** toca el canal. Prepara el **borrador** del
+臨床調査個人票 y del 医療意見書 del lado abierto, con sus citas a la historia clínica; **el 指定医 revisa,
+corrige y es quien cruza la frontera y registra**. ⇒ **El entregable es la PREPARACIÓN y la TRAZA, no el
+envío. Quien prometa envío automático no ha leído el requisito de red.**
+
+**Qué evidencia produce:** por cada campo del borrador, el fragmento de origen y la versión del formulario
+usada. **Y el registro explícito del consentimiento explicado al paciente, que la propia guía del MHLW
+exige.**
+
+⚠️ **DOS ITEMS DECLARADOS ABIERTOS SOBRE ESTA RECETA, porque construir sin cerrarlos es caro:**
+**(a) CONFLICTO DE FECHAS SIN RESOLVER** — el MHLW sitúa el arranque del registro en línea en
+**令和5年10月 (oct-2023)** y la prefectura de Kagawa fecha la función de 難病 en **令和6年4月 (abr-2024)**.
+**(b) Los manuales medidos son el 2.50 de administraciones (sep-2026) y el 2.40 de centros (ago-2025):
+NO SE LEYERON, sólo se localizaron.** **El cliente japonés tiene los dos y la primera reunión debe pedirlos.**
+
+## P90 — La tabla de equivalencia regional como entregable, porque en LATAM no hay nada que bifurcar (LATAM)
+
+**La medida que lo justifica:** `enfermedades raras` → **23** repos, todos **0–2★ y sin licencia**, casi
+todos trabajos de fin de grado; `doenças raras` → **18**, con exactamente **DOS** piezas con licencia
+legible ([`josircg/saudesraras`](https://github.com/josircg/saudesraras), **EUPL-1.2**, 13.865 B /
+`6e5399ad2f45`; y [`albertolopes/apemigos`](https://github.com/albertolopes/apemigos), **MIT**).
+**Contra 1.640 en inglés.** ⇒ **No hay base regional que forkear. Por eso el artefacto facturable es la
+TABLA, no el código.**
+
+**Qué contiene la tabla, y es trabajo de analista, no de programador:** para cada país, el instrumento
+vigente y su JERARQUÍA NORMATIVA, la definición de prevalencia que usa, el vocabulario que exige, y el
+canal al que hay que entregar. **Brasil es el caso que enseña por qué la jerarquía es una columna y no
+una nota al pie: su política vive en la Portaria GM/MS nº 199/2014, define enfermedad rara como hasta
+65 por 100.000 (art. 3), y hay un `PL 4.997/2024` en trámite —audiencia pública 18-03-2026— cuya autora
+argumenta que la portaria es FRÁGIL Y REVOCABLE** (Trend 77).
+
+**La regla de construcción que se deriva de eso:** **el entregable se ancla en la DEFINICIÓN
+EPIDEMIOLÓGICA (65/100.000), que es estable sea cual sea el vehículo legal, y NO en la portaria, cuya
+jerarquía está en disputa abierta en el Congreso.**
+
+⚠️ **HUECOS DECLARADOS DE ESTA RECETA: Chile (Ley Ricarte Soto), Argentina (Ley 26.689), México y
+Colombia NO SE PUDIERON VERIFICAR en este pase — la búsqueda devolvió sólo material brasileño y lo digo
+en vez de rellenarlo. La tabla sale con Brasil instrumentado y los otros cuatro como CASILLA ABIERTA,
+que es más honesto y más útil que cuatro filas inventadas.**

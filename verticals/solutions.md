@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -953,3 +953,47 @@ de bajos recursos y **ofrece personalización bajo «acuerdos de recuperación d
 HOSPITALARIO/CENTRAL que abstrae y notifica caso a caso. SON DOS VERTICALES, NO UNA. CanReg5 no
 abstrae historias clínicas: recibe casos ya abstraídos. No se propone CanReg5 como respuesta a un
 encargo de auto-abstracción.**
+
+## Pase 2026-12-07 (c26) — la vertical de la enfermedad rara EXISTE, se llama `RDRF`, y es el primer «Odoo» de esta KB que está MUERTO: 3 años y medio sin push y SIN FICHERO DE LICENCIA
+
+**`c25` encontró en `CanReg5` un «Odoo» vivo, adoptado y GPL-3.0. Este plano tiene la figura equivalente
+y está en el estado opuesto: la plataforma de registro de referencia está abandonada, y las que SÍ están
+vivas son registros de UNA enfermedad o de UN país, no plataformas generales.**
+
+### Las plataformas reales del plano, medidas
+
+| Plataforma | Repo | Licencia (por bytes) | Estado medido | Qué es |
+|---|---|---|---|---|
+| **RDRF** (Rare Disease Registry Framework) | [`muccg/rdrf`](https://github.com/muccg/rdrf) | ⛔ **SIN FICHERO DE LICENCIA** (18 nombres; canal controlado por **`README.rst` = 200**). **API afirma `AGPL-3.0`: AFIRMACIÓN NO VERIFICADA** | ⛔ **MUERTO: último push 2023-07-19**, 18★ | La herramienta de propósito general para **crear registros de enfermedad rara** sin programar. Es la figura «Odoo» del plano |
+| **RADAR** | [`renalreg/radar`](https://github.com/renalreg/radar) | ⚠️ **AGPL-3.0** (34.280 B / `45bd5efa5e66`) | 🟢 **VIVO: push 2026-12-07**, 7★ | Registro de enfermedad rara **renal** del Reino Unido, en producción |
+| **Rosalution** | [`uab-cgds-worthey/rosalution`](https://github.com/uab-cgds-worthey/rosalution) | ⚠️ **GPL-3.0** (35.149 B / `3972dc9744f6`) | 🟢 **VIVO: push 2026-12-03**, 10★ | Workbench que asiste al investigador en el estudio de variación genética caso a caso |
+| **Katsu** (Bento) | [`bento-platform/katsu`](https://github.com/bento-platform/katsu) | ⚠️ **LGPL-3.0** (7.652 B / `e3a994d82e64`) | 🟢 **VIVO: push 2026-12-06**, 5★ | Servicio de metadatos **basado en Phenopackets** de la plataforma Bento |
+| **seqr** | [`broadinstitute/seqr`](https://github.com/broadinstitute/seqr) | ⚠️ **AGPL-3.0** (34.520 B / `57c8ff33c9c0`) | 🟢 **VIVO: push 2026-12-07**, **222★** | **La plataforma de análisis de genómica de enfermedad rara más adoptada del mundo**, del Broad Institute |
+| **RDP** | [`PavlidisLab/rdp`](https://github.com/PavlidisLab/rdp) | **Apache-2.0** (**11.357 B / `c71d239df917`**) | 🟡 push 2026-06-16, 5★ | Registro de **investigadores** por gen, del programa canadiense de modelos de enfermedad rara |
+| **Saúde Raras** | [`josircg/saudesraras`](https://github.com/josircg/saudesraras) | ⚠️ **EUPL-1.2** (13.865 B / `6e5399ad2f45`) | 🟡 push 2026-11-02, 1★ | Plataforma web brasileña que registra y da soporte a doenças raras. ⚠️ **Proyecto brasileño bajo la licencia pública de la UNIÓN EUROPEA** |
+
+**7 filas reales, licencia por bytes el 2026-12-07.**
+
+### 🔴 El hallazgo de arquitectura de licencia, y decide cómo se customiza
+
+**De las 7 plataformas, SEIS son copyleft (AGPL ×2, GPL, LGPL, EUPL) y la única permisiva —`rdp`— es un
+registro de INVESTIGADORES, no de pacientes.** ==> ***!!! **NO HAY NINGUNA PLATAFORMA DE REGISTRO DE
+PACIENTES DE ENFERMEDAD RARA CON LICENCIA PERMISIVA EN EL MUNDO. La regla de personalización de esta KB
+se aplica en su forma más estricta: `seqr`, `radar`, `rosalution` y `katsu` SE CORREN AL LADO y se habla
+con ellos por sus interfaces; NO SE FORKEAN. Y el candidato obvio a forkear —`RDRF`, que es la única
+plataforma GENERAL— es justamente el que NO TIENE FICHERO DE LICENCIA Y LLEVA TRES AÑOS Y MEDIO PARADO:
+forkearlo sería heredar un proyecto muerto sin concesión que leer.** !!!***
+
+🟢 **Dónde SÍ se pone IA encima sin tocar la licencia: `seqr` es AGPL y es el sistema que el cliente YA
+TIENE.** La capa agéntica se monta **fuera**, consumiendo y devolviendo **Phenopackets** —que son
+**BSD-3-Clause**— y los Phenopackets son exactamente el contrato que `katsu` ya habla. ⇒ **El Phenopacket
+es la frontera de licencia del plano: a un lado el copyleft del sistema del cliente, al otro el MIT del
+pegamento del studio, y en medio un esquema BSD-3-Clause que ninguno de los dos contamina.**
+
+### ⚠️ El hueco de vertical que sí existe, y es concreto
+
+**NINGUNA de las 7 plataformas codifica ORPHAcode en el punto de atención, y NINGUNA emite al canal de
+un registro nacional.** Las 7 son plataformas de **investigación o de cohorte**, no de **notificación**.
+⇒ **La vertical ausente es el CODIFICADOR ADMINISTRATIVO: la pieza que mira la historia del paciente, se
+pronuncia sobre el ORPHAcode y deja la decisión firmada por una persona. `orphacode` devuelve 9 repos en
+el mundo, techo 3★, y ninguno hace esto.**

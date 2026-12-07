@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -1701,3 +1701,124 @@ ASCO 2026** comparando su abstracción de cáncer colorrectal contra la del regi
 arnés agéntico abierto del mundo en este plano no tiene licencia. c24 midió esta forma en el NHSN y
 predijo que se repetiría; se repite, y con un canal comercial aún más denso. SEGUNDA INSTANCIA: DEJA
 DE SER ANÉCDOTA.**
+
+## Pase 2026-12-07 (c26) — el plano de la enfermedad rara: el ÚNICO plano de esta KB donde la obligación es DÉBIL EN LAS CUATRO REGIONES y la oferta permisiva es la MÁS RICA jamás medida aquí — y eso INVIERTE la tesis de la propia KB
+
+**El plano lo nominó `c23` y lo arrastraron `c24` y `c25` con ★ en el registro de huecos: «`rare disease`
+(enfermedad rara) — heredado virgen, NO censado por mí». Llevaba SEIS pases nominado sin que nadie lo
+abriera. Se abre aquí.**
+
+**Censo propio antes de buscar, con la máscara de secciones de registro de c24** (excluyendo cada
+sección `gap register` / `NOMINADO` / `YA CUBIERTOS` / `censo` desde su encabezado hasta el siguiente de
+profundidad igual o menor): **16 de 16 instrumentos del plano a CERO** — `Orphanet` 0, `ORPHAcode` 0,
+`HPO` 0, `Human Phenotype` 0, `Phenopacket` 0, `Exomiser` 0, `Monarch` 0, `Mondo` 0, `OMIM` 0,
+`undiagnosed` 0, `European Reference Network` 0, `難病` 0, `指定難病` 0, `Ricarte Soto` 0, `26.689` 0,
+`ICF` 0. **Virgen confirmado sobre 16.922 líneas.**
+
+**ATRIBUCIÓN DE LOS NO CEROS, y es el caso de autoenvenenamiento MÁS LIMPIO que ha medido esta KB:**
+`rare disease` dio **8** y `enfermedad rara` dio **7** — **y las 8 están en `intel/market.md` y las 8 son
+NOMINACIONES DEL PROPIO REGISTRO DE HUECOS** (líneas 4233, 4329, 4352, 4485, 4597, 4718, 4851, 4971).
+**CERO contenido real. El término sólo aparece porque pases anteriores lo nominaron: contado sin la
+máscara, el plano se habría declarado «ya cubierto» por su propia nominación.** ⇒ **ES LA PRUEBA
+EMPÍRICA DE POR QUÉ LA MÁSCARA DE c24 ES OBLIGATORIA, no una precaución.**
+
+**Y los dos no ceros que SÍ son contenido real, atribuidos uno a uno:** `GA4GH` dio **6** y `Beacon`
+dio **7**, y son [`ga4gh/vrs`](https://github.com/ga4gh/vrs) y
+[`ga4gh-beacon/beacon-v2`](https://github.com/ga4gh-beacon/beacon-v2) en `repos/foundations.md:324-325`
+— **la capa de FEDERACIÓN GENÓMICA, no el plano de la enfermedad rara.** Adyacencia máxima: misma
+organización de estándares, capa distinta. **`phenotyp` dio 2 y es `digital phenotyping` de salud
+conductual (c14), que es un homónimo exacto y de otro dominio.** ⇒ **Séptimo pase consecutivo en que la
+atribución cambia la decisión: sin ella este plano se descarta por 21 apariciones de las que 19 son ruido.**
+
+### Agentes y sistemas verificados de este plano
+
+Existencia por **`git ls-remote --exit-code <url> HEAD`, SIN `-h`**: **36/36 vivos**, más **2 controles
+negativos inventados** (`gmilano/this-repo-does-not-exist-zzz99`, `obophenotype/no-such-repo-xyz`)
+**correctamente MUERTOS**. Licencia **por bytes** (`curl -s -o f; wc -c < f; sha256sum f`) y por
+**ESCALERA DE NORMALIZACIÓN DE TRES ETAPAS**, reportando la etapa en que se alcanza la identidad.
+⚠️ **Este pase halló CUATRO formas de defecto de licencia y DOS defectos de instrumento propios, uno de
+ellos en la escalera heredada: ver las notas de instrumento al final.**
+
+| Agente / sistema | Licencia (por bytes) | Qué hace | ★ | Push | Región |
+|---|---|---|---|---|---|
+| [`berntpopp/hpo-link`](https://github.com/berntpopp/hpo-link) | **MIT** (1.067 B / `70de6154da63`) | Servidor **MCP** para la Human Phenotype Ontology: búsqueda de término, jerarquía, tesauro. **La pieza que conecta un agente al vocabulario del plano** | 1★ | **2026-12-07** | Global |
+| [`berntpopp/orphanet-link`](https://github.com/berntpopp/orphanet-link) | **MIT** (1.067 B / `70de6154da63`, **idéntico byte a byte al anterior**) | Servidor **MCP** para Orphanet/Orphadata: nomenclatura y relación gen–enfermedad | 1★ | **2026-12-07** | EMEA |
+| [`berntpopp/mondo-link`](https://github.com/berntpopp/mondo-link) | **MIT** (1.067 B / `70de6154da63`, **el mismo fichero**) | Servidor **MCP** para la Mondo Disease Ontology: término y jerarquía `is_a` | 0★ | **2026-12-07** | Global |
+| [`phentrieve/phentrieve`](https://github.com/phentrieve/phentrieve) | **MIT** (1.067 B / `45795f67a024`) | Mapea **texto clínico libre a términos HPO**. Es el paso que convierte una nota en fenotipo consultable | 7★ | **2026-12-07** | Global |
+| [`P2GX/phenoboard`](https://github.com/P2GX/phenoboard) | **MIT** (1.071 B / `468bda948616`) | Curación de HPO con Phenopackets. ⚠️ **El titular del copyright es `Peter Robinson`, autor de la propia HPO: la herramienta es MIT mientras la ontología que cura NO TIENE CONCESIÓN LEGIBLE** | 9★ | **2026-12-07** | Global |
+| [`OpenRare2026/OpenRare`](https://github.com/OpenRare2026/OpenRare) | **MIT** (**1.090 B / `35f14f1cb3bd`**; ⚠️ **CRLF — 21 bytes `CR`**, ver nota de instrumento) | Sistema abierto de análisis genético para diagnóstico de enfermedad rara. **El artefacto agéntico más estrellado del plano Y SÍ TIENE LICENCIA USABLE** | **34★** | 2026-11-27 | Global |
+| [`populationgenomics/talos`](https://github.com/populationgenomics/talos) | **MIT** (1.087 B / `d0808921e11a`) | **REANÁLISIS** de variantes de enfermedad rara. El único motor permisivo de volumen del plano | **91★** | 2026-12-06 | APAC |
+| [`andrawaag/rare-disease-reconciliator`](https://github.com/andrawaag/rare-disease-reconciliator) | **MIT** (1.090 B / `7724fe860772`) | Reconcilia enfermedad rara desde **Orphanet hacia OMIM y MONDO**: el problema de identidad del plano | 0★ | **2026-12-07** | Global |
+| [`kemval/rarepath-ai`](https://github.com/kemval/rarepath-ai) | **MIT** (1.081 B / `46ae5ee67ef7`) | Sistema **multiagente** de diagnóstico: agrega síntomas y busca literatura médica | 2★ | 2026-12-03 | Global |
+| [`open-goat/rare-diseases`](https://github.com/open-goat/rare-diseases) | **Apache-2.0** (**11.358 B / `cfc7749b96f6`**, canónico **exacto**, `APPENDIX` presente) | Agentes que vinculan **fármacos** con enfermedades raras en abierto | 15★ | 2026-12-04 | Global |
+| [`thetahealth/mirobody-rare`](https://github.com/thetahealth/mirobody-rare) | **Apache-2.0** (10.762 B / `4d5a2b0aae89`; **otorgamiento íntegro, apéndice sustituido por el aviso de copyright relleno**) | Codifica narrativa clínica a **HPO**, lee **VCF/Phenopacket** de trío | 11★ | 2026-10-02 | Global |
+| [`Wilhelm-Foundation/rare-archive`](https://github.com/Wilhelm-Foundation/rare-archive) | ⚠️ **Apache-2.0 MODIFICADO** (11.232 B / `6ffb8cf666aa`; **3 desvíos en el otorgamiento**, `excluding those` → `excluding any` en la 4(d)) | IA agéntica de diagnóstico para enfermedad genética rara | 6★ | 2026-05-01 | Global |
+| [`jeffjjohnston/genomics-rare-disease-ai-workflow`](https://github.com/jeffjjohnston/genomics-rare-disease-ai-workflow) | **MIT** (1.072 B / `2f8c1735af40`) | Flujo agéntico experimental de genómica de enfermedad rara | 17★ | 2025-10-11 | North America |
+| [`EclipseCN/PhenoBERT`](https://github.com/EclipseCN/PhenoBERT) | **MIT** (1.066 B / `5d8aadd6264a`) | Reconocimiento automático de términos HPO con aprendizaje profundo | 29★ | 2022-11-29 | APAC |
+| [`anergictcell/pyhpo`](https://github.com/anergictcell/pyhpo) | **MIT** (1.070 B / `6b7254268ea8`) | Librería Python para analizar y filtrar la HPO. **La dependencia práctica de casi toda la capa de arriba** | 29★ | 2025-03-09 | Global |
+| [`monarch-initiative/oncopacket`](https://github.com/monarch-initiative/oncopacket) | **MIT** (1.079 B / `e787f333033b`) | Convierte dato de cáncer a **Phenopacket GA4GH**. ⚠️ **PUENTE DIRECTO AL PLANO DE c25** | 10★ | 2025-08-05 | Global |
+| [`SDH-Lab/Evo-RAD`](https://github.com/SDH-Lab/Evo-RAD) | ⛔ **SIN LICENCIA** (18 nombres, `README.md`=200 de control) | Diagnóstico agéntico **auto-evolutivo** de enfermedad **retiniana** rara. ⚠️ **Toca la nominación `ophthalmolog` de c24 y NO ES ADOPTABLE** | 10★ | 2026-10-22 | APAC |
+
+**17 filas, todas con repo real, licencia leída por bytes el 2026-12-07 y región atribuida. 0 filas de
+cabecera como dato, 0 filas de relleno.**
+
+### 🥇 El hallazgo central del pase, y contradice la ley que esta KB venía construyendo
+
+**Desde `c10` esta KB ha medido quince planos y en TODOS la forma era la misma: una obligación estatal
+fuerte, un formato publicado, y una capa agéntica VACÍA o SIN LICENCIA. La conclusión acumulada era que
+la obligación ARRASTRA la oferta y el hueco está donde la obligación existe y el código no.**
+**Este plano es el contraejemplo, y es nítido en las dos variables a la vez:**
+
+- **La obligación es DÉBIL EN LAS CUATRO REGIONES.** North America **no tiene mandato federal de
+  registro** (la capa de registro es de una ONG); EMEA tiene la infraestructura de codificación pero el
+  ORPHAcode es **voluntario-pero-recomendado y NO está en el texto legal del EHDS**; LATAM lo tiene en
+  **una portaria** (norma infralegal, revocable); **sólo Japón tiene un deber duro y nominal**.
+- **La oferta permisiva es la MÁS RICA que ha medido esta KB:** `rare disease` devuelve **1.640** repos
+  —contra los **26** de NAACCR en c25 y el **1** de `healthcare agent created:>2026-08-01 stars:>=50`—
+  y **17 filas adoptables con licencia leída por bytes**, siete de ellas pusheadas esta semana.
+
+==> ***!!! **LA LEY HAY QUE REESCRIBIRLA, Y LA VARIABLE QUE FALTABA NO ES LA OBLIGACIÓN SINO QUIÉN PAGA
+EL ERROR. En los quince planos anteriores el entregable era EVIDENCIA PARA UN TERCERO —un regulador, un
+pagador, un supervisor— y la evidencia sólo se construye cuando alguien la exige, así que sin exigencia
+no hay código. Aquí el entregable es DIAGNÓSTICO, y lo paga el que lo necesita: el hueco diagnóstico de
+la enfermedad rara se mide en AÑOS por paciente, y ese coste lo soporta el clínico y la familia, NO un
+regulador. ⇒ DONDE EL BENEFICIARIO DEL ACIERTO ES EL MISMO QUE SUFRE EL ERROR, LA OFERTA ABIERTA APARECE
+SIN QUE NADIE LA MANDE. DONDE EL BENEFICIARIO ES UN TERCERO QUE INSPECCIONA, NO APARECE HASTA QUE HAY
+MULTA.** Y la consecuencia comercial invierte la de los quince pases anteriores: **en este plano un
+studio NO vende un paquete de evidencia de inspección — vende RENDIMIENTO DIAGNÓSTICO MEDIDO, y lo
+vende contra una línea base que el cliente ya tiene.** !!!***
+
+### ⚠️ Notas de instrumento — DOS defectos propios, uno en la escalera heredada
+
+🔴 **(1) `gh api repos/<slug>/contents` DEVUELVE 403 PARA TODO REPO NO ADJUNTADO A LA SESIÓN, Y PASAR
+ESE 403 POR `grep` PRODUCE SILENCIO, QUE ES INDISTINGUIBLE DE «NO HAY FICHERO DE LICENCIA».** Lo corrí
+para descubrir nombres de fichero en `muccg/rdrf` y `Orphanet/Orphadata_aggregated` y obtuve salida
+vacía en los dos; **la salida vacía era el cuerpo de un error de autorización, no un listado.**
+⇒ **EN ESTA SESIÓN SÓLO `search/*` Y `raw.githubusercontent.com` ALCANZAN REPOS AJENOS. NUNCA PASES LA
+SALIDA DE `gh api` POR `grep` SIN COMPROBAR EL CÓDIGO: el filtro convierte un error en una ausencia.**
+
+🔴 **(2) EL CONTROL DE CANAL DE UN SOLO `README.md` ES ÉL MISMO UN FALSO NEGATIVO.** `muccg/rdrf` da
+`README.md` = **404** y el repo está **VIVO**: su fichero es `README.rst`. Con el control heredado de un
+solo nombre habría declarado el canal roto y descartado una medición correcta. ⇒ **EL CONTROL DE CANAL
+NECESITA VARIOS NOMBRES (`README.md`, `README.rst`, `README`, `setup.py`, `package.json`): basta UNO en
+200 para que la ausencia de licencia sea afirmable.**
+
+🔴🔴 **(3) LA ESCALERA DE TRES ETAPAS DE `financial` 26 ES CORRECTA EN SU VEREDICTO Y SU COLUMNA DE
+BYTES ES FALSA PARA FICHEROS CRLF, Y LO CACÉ SÓLO PORQUE CRUCÉ DOS INSTRUMENTOS.** Implementada leyendo
+en MODO TEXTO de Python, `OpenRare2026/OpenRare` midió **1.069 B / `7d8e374e80c6`**; el canal de bytes
+(`curl` + `wc -c` + `sha256sum`, estable en **3 lecturas y 3 refs**) da **1.090 B / `35f14f1cb3bd`**.
+**CAUSA: el modo texto de Python aplica *universal newlines* y descarta los `CR` en silencio. El fichero
+tiene 21 `CR`; 1.090 − 21 = 1.069, la aritmética cierra EXACTA.** Es **1 de 15** ficheros de este pase
+con CRLF. ⇒ ***!!! **LA ESCALERA SIGUE SIENDO VÁLIDA PORQUE S1/S2/S3 COLAPSAN ESPACIOS Y SON INMUNES AL
+CR —los 10 cuerpos MIT coincidieron igualmente— PERO SU COLUMNA `raw`/`bytes` HAY QUE CALCULARLA EN MODO
+BINARIO (`open(p,'rb')`), NUNCA EN MODO TEXTO. REPORTAR UN HASH DE BYTES OBTENIDO POR LECTURA DE TEXTO ES
+PUBLICAR UNA HUELLA DEL DECODIFICADOR, NO DEL FICHERO — y es el MISMO modo de fallo que `financial` 26
+denunció del `sha256` crudo, cometido dentro del instrumento que lo sustituía.** !!!***
+
+🟢 **(4) CONFIRMACIÓN CRUZADA DE LAS DOS ANCLAS DE `financial` 26, EN UNA INDUSTRIA SIN RELACIÓN.**
+**MIT: 10 de 10 cuerpos** (`berntpopp` ×3, `phentrieve`, `OpenRare`, `talos`, `rd-cdm`, `phenoboard`,
+`pyhpo`, `oncopacket`) dan **UN SOLO hash ya en S1 (`fe2a9817987f`, 162 tokens)** pese a 10 hashes crudos
+distintos y 1.067–1.121 B de dispersión, **y el S3 es `d39f4bb1c6e7` con 162 tokens, EXACTAMENTE el ancla
+que `financial` 26 publicó.** **Identidad alcanzada en S1, que es evidencia MÁS FUERTE que S3.**
+**Apache-2.0: `open-goat/rare-diseases` da 11.358 B / `cfc7749b96f6` / S1 `59d8f0ba87ad` / 1.413 tokens,
+las CUATRO cifras idénticas a las de `financial` 26.**

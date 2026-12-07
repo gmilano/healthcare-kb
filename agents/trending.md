@@ -1,13 +1,48 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-12-07 (c26) — el plano de la enfermedad rara: la capa agéntica NO está vacía, es MIT, y la escribió UN SOLO AUTOR EN UN DÍA — tres servidores MCP para las tres ontologías del plano
+
+**Lo NUEVO de esta semana en el plano de la enfermedad rara, medido por `pushed_at` sobre `search/repositories`:**
+
+🥇 **EL HALLAZGO DE LA SEMANA, Y ROMPE LA SERIE DE ESTA KB: `berntpopp` publicó TRES servidores MCP
+MIT para las TRES ontologías nucleares del plano, y los tres se pushearon EL MISMO DÍA (2026-12-07).**
+Los tres `LICENSE` son **el MISMO fichero byte a byte: 1.067 B / `70de6154da63`**, medido en los tres.
+
+| Agente / servidor | Repo | Licencia (bytes verificados) | Qué hace | ★ | `pushed` |
+|---|---|---|---|---|---|
+| hpo-link | [berntpopp/hpo-link](https://github.com/berntpopp/hpo-link) | **MIT** (1.067 B / `70de6154da63`) | Servidor MCP para la Human Phenotype Ontology: búsqueda de términos y jerarquía | 1 | 2026-12-07 |
+| orphanet-link | [berntpopp/orphanet-link](https://github.com/berntpopp/orphanet-link) | **MIT** (1.067 B / `70de6154da63`) | Servidor MCP para Orphanet/Orphadata: nomenclatura y relación gen–enfermedad | 1 | 2026-12-07 |
+| mondo-link | [berntpopp/mondo-link](https://github.com/berntpopp/mondo-link) | **MIT** (1.067 B / `70de6154da63`) | Servidor MCP para la Mondo Disease Ontology: términos y jerarquía `is_a` | 0 | 2026-12-07 |
+| phentrieve | [phentrieve/phentrieve](https://github.com/phentrieve/phentrieve) | **MIT** (1.067 B / `45795f67a024`) | Mapea texto clínico libre a términos HPO | 7 | 2026-12-07 |
+| phenoboard | [P2GX/phenoboard](https://github.com/P2GX/phenoboard) | **MIT** (1.071 B / `468bda948616`) | Curación de HPO con Phenopackets. **El autor del copyright es Peter Robinson** | 9 | 2026-12-07 |
+| rare-disease-reconciliator | [andrawaag/rare-disease-reconciliator](https://github.com/andrawaag/rare-disease-reconciliator) | **MIT** (1.090 B / `7724fe860772`) | Reconcilia datos de enfermedad rara desde Orphanet hacia OMIM y MONDO | 0 | 2026-12-07 |
+| rarepath-ai | [kemval/rarepath-ai](https://github.com/kemval/rarepath-ai) | **MIT** (1.081 B / `46ae5ee67ef7`) | Sistema multiagente de diagnóstico: agrega síntomas y busca literatura | 2 | 2026-12-03 |
+| rare-diseases (Open Goat) | [open-goat/rare-diseases](https://github.com/open-goat/rare-diseases) | **Apache-2.0** (11.358 B / `cfc7749b96f6`) | Agentes que vinculan fármacos con enfermedades raras en abierto | 15 | 2026-12-04 |
+
+**Las 8 filas son reales, con URL resuelta por `git ls-remote <url> HEAD` y licencia leída por bytes el
+2026-12-07. No hay fila de cabecera ni de relleno.**
+
+⚠️ **CONTRASTE QUE DEFINE EL PASE: en `c25` el único arnés agéntico de registro de tumores del mundo NO
+TENÍA LICENCIA. Aquí la capa agéntica tiene SIETE artefactos MIT/Apache en siete días.** Y no es que el
+plano esté más regulado — **está MENOS regulado** (ver `intel/trends.md` Trend 70). **La oferta
+permisiva de este plano no la empuja una obligación: la empuja que el problema es un problema de
+BÚSQUEDA, y la búsqueda se puede programar sin permiso de nadie.**
+
+🔴 **TERCER PLANO CONSECUTIVO EN QUE UN AUTOR INDIVIDUAL SUMINISTRA LA CAPA PERMISIVA.** `c24` y `c25`
+lo midieron con `nexorin9` (Trend 68). **Aquí es `berntpopp`, y son tres repos en un día.** ==> **DEJA
+DE SER UNA PROPIEDAD DE UNA PERSONA Y PASA A SER UNA PROPIEDAD DEL PLANO: donde el artefacto valioso es
+un ADAPTADOR a una ontología pública, lo escribe un individuo en un fin de semana, y lo licencia MIT
+porque no tiene nada que proteger. La consecuencia operativa NO es «cópialo»: es que la pieza es BARATA
+y el trabajo caro está en otro sitio.**
 
 ## 2026-12-06 (c25) — el único arnés agéntico de registro de tumores del mundo no tiene licencia, y la oferta permisiva del plano la escriben el contratista del regulador y UN autor individual
 

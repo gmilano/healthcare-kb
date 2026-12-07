@@ -1,12 +1,66 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-12-07 (c26) — el substrato de la enfermedad rara está VIVO, es INSTITUCIONAL, y los motores de análisis son COPYLEFT en 5 de 5 mientras el pegamento es MIT
+
+**Lo vivo del plano de la enfermedad rara, por `pushed_at`, y el reparto de licencias es la noticia:**
+
+### Alta actividad — push en los últimos siete días (≥ 2026-11-30)
+
+| Repo | ★ | Licencia (bytes verificados) | `pushed` | Capa |
+|---|---|---|---|---|
+| [obophenotype/human-phenotype-ontology](https://github.com/obophenotype/human-phenotype-ontology) | 391 | **`NOASSERTION`** — el `LICENSE.md` son **90 B / `534f0ba30b74`** y es **UN PUNTERO**, no una concesión | 2026-12-07 | Ontología nuclear |
+| [broadinstitute/seqr](https://github.com/broadinstitute/seqr) | 222 | **AGPL-3.0** (34.520 B / `57c8ff33c9c0`) | 2026-12-07 | Motor de análisis |
+| [populationgenomics/talos](https://github.com/populationgenomics/talos) | 91 | **MIT** (1.087 B / `d0808921e11a`) | 2026-12-06 | Reanálisis de variantes |
+| [monarch-initiative/phenopacket-store](https://github.com/monarch-initiative/phenopacket-store) | 44 | **BSD-3-Clause** (1.505 B / `fbf52d70fd8b`) | 2026-12-07 | Corpus de casos |
+| [cmungall/linkml-phenopackets](https://github.com/cmungall/linkml-phenopackets) | 12 | **BSD-3-Clause** | 2026-12-07 | Modelado |
+| [uab-cgds-worthey/rosalution](https://github.com/uab-cgds-worthey/rosalution) | 10 | **GPL-3.0** (35.149 B / `3972dc9744f6`) | 2026-12-03 | Workbench de variantes |
+| [BIH-CEI/rd-cdm](https://github.com/BIH-CEI/rd-cdm) | 9 | **MIT** (1.121 B / `c9359cbff49a`) | 2026-12-07 | Modelo común de datos |
+| [renalreg/radar](https://github.com/renalreg/radar) | 7 | **AGPL-3.0** (34.280 B / `45bd5efa5e66`) | 2026-12-07 | Registro en producción |
+| [bento-platform/katsu](https://github.com/bento-platform/katsu) | 5 | **LGPL-3.0** (7.652 B / `e3a994d82e64`) | 2026-12-06 | Servicio de metadatos |
+| [P2GX/ga4ghphetools](https://github.com/P2GX/ga4ghphetools) | 1 | **BSD-3-Clause** (1.501 B / `11c271891b32`) | 2026-12-02 | Utillaje del esquema (Rust) |
+
+**10 filas reales, existencia resuelta por `git ls-remote <url> HEAD` el 2026-12-07.**
+
+### El reparto de licencias, medido y no supuesto
+
+🥇 **LOS CINCO MOTORES DE ANÁLISIS DEL PLANO SON COPYLEFT, SIN EXCEPCIÓN:** `Exomiser` **AGPL-3.0**
+(34.519 B / `d8de517917a5`, 275★), `seqr` **AGPL-3.0** (34.520 B, 222★), `radar` **AGPL-3.0**
+(34.280 B), `rosalution` **GPL-3.0** (35.149 B), `katsu` **LGPL-3.0** (7.652 B). **Y todo el pegamento
+nuevo es MIT.** ==> ***!!! **ES LA MISMA LEY QUE `financial` 26 formuló para los motores de reglas, y
+aquí se confirma en un dominio sin relación: LA LICENCIA PERMISIVA CAE SOBRE LA PARTE QUE ES BARATA DE
+REESCRIBIR. El priorizador de variantes es años de trabajo y es AGPL; el adaptador MCP a una ontología
+es un fin de semana y es MIT. UN INGESTOR QUE ORDENA POR ESTRELLAS Y LEE LA PRIMERA LICENCIA CONCLUYE
+«AGPL» Y SE EQUIVOCA SOBRE LO QUE PUEDE ENTREGAR; SI ORDENA POR NOVEDAD CONCLUYE «MIT» Y SE EQUIVOCA
+IGUAL EN EL OTRO SENTIDO.** !!!***
+
+🟢 **LA EXCEPCIÓN QUE SÍ ES ACCIONABLE Y HAY QUE ENRUTAR A ELLA A PROPÓSITO: `populationgenomics/talos`
+es MIT (1.087 B / `d0808921e11a`, 91★, push 2026-12-06) y hace REANÁLISIS de variantes, que es el caso
+de uso recurrente y facturable** — el paciente no diagnosticado se reanaliza cada año contra ontologías
+que sí cambiaron. **Es el único motor permisivo de volumen del plano.**
+
+### Degradados por medición
+
+- ⛔ **[Orphanet/Orphadata_aggregated](https://github.com/Orphanet/Orphadata_aggregated) (63★) — NO
+  TIENE FICHERO DE LICENCIA**, sobre **18 nombres probados** por `raw.githubusercontent.com/<slug>/HEAD/`,
+  **con el canal controlado (`README.md` = 200 en el mismo comando)**. Es la extracción oficial de la
+  base de conocimiento de Orphanet: **la nomenclatura de referencia europea del plano se publica en
+  GitHub sin concesión de licencia.**
+- ⛔ **[muccg/rdrf](https://github.com/muccg/rdrf) (18★) — SIN FICHERO DE LICENCIA** sobre 18 nombres,
+  canal controlado por **`README.rst` = 200**. La API afirma `AGPL-3.0`: **afirmación NO VERIFICADA,
+  etiquetada como tal.** Último push **2023-07-19: TRES AÑOS Y MEDIO RANCIO.**
+- ⛔ **[SDH-Lab/Evo-RAD](https://github.com/SDH-Lab/Evo-RAD) (10★) — SIN FICHERO DE LICENCIA**, canal
+  controlado (`README.md` = 200). Es un sistema agéntico auto-evolutivo para diagnóstico de enfermedad
+  retiniana rara: **toca la nominación de `ophthalmolog` heredada de c24 y NO SE PUEDE USAR.**
+- ⛔ **[openrd-io/OpenRD-web-server](https://github.com/openrd-io/OpenRD-web-server) (3★) — SIN FICHERO
+  DE LICENCIA**, canal controlado. **Es el ÚNICO resultado real del censo en chino** (ver Trend 76).
 
 ## 2026-12-06 (c25) — el substrato del plano se pusheó esta semana y es BSD-3-Clause que la API no reconoce; la NORMA lleva más de un año parada y sin licencia
 

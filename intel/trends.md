@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📡 Tendencias — Healthcare
@@ -2348,3 +2348,283 @@ ARQUITECTURA OBLIGATORIA (humano en el bucle, con el registrador como firmante) 
 FIRMANTE». NO SE VENDE «ABSTRACCIÓN AUTÓNOMA»: está descartada por el cuerpo que define el formato,
 y quien la ofrezca pierde la compra en el comité** !!!*** **Es, además, el primer plano de esta KB
 donde el cuerpo de normas publica una postura de IA sobre su propio plano.**
+
+## Pase 2026-12-07 (c26) — el plano de la enfermedad rara: la línea de tendencia INVERTIDA, y lo que cambia cuando el que paga el error es el que recibe el acierto
+
+### Trend 70 — ★★★ EL CONTRAEJEMPLO DE LA LEY QUE ESTA KB VENÍA CONSTRUYENDO DESDE c10: OBLIGACIÓN DÉBIL EN LAS CUATRO REGIONES Y LA OFERTA PERMISIVA MÁS RICA JAMÁS MEDIDA AQUÍ
+
+Quince planos (`c10`–`c25`) midieron siempre la misma forma: **obligación estatal fuerte + formato
+publicado + capa agéntica vacía o sin licencia.** La ley acumulada era «la obligación arrastra la oferta».
+
+**Este plano la rompe en las dos variables a la vez, y las dos están medidas:**
+
+- **Obligación DÉBIL en las cuatro regiones.** North America: **sin mandato federal de registro** — la
+  capa de registro la opera una **ONG** (NORD, con programa de patrocinio que arranca en **abril de
+  2026** y exige un estudio de historia natural de **≥5 años**), y la acción regulatoria apunta a la
+  **TERAPIA**, no al dato (nuevo marco de la FDA para enfermedad rara anunciado en **octubre de 2026**;
+  el **PRV pediátrico reautorizado 5 años en febrero de 2026**). EMEA: el **ORPHAcode es
+  voluntario-pero-recomendado y NO está en el texto legal del EHDS** — una encuesta de JARDIN dice
+  literalmente que integrarlo en el marco legal del EHDS *«permitiría»* la captura consistente, lo que
+  implica que **aún no está**, y que **muchos carecen de mandatos nacionales exigibles**. LATAM: en
+  Brasil la política vive en una **PORTARIA** (GM/MS nº 199, de 30-01-2014), norma infralegal y
+  revocable. APAC: **sólo Japón tiene un deber duro.**
+- **Oferta permisiva la MÁS RICA de esta KB:** `rare disease` → **1.640** repos, contra los **26** de
+  NAACCR en `c25` y el **1** de `healthcare agent created:>2026-08-01 stars:>=50` del primer pase.
+  **17 filas adoptables con licencia leída por bytes, SIETE pusheadas en siete días.**
+
+==> ***!!! **LA VARIABLE QUE FALTABA NO ES LA FUERZA DE LA OBLIGACIÓN: ES QUIÉN SOPORTA EL COSTE DEL
+ERROR. En los quince planos anteriores el entregable era EVIDENCIA PARA UN TERCERO —regulador, pagador,
+supervisor— y la evidencia no se construye hasta que alguien la exige. Aquí el entregable es
+DIAGNÓSTICO, y el coste del error lo soportan el clínico y la familia, que son los MISMOS que reciben el
+beneficio del acierto. ⇒ DONDE EL BENEFICIARIO DEL ACIERTO SUFRE EL ERROR, LA OFERTA ABIERTA APARECE SIN
+QUE NADIE LA MANDE; DONDE EL BENEFICIARIO ES UN TERCERO QUE INSPECCIONA, NO APARECE HASTA QUE HAY MULTA.
+LA CONSECUENCIA COMERCIAL INVIERTE LA DE LOS QUINCE PASES ANTERIORES: AQUÍ NO SE VENDE UN PAQUETE DE
+EVIDENCIA DE INSPECCIÓN, SE VENDE RENDIMIENTO DIAGNÓSTICO MEDIDO CONTRA UNA LÍNEA BASE QUE EL CLIENTE YA
+TIENE.** !!!*** ⚠️ **Y el falsador pre-registrado, para que esto no quede como una historia bonita: si
+en un pase futuro aparece un plano con beneficiario-igual-a-perjudicado Y oferta abierta POBRE, esta
+formulación cae. Candidato concreto para probarlo: salud mental infantil.**
+
+### Trend 71 — ★★★ LA PIEZA MÁS CENTRAL DEL PLANO TIENE UN `LICENSE` DE 90 BYTES QUE ES UN PUNTERO, Y ES UNA FORMA DE DEFECTO QUE ESTA KB NO TENÍA
+
+`obophenotype/human-phenotype-ontology` (**391★**, push **2026-12-07**) es el vocabulario del que
+dependen todas las demás piezas. Su `LICENSE.md` son **90 B / `534f0ba30b74`** y su contenido íntegro es
+*«Please read the license explanation at the [HPO website](https://hpo.jax.org/app/license)»*.
+**`pointer` daba CERO apariciones en esta KB antes de este pase.**
+
+==> ***!!! **ES PEOR QUE «SIN LICENCIA», Y POR UNA RAZÓN MECÁNICA: UN REPO SIN FICHERO DECLARA QUE NO HAY
+CONCESIÓN; UN PUNTERO DE 90 B PARECE UNA LICENCIA, PASA CUALQUIER COMPROBACIÓN DE EXISTENCIA, Y SÓLO SE
+DESCUBRE LEYENDO LOS BYTES. Un ingestor que pregunta «¿existe LICENSE?» lo marca LICENCIADO; un filtro
+SPDX lo marca SIN LICENCIA; LAS DOS RESPUESTAS SON FALSAS. La correcta es: LA CONCESIÓN ESTÁ FUERA DEL
+REPOSITORIO.** !!!*** 🟢 **Y aquí el `NOASSERTION` de la API ES CORRECTO**, igual que `financial` 26
+midió para `w3c/wcag` (`LICENSE.md` de **155 B**, también un puntero): **SEGUNDA INSTANCIA DEL MISMO
+MECANISMO EN LA FLOTA, EN INDUSTRIAS SIN RELACIÓN, Y LAS DOS VECES SOBRE EL REPO QUE DEFINE LOS CRITERIOS
+DEL PLANO. DEJA DE SER ANÉCDOTA: el cuerpo que publica un vocabulario normativo tiende a NO conceder
+licencia de software sobre él, porque no lo considera software.**
+
+🔴 **NO PUDE LEER LA CONCESIÓN: `hpo.jax.org` y `obofoundry.org` dan los dos `getaddrinfo ENOTFOUND` por
+la política de red de la sesión. PARÉ EN EL SEGUNDO HOST.** Canal secundario, **y las fuentes SE
+CONTRADICEN — CONFLICTO REGISTRADO, NO ADOPTADO**: una guía dice **CC BY 4.0**; **OBO Foundry lista la
+licencia como `hpo`, o sea CUSTOM**; texto antiguo en HL7 y NIF dice «sin licencia para cualquier
+propósito» con atribución y **prohibición de alterar el contenido o las relaciones lógicas**.
+⚠️⚠️ **ESA ÚLTIMA CONDICIÓN ES LA QUE IMPORTA Y NO ES LA COMERCIAL: «no alterar las relaciones lógicas»
+CHOCA CON PODAR O EXTENDER LA ONTOLOGÍA, QUE ES LO PRIMERO QUE HACE CUALQUIER INGENIERÍA SERIA ENCIMA. NO
+SE AFIRMA «LA HPO ES CC BY 4.0» ANTE UN CLIENTE SOBRE ESTA EVIDENCIA.**
+
+### Trend 72 — ★★★ UNA INSTITUCIÓN MÉDICA ACADÉMICA MAYOR PUBLICA UN «Apache-2.0» CON LA CLÁUSULA 4(d) REESCRITA Y UNA SUBCLÁUSULA (e) INVENTADA — Y EL `NOASSERTION` DE LA API ERA VERDADERO
+
+`BIH-CEI/rarelink` (Berlin Institute of Health / **Charité**) — el marco que enlaza registros
+internacionales de enfermedad rara con FHIR y Phenopackets — trae un `LICENSE` de **10.346 B /
+`61984c0934cc`** que se presenta como Apache-2.0. **Comparado token a token contra el cuerpo canónico
+(1.413 tokens), tiene SEIS desvíos, y tres son SUSTANTIVOS:**
+
+1. Se **suprime** `"or documentation, if provided along with the Derivative Works"` de la 4(d).
+2. Se **BORRA LA FRASE** `"The contents of the NOTICE file are for informational purposes only and do not
+   modify the License."`
+3. Se **INVENTA una subcláusula `(e)`** donde la Apache-2.0 canónica sólo tiene (a)–(d).
+
+==> ***!!! **LA FRASE BORRADA ES LA MÁS CARGADA DE TODA LA 4(d): ES PRECISAMENTE LA QUE IMPIDE QUE EL
+FICHERO `NOTICE` AÑADA CONDICIONES VINCULANTES. Quitarla y convertir el permiso de avisos de atribución
+en una subcláusula numerada (e) significa que UN `NOTICE` EN ESTE REPOSITORIO PODRÍA LEERSE COMO FUENTE
+DE OBLIGACIONES, que es exactamente lo que la Apache-2.0 prohíbe. ESTE FICHERO NO ES Apache-2.0 Y NO
+DEBE REGISTRARSE COMO TAL.** !!!*** 🔴 **Y ES LA SEGUNDA INSTANCIA DEL MECANISMO DE `c25` CON UN PASE DE
+DISTANCIA: allí fue `Shashank-Sund/databricks-cancer-registrar-app` con «la 4(d) recortada y el apéndice
+suprimido» (Trend 63). **Allí era un repo de un individuo; AQUÍ ES LA CHARITÉ. El defecto no es de
+aficionados.** ⇒ **SEGUNDA INSTANCIA: DEJA DE SER ANÉCDOTA, Y LA 4(d) ES EL SITIO DONDE HAY QUE MIRAR.**
+🟢 **La mitad tranquilizadora, y es la que hace la regla usable: la API decía `NOASSERTION` y TENÍA
+RAZÓN. `financial` 26 estableció «el fichero manda cuando existe». Aquí el fichero existe, dice
+«Apache», y es la API quien acierta al negarse a nombrarlo. ⇒ LA REGLA COMPLETA: EL FICHERO MANDA SOBRE
+LA EXISTENCIA DE UNA CONCESIÓN; LA API ES ÚTIL COMO ALARMA DE QUE EL TEXTO NO ENCAJA CON NINGUNA LICENCIA
+CONOCIDA. UN `NOASSERTION` SOBRE UN FICHERO QUE DICE «Apache» ES UNA SEÑAL DE LEER, NO DE DESCARTAR.**
+
+⚠️ **Tercera forma, más leve pero del mismo tipo: `Wilhelm-Foundation/rare-archive` (11.232 B /
+`6ffb8cf666aa`) cambia `excluding those notices` por `excluding any notices` en la 4(d) e inserta dos
+artículos. Es casi inocuo, pero ES texto de otorgamiento modificado: «Apache-2.0-derivado», no
+Apache-2.0.** **Y la cuarta, BENIGNA y hay que saber distinguirla: `thetahealth/mirobody-rare` (10.762 B)
+tiene los 1.413 tokens del cuerpo IDÉNTICOS y sustituye el apéndice por el aviso de copyright relleno
+—que es lo que la propia licencia MANDA hacer—. ⇒ DE CUATRO FICHEROS «Apache» DEL PLANO, UNO ES
+CANÓNICO EXACTO, UNO ES BENIGNO, Y DOS TIENEN EL OTORGAMIENTO TOCADO. LA PROPORCIÓN ES LA NOTICIA.**
+
+### Trend 73 — ★★★ CORRECCIÓN CRUZADA DE FLOTA: LA DIFERENCIA ENTRE LOS DOS Apache-2.0 «CANÓNICOS» NO ES EL NEWLINE FINAL, ES UNA LÍNEA EN BLANCO INICIAL — Y `financial` 26 LO DEDUJO POR ARITMÉTICA EN VEZ DE LEER LOS BYTES
+
+`financial` 26 registró dos anclas y las explicó: **11.358 B / `cfc7749b96f6`** y **11.357 B /
+`c71d239df917`**, afirmando que *«la diferencia es EXACTAMENTE el newline final»* y que 11.357 era la
+variante **SIN** newline final. **Este pase mide LAS DOS en el mismo plano** —
+`open-goat/rare-diseases` = 11.358 / `cfc7749b96f6`, `PavlidisLab/rdp` = 11.357 / `c71d239df917` — **y
+la explicación es FALSA:**
+
+- **Los DOS ficheros TERMINAN en `\n`** (últimos 3 bytes `e . \n` en ambos, leídos con `od -c`).
+- El de 11.358 **EMPIEZA con `\n`**; el de 11.357 no.
+- **Prueba decisiva:** `tail -c +2` sobre el de 11.358 —quitar el primer byte— da **`c71d239df917`
+  EXACTO**, el hash del de 11.357. `head -c 11357` sobre el de 11.358 da `58d1e17ffe51`, **que no es
+  ninguno de los dos**.
+
+==> ***!!! **LAS DOS VARIANTES SON «CON» Y «SIN» LÍNEA EN BLANCO INICIAL, NO «CON» Y «SIN» NEWLINE FINAL.
+Y EL MODO DE FALLO ES EL MÁS BARATO QUE EXISTE: `financial` 26 derivó la conclusión de `wc -c` MENOS UNO
+—una aritmética que sale igual por los dos extremos— en vez de mirar el byte. ⇒ CUANDO DOS FICHEROS
+DIFIEREN EN UN BYTE, EL ÚNICO INSTRUMENTO ADMISIBLE ES LEER LOS EXTREMOS (`od -c` SOBRE `head -c` Y
+`tail -c`) Y DEMOSTRAR LA IDENTIDAD CON UNA TRANSFORMACIÓN REVERSIBLE. LA ARITMÉTICA DE LONGITUDES ES
+SIMÉTRICA Y POR TANTO NO IDENTIFICA EL EXTREMO.** !!!*** 🟢 **Lo demás del ancla de `financial` 26 se
+CONFIRMA y hay que conservarlo: ninguna de las dos cifras es «la» canónica, y las dos hay que registrar.**
+
+### Trend 74 — ★★★ LA FORMA «ENVOLTORIO PERMISIVO / MOTOR COPYLEFT» DE `financial` 26 SE CONFIRMA EN UN DOMINIO SIN RELACIÓN, Y AQUÍ CON 5 DE 5 Y UNA ESCISIÓN DENTRO DE LA MISMA ORGANIZACIÓN
+
+**Los cinco motores de análisis del plano son copyleft, sin excepción:** `Exomiser` **AGPL-3.0**
+(34.519 B, 275★), `seqr` **AGPL-3.0** (34.520 B, 222★), `radar` **AGPL-3.0** (34.280 B),
+`rosalution` **GPL-3.0** (35.149 B), `katsu` **LGPL-3.0** (7.652 B). **Y todo el pegamento nuevo es MIT.**
+
+**Y la escisión más limpia que ha medido esta KB, porque ocurre DENTRO de la misma familia de estándares:
+`ga4gh/phenopacket-schema` es BSD-3-Clause (1.544 B) mientras `phenopackets/phenopacket-tools` es
+GPL-3.0 (35.244 B).** El **formato** es permisivo; el **utillaje oficial del formato** es copyleft.
+
+==> ***!!! **ES LA LEY DE `financial` 26 —«la licencia permisiva cae sobre la parte que es BARATA DE
+REESCRIBIR»— confirmada en genómica clínica sin ningún vínculo con accesibilidad financiera. El
+priorizador de variantes son años de trabajo y es AGPL; el adaptador MCP a una ontología es un fin de
+semana y es MIT. ⇒ Y LA FORMA DERIVADA, QUE ES LA ACCIONABLE: EL ESQUEMA DE INTERCAMBIO ES EL PUNTO MÁS
+PERMISIVO DE TODA LA PILA, PORQUE UN ESTÁNDAR QUE NADIE PUEDE REDISTRIBUIR NO SE ADOPTA. POR ESO LA
+FRONTERA DE LICENCIA DE UN ENGAGEMENT HAY QUE PONERLA EN EL ESQUEMA, NO EN EL MOTOR.** !!!***
+🟢 **La excepción a enrutar a propósito: `populationgenomics/talos` es MIT (1.087 B, 91★, push
+2026-12-06) y hace REANÁLISIS, que es el caso recurrente y facturable del plano.**
+
+### Trend 75 — ★★ TERCER PLANO CONSECUTIVO EN QUE UN AUTOR INDIVIDUAL SUMINISTRA LA CAPA PERMISIVA, Y AHORA CON OTRO AUTOR: EL PATRÓN DEJA DE SER UNA PERSONA Y PASA A SER UNA PROPIEDAD DEL PLANO
+
+`c24` y `c25` midieron a `nexorin9` suministrando el artefacto permisivo en dos planos seguidos
+(Trend 68) y concluyeron «se le pide colaboración». **Aquí es OTRO autor: `berntpopp` publicó TRES
+servidores MCP MIT para las TRES ontologías nucleares del plano —`hpo-link`, `orphanet-link`,
+`mondo-link`— y los tres se pushearon EL MISMO DÍA, 2026-12-07.** Los tres `LICENSE` son **el mismo
+fichero byte a byte: 1.067 B / `70de6154da63`**, y el mismo autor firma también `phentrieve` (MIT,
+1.067 B / `45795f67a024`, 2025).
+
+==> ***!!! **CON DOS AUTORES DISTINTOS EN TRES PLANOS, LA GENERALIZACIÓN YA NO ES SOBRE PERSONAS: DONDE EL
+ARTEFACTO VALIOSO ES UN ADAPTADOR A UNA ONTOLOGÍA PÚBLICA, LO ESCRIBE UN INDIVIDUO EN UN FIN DE SEMANA Y
+LO LICENCIA MIT PORQUE NO TIENE NADA QUE PROTEGER. LA CONSECUENCIA OPERATIVA NO ES «CÓPIALO» NI
+«CONTRÁTALO»: ES QUE ESA PIEZA NO ES UN FOSO, Y UN STUDIO QUE LA PRESENTE COMO SU APORTACIÓN ESTÁ
+COBRANDO POR UN FIN DE SEMANA. EL TRABAJO CARO ESTÁ EN LA CAPA QUE NINGUNO DE ESTOS REPOS TOCA: EL
+JUICIO CLÍNICO FIRMADO Y LA MEDICIÓN DE RENDIMIENTO.** !!!*** ⚠️ **Y el riesgo de dependencia, dicho
+antes de que alguien construya: cuatro piezas de la capa de vocabulario dependen de UNA persona y de UN
+`pushed_at` de hoy. Eso no es una base, es una apuesta. Se vendoriza o se asume el reescribirlo.**
+
+### Trend 76 — ★★★ APAC: EL ÚNICO DEBER DURO DEL PLANO EN EL MUNDO ES JAPONÉS, CORRE SOBRE UNA RED CERRADA DE GOBIERNO, Y EL CENSO EN JAPONÉS DA **CERO** POR SEGUNDO PLANO CONSECUTIVO
+
+**Japón tiene el instrumento más fuerte del plano, medido EN JAPONÉS y en fuente institucional:** el
+**指定難病患者データベース** (base de datos de pacientes de enfermedad designada intratable), operada por
+el **MHLW**, en la que el **指定医** (médico designado) crea y registra en línea el **臨床調査個人票** y el
+**医療意見書**. **Requiere consentimiento explicado del paciente.** El manual para administraciones va por
+la **versión 2.50, fechada en septiembre de 2026**; el de centros sanitarios, **2.40, de agosto de 2025**.
+⚠️ **CONFLICTO DE FECHAS, DE FUENTE, SIN RESOLVER: el MHLW sitúa el arranque del registro en línea en
+令和5年10月 (octubre de 2023), mientras la guía de la prefectura de Kagawa fecha la liberación de la
+función de 難病 en 令和6年4月 (abril de 2024).**
+
+🔴🔴 **Y EL DATO QUE REENCUADRA LA REGIÓN ENTERA: EL CANAL EXIGE `LGWAN`**, la red administrativa cerrada
+de las entidades locales japonesas, **más navegador actualizado**. ==> ***!!! **NINGÚN AGENTE EN NUBE
+PUEDE ALCANZAR ESE CANAL. La arquitectura obvia —un agente que redacta el 臨床調査個人票 y lo envía— ESTÁ
+PROHIBIDA POR LA TOPOLOGÍA DE RED, NO POR LA NORMA. Es la misma forma que `c18` midió en el plano de la
+ambulancia («el derecho a transmitir está cerrado, la oferta se desplaza a las capas sin guardián»), y
+aquí el guardián es una RED, que es aún menos negociable que una licencia. ⇒ EN JAPÓN EL ENTREGABLE
+VENDIBLE ES LA PREPARACIÓN DEL BORRADOR DEL LADO LIMPIO DE LA FRONTERA, CON LA PERSONA CRUZÁNDOLA. QUIEN
+PROMETA ENVÍO AUTOMÁTICO NO HA LEÍDO EL REQUISITO DE RED.** !!!***
+
+🔴 **Y el censo de código, medido en los idiomas de la región:** **`難病` → 12 ingenuos y CERO REALES** —
+los aciertos son una lista de libros con 27.026★, manifiestos políticos chinos y prosa taiwanesa que
+contiene 難 y 病 por separado. **SEGUNDO PLANO CONSECUTIVO EN QUE EL JAPONÉS DA 0 REAL** (`c25` lo midió
+igual para registro de tumores). ⇒ **Y AQUÍ ES LA FORMA MÁS AFILADA DEL PATRÓN «ADELANTADO EN LA NORMA,
+VACÍO EN EL CÓDIGO» DE TODA ESTA KB: el país con el ÚNICO mandato nominal del mundo tiene CERO líneas
+abiertas sobre él. No es que falte oferta: es que la red cerrada hace que no tenga sentido escribirla
+en abierto.** **`罕见病` (chino) → 52 ingenuos y UNO REAL:**
+[`openrd-io/OpenRD-web-server`](https://github.com/openrd-io/OpenRD-web-server) (3★, **sin fichero de
+licencia**, canal controlado), la comunidad china de código abierto de enfermedad rara.
+
+🆕 **CIERRO UN HUECO HEREDADO: EL COREANO, que el registro de `c25` declaraba NO CORRIDO.**
+**`희귀질환` → 6 resultados y 6 SON REALES, que es la mejor tasa de acierto de cualquier idioma medido en
+este plano** — pero **TODOS con 0★ y TODOS sin fichero de licencia**. Lo más notable:
+`SNUH-BMI-LAB-Web-Project/care-diary-*` (del Hospital Universitario Nacional de Seúl), que **extrae
+estado mental y determinantes sociales de la salud con un LLM desde diarios de cuidado escritos por el
+propio paciente** (push 2026-11-04), y `1000hae1/yakdotbogi` (push **2026-12-06**), un buscador de
+precauciones de medicación **cuyo diseño declara que el VEREDICTO lo da el texto original del MFDS y la
+IA sólo resume en lenguaje llano**. ⇒ ***!!! **ESA SEPARACIÓN —FUENTE OFICIAL DECIDE, IA SÓLO EXPLICA— ES
+EXACTAMENTE LA ARQUITECTURA QUE `c25` DEDUJO DE LA DECLARACIÓN DE IA DE NAACCR, Y AQUÍ LA IMPLEMENTA UN
+ESTUDIANTE COREANO SIN QUE NINGUNA NORMA SE LO EXIJA. CUANDO LA MISMA ARQUITECTURA APARECE POR
+OBLIGACIÓN EN UN PLANO Y POR SENTIDO COMÚN EN OTRO, ES LA ARQUITECTURA CORRECTA Y NO UNA CONCESIÓN
+REGULATORIA.** !!!*** **`희귀질환` 6/6 real contra `難病` 0/12: el coreano es el idioma MÁS limpio y el
+japonés el MÁS sucio del plano, y el japonés es el que tiene la ley.**
+
+### Trend 77 — ★★ LATAM: LA POLÍTICA BRASILEÑA DEL PLANO VIVE EN UNA **PORTARIA**, Y EL PROPIO CONGRESO ESTÁ INTENTANDO CONVERTIRLA EN LEY PORQUE ES REVOCABLE
+
+**Brasil:** la **Portaria GM/MS nº 199, de 30 de enero de 2014**, instituyó la **Política Nacional de
+Atenção Integral às Pessoas com Doenças Raras** y aprobó sus directrices en el SUS; su **artículo 3**
+define enfermedad rara como la que afecta a **hasta 65 personas por cada 100.000**. **Y el dato que
+importa para un encargo: existe el `Projeto de Lei 4.997/2024` para convertir en LEY lo que hoy es una
+portaria, con audiencia pública en la Cámara el 18-03-2026, y su autora argumenta expresamente que la
+previsión por portaria es FRÁGIL Y PUEDE EXTINGUIRSE EN CUALQUIER MOMENTO.**
+
+==> ***!!! **ES LA PRIMERA VEZ EN ESTA KB QUE LA DEBILIDAD DEL INSTRUMENTO NO LA INFERIMOS NOSOTROS NI LA
+CERTIFICA UN ÓRGANO DE CONTROL: LA ARGUMENTA EL LEGISLADOR QUE INTENTA ARREGLARLA. ⇒ CONSECUENCIA
+COMERCIAL DIRECTA Y CONTRARIA A LA INTUICIÓN: NO SE CONSTRUYE UN ENTREGABLE DE CUMPLIMIENTO SOBRE LA
+PORTARIA 199, PORQUE SU JERARQUÍA NORMATIVA ESTÁ EN DISPUTA ABIERTA. SE CONSTRUYE SOBRE LA DEFINICIÓN
+EPIDEMIOLÓGICA (65/100.000), QUE ES ESTABLE SEA CUAL SEA EL VEHÍCULO LEGAL.** !!!*** ⚠️ **Nota de
+mercado adyacente, verificada y relevante: el STF abrió una excepción para medicamentos huérfanos de
+enfermedades raras y ultrarraras, dispensados de la exigencia de pedido de registro en Brasil.**
+
+🔴 **Y la capa de código de la región, medida en los DOS idiomas:** **`enfermedades raras` → 23
+ingenuos**, muestreados: **todos 0–2★, todos SIN licencia**, y son trabajos de fin de grado (`TFG`,
+`RedSocial_TFG`, `ERarasKD`). **`doenças raras` → 18**, con exactamente **DOS** piezas con licencia
+legible: [`josircg/saudesraras`](https://github.com/josircg/saudesraras) (**EUPL-1.2**, 13.865 B /
+`6e5399ad2f45`, 1★) y [`albertolopes/apemigos`](https://github.com/albertolopes/apemigos) (**MIT**,
+push 2026-12-02, 1★). ⚠️ **Y la curiosidad que vale registrar: la única plataforma brasileña del plano
+está bajo la LICENCIA PÚBLICA DE LA UNIÓN EUROPEA. `EUPL` ya tenía 19 apariciones en esta KB, así que no
+es forma nueva — es COLOCACIÓN nueva.** ⇒ **Contra 1.640 en inglés, la región entera suma ~41 filas de
+las que 2 tienen licencia: no hay nada que bifurcar, y por eso el artefacto facturable en LATAM es LA
+TABLA DE EQUIVALENCIA, no un fork.**
+
+### Trend 78 — ★★ NORTH AMERICA: NO HAY MANDATO FEDERAL DE REGISTRO, LA CAPA DE REGISTRO LA OPERA UNA ONG, Y LA REGULACIÓN APUNTA A LA TERAPIA — ES EL PRIMER PLANO DE ESTA KB DONDE NA NO ES LA REGIÓN CON LA OBLIGACIÓN MÁS DURA
+
+En registro de tumores (`c25`), IAAS (`c24`), sepsis (`c23`), sangre (`c20`) y cribado neonatal (`c21`),
+**North America tenía siempre la obligación de notificación más fuerte y con dinero detrás.** Aquí no la
+tiene en absoluto: **no se localizó ningún mandato federal de registro de enfermedad rara**, y lo que
+existe es **privado y voluntario** — el programa de patrocinio de registros de **NORD**, que arranca en
+**abril de 2026**, alojando el sitio del registro y vinculando el dato a su plataforma **RDCA-DAP**, con
+la exigencia al patrocinador de sostener un **estudio de historia natural ≥ 5 años**.
+
+**La acción regulatoria de 2026 va toda a la TERAPIA, no al dato:** nuevo **marco regulatorio de la FDA
+para enfermedad rara anunciado en octubre de 2026**, y **reautorización por cinco años del PRV de
+enfermedad pediátrica rara en febrero de 2026**.
+
+==> ***!!! **EL COMPRADOR CAMBIA DE DEPARTAMENTO Y ESO CAMBIA EL CICLO DE VENTA: en los cinco planos
+anteriores el comprador en NA era CUMPLIMIENTO, con presupuesto defensivo y urgencia de fecha. Aquí el
+comprador es DESARROLLO CLÍNICO Y ASUNTOS REGULATORIOS DE UN SPONSOR, o el PROGRAMA DE GENÓMICA de un
+sistema de salud, con presupuesto de I+D y sin fecha límite. ⇒ EL ENTREGABLE NO ES UN PAQUETE DE
+EVIDENCIA DE INSPECCIÓN: ES RENDIMIENTO DE COHORTE —A CUÁNTOS PACIENTES NO DIAGNOSTICADOS LES MUEVES LA
+AGUJA Y A QUÉ COSTE—. Y OJO: ESE COMPRADOR EXIGE UNA LÍNEA BASE, QUE ES ALGO QUE EL COMPRADOR DE
+CUMPLIMIENTO NUNCA PIDE.** !!!*** ⚠️ **Lo verificable y lo no verificable, separado: el patrocinio de
+NORD, el marco de la FDA de octubre de 2026 y la reautorización del PRV de febrero de 2026 vienen de
+canal secundario de la propia ONG y de prensa sectorial. NO se localizó texto normativo primario. Y la
+ausencia de mandato federal es una AUSENCIA MEDIDA SOBRE UNA BÚSQUEDA, no una certeza: `congress.gov` y
+los sitios del NIH (GARD, UDN) NO se abrieron.**
+
+### Trend 79 — ★★ EMEA: LA REGIÓN TIENE LA INFRAESTRUCTURA DE CODIFICACIÓN MÁS COMPLETA DEL MUNDO Y NO TIENE EL MANDATO — Y HAY UN CÓDIGO OFICIAL PARA «SIN DIAGNÓSTICO» QUE ES EL ACTIVO MÁS INFRAVALORADO DEL PLANO
+
+**Lo que EMEA SÍ tiene, medido:** los **ORPHAcodes** forman parte de los elementos de dato comunes de
+**todos los registros de las European Reference Networks**; los conjuntos de códigos se han incorporado
+al **My Health@EU Master Value Sets Catalogue**, lo que —en palabras de la fuente— *«sienta las bases»*
+para el futuro **EHDS**; el proyecto **OD4RD**, cofinanciado por **EU4Health**, promueve la implantación
+de ORPHAcodes en hospitales con centros miembros de ERN.
+
+**Lo que NO tiene:** **el ORPHAcode NO está en el texto legal del EHDS.** Una encuesta del proyecto
+**JARDIN** dice que integrar la codificación por ORPHAcode en el marco legal del EHDS *«permitiría»* la
+captura consistente en el punto de atención — **formulación que implica que todavía no está** — y añade
+que **muchos carecen de mandatos nacionales exigibles**.
+
+🥇 **Y EL ACTIVO QUE NADIE ESTÁ USANDO: el proyecto RD-CODE recomienda un código dedicado,
+`ORPHA:616874`, para el trastorno raro SIN DIAGNÓSTICO DETERMINADO tras investigación completa** — y
+advierte que, **siendo nuevo, hacen falta guías para su uso correcto y homogéneo**. Sus ficheros están en
+[`orphanet-rare-diseases-issues/RD-CODE`](https://github.com/orphanet-rare-diseases-issues/RD-CODE) bajo
+**CC BY 4.0 verificada por bytes** (376 B / `f0d3734b6fa3`), **mientras la API dice `NOASSERTION`: un
+filtro automático HABRÍA TIRADO EL ÚNICO ARTEFACTO REDISTRIBUIBLE DEL PLANO EN EMEA.**
+
+==> ***!!! **UN CÓDIGO PARA «AÚN NO SABEMOS» CONVIERTE AL PACIENTE NO DIAGNOSTICADO EN UNA COHORTE
+CONSULTABLE, Y ESA COHORTE ES EXACTAMENTE EL MERCADO DEL PLANO: HASTA QUE EXISTE EL CÓDIGO, EL PACIENTE
+SIN DIAGNÓSTICO ES INVISIBLE PARA CUALQUIER CONSULTA Y POR TANTO NO SE PUEDE NI CUANTIFICAR NI PRIORIZAR
+NI FACTURAR. ⇒ ES EL ÚNICO INSTRUMENTO MEDIDO EN ESTE PASE QUE CREA EL DENOMINADOR DEL NEGOCIO EN VEZ DE
+IMPONER UN DEBER, Y SU PROPIO PROYECTO ADMITE QUE FALTAN LAS GUÍAS DE USO. ESA GUÍA ES UN ENTREGABLE DE
+CONSULTORÍA QUE NO EXISTE, CON LICENCIA REDISTRIBUIBLE Y COMPRADOR IDENTIFICADO (los hospitales con
+centros ERN, vía OD4RD).** !!!*** ⚠️ **Varias de estas fuentes son de hace más de 1.000 días y ninguna es
+texto legal vigente: el estado 2026 del EHDS respecto al ORPHAcode queda DECLARADO NO VERIFICADO.**
