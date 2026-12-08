@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -3162,3 +3162,151 @@ jerarquía está en disputa abierta en el Congreso.**
 Colombia NO SE PUDIERON VERIFICAR en este pase — la búsqueda devolvió sólo material brasileño y lo digo
 en vez de rellenarlo. La tabla sale con Brasil instrumentado y los otros cuatro como CASILLA ABIERTA,
 que es más honesto y más útil que cuatro filas inventadas.**
+
+## Pase 2026-12-08 (c27) — recetas del plano de la rehabilitación y la CIF (P91-P96)
+
+> **Las seis recetas de este pase comparten una premisa que el pase MIDIÓ: en este plano el vocabulario
+> agéntico YA ESTÁ RESUELTO y es permisivo, y lo que no existe es el GENERADOR DEL INSTRUMENTO DEL
+> PAGADOR.** Por eso ninguna receta propone entrenar un modelo: todas proponen cablear piezas que ya
+> existen alrededor de una cuenta auditable y de una firma humana.
+
+## P91 — Generador asistido de Sección GG para IRF-PAI, con el clínico como FIRMANTE (North America, y es el hueco más monetizado de esta KB)
+
+**El hueco:** el **IRF-PAI v4.4** (vigente 2026-10-01) exige Sección GG —**GG0130** autocuidado y
+**GG0170** movilidad— en escala de 6 puntos al ingreso y al alta, **15 ítems, puntuación 15–90**, y el
+IRF-QRP calcula las medidas de alta a partir de ellos. **`IRF-PAI` devuelve 0 repositorios en el mundo y
+`section GG CMS` devuelve 0.**
+
+**Piezas, todas con licencia verificada por bytes en este pase:**
+
+| Papel en la receta | Pieza concreta | Licencia verificada por bytes |
+|---|---|---|
+| Vocabulario funcional | [eigenbau/mcp-icf-browser](https://github.com/eigenbau/mcp-icf-browser) | Apache-2.0 **modificado** (10.759 B) ⚠️ auditar §4(d) |
+| Lectura de nota clínica → nivel de funcionamiento | [cltl/aproof-icf17-classifier](https://github.com/cltl/aproof-icf17-classifier) | MIT (1.103 B) |
+| Escalado de categorías de la anterior | [cltl-students/Susana_Chen…ICF_Classification](https://github.com/cltl-students/Susana_Chen_From_9_to_17_Categories_Weakly_Supervised_Sentence-Level-ICF_Classification) | MIT (1.103 B) |
+| Sesión / participante / dispositivo | [introlab/opentera](https://github.com/introlab/opentera) | Apache-2.0 canónico |
+| Señal objetiva de movilidad | [mad-lab-fau/gaitmap-datasets](https://github.com/mad-lab-fau/gaitmap-datasets) | MIT (1.072 B) |
+
+**Cableado:**
+1. OpenTera aporta el modelo de sesión y el expediente del episodio de rehabilitación.
+2. El clasificador CLTL lee las notas de terapia del episodio y propone **nivel de funcionamiento** por dominio; el MCP de la CIF resuelve y **valida el código con su calificador** (`d450.2.3`).
+3. Una capa de **mapeo CIF → Sección GG** traduce al vocabulario del formulario. ⚠️ **ESTE MAPEO ES EL ENTREGABLE Y NO EXISTE EN ABIERTO: es la propiedad intelectual del encargo.**
+4. El sistema **propone** los 15 ítems con su evidencia (la frase de la nota que sostiene cada uno) y **el clínico firma**. Nunca escribe el instrumento sin firma.
+5. Se calcula la puntuación 15–90 **con la aritmética del manual de CMS** y se compara con la del sistema propietario del cliente: **esa diferencia es la prueba de aceptación.**
+
+**Evidencia que produce:** por cada ítem, el texto fuente, el código CIF intermedio, la versión del
+mapeo y el firmante. **Es lo que un auditor de CMS pide y es lo que ningún scribe ambiental entrega.**
+
+⚠️ **PRECONDICIÓN QUE NO CUMPLÍ: NO LEÍ EL IRF-PAI v4.4.** Localicé
+`irf-pai-version-4-4-effective-10-01-2026.pdf` y no lo abrí. **No arranquéis esta receta sin leer la
+especificación de los ítems: el mapeo del paso 3 depende enteramente de ella.**
+
+## P92 — Calculadora auditable del **実績指数** japonés, con los TRES términos separados (APAC, Japón)
+
+**El hueco:** el índice que fija el precio de la cama en el 回復期リハビリテーション病棟 es un **cociente**,
+y **cero repositorios en el mundo lo implementan**. Un solo repo MIT de 0★ toca su numerador.
+
+**La receta, y su punto entero es la SEPARACIÓN DE TÉRMINOS** (lección de `energy` 37: un deber con forma
+de cociente se censa término a término):
+
+```
+  [numerador  CLÍNICO] Σ ganancia de ítems MOTORES del FIM      ← bodyworkself/-ADL- (MIT) predice esto
+  [denominador ADMIN ] Σ (días de estancia ÷ días tope de sala)  ← dato del HIS, no del terapeuta
+  [TERCER TÉRMINO    ] regla de exclusión, TOPE 20 % (era 30 %)  ← mueve el resultado más que los otros dos
+```
+
+**Piezas:** [bodyworkself/-ADL-](https://github.com/bodyworkself/-ADL-) (MIT, 1.069 B, 0★, TypeScript,
+pronóstico FIM en ictus) + [introlab/opentera](https://github.com/introlab/opentera) (Apache-2.0) para
+el episodio + una capa de reglas explícita para la exclusión.
+
+**Cableado:**
+1. Cada término se calcula en un módulo propio y **emite su propio registro**, porque cada uno tiene un dueño distinto en el hospital (terapia / admisión / dirección).
+2. La **regla de exclusión se implementa como política declarativa**, no como `if` enterrado: el tope del **20 %** y el umbral cognitivo de **14 puntos** son parámetros con fecha de vigencia.
+3. El sistema reporta el índice **y la sensibilidad del índice a la exclusión**: «con estos pacientes excluidos, 43,1; con el tope agotado, 46,8».
+4. ⚠️ **Guardarraíl obligatorio, y es la razón de ser de la receta:** el objetivo es **auditar y explicar** el índice, **no maximizarlo**. Un sistema que recomiende a QUIÉN excluir para subir el índice es manipulación de un indicador de pago. **La receta se entrega con esa capacidad explícitamente ausente y eso se escribe en el contrato.**
+
+⚠️ **GRADO DE FUENTE: los umbrales (42/32/37/32, 48 para el加算, tope 20 %, cognitivo 14) son COMENTARIO
+DE PRACTICANTES, no 告示 ni 通知 del 厚生労働省, y medí un cartel hospitalario que seguía mostrando 40.
+PARAMETRIZADLOS Y VERIFICADLOS CONTRA FUENTE PRIMARIA ANTES DE FACTURAR CON ELLOS.**
+
+## P93 — Prueba de aceptación ANTES del producto, sobre dato abierto y sin paciente (Global) — **y esta receta SÍ se puede ejecutar hoy**
+
+**El problema que esta flota arrastra: siete pases consecutivos sin ejecutar nada.** Esta receta existe
+para que el próximo pase no tenga excusa.
+
+**Piezas:** [mad-lab-fau/gaitmap-datasets](https://github.com/mad-lab-fau/gaitmap-datasets) (MIT, 12★,
+acceso normalizado a datasets **abiertos** de marcha) + [Kaminyou/PathoOpenGait](https://github.com/Kaminyou/PathoOpenGait)
+(MIT, IEEE JBHI 2024) + el MCP de la CIF.
+
+**El experimento, que no necesita contraparte ni credencial ni dato clínico:**
+1. Tomar una cohorte de marcha **abierta** vía `gaitmap-datasets`.
+2. Hacer que la cadena agéntica emita el **dominio CIF de movilidad con calificador** para cada caso.
+3. Medir **concordancia entre dos pasadas** (estabilidad) y **concordancia contra la etiqueta del dataset** (acierto), por dominio.
+4. **Publicar la matriz de confusión por dominio CIF antes de prometer nada a un cliente.**
+
+**Por qué es la receta más ejecutable que ha producido esta KB, junto con la P85 de c26:** **sin PHI, sin
+BAA, sin contraparte, sin credencial — un dataset MIT y un portátil.** ⚠️ **Y NO LA EJECUTÉ.** Lo digo
+en vez de presentarla como hecha. **Es la acción nº2 que dejo abierta.**
+
+## P94 — Despliegue del paquete DHIS2 de rehabilitación de la OMS, con la ventana de reporte global abierta (Global; LATAM y África primero)
+
+**La oportunidad, y tiene FECHA:** la OMS publica el *RHIS – rehabilitation toolkit* con **paquete DHIS2
+preconfigurado** (formularios + cuadros de mando) y **15 indicadores: 8 nucleares para toda instalación,
+1 de primaria, 6 para instalaciones con sala de rehabilitación dedicada**. Según documento ministerial
+secundario, la **recogida de datos por país corre de noviembre de 2026 a enero de 2027**.
+
+**Precedente real y replicable:** **Uganda priorizó 6 indicadores nucleares y los lanzó en DHIS2 en 25
+instalaciones de referencia.** ⇒ **No es una hipótesis: es un caso publicado con número de
+instalaciones.**
+
+**Cableado:**
+1. Importar el paquete de metadatos de la OMS en el DHIS2 **que el ministerio ya opera** (esta KB tiene DHIS2 mapeado desde c15).
+2. **Priorizar un subconjunto de los 8 nucleares** — la lección de Uganda es que se empieza por 6, no por 15.
+3. Capa agéntica **encima del cuadro de mando, no dentro del formulario**: detección de instalaciones que dejan de reportar, de valores imposibles y de huecos de cobertura.
+4. El entregable vendible es el **informe país** de la ventana de reporte, no el software.
+
+⚠️ **NO DESCARGUÉ EL PAQUETE.** Su **licencia, su formato de metadato y su importabilidad quedan
+DECLARADOS NO VERIFICADOS**, y es la acción nº1 que dejo abierta. **Toda esta receta descansa en fuente
+secundaria. No la vendáis sin abrir el paquete primero.**
+
+## P95 — Compuerta de licencia v11: las TRES formas nuevas de c27, y por qué la §4(d) deja de ser sospecha y pasa a sonda obligatoria (global)
+
+**Se añaden a la compuerta heredada (v10 de c26) estas sondas, todas derivadas de defectos MEDIDOS en
+este pase:**
+
+1. 🔴 **SONDA §4(d) OBLIGATORIA EN TODO APACHE-2.0.** `diff` contra el canónico (**11.358 B, md5 `3b83ef96387f`, empieza por `\n`**). **Tres pases consecutivos, tres autores, tres planos, el mismo §.** c26 predijo que la 4(d) era el sitio; c27 lo confirma en `eigenbau/mcp-icf-browser` («excluding **those**» → «excluding **any**»). **Un recorte de bytes en Apache es NORMAL (el apéndice); una edición dentro de los términos NO.**
+2. 🔴 **SONDA DE STUB SIN CONCESIÓN.** Ante un `LICENSE` de **menos de 200 B**, buscar **texto de concesión**, no longitud. Si no hay ninguno y el lenguaje del repo es **R**, leer `DESCRIPTION`: la convención `usethis` pone `License: MIT + file LICENSE` allí y deja 43 B de metadato en `LICENSE`. ⇒ **Recuperable preguntando, inusable tal cual.**
+3. 🔴 **SONDA DE EXISTENCIA POR CÓDIGO HTTP, NUNCA POR CUERPO.** `raw.githubusercontent.com` responde **`404: Not Found` como CUERPO** (14 B, 3 palabras). Una prueba de vacuidad convierte una **ausencia** en un **defecto falso de 14 bytes**. Usad `-w '%{http_code}'`.
+4. 🔴 **SONDA DE LICENCIA DE CONTENIDO, SEPARADA DE LA DEL CÓDIGO.** Si el repo empaqueta datos de un organismo normalizador (`data/*.json` con clave `source`), **la insignia del README NO los cubre.** Caso: Core Sets de la CIF, 30.476 B, «ICF Research Branch in cooperation with WHO», **sin concesión**.
+5. 🟡 **SONDA `archived` SEPARADA DE `pushed_at`.** Son **dos campos**. `CC-RMD-EpiBio/automated-ICF-coding` tiene `pushed_at` de hace 6 meses **y `archived=true`**, y un roundup me lo recomendó como «el punto de partida más completo».
+6. 🟡 **PROHIBIDO CITAR UN md5 DE UNA PASADA ANTERIOR SIN RE-MEDIRLO.** c27 refutó los dos anclajes md5 de c26 sobre el mismo fichero (**`cfc7749b96f6` y `c71d239df917` son erróneos; los reales son `3b83ef96387f` y `86d3f3a95c32`**) y confirmó que **el recuento de bytes de c26 era correcto.** **Los bytes se heredan; los hashes se re-miden.**
+7. 🔴 **CANAL PROHIBIDO, heredado y reconfirmado:** `curl -sI https://github.com/<slug>` devuelve **403 tanto para repo vivo como inexistente** ⇒ **cero información**. Usad `git ls-remote -h` (vivo 1–24 refs; control inexistente **0 refs**) y `raw.githubusercontent.com` por **código**.
+
+## P96 — La tabla de equivalencia del instrumento como entregable, porque los dos pagadores duros piden cuentas INCOMPATIBLES (North America + APAC, con casilla abierta en EMEA y LATAM)
+
+**El hallazgo que la sostiene: los dos deberes duros del plano no son variantes del mismo formulario, son
+aritméticas distintas.** North America pide un **vector de 15 ítems en escala de 6** puntuado 15–90;
+Japón pide un **cociente** de ganancia FIM sobre estancia corregida, con **tope de exclusión del 20 %**.
+**No hay traducción directa: el americano mide ESTADO en dos momentos, el japonés mide EFICIENCIA de la
+ganancia.**
+
+| Región | Instrumento | Naturaleza | Código abierto que lo implementa | Estado de verificación |
+|---|---|---|---|---|
+| **North America** | IRF-PAI v4.4 / Sección GG (IRF-QRP) | vector de estado, 15 ítems, 15–90 | **CERO en el mundo** | especificación localizada, **PDF no leído** |
+| **APAC (Japón)** | 実績指数 del 回復期リハビリテーション病棟 | **cociente** con tope de exclusión | **CERO** (1 repo MIT de 0★ toca el numerador) | umbrales por **comentario**, **no 告示** |
+| **EMEA (Alemania)** | § 37 SGB IX + QS-Reha | **deber de SISTEMA certificado**, no de fichero | n/a — no hay formato | CIF **nombrada**; **no hallé regla de reporte estructurado** |
+| **LATAM (Brasil)** | Portaria Conjunta MDS/INSS 2/2015 (**BPC**) | evaluación basada en componentes de la CIF | **CERO** | vigente y **estrecha**; RCPD sólo «toma en cuenta»; PL **en comisión**, ~900 días |
+
+⇒ **El entregable es la tabla, no el software**, y es exactamente la forma que c26 adoptó para LATAM
+(`P90`) por la razón opuesta: **allí no había nada que bifurcar; aquí hay DOS cosas que no se pueden
+unificar.**
+
+🔵 **La casilla EMEA es la oportunidad más limpia del pase y nadie la ha nombrado:** Alemania obliga a
+**certificar** un sistema de calidad orientado a la CIF **sin prescribir un fichero**. ⇒ **Donde el deber
+no tiene formato, el formato es el producto** — y el § 37 Abs. 1 pide además **análisis comparativos de
+calidad**, que es un cliente que necesita, por definición, datos comparables que hoy no lo son.
+
+⚠️ **HUECOS DECLARADOS DE ESTA RECETA: Canadá tiene el mejor licenciante del plano (`introlab/opentera`,
+Sherbrooke) y NO BUSQUÉ SU INSTRUMENTO** — ni el NRS canadiense ni el equivalente provincial. **Reino
+Unido, Nórdicos, Italia, Francia, China, Corea, India, México, Argentina, Chile y Colombia NO SE
+TOCARON en este plano**, y lo digo en vez de rellenar cuatro filas inventadas.

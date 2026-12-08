@@ -1,13 +1,67 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-12-08 (c27) — el repo MÁS exactamente sobre el plano de la rehabilitación se pusheó AYER, no tiene licencia, y los DOS servidores MCP de la CIF que sí son permisivos suman **1 estrella entre ambos**
+
+**Lo NUEVO de esta semana en el plano de la rehabilitación y la CIF, medido por `pushed_at` sobre
+`search/repositories`, y el reparto de licencias vuelve a ser la noticia:**
+
+🥇 **EL HALLAZGO DE LA SEMANA, Y DUELE:
+[`Mahdieh-Rafiei/icf-llm-physio-goals`](https://github.com/Mahdieh-Rafiei/icf-llm-physio-goals)
+—«Agentic ICF classification of physiotherapy goals using Large Language Models in inpatient
+rehabilitation»— se pusheó el 2026-12-07, AYER, y NO TIENE FICHERO DE LICENCIA en 5 rutas sondeadas.**
+Es, palabra por palabra, el repositorio más exactamente sobre este plano que existe en el mundo:
+agéntico, CIF, fisioterapia, objetivos, y **pacientes INGRESADOS**, que es justo donde viven los dos
+instrumentos que pagan (IRF-PAI y 実績指数). **0★, 0 forks, y legalmente intocable.**
+
+### Alta actividad — push en los últimos siete días (≥ 2026-12-01)
+
+| Repo | Licencia (verificada por bytes) | ★ | push | Qué es |
+|---|---|---|---|---|
+| [Mahdieh-Rafiei/icf-llm-physio-goals](https://github.com/Mahdieh-Rafiei/icf-llm-physio-goals) | 🔴 **SIN LICENCIA** | 0 | 2026-12-07 | Clasificación agéntica de objetivos de fisioterapia con LLM, en rehabilitación de ingresados |
+| [dlehche/Unified-Ontology-Of-Human-Function](https://github.com/dlehche/Unified-Ontology-Of-Human-Function) | ⚠️ aviso propio 2.825 B (© Lei Che **y MoveTip**) | 1 | 2026-12-04 | «UOHF»: ontología gobernada de la función humana, con entidad comercial en el titular |
+| [dovlatdemin/ICFBot-Harness](https://github.com/dovlatdemin/ICFBot-Harness) | 🔴 **SIN LICENCIA** | 0 | 2026-12-04 | Chatbot educativo de codificación CIF y escalas de rehabilitación |
+| [Idriss-jedid/Vision-Based-Optical-Simulation-for-Muscle-Fatigue…](https://github.com/Idriss-jedid/Vision-Based-Optical-Simulation-for-Muscle-Fatigue-and-Biomechanical-Variable-Prediction) | ⚠️ `NOASSERTION` | 16 | 2026-12-05 | Activación, fuerza y fatiga muscular desde **una cámara RGB corriente**, sin marcadores |
+
+⇒ **Cuatro repos vivos esta semana en el plano. CERO con licencia estándar.** Tres sin concesión legible
+y uno con aviso bespoke de una empresa. **Es el peor reparto semanal que ha medido esta KB.**
+
+### Lo permisivo del plano, y su tracción real
+
+| Repo | Licencia | ★ | push | Nota |
+|---|---|---|---|---|
+| [introlab/opentera](https://github.com/introlab/opentera) | **Apache-2.0** canónico (11.358 B, md5 `3b83ef96387f`) | 25 | 2026-11-24 | Telerrehabilitación; **el techo permisivo del plano, y son 25★** |
+| [knowledge-ukraine/medlocalgpt](https://github.com/knowledge-ukraine/medlocalgpt) | **BSD-3-Clause-Clear** (1.687 B) | 15 | 2025-09-11 | Agentes LLM de rehabilitación física; **variante *Clear* ⇒ patentes NO concedidas** |
+| [Krmzd/emg-quality-rag-agent](https://github.com/Krmzd/emg-quality-rag-agent) | **MIT** (1.063 B) | 0 | 2026-11-12 | Agente que juzga **calidad de señal EMG**; el único que mira el instrumento |
+| [UCL/AstroBalance](https://github.com/UCL/AstroBalance) | **MIT** (1.082 B, © **UCL**) | 1 | 2026-11-10 | Exergames vestibulares pediátricos; **licenciante institucional** |
+| [stayce/icf-mcp-server](https://github.com/stayce/icf-mcp-server) | **MIT** (1.056 B) | 1 | 2026-07-04 | MCP de la CIF; **exige OAuth2 de la OMS y trae 0 bytes de CIF** (lo abrí) |
+| [eigenbau/mcp-icf-browser](https://github.com/eigenbau/mcp-icf-browser) | ⚠️ **Apache-2.0 MODIFICADO** (10.759 B) | **0** | 2026-05-13 | MCP de la CIF **con Core Sets de 20 condiciones empaquetados**; el más capaz y el de 0★ |
+
+🔴 **LOS DOS ÚNICOS SERVIDORES MCP DE LA CIF DEL MUNDO SUMAN 1 ESTRELLA ENTRE AMBOS (1★ + 0★), Y SON LA
+ÚNICA CAPA AGÉNTICA PERMISIVA DEL PLANO.** Y **no son intercambiables**, aunque sus descripciones lo
+sugieran: **lo verifiqué leyendo el código, no el README.** El de 1★ aborta sin credenciales de la OMS y
+no empaqueta ni un byte de contenido; el de 0★ trae 30.476 B de Core Sets y admite modo local.
+⇒ **La recomendación por estrellas elige exactamente el peor de los dos para un hospital con red
+cerrada.**
+
+### ⚠️ Un archivado que un roundup me recomendó como «el punto de partida más completo»
+
+**[`CC-RMD-EpiBio/automated-ICF-coding`](https://github.com/CC-RMD-EpiBio/automated-ICF-coding) está
+`archived=true`** y su `LICENSE` de 3.129 B no es SPDX sino un **«INFORMATIONAL NOTICE»** de obra
+financiada por los **NIH**. Es el codificador automático de CIF del **Rehabilitation Medicine Department
+del NIH Clinical Center** — el mayor pedigrí del plano. **La búsqueda web me lo presentó como el punto de
+partida más completo SIN mencionar que está archivado.** `archived` y `pushed_at` son **dos campos** y un
+roundup no comprueba ninguno: **cuarto pase de la flota con esta misma trampa.**
+
+---
 
 ## 2026-12-07 (c26) — el plano de la enfermedad rara: la capa agéntica NO está vacía, es MIT, y la escribió UN SOLO AUTOR EN UN DÍA — tres servidores MCP para las tres ontologías del plano
 

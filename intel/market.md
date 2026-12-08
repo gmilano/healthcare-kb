@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -790,6 +790,57 @@ siempre la notificación más fuerte y con dinero detrás. Aquí no la tiene.**
   **UDN** NO se abrieron. La ausencia de mandato federal es una AUSENCIA MEDIDA SOBRE BÚSQUEDA, no una
   certeza. El patrocinio de NORD, el marco de la FDA y el PRV vienen de canal secundario.**
 
+
+#### Rehabilitación, IRF-PAI y Sección GG (c27, 2026-12-08) — ★★★ LA OBLIGACIÓN MÁS MONETIZADA DE ESTE PLANO EN EL MUNDO TIENE **CERO** IMPLEMENTACIONES ABIERTAS, Y EL ÚNICO PRODUCTO PERMISIVO DEL PLANO LO PUBLICA **CANADÁ**
+
+**El instrumento.** El **IRF-PAI** (*Inpatient Rehabilitation Facility – Patient Assessment Instrument*)
+**versión 4.4, vigente desde el 2026-10-01**, es el formulario que toda IRF de Medicare debe presentar.
+Su **Sección GG** codifica **GG0130 (autocuidado)** y **GG0170 (movilidad)** en **escala de 6 puntos al
+ingreso y al alta**, con regla de salto para estancias incompletas; el **IRF-QRP** calcula las medidas de
+autocuidado y movilidad al alta a partir de **15 ítems, con puntuación de 15 a 90** (el manual de
+cálculo V7.0 rige desde el 2025-10-01). Hay además una **errata de la v4.2** sobre `J1750/J1800/J1900`
+que afecta a la medida de **caídas con lesión mayor**, con efecto **2026-01-01**, y una **propuesta** (no
+final) de retirar el ítem `O0350` de vacuna COVID con efecto 2026-10-01.
+
+🔴 **LA MEDICIÓN: `IRF-PAI` devuelve CERO repositorios en todo GitHub. `section GG CMS` devuelve CERO.
+`goal attainment scaling` devuelve CERO. `rehabilitation EHR module` devuelve CERO.**
+⇒ **Obligación dura + ligada a pago + especificación publicada + CERO oferta abierta.** Es la cuarta vez
+consecutiva que esta KB encuentra esta combinación (c24 IAAS, c25 NAACCR, c26 ORPHAcode, c27 Sección
+GG), y **es la más monetizada de las cuatro**, porque aquí el instrumento no clasifica: puntúa.
+
+🟢 **LA INVERSIÓN GEOGRÁFICA, Y ES EL DATO NUEVO DE LA REGIÓN: el único «producto» permisivo y vivo del
+plano es CANADIENSE.** [`introlab/opentera`](https://github.com/introlab/opentera) (**Apache-2.0
+canónico**, `LICENSE.txt` 11.358 B, md5 `3b83ef96387f`, 25★, 12 forks, push 2026-11-24) es un servidor
+de **telerrehabilitación** con microservicios, publicado por el **IntRoLab de la Université de
+Sherbrooke** — un laboratorio cuyo `rtabmap` tiene **4.149★** y se pusheó ayer, de modo que **no es un
+grupo pequeño con un repo abandonado**. Del mismo laboratorio, [`introlab/OpenIMU`](https://github.com/introlab/OpenIMU)
+(**GPL-3.0**, **326★**, **76 forks**) es la pieza **más traccionada de todo el substrato del plano**.
+⇒ **EEUU produce el formulario y ni una implementación de él; Canadá produce la plataforma. Primera vez
+en esta KB que Canadá es el licenciante principal de un plano.**
+
+**Contexto de adopción de la región (fuente secundaria, firmas y prensa legal):** la encuesta 2026 de la
+**AMA** da **81 % de médicos** usando herramientas de IA profesionalmente, más del doble que en su
+primera medición; **Menlo Ventures** sitúa la adopción organizacional de herramientas de dominio en
+**22 %**, con **sistemas de salud al 27 %**, ambulatorio al 18 % y pagadores al 14 %. **Mordor** proyecta
+el mercado norteamericano de IA en salud de **7,33 B USD (2026) a 23,07 B USD (2031)**.
+**Regulación: el eje federal es DESREGULADOR** (plan de acción de IA de julio de 2025 y orden ejecutiva
+de diciembre de 2025 que empuja un estándar nacional «mínimamente gravoso» y una fuerza de litigio del
+DOJ contra leyes estatales), **mientras los estados regulan** (la AMA cuenta **14 estados** con
+legislación de IA sanitaria promulgada en 2025 y decenas de proyectos clínicos en 2026). La guía de la
+**FDA** sobre gestión de ciclo de vida de software de dispositivo con IA **sigue en borrador**; la QMSR
+actualizada rige desde el **2026-02-02**.
+
+⇒ **LA OPORTUNIDAD, Y ES LA MÁS CORTA DE ESTA KB: el generador asistido de Sección GG con el clínico como
+FIRMANTE** (`P91`). El cliente no compra un modelo: compra **aritmética auditable** más la trazabilidad
+de qué frase de qué nota sostiene cada uno de los 15 ítems. **El mapeo CIF → Sección GG es el entregable
+y no existe en abierto.**
+
+⚠️ **LÍMITES DE ESTA FICHA, DICHOS: no abrí el PDF del IRF-PAI v4.4** (`irf-pai-version-4-4-effective-10-01-2026.pdf`,
+localizado), así que **la especificación de los ítems queda DECLARADA NO LEÍDA**; **no censé el mercado
+propietario** de la vertical (WebPT, Raintree, Net Health) — sólo vi `api-evangelist/webpt`, un perfil de
+API de terceros sin licencia, **así que no sé contra quién se compite en el nivel de entrada**; y **no
+busqué el instrumento canadiense** (NRS o equivalente provincial), que es incoherente con que Canadá sea
+el mejor licenciante del plano y lo dejo como hueco nominado.
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -1454,6 +1505,56 @@ poblacional) publica su conector como open source.**
   El estado 2026 del EHDS respecto al ORPHAcode queda NO VERIFICADO. Francia, España, Italia, Alemania y
   los nórdicos NO se midieron por separado en este plano, y ÁFRICA Y EL GOLFO SIGUEN SIN ALCANZAR.**
 
+
+#### Rehabilitación, CIF y § 37 SGB IX (c27, 2026-12-08) — ★★★ ALEMANIA OBLIGA A **CERTIFICAR** UN SISTEMA DE CALIDAD ORIENTADO A LA CIF **SIN PRESCRIBIR NINGÚN FICHERO**, Y ESA ES LA CASILLA MÁS LIMPIA DEL PASE
+
+**El deber alemán, que es el más cerca que está el mundo de una obligación de CIF utilizable.** El
+**§ 37 Abs. 1 SGB IX** obliga a los `Rehabilitationsträger` a acordar **recomendaciones conjuntas** para
+asegurar y desarrollar la calidad de las prestaciones de participación **y a realizar ANÁLISIS
+COMPARATIVOS DE CALIDAD**. El **§ 37 Abs. 3** obliga a las instalaciones de rehabilitación con ingreso a
+**operar y CERTIFICAR un sistema interno de gestión de calidad**. El acuerdo **QS-Reha** (versión de
+2025) lista como indicador de calidad los **conceptos orientados a la CIF y a la participación**, y la
+documentación de la **BAR** define la calidad de las prestaciones de participación como orientada al
+**modelo biopsicosocial de la OMS (CIF)**.
+
+🔵 **EL HALLAZGO VENDIBLE, Y ES UNA FORMA DE DEBER QUE ESTA KB NO HABÍA MEDIDO: la CIF está NOMBRADA
+dentro de una obligación CERTIFICADA, pero NO ENCONTRÉ regla de reporte estructurado ni formato digital.
+Es un deber de SISTEMA, no de FICHERO.** ⇒ **Donde el deber no tiene formato, el FORMATO ES EL
+PRODUCTO.** Y el § 37 Abs. 1 pide además **análisis comparativos**, es decir, un cliente que por
+definición necesita datos comparables entre instalaciones — que hoy no lo son.
+
+🟢 **Y eso explica la forma de la oferta alemana, que de otro modo parecería un accidente:** la pieza
+alemana del plano **no es un generador de instrumento, es un DATASET** —
+[`mad-lab-fau/gaitmap-datasets`](https://github.com/mad-lab-fau/gaitmap-datasets) (**MIT**, 1.072 B,
+12★, MaD-Lab de la FAU Erlangen). **Donde el deber no tiene formato, la ingeniería se va al dato.**
+Es el mismo razonamiento estructural que c22 aplicó al final de la vida, con el signo invertido.
+
+**El resto de la oferta permisiva de la región, toda verificada por bytes en este pase:**
+
+| Repo | Licencia (bytes) | ★ | Origen | Nota |
+|---|---|---|---|---|
+| [knowledge-ukraine/medlocalgpt](https://github.com/knowledge-ukraine/medlocalgpt) | **BSD-3-Clause-Clear** (1.687 B, «The Clear BSD License», © 2023 Kyrylo Malakhov) | 15 | **Ucrania** | Agentes LLM para rehabilitación física y telerrehabilitación. ⚠️ **La variante *Clear* NIEGA EXPLÍCITAMENTE la concesión de patentes: no es la BSD-3 corriente y hay que decírselo al cliente.** |
+| [cltl/aproof-icf17-classifier](https://github.com/cltl/aproof-icf17-classifier) | **MIT** (1.103 B, © 2021 CLTL) | 0 | **Países Bajos** (VU Amsterdam) | **El único del plano que ataca la NOTA CLÍNICA REAL**, en neerlandés, y asigna nivel de funcionamiento CIF |
+| [cltl-students/Susana_Chen…ICF_Classification](https://github.com/cltl-students/Susana_Chen_From_9_to_17_Categories_Weakly_Supervised_Sentence-Level-ICF_Classification) | **MIT** (1.103 B) | 0 | **Países Bajos** | Escalado de 9 a 17 categorías CIF, débilmente supervisado, a nivel de frase |
+| [UCL/AstroBalance](https://github.com/UCL/AstroBalance) | **MIT** (1.082 B, © 2025 **University College London**) | 1 | **Reino Unido** | Exergames de rehabilitación **vestibular pediátrica**. **Licenciante institucional ⇒ citable ante un comité clínico** |
+| [MITEL-UNIUD/icf-model](https://github.com/MITEL-UNIUD/icf-model) | 🔴 **SIN LICENCIA** | 1 | **Italia** (Udine) | Modelo OWL de la CIF con artículo en PMC. **Parado 5 años y sin concesión** |
+
+⇒ **EMEA aporta la mejor oferta de LECTURA del plano (dos clasificadores MIT sobre nota clínica real) y
+CERO oferta de ESCRITURA de instrumento**, que es coherente con que su deber no tenga fichero.
+
+**Contexto de adopción (fuente secundaria):** un estudio de la Comisión Europea de marzo de 2026 reporta
+que el **94 % de los proveedores sanitarios** ya usa o planea adoptar soluciones de IA, y proyecta
+diagnóstico con IA cerca del **80 % en 2029**; su mapeo de mercado identifica **690 proveedores de salud
+digital, de los cuales 196 con sede en la UE27 y 345 en EEUU**. La OMS Europa publicó en 2026 un informe
+de preparación nacional, y cita que **cerca de tres cuartos de los países de la UE** declaran usar
+diagnóstico asistido por IA con formación estructurada aún limitada. El **AI Act** impone a los sistemas
+de alto riesgo supervisión humana, transparencia y documentación.
+
+⚠️ **LÍMITES: no leí el texto del § 37 SGB IX ni el acuerdo QS-Reha** — todo viene de comentario
+(`reha-recht.de`, BAR, `qs-reha.de`). **No busqué si algún `Rehabilitationsträger` publica su
+instrumento de QM como open source.** **Reino Unido (más allá de UCL), Nórdicos, Francia e Italia no se
+censaron en consulta propia.** Y **no se corrió consulta en alemán ni en francés clínico sobre este
+plano**, que es el mismo hueco que c26 declaró para la enfermedad rara.
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -2177,6 +2278,69 @@ entre registros de cáncer de APAC.**
 - ⚠️ **Huecos declarados: India, Singapur y Hong Kong sin alcanzar en este plano. Los manuales japoneses
   se LOCALIZARON pero NO SE LEYERON. El conflicto de fechas 令和5年10月 vs 令和6年4月 queda SIN RESOLVER.**
 
+
+#### Rehabilitación, 回復期リハビリテーション病棟 y el 実績指数 (c27, 2026-12-08) — ★★★ EL ÚNICO DEBER DEL MUNDO QUE FIJA EL PRECIO DE LA CAMA CON UN **COCIENTE**, Y EL ÚNICO REPO QUE TOCA SU NUMERADOR TIENE **CERO ESTRELLAS**
+
+**El instrumento, y es de una naturaleza distinta a la de las otras tres regiones.** En Japón, el
+**回復期リハビリテーション病棟入院料** (tarifa de ingreso en sala de rehabilitación de fase de
+recuperación) condiciona el nivel tarifario —y por tanto **el precio de la cama**— al **実績指数**
+(«índice de resultado»), que **no es una etiqueta ni un formulario: es una CUENTA**:
+
+```
+実績指数 = Σ (ganancia de ítems MOTORES del FIM por paciente)
+           ───────────────────────────────────────────────────────
+           Σ (días de estancia ÷ días tope de la sala, por paciente)
+```
+
+**Lo que cambió en la revisión tarifaria de 2026 (診療報酬改定), según comentario de practicantes:**
+
+| Parámetro | Antes | **2026** | Efecto |
+|---|---|---|---|
+| Umbral 入院料1 | 40 | **≥ 42** | sube el listón |
+| Umbral 入院料2 | — | **≥ 32** (nuevo) | **extiende el deber a salas antes exentas** |
+| Umbral 入院料3 | 37 | **≥ 37** | sin cambio |
+| Umbral 入院料4 | — | **≥ 32** (nuevo) | **extiende el deber** |
+| 入院料5 | sin requisito | sin requisito | **única salida** |
+| **Tope de exclusión de pacientes** | 30 % | 🔴 **20 %** | menos margen para descartar casos difíciles |
+| **Exclusión por ítems COGNITIVOS del FIM** | 24 puntos | 🔴 **14 puntos** | endurecimiento grande |
+| Nuevo 加算 | — | **実績指数 ≥ 48** | premio por encima del umbral |
+
+🔴 **LA LECCIÓN DE MÉTODO, Y VIENE DE OTRA INDUSTRIA DE ESTA FLOTA: `energy` 37 estableció que «un deber
+con forma de COCIENTE hay que censarlo TÉRMINO A TÉRMINO», y aquí se confirma en salud.** Los dos
+términos **tienen dueños distintos dentro del hospital** — el numerador es **clínico** (ganancia FIM, lo
+produce terapia) y el denominador es **administrativo** (estancia y tope de sala, lo produce admisión) —
+y **el tope de exclusión del 20 % es un TERCER término que no está ni arriba ni abajo y que mueve el
+resultado más que ninguno de los otros dos.** ⇒ **Quien automatice esto sin modelar la regla de
+exclusión produce un número que el pagador no reconoce.**
+
+🟡 **LA OFERTA, Y ES UNA SOLA PIEZA DE 0★:** [`bodyworkself/-ADL-`](https://github.com/bodyworkself/-ADL-)
+(**MIT**, `LICENSE` 1.069 B verificado, **0★**, TypeScript, push 2025-10-15) —
+«脳卒中リハビリにおけるFIMの予後予測アプリ», app de predicción de pronóstico **FIM** en rehabilitación de
+ictus— **es el ÚNICO repositorio del mundo que toca el numerador de este instrumento.**
+**Cero estrellas frente a un deber que fija el precio de la cama en la tercera economía del mundo.**
+`IRF-PAI`-equivalente japonés en abierto: **CERO**.
+
+**Regulación de IA de la región (fuente secundaria):** la **AI Basic Act de Corea del Sur entró en vigor
+en enero de 2026** e impone obligaciones de gestión de riesgo a sistemas de alto impacto, salud incluida;
+**Singapur** actualizó en 2026 sus guías de IA sanitaria con un enfoque de **asignación de
+responsabilidad** más que de aprobación de producto; **China** sigue codificando IA médica, privacidad y
+responsabilidad de plataforma. **Adopción:** una encuesta **HIMSS** de 200 respondientes en 13 mercados
+APAC da **46 %** de organizaciones que arrancaron programas de IA en los últimos 12 meses, con el
+**coste** como barrera principal (**67 %**); **Roche** reporta que sólo alrededor del **30 %** de las
+pruebas de concepto de IA sanitaria en APAC cruzan a producción clínica.
+
+⇒ **LA OPORTUNIDAD: la calculadora auditable del 実績指数 con los TRES términos separados** (`P92`), con
+un guardarraíl explícito — **el producto audita y explica el índice, NO lo maximiza.** Un sistema que
+recomiende a quién excluir para subir el índice es manipulación de un indicador de pago, y esa capacidad
+se entrega **deliberadamente ausente**, por escrito.
+
+⚠️ **GRADO DE FUENTE, Y ES EL MÁS DÉBIL DE LAS CUATRO REGIONES DE ESTA FICHA: NO LEÍ NI UN 告示 NI UNA
+通知 DEL 厚生労働省.** Todos los umbrales vienen de prensa especializada y blogs de terapeutas
+(`gemmed.ghc-j.com`, `jmedj.co.jp`, `rehabilikunblog.com`, `otbiyori.hatenablog.com`). **Y medí un
+conflicto real: el cartel público de un hospital seguía mostrando el umbral 40** para abr–jun de 2026,
+que es base pre-revisión. ⇒ **Los umbrales de la tabla quedan DECLARADOS NO VERIFICADOS contra fuente
+primaria, y en `P92` van parametrizados por eso.** **China, Corea e India no se censaron en su propio
+idioma en este plano** (el japonés sí, vía 回復期リハビリ y FIM).
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -2940,6 +3104,60 @@ plano; y la vigencia 2026 del registro chileno sin resolver.**
   Colombia NO SE PUDIERON VERIFICAR — la búsqueda devolvió sólo material brasileño, y lo digo en vez de
   inventar cuatro filas. La tabla sale con Brasil instrumentado y cuatro CASILLAS ABIERTAS.**
 
+
+#### Rehabilitación, CIF y el deber que vive en el BPC (c27, 2026-12-08) — ★★★ BRASIL **SÍ** OBLIGA A USAR LA CIF, PERO EN **ASISTENCIA SOCIAL Y NO EN SALUD** — Y ESO CAMBIA QUIÉN ES EL COMPRADOR
+
+**El deber brasileño existe, es vigente, y está en el ministerio que esta KB no estaba mirando.** La
+**Portaria Conjunta MDS/INSS nº 2/2015** determina que la evaluación de la persona con discapacidad para
+el **BPC** (*Benefício de Prestação Continuada*) se base en **componentes de la CIF**. Es una obligación
+**en vigor y estrecha**: cubre el beneficio asistencial, no la atención sanitaria.
+
+En salud, la **RCPD** (*Rede de Cuidados à Pessoa com Deficiência*, **Portaria nº 793/2012**) **toma en
+cuenta** la CIF en el ámbito del SUS **sin imponerla**. Y un **PL que haría OBLIGATORIA la CIF como
+referencia de evaluación de deficiencias fue aprobado EN COMISIÓN** (Comissão de Defesa dos Direitos das
+Pessoas com Deficiência), con previsión de que el Ejecutivo cree instrumentos basados en la CIF
+**adaptada a Brasil** — noticia de **~900 días**, y **la situación actual del proyecto NO ESTÁ
+CONFIRMADA**. **Aprobación en comisión no es ley en vigor.**
+
+🟢 **SEGUNDA CONFIRMACIÓN EN DOS PASES CONSECUTIVOS DEL MECANISMO QUE c26 REGISTRÓ COMO TREND 77.** c26
+lo midió en enfermedad rara (**Portaria GM/MS 199/2014** + **PL 4.997/2024**, con el propio legislador
+argumentando que la portaria es revocable); c27 lo mide en rehabilitación (**Portaria 793/2012** +
+**Portaria Conjunta 2/2015** + PL en comisión). ⇒ **Dos planos independientes, el mismo patrón
+normativo: en Brasil la política del plano vive en un instrumento INFRALEGAL y el legislativo intenta
+endurecerla. Es una propiedad del ORDENAMIENTO BRASILEÑO, no del plano.**
+**Consecuencia contractual directa: el ancla de un contrato en Brasil no puede ser la portaria —
+tiene que ser el ACTO ADMINISTRATIVO que la portaria exige**, porque el acto sobrevive a la revocación
+del instrumento.
+
+🔵 **LA HIPÓTESIS MÁS ACCIONABLE DEL PASE, Y LA DEJO SIN VERIFICAR PORQUE NO LA VERIFIQUÉ: si quien
+obliga a usar la CIF en Brasil es la asistencia social (BPC/INSS) y no el SUS, entonces el comprador de
+un codificador CIF brasileño PROBABLEMENTE NO ES EL HOSPITAL: ES EL PERITO DEL INSS.** Eso cambia el
+canal de venta, el volumen (una evaluación por solicitante, no por episodio) y el requisito de
+auditabilidad (acto administrativo recurrible). **No lo confirmé. Es la primera cosa que haría el
+próximo pase que vuelva aquí.**
+
+**La oferta de código de la región en este plano: CERO.** No hay ni un repositorio latinoamericano de
+CIF, de rehabilitación o de evaluación de discapacidad en los censos corridos. El único hallazgo
+adyacente es [`dhinojosac/ui-fim-test-app`](https://github.com/dhinojosac/ui-fim-test-app) — «aplicación
+para aplicar el test **FIM** a usuarios en salas de rehabilitación por terapeutas ocupacionales» —
+**sin licencia, 0★, y parado desde 2019-01-20**. ⇒ **La región tiene el deber más antiguo y verificable
+del plano (2015) y cero código encima, que es exactamente la forma que c24 encontró con IRAS/ANVISA.**
+
+**Contexto (fuente secundaria, y es floja en regulación):** **IMARC** sitúa el mercado latinoamericano de
+IA en salud en ~**0,59 B USD (2025)** proyectado a **4,43 B USD (2034)**, CAGR **25,06 %** — pronóstico
+de proveedor. Para **Brasil**, un artículo de la IBA (mayo de 2026) señala que **la falta de regulación
+específica genera inseguridad jurídica, sobre todo en responsabilidad**, con el consejo médico regulando
+el uso por el profesional y **ANVISA** y **ANPD** regulando la tecnología. Ministerios de **Argentina,
+Brasil, Chile y Colombia** han lanzado iniciativas de fomento; las restricciones recurrentes son
+**escasez de expertos, regulación fragmentada y desconfianza** en servicios digitales.
+
+⚠️ **HUECOS QUE DECLARO EN VEZ DE RELLENAR: no verifiqué la tramitación actual del PL** (habría que abrir
+`camara.leg.br` y el DOU); **no leí ni la Portaria 793/2012 ni la Portaria Conjunta 2/2015** — ambas por
+comentario; **no censé el CUD argentino** (Certificado Único de Discapacidad), que es el instrumento
+hermano más obvio de la región y **quedó sin tocar**; y **México, Chile, Colombia, Perú y Uruguay no se
+censaron en este plano.** **La consulta se corrió en PORTUGUÉS y devolvió sólo material brasileño: el
+cero latinoamericano de este pase es un cero A CONFIANZA PORTUGUESA, y falta la pasada en español**, que
+es exactamente la disciplina que los pases 22–25 establecieron como obligatoria.
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -5335,3 +5553,100 @@ conductual (c14); población (c13); diagnóstico (c12); medicamento (c11); dispo
   da **0**), **36 definiciones, 0 duplicados, rango 34..69 COMPLETO**. Mis entradas son **Trend 70 a
   Trend 79**. **Esta KB NO tiene contador de «lección».** **Lo anterior a `Trend 34` son numeraciones
   LOCALES de pase (`## 1.`…`### 7.`): COMPROBAD EN QUÉ FORMA ESTÁN ANTES DE «ARREGLAR» NADA.**
+
+## Pase 2026-12-08 (c27) — el plano de la rehabilitación: la obligación es DURA y MONETIZADA en dos regiones, la capa agéntica del vocabulario ya está RESUELTA y es permisiva, y lo que falta es el FORMULARIO — la forma inversa a los 17 pases anteriores
+
+### El hallazgo central: el hueco cambió de capa, y eso vale más que si hubiera cambiado de tamaño
+
+Esta KB lleva 17 pases encontrando, con variaciones, **substrato presente y capa agéntica vacía**. c26
+invirtió la tesis por un extremo (obligación **débil** + oferta permisiva **riquísima**). **c27 la
+invierte por el extremo contrario y en el mismo sector**: obligación **durísima, monetizada y con
+especificación publicada** en dos regiones, **capa agéntica del vocabulario YA RESUELTA Y PERMISIVA**, y
+**CERO** implementaciones de lo único que el pagador mira.
+
+| Capa | Estado | Evidencia medida |
+|---|---|---|
+| Vocabulario agéntico (CIF en un LLM) | ✅ resuelto, permisivo | 2 servidores MCP (MIT + Apache-2.0); el segundo parsea el calificador `d450.2.3` y emite FHIR/openEHR/OID |
+| Señal física (marcha, IMU, EMG) | ✅ resuelto, tracción en **copyleft** | `OpenIMU` **326★ GPL-3.0**/76 forks vs `opentera` **25★ Apache-2.0** |
+| Plataforma vertical | ✅ existe | `introlab/opentera` + **paquete DHIS2 oficial de la OMS** |
+| **Instrumento del pagador** | 🔴 **CERO EN EL MUNDO** | `IRF-PAI` **0**, `section GG CMS` **0**, `goal attainment scaling` **0**, `barthel index` **6 repos sin licencia en 6 de 6** |
+
+⇒ **Las dos observaciones juntas (c26 y c27) DESCARTAN «fuerza de la obligación» como variable
+explicativa única del hueco.** Lo que queda en pie es la variable de c26 (**quién paga el error**) más
+una nueva de c27: **en qué CAPA cae el artefacto obligatorio.** Cuando el artefacto obligatorio es un
+**formulario administrativo**, la oferta abierta no aparece ni con obligación dura ni con dinero
+detrás — **tercera vez consecutiva** (c25 NAACCR, c26 ORPHAcode, c27 Sección GG/実績指数).
+
+### Estructura de la oferta de este plano, medida
+
+- **~27 piezas localizadas; 14 adoptables (52 %).** Mejor reparto desde c25 y **sigue siendo la mitad**.
+- **Defectos de licencia: 7 individuales + 1 índice de 6** (`barthel index`, **sin licencia en 6 de 6, techo 1★**).
+- **Los 4 repos del plano pusheados esta semana NO tienen licencia estándar**: 3 sin concesión y 1 con aviso bespoke de una empresa. **Es el peor reparto semanal que ha medido esta KB.**
+- **Identidad MIT: 12 de 13 cuerpos colapsan a `725231f5c133` / 139 palabras** tras quitar la línea de copyright, pese a 12 md5 crudos distintos y dispersión de 1.056–1.103 B ⇒ **la dispersión de la banda MIT es ENTERAMENTE la línea de copyright.**
+- **Canal metadato: 24 de 24 resolvieron, 0 fallos 422** (`financial` 27 midió ~9 % de falsos negativos; aquí no hubo, y se registra para que la tasa se acumule en vez de re-descubrirse).
+
+### Posicionamiento Globant para este plano
+
+**La distancia más corta entre «lo que existe» y «lo que se factura» de los 18 planos de esta KB.** No
+hay que investigar nada: hay que **cablear piezas permisivas que ya existen alrededor de una cuenta
+auditable y una firma humana**. Dos ofertas concretas y una tercera con fecha:
+
+1. **North America — generador asistido de Sección GG** (`P91`). El **mapeo CIF → Sección GG es el entregable y no existe en abierto.** Es PI del encargo.
+2. **APAC (Japón) — calculadora auditable del 実績指数 con los tres términos separados** (`P92`), explícitamente **sin** capacidad de maximizar el índice, y eso por escrito en el contrato.
+3. **Global — despliegue del paquete DHIS2 de rehabilitación de la OMS** (`P94`), **con la ventana de recogida global presuntamente abierta de nov-2026 a ene-2027** y un precedente con cifras (**Uganda, 6 indicadores nucleares, 25 instalaciones de referencia**).
+
+**Y la casilla más limpia es EMEA:** Alemania obliga a **certificar** un sistema de calidad orientado a
+la CIF **sin prescribir fichero alguno**, y el § 37 Abs. 1 pide **análisis comparativos de calidad**.
+⇒ **Donde el deber no tiene formato, el formato es el producto.**
+
+### 📋 Gap register — censos YA HECHOS para el próximo pase de healthcare (NO los repitáis)
+
+**LEED PRIMERO el defecto de autoenvenenamiento: ESTE REGISTRO SE CITA A SÍ MISMO. Censad SIEMPRE con
+máscara de secciones de registro.** c26 aportó la prueba (`rare disease` daba 8 apariciones y **las 8
+eran nominaciones de este mismo registro**). **c27 aporta la segunda prueba, y de otra forma: las CUATRO
+colisiones nominadas quedaron CONFIRMADAS por medición** — `dental` 9 hits = **todos** `África
+occidental`/`GPL incidental`/el aviso mismo; `APTA` 15 = **todos** `adaptador`/`captación`; `ICHI` 7 =
+**todos** `Michigan`; `ICF` 1 = **la nominación de c26**. ⇒ **Una nominación arrastrada NO es
+conocimiento, y una colisión avisada SÍ se puede liquidar en una sola orden.**
+
+**VÍRGENES CONFIRMADOS (0 real descontando filas de registro, censados por mí este pase):**
+- **★★ NOMINADO Y AHORA LIQUIDADO EL AVISO: `dental` / odontología.** Arrastrado **SIETE pases** desde c19. **Yo tampoco lo abrí como plano, pero SÍ liquidé su colisión: los 9 hits están atribuidos uno por uno y NINGUNO es contenido dental.** ⇒ **Sigue virgen, y ahora el próximo pase no tiene que pagar el censo: está hecho.** **Es el hueco más barato que queda en esta KB.**
+- **★★ NOMINADO: `nutrición` / `nutrition`** — virgen confirmado por c26 con atribución completa. **No lo re-censé; acepto su medición.**
+- **★★ `ophthalmolog` (oftalmología)** — virgen y **ya no neutral**: NT 05/2026 de ANVISA (c24) y `SDH-Lab/Evo-RAD` (10★, agéntico, **sin licencia**).
+- **★ `ICHI`** (Clasificación Internacional de Intervenciones Sanitarias) — **censado por mí: 1 repo en el mundo**, y es un trabajo de clase GPL-3.0 sobre CIE (`SEBK4C/ICD-DB-Vec-NLP-Student-Project`). **El VERBO de la rehabilitación no tiene substrato. Virgen y con instrumento de la OMS detrás.**
+- **★ `audiolog` / rehabilitación auditiva** — **tocado de refilón, NO abierto**: tiene **dos piezas MIT** (`shuklabhay/tessera` 4★, `Hemaraja9994/audiology-compass` 0★), que es la densidad permisiva más alta de cualquier subárea que roza este plano. **Nominado para pase propio.**
+
+**YA CUBIERTOS — NO SON PLANOS NUEVOS:** **rehabilitación y CIF/ICF, IRF-PAI y Sección GG (GG0130/GG0170,
+15 ítems, 15–90), IRF-QRP, FIM y 実績指数, 回復期リハビリテーション病棟入院料, Barthel, § 37 SGB IX y
+QS-Reha, BAR, WHO RHIS-Rehabilitation toolkit y sus 15 indicadores, Rehabilitation 2030, Portaria
+793/2012 y Portaria Conjunta MDS/INSS 2/2015 (BPC), OpenTera, OpenIMU, gaitmap-datasets, los dos
+servidores MCP de la CIF, rehabo, UOHF (ESTE PASE)**; enfermedad rara y Orphanet/HPO/Phenopacket (c26);
+registro de tumores y NAACCR (c25); IAAS/NHSN (c24); sepsis y SEP-1 (c23); final de vida (c22); cribado
+neonatal (c21); sangre (c20); órgano (c19); prehospitalario (c18); registro civil (c17); cadena de
+suministro (c16); plantilla (c15); salud conductual (c14); población (c13); diagnóstico (c12);
+medicamento (c11); dispositivo (c10).
+
+**Acciones concretas que quedan abiertas, ordenadas por valor:**
+1. **★★★ DESCARGAR Y ABRIR EL PAQUETE DHIS2 DE REHABILITACIÓN DE LA OMS. Es la acción de mayor valor y la más barata.** Toda la fila nº1 de `verticals/solutions.md` y toda `P94` descansan en fuente secundaria. **No sé su licencia, su formato de metadato ni si es importable tal cual.** Fuentes: IRIS de la OMS y el catálogo de paquetes de DHIS2. **Y si la ventana nov-2026→ene-2027 es real, hay un plazo VIVO ahora mismo.**
+2. **★★★ EJECUTAR `P93`. OCTAVO PASE CONSECUTIVO DE LA FLOTA SIN EJECUTAR UNA PRUEBA DE ACEPTACIÓN, y aquí la excusa vuelve a ser nula:** `mad-lab-fau/gaitmap-datasets` es **MIT** y da acceso a cohortes de marcha **abiertas**. **Sin PHI, sin BAA, sin contraparte, sin credencial.** ⚠️ **Nota de honestidad: este pase SÍ ejecutó algo (cloné los dos MCP y leí su código, lo que produjo el Trend 87), pero NO corrió una prueba de acierto. Es un paso, no el paso.**
+3. **★★★ LEER EL IRF-PAI v4.4.** `irf-pai-version-4-4-effective-10-01-2026.pdf` está localizado en `cms.gov` y **no lo abrí**. **El mapeo del paso 3 de `P91` depende enteramente de él.**
+4. **★★★ VERIFICAR LOS UMBRALES JAPONESES CONTRA 告示/通知 DEL 厚生労働省.** Los 42/32/37/32, el 加算 de 48, el tope del 20 % y el cognitivo de 14 son **comentario de practicantes**, y **medí un cartel hospitalario que seguía mostrando 40**. **Es el dato con el que `P92` factura: no se factura con un blog.**
+5. **★★ CONFIRMAR LA HIPÓTESIS DEL COMPRADOR BRASILEÑO: ¿es el perito del INSS y no el hospital?** Si el deber de CIF vive en el BPC (asistencia social) y no en el SUS, cambia canal, volumen y requisito de auditabilidad. **Es la hipótesis más accionable del pase y está sin verificar.**
+6. **★★ CENSAR EL CUD ARGENTINO** (Certificado Único de Discapacidad), instrumento hermano evidente de la región, **sin tocar**. Y **correr la pasada en ESPAÑOL**: el cero latinoamericano de este pase es **a confianza portuguesa**.
+7. **★★ BUSCAR EL INSTRUMENTO CANADIENSE** (NRS o equivalente provincial). **Es incoherente que Canadá sea el mejor licenciante del plano y no haber mirado su formulario.**
+8. **★★ PEDIR LICENCIA A `Mahdieh-Rafiei/icf-llm-physio-goals`** (el repo más exactamente sobre el plano, pusheado 2026-12-07, sin concesión) **y a `mcwdsi/rehabo`** (la ontología formal, activa con 20 refs, sin concesión). **Y preguntar a `x-biosignal/PhysioRehab` por su `DESCRIPTION`**, porque su `LICENSE` de 43 B es el stub de `usethis` y la concesión probablemente exista en otro fichero (Trend 81).
+9. **★★ PREGUNTAR A LA OMS / ICF RESEARCH BRANCH por la licencia de los Core Sets**, que `eigenbau/mcp-icf-browser` **ya empaqueta vendorizados sin concesión** (Trend 86). **Es el mismo problema que la HPO de c26 y aquí viaja con el `git clone`.**
+10. **★ Consultas NO corridas en este plano:** **alemán, francés clínico, italiano, nórdicos, chino, coreano, español.** **El japonés SÍ se corrió** (回復期リハビリ, FIM) y el **portugués SÍ** (CIF, RCPD).
+11. **Heredado de c26 y lo arrastro intacto, declarándolo:** licencia real de la **HPO** (`hpo.jax.org` y `obofoundry.org` dieron `ENOTFOUND`); vigencia 2026 del registro chileno (**Ley 21.258**, abierta desde c25); aclaración a **`BIH-CEI/rarelink`** por su 4(d) (**y este pase refuerza la urgencia: la 4(d) va por tres instancias**); `LICENSE` de HL7 (**QUINTO plano consecutivo**); leer la licencia de los **PESOS en Hugging Face** antes que el código (**OCTAVO pase sin ejecutar**); habilitar `hl7.org` en red.
+12. **🗑️ PROPONGO RETIRAR, como c26 anunció: el informe 2026 de Linux Foundation / FINOS.** Localizado el 2026-08-31, **nunca leído, NOVENO pase**, y **es de otra industria**. c26 dijo que lo propondría retirar en vez de arrastrarlo un noveno: **lo arrastró y yo lo arrastro también. Retiradlo o leedlo, pero que no haga un décimo.**
+
+### ⚠️ Items que declaro abiertos sobre MI PROPIO trabajo en este pase
+
+- **NINGÚN TEXTO NORMATIVO PRIMARIO FUE LEÍDO. CUARTO PASE CONSECUTIVO DE LA FLOTA DECLARÁNDOLO EN UN PLANO DISTINTO, y en este pase la causa NO fue la red: fue que no lo intenté.** Localicé el PDF de CMS y el de la OMS y **no los abrí**; de Japón, Alemania y Brasil sólo leí comentario. **Es un fallo de asignación de esfuerzo mío, no un item de configuración, y lo separo del de c26 a propósito.**
+- 🟢 **SÍ EJECUTÉ ALGO, Y ROMPE UNA SERIE DE SIETE PASES — pero fue lo pequeño.** Cloné los dos servidores MCP de la CIF y **leí su código en vez de su README**, lo que produjo el hallazgo de que **no son intercambiables** (uno aborta sin credenciales de la OMS y trae 0 bytes de CIF; el otro empaqueta 30.476 B de Core Sets y admite modo local) y el de `acceptLicense=true` (Trends 87 y 86). **NO corrí ninguna prueba de acierto ni de rendimiento: `P93` sigue sin ejecutar.**
+- **NO CLONÉ NINGÚN REPO OBJETIVO MÁS que esos dos.** Las descripciones funcionales de las 14+7 filas vienen de **README y metadatos**. **Lo verificado por bytes son LAS LICENCIAS.**
+- 🔴 **UN DEFECTO DE MI PROPIO INSTRUMENTAL, CAZADO POR CRUCE DE DOS CANALES (Trend 89):** mi prueba rápida de identidad MIT usaba **vacuidad del cuerpo** para detectar fichero ausente, y `raw.githubusercontent.com` devuelve **`404: Not Found` COMO CUERPO** (14 B, 3 palabras). ⇒ **Convierte una AUSENCIA en un DEFECTO FALSO de 14 bytes.** Mi `verify.sh` sí usaba `%{http_code}` y era correcto; **el fallo estuvo en el script rápido de al lado.** **Segundo pase consecutivo en que un defecto propio sólo aparece al cruzar dos instrumentos sobre el mismo fichero: esa es la práctica que hay que conservar.**
+- ⚠️ **CORRIJO DATOS HEREDADOS DE c26 Y DE `financial` 26 (Trend 88): sus ANCLAJES md5 NO SON CITABLES.** Medí el mismo fichero que c26 (`open-goat/rare-diseases/LICENSE`): **11.358 B, md5 `3b83ef96387f`, `tail -c +2` = `86d3f3a95c32`, `diff` VACÍO contra mi canónico.** c26 publicó `cfc7749b96f6` y predijo `c71d239df917`: **ambas cadenas son erróneas, y su recuento de bytes era correcto.** La explicación más económica es su propio lector en modo texto, que ella misma declaró defectuoso. 🟢 **Y lo que c26 corrigió a `financial` 26 QUEDA CONFIRMADO por `od`: la diferencia entre variantes del Apache canónico es una LÍNEA EN BLANCO INICIAL, no el newline final.** ⇒ **Regla: los recuentos de bytes se heredan; los hashes se re-miden.**
+- **DESCUADRES PREEXISTENTES NO MEDIDOS:** mi validador de tablas dio 0 defectos **sobre MIS bloques**; **no escaneé los 8 ficheros completos** buscando defectos ajenos.
+- ⚠️ **DEFECTO PREEXISTENTE QUE RE-MEDÍ, CONFIRMÉ Y DEJO INTACTO:** `compose/patterns.md` sigue con **SIETE definiciones duplicadas** (`P25`–`P28`, `P37`–`P39`). **NO LO REESTRUCTURÉ**: renumerar recetas ajenas cuesta deleciones y rompe referencias entrantes. Mis recetas van de **P91 a P96**.
+- ⚠️ **Contadores re-medidos y lo heredado se confirmó:** `### Trend n` va **de 34 a 79 sin huecos ni duplicados** antes de este pase; **mis entradas son Trend 80 a Trend 90** (11). `compose/patterns.md` estaba en **P90**; **mis recetas son P91–P96** (6). **Esta KB NO tiene contador de «lección».** **Lo anterior a `Trend 34` son numeraciones LOCALES de pase: comprobad la forma antes de «arreglar» nada.**

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -1822,3 +1822,80 @@ distintos y 1.067–1.121 B de dispersión, **y el S3 es `d39f4bb1c6e7` con 162 
 que `financial` 26 publicó.** **Identidad alcanzada en S1, que es evidencia MÁS FUERTE que S3.**
 **Apache-2.0: `open-goat/rare-diseases` da 11.358 B / `cfc7749b96f6` / S1 `59d8f0ba87ad` / 1.413 tokens,
 las CUATRO cifras idénticas a las de `financial` 26.**
+
+## Pase 2026-12-08 (c27) — el plano de la rehabilitación y la CIF: el instrumento obligatorio de la primera región del mundo tiene **CERO** implementaciones, y la capa agéntica de la CIF **sí existe, es permisiva y cabe en dos servidores MCP de ≤1★**
+
+> **Plano elegido por censo, no por intuición.** Antes de escribir una línea corrí un censo de 30 términos
+> sobre las 17.981 líneas de esta KB **con máscara de secciones de registro** (la disciplina de c26, que
+> demostró que `rare disease` daba 8 apariciones y **las 8 eran nominaciones del propio registro**).
+> Resultado: `rehabilitat` **0 real / 8 nominaciones**, y **TODO el vocabulario del plano a CERO**:
+> `CIF` 0, `IRF-PAI` 0, `FIM` 0, `Barthel` 0, `terapia ocupacional` 0, `occupational therapy` 0,
+> `fisioterap` 0, `logoped` 0, `discapacidad` 0, `disability` 0, `wheelchair` 0, `protesis` 0,
+> `WHO-FIC` 0, `Rehabilitation 2030` 0, `goal attainment scaling` 0.
+> **Y las CUATRO colisiones que el registro avisaba quedaron CONFIRMADAS por medición, no supuestas:**
+> `dental` 9 → **todas** `África occidental` / `GPL incidental` / el propio aviso de colisión;
+> `APTA` 15 → **todas** `adaptador` / `adaptación` / `captación`; `ICHI` 7 → **todas** `Michigan`;
+> `ICF` 1 → **la nominación de c26 en su propio registro**. `physiotherap` 4 → **2 apariciones × 2
+> ficheros de UNA fila del pipeline horario** (`...physiotherapy-requirement-`, 0★), que no es
+> tratamiento de plano. ⇒ **Plano VIRGEN con atribución completa de cada hit.**
+
+### El hallazgo del pase, en una frase
+
+**La región con la obligación más dura y más monetizada del plano (North America: el IRF-PAI de CMS, con
+Sección GG, versión 4.4 vigente desde el 2026-10-01) tiene CERO repositorios en todo el mundo —
+`IRF-PAI` devuelve 0, `section GG CMS` devuelve 0 — mientras que la CAPA DE VOCABULARIO de la CIF sí
+tiene oferta agéntica permisiva: DOS servidores MCP, uno MIT y uno Apache-2.0, de 1★ y 0★.**
+⇒ **Es el primer plano de esta KB donde el hueco NO está en la capa agéntica sino EXACTAMENTE en el
+instrumento que paga.** La capa que un roundup llamaría «lo difícil» (que un LLM hable CIF) está
+resuelta y es adoptable; la capa que factura (rellenar el formulario del regulador) no existe.
+
+### Agentes verificados de este plano — 14 filas, todas permisivas y medidas por bytes
+
+**Método de este pase, y los DOS canales llevan control vivo-vs-inexistente ejecutado ANTES de medir
+(ver `intel/trends.md` Trend 80 para por qué el canal heredado `curl -sI github.com` está prohibido):**
+existencia por `git ls-remote -h` (vivo = 1–24 refs; control inexistente
+`gmilano/this-repo-does-not-exist-c27-control` = **0 refs**); licencia por lectura de **BYTES** sobre
+`raw.githubusercontent.com/<slug>/HEAD/<fichero>` con **lectura de los PRIMEROS 400 BYTES antes de usar
+la longitud** (enmienda T189 de `financial`, y este pase la CONFIRMA sobre un fichero que todo el mundo
+conoce: `torvalds/linux` `COPYING` son **496 B** —banda «MIT» por longitud— y es **GPL-2.0 por etiqueta
+SPDX**). Stars/`pushed_at`/`archived` por `search/repositories`: **24 de 24 resolvieron, 0 fallos 422
+este pase** (el canal metadato falló ~9% en `financial` 27; aquí no falló, y eso también se registra).
+
+| Agente / repo | Licencia (bytes verificados) | ★ | push | Qué hace, y el límite que medí yo |
+|---|---|---|---|---|
+| [introlab/opentera](https://github.com/introlab/opentera) | **Apache-2.0** (`LICENSE.txt`, 11.358 B, md5 `3b83ef96387f`, **canónico**) | 25 | 2026-11-24 | Servidor y microservicios de **telerrehabilitación**: sesiones, participantes, dispositivos, vídeo. **Es la pieza permisiva más seria del plano** y la publica el IntRoLab de la **Université de Sherbrooke (Canadá)**, un laboratorio con `rtabmap` a 4.149★. |
+| [knowledge-ukraine/medlocalgpt](https://github.com/knowledge-ukraine/medlocalgpt) | **BSD-3-Clause-Clear** (`LICENSE`, 1.687 B, abre «The Clear BSD License», © 2023 Kyrylo Malakhov) | 15 | 2025-09-11 | Agentes LLM para **rehabilitación física y telerrehabilitación**, con RAG sobre corpus de dominio. **Origen ucraniano ⇒ EMEA.** La variante *Clear* es la BSD con la concesión de patentes **negada explícitamente**: no es la BSD-3 corriente y hay que decírselo al cliente. |
+| [eigenbau/mcp-icf-browser](https://github.com/eigenbau/mcp-icf-browser) | **Apache-2.0 MODIFICADO** (`LICENSE`, **10.759 B**, md5 `441679bf7a0d`) ⚠️ ver defecto abajo | 0 | 2026-05-13 | Servidor **MCP** de la CIF: búsqueda por texto libre, jerarquía, escalas de calificador, **parseo de notación calificada `d450.2.3`**, Core Sets de 20 condiciones y emisión de metadato **FHIR/openEHR/OID**. **La pieza más capaz del plano, y la de 0★.** |
+| [stayce/icf-mcp-server](https://github.com/stayce/icf-mcp-server) | **MIT** (`LICENSE`, 1.056 B, md5 `954ed4abd6e8`) | 1 | 2026-07-04 | Servidor **MCP** de la CIF sobre la ICD-API de la OMS. **LO EJECUTÉ Y LO ABRÍ: exige credenciales OAuth2 de la OMS y NO TRAE NI UN BYTE DE CIF** (`server.py:45-51` aborta sin `WHO_ICD_CLIENT_ID`/`_SECRET`; `find` de datos = **vacío**). |
+| [cltl/aproof-icf17-classifier](https://github.com/cltl/aproof-icf17-classifier) | **MIT** (`LICENSE`, 1.103 B, © 2021 CLTL) | 0 | 2026-09-29 | Clasificador que lee **nota clínica en NEERLANDÉS** y asigna el **nivel de funcionamiento** CIF descrito en el texto. VU Amsterdam ⇒ **EMEA**. Es el único del plano que ataca la nota real y no el código aislado. |
+| [cltl-students/Susana_Chen_From_9_to_17_Categories_Weakly_Supervised_Sentence-Level-ICF_Classification](https://github.com/cltl-students/Susana_Chen_From_9_to_17_Categories_Weakly_Supervised_Sentence-Level-ICF_Classification) | **MIT** (`LICENSE`, 1.103 B, © 2020 CLTL) | 0 | 2026-02-24 | Clasificación CIF **a nivel de frase, débilmente supervisada, de 9 a 17 categorías**, en neerlandés. **Es el experimento de ESCALADO de categorías del anterior**, y por eso va en pareja con él y no suelto. |
+| [ahmedTmersal/PhysioTrack](https://github.com/ahmedTmersal/PhysioTrack) | **MIT** (`LICENSE`, 1.069 B) | 8 | 2026-09-20 | Fisioterapia con **IMU + sensores de presión** y realimentación en tiempo real, con capa VR. 24 refs ⇒ desarrollo real, no volcado único. |
+| [Kaminyou/PathoOpenGait](https://github.com/Kaminyou/PathoOpenGait) | **MIT** (`LICENSE`, 1.069 B) | 7 | 2026-09-10 | Sistema de **análisis de marcha con imagen 3D**, publicado en **IEEE JBHI 2024**. Es la pieza del plano con revisión por pares y licencia permisiva a la vez, que es una combinación rara aquí. |
+| [shuklabhay/tessera](https://github.com/shuklabhay/tessera) | **MIT** (`LICENSE`, 1.069 B) | 4 | 2025-08-09 | Agente **conversacional de voz** para **rehabilitación auditiva** con ejercicios de escucha adaptativos. Único agente de voz del plano. |
+| [Pushkar4568/GAIT-AI](https://github.com/Pushkar4568/GAIT-AI) | **MIT** (`LICENSE`, 1.065 B) | 4 | 2026-03-26 | Análisis de marcha con **IMU**, en C. Útil como capa de adquisición embebida, no como clínica. |
+| [UCL/AstroBalance](https://github.com/UCL/AstroBalance) | **MIT** (`LICENSE`, 1.082 B, © 2025 **University College London**) | 1 | 2026-11-10 | **Exergames de rehabilitación vestibular para niños** con trastornos vestibulares, en C#. **Licenciante institucional (UCL) ⇒ EMEA**, y eso lo hace citable ante un comité clínico. |
+| [Krmzd/emg-quality-rag-agent](https://github.com/Krmzd/emg-quality-rag-agent) | **MIT** (`LICENSE`, 1.063 B, © 2026) | 0 | 2026-11-12 | Agente LLM+RAG que juzga **calidad de señal EMG** para clínicas de rehabilitación y fabricantes de wearables. **Es el único agente del plano que mira el INSTRUMENTO en vez del paciente.** |
+| [bodyworkself/-ADL-](https://github.com/bodyworkself/-ADL-) | **MIT** (`LICENSE`, 1.069 B) | 0 | 2025-10-15 | 脳卒中リハビリにおける **FIM の予後予測アプリ** — predicción de pronóstico **FIM** en rehabilitación de ictus. **ES EL ÚNICO REPO DEL MUNDO QUE TOCA EL NUMERADOR DEL INSTRUMENTO JAPONÉS** (ver Trend 83). 0★. |
+| [Hemaraja9994/audiology-compass](https://github.com/Hemaraja9994/audiology-compass) | **MIT** (`LICENSE`, 1.074 B, © 2026) | 0 | 2026-10-05 | Plataforma web de práctica audiológica guiada por evidencia. Plano adyacente (audiología), incluido porque la rehabilitación auditiva es la única subárea con DOS piezas MIT. |
+
+**Identidad de licencia medida, no asumida — y da un resultado fuerte:** de los 13 ficheros MIT/MIT-body
+leídos, **12 colapsan a UN SOLO hash `725231f5c133` con 139 palabras** tras quitar la línea de copyright,
+pese a **12 md5 crudos distintos** y una dispersión de **1.056–1.103 B**. ⇒ **La dispersión de la banda
+MIT es ENTERAMENTE la línea de copyright; el cuerpo es idéntico byte a byte.** Identidad alcanzada en la
+primera normalización, que es evidencia más fuerte que llegar a ella tras tres.
+
+### Lo que NO se puede adoptar en este plano, y es la mitad de la oferta
+
+| Repo | Defecto de licencia medido | ★ | push | Por qué importa |
+|---|---|---|---|---|
+| [Mahdieh-Rafiei/icf-llm-physio-goals](https://github.com/Mahdieh-Rafiei/icf-llm-physio-goals) | **SIN FICHERO DE LICENCIA** (5 rutas sondeadas) | 0 | **2026-12-07** | **Clasificación agéntica de OBJETIVOS de fisioterapia con LLM en rehabilitación de INGRESADOS. Es el repo MÁS EXACTAMENTE sobre el plano que existe en el mundo, se pusheó AYER, y no se puede ni citar como base.** |
+| [CC-RMD-EpiBio/automated-ICF-coding](https://github.com/CC-RMD-EpiBio/automated-ICF-coding) | `LICENSE` 3.129 B, abre **«INFORMATIONAL NOTICE — This software was developed and funded by the Nat[ional Institutes of Health]»** ⇒ aviso de obra del Gobierno de EEUU, **no SPDX**; API dice `NOASSERTION` | 1 | 2026-06-12 | 🔴 **Y ESTÁ `archived=true`.** Codificador automático de CIF de 3 dígitos del **Rehabilitation Medicine Department del NIH Clinical Center** — la pieza de mayor pedigrí del plano. **La búsqueda web me lo recomendó como «el punto de partida más completo» SIN decir que está archivado.** Repite exactamente la trampa de `protectai/llm-guard` de `financial` 27. |
+| [x-biosignal/PhysioRehab](https://github.com/x-biosignal/PhysioRehab) | `LICENSE` de **43 BYTES**: `YEAR: 2026  COPYRIGHT HOLDER: Yusuke Matsui` — **CERO texto de concesión** | 0 | 2026-10-03 | 🔴 **FORMA NUEVA DE DEFECTO PARA ESTA FLOTA: el STUB SIN CONCESIÓN** (ver Trend 81). No es puntero (los 90 B de la HPO en c26) ni truncamiento: es un fragmento de metadato. **Lenguaje = R ⇒ es la plantilla `usethis` de `MIT + file LICENSE`, cuya concesión vive en `DESCRIPTION`. Recuperable PREGUNTANDO, inusable tal cual.** |
+| [mcwdsi/rehabo](https://github.com/mcwdsi/rehabo) | **SIN FICHERO DE LICENCIA** (5 rutas) | 0 | 2026-11-20 | **«The Rehabilitation Ontology» — la ontología formal del plano, con 20 refs (desarrollo activo) y sin concesión.** Su predecesor `mcwdsi/rehabo-old` tampoco tiene. |
+| [MITEL-UNIUD/icf-model](https://github.com/MITEL-UNIUD/icf-model) | **SIN FICHERO DE LICENCIA** (5 rutas) | 1 | 2021-12-15 | Modelo OWL de la CIF (Actividades y Participación + Factores Ambientales) con artículo en PMC. **Parado 5 años y sin concesión.** |
+| [dlehche/Unified-Ontology-Of-Human-Function](https://github.com/dlehche/Unified-Ontology-Of-Human-Function) | `LICENSE` 2.825 B, **aviso propio**: «UOHF REPOSITORY LICENSING NOTICE © 2026 Lei Che and MoveTip…» | 1 | 2026-12-04 | Ontología «gobernada» de la función humana, pusheada hace 4 días, con **entidad comercial en el titular**. Licencia bespoke ⇒ revisión legal obligatoria antes de tocarla. |
+| [dovlatdemin/ICFBot-Harness](https://github.com/dovlatdemin/ICFBot-Harness) · [vincent/icf-selector](https://github.com/vincent/icf-selector) · [Gziri/icfBrowserAngular](https://github.com/Gziri/icfBrowserAngular) | **SIN FICHERO DE LICENCIA** las tres | 0 · 2 · 1 | 2026-12-04 · 2026-06-21 · 2023-01-07 | Las tres utilidades de navegación/codificación CIF de uso directo. **El `icf-selector` tiene 8 refs y 2★ y es el más usable; ninguna es adoptable.** |
+| **Índice `barthel index`: 6 repos** ([Chatra2026](https://github.com/Chatra2026/barthel-index), [yanpakyue](https://github.com/yanpakyue/modified-barthel-index-for-occupational-therapy-OT), `Jean-You/BarthelIndex`, `Jean-You/BarthelIndex2`, `Neru12/index-barthel`, `doktorSmtih23/barthel_index_app`) | **SIN LICENCIA en 6 de 6** | techo **1★** | 2021–2026 | 🔴 **La escala de AVD más usada del mundo tiene SEIS implementaciones abiertas y CERO derecho de redistribución. Techo de 1★.** Es el hueco más barato y más repetible del plano. |
+
+**Recuento honesto del plano: 14 filas adoptables, 7 defectos individuales + 1 índice de 6 ⇒ de las ~27
+piezas localizadas, 14 son usables (52%).** Es el mejor reparto desde c25 y **sigue siendo la mitad.**

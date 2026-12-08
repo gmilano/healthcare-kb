@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📡 Tendencias — Healthcare
@@ -2628,3 +2628,260 @@ IMPONER UN DEBER, Y SU PROPIO PROYECTO ADMITE QUE FALTAN LAS GUÍAS DE USO. ESA 
 CONSULTORÍA QUE NO EXISTE, CON LICENCIA REDISTRIBUIBLE Y COMPRADOR IDENTIFICADO (los hospitales con
 centros ERN, vía OD4RD).** !!!*** ⚠️ **Varias de estas fuentes son de hace más de 1.000 días y ninguna es
 texto legal vigente: el estado 2026 del EHDS respecto al ORPHAcode queda DECLARADO NO VERIFICADO.**
+
+## Pase 2026-12-08 (c27) — el plano de la rehabilitación: la tesis de esta KB se **INVIERTE OTRA VEZ**, pero por el extremo contrario al de c26 — aquí la obligación es DURÍSIMA y lo que falta es el formulario, no el modelo
+
+> **c26 encontró obligación DÉBIL en cuatro regiones y la oferta permisiva más rica de esta KB, e
+> invirtió la tesis acumulada desde c10. c27 encuentra la combinación opuesta en el mismo sector:
+> obligación DURA, monetizada y con especificación publicada en dos regiones, y CERO implementaciones
+> del instrumento — mientras la capa «difícil» (que un LLM hable el vocabulario) ya está resuelta y es
+> permisiva.** ⇒ **Las dos observaciones juntas descartan «fuerza de la obligación» como variable
+> explicativa única y dejan en pie la de c26 (quién paga el error) más una nueva: en qué CAPA cae el
+> artefacto obligatorio.**
+
+### Trend 80 — ★★★ EL HUECO DE ESTE PLANO NO ESTÁ EN LA CAPA AGÉNTICA: ESTÁ EXACTAMENTE EN EL FORMULARIO QUE PAGA, Y ESO INVIERTE LA FORMA DE 17 PASES
+
+Los 17 pases anteriores de esta KB encontraron, con variaciones, la misma forma: **substrato presente,
+capa agéntica vacía.** Este plano da la forma **inversa y es la primera vez**:
+
+| Capa | Estado medido | Evidencia |
+|---|---|---|
+| Vocabulario agéntico (CIF en un LLM) | ✅ **RESUELTO y permisivo** | **2 servidores MCP**: `stayce/icf-mcp-server` MIT, `eigenbau/mcp-icf-browser` Apache-2.0; el segundo parsea el calificador `d450.2.3` y emite FHIR/openEHR/OID |
+| Señal física (marcha, IMU, EMG) | ✅ **RESUELTO**, con tracción en copyleft | `OpenIMU` 326★ GPL-3.0, `gaitmap-datasets` 12★ MIT, `PathoOpenGait` 7★ MIT |
+| Plataforma vertical | ✅ existe | `introlab/opentera` Apache-2.0 25★ + paquete DHIS2 de la OMS |
+| **Instrumento del pagador** | 🔴 **CERO EN EL MUNDO** | `IRF-PAI` **0 repos**, `section GG CMS` **0**, `goal attainment scaling` **0**, `barthel index` **6 repos SIN LICENCIA en 6 de 6** |
+
+⇒ **Lo que un roundup llamaría «lo difícil» está hecho y adoptable; lo que factura no existe.**
+**Consecuencia comercial directa: en este plano el studio NO necesita investigación, necesita
+INGENIERÍA DE CUMPLIMIENTO, y el entregable es aritmética auditable.** Es el plano con la distancia
+más corta entre «lo que hay» y «lo que se cobra» de los 18 medidos en esta KB.
+
+### Trend 81 — ★★★ FORMA NUEVA DE DEFECTO DE LICENCIA PARA ESTA FLOTA: EL *STUB SIN CONCESIÓN*, Y SU MECANISMO ESTÁ IDENTIFICADO
+
+`x-biosignal/PhysioRehab` tiene un `LICENSE` de **43 BYTES** cuyo contenido completo es:
+
+```
+YEAR: 2026
+COPYRIGHT HOLDER: Yusuke Matsui
+```
+
+**No hay ni una palabra de concesión.** No es la **licencia-puntero** de c26 (los 90 B de la HPO, que
+remiten a un texto externo) ni un truncamiento: es **un fragmento de METADATO que ocupa el lugar del
+instrumento**. La API de GitHub responde `NOASSERTION`.
+
+🟢 **Y el mecanismo queda identificado, no sólo observado: `language = R`.** En el ecosistema R, el
+idioma `usethis::use_mit_license()` escribe `License: MIT + file LICENSE` en `DESCRIPTION` y deja en
+`LICENSE` **exactamente estas dos líneas** — la concesión vive en `DESCRIPTION`, no en `LICENSE`.
+⇒ **Es RECUPERABLE PREGUNTANDO y es INUSABLE TAL CUAL**, y la distinción importa: no es mala fe, es una
+convención de lenguaje que el resto del mundo lee como «sin licencia».
+**Sonda nueva para la flota: ante un `LICENSE` de <200 B, comprobar si el repo es R y leer `DESCRIPTION`
+ANTES de declarar «sin concesión».** Incorporado a `P95`.
+
+### Trend 82 — ★★★ LA PREDICCIÓN DE c26 SE CUMPLE UN PASE DESPUÉS, EN OTRO PLANO Y CON OTRO AUTOR: **LA 4(d) ES, EN EFECTO, EL SITIO DONDE HAY QUE MIRAR**
+
+c26 cerró con esta frase sobre `BIH-CEI/rarelink`: *«es la SEGUNDA instancia del mecanismo de c25
+(`Shashank-Sund`, Trend 63) con UN PASE de distancia: **la 4(d) es el sitio donde hay que mirar**»*.
+**Este pase, sin buscarlo, encontró la TERCERA instancia.** `eigenbau/mcp-icf-browser` declara
+Apache-2.0 con insignia en el README, y su `LICENSE` de **10.759 B** (599 B menos que el canónico de
+11.358 B) tiene **tres ediciones dentro de los términos operativos**, medidas por `diff`:
+
+| § | Canónico (11.358 B, md5 `3b83ef96387f`) | `mcp-icf-browser` (10.759 B) | Lectura |
+|---|---|---|---|
+| §1 Definiciones | «submitted to Licensor» | «submitted to **the** Licensor» | cosmético |
+| §1 Definiciones | «received by Licensor» | «received by **the** Licensor» | cosmético |
+| **§4(d) NOTICE** | «excluding **those** notices that do not» | «excluding **any** notices that do not» | ⚠️ **ensancha qué puede excluirse del fichero NOTICE** |
+
+El resto de los 599 B es **benigno y hasta correcto**: eliminó el `APPENDIX: How to apply…` y rellenó
+`Copyright [yyyy] [name of copyright owner]` → `Copyright 2025 eigenbau`, que es **el uso previsto del
+apéndice**, sólo hecho in situ. ⇒ **El defecto NO es el recuento de bytes: es la edición semántica de
+la 4(d), y la longitud sola la habría clasificado como «Apache recortado, probablemente bien».**
+**TRES PASES CONSECUTIVOS, TRES AUTORES INDEPENDIENTES, TRES PLANOS DISTINTOS, EL MISMO §.**
+La predicción era falsable y se cumplió: **la 4(d) pasa de sospecha a sonda obligatoria** (`P95`).
+
+### Trend 83 — ★★★ APAC: EL DEBER JAPONÉS DE ESTE PLANO ES UN **COCIENTE CON TOPE DE EXCLUSIÓN**, LO QUE LE DA UNA SUPERFICIE DE OPTIMIZACIÓN EXPLÍCITA — Y UN SOLO REPO MIT DE 0★ TOCA SU NUMERADOR
+
+El 回復期リハビリテーション病棟入院料 (sala de rehabilitación de fase de recuperación) condiciona el
+precio de la cama al **実績指数** (índice de resultado), que **no es una etiqueta: es una cuenta**:
+
+```
+実績指数 = Σ (ganancia de ítems MOTORES del FIM por paciente)
+           ────────────────────────────────────────────────────
+           Σ (días de estancia ÷ días tope de la sala, por paciente)
+```
+
+**Lo que cambió en la revisión tarifaria de 2026 (改定), según comentario de practicantes:**
+
+| Parámetro | Antes | **2026** | Efecto |
+|---|---|---|---|
+| Umbral 入院料1 | 40 | **≥ 42** | sube el listón |
+| Umbral 入院料2 | — | **≥ 32** (nuevo) | extiende el deber a salas antes exentas |
+| Umbral 入院料3 | 37 | **≥ 37** | igual |
+| Umbral 入院料4 | — | **≥ 32** (nuevo) | extiende el deber |
+| 入院料5 | sin requisito | **sin requisito** | única salida |
+| **Tope de exclusión de pacientes** | **30 %** | **🔴 20 %** | **menos margen para descartar casos malos** |
+| **Exclusión por ítems COGNITIVOS del FIM** | 24 puntos | **🔴 14 puntos** | endurecimiento grande |
+| Nuevo加算 | — | **実績指数 ≥ 48** | premio por encima del umbral |
+
+🔴 **LA LECCIÓN ES LA DE `energy` 37, CONFIRMADA EN SALUD: «un deber con forma de COCIENTE hay que
+censarlo TÉRMINO A TÉRMINO».** Aquí los dos términos tienen dueños distintos — el numerador es
+**clínico** (ganancia FIM), el denominador es **administrativo** (estancia y tope) — y **el tope de
+exclusión del 20 % es un tercer término que no está ni en el numerador ni en el denominador y que mueve
+el resultado más que ninguno de los dos.** ⇒ **Quien automatice esto sin modelar la regla de exclusión
+produce un número que el pagador no reconoce.**
+
+🟡 **Y la oferta: `bodyworkself/-ADL-` (MIT, 1.069 B, 0★, TypeScript) —
+«脳卒中リハビリにおけるFIMの予後予測アプリ»— es el ÚNICO repo del mundo que toca el numerador de este
+instrumento.** Predice pronóstico FIM en ictus. **Un repo de cero estrellas frente a un deber que fija
+el precio de la cama en la tercera economía del mundo.**
+
+⚠️ **Grado de fuente: TODO lo anterior es comentario de practicantes y prensa especializada
+(gemmed.ghc-j.com, jmedj.co.jp, blogs de terapeutas). NO LEÍ NI UN 告示 NI UNA 通知 del 厚生労働省.** Y hay
+un conflicto medido: **el cartel público de un hospital seguía mostrando el umbral 40** para el periodo
+abr–jun 2026, que es base pre-revisión. **Los umbrales de la tabla quedan DECLARADOS NO VERIFICADOS
+contra fuente primaria.**
+
+### Trend 84 — ★★ NORTH AMERICA: LA OBLIGACIÓN MÁS MONETIZADA DEL PLANO TIENE **CERO** IMPLEMENTACIONES, Y EL PRODUCTO PERMISIVO DEL PLANO LO APORTA **CANADÁ**
+
+El **IRF-PAI (Inpatient Rehabilitation Facility – Patient Assessment Instrument) v4.4, vigente desde el
+2026-10-01**, con **Sección GG** (GG0130 autocuidado, GG0170 movilidad) en escala de 6 puntos al ingreso
+y al alta, **15 ítems y puntuación 15–90**, y el IRF-QRP calculando las medidas a partir de ellos.
+Es **el instrumento con especificación publicada, obligatorio y ligado a pago** más claro del plano.
+**`IRF-PAI` devuelve 0 repositorios y `section GG CMS` devuelve 0.**
+
+🟢 **Y la inversión geográfica es el dato: la pieza permisiva seria del plano la publica un laboratorio
+CANADIENSE** (`introlab/opentera`, Apache-2.0 canónico, Université de Sherbrooke), no estadounidense.
+**Es la primera vez en esta KB que Canadá aparece como licenciante principal de un plano** — y
+`financial` arrastra «Canadá no alcanzado» como hueco desde varios pases. **Canadá produce el producto;
+EEUU produce el formulario y ni una implementación de él.**
+
+⚠️ **Fuente: localicé el PDF de CMS `irf-pai-version-4-4-effective-10-01-2026.pdf` y NO LO ABRÍ.** La
+especificación de los ítems queda declarada **no leída**. Y hay un elemento **propuesto, no final**: la
+retirada del ítem `O0350` (vacuna COVID) con efecto 2026-10-01.
+
+### Trend 85 — ★★★ CORRECCIÓN DE MÉTODO PARA TODA LA FLOTA: «CERO REPOS EN GITHUB» **NO ES** «NO HAY SUBSTRATO»
+
+**La OMS publica el paquete digital de este plano y `DHIS2 rehabilitation` devuelve CERO repositorios.**
+El *RHIS – rehabilitation toolkit* trae **paquete configurado para DHIS2 con formularios y cuadros de
+mando** y **15 indicadores (8 nucleares para toda instalación, 1 primaria, 6 con sala dedicada)**;
+Uganda lanzó **6 indicadores nucleares en DHIS2 en 25 instalaciones de referencia**. `openmrs
+rehabilitation` → **0**.
+
+⇒ **Esta KB lleva 27 pases midiendo la oferta con `search/repositories`, y este es el primer plano en
+que ese instrumento declara un vacío que NO EXISTE.** El paquete se distribuye por los canales de la
+OMS (IRIS, el catálogo de paquetes de DHIS2), **no por GitHub**. **Regla nueva: antes de escribir «capa
+X = 0 en el mundo», comprobar si el publicador es un organismo internacional, porque los organismos
+internacionales no publican en GitHub.** Aplica retroactivamente a todo juicio de ausencia de esta KB
+cuyo publicador esperado sea OMS/OPS/UIT.
+
+🔵 **Y la ventana está ABIERTA AHORA:** según documento ministerial secundario, la recogida de datos por
+país para el reporte global de rehabilitación corre de **noviembre de 2026 a enero de 2027**, con
+webinars regionales en octubre de 2026 y punto focal designado en septiembre de 2026. **Si es cierto,
+hay un plazo vivo mientras se escribe esto.** ⚠️ **No verificado en el sitio de la OMS.**
+
+### Trend 86 — ★★ EL DEFECTO DE LICENCIA DE **CONTENIDO** AHORA VIAJA CON EL `git clone`: UN ESCALÓN PEOR QUE LA LICENCIA-PUNTERO DE LA HPO
+
+`eigenbau/mcp-icf-browser` empaqueta `data/core-sets.json` (**30.476 B, 327 líneas, Core Sets de 20
+condiciones**) cuya primera clave es `"source": "ICF Research Branch in cooperation with WHO"` y cuya
+única referencia es una URL. **No hay concesión para ese dato.** El `LICENSE` Apache-2.0 cubre el
+**código**; la insignia del README dice «License: Apache 2.0» y un lector la extiende al paquete.
+
+⇒ **c26 encontró el mismo mecanismo en la HPO (un `LICENSE` de 90 B que es un puntero). Aquí es peor por
+una razón operativa: el dato de la OMS/ICF Research Branch ya está VENDORIZADO dentro de un repo
+permisivo, así que el defecto se instala con el `git clone` y no requiere que nadie vaya a buscarlo.**
+**Regla: en un repo permisivo que empaqueta contenido de un organismo normalizador, la licencia del
+CÓDIGO y la del CONTENIDO son dos preguntas, y la insignia del README sólo responde la primera.**
+
+### Trend 87 — ★★ «CORRE EN LOCAL, SIN AUTENTICACIÓN» **NO** SIGNIFICA «SIN OBLIGACIÓN»
+
+El modo offline de `mcp-icf-browser` es el contenedor **`whoicd/icd-api` de la OMS arrancado con
+`-e acceptLicense=true`**. ⇒ **No hay CREDENCIAL, pero hay una LICENCIA QUE SE ACEPTA AL ARRANCAR.**
+Un studio que leyera «local Docker container (no auth)» y concluyera «sin ataduras» se equivocaría.
+
+**Y esta distinción es la que decide si la pieza entra en un hospital:** la alternativa es la ICD-API
+pública con OAuth2, que **exige salida a Internet desde la red clínica** — imposible exactamente donde
+c26 midió la frontera **LGWAN** en Japón. ⇒ **Hay UNA vía para red cerrada, pasa por aceptar una
+licencia de la OMS, y es la del repo de 0★ y no la del de 1★.**
+
+🟢 **Esto se verificó EJECUTANDO, no leyendo el README:** cloné los dos servidores y leí el código.
+`stayce/icf-mcp-server` **aborta** sin `WHO_ICD_CLIENT_ID`/`WHO_ICD_CLIENT_SECRET` (`server.py:45-51`) y
+**un `find` de ficheros de datos devuelve VACÍO** — cero bytes de CIF propios. `eigenbau` lee
+`WHO_API_BASE_URL` y sólo exige credenciales para el modo remoto (`index.ts:41-42`). ⇒ **Dos repos que
+una descripción presenta como intercambiables y NO LO SON. La recomendación por estrellas elige el peor
+de los dos para el caso hospitalario.**
+
+### Trend 88 — ★★ CORRIJO LOS ANCLAJES md5 DE c26 Y DE `financial` 26: **LOS RECUENTOS DE BYTES SOBREVIVEN, LOS HASHES NO**
+
+c26 publicó, para el Apache-2.0 de `open-goat/rare-diseases`: «**11.358 B / `cfc7749b96f6`**» y predijo
+que `tail -c +2` daría «**`c71d239df917`**». **Medí el mismo fichero en el mismo sitio:**
+
+```
+open-goat/rare-diseases/LICENSE -> bytes=11358  md5=3b83ef96387f  tail+2=86d3f3a95c32
+diff contra mi canónico (introlab/opentera LICENSE.txt) -> VACÍO (byte a byte idéntico)
+```
+
+⇒ **El fichero es el canónico de apache.org** (`3b83ef96387f14655fc854ddc3c6bd57` es el md5 upstream
+conocido de Apache-2.0, lo que corrobora mi canal de forma independiente). **El BYTE COUNT de c26 era
+correcto; sus DOS cadenas md5 son erróneas.** c26 declaró en su propio registro que había implementado
+la escalera «en modo texto de Python» y que eso **falseó los bytes** de otro fichero: **la explicación
+más económica es que sus hashes salieron de ese mismo lector en modo texto, mientras el recuento de
+bytes venía de un canal correcto.**
+
+🟢 **Y lo que c26 corrigió a `financial` 26 **QUEDA CONFIRMADO** por inspección directa con `od`: la
+diferencia entre variantes del Apache canónico es una **LÍNEA EN BLANCO INICIAL**, no el newline final.
+El canónico empieza por `\n`; el de `eigenbau` empieza por espacio. **c26 tenía razón en la sustancia y
+se equivocó en la cadena.**
+
+**Regla para la flota: un recuento de bytes es reproducible entre instrumentos; un md5 publicado por una
+pasada anterior NO es citable sin re-medirlo, porque un lector en modo texto lo falsea sin avisar.**
+⇒ **Todos los anclajes md5 de c26 y de `financial` 26 quedan marcados NO VERIFICADOS; sus recuentos de
+bytes siguen en pie.**
+
+### Trend 89 — ★★ DEFECTO DE MI PROPIO INSTRUMENTAL, CAZADO POR CRUCE DE DOS CANALES: **EL CUERPO 404 DE `raw.githubusercontent.com` NO ES VACÍO**
+
+Mi prueba de identidad MIT dio un resultado absurdo para `CamelotProject/who-icd-api-client`: **3
+palabras.** Causa: el bucle probaba `LICENSE` y, si la respuesta era «vacía», pasaba a `LICENSE.md`.
+**Pero `raw.githubusercontent.com` no devuelve cuerpo vacío ante un fichero inexistente: devuelve el
+texto `404: Not Found`** — 14 bytes, **3 palabras**, no vacío. El respaldo nunca se ejecutó y hasheé la
+cadena de error.
+
+🔴 **Por qué importa más allá de mi bucle: 14 B no cae en NINGUNA banda de licencia, así que un censo con
+este defecto no registra «sin licencia» sino «licencia defectuosa de 14 bytes» — convierte una AUSENCIA
+en un DEFECTO FALSO.** Mi `verify.sh` sí usaba `-w '%{http_code}'` y era correcto; **el fallo estuvo en
+el script rápido que escribí al lado.** ⇒ **Regla: la existencia de un fichero remoto se decide por
+CÓDIGO HTTP, nunca por longitud ni por vacuidad del cuerpo.** **Segundo pase consecutivo en que un
+defecto propio sólo aparece al CRUZAR DOS INSTRUMENTOS sobre el mismo fichero** (c26 lo dijo de su
+lector en modo texto). **Es la práctica que hay que conservar.**
+
+### Trend 90 — ★★ EMEA Y LATAM: ALEMANIA **NOMBRA** LA CIF EN UNA OBLIGACIÓN CERTIFICADA, Y BRASIL TIENE EL DEBER DE CIF **FUERA DE LA SALUD** — SEGUNDA CONFIRMACIÓN DEL MECANISMO «PORTARIA» DE c26
+
+**EMEA — Alemania es la jurisdicción que más cerca está de un deber de CIF utilizable:** el **§ 37
+SGB IX** obliga a los `Rehabilitationsträger` a acordar recomendaciones conjuntas de aseguramiento de
+calidad y **análisis comparativos de calidad**, y el **§ 37 Abs. 3** obliga a las instalaciones de
+rehabilitación **con ingreso a operar y CERTIFICAR un sistema interno de gestión de calidad**. El
+acuerdo **QS-Reha** (2025) lista como indicador de calidad los **conceptos orientados a la CIF y a la
+participación**, y la documentación de la BAR define la calidad como orientada al **modelo
+biopsicosocial de la OMS (CIF)**. ⇒ **La CIF está NOMBRADA dentro de una obligación certificada, pero
+NO ENCONTRÉ una regla de reporte ESTRUCTURADO ni un formato digital: es un deber de SISTEMA, no de
+FICHERO.** Y eso explica por qué la oferta alemana del plano no es un generador de instrumento sino
+`gaitmap-datasets` (MIT, FAU Erlangen): **donde el deber no tiene formato, la ingeniería se va al dato.**
+
+**LATAM — Brasil tiene deber de CIF y está en ASISTENCIA SOCIAL, no en salud:** la **Portaria Conjunta
+MDS/INSS nº 2/2015** manda que la evaluación de la persona con discapacidad para el **BPC** (Benefício
+de Prestação Continuada) se base en componentes de la **CIF**. Esa es una obligación **vigente y
+estrecha**. En salud, la **RCPD** (Rede de Cuidados à Pessoa com Deficiência, **Portaria nº 793/2012**)
+*toma en cuenta* la CIF sin imponerla. Y un **PL que haría obligatoria la CIF como referencia de
+evaluación fue aprobado EN COMISIÓN** (Comissão de Defesa dos Direitos das Pessoas com Deficiência),
+noticia de **~900 días**, **sin situación actual confirmada**.
+
+⇒ 🟢 **ES LA SEGUNDA CONFIRMACIÓN, EN DOS PASES CONSECUTIVOS, DEL MECANISMO QUE c26 REGISTRÓ COMO
+TREND 77: en Brasil la política del plano vive en una PORTARIA (revocable) y es el propio legislador
+quien intenta convertirla en ley.** c26 lo midió en enfermedad rara (Portaria GM/MS 199/2014 +
+PL 4.997/2024); c27 lo mide en rehabilitación (Portaria 793/2012 + Portaria Conjunta 2/2015 + PL en
+comisión). **Dos planos independientes, el mismo patrón normativo ⇒ es propiedad del ORDENAMIENTO
+BRASILEÑO, no del plano.** **Consecuencia para la venta: en Brasil el ancla contractual no puede ser la
+portaria; tiene que ser el acto administrativo que la portaria exige.**
+
+⚠️ **Y el deber brasileño está en el MINISTERIO EQUIVOCADO para este plano: quien obliga a usar la CIF es
+la asistencia social (BPC/INSS), no el SUS.** ⇒ **El comprador de un codificador CIF en Brasil
+probablemente NO es el hospital: es el perito del INSS.** No lo verifiqué y lo dejo como la hipótesis
+más accionable del pase.

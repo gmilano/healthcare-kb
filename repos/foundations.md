@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -1749,3 +1749,69 @@ INGENIERÍA SOBRE ELLA. NO SE LE DICE A UN CLIENTE QUE LA HPO ES CC BY 4.0 SOBRE
   指定難病患者データベース. **Es el único deber duro del plano y tiene cero código abierto** (Trend 76).
 - **El `phenopacket-store` es el único banco de pruebas, y es de enfermedad MENDELIANA.** No hay corpus
   abierto de enfermedad rara NO genética, que es una parte grande del plano.
+
+## Pase 2026-12-08 (c27) — el substrato de la rehabilitación: la OMS **SÍ** publica el paquete digital del plano, es **DHIS2**, y **NO ESTÁ EN GITHUB** — el artefacto gratuito existe y no está donde el ingeniero lo busca
+
+> **El substrato de este plano se parte en tres capas y cada una tiene un dueño distinto:** el
+> **vocabulario** (CIF/ICF, de la OMS, con la ICD-API como único canal programático), el **instrumento
+> de medida** (IRF-PAI/Sección GG en EEUU, FIM en Japón, Barthel en el mundo), y la **señal física**
+> (marcha, IMU, EMG). Las tres se midieron por separado y **las tres tienen un reparto de licencia
+> distinto**, lo que es exactamente lo contrario de la uniformidad que un roundup presenta.
+
+### 1. La capa de vocabulario — y el hallazgo que cambia la arquitectura
+
+🔴 **LA OMS PUBLICA UN PAQUETE DIGITAL DE REHABILITACIÓN PARA DHIS2 Y `DHIS2 rehabilitation` DEVUELVE
+CERO REPOSITORIOS EN GITHUB.** El *Routine health information systems – rehabilitation toolkit* de la
+OMS trae **documento de guía + paquete digital configurado para DHIS2 con formularios de entrada y
+cuadros de mando ya hechos**, y un módulo de **15 indicadores: 8 nucleares para toda instalación
+sanitaria, 1 para atención primaria y 6 para instalaciones con sala de rehabilitación dedicada**.
+⇒ **El artefacto es gratuito, está configurado, y se distribuye FUERA de GitHub.** `openmrs
+rehabilitation` también da **0**. **Esto NO es «no hay substrato»: es «el substrato no está en el
+índice que censamos», y es una corrección de método para toda la flota** (Trend 85).
+
+| Repo / artefacto | Licencia (bytes verificados) | ★ | push | Papel en el plano |
+|---|---|---|---|---|
+| [eigenbau/mcp-icf-browser](https://github.com/eigenbau/mcp-icf-browser) | **Apache-2.0 modificado** (10.759 B, md5 `441679bf7a0d`) ⚠️ | 0 | 2026-05-13 | **La única pieza que trae CONTENIDO CIF**: `data/core-sets.json`, **30.476 B / 327 líneas, Core Sets de 20 condiciones.** Parsea el calificador (`d450.2.3`) y emite metadato FHIR/openEHR/OID. ⚠️ **El JSON se declara «ICF Research Branch in cooperation with WHO» y NO LLEVA LICENCIA** (ver abajo). |
+| [stayce/icf-mcp-server](https://github.com/stayce/icf-mcp-server) | **MIT** (1.056 B, md5 `954ed4abd6e8`) | 1 | 2026-07-04 | Servidor MCP CIF **sin contenido propio**: proxy credencializado contra la ICD-API. **Verificado leyendo el código, no el README.** |
+| [CamelotProject/who-icd-api-client](https://github.com/CamelotProject/who-icd-api-client) | **MIT** (`LICENSE.md`, 1.059 B) ⚠️ **sin línea de título** | 2 | 2022-09-20 | Cliente PHP de la ICD-API de la OMS. **Es el canal programático al vocabulario y está parado desde 2022.** |
+| [sawirricardo/icd-api-php](https://github.com/sawirricardo/icd-api-php) | **MIT** | 1 | 2023-10-09 | Segundo cliente PHP de la misma API. **Dos clientes, los dos PHP, los dos parados ⇒ no hay cliente mantenido en Python ni TS fuera de los MCP.** |
+| [mcwdsi/rehabo](https://github.com/mcwdsi/rehabo) | **SIN LICENCIA** | 0 | 2026-11-20 | «The Rehabilitation Ontology». **Activa (20 refs) y no redistribuible.** |
+
+### 2. La capa de señal física — aquí el substrato SÍ existe y es permisivo
+
+| Repo | Licencia (bytes verificados) | ★ | forks | push | Papel |
+|---|---|---|---|---|---|
+| [introlab/opentera](https://github.com/introlab/opentera) | **Apache-2.0** (11.358 B, md5 `3b83ef96387f`, canónico) | 25 | 12 | 2026-11-24 | **Servidor de telerrehabilitación: la base de sesión/participante/dispositivo del plano.** IntRoLab, Université de Sherbrooke (Canadá). |
+| [introlab/OpenIMU](https://github.com/introlab/OpenIMU) | **GPL-3.0** | **326** | **76** | 2026-10-23 | Analítica y visualización de **unidades inerciales**. **Es la pieza más traccionada del substrato (326★/76 forks) y es COPYLEFT FUERTE**: sirve de herramienta interna, no de componente embebible en producto cerrado. Mismo laboratorio que OpenTera. |
+| [mad-lab-fau/gaitmap-datasets](https://github.com/mad-lab-fau/gaitmap-datasets) | **MIT** (1.072 B, © 2022 MaD-Lab Erlangen) | 12 | 2 | 2026-10-23 | **Acceso normalizado a datasets ABIERTOS de marcha.** FAU Erlangen ⇒ **EMEA**. Es el `phenopacket-store` de este plano: el banco de pruebas sin paciente. |
+| [Kaminyou/PathoOpenGait](https://github.com/Kaminyou/PathoOpenGait) | **MIT** (1.069 B) | 7 | 0 | 2026-09-10 | Análisis de marcha con imagen 3D, **IEEE JBHI 2024**. Revisión por pares + permisivo. |
+| [admiralakber/physio-rom](https://github.com/admiralakber/physio-rom) | **AGPL-3.0** | **31** | 10 | **2018-08-02** | ⚠️ **El repo MÁS ESTRELLADO de `physiotherapy AI` en todo GitHub (31★) y lleva 8 AÑOS Y 4 MESES parado, además de ser AGPL.** Ganador del HealthHack 2017 Sydney. **Un roundup que ordena por estrellas lo pone primero; `pushed_at` lo descalifica.** |
+
+### 3. El reparto de licencia de las tres capas, medido
+
+- **Vocabulario:** 2 permisivos de ≤1★ (uno sin datos, otro con datos **sin licencia**), 2 clientes MIT parados, 1 ontología **sin licencia**. ⇒ **permisivo en la forma, encumbrado en el contenido.**
+- **Señal física:** la tracción está en **copyleft** (`OpenIMU` 326★ GPL-3.0; `physio-rom` 31★ AGPL-3.0) y **lo permisivo es lo pequeño** (`gaitmap-datasets` 12★, `PathoOpenGait` 7★, `opentera` 25★). ⇒ **TERCER plano consecutivo de esta KB en que los motores son copyleft y el pegamento es MIT** (c25 lo midió 5 de 5, c26 lo repitió). **Confirmado por tercera vez, en una capa física y no analítica.**
+- **Instrumento de medida:** **CERO.** `IRF-PAI` 0 repos, `section GG CMS` 0 repos, `goal attainment scaling` 0 repos, `barthel index` 6 repos **sin licencia en 6 de 6**.
+
+### ⚠️ El defecto de licencia de contenido que repite el caso de la HPO, una capa más abajo
+
+**`eigenbau/mcp-icf-browser` empaqueta `data/core-sets.json` (30.476 B) cuya primera clave es
+`"source": "ICF Research Branch in cooperation with WHO"` y cuya única referencia es una URL.
+NO HAY CONCESIÓN PARA ESE DATO.** El `LICENSE` Apache-2.0 del repo cubre **el código**; el README luce
+una insignia «License: Apache 2.0» que un lector extiende al paquete entero. ⇒ **Es el mismo mecanismo
+que c26 encontró en la HPO (licencia-puntero), pero un escalón peor: aquí el dato ya está VENDORIZADO
+dentro de un repo permisivo, así que el defecto viaja con el `git clone`.**
+
+🔴 **Y la vía «sin credenciales» NO es una vía sin licencia.** El README documenta el modo local como
+contenedor Docker **`whoicd/icd-api` con `-e acceptLicense=true`**. ⇒ **«local, sin auth» significa SIN
+CREDENCIAL, no SIN OBLIGACIÓN: hay una licencia de la OMS que se acepta al arrancar el contenedor.**
+Un studio que leyera «runs locally, no auth» y concluyera «sin ataduras» se equivocaría, y esa
+distinción decide si la pieza puede vivir dentro de la red cerrada de un hospital — que en APAC es
+literalmente el caso (la frontera LGWAN de c26).
+
+### Huecos del substrato que declaro, en vez de callarlos
+
+- **El paquete DHIS2 de rehabilitación de la OMS NO LO DESCARGUÉ NI LO LEÍ.** Lo localicé por fuente secundaria (toolkit + caso de Uganda con **6 indicadores nucleares en DHIS2 en 25 instalaciones de referencia**). **No sé su licencia, su formato de metadato ni si es importable tal cual.** Es la acción nº1 que dejo abierta.
+- **No leí el IRF-PAI v4.4.** Localicé el PDF de CMS (`irf-pai-version-4-4-effective-10-01-2026.pdf`) y **no lo abrí**: la especificación de los ítems GG0130/GG0170 queda **declarada no leída**.
+- **No hay cliente mantenido de la ICD-API en Python ni TypeScript fuera de los dos MCP.** Los dos clientes independientes son PHP y están parados (2022, 2023).
+- **`ICHI`** —la Clasificación Internacional de Intervenciones Sanitarias, que es el vocabulario de la INTERVENCIÓN de este plano— **da 1 repo en el mundo y es un trabajo de clase GPL-3.0 sobre CIE** (`SEBK4C/ICD-DB-Vec-NLP-Student-Project`). **El verbo del plano no tiene substrato.**

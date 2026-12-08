@@ -1,12 +1,69 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-12-08 (c27) — el substrato de la rehabilitación tiene la tracción en **COPYLEFT por tercer plano consecutivo** (326★ GPL vs 25★ Apache), el repo más estrellado del plano lleva **8 AÑOS parado**, y el paquete oficial de la OMS **no está en GitHub**
+
+**Lo vivo del substrato de la rehabilitación, por `pushed_at`, y la lección es de MÉTODO antes que de
+licencia:**
+
+🔴 **EL HALLAZGO DE MÉTODO: `DHIS2 rehabilitation` DEVUELVE CERO REPOSITORIOS Y EL PAQUETE EXISTE.**
+La OMS publica el *Routine health information systems – rehabilitation toolkit* con un **paquete digital
+configurado para DHIS2** (formularios de entrada y cuadros de mando ya hechos) y un módulo de **15
+indicadores**. `openmrs rehabilitation` también da **0**. ⇒ **«0 repos en GitHub» NO es «no hay
+substrato»: es «el substrato no está en el índice que censamos».** Esta KB lleva 27 pases midiendo la
+oferta por `search/repositories` y **este es el primer plano en que ese instrumento declara un vacío que
+no existe.** Corrección de método para toda la flota, registrada como Trend 85.
+
+### Alta actividad — push en los últimos siete días (≥ 2026-12-01)
+
+| Repo | Licencia (bytes verificados) | ★ | push | Qué es |
+|---|---|---|---|---|
+| [Idriss-jedid/Vision-Based-Optical-Simulation…](https://github.com/Idriss-jedid/Vision-Based-Optical-Simulation-for-Muscle-Fatigue-and-Biomechanical-Variable-Prediction) | ⚠️ `NOASSERTION` | 16 | 2026-12-05 | Fuerza y fatiga muscular desde **cámara RGB corriente**, sin marcadores — el substrato de señal más barato del plano |
+| [dlehche/Unified-Ontology-Of-Human-Function](https://github.com/dlehche/Unified-Ontology-Of-Human-Function) | ⚠️ aviso bespoke 2.825 B | 1 | 2026-12-04 | Ontología «gobernada» de la función humana (**© Lei Che y MoveTip**) |
+| [introlab/rtabmap](https://github.com/introlab/rtabmap) | ⚠️ `NOASSERTION` | **4.149** | 2026-12-07 | **No es del plano**, pero mide al licenciante: el laboratorio de `opentera` tiene un repo de 4.149★ pusheado ayer ⇒ **OpenTera no es un repo abandonado de un grupo pequeño** |
+
+### El substrato permisivo y vivo del plano
+
+| Repo | Licencia (verificada) | ★ | forks | push | Papel |
+|---|---|---|---|---|---|
+| [introlab/opentera](https://github.com/introlab/opentera) | **Apache-2.0** canónico (11.358 B, md5 `3b83ef96387f`) | 25 | 12 | 2026-11-24 | Servidor de telerrehabilitación; **el único «producto» permisivo vivo** |
+| [mad-lab-fau/gaitmap-datasets](https://github.com/mad-lab-fau/gaitmap-datasets) | **MIT** (1.072 B, © MaD-Lab Erlangen) | 12 | 2 | 2026-10-23 | **Datasets ABIERTOS de marcha** — el banco de pruebas sin paciente de este plano |
+| [Kaminyou/PathoOpenGait](https://github.com/Kaminyou/PathoOpenGait) | **MIT** (1.069 B) | 7 | 0 | 2026-09-10 | Marcha con imagen 3D, **IEEE JBHI 2024** |
+| [eigenbau/mcp-icf-browser](https://github.com/eigenbau/mcp-icf-browser) | ⚠️ **Apache-2.0 modificado** (10.759 B) | 0 | 0 | 2026-05-13 | **Único con contenido CIF: `data/core-sets.json`, 30.476 B, 20 condiciones** |
+
+### 🔴 El reparto copyleft/permisivo, medido por TRACCIÓN y no por recuento
+
+| Repo | Licencia verificada | ★ | forks | push | Lectura del reparto |
+|---|---|---|---|---|---|
+| [introlab/OpenIMU](https://github.com/introlab/OpenIMU) | **GPL-3.0** | **326** | **76** | 2026-10-23 | 🔴 **El substrato más traccionado del plano es COPYLEFT FUERTE** |
+| [admiralakber/physio-rom](https://github.com/admiralakber/physio-rom) | **AGPL-3.0** | **31** | 10 | 🔴 **2018-08-02** | **El más estrellado de `physiotherapy AI` y lleva 8 años y 4 meses muerto** |
+| [ezeoleaf/opengait](https://github.com/ezeoleaf/opengait) | **GPL-3.0** | 2 | — | 2026-10-06 | Marcha en Rust/WebAssembly |
+| [introlab/opentera](https://github.com/introlab/opentera) | **Apache-2.0** | 25 | 12 | 2026-11-24 | **El techo permisivo: 25★ frente a 326★** |
+
+⇒ **326★ + 31★ de copyleft contra 25★ + 12★ + 7★ de permisivo.** **TERCER PLANO CONSECUTIVO con la misma
+forma** (c25 lo midió 5 de 5 en los motores de registro de tumores; c26 lo repitió en enfermedad rara),
+y **es la primera vez que se mide en una capa FÍSICA y no analítica** — lo que lo convierte en propiedad
+del ecosistema y no del tipo de problema. **La consecuencia de arquitectura es dura: el análisis de
+movimiento con tracción real no se embebe en un producto cerrado; se usa como herramienta interna o se
+reescribe.**
+
+### El instrumento que paga, en el índice: CERO
+
+`IRF-PAI` → **0 repos en el mundo.** `section GG CMS` → **0.** `goal attainment scaling` → **0.**
+`rehabilitation EHR module` → **0.** `disability certificate registry` → **0.**
+`barthel index` → **6 repos, SIN LICENCIA en 6 de 6, techo 1★.**
+⇒ **El vocabulario tiene oferta, la señal física tiene oferta, y el FORMULARIO DEL PAGADOR no tiene
+nada.** Es la tercera vez consecutiva que el hueco está en el acto administrativo (c25 NAACCR,
+c26 ORPHAcode, c27 IRF-PAI/実績指数).
+
+---
 
 ## 2026-12-07 (c26) — el substrato de la enfermedad rara está VIVO, es INSTITUCIONAL, y los motores de análisis son COPYLEFT en 5 de 5 mientras el pegamento es MIT
 

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -997,3 +997,42 @@ un registro nacional.** Las 7 son plataformas de **investigación o de cohorte**
 ⇒ **La vertical ausente es el CODIFICADOR ADMINISTRATIVO: la pieza que mira la historia del paciente, se
 pronuncia sobre el ORPHAcode y deja la decisión firmada por una persona. `orphacode` devuelve 9 repos en
 el mundo, techo 3★, y ninguno hace esto.**
+
+## Pase 2026-12-08 (c27) — la vertical de la rehabilitación: el «Odoo» de este plano **lo publica la OMS, es un paquete de DHIS2, y es el primero de esta KB que NO se distribuye por GitHub**
+
+**Pregunta de este pase: ¿hay un sistema de rehabilitación open source, en producción, customizable con
+una capa agéntica encima? Respuesta medida: SÍ, y no está donde esta KB lleva 27 pases mirando.**
+
+| Plataforma | Licencia | Estado | Qué cubre | Veredicto para un encargo |
+|---|---|---|---|---|
+| **WHO RHIS – Rehabilitation toolkit** (paquete digital **DHIS2**) | ⚠️ **NO VERIFICADA** — no descargué el paquete | Publicado por la OMS; **recogida global de datos ABIERTA de nov-2026 a ene-2027** | Guía + **paquete DHIS2 preconfigurado** con formularios de entrada y cuadros de mando; **15 indicadores (8 nucleares toda instalación, 1 primaria, 6 con sala de rehabilitación)** | 🥇 **ES EL NIVEL DE ENTRADA DEL PLANO Y LA VENTANA ESTÁ ABIERTA AHORA.** Caso real: **Uganda priorizó 6 indicadores nucleares y los lanzó en DHIS2 en 25 instalaciones de referencia.** No es una plataforma clínica: es el **sistema de información de gestión**, que es exactamente la capa que el regulador mira. |
+| [introlab/opentera](https://github.com/introlab/opentera) | **Apache-2.0** (11.358 B, canónico, verificado) | **Vivo** (push 2026-11-24, 25★, 12 forks) | Servidor + microservicios de **telerrehabilitación**: sesiones, participantes, dispositivos, vídeo, servicios acoplables | 🥇 **El único «producto» permisivo y vivo del plano.** Laboratorio universitario serio (Sherbrooke, con `rtabmap` a 4.149★). **Es la plataforma sobre la que se monta la capa agéntica, no el EMR.** |
+| **DHIS2** (núcleo) | **BSD-3-Clause** (núcleo, heredado de pases anteriores de esta KB) | Vivo, despliegues nacionales | Sistema de información sanitaria de nivel ministerial | **Es el huésped del paquete de rehabilitación de la OMS.** Esta KB ya lo tenía mapeado desde c15; **lo nuevo de c27 es que el plano de la rehabilitación tiene módulo oficial para él.** |
+| **OpenMRS / OpenEMR / Medplum** | heredado de pases anteriores | Vivos | EMR genérico | ⚠️ **`openmrs rehabilitation` da CERO repos.** Sirven de historia clínica, **no traen nada de rehabilitación**: la CIF, el FIM y la Sección GG hay que construirlos encima. |
+| [admiralakber/physio-rom](https://github.com/admiralakber/physio-rom) | **AGPL-3.0** | 🔴 **MUERTO: 8 años y 4 meses sin push** (2018-08-02) | Informes de rango de movimiento por visión computacional | ❌ **El más estrellado de su búsqueda (31★) y el más muerto.** Se cita como antecedente, no se adopta. |
+| **RDRF** (heredado de c26) | sin fichero de licencia | muerto | — | ❌ Registro de enfermedad rara, no de rehabilitación. **Se nombra sólo para que nadie lo reutilice por proximidad.** |
+
+### El hallazgo vendible de la vertical
+
+**NINGUNA de las plataformas de la tabla produce el documento que el pagador exige, y los dos pagadores
+más duros del plano piden documentos DISTINTOS E INCOMPATIBLES:**
+
+- **North America** quiere el **IRF-PAI v4.4** (vigente 2026-10-01), con **Sección GG** codificada en escala de 6 puntos al ingreso y al alta, **15 ítems, puntuación 15–90**. **Cero implementaciones abiertas en el mundo.**
+- **APAC (Japón)** quiere el **実績指数** (índice de resultado) del 回復期リハビリテーション病棟: un **COCIENTE** cuyo numerador es la suma de **ganancia de ítems motores del FIM** y cuyo denominador es la suma de **días de estancia corregidos por el tope de días del tipo de sala**. **Cero implementaciones abiertas en el mundo.**
+
+⇒ **LA VERTICAL AUSENTE DE ESTE PLANO ES EL GENERADOR DE INSTRUMENTO DEL PAGADOR: la pieza que lee la
+evolución funcional del paciente, calcula el instrumento de SU jurisdicción y deja la firma en un
+clínico.** Es la misma forma de hueco que c25 encontró en el registro de tumores (abstracción NAACCR) y
+que c26 encontró en la enfermedad rara (codificador ORPHAcode) — **TERCER plano consecutivo con la misma
+ausencia, y es la tercera vez que el hueco está en el ACTO ADMINISTRATIVO y no en el acto clínico.**
+
+**La diferencia comercial de ESTE plano respecto a los dos anteriores:** aquí el instrumento **no es una
+etiqueta, es una CUENTA**, y en Japón **esa cuenta fija el precio de la cama**. ⇒ **El cliente no compra
+«cumplimiento», compra aritmética auditable.** Eso es más fácil de vender y mucho más fácil de
+equivocar, y por eso `P93` especifica la prueba de aceptación antes que el producto.
+
+### ⚠️ Lo que NO pude verificar de esta vertical, dicho en vez de rellenado
+
+- **No descargué el paquete DHIS2 de la OMS**, así que **su licencia, su formato y su importabilidad quedan DECLARADOS NO VERIFICADOS.** Toda la fila nº1 descansa en fuente secundaria (toolkit + caso de Uganda).
+- **No encontré ni un solo módulo de rehabilitación de un EMR open source.** No es que no lo liste: **lo busqué (`openmrs rehabilitation`, `openemr therapy`, `rehabilitation EHR module`) y las tres consultas dan CERO.**
+- **No hay oligopolio medido aquí**, al contrario que en el final de la vida (c22, donde el nivel de entrada lo ocupaban cuatro propietarios). **No censé el mercado propietario de rehabilitación (WebPT, Raintree, Net Health): sólo vi la huella de `api-evangelist/webpt`, que es un perfil de API de terceros, sin licencia.** ⇒ **Hueco declarado: no sé contra quién se compite en el nivel de entrada de North America.**
