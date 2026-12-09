@@ -1,13 +1,59 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-12-09 (c28) — TRES repos exactamente sobre el plano de la dosis nacieron en **72 HORAS**, de los tres sólo UNO se puede usar, y la capa agéntica da **0 EXACTO en cuatro de cinco consultas**
+
+**Lo NUEVO de esta semana en el plano de la dosis de radiación, por `created_at` y `pushed_at` sobre
+`search/repositories`, con licencia verificada por bytes hoy (`md5raw` = `md5sum` crudo ·
+`sha256ns` = `tr -d '[:space:]' | sha256sum | cut -c1-12`):**
+
+| Pieza | Nació | Último push | Licencia medida por bytes | Veredicto |
+|---|---|---|---|---|
+| [juhansa/rdsr_solution](https://github.com/juhansa/rdsr_solution) | **2026-12-07** | 2026-12-07 | **SIN FICHERO** (8 rutas, 404 en todas) | 🔴 **La arquitectura más seria del plano —dominio/parser/PACS/servicios/almacenamiento en cinco paquetes tipados— y NO SE PUEDE REDISTRIBUIR.** Se lee como diseño; no se incorpora. |
+| [NBrain-Studio/nbrain-dicom-dose-sr-radiation-audit](https://github.com/NBrain-Studio/nbrain-dicom-dose-sr-radiation-audit) | **2026-12-06** | 2026-12-06 | `LICENSE` **746 B** · «MIT License» **con la limitación de responsabilidad BORRADA** · md5raw `c4a07e316d2f` · sha256ns `ac9befd531e8` | 🔴 **Forma NUEVA de defecto (Trend 93): no es MIT, es PEOR que MIT.** Auditoría ICRP 103 contra NRD de **SFDA / FANR / GAHAR** — y es **el primer dato de Oriente Medio de esta KB en seis pases**, aunque indirecto. |
+| [cstroie/dozimetrix](https://github.com/cstroie/dozimetrix) | 2026-11-21 | **2026-12-08** | `LICENSE` **1.070 B** / 169 w / 21 l · **MIT canónico** · md5raw `42ef469e802b` · sha256ns `5cc8037accaa` | 🥇 **EL ÚNICO USABLE DE LOS TRES.** CT/DX/RF/XA/mamografía, estadística para sostener NRD, alertas de dosis acumulada en fluoroscopia, ingesta por RDSR y query/retrieve. **Importa una base OpenREM existente** ⇒ es la bisagra copyleft→MIT (`P97`). ⚠️ **Su README dice «early design phase»: NO es producción.** |
+
+⇒ ***!!! **EN UN PLANO CUYO TECHO HISTÓRICO DE ESTRELLAS ES 1★ Y CUYO REPO MÁS ESTRELLADO QUE NOMBRA «NRD»
+LLEVA 14 AÑOS PARADO (`enpjp/DRL-Calculator`, 2★, 2012), APARECEN TRES PROYECTOS EN TRES DÍAS Y LOS TRES
+ESTÁN A 0★. HAY OLA DE OFERTA Y NO HAY COMUNIDAD — y dos de cada tres llegan sin higiene de licencia.*** !!!***
+🔵 **Patrón idéntico al de c27, en otro plano: en los planos vacíos la oferta aparece ANTES que la
+licencia. ⇒ MIRAD `created_at`, NO SÓLO `pushed_at`: los dos repos de esta semana no existían el lunes.**
+
+### La capa agéntica del plano: **CERO**, y es el cero más limpio de esta KB
+
+| Consulta | Repos en todo el mundo |
+|---|---|
+| `radiation dose agent LLM` | **0** |
+| `dose optimization AI radiology` | **0** |
+| `DRL agent radiology` | **0** |
+| `radiation protection LLM` | **0** |
+| `radiology MCP server` | 12 — **ninguno de dosis** |
+
+**No hay nada que comparar: no hay agentes de dosis.** 🟢 **Y la obligación que los pediría ya existe y
+está fechada: China obliga desde julio de 2025 a conservar los informes de dosis y a una REVISIÓN
+RETROSPECTIVA ANUAL (WS/T 851—2025); el NHS está comprando ese mismo trabajo como «annual dose survey —
+data extraction, analysis and report» en un contrato 2026-01-01→2028-12-31.** ⇒ **El trabajo está
+presupuestado y la capa que lo haría no existe en abierto.**
+
+### Las piezas adoptables, y el recuento sin adornos
+
+De las 12 piezas del plano, **5 son adoptables** (MIT canónico verificado por bytes): `dozimetrix`,
+[AKaturu/dicom-dose-audit](https://github.com/AKaturu/dicom-dose-audit),
+[glhrmbg/DICOMDoseExtractor](https://github.com/glhrmbg/DICOMDoseExtractor),
+[gabrielamaroufrj/OpenZoe](https://github.com/gabrielamaroufrj/OpenZoe) y
+[nabihah-rahman/rdsr-project](https://github.com/nabihah-rahman/rdsr-project).
+⚠️ **Las cinco suman 0★ y 0 forks ENTRE TODAS: el reparto más pobre en tracción de los 19 planos de esta
+KB.** 🇧🇷 **Y dos de las cinco son brasileñas** (`DICOMDoseExtractor`, con descripción en portugués y
+soporte de mamografía; `OpenZoe`, de escritorio para físicos médicos, usuario apuntando a la **UFRJ**)
+⇒ **segunda inversión LATAM de la flota en dos días: aquí la región no va por detrás en CÓDIGO.**
 
 ## 2026-12-08 (c27) — el repo MÁS exactamente sobre el plano de la rehabilitación se pusheó AYER, no tiene licencia, y los DOS servidores MCP de la CIF que sí son permisivos suman **1 estrella entre ambos**
 

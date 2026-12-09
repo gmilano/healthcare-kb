@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -841,6 +841,39 @@ propietario** de la vertical (WebPT, Raintree, Net Health) — sólo vi `api-eva
 API de terceros sin licencia, **así que no sé contra quién se compite en el nivel de entrada**; y **no
 busqué el instrumento canadiense** (NRS o equivalente provincial), que es incoherente con que Canadá sea
 el mejor licenciante del plano y lo dejo como hueco nominado.
+
+#### Dosis de radiación, RDSR y NRD (c28, 2026-12-09) — 🔴 LA PRIMERA VEZ EN ESTA KB QUE NORTH AMERICA ES LA REGIÓN **MÁS BLANDA** DEL PLANO: NI MANDATO FEDERAL, NI REGISTRO OBLIGATORIO, Y LA ÚNICA NORMA CON FUERZA DE LEY ES DE **2012**
+
+**La obligación, y es de ACREDITADOR PRIVADO, no de regulador.** La **Joint Commission**, en sus
+estándares de imagen diagnóstica, exige **registrar el índice de dosis de TC en cada estudio**,
+**identificar los estudios cuya dosis excede el rango esperado del protocolo** y **comparación externa
+(benchmarking)**. El **ACR Dose Index Registry (DIR)**, dentro del NRDR, es la vía habitual de satisfacer
+el benchmarking, y **es VOLUNTARIO**: la literatura del propio ACR lo presenta como forma de cumplir el
+requisito, y una fuente de proveedor afirma expresamente que participar **no lo exige ni la ley de
+California ni la Joint Commission**. **Lo único con fuerza de ley localizado:** **California** exige desde
+el **2012-07-01** que la dosis quede registrada en la historia de cada TC diagnóstica.
+**No localicé ningún cambio federal de 2026 en este plano** (ni CMS ni FDA).
+
+⇒ ***!!! **LA REGIÓN QUE ESTA KB LLEVA 18 PASES COLOCANDO PRIMERA EN DUREZA NORMATIVA APARECE AQUÍ
+ÚLTIMA, Y POR DEBAJO DE CHINA Y DE LA UE. `financial` c28 midió la MISMA inversión en su plano el mismo
+día. ⇒ RETIRAD «NORTH AMERICA LIDERA EN REGLAS TÉCNICAS» COMO PRIOR DE LA FLOTA: dos industrias
+independientes lo falsifican en 24 horas.*** !!!***
+
+⇒ **LA OPORTUNIDAD, Y ES DE FORMA DISTINTA A LA DE LAS OTRAS TRES REGIONES: aquí no se vende cumplimiento
+de un reglamento, se vende SUPERVIVENCIA A UNA INSPECCIÓN DE ACREDITACIÓN.** El entregable es el que pide
+el estándar, literal: índice de dosis por estudio + detección de fuera de rango + comparación externa. Las
+dos piezas que ya lo hacen están en **MIT** y a **0★**: `AKaturu/dicom-dose-audit` (marcado de outliers y
+tendencias entre protocolos y escáneres) y `cstroie/dozimetrix`. **La pieza que falta es el puente al
+DIR** — y es la que ningún repo del mundo tiene (`P98`, `P102`).
+
+⚠️ **LÍMITES DE ESTA FICHA, DICHOS: no abrí los estándares vigentes de la Joint Commission** (fuente
+secundaria: un artículo de JACR de **2016**, la página de soporte del NRDR y dos blogs de proveedor), y
+**las fuentes se CONTRADICEN sobre si el DIR es exigible** — el ACR dice que «cumple el requisito», un
+proveedor dice que no es obligatorio; **me quedo con «el benchmarking es obligatorio y el DIR es UNA vía»,
+que es donde las fuentes sí concuerdan.** **No verifiqué el texto de la ley de California** ni si sigue
+vigente sin cambios. **Canadá: NO CONSULTADO en este plano.** **`cms.gov` y `fda.gov` no resuelven desde
+este entorno** (Trend 95), así que la ausencia de mandato federal es **ausencia de hallazgo en búsqueda,
+no lectura de registro federal.**
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -1555,6 +1588,51 @@ de alto riesgo supervisión humana, transparencia y documentación.
 instrumento de QM como open source.** **Reino Unido (más allá de UCL), Nórdicos, Francia e Italia no se
 censaron en consulta propia.** Y **no se corrió consulta en alemán ni en francés clínico sobre este
 plano**, que es el mismo hueco que c26 declaró para la enfermedad rara.
+
+#### Dosis de radiación, Euratom y NRD (c28, 2026-12-09) — ★★★ LA OBLIGACIÓN **MÁS ANTIGUA Y LA ÚNICA VINCULANTE** QUE ESTA KB HA MEDIDO (27 ESTADOS), Y LO QUE LA COMISIÓN PUBLICÓ EN 2026 ES UNA **RECOMENDACIÓN SIN FECHA**
+
+**El instrumento duro:** Directiva **2013/59/Euratom** (refundición de un régimen de exposiciones médicas
+que arranca en 1997), **art. 7** — los Estados aseguran *el establecimiento, la revisión periódica y el
+uso* de **niveles de referencia para diagnóstico** — y **art. 56** — cuando los NRD se superan **de forma
+sistemática**, hay **revisión local** y **acción correctora sin demora indebida**. **Vinculante por
+TRANSPOSICIÓN en los 27**, con la consecuencia práctica de siempre: **la obligación concreta la escribe
+cada Estado**, y por eso el entregable se bifurca por país.
+
+**Lo nuevo de 2026, y es blando:** **Recomendación (Euratom) 2026/403 de la Comisión, de 23 de febrero de
+2026**, relativa al **establecimiento, la revisión y la utilización de NRD en los exámenes de
+radiodiagnóstico y los procedimientos de radiología INTERVENCIONISTA**. Se apoya en **ICRP 135** y hace
+notar que el concepto de NRD **no incluía explícitamente la radioterapia guiada por imagen (IGRT)**.
+🔴 **ES UNA RECOMENDACIÓN: NO VINCULANTE Y SIN PLAZO.** ⇒ **Tercera confirmación del patrón de esta KB:
+cuando el regulador quiere movimiento rápido publica método, no obligación.**
+
+**Reino Unido, que es donde está el dinero visible:** **IR(ME)R 2017**, **anexo 2(e)** — el empleador debe
+tener **procedimiento de evaluación de dosis al paciente**; la **CQC** inspecciona; **auditoría de dosis
+cada ~3 años** (dato de fuente secundaria, `G28-2`).
+
+🥇 **Y EL DATO DE COMPRA DEL PASE ESTÁ AQUÍ, EN UN PLIEGO:** un anuncio de licitación del **NHS** de 2025
+contrata a un proveedor de **física médica** para entregar un **«annual dose survey — data extraction,
+analysis and report»** y **asistir a las visitas de la CQC**, con contrato del **2026-01-01 al
+2028-12-31.** ⇒ ***!!! **EL OBLIGADO NO ESTÁ COMPRANDO SOFTWARE: COMPRA HORAS DE EXPERTO CON ENTREGABLE DE
+INFORME ANUAL. Primera vez en esta KB que el presupuesto de un plano aparece en un documento de
+contratación en vez de en un informe de mercado — y cambia el producto: extracción + análisis + informe,
+recurrente, no una licencia.*** !!!***
+
+⇒ **LA OPORTUNIDAD: el informe anual de dosis como servicio (`P98`), con la tabla de equivalencia por país
+como extra (`P102`), montado sobre `dozimetrix`/OpenREM + `AKaturu/dicom-dose-audit` (MIT) + la capa de
+presentación de `nabihah-rahman/rdsr-project` (MIT).** 🟢 **Y el argumento de entrada que ningún
+competidor tiene: la objeción Highcharts contra OpenREM está muerta desde 2025-12-02 y lo verifiqué en el
+`requirements.txt` (Trend 94); lo que sí hay es Django 3.2 EOL, que es presupuestable.**
+
+⚠️ **ORIENTE MEDIO — PRIMER DATO EN SEIS PASES Y ES INDIRECTO:** los NRD de **SFDA (Arabia Saudí)**,
+**FANR (EAU)** y **GAHAR (Egipto)** aparecen únicamente porque un SDK de 0★ y licencia mutilada los
+codifica (`NBrain-Studio/nbrain-dicom-dose-sr-radiation-audit`). **No verifiqué ninguno de los tres
+instrumentos.** **África subsahariana: NO MEDIDA, sexto pase consecutivo.**
+
+⚠️ **LÍMITES: NINGÚN texto se leyó en fuente primaria. `eur-lex.europa.eu`, `data.europa.eu`,
+`energy.ec.europa.eu` y `www.boe.es` —cuatro rutas al MISMO acto, una de ellas su texto oficial en
+español— fallan las cuatro con `ENOTFOUND` (Trend 95).** El título, la fecha y el carácter no vinculante
+de 2026/403 provienen de resúmenes de EUR-Lex, LexisNexis, la nota de la Comisión y el BOE. **No tengo el
+importe del contrato del NHS** y el pliego lo leí en resumen.
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -2341,6 +2419,47 @@ conflicto real: el cartel público de un hospital seguía mostrando el umbral 40
 que es base pre-revisión. ⇒ **Los umbrales de la tabla quedan DECLARADOS NO VERIFICADOS contra fuente
 primaria, y en `P92` van parametrizados por eso.** **China, Corea e India no se censaron en su propio
 idioma en este plano** (el japonés sí, vía 回復期リハビリ y FIM).
+
+#### Dosis de radiación, NRD pediátricos y WS/T (c28, 2026-12-09) — ★★★ **CHINA ES EL REGULADOR MÁS PRESCRIPTIVO DEL MUNDO EN ESTE PLANO**, Y ES EL ÚNICO QUE EXIGE POR ESCRITO LO QUE SÓLO UN SISTEMA PUEDE HACER: CONSERVAR Y REVISAR CADA AÑO
+
+**China — y la cita importa porque es el requisito de software del plano entero:** **WS/T 851—2025**,
+estándar sanitario de la **Comisión Nacional de Salud (NHC)**, fija **NRD de TC PEDIÁTRICA** de recién
+nacido a **menos de 15 años** para cabeza, tórax y abdomen; **emitido en febrero de 2025** y **en vigor
+desde julio de 2025**; y **obliga al hospital a CONSERVAR los informes de dosis del paciente y a realizar
+una REVISIÓN RETROSPECTIVA ANUAL de dosis.** A su lado: **WS/T 908—2026** (protección radiológica y dosis
+en la práctica de radiodiagnóstico, con tablas de NRD de radiografía y TC de adulto **y** TC pediátrica;
+prescribe las magnitudes — producto kerma-área o kerma en aire de entrada en radiografía convencional,
+y kerma incidente, kerma de entrada o **dosis glandular media** en mamografía) y **WS/T 637—2018**
+(NRD de TC de adulto, definidos por percentiles de la dosis encuestada).
+
+**Japón — el mejor dato numérico y el carácter jurídico sin establecer:** **Japan DRLs 2025** de
+**J-RIME** (QST), publicados **2025-07-07**, material de referencia revisado **2025-11-28**, Q&A
+actualizado **2026-04-23**; añaden por primera vez NRD de **TC de planificación de tratamiento**.
+Cifras citadas: TC de cabeza adulto **CTDIvol 67 mGy / DLP 1.260 mGy·cm**; tórax **11 mGy /
+430 mGy·cm**; mamografía **dosis glandular media 1,4 mGy**; cateterismo diagnóstico **Ka,r 520 mGy /
+PKA 47 Gy·cm²**. **Su carácter vinculante NO lo pude establecer: J-RIME es un consorcio de sociedades,
+no un regulador.**
+
+⇒ ***!!! **LA ASIMETRÍA DEL PLANO, Y ES LA INVERSA DE LA TESIS ACUMULADA DE ESTA KB: LO QUE CHINA MANDA
+—RETENER INFORMES Y REVISARLOS CADA AÑO, ESTRATIFICADO POR EDAD— **ES LITERALMENTE UNA ESPECIFICACIÓN DE
+PRODUCTO**, mientras que lo que la Comisión Europea publicó en 2026 es una recomendación sin fecha y lo que
+rige en EE. UU. es un estándar de acreditador privado con registro voluntario. **LA OBLIGACIÓN MÁS
+ACCIONABLE DEL MUNDO EN ESTE PLANO ESTÁ EN APAC.*** !!!***
+
+⇒ **LA OPORTUNIDAD, Y TIENE UNA COINCIDENCIA QUE NO ES CASUAL (`P99`): la única pieza MIT canónica y viva
+del plano, `cstroie/dozimetrix` (creada 2026-11-21, pusheada 2026-12-08), se describe a sí misma como
+**«paediatric-first DRLs»** y construye mediana/boxplot/histograma/tendencia por protocolo, procedimiento
+y equipo **para sostener NRD**. Es exactamente la forma de WS/T 851—2025.** El entregable es el
+**expediente de revisión anual por banda de edad con el percentil del centro frente a la tabla nacional**.
+⚠️ **Pero su propio README dice «early design phase»: se propone como base de desarrollo, no como producto
+desplegable.**
+
+⚠️ **LÍMITES, Y UNO ES UNA AUSENCIA CON SENTIDO: `www.nhc.gov.cn` NO RESUELVE desde este entorno** (Trend
+95), así que **las tres normas WS/T están citadas por fuente secundaria y sus tablas numéricas NO las he
+visto**; de Japan DRLs 2025 las cifras vienen de una extracción de texto que la propia búsqueda califica
+de «messy» (`G28-3`). 🔴 **COREA DEL SUR: BUSCADA Y NO ENCONTRADA — la misma consulta devolvió limpiamente
+las tres normas chinas y Japan DRLs y NO devolvió nada de KINS ni del MFDS, lo que hace la ausencia
+significativa.** **India (AERB), Australia (ARPANSA) y Taiwán: NO CONSULTADOS** (`G28-6`).
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -3158,6 +3277,49 @@ hermano más obvio de la región y **quedó sin tocar**; y **México, Chile, Col
 censaron en este plano.** **La consulta se corrió en PORTUGUÉS y devolvió sólo material brasileño: el
 cero latinoamericano de este pase es un cero A CONFIANZA PORTUGUESA, y falta la pasada en español**, que
 es exactamente la disciplina que los pases 22–25 establecieron como obligatoria.
+
+#### Dosis de radiación, NRD y RDC 611 (c28, 2026-12-09) — ★★ BRASIL TIENE INSTRUMENTO **Y ADEMÁS TIENE EL CÓDIGO**: LAS DOS PIEZAS MIT DE EXTRACCIÓN DE DOSIS DEL PLANO SON BRASILEÑAS, Y FUERA DE BRASIL LO MEDIDO ES UNA **AUSENCIA DE NORMA**
+
+**Brasil — el instrumento:** **RDC ANVISA nº 611/2022**, vigente desde 2022 (requisitos sanitarios de
+organización y funcionamiento de los servicios de radiología diagnóstica o intervencionista), exige que,
+para optimizar las exposiciones médicas, **se consideren los niveles de referencia de diagnóstico (NRD)
+de pacientes adultos Y pediátricos**. ⚠️ **Y la forma importa para el producto: los VALORES NUMÉRICOS no
+están en la resolución, viven en DOCUMENTOS COMPLEMENTARIOS de ANVISA** (una tabla reproducida por la
+ABFM da, por ejemplo, **CTDIvol de 70 mGy** como referencia de cabeza en adulto típico — **a 3 mGy del
+valor japonés de 67 mGy, que es la comparación internacional más barata que deja este pase**).
+Reparto de competencias: **ANVISA** y **CNEN**; **CNEN NN 3.01** (revisada 2024) fija **20 mSv/año** para
+trabajador expuesto y **1 mSv/año** para público. Un artículo de 2026 de la *Revista Brasileira de Física
+Médica* confirma que **la RDC 330 fue sustituida por la RDC 440 y que la 611 sigue vigente**, sin señales
+de actualización en 2026.
+
+**Argentina — y esto es una medición, no un silencio:** **busqué norma de NRD de la ARN y no existe
+localizable.** La **AR 8.2.4** que aparece en las búsquedas es de **fuentes radiactivas no selladas en
+medicina nuclear** — otro asunto —, y la propia ARN declara que sus **guías regulatorias son de carácter
+ASESOR**, con recomendaciones para cumplir las normas vinculadas. La referencia operativa de la región es
+**ICRP 135**, no un instrumento nacional. **Chile:** sólo un artículo de la *Revista Chilena de
+Radiología* (2019) describiendo los NRD como herramienta.
+
+⇒ ***!!! **LA INVERSIÓN DEL PASE, Y ES LA SEGUNDA DE LA FLOTA EN DOS DÍAS: DE LAS CINCO PIEZAS ADOPTABLES
+DEL PLANO EN TODO EL MUNDO, **DOS SON BRASILEÑAS** — `glhrmbg/DICOMDoseExtractor` (MIT canónico 1.080 B,
+descripción en portugués, extrae dosis de **DICOM SR de TC y mamografía**) y `gabrielamaroufrj/OpenZoe`
+(MIT canónico 1.070 B, escritorio para **físicos médicos**, usuario apuntando a la **UFRJ**). La región a
+la que esta KB atribuye la capa de código más débil aporta el **40% del código permisivo del plano**, y lo
+hace en el único país de la región con instrumento.*** !!!*** 🔵 **`financial` c28 midió lo mismo con otra
+forma: LATAM con más criptografía post-cuántica en producción que tres regiones. **Dos industrias, dos
+días, el mismo desmentido: la debilidad de LATAM no está en la capa de código.**
+⚠️ **Y el límite honesto: las dos piezas están a 0★ y 0 forks. Hay código, no hay comunidad ni soporte.**
+
+⇒ **LA OPORTUNIDAD: Brasil es el único mercado del plano donde el proveedor puede llegar con código de la
+propia región y una obligación vigente que nombra NRD adulto y pediátrico.** Y el hueco está localizado:
+**los umbrales numéricos viven en documentos complementarios, no en la norma** ⇒ **la tabla de
+equivalencia magnitud→autoridad→umbral (`P102`) es MÁS necesaria aquí que en ninguna otra región**, porque
+el obligado tiene que ir a buscar la cifra a otro documento cada vez.
+
+⚠️ **LÍMITES: `anvisa.gov.br` y `argentina.gob.ar` no resuelven desde este entorno** (Trend 95); la RDC
+611 y la CNEN NN 3.01 están citadas por **PDF alojado por terceros y blogs del sector**, y **la tabla de
+NRD de ANVISA la vi reproducida por la ABFM, no en el documento de ANVISA.** **México (COFEPRIS),
+Colombia, Chile y Perú: NO CONSULTADOS** (`G28-7`). **La consulta se corrió en ESPAÑOL con términos
+brasileños y argentinos; el cero de México y Colombia es un cero NO BUSCADO, no un cero medido.**
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -5650,3 +5812,84 @@ medicamento (c11); dispositivo (c10).
 - **DESCUADRES PREEXISTENTES NO MEDIDOS:** mi validador de tablas dio 0 defectos **sobre MIS bloques**; **no escaneé los 8 ficheros completos** buscando defectos ajenos.
 - ⚠️ **DEFECTO PREEXISTENTE QUE RE-MEDÍ, CONFIRMÉ Y DEJO INTACTO:** `compose/patterns.md` sigue con **SIETE definiciones duplicadas** (`P25`–`P28`, `P37`–`P39`). **NO LO REESTRUCTURÉ**: renumerar recetas ajenas cuesta deleciones y rompe referencias entrantes. Mis recetas van de **P91 a P96**.
 - ⚠️ **Contadores re-medidos y lo heredado se confirmó:** `### Trend n` va **de 34 a 79 sin huecos ni duplicados** antes de este pase; **mis entradas son Trend 80 a Trend 90** (11). `compose/patterns.md` estaba en **P90**; **mis recetas son P91–P96** (6). **Esta KB NO tiene contador de «lección».** **Lo anterior a `Trend 34` son numeraciones LOCALES de pase: comprobad la forma antes de «arreglar» nada.**
+
+## Pase 2026-12-09 (c28) — el plano de la dosis de radiación: la obligación más antigua y más vinculante del mundo sanitario, el substrato abierto más fuerte y la capa de aplicación más pobre que esta KB ha medido, y el comprador contratando un INFORME ANUAL
+
+### El hallazgo central: aquí no falta substrato, falta QUIEN ESCRIBA ENCIMA — y el instrumento de esta KB no veía al incumbente
+
+Los 19 planos anteriores de esta KB terminaban en una de dos formas: **falta el substrato** o **falta la
+obligación**. **Este plano no es ninguna de las dos.** La obligación es la **más antigua y la única
+vinculante por transposición en 27 Estados** (arts. 7 y 56 de **2013/59/Euratom**), y el substrato abierto
+suma **4.454★** (`pydicom` 2.243★, `dcm4che` 1.469★, `pymedphys` 374★, `highdicom` 246★, `DICOMautomaton`
+91★, `OpenXRayMC` 31★). **Lo que es cero es la capa intermedia:** las cinco piezas adoptables del plano
+suman **0★ y 0 forks entre todas**, y la capa agéntica da **0 exacto en cuatro de cinco consultas.**
+
+🔴 **Y el plano le encontró un defecto estructural al instrumento con el que esta KB mide los 19 planos:
+`openrem/openrem` NO EXISTE EN GITHUB** (0 refs, con control negativo y 20 slugs reales resolviendo en la
+misma tanda). **OpenREM —el único sistema de monitorización de dosis open source en producción— vive en
+Bitbucket.** ⇒ **Un censo «GitHub-only» concluye aquí «no hay incumbente abierto» y es FALSO.**
+
+### Tamaño de mercado: cifra propia del plano con **2,75× de dispersión**
+
+Mercado de **gestión de dosis de radiación**, todos para **2026**: **IMARC 440,1 M USD** ·
+**MarketsandMarkets 510 M** · **Fortune Business Insights 973,3 M** · **Research and Markets 1.210 M**.
+**Máximo/mínimo = 2,75×.** Proyecciones: **0,96 B para 2031** (M&M, CAGR **13,3%**) y **3,004 B para
+2034** (Fortune). **Cuarta medición propia de dispersión de esta KB** (c20 **2,66×** · c21 **3,77×** ·
+c28 **2,75×**) ⇒ **la doctrina se sostiene: usad la dirección, no el punto.**
+⚠️ **Los cuatro son resúmenes de informes de pago; no abrí ninguno.**
+
+### Players: cuatro suites de fabricante y un producto abierto que no está en GitHub
+
+**Propietario (el nivel de entrada real):** **Bayer Radimetrics** (monitorización, analítica,
+benchmarking y gestión de protocolos multi-modalidad), **Siemens teamplay Dose** (gestión de dosis en
+nube de ámbito empresarial), **GE DoseWatch**, **Sectra DoseTrack**, **Qaelum DOSE** y **Volpara**
+(catalogadas como nicho frente a GE y Siemens como mayores). **Abierto:** **OpenREM**
+(GPL-3.0-or-later + §7 del Royal Marsden) y, como alternativa permisiva en diseño, **`dozimetrix`** (MIT).
+⚠️ **No tengo cuota ni precio de ninguna suite** (`G28-9`).
+
+### La estructura de la oferta, medida con 17 consultas
+
+`DICOM dose` **84** (🔴 dominado por **radioterapia**: `SlicerRT` 159★, `Dicom_RT_and_Images_to_Mask`
+110★) · `dicom structured report` 43 · `diagnostic reference level` **26** (🔴 **4 genuinos**: lo ensucian
+automoción y *deep RL*) · `medical physics dose` 17 · `radiation dose monitoring` **12** (techo **1★**) ·
+`dose structured report` **8** (**6 genuinos: el token limpio**) · `dosimetry DICOM` 5 · `RDSR DICOM` 5 ·
+`radiation dose structured report` 3 · `skin dose map` 3 · `patient dose registry` 2 ·
+`radiation dose index` 2 · `CTDIvol` **2** · `radiation protection software` 1 ·
+`dose tracking radiology` 1 · **`dose management DICOM` 0** · y la capa agéntica a **0, 0, 0, 0**.
+
+### Regulación — la jerarquía de dureza, y es la INVERSA de la de los 18 pases anteriores
+
+**CHINA > EMEA > LATAM (Brasil) > NORTH AMERICA.** China obliga a **conservar informes de dosis y revisar
+retrospectivamente cada año**, con NRD **pediátricos por banda de edad** (WS/T 851—2025, en vigor julio
+2025); la UE obliga a establecer, revisar y usar NRD y a corregir sin demora cuando se superan de forma
+sistemática, pero **lo que publicó en 2026 es una Recomendación (Euratom 2026/403, 23-feb-2026) NO
+VINCULANTE Y SIN FECHA**; Brasil exige **considerar** NRD adulto y pediátrico (RDC 611/2022) con **los
+valores en documentos complementarios**; y **North America no tiene mandato federal**: estándar de
+**acreditador privado** (Joint Commission), **registro voluntario** (ACR DIR) y una ley estatal de
+**2012** (California). 📌 **`financial` c28 midió la misma inversión el mismo día en otra industria:
+«NA lidera en reglas técnicas» queda retirado como prior de la flota.**
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase
+
+Ver `intel/trends.md` (c28) para `G28-1` a `G28-9` completos. En resumen: **ningún texto normativo
+primario fue leído y la causa está PROBADA** — seis hosts de fuente primaria (`eur-lex.europa.eu`,
+`data.europa.eu`, `energy.ec.europa.eu`, `www.boe.es`, `j-rime.qst.go.jp`, `www.nhc.gov.cn`) fallan con
+**`ENOTFOUND` (DNS)**, con `github.com`/`pypi.org` como control positivo que sí sirve; **contra un bloqueo
+de DNS variar la ruta no puede funcionar, y probé cuatro rutas al mismo acto jurídico.** Además:
+**no desplegué nada** y la afirmación de que `dozimetrix` importa una base OpenREM **no está comprobada**
+aunque es la bisagra de `P97`; **Corea buscada y no encontrada**; **India, Australia, Taiwán, México,
+Colombia, Chile y Perú no consultados**; **África subsahariana no medida por sexto pase**; y el dato de
+**Oriente Medio es indirecto** (SFDA/FANR/GAHAR sólo porque un SDK de 0★ los nombra).
+
+### Posicionamiento Globant en este plano
+
+**Lo vendible hoy, sin reservas:** (a) **el informe anual de dosis como servicio recurrente** —y el pliego
+del NHS prueba que eso es lo que se compra, no un producto (`P98`); (b) **la auditoría pediátrica contra
+las tablas chinas**, que es la única obligación del plano que pide software por escrito (`P99`);
+(c) **la tabla de equivalencia NRD multi-región** (`P102`), que ningún fabricante puede ofrecer porque
+cada suite trae los umbrales de su mercado; y (d) **la migración copyleft→MIT** apoyada en la importación
+de OpenREM que declara `dozimetrix` (`P97`), **con la advertencia de que ese supuesto está sin ejecutar.**
+🟢 **Y el argumento de apertura que ningún competidor tiene: la objeción «OpenREM usa Highcharts y no es
+libre para uso comercial» —que siguen publicando su ficha de agregador y una página de NICE— está muerta
+desde el 2025-12-02 (`plotly==5.24.1`, verificado en el `requirements.txt`), mientras que el riesgo real,
+`django>=3.2.25,<4` con Django 3.2 EOL desde abril de 2024, no lo menciona nadie y es presupuestable.**

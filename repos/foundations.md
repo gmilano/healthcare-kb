@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -1815,3 +1815,90 @@ literalmente el caso (la frontera LGWAN de c26).
 - **No leí el IRF-PAI v4.4.** Localicé el PDF de CMS (`irf-pai-version-4-4-effective-10-01-2026.pdf`) y **no lo abrí**: la especificación de los ítems GG0130/GG0170 queda **declarada no leída**.
 - **No hay cliente mantenido de la ICD-API en Python ni TypeScript fuera de los dos MCP.** Los dos clientes independientes son PHP y están parados (2022, 2023).
 - **`ICHI`** —la Clasificación Internacional de Intervenciones Sanitarias, que es el vocabulario de la INTERVENCIÓN de este plano— **da 1 repo en el mundo y es un trabajo de clase GPL-3.0 sobre CIE** (`SEBK4C/ICD-DB-Vec-NLP-Student-Project`). **El verbo del plano no tiene substrato.**
+
+## Pase 2026-12-09 (c28) — el substrato de la DOSIS: el plano tiene un substrato de 4.454★ y una capa de aplicación de 0★, y la palabra «dose» en abierto significa RADIOTERAPIA
+
+**Lo que hay que entender antes de leer la tabla:** en este plano el substrato **no es escaso** — es el
+más fuerte de los 19 planos de esta KB después del de imagen. Lo que es cero es **la capa que lo usa
+para cumplir la obligación.** Licencias verificadas por bytes hoy (2026-12-09), con los dos digests
+nombrados: **`md5raw`** = `md5sum` de bytes crudos · **`sha256ns`** = `tr -d '[:space:]' | sha256sum | cut -c1-12`.
+
+### El substrato: 6 bases reales
+
+| Repo | Licencia verificada por bytes (2026-12-09) | ★ / forks | `pushed` | Por qué es base de ESTE plano |
+|---|---|---|---|---|
+| [pydicom/pydicom](https://github.com/pydicom/pydicom) | `LICENSE` **3.140 B** / 462 w / 59 l · texto propio tipo MIT · md5raw `62318a7278b7` · sha256ns `5d59ec7caadb` · badge **NOASSERTION** | **2.243★** / 576f | 2026-12-08 | **La base obligatoria: sin pydicom no se lee un RDSR en Python.** Es la dependencia declarada tanto de OpenREM (`pydicom==2.4.4`) como de `dozimetrix` y `rdsr_solution`. ⚠️ **Su badge es NOASSERTION por tener texto propio, no por riesgo** — cuarto caso del patrón en la flota. |
+| [dcm4che/dcm4che](https://github.com/dcm4che/dcm4che) | `LICENSE.txt` **25.755 B** / 3.673 w / 470 l · **Mozilla Public License** · md5raw `bfe1f75d6069` · sha256ns `6eb4c11bffcc` · badge **NOASSERTION** | **1.469★** / 719f | 2026-11-19 | La pila DICOM de Java, con las herramientas de red (`storescp`, `findscu`) que hacen falta para **recibir RDSR de la modalidad**. 719 forks = el substrato más reutilizado del plano. **MPL es copyleft DÉBIL de fichero: se puede enlazar desde código propietario, al contrario que GPL.** Dato de compuerta, no de descarte. |
+| [pymedphys/pymedphys](https://github.com/pymedphys/pymedphys) | `LICENSE` **11.357 B** / 1.581 w / 201 l · **Apache-2.0 canónico** · md5raw `86d3f3a95c32` · sha256ns `ddacef491153` | **374★** / 92f | 2026-12-07 | Librería de física médica en Python, **la única pieza Apache-2.0 con tracción del plano**. 🥇 **Y su fichero de licencia es el ANCLAJE que reconcilia las dos columnas de huella de la flota: ver `intel/trends.md` Trend 91.** |
+| [ImagingDataCommons/highdicom](https://github.com/ImagingDataCommons/highdicom) | `LICENSE` **1.067 B** / 167 w / **7 l** · MIT reflujado · md5raw `44c4baf3885f` · sha256ns `a80c61f89fa7` | **246★** / 68f | **2026-12-09** | Escritura de **objetos DICOM derivados y Structured Reports** de alto nivel sobre pydicom. **Es la pieza para EMITIR un SR, no sólo leerlo** — y eso es lo que pide una auditoría que tiene que devolver un informe. Pusheado **hoy**. ⚠️ **Y mide algo: MIT en 7 líneas frente a 21 del canónico, con 1.067 B frente a 1.070 B. El recuento de LÍNEAS es la estadística de longitud MENOS estable de las tres.** |
+| [hdclark/DICOMautomaton](https://github.com/hdclark/DICOMautomaton) | `LICENSE.txt` **35.147 B** / 5.644 w / 674 l · **GPL-3.0** · md5raw `d32239bcb673` · sha256ns `f88fd046907d` | **91★** / 26f | 2026-09-24 | Herramienta multipropósito de física médica. **Copyleft fuerte: sirve de referencia de cálculo, no de base de producto.** |
+| [medicalphysics/OpenXRayMC](https://github.com/medicalphysics/OpenXRayMC) | `COPYING.txt` **35.149 B** / 5.644 w / 674 l · **GPL-3.0** · md5raw `1ebbd3e34237` · sha256ns `db4017480bce` | **31★** / 5f | 2026-10-14 | **Monte Carlo de dosis para rayos X DIAGNÓSTICOS** — no radioterapia. Es el único cálculo de dosis del lado correcto del plano con tracción. GPL-3.0. |
+
+**Substrato: 4.454★ sumados. Capa de aplicación de dosis (tabla de `agents/top.md`): 0★ entre las cinco
+piezas adoptables.** ⇒ **El cuello de botella de este plano NO es la base. Es que nadie ha escrito encima.**
+
+### 🥇🥇 El incumbente del plano, y NO ESTÁ EN GITHUB
+
+**OpenREM** (`bitbucket.org/openrem/openrem`, `openrem.org`, `docs.openrem.org`) es el único sistema de
+monitorización de dosis open source en producción: importa **RDSR** (preferido) y cabeceras de imagen,
+cubre TC, radiografía planar, fluoroscopia y mamografía, hace filtrado, gráficas, **mapas de dosis en
+piel** y exportación a hoja de cálculo, y **por defecto no retiene datos identificativos del paciente.**
+Licencia **GPL-3.0-or-later con permiso adicional §7** (Royal Marsden NHS Foundation Trust; prohibido
+usar su nombre en anuncios públicos sin consentimiento escrito).
+
+🔴 **Y AQUÍ VA LA CORRECCIÓN DE DATO MÁS VENDIBLE DEL PASE (Trend 94), QUE SALIÓ DE LEER EL FICHERO DE
+DEPENDENCIAS EN VEZ DEL RESUMEN:** las fichas secundarias del producto (un agregador comercial y una
+página de **NICE de ~9 años**) siguen advirtiendo que OpenREM usa **Highcharts**, que **sólo es gratis en
+uso no comercial** — es decir, el único motivo por el que una consultora descartaría la única pieza
+madura del plano. **Bajé su `requirements.txt` y Highcharts NO ESTÁ:**
+
+```
+django>=3.2.25,<4      django-filter==22.1     django-solo==2.0.0
+django-crispy-forms==1.14.0                    django-js-reverse==0.9.1
+pydicom==2.4.4         plotly==5.24.1
+```
+
+**`plotly==5.24.1` (MIT), cero apariciones de `highcharts` en `requirements.txt` o `setup.py`, y
+`package.json` a 404.** El historial de versiones lo fecha: **«#477 Charts: replaced HighCharts with
+open source Plotly library», 1.0.0b3, 2025-12-02.** ⇒ **EL BLOQUEO COMERCIAL SE QUITÓ HACE UN AÑO Y LA
+WEB SIGUE DICIENDO QUE EXISTE.** Y `dozimetrix` resuelve lo mismo por otra vía: **ECharts (Apache-2.0).**
+
+⚠️ **PERO EL MISMO FICHERO TRAE UNA DEUDA REAL QUE NADIE ANUNCIA: `django>=3.2.25,<4`.** Django 3.2 está
+**fuera de soporte desde abril de 2024** y el pin **prohíbe** subir a 4.x. ⇒ **Quien despliegue OpenREM
+hoy hereda un framework web EOL, y ése —no la licencia— es el argumento técnico honesto para partir de
+`dozimetrix` o para presupuestar la migración.** 🟢 **Las dos cosas se midieron en el mismo fichero: la
+que mata la objeción y la que crea el trabajo.**
+
+### 🔴 La trampa de vocabulario de este plano: «dose» en abierto significa RADIOTERAPIA
+
+Censo `search/repositories`, hoy:
+
+| Token | Repos | Qué devuelve de verdad |
+|---|---|---|
+| `DICOM dose` | **84** | 🔴 **Radioterapia, no protección radiológica.** Top: `SlicerRt/SlicerRT` **159★ MIT**, `brianmanderson/Dicom_RT_and_Images_to_Mask` **110★ GPL-3.0**, `hdclark/DICOMautomaton` 91★. Son **RT-Dose, DVH y planificación**: otro significado de «dosis». |
+| `dicom structured report` | 43 | SR en general, mayoría no de dosis. |
+| `medical physics dose` | 17 | Mezcla RT/diagnóstico. |
+| `radiation dose monitoring` | **12** | **El token del plano. Techo 1★.** |
+| `dose structured report` | **8** | **El token MÁS PRECISO del plano: 6 de 8 son genuinos.** |
+| `radiation dose structured report` | 3 | Preciso y casi vacío. |
+| `skin dose map` | 3 | Función real de OpenREM; 3 repos en el mundo. |
+| `dosimetry DICOM` | 5 | — |
+| `RDSR DICOM` | 5 | — |
+| `patient dose registry` | 2 | — |
+| `radiation dose index` | 2 | — |
+| `CTDIvol` | **2** | **La magnitud física central del plano tiene DOS repos en el mundo.** |
+| `radiation protection software` | 1 | — |
+| `dose tracking radiology` | 1 | — |
+| `dose management DICOM` | **0** | **Cero exacto.** |
+| `diagnostic reference level` | **26** | 🔴 **DOMINADO POR HOMÓNIMOS DE OTRAS INDUSTRIAS:** diagnóstico automovilístico (`DTC-Lab`, `RAMT` de ECU), *deep reinforcement learning*, toolkits de WordPress, un benchmark coránico y un servicio de redacción de tesis. **Genuinos: 4 de 26.** |
+
+⇒ ***!!! **LA LEY DE VOCABULARIO SE ROMPE OTRA VEZ, Y AHORA POR UNA CAUSA NUEVA. `gaming` concluyó que los
+acrónimos son señuelos; `legal` lo contrario; `financial` que el acrónimo (`cbom`) era limpio y la frase
+de industria sucia. **Aquí el TÉRMINO DE ARTE COMPLETO Y CORRECTO —`diagnostic reference level`— es el
+MÁS SUCIO de los 17 tokens (4/26), y lo ensucia una industria AJENA (automoción) más un homónimo de IA.
+Y el token limpio no es ni acrónimo ni frase de industria: es el NOMBRE DEL FICHERO (`dose structured
+report`, 6/8).** ⇒ **La regla que sobrevive a cuatro industrias es sólo ésta: EL TOKEN QUE NOMBRA EL
+ARTEFACTO ES LIMPIO. Lo que nombra el CONCEPTO —aunque sea el término legal exacto— es ruido.*** !!!***
+📌 **Y hay un segundo filo, nuevo: el homónimo peligroso de este plano está DENTRO de la medicina.**
+«dose» = radioterapia tiene **159★/110★/91★**; «dose» = protección radiológica tiene **1★/1★/0★**.
+**Dos órdenes de magnitud entre dos significados de la misma palabra en la misma especialidad.**

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -1899,3 +1899,63 @@ primera normalización, que es evidencia más fuerte que llegar a ella tras tres
 
 **Recuento honesto del plano: 14 filas adoptables, 7 defectos individuales + 1 índice de 6 ⇒ de las ~27
 piezas localizadas, 14 son usables (52%).** Es el mejor reparto desde c25 y **sigue siendo la mitad.**
+
+## Pase 2026-12-09 (c28) — el plano de la DOSIS DE RADIACIÓN: la obligación más antigua de la sanidad (1996, vinculante en 27 países) y el techo de estrellas de todo el plano es **1★**
+
+**El plano:** monitorización de dosis al paciente en imagen médica — el **RDSR** (DICOM Radiation Dose
+Structured Report), los **niveles de referencia para diagnóstico (NRD/DRL)** y la auditoría de dosis.
+Es el plano con la obligación **más antigua** que esta KB ha medido (la Directiva Euratom de exposiciones
+médicas es de 1997, refundida en **2013/59/Euratom**, vinculante por transposición en 27 Estados) y, a la
+vez, **el de menor oferta abierta medida en 28 pases.**
+
+> ⚠️ **TODAS las licencias de esta tabla fueron verificadas HOY (2026-12-09) por bytes** sobre
+> `raw.githubusercontent.com/<slug>/HEAD/<fichero>`, con `%{http_code}` como guardia (lección del
+> **Trend 89** de c27: el cuerpo 404 de `raw` **no está vacío**) y **8 rutas probadas** antes de declarar
+> ausencia. Existencia por `git ls-remote ... HEAD` con **control negativo** (`openrem/openrem` y un slug
+> inventado: ambos a 0 refs, correctamente rechazados). **Los dos digests van NOMBRADOS en línea**, que es
+> la petición nº1 que `financial` c28 dejó a la flota:
+> **`md5raw` = `md5sum` de los bytes crudos** (receta de esta KB) · **`sha256ns` = `tr -d '[:space:]' | sha256sum | cut -c1-12`** (receta de la flota).
+
+### La capa agéntica del plano, medida: **CERO**
+
+| Consulta `search/repositories` | Repos en todo el mundo |
+|---|---|
+| `radiation dose agent LLM` | **0** |
+| `dose optimization AI radiology` | **0** |
+| `DRL agent radiology` | **0** |
+| `radiation protection LLM` | **0** |
+| `radiology MCP server` | 12 (ninguno de dosis) |
+
+⇒ **No hay capa agéntica de dosis en el mundo abierto.** Cuatro de cinco consultas dan **0 exacto**, y la
+única que devuelve algo es de radiología general. **Es el cero más limpio de esta KB: no hay que comparar
+calidad, no hay nada.**
+
+### Las 12 piezas reales del plano (y lo que cada una es)
+
+| Pieza | Licencia verificada por bytes (2026-12-09) | ★ / forks | `pushed` / `created` | Qué es, dicho con precisión |
+|---|---|---|---|---|
+| [cstroie/dozimetrix](https://github.com/cstroie/dozimetrix) | `LICENSE` **1.070 B** / 169 w / 21 l · **MIT canónico** · md5raw `42ef469e802b` · sha256ns `5cc8037accaa` | 0★ / 0f | 2026-12-08 / **2026-11-21** | 🥇 **LA MEJOR PIEZA PERMISIVA DEL PLANO Y TIENE 18 DÍAS DE VIDA.** CT, radiografía (DX/CR), fluoroscopia (RF/XA) y mamografía; estadística por protocolo/procedimiento/equipo **para sostener NRD**; alertas de dosis acumulada en fluoroscopia; ingesta por DICOM store, query/retrieve, **RDSR** y cabeceras. Python 3.12 + FastAPI + SQLAlchemy 2 + pydicom/pynetdicom, UI con **ECharts** (Apache-2.0). Se declara **«alternativa moderna a OpenREM» e importa una base OpenREM existente**. ⚠️ **SU PROPIO README DICE «early design phase»: NO es producción, y lo digo en vez de venderlo.** Trae `AI_DISCLOSURE.md` (escrito con asistencia de IA) y un «Not a medical device» explícito. |
+| [juhansa/rdsr_solution](https://github.com/juhansa/rdsr_solution) | **SIN FICHERO DE LICENCIA** (8 rutas probadas, HTTP 404 en todas) | 0★ / 0f | **2026-12-07 / 2026-12-07** | 🔴 **LA PIEZA MÁS EXACTAMENTE SOBRE EL PLANO SE CREÓ HACE DOS DÍAS Y NO TIENE CONCESIÓN.** Proyecto Python **en cinco capas** (`rdsr_domain` modelos tipados, `rdsr_parser` SR→dominio, `rdsr_pacs` query/retrieve, `rdsr_services` anonimización y lotes, `rdsr_storage` SQLite normalizado+staging). **Es la arquitectura que haría un ingeniero, no un físico** — y es exactamente el trozo que falta en el resto. **Sin derecho de redistribución: no adoptable.** |
+| [AKaturu/dicom-dose-audit](https://github.com/AKaturu/dicom-dose-audit) | `LICENSE` **1.070 B** / 169 w / 21 l · **MIT canónico** · md5raw `26c2bbbb880d` · sha256ns `6b195fb3f7ce` | 0★ / 0f | 2026-07-12 / 2026-06-27 | Auditoría de dosis de TC desde DICOM y **structured reports**, con **marcado de outliers** y comparación de tendencias entre protocolos y escáneres. **Es la función que la Joint Commission exige (identificar estudios fuera de rango) en MIT y en un repo de 0★.** |
+| [glhrmbg/DICOMDoseExtractor](https://github.com/glhrmbg/DICOMDoseExtractor) | `LICENSE` **1.080 B** / 170 w / 21 l · **MIT canónico** · md5raw `3b3ac68f3b92` · sha256ns `fa4cee8d56e3` | 0★ / 0f | 2025-07-31 / 2025-05-26 | 🇧🇷 Extracción de datos de dosis desde **DICOM SR** de TC y **mamografía**. Descripción en portugués. **Una de las DOS piezas MIT brasileñas del plano** (ver `intel/market.md`, LATAM). |
+| [gabrielamaroufrj/OpenZoe](https://github.com/gabrielamaroufrj/OpenZoe) | `LICENSE` **1.070 B** / 169 w / 21 l · **MIT canónico** · md5raw `382176cb448a` · sha256ns `e6ae5c9dd8d3` | 0★ / 0f | 2026-05-07 / 2026-02-11 | 🇧🇷 Aplicación de escritorio para **físicos médicos** y radiología, de monitorización de dosis. El `rfj` del nombre de usuario apunta a la **UFRJ**. **Segunda pieza MIT brasileña.** |
+| [nabihah-rahman/rdsr-project](https://github.com/nabihah-rahman/rdsr-project) | `LICENSE` **1.071 B** / 168 w / 21 l · **MIT canónico** · md5raw `cb7ebd492b42` · sha256ns `bb94c2925ece` | 0★ / 0f | 2025-04-28 / 2025-04-26 | Visualización, filtrado y graficado de **RDSR**. Es la capa de presentación del plano, en MIT. Parado 19 meses. |
+| [NBrain-Studio/nbrain-dicom-dose-sr-radiation-audit](https://github.com/NBrain-Studio/nbrain-dicom-dose-sr-radiation-audit) | `LICENSE` **746 B** / 115 w / 7 l · 🔴 **«MIT License» CON LA LIMITACIÓN DE RESPONSABILIDAD BORRADA** · md5raw `c4a07e316d2f` · sha256ns `ac9befd531e8` · badge **NOASSERTION** | 0★ / 0f | **2026-12-06 / 2026-12-06** | 🥇 **EL HALLAZGO DE LICENCIA DEL PASE (Trend 93) Y EL ÚNICO DATO DE ORIENTE MEDIO EN 6 PASES.** SDK de auditoría de dosis efectiva ICRP 103 (CTDIvol/DLP/ESAK) contra NRD de **SFDA (Arabia Saudí), FANR (EAU) y GAHAR (Egipto)**. Su cláusula de garantía **termina en «EXPRESS OR IMPLIED.»** y suprime entera la frase `IN NO EVENT SHALL THE AUTHORS... BE LIABLE`. **No es MIT: es más peligroso que MIT.** |
+| [alanphys/openrem](https://github.com/alanphys/openrem) | `LICENSE` **1.065 B** / 170 w / 22 l · **aviso propio GPL-3.0-or-later + permiso adicional §7** · md5raw `7859a42528f6` · sha256ns `2d5b9df9d761` · badge **NOASSERTION** | 0★ / 0f | 2026-07-30 / 2026-07-30 | Espejo en GitHub de **OpenREM**, el único producto en producción del plano. El fichero **no es el GPL**: son 1.065 B de aviso que cita «Copyright (C) 2012-2021 **The Royal Marsden NHS Foundation Trust**, Author: Ed McDonagh» y añade un **§7: prohibido usar el nombre del Royal Marsden en prensa o anuncio público sin consentimiento escrito.** Eso explica el NOASSERTION: el clasificador no sabe leer un aviso bespoke. |
+| [ckswilliams/modOpenREM](https://github.com/ckswilliams/modOpenREM) | badge **NOASSERTION** (fork; mismo aviso bespoke) | 1★ / 0f | 2019-11-29 / 2019-11-29 | «modified version of OpenREM». **Parado 7 años.** Es, con el anterior, toda la huella de OpenREM en GitHub. |
+| [giacbli/DcmStoreService](https://github.com/giacbli/DcmStoreService) | `LICENSE` **3.315 B** / 492 w / 70 l · MIT **+ avisos de terceros** · md5raw `577e18889a1e` · sha256ns `72148c1f3e5f` · badge **NOASSERTION** | 1★ / 0f | 2026-09-24 / 2023-12-22 | Servidor DICOM ligero para **recibir y almacenar imágenes y RDSR**. **Tercera confirmación en la flota del patrón «el que divulga pierde el badge»** (`financial` T206): 3.315 B porque declara sus terceros, y por eso NOASSERTION. |
+| [ashrafmotasim/CT-DRL-system](https://github.com/ashrafmotasim/CT-DRL-system) | **SIN FICHERO DE LICENCIA** (8 rutas) | 0★ / 0f | 2026-09-24 / 2026-09-09 | Evaluación automática de dosis de TC contra **NRD**, con análisis estadístico. Función correcta, sin concesión. |
+| [enpjp/DRL-Calculator](https://github.com/enpjp/DRL-Calculator) | **SIN FICHERO DE LICENCIA** (8 rutas) | 2★ / 1f | **2012-01-24** / 2012-01-20 | **El repo con más estrellas que nombra «Diagnostic Reference Levels» tiene 2★ y lleva 14 AÑOS parado.** Calculadora de NRD. Lo cito por lo que mide: el techo histórico del plano. |
+
+**Recuento honesto del plano: 12 piezas localizadas; 5 adoptables (MIT canónico verificado por bytes:
+`dozimetrix`, `dicom-dose-audit`, `DICOMDoseExtractor`, `OpenZoe`, `rdsr-project`), 3 sin concesión
+alguna, 1 con MIT mutilado, 2 con aviso bespoke de copyleft y 1 con MIT+terceros ⇒ 42% adoptable.**
+⚠️ **Y las cinco adoptables suman 0★ y 0 forks ENTRE TODAS.** Es el reparto más pobre en tracción de las
+28 pasadas: en c27 las 14 adoptables al menos llegaban a 2★.
+
+🔴 **EL DEFECTO DE INSTRUMENTO QUE ESTE PLANO LE ENCUENTRA A ESTA KB (Trend 92): el censo de GitHub ES
+ESTRUCTURALMENTE CIEGO AL ÚNICO PRODUCTO EN PRODUCCIÓN DEL PLANO.** `openrem/openrem` **no existe en
+GitHub** (0 refs, verificado con control negativo): la forja canónica de **OpenREM** es **Bitbucket**
+(`bitbucket.org/openrem/openrem`), y en GitHub sólo hay un espejo de 0★ y un fork parado de 2019. ⇒
+**Un censo «GitHub-only» sobre este plano concluye «no hay incumbente abierto», y es FALSO.** Antes de
+declarar un cero en cualquiera de las 12 KBs, **preguntad en qué forja vive ese sector.**

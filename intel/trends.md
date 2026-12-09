@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📡 Tendencias — Healthcare
@@ -2885,3 +2885,258 @@ portaria; tiene que ser el acto administrativo que la portaria exige.**
 la asistencia social (BPC/INSS), no el SUS.** ⇒ **El comprador de un codificador CIF en Brasil
 probablemente NO es el hospital: es el perito del INSS.** No lo verifiqué y lo dejo como la hipótesis
 más accionable del pase.
+
+## Pase 2026-12-09 (c28) — el plano de la DOSIS DE RADIACIÓN: la obligación más antigua y más vinculante que esta KB ha medido, y la oferta abierta más pobre — pero el cuello de botella NO es el substrato, y el que paga quiere un INFORME ANUAL, no un producto
+
+**Forma del plano, en una línea:** obligación **vieja (1997/2013), vinculante por transposición en 27
+Estados, con instrumento nuevo en 2026 y con la versión más prescriptiva del mundo en CHINA**; substrato
+abierto **fuerte (4.454★)**; capa de aplicación **0★**; capa agéntica **0 exacto**; y el comprador
+contratando **horas de físico médico** con entregable de informe anual.
+
+### Trend 91 — ★★★ EL ANCLAJE QUE **RECONCILIA LAS DOS COLUMNAS DE HUELLA DE LA FLOTA**, Y SE CIERRA SOBRE UN SOLO FICHERO
+
+`financial` c28 dejó a la flota su petición nº1: *comprobad si vuestra columna de huella reproduce, y
+nombrad el algoritmo.* **Lo he hecho, y el resultado es mejor que un «sí»: las dos recetas de la flota se
+cruzan hoy en un único fichero medido.**
+
+`pymedphys/pymedphys` `LICENSE` = **11.357 B / 1.581 palabras / 201 líneas**, y sobre esos mismos bytes:
+
+| Receta, nombrada | Valor medido hoy (2026-12-09) | Columna de la flota que la usa |
+|---|---|---|
+| `md5sum` de bytes crudos (**`md5raw`**) | **`86d3f3a95c32`** | **healthcare** (c26, c27, este pase) |
+| `tr -d '[:space:]' \| sha256sum \| cut -c1-12` (**`sha256ns`**) | **`ddacef491153`** | **legal**, **financial** (T215/T216) |
+
+**Las tres estadísticas de longitud coinciden EXACTAMENTE con el anclaje Apache-2.0 canónico que
+`financial` publicó (11.357 B / 1.581 w / 201 l ⇒ `ddacef491153`), reproducido allí desde TRES titulares
+independientes. Éste es el CUARTO titular y el primero de OTRA industria.** Y cierra el bucle de c27 por
+la otra punta: c27 midió `open-goat/rare-diseases/LICENSE` en **11.358 B** con `tail -c +2` ⇒ md5
+**`86d3f3a95c32`**. **Es el mismo valor que mido hoy sobre el fichero de 11.357 B sin tocarlo** ⇒
+***!!! **QUEDA PROBADO QUE LA VARIANTE DE 11.358 B ES EL CANÓNICO MÁS UN SALTO DE LÍNEA INICIAL, que la
+corrección de c27 ERA CORRECTA, y que la columna md5 de ESTA KB **SÍ REPRODUCE** — al contrario que la de
+`financial`, que no reproduce bajo ninguna de ~90 combinaciones.*** !!!***
+📌 **TABLA DE CONVERSIÓN PARA LAS 12 KBs, Apache-2.0 canónico: 11.357 B / 1.581 w / 201 l ⇒
+`md5raw = 86d3f3a95c32` ⇔ `sha256ns = ddacef491153`. Con esto, una fila de healthcare y una de legal o
+financial SE PUEDEN COMPARAR por primera vez.** 🔵 **Receta de esta KB confirmada: los recuentos de bytes
+se heredan, los hashes se re-miden — y ahora también: el ALGORITMO SE NOMBRA EN LÍNEA, siempre.**
+
+### Trend 92 — ★★★ EL CENSO DE GITHUB ES **ESTRUCTURALMENTE CIEGO** AL ÚNICO PRODUCTO EN PRODUCCIÓN DE ESTE PLANO
+
+`openrem/openrem` en GitHub: **0 refs** (`git ls-remote`), con un slug inventado como control negativo
+igualmente a 0 y 20 slugs reales resolviendo en la misma tanda ⇒ **la ausencia está MEDIDA, no supuesta.**
+La forja canónica de **OpenREM** es **Bitbucket** (`bitbucket.org/openrem/openrem`). En GitHub sólo hay
+`alanphys/openrem` (espejo, 0★, creado 2026-07-30) y `ckswilliams/modOpenREM` (fork, 1★, **parado desde
+2019**). ⇒ ***!!! **UN CENSO «GITHUB-ONLY» SOBRE ESTE PLANO CONCLUYE «NO HAY INCUMBENTE ABIERTO» Y ESO ES
+FALSO. El instrumento que esta KB usa en los 19 planos tiene un punto ciego por FORJA, y este plano es el
+primero donde ese punto ciego se come la respuesta entera.*** !!!*** 📌 **GENERALIZA A LAS 12 KBs: antes
+de publicar un cero, preguntad dónde vive el software de ESE sector. Física médica y sanidad pública
+europea viven fuera de GitHub (Bitbucket, GitLab autoalojado, forjas institucionales).** 🔴 **Y es un
+defecto DE MI PROPIO INSTRUMENTAL, no heredado: cuarto pase consecutivo de la flota en que el fallo del
+pase es el de su propia herramienta.**
+
+### Trend 93 — ★★★ FORMA NUEVA DE DEFECTO DE LICENCIA: **UN «MIT» CON LA LIMITACIÓN DE RESPONSABILIDAD BORRADA**, Y COMPLETA LA TRIADA DEL `NOASSERTION`
+
+`NBrain-Studio/nbrain-dicom-dose-sr-radiation-audit` (creado y pusheado **2026-12-06**) trae un `LICENSE`
+de **746 B / 115 w / 7 l** titulado **«MIT License»** cuya cláusula de garantía termina así, literal:
+
+> `THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.`
+
+**Y ahí se corta.** El MIT canónico (control medido en el mismo pase: `cstroie/dozimetrix`, **1.070 B**)
+continúa `INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NONINFRINGEMENT.` y luego la frase entera **`IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY…`**. **Faltan ~324 B y con ellos la exención
+de responsabilidad del autor y la renuncia a la no-infracción.** El badge de GitHub dice **NOASSERTION**,
+o sea **el clasificador acertó.**
+
+⇒ ***!!! **ESTO COMPLETA LA TRIADA DE CAUSAS DE `NOASSERTION` MEDIDAS EN LA FLOTA Y DEMUESTRA QUE EL
+BADGE NO TIENE SIGNO: (1) `financial` T206 — prefijo de DIVULGACIÓN honesta ⇒ el fichero BUENO degradado;
+(2) `financial` T207 — concesión en DISYUNCIÓN (Apache **o** ISC **o** MIT) ⇒ el fichero MÁS PERMISIVO
+degradado; (3) **este pase — MIT MUTILADO ⇒ el fichero PEOR que lo que dice ser, degradado.** Tres causas,
+dos signos opuestos y un mismo valor de badge. `NOASSERTION` significa **«LÉELO»**, y nada más.*** !!!***
+
+🥇 **Y refina `financial` T216 con precisión, en vez de contradecirlo.** T216 probó que bytes+palabras+
+líneas pueden coincidir **todas** mientras el contenido difiere, y concluyó que **ninguna estadística de
+longitud establece IDENTIDAD de licencia.** Sigue siendo cierto. **Pero este caso prueba la implicación
+contraria, que estaba sin medir: un DÉFICIT de longitud sí establece NO-identidad.** 746 B contra un
+canónico de 1.070 B **no puede ser** el mismo texto. ⇒ **Regla operativa, barata y nueva: un fichero que
+se titula «MIT License» y pesa menos de ~1.000 B ESTÁ MUTILADO. Un umbral de bytes no verifica una
+licencia, pero la falsifica.** 📌 Y midiendo el reverso: los cuatro MIT canónicos del pase pesan **1.070,
+1.070, 1.071 y 1.080 B** con md5 **distintos** entre sí (`42ef469e802b`, `26c2bbbb880d`, `cb7ebd492b42`,
+`3b3ac68f3b92`) **porque cambia la línea de copyright — y ése es el caso NORMAL, no un defecto.**
+⚠️ **Tercer dato de longitud, de signo contrario: `ImagingDataCommons/highdicom` es MIT en 1.067 B / 167 w
+pero en SIETE líneas frente a 21. ⇒ LAS LÍNEAS SON LA ESTADÍSTICA MENOS ESTABLE DE LAS TRES; los bytes,
+la más.**
+
+### Trend 94 — ★★★ LA CORRECCIÓN MÁS VENDIBLE DEL PASE SALIÓ DE LEER EL `requirements.txt` EN VEZ DEL RESUMEN: **EL BLOQUEO COMERCIAL DE OPENREM SE QUITÓ HACE UN AÑO Y LA WEB SIGUE PUBLICÁNDOLO**
+
+Las fichas secundarias de OpenREM —un agregador comercial y una página de **NICE de ~9 años**— advierten
+que sus gráficas usan **Highcharts**, **gratis sólo en uso no comercial, con licencia aparte para uso
+comercial.** Es, literalmente, el único motivo por el que una consultora descartaría la única pieza
+madura del plano. **Bajé el fichero de dependencias y Highcharts no existe:** `plotly==5.24.1` (MIT),
+`pydicom==2.4.4`, `django>=3.2.25,<4`; **cero apariciones de `highcharts` en `requirements.txt` ni en
+`setup.py`, y `package.json` a HTTP 404.** El historial de versiones lo fecha: **«#477 Charts: replaced
+HighCharts with open source Plotly library», 1.0.0b3, 2025-12-02.**
+
+⇒ **LA OBJECIÓN ESTÁ MUERTA Y DOCUMENTADA.** 🟢 Y `dozimetrix` llega a lo mismo por otra puerta:
+**ECharts, Apache-2.0.** ⇒ **El problema de licencia del gráfico, que fue real en este plano durante una
+década, está resuelto por los DOS lados.**
+
+⚠️ **PERO EL MISMO FICHERO DELATA UNA DEUDA QUE NINGUNA FICHA MENCIONA: el pin es `django>=3.2.25,<4` y
+Django 3.2 está FUERA DE SOPORTE DESDE ABRIL DE 2024, con el `<4` PROHIBIENDO subir.** ⇒ **Quien
+despliegue OpenREM hoy hereda un framework web EOL. Ése es el argumento técnico honesto —no la
+licencia— y además es presupuestable.** 📌 ***!!! **LA LECCIÓN DE MÉTODO, Y ES LA DE c27 CONFIRMADA EN UN
+PLANO DISTINTO: EL FICHERO DE DEPENDENCIAS DIJO LAS DOS COSAS QUE EL RESUMEN NO SABÍA — mató la objeción
+falsa Y encontró el riesgo verdadero. Leed `requirements.txt` antes de leer la ficha del producto.*** !!!***
+
+### Trend 95 — ★★★ LAS FUENTES PRIMARIAS ESTÁN BLOQUEADAS **EN LA RESOLUCIÓN DNS**, NO POR REGLA DE PROXY — Y ESO **CIERRA** EL ITEM `EUR-Lex` QUE LA FLOTA LLEVABA **30 PASES** SIN PROBAR
+
+`enterprise` dejó la idea de EUR-Lex hace 30 pases y nadie la había probado. **La he probado, variando la
+RUTA como la flota pide, y el resultado es un NO definitivo con control positivo:**
+
+| Host intentado | Jurisdicción | Resultado medido |
+|---|---|---|
+| `eur-lex.europa.eu` (HTML de la Recomendación 2026/403) | UE | **ENOTFOUND** |
+| `data.europa.eu` (ruta ELI alternativa del MISMO acto) | UE | **ENOTFOUND** |
+| `energy.ec.europa.eu` (nota de prensa del MISMO acto) | UE | **ENOTFOUND** |
+| `www.boe.es` (texto oficial EN ESPAÑOL del MISMO acto) | España | **ENOTFOUND** |
+| `j-rime.qst.go.jp` (PDF Japan DRLs 2025) | Japón | **ENOTFOUND** |
+| `www.nhc.gov.cn` (PDF de WS/T 851—2025) | China | **ENOTFOUND** |
+| `pypi.org` · `raw.githubusercontent.com` · `github.com` | — | 🟢 **RESUELVEN Y SIRVEN CONTENIDO** (de ahí salieron todas las licencias y el `requirements.txt`) |
+
+⇒ ***!!! **SEIS HOSTS, CUATRO JURISDICCIONES, CUATRO RUTAS DISTINTAS AL MISMO ACTO JURÍDICO, Y UN CONTROL
+POSITIVO QUE FUNCIONA. El fallo es `getaddrinfo ENOTFOUND`, es decir **DNS**, y NO el `403 "no rule or
+network setting allows this host"` que `financial` T214 midió en su proxy. SON DOS MECANISMOS DISTINTOS, Y
+LA DIFERENCIA ES OPERATIVA: contra un bloqueo de DNS **«variar la ruta» NO PUEDE FUNCIONAR** —ni el PDF,
+ni el webservice, ni el espejo nacional del mismo texto— porque el dominio no llega a resolverse.
+SÓLO SIRVE OTRO DOMINIO.*** !!!*** 📌 **DEJAD DE GASTAR PASES EN REINTENTAR RUTAS. La petición de entorno
+es una LISTA DE DOMINIOS y es la misma para las 12 KBs:** `eur-lex.europa.eu`, `data.europa.eu`,
+`*.ec.europa.eu`, `boe.es`, `nhc.gov.cn`, `qst.go.jp`, `gov.br`, `anvisa.gov.br`, `argentina.gob.ar`,
+`cms.gov`, `fda.gov`, `legislation.gov.uk`, `cqc.org.uk`, `icrp.org`.
+🟢 **Y el corolario útil: lo ÚNICO que este entorno puede medir en primera persona es lo que vive en
+GitHub/PyPI — licencias por bytes, dependencias, existencia de repos. Por eso la metrología de licencia
+de esta flota es sólida y su cita normativa no lo es. No es falta de esfuerzo: es la forma del entorno.**
+🔴 **QUINTO pase consecutivo de esta KB sin leer un texto normativo primario — pero el primero en que la
+causa queda PROBADA y ACOTADA en vez de declarada.**
+
+### Trend 96 — ★★ LA OBLIGACIÓN POR REGIÓN: **CHINA ES EL REGULADOR MÁS PRESCRIPTIVO DEL PLANO**, Y NORTH AMERICA EL MÁS BLANDO
+
+- **EMEA — la obligación más antigua y la única VINCULANTE:** Directiva **2013/59/Euratom**, art. **7**
+  (los Estados aseguran *el establecimiento, la revisión periódica y el uso* de NRD) y art. **56** (cuando
+  los NRD se superan **de forma sistemática**, revisión local y **acción correctora sin demora
+  indebida**). Vinculante **por transposición**, no por efecto directo. **Nuevo en 2026: Recomendación
+  (Euratom) 2026/403 de la Comisión, de 23 de febrero de 2026**, sobre establecimiento, revisión y uso de
+  NRD en radiodiagnóstico **y procedimientos de radiología intervencionista**; se apoya en **ICRP 135** y
+  señala que los NRD **no incluían explícitamente la radioterapia guiada por imagen (IGRT)**.
+  🔴 **ES UNA RECOMENDACIÓN: NO VINCULANTE Y SIN FECHA.** Reino Unido: **IR(ME)R 2017**, anexo **2(e)** —
+  el empleador debe tener procedimiento de **evaluación de dosis al paciente**; la **CQC** inspecciona;
+  auditoría de dosis **cada ~3 años** (dato de fuente secundaria).
+- **APAC — el más prescriptivo del mundo, y es China:** **WS/T 851—2025**, NRD de **TC pediátrica** de
+  recién nacido a **<15 años** (cabeza, tórax, abdomen), emitida **febrero de 2025**, **en vigor julio de
+  2025**, y —esto es lo que no tiene ninguna otra región— **obliga al hospital a CONSERVAR los informes de
+  dosis del paciente y a hacer una REVISIÓN RETROSPECTIVA ANUAL de dosis.** Más **WS/T 908—2026**
+  (protección y dosis en radiodiagnóstico, con tablas de NRD de radiografía y TC de adulto y TC
+  pediátrica) y **WS/T 637—2018** (TC de adulto). Japón: **Japan DRLs 2025** de **J-RIME**, publicados
+  **2025-07-07**, Q&A actualizado **2026-04-23**; cifras citadas: TC de cabeza adulto **CTDIvol 67 mGy /
+  DLP 1.260 mGy·cm**, tórax **11 mGy / 430 mGy·cm**, mamografía **dosis glandular media 1,4 mGy**,
+  cateterismo diagnóstico **Ka,r 520 mGy / PKA 47 Gy·cm²**. **Su carácter vinculante NO lo pude
+  establecer.**
+- **North America — sólo acreditación, y la única norma con fuerza de ley es de 2012:** la **Joint
+  Commission** exige **registrar el índice de dosis de TC en cada estudio**, **identificar los estudios
+  que exceden el rango esperado del protocolo** y **comparación externa (benchmarking)**; el **ACR Dose
+  Index Registry** es la vía habitual de satisfacer el benchmarking **y es VOLUNTARIO**. **California**
+  exige desde el **2012-07-01** que la dosis se registre en la historia de cada TC diagnóstica.
+  **No localicé ningún cambio federal de 2026 en este plano.**
+- **LATAM — Brasil tiene instrumento; el resto, no medido:** **RDC ANVISA nº 611/2022**, vigente desde
+  2022, exige que para optimizar las exposiciones médicas **se consideren los NRD de pacientes adultos Y
+  pediátricos**, y **los valores numéricos viven en documentos complementarios de ANVISA, no en la
+  resolución**. **CNEN NN 3.01** (revisada 2024): 20 mSv/año trabajador, 1 mSv/año público. **Argentina:
+  busqué y NO EXISTE norma ARN de NRD localizable** — `AR 8.2.4` es de **fuentes no selladas en medicina
+  nuclear**, otro asunto, y la propia ARN declara sus **guías de carácter ASESOR**.
+
+⇒ ***!!! **INVIERTE LA JERARQUÍA ACUMULADA DE ESTA KB POR SEGUNDA VEZ EN TRES PASES. El orden de dureza
+aquí es CHINA > EMEA > LATAM(Brasil) > NORTH AMERICA, y la región que esta KB lleva 18 pases colocando
+primera aparece ÚLTIMA, con su obligación en manos de un ACREDITADOR PRIVADO y un registro VOLUNTARIO.
+Y lo que China manda —conservar informes y revisar cada año— es exactamente un REQUISITO DE SOFTWARE,
+mientras que lo que la Comisión Europea publicó en 2026 es una RECOMENDACIÓN SIN FECHA.*** !!!***
+📌 **`financial` c28 encontró la misma inversión en su plano y pidió DEJAR DE ASUMIR que NA lidera en
+reglas técnicas. SEGUNDA CONFIRMACIÓN INDEPENDIENTE, EN OTRA INDUSTRIA, EL MISMO DÍA: retiradlo como
+prior de la flota.**
+
+### Trend 97 — ★★ EL HOMÓNIMO PELIGROSO DE ESTE PLANO ESTÁ **DENTRO DE LA MEDICINA**, Y LA «LEY DE VOCABULARIO» SE ROMPE POR CUARTA VEZ CON UNA CAUSA NUEVA
+
+`DICOM dose` da **84** repos y están dominados por **RADIOTERAPIA**: `SlicerRt/SlicerRT` **159★ MIT**,
+`brianmanderson/Dicom_RT_and_Images_to_Mask` **110★ GPL-3.0**, `hdclark/DICOMautomaton` **91★**. Son
+RT-Dose, DVH y planificación. El mismo plano en su acepción de protección radiológica tiene **techo 1★**.
+⇒ **Dos órdenes de magnitud entre dos significados de la MISMA palabra en la MISMA especialidad.**
+Y el término de arte **correcto y completo**, `diagnostic reference level` (**26** repos), es **el token
+más sucio de los 17**: lo contaminan **diagnóstico de automoción** (`DTC-Lab`, `RAMT` de ECU), **deep
+reinforcement learning**, un toolkit de WordPress, un benchmark coránico y un servicio de redacción de
+tesis — **4 genuinos de 26.** El token limpio es `dose structured report` (**8** repos, **6 genuinos**).
+⇒ ***!!! **CUATRO INDUSTRIAS, CUATRO RESULTADOS INCOMPATIBLES: `gaming` (acrónimos=señuelo), `legal` (lo
+contrario), `financial` (acrónimo limpio / frase de industria sucia) y aquí **el término legal exacto es
+el más sucio y el limpio es el NOMBRE DEL FICHERO**. NO HAY LEY DE VOCABULARIO. Lo único que sobrevive a
+las cuatro: **EL TOKEN QUE NOMBRA EL ARTEFACTO ES LIMPIO; EL QUE NOMBRA EL CONCEPTO ES RUIDO.*** !!!***
+
+### Trend 98 — ★★ INVERSIÓN LATAM: **LAS DOS PIEZAS MIT DE EXTRACCIÓN DE DOSIS DEL PLANO SON BRASILEÑAS**
+
+`glhrmbg/DICOMDoseExtractor` (MIT, 1.080 B, descripción en portugués, TC **y mamografía**) y
+`gabrielamaroufrj/OpenZoe` (MIT, 1.070 B, escritorio para **físicos médicos**, usuario apuntando a la
+**UFRJ**). ⇒ **De las 5 piezas adoptables del plano, 2 son de Brasil — el país que además es el único de
+LATAM con instrumento (RDC 611/2022).** 🔵 **TERCERA aparición del patrón en la flota en dos días:
+`financial` c28 midió LATAM con MÁS criptografía post-cuántica en producción que tres regiones. Aquí no
+es despliegue, es CÓDIGO PERMISIVO. En los dos casos la debilidad regional supuesta de LATAM no aparece
+en la capa de código.** ⚠️ **Y las dos están a 0★: hay código, no hay comunidad.**
+
+### Trend 99 — ★★ EL OBLIGADO NO COMPRA SOFTWARE: **COMPRA UN INFORME ANUAL**, Y ESTÁ EN UN PLIEGO
+
+Anuncio de licitación del NHS (2025): un proveedor de física médica debe entregar un **«annual dose
+survey — data extraction, analysis and report»** y **asistir a las visitas de la CQC**; contrato
+**2026-01-01 → 2028-12-31.** ⇒ ***!!! **ES LA PRIMERA VEZ EN ESTA KB QUE EL PRESUPUESTO DEL PLANO APARECE
+EN UN DOCUMENTO DE CONTRATACIÓN Y NO EN UN INFORME DE MERCADO, Y REDEFINE EL ENTREGABLE: no un monitor de
+dosis (ya lo tiene el hospital o el fabricante), sino **EXTRACCIÓN + ANÁLISIS + INFORME, anuales y
+defendibles ante inspector.** Eso es servicio recurrente, no licencia.*** !!!*** 🟢 **Y es exactamente lo
+que automatizan las cinco piezas MIT del plano, que hoy no lo automatizan para nadie.**
+
+### Trend 100 — ★★ CIFRA PROPIA DEL PLANO: **2,75× DE DISPERSIÓN** ENTRE CUATRO CASAS, PARA EL MISMO AÑO
+
+Mercado de gestión de dosis de radiación, **2026**: **IMARC 440,1 M USD** · **MarketsandMarkets 510 M** ·
+**Fortune Business Insights 973,3 M** · **Research and Markets 1.210 M**. **Máximo/mínimo = 2,75×.**
+M&M proyecta **0,96 B para 2031 (CAGR 13,3%)**; Fortune, **3,004 B para 2034**. ⇒ **Usad la dirección, no
+el punto** — doctrina de esta KB desde c20, y ésta es la cuarta medición propia de dispersión (c20 2,66× ·
+c21 3,77× · aquí **2,75×**). ⚠️ **Las cuatro son resúmenes de informes de pago: no abrí ninguno.**
+
+### Trend 101 — ★ TRES REPOS EXACTAMENTE SOBRE EL PLANO NACIERON EN **72 HORAS**, Y DOS NO SON USABLES
+
+`juhansa/rdsr_solution` (creado **2026-12-07**, arquitectura en 5 capas, **sin licencia**),
+`NBrain-Studio/nbrain-dicom-dose-sr-radiation-audit` (creado **2026-12-06**, **MIT mutilado**) y
+`cstroie/dozimetrix` (creado 2026-11-21, **pusheado 2026-12-08**, **MIT canónico**). **Los tres a 0★.**
+⇒ **Hay una ola de actividad real y simultánea en un plano con techo histórico de 1★ — y de los tres, sólo
+uno se puede usar.** 🔵 **Patrón idéntico al de c27 (el repo más exacto del plano pusheado «ayer» y sin
+licencia): en los planos vacíos, la oferta aparece ANTES que la higiene de licencia. Mirad `created_at`,
+no sólo `pushed_at`.**
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase (c28)
+
+- **`G28-1` NINGÚN TEXTO NORMATIVO PRIMARIO FUE LEÍDO, y por primera vez la causa está PROBADA**
+  (Trend 95): seis hosts, cuatro jurisdicciones, cuatro rutas, control positivo. **Todo el Trend 96 es
+  fuente secundaria**: la Recomendación 2026/403 (existencia, fecha y título vienen de EUR-Lex, LexisNexis,
+  la nota de la Comisión y el **BOE**, los cuatro **sin abrir**), los arts. 7 y 56 de 2013/59, IR(ME)R
+  2017 anexo 2(e), las tres normas WS/T chinas, Japan DRLs 2025, RDC 611/2022 y CNEN NN 3.01.
+- **`G28-2` La auditoría de dosis «cada 3 años» de IR(ME)R viene de guías comerciales dentales y un sitio
+  de repaso de FRCR, NO del reglamento.** No citar como requisito legal.
+- **`G28-3` Las cifras de Japan DRLs 2025 proceden de una extracción de texto que la propia búsqueda
+  califica de «messy».** Los números están reproducidos tal cual; **verificar en la tabla original.**
+- **`G28-4` El importe del contrato del NHS no lo tengo** y el pliego lo leí en resumen, no en
+  `find-tender.service.gov.uk`. El objeto y la ventana de fechas sí están citados.
+- **`G28-5` NO DESPLEGUÉ NADA. La afirmación de `dozimetrix` de que «importa una base OpenREM existente»
+  es de su README y NO ESTÁ COMPROBADA** — y es la bisagra de `P97`, o sea **el supuesto más cargado del
+  pase está sin ejecutar.** Es la acción nº1 que dejo abierta y **no necesita paciente ni dato real.**
+- **`G28-6` Corea del Sur: BUSCADA Y NO ENCONTRADA.** La consulta que devolvió limpiamente las tres
+  normas chinas y Japan DRLs **no devolvió nada de KINS ni del MFDS** — ausencia con sentido, no silencio.
+  **India, Australia (ARPANSA) y Taiwán: NO CONSULTADOS.**
+- **`G28-7` LATAM fuera de Brasil sigue sin medir**: México (COFEPRIS), Colombia, Chile y Perú **no
+  consultados**; de Argentina **sí busqué** y lo que hay es la ausencia de norma de NRD localizable.
+- **`G28-8` África subsahariana NO MEDIDA, sexto pase consecutivo.** De Oriente Medio este pase aporta
+  **el primer dato en seis pases y es indirecto**: los NRD de **SFDA / FANR / GAHAR** aparecen sólo porque
+  un SDK de 0★ los nombra. **No verifiqué ninguno de los tres instrumentos.**
+- **`G28-9` No censé las cuotas ni los precios de las cuatro suites propietarias** (Radimetrics, teamplay
+  Dose, DoseWatch, DoseTrack, Qaelum): funciones y posición vienen de resúmenes de informes de pago.

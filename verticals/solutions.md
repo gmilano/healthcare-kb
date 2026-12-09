@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -1036,3 +1036,47 @@ equivocar, y por eso `P93` especifica la prueba de aceptación antes que el prod
 - **No descargué el paquete DHIS2 de la OMS**, así que **su licencia, su formato y su importabilidad quedan DECLARADOS NO VERIFICADOS.** Toda la fila nº1 descansa en fuente secundaria (toolkit + caso de Uganda).
 - **No encontré ni un solo módulo de rehabilitación de un EMR open source.** No es que no lo liste: **lo busqué (`openmrs rehabilitation`, `openemr therapy`, `rehabilitation EHR module`) y las tres consultas dan CERO.**
 - **No hay oligopolio medido aquí**, al contrario que en el final de la vida (c22, donde el nivel de entrada lo ocupaban cuatro propietarios). **No censé el mercado propietario de rehabilitación (WebPT, Raintree, Net Health): sólo vi la huella de `api-evangelist/webpt`, que es un perfil de API de terceros, sin licencia.** ⇒ **Hueco declarado: no sé contra quién se compite en el nivel de entrada de North America.**
+
+## Pase 2026-12-09 (c28) — la vertical de la DOSIS: hay UN producto open source en producción, y la obligación se está comprando como SERVICIO, no como software
+
+**Modelo de esta vertical:** no se construye el monitor de dosis de cero. El plano tiene **un** sistema
+abierto desplegado en hospitales reales y **cuatro** suites propietarias de fabricante. Lo que no tiene
+nadie —ni abierto ni cerrado— es la capa que convierte el dato de dosis en **el informe que el inspector
+pide**. Licencias verificadas por bytes (2026-12-09); digests nombrados en línea
+(**`md5raw`** = `md5sum` crudo · **`sha256ns`** = `tr -d '[:space:]' | sha256sum | cut -c1-12`).
+
+| Plataforma | Licencia / modelo | Estado real | Qué permite poner encima |
+|---|---|---|---|
+| **OpenREM** — `bitbucket.org/openrem/openrem` · espejo [alanphys/openrem](https://github.com/alanphys/openrem) | **GPL-3.0-or-later + permiso adicional §7** (Royal Marsden NHS FT; prohibido usar su nombre en anuncio público sin consentimiento escrito). Verificado por bytes: `LICENSE` **1.065 B** / 170 w / 22 l · md5raw `7859a42528f6` · sha256ns `2d5b9df9d761` | **EN PRODUCCIÓN.** Importa RDSR y cabeceras; TC, radiografía planar, fluoroscopia y mamografía; filtros, gráficas, **mapas de dosis en piel**, exportación a hoja de cálculo; **por defecto no retiene nombre ni fecha de nacimiento.** ⚠️ **Pin `django>=3.2.25,<4`: Django 3.2 está EOL desde abril de 2024** (medido en su `requirements.txt`). 🟢 **Y Highcharts YA NO está: `plotly==5.24.1` desde 1.0.0b3 (2025-12-02) ⇒ la objeción de licencia comercial que repiten sus fichas secundarias es FALSA HOY.** | La base evidente. **Copyleft fuerte ⇒ lo que se le cuelgue por GPL se contagia; la vía limpia es un SERVICIO SEPARADO que consuma su base de datos o su exportación, no un fork.** |
+| [cstroie/dozimetrix](https://github.com/cstroie/dozimetrix) | **MIT canónico** verificado por bytes: `LICENSE` **1.070 B** / 169 w / 21 l · md5raw `42ef469e802b` · sha256ns `5cc8037accaa` | ⚠️ **«Early design phase» por declaración de su propio README. NO es producción.** Creado 2026-11-21, pusheado 2026-12-08. Python 3.12/FastAPI/SQLAlchemy 2, pydicom+pynetdicom, MariaDB o SQLite, UI con **ECharts (Apache-2.0)**. **Importa una base OpenREM existente.** | 🥇 **La única ruta PERMISIVA de la vertical, y su función «importa OpenREM» es la bisagra: permite migrar de copyleft a MIT sin perder el histórico de dosis.** Riesgo honesto: es un proyecto de un autor, 0★, en diseño. |
+| [giacbli/DcmStoreService](https://github.com/giacbli/DcmStoreService) | MIT **+ avisos de terceros**, `LICENSE` **3.315 B** / 492 w / 70 l · md5raw `577e18889a1e` · sha256ns `72148c1f3e5f` · badge NOASSERTION | Mantenido (2026-09-24), 1★. Servidor DICOM ligero para **recibir y almacenar imágenes y RDSR**. | La **puerta de entrada** cuando no se quiere tocar el PACS: la modalidad envía el RDSR aquí y el pipeline lo lee de disco. |
+| **Bayer Radimetrics** · **Siemens teamplay Dose** · **GE DoseWatch** · **Sectra DoseTrack** · **Qaelum DOSE** | Propietario | El nivel de entrada real. Las fichas de mercado describen a Radimetrics como monitorización, analítica, **benchmarking** y gestión de protocolos multi-modalidad, y teamplay Dose como gestión de dosis **en nube** de ámbito empresarial. Qaelum y Volpara aparecen catalogadas como proveedores de nicho frente a GE y Siemens como mayores. | **Contra esto se compite.** ⚠️ **No medí precios ni cuota: las cuatro suites vienen de informes de pago resumidos, y lo digo en vez de inventar un ranking.** |
+
+### 🥇🥇 El dato de compra del pase, y es un hecho de licitación, no una opinión
+
+En Reino Unido la obligación de **IR(ME)R 2017** (el empleador debe tener un procedimiento de evaluación
+de dosis al paciente, Anexo 2(e); la CQC inspecciona) **no se está satisfaciendo comprando software: se
+está comprando como servicio de física médica.** Un anuncio de licitación del NHS de 2025 pide a un
+proveedor de física médica entregar un **«annual dose survey — data extraction, analysis and report»** y
+**asistir a las visitas de la CQC**, con contrato del **2026-01-01 al 2028-12-31.**
+
+⇒ ***!!! **ESTA ES LA FORMA COMERCIAL DEL PLANO Y CONTRADICE LA TESIS DE COMPRA DE 18 PASES DE ESTA KB:
+el obligado NO está buscando un producto, está comprando HORAS DE EXPERTO que terminan en un INFORME
+ANUAL. El entregable vendible no es un monitor de dosis —ya lo tiene, o lo tiene el fabricante— es la
+EXTRACCIÓN, el ANÁLISIS y el INFORME, repetidos cada año y defendibles ante el inspector.*** !!!***
+🟢 **Y eso es exactamente lo que automatizan las cinco piezas MIT de `agents/top.md`: un servicio
+recurrente con margen, no una licencia.** 📌 **Es además la primera vez en esta KB que localizo el
+PRESUPUESTO del plano en un documento de contratación en vez de en un informe de mercado.**
+
+### ⚠️ Lo que NO pude verificar de esta vertical, dicho en vez de rellenado
+
+- **NO desplegué OpenREM ni `dozimetrix`.** Todo lo funcional viene de su documentación, su README y sus
+  **ficheros de dependencias** (eso sí lo bajé y lo leí). **No corrí una importación de RDSR de prueba, y
+  por tanto no he comprobado que `dozimetrix` importe de verdad una base OpenREM:** es una afirmación de
+  su README y la marco como tal. **Es la acción nº1 que dejo abierta y es ejecutable sin paciente.**
+- **El pliego del NHS lo leí en resumen de buscador, no en `find-tender.service.gov.uk`.** El importe del
+  contrato **no lo tengo**. La ventana de fechas y el objeto sí aparecen citados.
+- **No censé el mercado propietario con cifras propias**: las cuatro suites y sus funciones vienen de
+  resúmenes de informes de pago. **No sé la cuota de ninguna.**
+- **No hay módulo de dosis en ningún EMR abierto**, y no es que no lo liste: busqué el sustrato de
+  aplicación con 17 tokens (ver `repos/foundations.md`) y la capa no existe.

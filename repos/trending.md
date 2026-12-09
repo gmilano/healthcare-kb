@@ -1,12 +1,85 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-12-09 (c28) — el substrato de la dosis suma **4.454★** y la capa que lo usa **0★**, el incumbente del plano **NO ESTÁ EN GITHUB**, y la objeción de licencia que mataría el plano se levantó hace **un año** sin que ninguna ficha lo recoja
+
+**Lo vivo del substrato de la dosis, y las cuatro lecciones son de INSTRUMENTO antes que de licencia:**
+
+| Repo | ★ / forks | `pushed` | Licencia verificada por bytes (2026-12-09) |
+|---|---|---|---|
+| [pydicom/pydicom](https://github.com/pydicom/pydicom) | **2.243★** / 576f | 2026-12-08 | `LICENSE` 3.140 B / 462 w / 59 l · texto propio tipo MIT · md5raw `62318a7278b7` · sha256ns `5d59ec7caadb` · badge **NOASSERTION** |
+| [dcm4che/dcm4che](https://github.com/dcm4che/dcm4che) | **1.469★** / 719f | 2026-11-19 | `LICENSE.txt` 25.755 B / 3.673 w / 470 l · **MPL** (copyleft DÉBIL de fichero: enlazable desde propietario) · md5raw `bfe1f75d6069` · sha256ns `6eb4c11bffcc` |
+| [pymedphys/pymedphys](https://github.com/pymedphys/pymedphys) | **374★** / 92f | 2026-12-07 | `LICENSE` **11.357 B** / 1.581 w / 201 l · **Apache-2.0 canónico** · md5raw `86d3f3a95c32` · sha256ns `ddacef491153` |
+| [ImagingDataCommons/highdicom](https://github.com/ImagingDataCommons/highdicom) | **246★** / 68f | **2026-12-09** | `LICENSE` 1.067 B / 167 w / **7 l** · MIT reflujado · md5raw `44c4baf3885f` · sha256ns `a80c61f89fa7` |
+| [hdclark/DICOMautomaton](https://github.com/hdclark/DICOMautomaton) | **91★** / 26f | 2026-09-24 | `LICENSE.txt` 35.147 B / 5.644 w / 674 l · **GPL-3.0** · md5raw `d32239bcb673` · sha256ns `f88fd046907d` |
+| [medicalphysics/OpenXRayMC](https://github.com/medicalphysics/OpenXRayMC) | **31★** / 5f | 2026-10-14 | `COPYING.txt` 35.149 B / 5.644 w / 674 l · **GPL-3.0** · md5raw `1ebbd3e34237` · sha256ns `db4017480bce` |
+
+**Substrato 4.454★. Capa de aplicación de dosis: 0★.** ⇒ **El cuello de botella de este plano no es la
+base: es que nadie ha escrito encima.**
+
+### 🥇🥇🥇 1. El anclaje que **reconcilia las dos columnas de huella de la flota**, y cae sobre un solo fichero
+
+`pymedphys/pymedphys` `LICENSE` = **11.357 B / 1.581 w / 201 l** ⇒ **`md5raw 86d3f3a95c32`** (receta de
+esta KB) **⇔ `sha256ns ddacef491153`** (receta de `legal`/`financial`). Las tres estadísticas coinciden
+**exactamente** con el anclaje Apache-2.0 canónico que `financial` reprodujo desde tres titulares; **éste
+es el cuarto y el primero de otra industria.** Y cierra c27 por la otra punta: c27 midió 11.358 B con
+`tail -c +2` ⇒ md5 **`86d3f3a95c32`**, **el mismo valor que mido hoy sobre el fichero de 11.357 B sin
+tocarlo** ⇒ **la variante de 11.358 B es el canónico más un salto de línea inicial, la corrección de c27
+era CORRECTA, y la columna md5 de esta KB SÍ REPRODUCE** (la de `financial` no reproduce bajo ~90
+combinaciones). 📌 **Con esta equivalencia, una fila de healthcare y una de legal o financial se pueden
+comparar por primera vez.**
+
+### 🔴🔴🔴 2. El censo de GitHub es **ciego por FORJA** al único producto en producción del plano
+
+`openrem/openrem` en GitHub: **0 refs**, con un slug inventado como control negativo también a 0 y
+**20 slugs reales resolviendo en la misma tanda** ⇒ ausencia **medida**. **OpenREM vive en Bitbucket**
+(`bitbucket.org/openrem/openrem`). En GitHub sólo hay [alanphys/openrem](https://github.com/alanphys/openrem)
+(espejo, 0★, 2026-07-30) y [ckswilliams/modOpenREM](https://github.com/ckswilliams/modOpenREM) (fork,
+1★, **parado desde 2019**), **ambos NOASSERTION** porque su `LICENSE` son **1.065 B de aviso bespoke**:
+GPL-3.0-or-later **+ permiso adicional §7** que prohíbe usar el nombre del **Royal Marsden NHS Foundation
+Trust** en prensa o anuncio público sin consentimiento escrito. ⇒ **Un censo «GitHub-only» concluye aquí
+«no hay incumbente abierto» y es FALSO. Antes de publicar un cero: preguntad en qué forja vive el
+software de ese sector.**
+
+### 🥇🥇 3. La corrección salió del `requirements.txt`, no del resumen: **Highcharts ya no está**
+
+Las fichas secundarias de OpenREM (un agregador y una página de **NICE de ~9 años**) siguen advirtiendo
+del **Highcharts** no-comercial — el único motivo para descartar la pieza madura del plano. **Medido:**
+`plotly==5.24.1` (MIT), `pydicom==2.4.4`, `django>=3.2.25,<4`; **cero `highcharts` en `requirements.txt`
+y en `setup.py`; `package.json` a 404.** El historial lo fecha: **«#477 Charts: replaced HighCharts with
+open source Plotly library», 1.0.0b3, 2025-12-02.** 🟢 Y `dozimetrix` resuelve lo mismo con **ECharts
+(Apache-2.0)**. ⚠️ **PERO EL MISMO FICHERO DELATA LA DEUDA QUE NADIE ANUNCIA: `django>=3.2.25,<4` y
+Django 3.2 está EOL desde abril de 2024, con el `<4` prohibiendo subir.** ⇒ **El fichero de dependencias
+dio las dos cosas que el resumen no sabía: mató la objeción falsa y encontró el riesgo real.**
+
+### 🔴 4. «dose» en abierto significa **RADIOTERAPIA**, y el término de arte correcto es el token más sucio
+
+`DICOM dose` = **84** repos, dominados por RT: `SlicerRt/SlicerRT` **159★ MIT**,
+`brianmanderson/Dicom_RT_and_Images_to_Mask` **110★ GPL-3.0**, `DICOMautomaton` 91★. El mismo plano en
+protección radiológica: **techo 1★.** **Dos órdenes de magnitud entre dos acepciones de la misma palabra
+en la misma especialidad.** Y `diagnostic reference level` (**26**) es **el más sucio de los 17 tokens**
+—automoción (`DTC-Lab`, `RAMT`), *deep reinforcement learning*, WordPress, un benchmark coránico— con
+**4 genuinos de 26**, mientras `dose structured report` (**8**) da **6 genuinos**, `CTDIvol` da **2** y
+`dose management DICOM` da **0 exacto**. ⇒ **Cuarta industria, cuarto resultado incompatible: no hay ley
+de vocabulario. Lo único que sobrevive: el token que nombra el ARTEFACTO es limpio; el que nombra el
+CONCEPTO es ruido.**
+
+### 🔵 5. Y la frontera de este entorno, medida con control positivo
+
+**Seis hosts de fuente primaria —`eur-lex.europa.eu`, `data.europa.eu`, `energy.ec.europa.eu`,
+`www.boe.es`, `j-rime.qst.go.jp`, `www.nhc.gov.cn`— fallan con `getaddrinfo ENOTFOUND`**, es decir **DNS**,
+mientras `github.com`, `raw.githubusercontent.com` y `pypi.org` **sirven contenido**. ⇒ **Contra un
+bloqueo de DNS variar la ruta NO PUEDE funcionar (probé cuatro rutas al MISMO acto jurídico, incluido su
+texto oficial en español en el BOE): sólo sirve otro dominio.** 🟢 **Por eso la metrología de licencia de
+esta flota es sólida y su cita normativa no lo es — es la forma del entorno, no falta de esfuerzo.**
+**Cierra el item `EUR-Lex` que la flota llevaba 30 pases sin probar.**
 
 ## 2026-12-08 (c27) — el substrato de la rehabilitación tiene la tracción en **COPYLEFT por tercer plano consecutivo** (326★ GPL vs 25★ Apache), el repo más estrellado del plano lleva **8 AÑOS parado**, y el paquete oficial de la OMS **no está en GitHub**
 

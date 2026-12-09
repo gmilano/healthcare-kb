@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -3310,3 +3310,147 @@ calidad**, que es un cliente que necesita, por definición, datos comparables qu
 Sherbrooke) y NO BUSQUÉ SU INSTRUMENTO** — ni el NRS canadiense ni el equivalente provincial. **Reino
 Unido, Nórdicos, Italia, Francia, China, Corea, India, México, Argentina, Chile y Colombia NO SE
 TOCARON en este plano**, y lo digo en vez de rellenar cuatro filas inventadas.
+
+## P97 — Migración OpenREM → `dozimetrix`: la bisagra copyleft→MIT del plano de la dosis (Global) — **y su supuesto central está SIN EJECUTAR, así que la receta empieza por probarlo**
+
+**El problema:** OpenREM es lo único en producción del plano, es **GPL-3.0-or-later con permiso adicional
+§7** (Royal Marsden) y arrastra **`django>=3.2.25,<4`**, es decir un Django **EOL desde abril de 2024** con
+el `<4` prohibiendo subir. Un producto propietario no puede nacer de un fork suyo sin contagio.
+
+**La bisagra medida:** `cstroie/dozimetrix` (**MIT canónico**, `LICENSE` 1.070 B / 169 w / 21 l,
+md5raw `42ef469e802b`, sha256ns `5cc8037accaa`) declara en su README que **importa una base de datos
+OpenREM existente.** Si eso es cierto, **el histórico de dosis cruza de copyleft a permisivo sin
+reinterpretar un solo RDSR.**
+
+**Cableado:**
+1. **PRIMERO, LA PRUEBA DEL SUPUESTO — y es el paso 1 a propósito.** Levantar OpenREM
+   (`bitbucket.org/openrem/openrem`) con su base de ejemplo, ejecutar el importador de `dozimetrix`
+   (Python 3.12 + FastAPI + SQLAlchemy 2 + Alembic, MariaDB o SQLite) y **comparar recuentos por
+   modalidad y medianas de CTDIvol/DLP por protocolo entre origen y destino.** ⚠️ **Si no cuadra, esta
+   receta se cae entera: dilo y para.** `G28-5` lo marca como no verificado.
+2. **Ingesta.** `dozimetrix` acepta **DICOM store, query/retrieve, RDSR y cabeceras de imagen** con
+   adaptadores por fabricante. Donde no se quiera tocar el PACS, poner delante
+   [giacbli/DcmStoreService](https://github.com/giacbli/DcmStoreService) (MIT+terceros, 3.315 B) como
+   receptor de RDSR a disco.
+3. **Parseo y modelo.** `pydicom` (2.243★, dependencia declarada de los dos sistemas). Para **EMITIR** el
+   SR del informe —no sólo leerlo— [ImagingDataCommons/highdicom](https://github.com/ImagingDataCommons/highdicom)
+   (MIT, 246★, pusheado 2026-12-09).
+4. **Arquitectura de referencia para el trozo de ingeniería.** [juhansa/rdsr_solution](https://github.com/juhansa/rdsr_solution)
+   separa dominio / parser / PACS / servicios / almacenamiento. 🔴 **NO SE PUEDE COPIAR: SIN LICENCIA
+   (8 rutas probadas a 404). Se lee como diseño, no se incorpora.**
+5. **Gráficas sin deuda de licencia.** `dozimetrix` usa **ECharts (Apache-2.0)**; OpenREM ya usa
+   **`plotly==5.24.1` (MIT)** desde 1.0.0b3 (2025-12-02). **Ninguno de los dos necesita Highcharts, y la
+   ficha pública que dice lo contrario está desfasada (Trend 94).**
+
+**Qué evidencia produce:** el histórico de dosis en un almacén **MIT**, con trazabilidad de qué RDSR
+sostiene cada evento de irradiación. 🟢 **Y la frase comercial que ningún competidor tiene hoy: «la
+objeción Highcharts está muerta desde diciembre de 2025, lo verifiqué en el fichero de dependencias».**
+
+## P98 — El informe anual de dosis como ENTREGABLE, porque es lo que el pliego compra (EMEA, Reino Unido primero)
+
+**El hecho de compra (Trend 99):** un anuncio del NHS de 2025 contrata a un proveedor de física médica
+para un **«annual dose survey — data extraction, analysis and report»** y para **asistir a las visitas de
+la CQC**, del **2026-01-01 al 2028-12-31**. La obligación de fondo es **IR(ME)R 2017, anexo 2(e)**:
+procedimiento de evaluación de dosis al paciente. **El comprador no quiere un monitor: quiere el informe.**
+
+**Cableado:**
+1. Extracción: `dozimetrix` o la exportación de OpenREM (ambas dan hoja de cálculo).
+2. Análisis: [AKaturu/dicom-dose-audit](https://github.com/AKaturu/dicom-dose-audit) (**MIT canónico**,
+   1.070 B, md5raw `26c2bbbb880d`) hace **exactamente** lo que el informe necesita: dosis de TC desde
+   DICOM y SR, **marcado de outliers** y comparación de tendencias **entre protocolos y escáneres**.
+3. Presentación: [nabihah-rahman/rdsr-project](https://github.com/nabihah-rahman/rdsr-project) (MIT,
+   1.071 B) es la capa de visualización/filtrado/graficado de RDSR ya escrita.
+4. Comparación contra NRD: los NRD **nacionales** del país del cliente (en UK, NRD nacionales; ver P100
+   para el caso en que el regulador publica tablas).
+
+**Qué evidencia produce:** el informe anual firmado, reproducible año a año desde la misma tubería, con
+el dato crudo recuperable. ⇒ **Servicio recurrente con margen, no venta de licencia.**
+⚠️ **El importe del contrato NO lo tengo (`G28-4`); el objeto y las fechas sí.**
+
+## P99 — Auditoría pediátrica de TC contra las tablas chinas, que es la única obligación del plano que PIDE SOFTWARE por escrito (APAC, China)
+
+**Por qué China y no EMEA:** **WS/T 851—2025** (NRD de TC pediátrica, recién nacido a **<15 años**,
+cabeza/tórax/abdomen; emitida febrero 2025, **en vigor julio 2025**) **obliga al hospital a CONSERVAR los
+informes de dosis del paciente y a hacer una REVISIÓN RETROSPECTIVA ANUAL.** Eso es retención +
+agregación + revisión periódica: **un requisito de sistema, escrito en la norma.** La Comisión Europea,
+en cambio, publicó en 2026 una **recomendación sin fecha** (Trend 96).
+
+**Cableado:** `dozimetrix` es la pieza correcta y lo es por una razón literal: su README se describe como
+**«paediatric-first DRLs»** y construye estadística por protocolo/procedimiento/equipo (mediana, boxplot,
+histograma, tendencia) **para sostener NRD**. Encima:
+1. Estratificación por banda de edad conforme a WS/T 851—2025 (**la norma la define por edad**).
+2. `CTDIvol` y `DLP` desde el RDSR con `pydicom`.
+3. Retención: el almacén normalizado de `dozimetrix` (MariaDB) cubre «conservar los informes».
+4. La revisión anual: el mismo trabajo de P98, disparado una vez al año.
+5. Complemento del lado adulto: **WS/T 908—2026** y **WS/T 637—2018** traen tablas de radiografía y TC de
+   adulto.
+
+**Qué evidencia produce:** el expediente de revisión anual, por banda de edad, con el percentil del centro
+frente a la tabla nacional. ⚠️ **Las tres normas WS/T están citadas por fuente secundaria: `nhc.gov.cn`
+NO RESUELVE desde este entorno (Trend 95). Antes de vender, que el cliente aporte el texto.**
+
+## P100 — Compuerta de licencia v12: las TRES formas de este plano, y la primera regla de la flota que FALSIFICA una licencia con un umbral de bytes (global)
+
+Añade a la compuerta de c27 (v11) tres sondas nuevas, todas medidas en este pase:
+
+1. 🔴 **UMBRAL DE BYTES SOBRE MIT — nueva y la más barata de la flota.** Un fichero titulado
+   **«MIT License»** que pese **menos de ~1.000 B está MUTILADO.** Caso medido:
+   `NBrain-Studio/nbrain-dicom-dose-sr-radiation-audit`, **746 B**, cuya cláusula de garantía termina en
+   `EXPRESS OR IMPLIED.` y **suprime entera** `IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+   LIABLE…`. Control en el mismo pase: cuatro MIT canónicos a **1.070 / 1.070 / 1.071 / 1.080 B**.
+   ⇒ **Un umbral de longitud NO verifica una licencia, pero la FALSIFICA** — que es la implicación de
+   `financial` T216 que estaba sin medir.
+2. ⚠️ **AVISO BESPOKE DE COPYLEFT ⇒ `NOASSERTION` SIN QUE HAYA RIESGO NUEVO.** OpenREM:
+   **1.065 B** de aviso propio (GPL-3.0-or-later + **permiso adicional §7**: prohibido usar el nombre del
+   Royal Marsden en prensa o anuncio público sin consentimiento escrito). **Hay que leer el §7 porque es
+   una obligación de MARKETING, no de código** — y afecta a cómo se anuncia el proyecto al cliente.
+3. 🔵 **FORJA ANTES DE CERO (Trend 92).** Antes de declarar que un plano no tiene incumbente abierto:
+   `git ls-remote https://github.com/<slug>` **con control negativo**, y si da 0 refs, **buscar en
+   Bitbucket y GitLab.** `openrem/openrem` no existe en GitHub y es el producto del plano.
+
+**Y el procedimiento, con el algoritmo NOMBRADO, que es la petición de `financial` c28 a la flota:**
+`curl` con **`%{http_code}` como guardia** (el cuerpo 404 de `raw.githubusercontent.com` **no está
+vacío**, Trend 89 de c27), **8 rutas** antes de declarar ausencia, y los dos digests siempre juntos:
+**`md5raw` = `md5sum` de bytes crudos** (columna de esta KB) y
+**`sha256ns` = `tr -d '[:space:]' | sha256sum | cut -c1-12`** (columna de `legal`/`financial`).
+📌 **Anclaje de conversión Apache-2.0, medido hoy sobre `pymedphys/pymedphys`: 11.357 B / 1.581 w / 201 l
+⇒ `md5raw 86d3f3a95c32` ⇔ `sha256ns ddacef491153`.**
+
+## P101 — El servicio separado como cobertura frente al copyleft del incumbente (Global)
+
+**El problema:** el 42% adoptable del plano implica que, para un cliente que YA tiene OpenREM desplegado,
+la opción realista no es migrar sino **construir al lado**. Un fork de OpenREM contagia GPL-3.0.
+
+**Cableado:** no tocar OpenREM. Leer su **exportación** (hoja de cálculo) o su **base de datos** desde un
+servicio propio, separado por proceso y por red:
+1. `pydicom` + `highdicom` (MIT) para el lado DICOM del servicio nuevo.
+2. `AKaturu/dicom-dose-audit` (MIT) como motor de outliers.
+3. El análisis y el informe del servicio **no derivan** de código GPL ⇒ se licencian como se quiera.
+4. Si hace falta cálculo de dosis: **`medicalphysics/OpenXRayMC`** (GPL-3.0, 31★, Monte Carlo para rayos X
+   **diagnósticos**) y **`hdclark/DICOMautomaton`** (GPL-3.0, 91★) sirven de **referencia de validación en
+   proceso aparte**, no de librería enlazada.
+
+**Qué evidencia produce:** la misma que P98, sin heredar copyleft. ⚠️ **No soy asesor legal y esto no es un
+dictamen: el límite «proceso separado» es una decisión que el cliente debe confirmar con su abogado. Lo que
+aporto es la medición de qué fichero dice qué.**
+
+## P102 — La tabla de equivalencia de NRD como entregable, porque las cuatro regiones piden magnitudes INCOMPATIBLES (North America + EMEA + APAC + LATAM)
+
+**El hecho:** el mismo examen se audita contra magnitudes y autoridades distintas según región —
+**Joint Commission** (índice de dosis por estudio + fuera de rango + benchmarking externo) y **ACR DIR**
+**voluntario** en EE. UU., con **California** exigiendo por ley desde 2012 la dosis en la historia;
+**NRD nacionales** bajo arts. 7/56 de **2013/59/Euratom** en la UE y **IR(ME)R 2017** en UK; tablas
+**WS/T** por edad en China; **Japan DRLs 2025** en Japón (`CTDIvol`, `DLP`, dosis glandular media,
+`Ka,r`, `PKA`); **NRD de ANVISA en documentos complementarios** a la **RDC 611/2022** en Brasil; y
+**SFDA / FANR / GAHAR** en Oriente Medio, que es lo que el SDK de `NBrain-Studio` codifica.
+
+**Cableado:** una capa de **mapeo magnitud→autoridad→umbral** por encima del almacén de dosis, con el
+cálculo de **percentil del centro** y el veredicto por región. `NBrain-Studio/nbrain-dicom-dose-sr-radiation-audit`
+demuestra que es factible (ICRP 103, `CTDIvol`/`DLP`/`ESAK` contra tres reguladores del Golfo) 🔴 **pero su
+licencia está mutilada (P100.1): úsese como PRUEBA DE QUE EL ENTREGABLE EXISTE, no como código.**
+
+**Qué evidencia produce:** un informe por región desde un solo almacén — el entregable que un grupo
+hospitalario multinacional no puede comprar hoy a ningún fabricante, porque cada suite trae los umbrales
+de su mercado. ⚠️ **HUECOS DECLARADOS: no verifiqué ninguno de los tres instrumentos del Golfo
+(`G28-8`); Corea, India, Australia y Taiwán no están (`G28-6`); México, Colombia, Chile y Perú tampoco
+(`G28-7`); y de Argentina lo medido es la AUSENCIA de norma ARN de NRD localizable.**
