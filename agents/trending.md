@@ -1,13 +1,63 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-12-10 (c29) — el plano de la lista de espera tiene **la obligación más numérica que esta KB ha medido** (once jurisdicciones con cifra exacta) y **CERO productos**: 40 repos, techo 4★, y una capa agéntica de **0 exacto en cuatro de cinco consultas**
+
+**Lo NUEVO de esta semana en el plano del tiempo máximo garantizado, por obligación y por oferta —
+y el reparto es el más desigual de los 29 pases:**
+
+**1. La obligación está VIVA y es NUMÉRICA en las cuatro regiones, y cada una regula un TÉRMINO DISTINTO
+de la misma fórmula** (`Trend 102`, y es el hallazgo del pase):
+
+| Región | Lo que está vivo ahora mismo | Cifra |
+|---|---|---|
+| **EMEA** | Inglaterra **cumplió** el escalón interino de marzo de 2026 y **lo perdió en abril** | **65,3 %** en marzo (desde 59,8 % un año antes) → **65,0 %** en abril, con el objetivo de **92 % en 2029** |
+| **EMEA** | España tramita un Real Decreto que **prohíbe los registros paralelos** y mueve el arranque del reloj a la indicación médica | audiencia pública cerrada el **2026-11-18**, **SIN aprobar**; vigilados **15 → 25** procedimientos; publicación semestral → **trimestral** |
+| **LATAM** | Chile tiene **garantías GES vencidas** contadas oficialmente, y son un derecho exigible | **68.878** garantías de oportunidad retrasadas a **2026-06-30**; **2.088.245** personas en espera de primera consulta de especialidad a marzo de 2026 |
+| **LATAM** | Colombia **fijó estándares por especialidad** en 2025 y está en su Fase I | **5** días pediatría · **8** obstetricia · **10** ginecología · **10** psiquiatría · **15** medicina interna |
+| **APAC** | Nueva Zelanda va **por debajo de su propio escalón** | **64,9 %** a marzo de 2026 contra un escalón de **67 %** para 2025/26; objetivo **95 % en 2030** |
+| **North America** | EE. UU. **no regula la espera salvo para veteranos**, y ahí el incumplimiento **paga** | **20 / 28 días** y **30 / 60 minutos** ⇒ derecho a atención fuera a cargo del VA |
+
+**2. La capa agéntica es CERO y lo medí con frases entrecomilladas** (`T218` de `financial`):
+`"referral to treatment" agent` **0** · `RTT validation AI NHS` **0** · `"patient pathway" agent LLM`
+**0** · `"waiting list" MCP server` **0** · `"waiting list" agent LLM` **1** (ajeno al plano).
+⇒ **Cuatro ceros exactos sobre la función que once jurisdicciones obligan a medir.**
+
+**3. Y la oferta no es ausencia, que es lo que hace a este plano distinto de los 28 anteriores: es un
+CORPUS DE PORTFOLIO** (`Trend 107`). `"referral to treatment"` da **40 repos**; los enumeré:
+**33 son cuadros de mando y análisis de la estadística RTT publicada por NHS England**, 2 son modelos de
+artículo parados desde 2023, 2 son canalizaciones de datos, 1 predice incumplimientos, 1 es de cara al
+paciente, 1 reutiliza el acrónimo fuera del plano ⇒ **0 sistemas operacionales.** **Techo de estrellas de
+la consulta entera: 4★, y es un repo de artículo parado hace tres años y medio. 33 de los 40 no tienen
+fichero de licencia: 82,5 %.**
+
+⇒ ***!!! **UN CENSO QUE CUENTE REPOS DECLARA ESTE PLANO BIEN ABASTECIDO —40 repos es MÁS que la dosis (12),
+el tumor o la rehabilitación— Y NO HAY UN SOLO PRODUCTO. Lo que la estadística abierta de NHS England
+generó no es software de gestión: es MATERIAL DE PRÁCTICAS PARA ANALISTAS.*** !!!***
+🔵 Es el complemento exacto del `Trend 92` de c28: **allí el censo infracontaba (el incumbente no estaba
+en GitHub), aquí sobrecuenta. El recuento de repos no mide capacidad en ninguna de las dos direcciones.**
+
+**4. La asimetría regional se INVIERTE respecto de donde está escrita la obligación.** Toda la obligación
+detallada está en Inglaterra, y **el artefacto más parecido a un agente en todo el plano es brasileño y es
+un bot de Discord de 1★** que consulta el SISREG de Manaos con **Playwright**, porque el DATASUS no
+publica API (`Trend 108`). **La pieza LATAM más viva del plano se empujó seis días antes de este pase**
+([Mrpac6689/AutoReg](https://github.com/Mrpac6689/AutoReg), GPL-3.0 bilingüe). ⚠️ **Capacidad y obligación
+están colocadas en regiones distintas, y ninguna de las dos piezas brasileñas es adoptable: una es
+copyleft y la otra no tiene concesión.**
+
+**5. La única pieza con tracción del plano es MIT y tres instrumentos de esta flota la daban por no
+licenciada.** [nhs-r-community/NHSRwaitinglist](https://github.com/nhs-r-community/NHSRwaitinglist),
+**23★**, teoría de colas: badge **NOASSERTION**, `LICENSE` de **53 bytes** con dos campos, y el invariante
+MIT de la flota **la rechazaba**. **Es MIT verbatim** (`LICENSE.md`, 1.082 B, inv `244c9ed9d8b2`) y lo
+declara `DESCRIPTION`. Ver `Trend 103`, `104`, `105`.
 
 ## 2026-12-09 (c28) — TRES repos exactamente sobre el plano de la dosis nacieron en **72 HORAS**, de los tres sólo UNO se puede usar, y la capa agéntica da **0 EXACTO en cuatro de cinco consultas**
 

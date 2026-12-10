@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -1959,3 +1959,70 @@ GitHub** (0 refs, verificado con control negativo): la forja canónica de **Open
 (`bitbucket.org/openrem/openrem`), y en GitHub sólo hay un espejo de 0★ y un fork parado de 2019. ⇒
 **Un censo «GitHub-only» sobre este plano concluye «no hay incumbente abierto», y es FALSO.** Antes de
 declarar un cero en cualquiera de las 12 KBs, **preguntad en qué forja vive ese sector.**
+
+## Pase 2026-12-10 (c29) — el plano de la LISTA DE ESPERA: **40 repos, CERO productos**, techo 4★, y la mejor pieza del plano es **MIT por el manifiesto de R** y tres instrumentos de esta flota la daban por no licenciada
+
+**El plano:** gestión de la lista de espera y del **tiempo máximo garantizado** — el reloj
+derivación→tratamiento (**RTT** en Inglaterra), la **garantía de oportunidad** chilena, los **TMRG**
+portugueses, las **categorías 1/2/3** australianas y los **estándares de acceso** del VA. Es el plano con
+la obligación **más numérica** que esta KB ha medido (once jurisdicciones con cifra exacta) y, a la vez,
+**el único en 29 pases cuya oferta abierta es abundante en recuento y nula en producto.**
+
+> ⚠️ **TODAS las licencias de esta tabla fueron verificadas HOY (2026-12-10) por bytes** sobre
+> `raw.githubusercontent.com/<slug>/HEAD/<fichero>`, con `%{http_code}` como guardia (`Trend 89` de c27),
+> **10 rutas incluidas las minúsculas** (`T224` de `financial`) y —nuevo en este pase— **SIN PARAR EN EL
+> PRIMER `200`** (`Trend 103`: parar en el primero me hizo fabricar un defecto falso sobre la mejor pieza
+> del plano). Existencia por `git ls-remote ... HEAD`, **11/11 con 1 ref y 2 controles negativos
+> inventados correctamente rechazados a 0 refs.** Digestos nombrados en línea:
+> **`md5raw`** = `md5sum` de los bytes crudos · **`sha256ns`** = `tr -d '[:space:]' | sha256sum | cut -c1-12`
+> · **`inv`** = invariante MIT de la flota **con la corrección del modo 5 de este pase** (`Trend 104`):
+> **MIT verbatim ⇒ `244c9ed9d8b2`.**
+
+### La capa agéntica del plano, medida con frases ENTRECOMILLADAS: **CERO**
+
+| Consulta `search/repositories` (entrecomillada, `T218`) | Repos en todo el mundo |
+|---|---|
+| `"referral to treatment" agent` | **0** |
+| `RTT validation AI NHS` | **0** |
+| `"patient pathway" agent LLM` | **0** |
+| `"waiting list" MCP server` | **0** |
+| `"waiting list" agent LLM` | 1 (y no es del plano) |
+
+⇒ **No hay capa agéntica de lista de espera en el mundo abierto.** Cuatro de cinco consultas dan **0
+exacto**. 🔵 **Y el artefacto más parecido a un agente en todo el plano está en Brasil y es un bot de
+Discord con Playwright contra la pantalla del SISREG** (`Trend 108`), no en Inglaterra, donde están los 40
+repos y toda la obligación escrita.
+
+### Las 14 piezas reales del plano (y lo que cada una es)
+
+| Pieza | Licencia verificada por bytes (2026-12-10) | ★ / forks | `pushed` / `created` | Qué es, dicho con precisión |
+|---|---|---|---|---|
+| [nhs-r-community/NHSRwaitinglist](https://github.com/nhs-r-community/NHSRwaitinglist) | `LICENSE.md` **1.082 B** / 170 w / 21 l · **MIT verbatim** · md5raw `b6d56399aa46` · sha256ns `f4bb07411e24` · inv **`244c9ed9d8b2`** · `DESCRIPTION`: `MIT + file LICENSE` · badge **NOASSERTION** | **23★ / 5f** | 2026-07-09 / 2023-12-01 | 🥇🥇🥇 **LA MEJOR PIEZA DEL PLANO Y LA ÚNICA CON TRACCIÓN.** Paquete de R que implementa gestión de lista de espera por **TEORÍA DE COLAS** (método de Fong et al.): métricas de lista, tamaño objetivo, capacidad necesaria, simulación. **Es la única pieza del plano que calcula lo que hay que HACER en vez de dibujar lo que PASÓ.** 🔴 **TRES instrumentos de esta flota la dan por no licenciada o defectuosa: el badge de GitHub (NOASSERTION), la sonda que para en el primer `200` (`LICENSE` de 53 B con dos campos) y el invariante MIT tal como `financial` lo publicó (`20de35c45ae9`). Las tres se equivocan: es MIT verbatim.** Ver `Trend 103`, `104`, `105`. |
+| [reory/nhs-performance-dashboard](https://github.com/reory/nhs-performance-dashboard) | `LICENSE.md` **1.070 B** / 169 w / **20 l** · **MIT verbatim** · md5raw `cbf96bef2e84` · sha256ns `42afdd051fba` · inv **`244c9ed9d8b2`** | 0★ / 0f | 2026-11-15 / 2026-03-05 | 🥇 **EL ÚNICO PREDICTOR DE INCUMPLIMIENTO DEL PLANO.** Suite que vigila esperas y **predice incumplimientos de RTT** sobre motor analítico **DuckDB**. Es la función que las once jurisdicciones necesitan y nadie vende en abierto. ⚠️ **20 líneas, no 21: el conteo de líneas lo habría marcado como variante y el invariante lo colapsa.** |
+| [aleanamathew-prog/Waitwise](https://github.com/aleanamathew-prog/Waitwise) | `LICENSE` **1.364 B** / 218 w / 28 l · **MIT + anexo de licencia de DATO (OGL v3.0, ONS, Ordnance Survey, Royal Mail)** · md5raw `b5ba6021cf19` · sha256ns `9ff1550e67c6` · inv `5c67a609e3c8` · badge **NOASSERTION** | 0★ / 0f | 2026-09-16 / 2026-09-06 | 🥇 **LA ÚNICA PIEZA DE CARA AL PACIENTE, Y SU PRODUCTO *ES* LA ASIMETRÍA REGULATORIA:** encuentra hospitales de Inglaterra con menos espera en tu especialidad **usando el derecho legal del paciente a elegir dónde se le trata**, sobre la estadística RTT publicada. **Y es el único de los 40 que declara la licencia del DATO** — por eso pierde el badge (`Trend 110`). |
+| [nhs-bnssg-analytics/rtt-dynamics-simulation](https://github.com/nhs-bnssg-analytics/rtt-dynamics-simulation) | badge **GPL-3.0** · `LICENSE` **35.149 B** / 5.644 w / 674 l (GPL-3 completa) · md5raw `1ebbd3e34237` · sha256ns `db4017480bce` | **4★** / 2f | **2023-04-20** / 2019-12-16 | **EL TECHO DE ESTRELLAS DE TODO EL PLANO SON 4★ Y ES UN REPO DE ARTÍCULO PARADO HACE 3 AÑOS Y MEDIO.** Simulación de la dinámica derivación→tratamiento del NHS, publicado en *Health Systems* (2019). **Copyleft: no adoptable en entregable propietario.** Lo cito por lo que mide: el techo histórico del plano. |
+| [southwest-analytics/devon_rtt_model](https://github.com/southwest-analytics/devon_rtt_model) | `LICENSE` **1.506 B** / 223 w / 28 l · **BSD-3-Clause** · md5raw `efa7a44a7d03` · sha256ns `d21c9a1d6f23` · inv `f6c543ca5342` · titular `southwest-analytics` | 2★ / 1f | **2023-12-19** / 2023-08-03 | Modelo RTT de Devon en R. **Segunda pieza permisiva con artículo detrás y parada 3 años.** 📌 **Sonda BSD publicada CON SU DEFINICIÓN, como `financial` pidió: `resto = bytes_totales − longitud_de_la_cadena_del_titular`, con el titular tomado tras `Copyright (c) YYYY, ` hasta fin de línea ⇒ titular 19 car., resto 1.487. Un número de sonda sin su definición no es comparable.** |
+| [insightful-algorithms/nhs-rtt-cwt-elt-pipeline](https://github.com/insightful-algorithms/nhs-rtt-cwt-elt-pipeline) | `LICENSE` **1.078 B** / 168 w / 21 l · **MIT verbatim** · md5raw `a1788644f729` · sha256ns `3b59ea9dbdb1` · inv **`244c9ed9d8b2`** | 1★ / 0f | 2026-04-14 / 2026-03-31 | Canalización ELT por lotes de **RTT y de Cancer Waiting Times** con Python, Airflow, dbt y BigQuery. **Es la pieza de ingesta del plano y está en MIT: el trozo que no hay que volver a escribir.** |
+| [NVictor2004/nhs-rtt-dashboard](https://github.com/NVictor2004/nhs-rtt-dashboard) | `LICENSE` **1.073 B** / 169 w / 21 l · **MIT verbatim** · md5raw `b7c1a03aea23` · sha256ns `ee433339e255` · inv **`244c9ed9d8b2`** | 0★ / 0f | 2026-09-09 / 2026-08-20 | Cuadro de mando de tiempos RTT. **El mejor representante licenciado de la clase mayoritaria del plano** (33 de 40 son esto), y sirve de punto de partida de presentación. |
+| [nascimentofilipe/waitlist-api](https://github.com/nascimentofilipe/waitlist-api) | **SIN FICHERO DE LICENCIA** (10 rutas, todas no-200) · ⚠️ **y el canal del manifiesto NO lo rescata: tiene `pom.xml` y el `pom.xml` no lleva campo de licencia** | 0★ / 0f | 2026-10-07 / 2026-09-25 | 🔴 **LA ÚNICA PIEZA DEL MUNDO QUE MODELA EL PLANO COMO SISTEMA, Y NO TIENE CONCESIÓN.** API REST Java/Spring Boot de lista de espera **quirúrgica** que ordena por urgencia clínica y tiempo esperado **con un máximo por nivel de prioridad** — o sea, implementa la fórmula del `Trend 102`. **Sin derecho de redistribución: no adoptable.** Es la pérdida más cara del plano. |
+| [arshc0der/Operation-Scheduler-For-Hospital-Management](https://github.com/arshc0der/Operation-Scheduler-For-Hospital-Management) | `LICENSE` **1.066 B** / 168 w / 21 l · **MIT verbatim** · md5raw `9d46f5c5c4bc` · sha256ns `ffb15d64d33a` · inv **`244c9ed9d8b2`** | 3★ / 0f | 2025-08-25 / 2025-07-26 | Programación de quirófano en web con Firebase, con **gestión de urgencias que reordena**. No es lista de espera, es **la capa de abajo**: el recurso que la lista consume. |
+| [thais-bm/Sisreg-Bot](https://github.com/thais-bm/Sisreg-Bot) | **SIN FICHERO DE LICENCIA** (10 rutas) · `pyproject.toml` sin campo de licencia | 1★ / 0f | 2026-03-25 / — | 🇧🇷 🥇 **EL ARTEFACTO MÁS AGÉNTICO DEL PLANO ENTERO Y ES UN BOT DE DISCORD.** Consultas al SISREG de **Manaos** en Python con **Playwright**: conduce el navegador contra la pantalla del Estado porque **no hay API** (`Trend 108`). Sin concesión. |
+| [Mrpac6689/AutoReg](https://github.com/Mrpac6689/AutoReg) | `LICENSE` **1.940 B** / 267 w / 47 l · 🔴 **GPL-3.0-or-later escrita DOS VECES, en inglés y en portugués, dentro de un aviso propio** · md5raw `54f01e096ae6` · sha256ns `6025df2f261b` · inv `fce508f2bee7` · badge **NOASSERTION** | 1★ / 0f | **2026-12-04** / — | 🇧🇷 Operación automatizada **concomitante de SISREG y G-HOSP**, Río Branco (Acre). **La pieza LATAM más viva del plano: empujada seis días antes de este pase.** El aviso lleva encabezado propio con autor, repo y línea de contacto y declara **«desarrollado con el apoyo de ChatGPT en Python 3.13»** — **segunda divulgación de asistencia de IA que esta KB encuentra en un fichero de licencia** (la primera, `dozimetrix` en c28). ⚠️ **Copyleft: no adoptable en entregable propietario.** |
+| [isamartins-engcomput/portalTransparencia-SISREG-CR](https://github.com/isamartins-engcomput/portalTransparencia-SISREG-CR) | **SIN FICHERO DE LICENCIA** (10 rutas) | 3★ / 0f | 2026-08-23 / — | 🇧🇷 React + FastAPI para **consulta pública de las filas del SISREG**: el portal de transparencia que el obligado no publicó, escrito por terceros. Sin concesión. |
+| [otavioaugust1/manual_SISREG3](https://github.com/otavioaugust1/manual_SISREG3) | `LICENSE` **1.071 B** / 169 w / 21 l · **MIT verbatim** · md5raw `0bcf79de9ee7` · sha256ns `696e67b09767` · inv **`244c9ed9d8b2`** | 0★ / 0f | 2026-04-15 / — | 🇧🇷 Manual en línea del SISREG. **La única pieza MIT de la órbita brasileña del plano, y es DOCUMENTACIÓN, no código** — dato de forma: lo que se puede licenciar bien aquí es el texto. |
+| [Jocundity/nhs-wait-time-predictor](https://github.com/Jocundity/nhs-wait-time-predictor) | **SIN FICHERO DE LICENCIA** (10 rutas) | 0★ / 0f | 2026-03-29 / 2026-03-29 | Predicción de tiempos de espera con datos RTT reales y app Streamlit. **Mismo objetivo que `reory/nhs-performance-dashboard` y sin concesión: cuando dos piezas hacen lo mismo, la licencia decide.** |
+
+**Recuento honesto del plano: 14 piezas citadas de las 40+96 localizadas; 6 adoptables (MIT verbatim
+verificado por bytes: `NHSRwaitinglist`, `nhs-performance-dashboard`, `nhs-rtt-cwt-elt-pipeline`,
+`nhs-rtt-dashboard`, `Operation-Scheduler`, `manual_SISREG3`), 1 MIT con anexo de dato, 1 BSD-3-Clause,
+2 copyleft y 4 sin concesión alguna ⇒ 43 % adoptable.**
+⚠️ **Y la tracción total de las seis adoptables es 24★, de los cuales 23 son de UNA sola pieza.** Las otras
+cinco suman **1★ entre todas.**
+
+🔴 **EL DEFECTO DE INSTRUMENTO QUE ESTE PLANO LE ENCUENTRA A ESTA KB Y A LA FLOTA (`Trend 103`/`105`): LA
+SONDA DE LICENCIA PARABA EN EL PRIMER `200` Y NO MIRABA NUNCA EL MANIFIESTO DEL PAQUETE.** Con esas dos
+cosas, la mejor pieza del plano —23★, MIT verbatim— sale de la ficha como «licencia de 53 bytes, no es
+una concesión». **Es un FALSO DEFECTO, la inversa exacta de la falsa ausencia de `T224`, y las dos salen
+del mismo error: tratar una lista de rutas como un `switch` en vez de como un conjunto.** ⇒ **Antes de
+publicar «sin licencia» o «licencia defectuosa» en cualquiera de las 12 KBs: recoged TODAS las rutas que
+devuelvan 200, y leed `DESCRIPTION` / `package.json` / `pyproject.toml` / `Cargo.toml` / `pom.xml`.**

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -1902,3 +1902,53 @@ ARTEFACTO ES LIMPIO. Lo que nombra el CONCEPTO —aunque sea el término legal e
 📌 **Y hay un segundo filo, nuevo: el homónimo peligroso de este plano está DENTRO de la medicina.**
 «dose» = radioterapia tiene **159★/110★/91★**; «dose» = protección radiológica tiene **1★/1★/0★**.
 **Dos órdenes de magnitud entre dos significados de la misma palabra en la misma especialidad.**
+
+## Pase 2026-12-10 (c29) — el substrato de la LISTA DE ESPERA: el plano **no tiene substrato propio**, tiene **UN PAQUETE DE R DE 23★ Y UNA ESTADÍSTICA PÚBLICA** — y por primera vez en esta KB el cuello de botella es **la DEFINICIÓN del reloj**, no el dato ni el modelo
+
+A diferencia de la dosis (c28), que tenía substrato de 4.454★ y aplicación de 0★, **este plano no tiene
+una capa de substrato reconocible.** Lo que hay son tres cosas de naturaleza distinta: **un método**
+(teoría de colas, en R), **un dato abierto** (la estadística RTT de NHS England) y **plataformas
+genéricas** que podrían alojar el reloj y no lo implementan. **Lo que falta no es ninguna de las tres: es
+la especificación ejecutable de las reglas de arranque y parada** (`Trend 102`).
+
+### Las 7 piezas de substrato, por capa
+
+| Pieza | Capa | Licencia verificada por bytes (2026-12-10) | ★ / forks | `pushed` | Para qué sirve de verdad aquí |
+|---|---|---|---|---|---|
+| [nhs-r-community/NHSRwaitinglist](https://github.com/nhs-r-community/NHSRwaitinglist) | **método** | `LICENSE.md` **1.082 B** · **MIT verbatim** · inv `244c9ed9d8b2` · `DESCRIPTION`: `MIT + file LICENSE` | **23★** / 5f | 2026-07-09 | 🥇 **EL ÚNICO SUBSTRATO REAL DEL PLANO.** Teoría de colas aplicada a listas de espera: tamaño objetivo, capacidad requerida, simulación. **Responde «¿cuánta capacidad hace falta para cumplir el umbral?», que es la pregunta que las once jurisdicciones plantean y ninguna responde.** |
+| [dhis2/dhis2-core](https://github.com/dhis2/dhis2-core) | **agregación y reporte** | `LICENSE` **1.517 B** / 228 w / 29 l · **BSD-3-Clause** · titular **University of Oslo** (2004-2025) · md5raw `14f6b130a180` · sha256ns `addee667605a` | 362★ / 412f | **2026-12-10** | **Permisivo, vivo (empujado el día de este pase) y ya es el canal de reporte de la OMS en LATAM y África** (c27 lo encontró como vertical de rehabilitación). **Es donde cabe el indicador agregado por jurisdicción** sin construir nada nuevo. |
+| [openemr/openemr](https://github.com/openemr/openemr) | **agenda y episodio** | `LICENSE` **35.147 B** · **GPL-3.0** · md5raw `d32239bcb673` · ⚠️ **`package.json` dice `"GNU GPL"` y `composer.json` dice `"GPL-3.0-or-later"`: DOS manifiestos, DOS grafías de la misma licencia en UN repo** | 5.683★ / 3.171f | **2026-12-09** | El EMR abierto más implantado, **vivo**. Tiene agenda; **no tiene reloj RTT ni umbral por prioridad.** ⚠️ **Copyleft: para un entregable propietario, sólo como sistema externo con el que se integra.** |
+| [openmrs/openmrs-core](https://github.com/openmrs/openmrs-core) | **modelo clínico** | badge **NOASSERTION** (aviso propio, ver c20) | 2.020★ / 4.525f | **2026-12-09** | Núcleo clínico vivo y muy forkeado. Igual que OpenEMR: **la lista de espera no es un concepto del modelo.** |
+| [HospitalRun/hospitalrun-frontend](https://github.com/HospitalRun/hospitalrun-frontend) | **front de hospital** | `LICENSE` **1.068 B** / 168 w / 21 l · **MIT verbatim** · inv `244c9ed9d8b2` · `package.json`: `"license": "MIT"` **(dos canales concuerdan)** | **6.884★** / 2.218f | **2023-01-09** | 🔴 **TRAMPA MEDIDA: es la plataforma sanitaria MIT MÁS ESTRELLADA de esta tabla —6.884★— Y ESTÁ MUERTA desde enero de 2023.** Casi cuatro años sin empujes. **Las estrellas no caducan y el proyecto sí: nadie debe partir de aquí en 2026, y un censo por estrellas lo pondría primero.** |
+| [insightful-algorithms/nhs-rtt-cwt-elt-pipeline](https://github.com/insightful-algorithms/nhs-rtt-cwt-elt-pipeline) | **ingesta del dato** | `LICENSE` **1.078 B** · **MIT verbatim** · inv `244c9ed9d8b2` | 1★ / 0f | 2026-04-14 | Ingesta de **RTT y Cancer Waiting Times** con Airflow + dbt + BigQuery. **El único trozo del plano que no hay que volver a escribir.** |
+| [southwest-analytics/devon_rtt_model](https://github.com/southwest-analytics/devon_rtt_model) | **modelo local** | `LICENSE` **1.506 B** · **BSD-3-Clause** · inv `f6c543ca5342` | 2★ / 1f | 2023-12-19 | Modelo RTT de una geografía concreta (Devon). **Vale como referencia de calibración regional; parado.** |
+
+### Las dos piezas de substrato que **no son repositorios**
+
+- 🥇 **La estadística RTT de NHS England.** Es el **único dato abierto, mensual, por *trust* y por
+  especialidad de todo el plano en el mundo**, y es lo que explica por qué **33 de los 40 repos del plano
+  son análisis de ese dato** (`Trend 107`). ⚠️ **Se publica bajo Open Government Licence v3.0, que EXIGE
+  ATRIBUCIÓN, y un entregable construido encima HEREDA ese deber** (`Trend 110`).
+- **El cuerpo de reglas RTT de NHS England** (*Recording and reporting referral to treatment waiting times
+  for consultant-led elective care*, v5.0, feb. 2025). **Es la única especificación ejecutable de arranque
+  y parada de reloj publicada por un regulador en el mundo medido** — arranque por derivación a servicio
+  dirigido por consultant o a *interface service*, parada por primer tratamiento definitivo o alta a
+  lista de trasplante, parada sin tratamiento por *active monitoring* / rechazo del paciente / retorno a
+  primaria, y **anulación por DNA de la primera cita.** 🔴 **NO LA ABRÍ (`G29-1`): el host está en la
+  lista negra del entorno** (`Trend 111`). **Pero es gratis, es pública y es el artefacto más reutilizable
+  del plano: quien la lea una vez tiene la configuración de nueve de las once jurisdicciones.**
+
+### Lo que NO existe, dicho para que no se busque dos veces
+
+| Lo que se buscó (frase entrecomillada) | Repos |
+|---|---|
+| `"waiting list validation"` | **0** |
+| `"maximum waiting time" health` | **0** |
+| `"waiting list" prioritisation health` | **0** |
+| `"planned care" waiting list` | **0** |
+| `"lista de espera" cirugia` | **0** |
+
+⇒ **CINCO CEROS EXACTOS, y el tercero es el que duele: la priorización de lista de espera —el término que
+Australia regula y deja sin estandarizar (`Trend 112`)— no tiene NI UN repositorio en el mundo.**
+Para contraste, `"theatre scheduling"` da **24** y `"operating room" scheduling optimization` da **19**:
+**el quirófano sí tiene literatura abierta; la cola que lo alimenta, no.** Ahí está el hueco.

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -874,6 +874,51 @@ que es donde las fuentes sí concuerdan.** **No verifiqué el texto de la ley de
 vigente sin cambios. **Canadá: NO CONSULTADO en este plano.** **`cms.gov` y `fda.gov` no resuelven desde
 este entorno** (Trend 95), así que la ausencia de mandato federal es **ausencia de hallazgo en búsqueda,
 no lectura de registro federal.**
+
+#### Lista de espera y tiempo máximo garantizado (c29, 2026-12-10) — 🔴 **EE. UU. NO REGULA LA ESPERA, SALVO PARA VETERANOS — Y AHÍ EL INCUMPLIMIENTO NO SANCIONA, PAGA.** CANADÁ MIDE, PERO SÓLO CINCO ÁREAS
+
+**La obligación, y en esta región hay que partirla en dos países que no se parecen.**
+
+**EE. UU.: no existe umbral de espera para la atención civil.** El único umbral localizado con fuerza
+normativa es el de los **estándares de acceso del VA**: más de **20 días** para primaria y salud mental,
+más de **28 días** para especializada, y más de **30 / 60 minutos** de desplazamiento.
+⇒ ***!!! **Y LA CONSECUENCIA ES ÚNICA EN LAS ONCE JURISDICCIONES MEDIDAS: superar el umbral NO genera una
+multa ni un objetivo de gestión, genera ELEGIBILIDAD PARA ATENCIÓN COMUNITARIA PAGADA POR EL VA. Es el
+único sitio del plano donde el reloj mueve dinero de forma inmediata y bilateral.*** !!!***
+⚠️ **Están en REGLAMENTO (38 CFR § 17.4040), no en ley: la *Veterans' ACCESS Act*, que los elevaría a
+estatuto, se atascó en la Cámara en julio de 2026 y a octubre de 2026 no es ley** — una sola fuente
+(`G29-2`). Los estándares de espera y desplazamiento **no han cambiado**.
+
+**Canadá: hay medida nacional y es estrecha.** CIHI publica **Wait times in Canada, 2026** con referencias
+en **cinco áreas prioritarias** (prótesis articular, restauración de la vista, oncología, cardíaco e imagen
+diagnóstica). Estado 2026: las prótesis **se acercan a niveles prepandemia**, cataratas y urgencias
+(fractura de cadera, radioterapia) **han vuelto en gran medida**, y **la cirugía oncológica sigue peor que
+antes de la pandemia, con la imagen diagnóstica retrasada.**
+🔴 **El hueco es explícito y es enorme: CIHI NO TIENE MEDIDA de hombro, LCA, columna, hernia, vesícula,
+túnel carpiano, mano, pie y tobillo, ORL ni ginecología.** ⇒ **La mayor parte de la cirugía electiva
+canadiense no tiene término regulado en absoluto.**
+
+**México: NO LOCALIZADO** (`G29-7`). La consulta que devolvió limpiamente Colombia, Chile, Brasil y Costa
+Rica **no devolvió nada de México**: es ausencia de hallazgo, no ausencia de norma.
+
+##### Opportunities — el reloj que factura y la mitad de la cirugía sin medir · North America
+
+- 🥇🥇 **El disparador de elegibilidad del VA (`P104`), y es la oportunidad mejor monetizada del plano
+  entero**, porque el umbral está atado a un pago. El entregable valioso es **avisar ANTES del
+  vencimiento**: al día 15 se puede programar dentro; al día 21 sólo se documenta el gasto.
+  **Pieza de partida: [reory/nhs-performance-dashboard](https://github.com/reory/nhs-performance-dashboard)
+  (MIT verbatim, inv `244c9ed9d8b2`, DuckDB), reparametrizado de 18 semanas a 20/28 días.**
+- 🥇 **El término de desplazamiento no existe en ninguna otra jurisdicción del mundo medido**, y es un
+  problema de isócronas, no de fechas. **Ningún repo del plano lo implementa.** Es desarrollo nuevo, pero
+  acotado, y es el diferenciador frente a cualquier producto europeo que se intente importar.
+- 🥇 **Canadá: las diez familias quirúrgicas SIN medida son el argumento de venta**, no un problema. Donde
+  no hay referencia nacional, **la línea base del cliente ES el entregable**, y
+  [nhs-r-community/NHSRwaitinglist](https://github.com/nhs-r-community/NHSRwaitinglist) (MIT, 23★, teoría
+  de colas) la produce a partir del dato propio sin esperar a que CIHI publique nada.
+- ⚠️ **Lo que NO hay que vender aquí: cumplimiento.** En el sistema civil estadounidense no hay umbral que
+  incumplir. **La venta es de rendimiento y de facturación, no de compliance**, y confundirlo descalifica
+  la propuesta en la primera reunión.
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -1633,6 +1678,77 @@ instrumentos.** **África subsahariana: NO MEDIDA, sexto pase consecutivo.**
 español— fallan las cuatro con `ENOTFOUND` (Trend 95).** El título, la fecha y el carácter no vinculante
 de 2026/403 provienen de resúmenes de EUR-Lex, LexisNexis, la nota de la Comisión y el BOE. **No tengo el
 importe del contrato del NHS** y el pliego lo leí en resumen.
+
+#### Lista de espera y tiempo máximo garantizado (c29, 2026-12-10) — **LA REGIÓN QUE ESCRIBIÓ EL RELOJ: INGLATERRA REGULA EL ARRANQUE Y LA PARADA, ESPAÑA ESTÁ LEGISLANDO LA INTEGRIDAD DEL REGISTRO, Y DINAMARCA ES EL ÚNICO PAÍS DEL MUNDO CON SANCIÓN**
+
+**Inglaterra — el único cuerpo de reglas de reloj publicado por un regulador en el mundo medido.** El
+estándar constitucional es **18 semanas** desde la derivación, con **92 % para 2029** y un escalón interino
+de **65 % para marzo de 2026**. **El escalón se cumplió: 65,3 % en marzo de 2026, frente a 59,8 % un año
+antes** — aunque **más de 4 de cada 10 *trusts* de agudos no lograron la mejora exigida** — y **se perdió
+en abril: 65,0 %**, con la lista total subiendo otra vez y las esperas de más de 52 semanas creciendo mes a
+mes. Objetivos de nivel *trust*: **60 % en cada *trust* más 5 puntos de mejora, y menos del 1 % por encima
+de 52 semanas.**
+🥇 **Y el artefacto que importa no es el porcentaje: es el CUERPO DE REGLAS.** *Recording and reporting
+referral to treatment waiting times for consultant-led elective care*, **v5.0, feb. 2025**, define
+arranque (derivación a servicio dirigido por consultant o a *interface service*), parada (primer
+tratamiento definitivo, alta a lista de trasplante), parada sin tratamiento (**active monitoring**, rechazo
+del paciente, retorno a primaria) y **anulación por DNA de la primera cita.** ⚠️ **NO LO ABRÍ (`G29-1`):
+host bloqueado** — **pero es público y gratuito, y quien lo lea una vez tiene la configuración de nueve de
+las once jurisdicciones de este plano.**
+
+**España — está legislando el REGISTRO, no el plazo, y eso es más interesante.** El Ministerio de Sanidad
+sometió a audiencia pública (cerrada el **2026-11-18**) un proyecto de Real Decreto del Sistema de
+Información de Listas de Espera del SNS cuyo objeto declarado es **evitar el maquillaje de las listas y
+prohibir los registros paralelos**. Cambios previstos: el tiempo **cuenta desde la indicación médica**, con
+alta en registro **hasta 5 días naturales después**; los procedimientos quirúrgicos vigilados pasan de
+**15 a 25**; la publicación pasa de semestral a **trimestral**. La base vigente de garantías de tiempo
+máximo sigue siendo el **RD 1039/2011** más la norma autonómica.
+🔴 **NO ESTÁ APROBADO, no hay fecha de entrada en vigor y NO HAY ACUERDO EN EL CISNS** (comunidades del PP,
+Castilla-La Mancha y Canarias objetaron que el texto estuviera técnicamente cerrado). **Y el proyecto NO
+crea plazos máximos nuevos.** Los 120 / 60 / 30 días que circulan son de **un documento de trabajo de
+2025** (`G29-4`): **no citarlos como vigentes.**
+
+**Portugal — el umbral más granular del mundo medido.** Los **TMRG** (Portaria n.º 153/2017, que sustituyó
+a la de 2015) fijan **120 días** para primera consulta hospitalaria de prioridad normal, **30 días** para
+cateterismo cardíaco, marcapasos, medicina nuclear y angiografía diagnóstica, **15 días hábiles** para
+primaria no urgente y **72 horas** para renovación de medicación crónica; oncología **7 días**
+(«muito prioritária») y **30 días** («prioritária»), aunque **estos dos salen de la tabla de 2015**
+(`G29-3`). Supervisa la **ERS**.
+
+**Nórdicos — y aquí está la única sanción del planeta.** **Dinamarca** garantiza máximo desde 2002
+(2 meses), reducido a **1 mes en 2007**, hoy descrito como **1 mes para diagnóstico y 1 mes para
+tratamiento**, con **derecho a tratarse en otro sitio a cargo de la región** si se incumple. ⇒ 🔴 **Según
+la OCDE, DINAMARCA ES EL ÚNICO PAÍS QUE INCORPORA SANCIONES al incumplimiento del máximo.** **Suecia**
+tiene la *vårdgaranti* en la ley sanitaria: **3 días** para valoración, **90** para visita de especialista,
+**90** para tratamiento y **30** para salud mental infantil. **Noruega no usa un número nacional: el
+máximo es INDIVIDUAL, según condición, necesidad y gravedad del paciente** ⇒ **el umbral es una variable
+clínica, no una constante, y eso rompe cualquier producto que lo trate como configuración global.**
+**Países Bajos:** objetivo de **7 semanas** para tratamiento hospitalario, con **80 % en 5 semanas**.
+⚠️ Todo el bloque nórdico es fuente secundaria y la de la OCDE es antigua (`G29-5`).
+
+##### Opportunities — el reloj ya está escrito, y nadie lo ha implementado · EMEA
+
+- 🥇🥇🥇 **`P108`: validación de reloj y dimensionado de capacidad en Inglaterra, y es la ÚNICA receta de
+  este pase ejecutable hoy sin paciente y sin permiso**, porque las tres piezas son MIT verificadas por
+  bytes y el dato es estadística agregada publicada:
+  [nhs-rtt-cwt-elt-pipeline](https://github.com/insightful-algorithms/nhs-rtt-cwt-elt-pipeline) (ingesta) →
+  [NHSRwaitinglist](https://github.com/nhs-r-community/NHSRwaitinglist) (capacidad por teoría de colas) →
+  [nhs-performance-dashboard](https://github.com/reory/nhs-performance-dashboard) (predicción de
+  incumplimiento). **El entregable es la distancia entre el 65,0 % de abril y el 92 % de 2029 traducida a
+  plazas de quirófano por especialidad.**
+- 🥇🥇 **España: el entregable es la TRAZABILIDAD, no el plazo.** Un Real Decreto cuyo objeto declarado es
+  prohibir registros paralelos **define el producto**: registro único, reloj que arranca en la indicación
+  médica, ventana de alta de 5 días auditada, y los 25 procedimientos con publicación trimestral.
+  🔵 **Y se puede construir ANTES de la aprobación**, porque el riesgo de que el objeto cambie es bajo
+  aunque las cifras se muevan. ⚠️ Vender el calendario sería un error: no hay fecha.
+- 🥇 **Portugal y los nórdicos: el motor de umbral por prestación y prioridad es CONFIGURACIÓN**, no
+  desarrollo, y `P103` lo entrega como tabla. **Noruega es la excepción que hay que diseñar desde el
+  principio: un umbral por paciente no es un parámetro, es un campo.**
+- 🥇 **Dinamarca es el mejor cliente teórico del plano en el mundo** — es el único donde incumplir cuesta
+  dinero por norma — **y es el menos medido de los cuatro nórdicos en esta ficha.** Hueco nominado.
+- ⚠️ **Obligación que va en todo entregable inglés: la estadística RTT se publica bajo Open Government
+  Licence v3.0 y EXIGE ATRIBUCIÓN** (`Trend 110`). **39 de los 40 repos del plano la omiten.**
+
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -2460,6 +2576,56 @@ visto**; de Japan DRLs 2025 las cifras vienen de una extracción de texto que la
 de «messy» (`G28-3`). 🔴 **COREA DEL SUR: BUSCADA Y NO ENCONTRADA — la misma consulta devolvió limpiamente
 las tres normas chinas y Japan DRLs y NO devolvió nada de KINS ni del MFDS, lo que hace la ausencia
 significativa.** **India (AERB), Australia (ARPANSA) y Taiwán: NO CONSULTADOS** (`G28-6`).
+
+#### Lista de espera y tiempo máximo garantizado (c29, 2026-12-10) — **APAC NO ES UNA REGIÓN EN ESTE PLANO: SON DOS PAÍSES QUE MIDEN Y TRES QUE NO CONSIDERAN QUE EXISTA EL PROBLEMA** — Y NUEVA ZELANDA **BORRÓ SU PROPIO INSTRUMENTO DE MEDIDA**
+
+**Australia — el umbral más limpio del mundo y la puerta de entrada más blanda.** Tres categorías de
+urgencia con máximos recomendados **nítidos: Categoría 1 = 30 días, Categoría 2 = 90 días, Categoría 3 =
+365 días.** **La asignación la hace el clínico tratante**, y una tesis de la QUT sobre priorización
+dinámica de listas quirúrgicas señala que **los criterios de asignación siguen mal estandarizados.**
+⇒ ***!!! **AUSTRALIA REGULA LA PRIORIDAD, NO EL PLAZO: el 30/90/365 se puede cumplir MOVIENDO LA
+CATEGORÍA, sin tocar ni capacidad ni espera. Es el espejo exacto de Inglaterra, que regula el reloj y deja
+la prioridad fuera del umbral.*** !!!***
+⚠️ **El cuadro de mando de cirugía electiva del AIHW llevaba unos 380 días sin actualizarse** cuando lo
+consulté: la referencia nacional está vieja.
+
+**Nueva Zelanda — la primera vez que esta KB ve a un regulador RETIRAR la métrica en vez de incumplirla.**
+El objetivo vigente es **cuatro meses, 95 % para 2030**, con escalones **63 % (2024/25), 67 % (2025/26) y
+71 % (2026/27)**, y aplica también a la primera valoración por especialista. **A marzo de 2026: 64,9 %,
+desde 57,3 % un año antes**, con el estado del objetivo pasando de «Feasible» a «Probable» — es decir,
+**por debajo de su propio escalón de 67 % para 2025/26.**
+🔴 **Y los ESPI (*Elective Services Patient Flow Indicators*) desaparecieron: la página de Health New
+Zealand que los explicaba fue retirada y los resultados ESPI ya no aparecen en el informe trimestral que
+sustituyó al anterior.** ⚠️ **La dispersión regional que el agregado esconde es enorme: Wairarapa y
+MidCentral en 95 %, Northland y Southern con más del 40 % de pacientes por encima del umbral.**
+
+**Japón, Corea del Sur y Singapur — ausencia CON SENTIDO, no silencio** (`G29-6`). La OCDE clasifica a
+**Japón y Corea** entre los países donde **la espera no se considera un problema de política pública**; el
+único dato de experiencia citado para Japón es una encuesta de 2017 en la que **el 56 % de los pacientes
+ingresó dentro de una semana** desde la derivación. De **Singapur** no hay objetivo nacional localizable, y
+un documento de trabajo de la NUS afirma que allí se espera menos que en los otros dos sistemas comparados.
+⇒ **Tres de los cinco mercados sanitarios más sofisticados de APAC no tienen término regulado porque no
+tienen el problema.** 🔴 **CHINA E INDIA: NO CONSULTADAS. Hong Kong y Taiwán: tampoco.**
+
+##### Opportunities — auditar la categoría y reconstruir el indicador que el regulador borró · APAC
+
+- 🥇🥇🥇 **`P106`: auditor de consistencia de CATEGORÍA en Australia, y no existe en el mundo abierto.**
+  `"waiting list" prioritisation health` devuelve **0 repositorios**. El producto no es un reloj: es un
+  **detector de deriva** que compara la distribución de categorías asignadas por procedimiento, servicio y
+  clínico contra la de sus pares. **Armazón: [reory/nhs-performance-dashboard](https://github.com/reory/nhs-performance-dashboard)
+  (MIT verbatim) + DuckDB.** 🔴 **Y el límite va escrito en el entregable: mide VARIACIÓN, no intención.**
+- 🥇🥇 **`P107`: Nueva Zelanda — la DEFINICIÓN es el entregable**, porque el objetivo de resultado se quedó
+  y la especificación de proceso desapareció. Se ancla al cuerpo de reglas de NHS England —la única
+  comparable publicada— **y se declara explícitamente como derivada y no oficial.** El argumento de venta
+  es la dispersión: **95 % en dos distritos y más del 40 % de incumplimiento en otros dos** es un sistema
+  de dos velocidades que el agregado nacional oculta.
+- 🥇 **Australia: la línea base hay que construirla con el dato del cliente**, porque la referencia del
+  AIHW está a ~380 días. [NHSRwaitinglist](https://github.com/nhs-r-community/NHSRwaitinglist) (MIT, 23★)
+  la produce sin esperar a que se publique nada.
+- ⚠️ **Lo que NO hay que intentar vender: cumplimiento de espera en Japón, Corea o Singapur.** No es que
+  esté mal medido: **es que no es un problema de política allí**, y proponerlo señala que no se ha hecho el
+  trabajo. 🔵 **El ángulo APAC correcto para esos tres mercados es otro plano, no éste.**
+
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -3320,6 +3486,77 @@ el obligado tiene que ir a buscar la cifra a otro documento cada vez.
 NRD de ANVISA la vi reproducida por la ABFM, no en el documento de ANVISA.** **México (COFEPRIS),
 Colombia, Chile y Perú: NO CONSULTADOS** (`G28-7`). **La consulta se corrió en ESPAÑOL con términos
 brasileños y argentinos; el cero de México y Colombia es un cero NO BUSCADO, no un cero medido.**
+
+#### Lista de espera y tiempo máximo garantizado (c29, 2026-12-10) — 🥇 **LATAM NO LLEGA ÚLTIMA: CHILE TIENE LA CONSECUENCIA JURÍDICA MÁS FUERTE DE LAS ONCE JURISDICCIONES MEDIDAS.** LO QUE FALTA AQUÍ NO ES LA NORMA, ES EL SOFTWARE
+
+**Chile — el derecho exigible, y es lo más fuerte del plano entero en términos jurídicos.** La **garantía
+de oportunidad** del **GES (ex AUGE)** fija un tiempo máximo por problema de salud garantizado — **90
+problemas en 2026**, tras las tres incorporaciones del nuevo decreto GES de 2025 (tratamiento
+farmacológico tras alta por cirrosis hepática; tratamiento hospitalario de menores de 15 años con
+depresión grave refractaria o psicótica con riesgo suicida; cesación del consumo de tabaco desde los 25
+años). **Si el primer prestador no atiende a tiempo, el asegurador DEBE designar otro, y el plazo
+contempla ese traspaso.** El afiliado reclama por **incumplimiento de garantía de oportunidad** y, si
+vuelve a fallar, **escala a la Superintendencia de Salud.**
+🔴 **Y hay cifra oficial del propio obligado: con corte a 2026-06-30, 68.878 garantías de oportunidad GES
+RETRASADAS** en los 29 Servicios de Salud y Hospital Digital (Glosa N.º 06, MINSAL). **En paralelo, la
+lista No GES: 2.088.245 personas esperando primera consulta de especialidad a marzo de 2026**, con las
+consultas nuevas bajando y **las intervenciones pendientes subiendo.**
+
+**Colombia — umbrales por especialidad, fijados en 2025 y en Fase I.** La **Resolución 2117 de 2025** del
+Ministerio de Salud adoptó el **Modelo de Gestión de Tiempos de Espera (MGTE)**, y la **Circular Externa
+038 de 2025** fijó los estándares de oportunidad evaluables en la **Fase I (meses 0-6)**: **pediatría 5
+días · obstetricia 8 · ginecología 10 · psiquiatría 10 · medicina interna 15.**
+
+**Brasil — no hay máximo nacional localizado, y por eso la fila se gestiona con ROBOTS.** El **SISREG** del
+**DATASUS** regula camas y citas del SUS y **mide** el tiempo medio de espera por procedimiento en cada
+central de regulación, pero **no se localizó norma federal que fije un máximo.** Estado medido: en **Río de
+Janeiro**, más de **1 millón** de solicitudes esperando agendamiento y una espera media de **122 días**
+para atención especializada, **un 62,6 % más que los ~75 días de 2023**. En **Amazonas**, un diputado
+federal formalizó en junio de 2026 denuncias ante la SES-AM y el **MPAM** por **esperas superiores a un año
+y fallos técnicos recurrentes** del sistema estatal.
+⇒ ***!!! **Y AQUÍ ESTÁ EL HALLAZGO DE FORMA DE LA REGIÓN (`Trend 108`): DONDE EL REGULADOR NO PUBLICA NI
+DATO NI API, LA OFERTA ABIERTA APARECE COMO ROBOT CONTRA LA PANTALLA DEL ESTADO.** `SISREG` devuelve **96
+repositorios** y lo que hay es **RPA**: [thais-bm/Sisreg-Bot](https://github.com/thais-bm/Sisreg-Bot)
+(consultas al SISREG de Manaos **desde Discord, con Playwright**, sin concesión),
+[Mrpac6689/AutoReg](https://github.com/Mrpac6689/AutoReg) (operación automatizada concomitante de SISREG y
+G-HOSP en Río Branco, **GPL-3.0 bilingüe, empujado 2026-12-04**) y
+[isamartins-engcomput/portalTransparencia-SISREG-CR](https://github.com/isamartins-engcomput/portalTransparencia-SISREG-CR)
+(**el portal de transparencia de las filas que el obligado no publicó**, escrito por terceros, sin
+concesión). **Techo de la órbita: 5★. Ni un cliente de API, porque no hay API.*** !!!***
+
+**Costa Rica — y es un diseño distinto que conviene conocer.** Un decreto de 2026 **prioriza por RIESGO
+CLÍNICO en lugar de por tiempo de espera solamente**, con los casos más urgentes a resolver en **menos de
+24 horas**, sobre un fondo de **más de 1,4 millones de personas** esperando cita o procedimiento.
+⇒ **Es la única jurisdicción del plano que sustituye el orden temporal por un orden clínico declarado.**
+
+**México, Argentina y Uruguay: BUSCADOS Y NO ENCONTRADOS** (`G29-7`). La consulta que devolvió limpiamente
+Colombia, Chile, Brasil y Costa Rica **no devolvió nada de los tres.** No concluyo que no exista norma:
+concluyo que **no es localizable con la consulta que sí funcionó para los otros cuatro.**
+
+##### Opportunities — la norma está, el software no · LATAM
+
+- 🥇🥇🥇 **`P105`: el EXPEDIENTE de la garantía GES incumplida, y el entregable no es un cuadro de mando.**
+  Chile es la única jurisdicción del plano donde el incumplimiento **genera un derecho con ruta de reclamo
+  administrativa**, así que lo que hay que producir es **el expediente que esa ruta necesita**: problema
+  GES, fecha de confirmación diagnóstica, umbral aplicable, prestador asignado, designación alternativa y
+  el reloj. **Piezas: [NHSRwaitinglist](https://github.com/nhs-r-community/NHSRwaitinglist) (MIT, teoría de
+  colas) para dimensionar capacidad por problema + [dhis2/dhis2-core](https://github.com/dhis2/dhis2-core)
+  (BSD-3-Clause, empujado el día de este pase) como agregación territorial** — **DHIS2 ya es el canal de
+  reporte en la región, así que no se introduce herramienta nueva.** 🔵 **Y hay cifra para dimensionar la
+  venta sin pedir dato al cliente: 68.878 garantías vencidas.**
+- 🥇🥇 **Brasil: escribir en MIT el equivalente de los robots que ya existen.** Es la única parte del plano
+  donde el nivel de entrada abierto está **realmente ocupado** — y **ninguna de las dos piezas vivas es
+  adoptable: `AutoReg` es GPL-3.0 y `Sisreg-Bot` no tiene concesión.** ⚠️ **Y decirlo con el riesgo
+  delante: la RPA contra un sistema estatal depende de que la pantalla no cambie, no tiene contrato de
+  interfaz, y la vía sostenible es pedir la API.** El puente es honesto como transición, no como producto.
+- 🥇 **Colombia: los cinco umbrales por especialidad son CONFIGURACIÓN inmediata** (`P103`), y la Fase I
+  del MGTE da una ventana de adopción con el regulador ya comprometido.
+- 🥇 **Costa Rica: el motor de priorización por riesgo clínico es el mismo artefacto que Australia
+  necesita** (`P106`), con el signo invertido — allí se audita la categoría asignada, aquí se **produce**.
+  **Una pieza, dos mercados.**
+- ⚠️ **Hueco nominado y barato: México, Argentina y Uruguay con consultas en el idioma y la terminología
+  locales** («oportunidad», «turno», «interconsulta»), que es lo que faltó en este pase.
+
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -5893,3 +6130,73 @@ de OpenREM que declara `dozimetrix` (`P97`), **con la advertencia de que ese sup
 libre para uso comercial» —que siguen publicando su ficha de agregador y una página de NICE— está muerta
 desde el 2025-12-02 (`plotly==5.24.1`, verificado en el `requirements.txt`), mientras que el riesgo real,
 `django>=3.2.25,<4` con Django 3.2 EOL desde abril de 2024, no lo menciona nadie y es presupuestable.**
+
+## Pase 2026-12-10 (c29) — el plano de la lista de espera: **ninguna jurisdicción regula la espera, cada una regula un TÉRMINO DISTINTO de la misma fórmula**, y la oferta abierta no es ausencia ni producto sino un **CORPUS DE PORTFOLIO** de 40 repos con techo de 4★
+
+### La ley cruzada de regiones
+
+Las once jurisdicciones medidas instancian la misma expresión —
+`incumplimiento = (parada − arranque) > umbral(prioridad)` — **y lo que cambia no es el valor del umbral,
+es CUÁL DE LOS CUATRO TÉRMINOS está escrito en la norma.** Inglaterra regula **el arranque y la parada**;
+España está legislando **el arranque y la integridad del registro**; Portugal y Colombia, **el umbral por
+prestación**; Australia, **la prioridad** (y deja su criterio de asignación sin estandarizar); Noruega
+convierte **el umbral en variable clínica**; Chile regula **la consecuencia**; Dinamarca, **la sanción**;
+Canadá, **el umbral de sólo cinco áreas**; EE. UU., **nada salvo para veteranos, donde el incumplimiento
+PAGA**; Nueva Zelanda fijó el umbral y **borró sus indicadores de proceso**.
+
+⇒ ***!!! **UN PRODUCTO QUE CALCULA «DÍAS ESPERADOS» NO ES UN PRODUCTO DE CUMPLIMIENTO EN NINGUNA DE LAS
+ONCE, PORQUE EN NINGUNA ES ESE EL OBJETO REGULADO. El entregable correcto es un reloj cuyas reglas de
+arranque, parada y umbral sean CONFIGURACIÓN Y NO CÓDIGO, más una TABLA DE PARÁMETROS POR
+JURISDICCIÓN** (`P103`).*** !!!***
+
+🔵 **Y esto PAGA la nominación (d) de `financial` pase 29 en su CUARTA INDUSTRIA.** Cinco planos de la
+flota convergen ya en la misma primitiva ausente: `gaming` c44 (reloj consciente de jurisdicción), `gaming`
+c45 (umbrales por jurisdicción), `legal` 32 (dominio de barrido por jurisdicción), `financial` 29 (corte y
+ciclo por mercado) y éste. **Es el primero que ENUMERA Y ATRIBUYE los cuatro términos a norma concreta, y
+el primero con columna `source_quality` para que las casillas no localizadas sigan visibles.**
+
+### Cifras añadidas en este pase
+
+| Cifra | Valor | Fuente / fecha |
+|---|---|---|
+| Inglaterra, cumplimiento de 18 semanas | **65,3 %** (marzo 2026) → **65,0 %** (abril 2026); 59,8 % un año antes | secundaria, análisis sectorial |
+| Inglaterra, objetivo | **92 % en 2029**; escalón **65 % marzo 2026 CUMPLIDO**; >4 de cada 10 *trusts* sin la mejora exigida | secundaria |
+| Chile, garantías GES retrasadas | **68.878** a **2026-06-30** | MINSAL, Glosa N.º 06 (no abierta, `G29-1`) |
+| Chile, lista No GES | **2.088.245** esperando primera consulta de especialidad, marzo 2026 | secundaria |
+| Brasil, Río de Janeiro | **>1.000.000** solicitudes; **122 días** de espera media (+62,6 % sobre ~75 días de 2023) | secundaria |
+| Costa Rica | **>1.400.000** personas esperando cita o procedimiento | secundaria |
+| Nueva Zelanda | **64,9 %** a cuatro meses (marzo 2026), contra escalón de **67 %** para 2025/26 | factsheet de gobierno (no abierta) |
+| Colombia, Fase I MGTE | **5 / 8 / 10 / 10 / 15** días por especialidad | Circular Externa 038 de 2025 (no abierta) |
+| EE. UU. (VA) | **20 / 28 días**, **30 / 60 minutos** | 38 CFR § 17.4040, vía fuentes secundarias (`G29-2`) |
+| Oferta abierta del plano | **40 repos**, **0 productos**, techo **4★**, **82,5 % sin fichero de licencia** | medición propia, `search/repositories` |
+| Capa agéntica del plano | **0 exacto** en 4 de 5 consultas entrecomilladas | medición propia |
+| Órbita SISREG (Brasil) | **96 repos**, techo **5★**, y lo que hay es **RPA** | medición propia |
+
+### Tamaño — y aquí hay que negarse a dar un número
+
+🔴 **NO LOCALICÉ CIFRA PROPIA DEL PLANO.** No hay estimación de mercado de «software de gestión de lista de
+espera» separable del mercado de software hospitalario, y **inventar una por descomposición sería
+exactamente lo que los pases 20, 21 y 28 de esta KB prohibieron.** Lo que sí hay es contexto sectorial,
+útil para encuadrar y no para dimensionar: **North America concentró el 44,5 % del mercado global de IA en
+salud en 2025**; la inversión en salud digital alcanzó **4.000 M USD en el 1T de 2026, un 33 % más que un
+año antes**; de **690 proveedores de salud digital identificados por la Comisión Europea, 196 tienen sede
+en la UE-27 y 345 en EE. UU.**, y los europeos están sobre todo en TI sanitaria y administrativa, con
+presencia limitada en IA; y el coste medio de una brecha sanitaria es de **7,42 M USD**, el más alto de
+cualquier industria.
+
+⇒ **La forma de dimensionar este plano no es un TAM: es CONTAR OBLIGADOS.** 29 Servicios de Salud en
+Chile; los *trusts* de agudos de Inglaterra con su 4-de-10 incumpliendo la mejora exigida; las
+jurisdicciones estatales australianas; los distritos neozelandeses con dos velocidades. **Cada obligado es
+una instancia de la misma tabla de parámetros.**
+
+### Oportunidades por región — puntero
+
+Las oportunidades de este pase están colocadas **en las cuatro subsecciones de
+`## Opportunities by region`**, cada una con su propio apartado `##### Opportunities` de c29:
+**North America** (el reloj que factura en el VA y las diez familias quirúrgicas que CIHI no mide),
+**EMEA** (la única receta ejecutable hoy, y España legislando la trazabilidad),
+**APAC** (auditar la categoría en Australia y reconstruir el indicador que Nueva Zelanda borró) y
+**LATAM** (el expediente GES, y escribir en MIT los robots brasileños que ya existen).
+🔵 **Y la corrección del prior de la flota, por tercera vez en tres pases: LATAM NO LLEGA ÚLTIMA. Chile
+tiene la consecuencia jurídica MÁS FUERTE de las once jurisdicciones medidas. Lo que falta en LATAM no es
+la norma: es el software.**

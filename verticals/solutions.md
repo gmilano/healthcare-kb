@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -1080,3 +1080,41 @@ PRESUPUESTO del plano en un documento de contratación en vez de en un informe d
   resúmenes de informes de pago. **No sé la cuota de ninguna.**
 - **No hay módulo de dosis en ningún EMR abierto**, y no es que no lo liste: busqué el sustrato de
   aplicación con 17 tokens (ver `repos/foundations.md`) y la capa no existe.
+
+## Pase 2026-12-10 (c29) — la vertical de la LISTA DE ESPERA: **no hay «Odoo» y la razón es nueva en esta KB** — el nivel de entrada lo ocupa **un módulo dentro del sistema de otro**, y en LATAM lo ocupa **un robot que teclea en la pantalla del Estado**
+
+En 28 pases esta KB ha encontrado cuatro razones para que no haya un «Odoo» de un plano: el nivel de
+entrada está **prohibido** (c19, órgano), **ocupado por un sistema estatal gratuito** (c20, sangre),
+**ocupado por un oligopolio** (c22, final de la vida) o **el plano no es un sistema** (c23, sepsis).
+**Este plano aporta la quinta: la lista de espera NO ES UN PRODUCTO EN NINGÚN MERCADO, es un MÓDULO del
+sistema de admisiones que el hospital ya tiene** — y por eso no hay nada que instalar, ni abierto ni
+cerrado.
+
+### Lo que realmente ocupa el nivel de entrada, por región
+
+| Región | Qué ocupa el nivel de entrada | Licencia / naturaleza | Qué puede hacer un estudio encima |
+|---|---|---|---|
+| **EMEA** (Inglaterra) | El módulo de *patient administration* del **PAS/EPR** ya instalado, más **la estadística RTT publicada** como fuente de verdad externa | propietario (el PAS) + **OGL v3.0** (el dato) | **Validación y predicción de incumplimiento al lado**, sin tocar el PAS: es exactamente lo que hace [reory/nhs-performance-dashboard](https://github.com/reory/nhs-performance-dashboard) (**MIT verbatim**, inv `244c9ed9d8b2`) con DuckDB. **El reloj vive en el PAS; la alarma puede vivir fuera.** |
+| **EMEA** (Portugal, España) | El sistema de gestión hospitalaria del SNS, con los **TMRG** / el **SILE** como obligación de reporte | propietario / estatal | **La tabla de parámetros por jurisdicción y el motor de umbral por prestación** (`P103`): en Portugal el umbral es por prestación y prioridad, y eso es configuración, no desarrollo. |
+| **APAC** (Australia, Nueva Zelanda) | El sistema de *elective surgery waiting list* de cada jurisdicción estatal | propietario / estatal | **Auditor de consistencia de CATEGORÍA** (`P106`), porque el umbral es exacto y el criterio de entrada al umbral no lo es. En NZ, **reconstruir los indicadores de flujo que el regulador retiró** (`P107`). |
+| **LATAM** (Brasil) | 🔴 **El SISREG del DATASUS — cerrado, sin API pública, y el nivel de entrada abierto lo ocupan ROBOTS DE INTERFAZ** | el sistema es estatal; los robots, **sin concesión o GPL-3.0** | **Es el único sitio del plano donde el nivel de entrada abierto está REALMENTE ocupado, y por RPA.** [Mrpac6689/AutoReg](https://github.com/Mrpac6689/AutoReg) (GPL-3.0 bilingüe, empujado 2026-12-04) y [thais-bm/Sisreg-Bot](https://github.com/thais-bm/Sisreg-Bot) (Playwright, sin concesión). ⚠️ **Ninguno de los dos es adoptable como está**: uno es copyleft, el otro no tiene licencia. **La oportunidad es escribir el equivalente en MIT.** |
+| **LATAM** (Chile) | El sistema de gestión del GES en los 29 Servicios de Salud + **Hospital Digital** | estatal | **El expediente de la garantía incumplida**, porque en Chile el incumplimiento genera un **derecho exigible con ruta de reclamo a la Superintendencia** (`P105`). |
+| **North America** | El EHR (Epic / Cerner / Oscar en Canadá) y, para veteranos, el sistema del **VA** | propietario | **El disparador de elegibilidad**: en EE. UU. el incumplimiento de los 20 / 28 días **habilita atención pagada fuera**, así que el cálculo del umbral **mueve dinero** (`P104`). |
+
+### Las plataformas abiertas que **podrían** alojar el reloj, y lo que les falta exactamente
+
+| Plataforma | Licencia (verificada por bytes 2026-12-10) | ★ / `pushed` | Lo que ya trae | Lo que le falta para este plano |
+|---|---|---|---|---|
+| [openemr/openemr](https://github.com/openemr/openemr) | **GPL-3.0**, `LICENSE` 35.147 B, md5raw `d32239bcb673` | 5.683★ / **2026-12-09** | agenda, episodios, derivaciones | **el reloj**: no hay arranque/parada configurable ni umbral por prioridad |
+| [openmrs/openmrs-core](https://github.com/openmrs/openmrs-core) | badge **NOASSERTION** (aviso propio) | 2.020★ / **2026-12-09** | modelo clínico extensible | la lista de espera **no es un concepto del modelo** |
+| [dhis2/dhis2-core](https://github.com/dhis2/dhis2-core) | **BSD-3-Clause**, `LICENSE` 1.517 B, titular University of Oslo | 362★ / **2026-12-10** | agregación, indicadores, reporte territorial | el caso **individual**: DHIS2 agrega, no sigue a un paciente por el reloj |
+| [HospitalRun/hospitalrun-frontend](https://github.com/HospitalRun/hospitalrun-frontend) | **MIT verbatim**, inv `244c9ed9d8b2`, `package.json` concuerda | 6.884★ / 🔴 **2023-01-09** | front de hospital completo | **está muerto hace casi cuatro años.** No partir de aquí. |
+| [arshc0der/Operation-Scheduler-For-Hospital-Management](https://github.com/arshc0der/Operation-Scheduler-For-Hospital-Management) | **MIT verbatim**, inv `244c9ed9d8b2` | 3★ / 2025-08-25 | programación de quirófano con reordenación por urgencia | es **la capa de abajo**: el recurso, no la cola |
+
+⇒ 📌 **LA RECOMENDACIÓN DE VERTICAL DE ESTE PLANO, Y ES DISTINTA A LAS 28 ANTERIORES: NO SE PARTE DE UNA
+PLATAFORMA. Se parte de `NHSRwaitinglist` (MIT, teoría de colas) + la estadística pública + una tabla de
+parámetros por jurisdicción, y se ENTREGA AL LADO del sistema de admisiones que el cliente ya tiene.**
+El motivo es el `Trend 102`: lo regulado es el reloj, el reloj ya vive en el PAS del cliente, y **sustituir
+el PAS no está en el perímetro de ningún encargo razonable.** 🔵 **Lo que sí está es la alarma, la
+validación, el auditor de categoría y el expediente de incumplimiento** — cuatro entregables que no
+requieren tocar el sistema de registro.

@@ -1,12 +1,84 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-12-10 (c29) — cuatro correcciones de INSTRUMENTO, y tres son defectos de la propia flota: la sonda que **para en el primer `200`**, el canal de concesión **que nadie ha sondeado en 29 pases**, el **quinto modo de fallo** del invariante MIT y **las dos anclas de `financial` que no están bajo la misma receta**
+
+**Lo vivo del substrato de este plano es poco; lo vivo de la METROLOGÍA es mucho. Las cuatro lecciones son
+de instrumento antes que de licencia, y las tres primeras invalidan fichas ya publicadas:**
+
+**1. 🔴 `Trend 103` — LA SONDA DE LICENCIA NO PUEDE PARAR EN EL PRIMER `200`, Y PARANDO FABRIQUÉ UN
+DEFECTO FALSO SOBRE LA MEJOR PIEZA DEL PLANO.** `nhs-r-community/NHSRwaitinglist` (23★) devuelve `LICENSE`
+con **HTTP 200 y 53 bytes** que son `YEAR:` y `COPYRIGHT HOLDER:` — dos parámetros, no una concesión. **La
+concesión está en `LICENSE.md` (1.082 B, MIT verbatim) y mi bucle nunca llegó porque hacía `break`.**
+📌 **Recoged TODAS las rutas que devuelvan 200 y reconciliadlas.** **Es la INVERSA EXACTA de `T224` de
+`financial`:** aquélla avisaba de **falsas AUSENCIAS** (que nadie caza porque nadie lee un fichero que cree
+inexistente); ésta produce **falsas PRESENCIAS DE DEFECTO**. **Mismo error de fondo: una lista de rutas
+tratada como `switch` en vez de como conjunto.**
+
+**2. 🔴 `Trend 105` — EL CANAL DE CONCESIÓN QUE LA FLOTA NO HA SONDEADO EN 29 PASES ES EL MANIFIESTO DEL
+PAQUETE, Y EL ECOSISTEMA QUE INVALIDA ES EL DE LA ANALÍTICA SANITARIA.** En R la concesión va en
+`DESCRIPTION`; el fichero `LICENSE` es, por diseño, el bloque de parámetros. Tres repos de la misma
+comunidad, tres combinaciones:
+
+| Repo | `DESCRIPTION` | Fichero `LICENSE` |
+|---|---|---|
+| [nhs-r-community/NHSRwaitinglist](https://github.com/nhs-r-community/NHSRwaitinglist) | `MIT + file LICENSE` | **53 B**, dos campos |
+| [nhs-r-community/NHSRplotthedots](https://github.com/nhs-r-community/NHSRplotthedots) | `MIT + file LICENSE` | **45 B**, dos campos |
+| [nhs-r-community/NHSRdatasets](https://github.com/nhs-r-community/NHSRdatasets) | **`CC0`** | **404: no existe** |
+
+**El tercero es concesión correcta con CERO ficheros de licencia: una falsa ausencia perfecta.**
+📌 **Añadid `DESCRIPTION`, `package.json`, `pyproject.toml`, `setup.py`, `Cargo.toml`, `pom.xml` y
+`composer.json` a la sonda en las doce KBs.** ⚠️ **Y el canal no es infalible, medido en los dos sentidos:**
+`nascimentofilipe/waitlist-api` tiene `pom.xml` **sin campo de licencia** (no rescata: sigue sin concesión)
+y `openemr/openemr` lleva **`"GNU GPL"` en `package.json` y `"GPL-3.0-or-later"` en `composer.json`** —
+**dos manifiestos, dos grafías de la misma licencia, en un repo de 5.683★.**
+
+**3. 🔴 `Trend 104` — QUINTO MODO DE FALLO DEL INVARIANTE MIT, Y SE ARREGLA CON UN `sed`: EL TÍTULO EN
+MARKDOWN.** `# MIT License` no dispara la normalización de `T219`, deja `#MITLicense` al quitar el blanco,
+y el invariante se desplaza **un carácter**: `20de35c45ae9` (870 car.) en vez de `244c9ed9d8b2` (869).
+**Fix: `sed -E 's/^#+[[:space:]]*//'` delante.** ✅ **REGRESIÓN 4/4 sin cambio** (`reory`, `arshc0der`,
+`insightful-algorithms` y **`cstroie/dozimetrix`, el ancla de c28, que reproduce su `md5raw 42ef469e802b`
+al dígito**) **y 2/2 negativos genuinos seguidos rechazados** (`Waitwise` `5c67a609e3c8`, `devon_rtt_model`
+BSD-3 `f6c543ca5342`). 🔴 **El sesgo tenía DIRECCIÓN: `LICENSE.md` con título Markdown es la convención de
+los proyectos que escriben documentación, así que el modo 5 sesgaba contra los proyectos MEJOR
+DOCUMENTADOS. Cuatro de los cinco modos del invariante sesgan contra señales de calidad o de procedencia.**
+
+✅ **EL INVARIANTE, RE-ANCLADO PRIMERA MANO SOBRE 8 FICHEROS DE ESTE PASE: 7 conteos de bytes distintos
+(1.066 · 1.068 · 1.070 · 1.071 · 1.073 · 1.078 · 1.082 — 16 bytes de dispersión), 2 conteos de líneas
+(20 y 21) y 2 rutas distintas (`LICENSE` y `LICENSE.md`) ⇒ UN SOLO VALOR, `244c9ed9d8b2`.** Es la
+demostración más amplia que la flota tiene de que **la aritmética de bytes no podía funcionar y el
+invariante sí.**
+
+**4. 🔴 `Trend 106` — LAS DOS ANCLAS DE `financial` NO ESTÁN BAJO LA MISMA RECETA, Y LA DIFERENCIA ES UNA
+LÍNEA DE 37 CARACTERES.** Medí `prowide/prowide-core` (`LICENSE.txt`, 11.358 B, y reproduzco su conteo y su
+`sha256ns` al dígito): la receta **`sha256ns`** da **`ddacef491153` / 8.641 car.** y la receta **`T219`**
+da **`3d6b0b34f44c` / 8.604 car.** **`8.641 − 8.604 = 37` = exactamente la línea
+`Copyright [yyyy] [name of copyright owner]` del apéndice Apache sin blancos. Asertado, no inferido.**
+⇒ **El ancla Apache publicada es `sha256ns`; el ancla MIT es `T219`. Ninguna está mal: lo que está mal es
+compararlas.** 📌 **Para Apache usad `sha256ns`; el invariante MIT BORRA la plantilla de copyright del
+apéndice y por tanto no puede ser la huella de Apache.**
+
+**5. ⚠️ `Trend 111` — CORRIJO EL `Trend 95` DE c28 CON MEDIDA PROPIA: no es «DNS y no proxy», son DOS
+CAPAS.** La resolución de nombres falla (`Errno -2`) **y** el proxy rechaza el `CONNECT` por su cuenta
+(**12/12 `connect_rejected, HTTP 403`**, con el diagnóstico citado), con `raw.githubusercontent.com` como
+control positivo. **La diferencia importa: si sólo fallara el DNS, pasar la IP a mano funcionaría.** ⇒
+**Queda CERRADA en negativo, por medida, la familia «probar otra ruta, otro formato, otro idioma» para las
+doce KBs.** Es una **lista blanca de hosts.**
+
+**6. 🔵 EL SEÑUELO DE ESTE PLANO NO ES UNA LICENCIA, ES UNA CIFRA DE ESTRELLAS.**
+[HospitalRun/hospitalrun-frontend](https://github.com/HospitalRun/hospitalrun-frontend) es la plataforma
+sanitaria **MIT más estrellada** que este pase ha medido —**6.884★, MIT verbatim, `package.json`
+concordante**— y **está muerta desde 2023-01-09**, casi cuatro años. **Las estrellas no caducan y el
+proyecto sí.** Un censo ordenado por estrellas lo pone primero y es la peor recomendación posible del
+plano. ⇒ **Ordenad por `pushed_at`, no por `stargazers_count`**; para contraste, en este mismo pase
+`dhis2/dhis2-core` se empujó **el día del pase** y `openemr` y `openmrs-core` **el día anterior**.
 
 ## 2026-12-09 (c28) — el substrato de la dosis suma **4.454★** y la capa que lo usa **0★**, el incumbente del plano **NO ESTÁ EN GITHUB**, y la objeción de licencia que mataría el plano se levantó hace **un año** sin que ninguna ficha lo recoja
 

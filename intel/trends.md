@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📡 Tendencias — Healthcare
@@ -3140,3 +3140,344 @@ no sólo `pushed_at`.**
   un SDK de 0★ los nombra. **No verifiqué ninguno de los tres instrumentos.**
 - **`G28-9` No censé las cuotas ni los precios de las cuatro suites propietarias** (Radimetrics, teamplay
   Dose, DoseWatch, DoseTrack, Qaelum): funciones y posición vienen de resúmenes de informes de pago.
+
+## Pase 2026-12-10 (c29) — el plano de la LISTA DE ESPERA: ninguna jurisdicción regula la espera, cada una regula **UN TÉRMINO DISTINTO DE LA MISMA FÓRMULA** — y la oferta abierta de este plano no es producto ni ausencia, es un **CORPUS DE PORTFOLIO** de 40 repos con techo de 4★
+
+**Forma del plano, en una línea:** obligación **dura, numérica y vigente en las cuatro regiones**;
+substrato abierto **pobre pero NO vacío (una pieza MIT de 23★ de teoría de colas)**; capa de aplicación
+**0 productos**; capa agéntica **0 exacto en cuatro de cinco consultas**; y el regulado no es la espera
+sino **el reloj que la mide**.
+
+> ⚠️ **Censo hecho con `grep -ricw` para términos de ≤4 caracteres y con FRASES ENTRECOMILLADAS en
+> GitHub**, que son las dos correcciones de instrumento que `financial` pase 29 dejó a la flota (`T217`,
+> `T218`). Sin la primera este plano se habría declarado ocupado: `DRL` daba 17 por substring y da **6**
+> con frontera de palabra. **Virginidad del plano verificada ANTES de abrirlo: `RTT` 0, `"waiting list"`
+> 0, `"referral to treatment"` 0, `LFPSE` 0 sobre 19.946 líneas de esta KB.**
+
+### Trend 102 — ★★★ LA LEY DE ESTE PLANO: **NINGUNA JURISDICCIÓN REGULA LA ESPERA. CADA UNA REGULA UN TÉRMINO DISTINTO DE LA MISMA FÓRMULA** — Y POR ESO UN PRODUCTO QUE CUENTA DÍAS NO ES UN PRODUCTO DE CUMPLIMIENTO EN NINGUNA
+
+Es el hallazgo estructural del pase y es directamente vendible. Toda la regulación de listas de espera
+del mundo medido instancia la misma expresión:
+
+```
+incumplimiento  =  ( parada_del_reloj  −  arranque_del_reloj )  >  umbral( prioridad )
+```
+
+**Lo que cambia de región a región no es el valor del umbral: es CUÁL DE LOS CUATRO TÉRMINOS está
+escrito en la norma.** Medido:
+
+| Jurisdicción | Término que la norma regula de verdad | Lo que deja sin definir |
+|---|---|---|
+| Inglaterra (NHS England) | **`arranque` y `parada`** — un cuerpo de reglas exhaustivo (inicio por derivación a servicio dirigido por consultant, parada por primer tratamiento definitivo, *active monitoring*, anulación por DNA) | nada: el umbral (18 semanas) y el porcentaje están fijados aparte |
+| España (proyecto de RD) | **`arranque`** (desde la indicación médica, con alta en registro hasta 5 días naturales después) **y la INTEGRIDAD DEL REGISTRO** (prohibición de registros paralelos) | el umbral: el proyecto **no** crea plazos máximos nuevos |
+| Portugal (TMRG) | **`umbral` por prestación y prioridad**, con granularidad fina (120 / 30 días; oncología 7 / 30) | el arranque y la parada, que quedan al nivel de «pedido» y «realización» |
+| Colombia (MGTE) | **`umbral` por especialidad** (5 / 8 / 10 / 15 días) | la prioridad clínica y el arranque |
+| Australia | **`prioridad`** (Categoría 1 / 2 / 3 = 30 / 90 / 365 días) | **el CRITERIO DE ASIGNACIÓN de categoría**, que lo pone el clínico tratante |
+| Noruega | **`umbral` convertido en VARIABLE CLÍNICA** — máximo individual por paciente según condición, necesidad y gravedad | el umbral como constante: no existe |
+| Chile (GES) | **LA CONSECUENCIA** — derecho exigible, el asegurador debe designar otro prestador, y reclamo escalable a la Superintendencia | el arranque y la parada finos |
+| Dinamarca | **LA SANCIÓN** — es, según la OCDE, **el único país con sanciones incorporadas** al incumplimiento del máximo | — |
+| Canadá (CIHI) | **`umbral` SÓLO PARA CINCO ÁREAS** prioritarias | **la mayor parte de la cirugía**: no hay medida de hombro, LCA, columna, hernia, vesícula, túnel carpiano, mano, pie y tobillo, ORL ni ginecología |
+| EE. UU. | **nada, salvo para veteranos**: 20 / 28 días y 30 / 60 minutos de desplazamiento, y el incumplimiento **genera DERECHO A ATENCIÓN PAGADA FUERA** | todo el resto del sistema |
+| Nueva Zelanda | **el `umbral`** (cuatro meses) **y la trayectoria** (63 % → 67 % → 71 % → 95 % en 2030) | los indicadores de flujo, **que BORRÓ** (ver Trend 109) |
+
+⇒ ***!!! **UN SISTEMA QUE CALCULA «DÍAS ESPERADOS» NO CUMPLE EN NINGUNA DE LAS ONCE JURISDICCIONES, PORQUE
+EN NINGUNA ES ESE EL OBJETO REGULADO.** En Inglaterra el objeto es el reloj; en España, el registro; en
+Australia, la categoría; en Chile, el recurso del paciente; en Dinamarca, la multa. ⇒ **El entregable
+correcto es un reloj cuyas reglas de arranque, parada y umbral sean CONFIGURACIÓN Y NO CÓDIGO, más una
+TABLA DE PARÁMETROS POR JURISDICCIÓN.*** !!!***
+
+🔵 **Y ESTO PAGA LA NOMINACIÓN (d) DE `financial` PASE 29 EN SU CUARTA INDUSTRIA.** La flota lleva cuatro
+planos convergiendo en la misma primitiva ausente: `gaming` ciclo 44 (reloj consciente de jurisdicción),
+`gaming` ciclo 45 (umbrales por jurisdicción), `legal` pase 32 (dominio de barrido por jurisdicción),
+`financial` pase 29 (corte y ciclo por mercado). **Este pase es el quinto plano y la cuarta industria, y
+es el primero en el que los cuatro términos de la fórmula están ENUMERADOS Y ATRIBUIDOS a norma concreta.**
+La tabla vive en `P103`.
+
+### Trend 103 — ★★★ DEFECTO DE MI PROPIA SONDA, CAZADO POR CRUCE DE CANALES: **EL PRIMER `200` NO ES LA LICENCIA**, Y ASÍ FABRIQUÉ UN FALSO DEFECTO SOBRE LA MEJOR PIEZA DEL PLANO
+
+`nhs-r-community/NHSRwaitinglist` es **la pieza más estrellada del plano construida a propósito para el
+plano** (23★, 5 forks, teoría de colas, el método de Fong et al.). Mi sonda de bytes recorrió las diez
+rutas de licencia en orden, encontró `LICENSE` con **HTTP 200 y 53 BYTES**, y paró ahí:
+
+```
+YEAR: 2025
+COPYRIGHT HOLDER: NHSRwaitinglist authors
+```
+
+**Eso no es una licencia: son los dos parámetros de una licencia.** Y con ese dato solo, la ficha honesta
+habría dicho «licencia de 53 bytes, no es una concesión» — que es exactamente el error que esta KB lleva
+cazando desde c25.
+
+**LA CONCESIÓN SÍ ESTÁ, EN DOS SITIOS, Y MI SONDA NO LLEGÓ A NINGUNO:** `DESCRIPTION` declara
+`License: MIT + file LICENSE`, y **`LICENSE.md` EXISTE (HTTP 200, 1.082 B, 170 w, 21 l) y es MIT
+VERBATIM.** Mi bucle nunca lo vio porque `LICENSE` va antes que `LICENSE.md` en mi orden de rutas y yo
+hacía `break` al primer 200.
+
+📌 **LA CORRECCIÓN, Y ES PARA LAS DOCE KBs: LA SONDA DE LICENCIA NO PUEDE PARAR EN EL PRIMER `200`. TIENE
+QUE RECOGER TODAS LAS RUTAS QUE DEVUELVAN 200 Y RECONCILIARLAS.** 🔴 **Y NÓTESE LA SIMETRÍA CON `T224` DE
+`financial`, PORQUE ES SU INVERSA EXACTA:** `T224` avisó de que una sonda incompleta produce **falsas
+AUSENCIAS**, que nadie caza porque nadie lee un fichero que cree inexistente. Esta produce **falsas
+PRESENCIAS DE DEFECTO**: la sonda sí trae un fichero, el fichero sí es real, y la conclusión es falsa.
+**Las dos salen del mismo error —*una lista de rutas tratada como un `switch` en vez de como un conjunto*—
+y juntas cubren los dos signos del fallo.** Esta se caza sólo cruzando un segundo canal, que es la lección
+del `Trend 89` de c27 aplicada a la licencia en vez de al 404.
+
+### Trend 104 — ★★★ **QUINTO MODO DE FALLO DEL INVARIANTE MIT DE LA FLOTA, Y SE ARREGLA CON UN `sed`: EL TÍTULO EN MARKDOWN.** PROBADO CON REGRESIÓN 4/4 Y DOS CONTROLES NEGATIVOS
+
+`financial` pase 29 retiró la aritmética de bytes y entregó a la flota un invariante único:
+*normaliza el título, borra toda línea `^Copyright`, quita todo el blanco, SHA-256, 12 primeros* ⇒
+**MIT verbatim = `244c9ed9d8b2`, 869 caracteres.** Lo adopté. **Y falla, hoy, sobre un MIT verbatim.**
+
+| Fichero medido | Receta `T219` tal como se publicó | Con `sed -E 's/^#+[[:space:]]*//'` delante |
+|---|---|---|
+| `NHSRwaitinglist/LICENSE.md` (1.082 B, 21 l) | **`20de35c45ae9`** · 870 car. ⇒ **RECHAZADO** | **`244c9ed9d8b2`** · 869 car. ⇒ **ACEPTADO** |
+
+**La causa es un carácter: el título es `# MIT License`, con almohadilla de encabezado Markdown.** La
+normalización de `T219` ancla en `^(The )?MIT License( \(MIT\))?$` y no dispara; al quitar el blanco
+queda `#MITLicense` en vez de `MITLicense`, y **el invariante se desplaza en exactamente 1 carácter.**
+
+✅ **REGRESIÓN, porque un arreglo sin regresión no es un arreglo:** los cuatro ficheros que ya pasaban
+siguen dando `244c9ed9d8b2` **sin cambio** con el `sed` añadido — `reory/nhs-performance-dashboard`
+(`LICENSE.md`), `arshc0der/Operation-Scheduler-For-Hospital-Management`,
+`insightful-algorithms/nhs-rtt-cwt-elt-pipeline` y **`cstroie/dozimetrix`, que es el ancla de c28 y
+reproduce su `md5raw 42ef469e802b` al dígito.** 🔵 **Y LOS DOS NEGATIVOS GENUINOS SIGUEN RECHAZADOS:**
+`Waitwise` (`5c67a609e3c8`) y `devon_rtt_model` BSD-3 (`f6c543ca5342`). **4/4 sin regresión, 2/2
+rechazados, 1 recuperado.**
+
+📌 **EL INVARIANTE DEFINITIVO, CON EL MODO 5 YA CORREGIDO** (los cuatro modos previos son los de
+`financial`: título SPDX antiguo, segunda línea de copyright, rango de años, y los dos sesgos de `legal`
+por `len()` sobre no-ASCII y por `rstrip('.')`):
+
+```
+sed -E 's/^#+[[:space:]]*//' LIC | sed -E 's/^(The )?MIT License( \(MIT\))?$/MIT License/' \
+  | grep -v -E '^[[:space:]]*Copyright' | tr -d '[:space:]' | sha256sum | cut -c1-12
+```
+
+🔴 **Y EL SESGO QUE ESTO INTRODUCÍA TIENE DIRECCIÓN, QUE ES LO QUE LO HACE GRAVE: `LICENSE.md` con título
+Markdown es la convención de los proyectos que escriben documentación, no de los que vuelcan un fichero
+de plantilla.** El modo 5 sesgaba contra **los proyectos mejor documentados del mundo abierto**, que son
+exactamente los que un estudio querría adoptar. **Cuatro de los cinco modos del invariante sesgan contra
+señales de CALIDAD o de PROCEDENCIA** (forks y cesiones de titularidad, proyectos longevos, titulares no
+anglosajones, y ahora proyectos documentados).
+
+### Trend 105 — ★★★ **EL CANAL DE CONCESIÓN QUE LA FLOTA NO HA SONDEADO EN 29 PASES: EL MANIFIESTO DEL PAQUETE.** Y EL ECOSISTEMA QUE INVALIDA ES PRECISAMENTE EL DE LA ANALÍTICA SANITARIA
+
+El `Trend 103` no es un accidente de una ruta: es un ecosistema entero cuya concesión **no vive en un
+fichero de licencia**. En R, `usethis::use_mit_license()` escribe dos cosas — `License: MIT + file LICENSE`
+en `DESCRIPTION`, y un `LICENSE` de dos campos con el año y el titular. **El fichero de licencia es, por
+diseño, el bloque de parámetros; la concesión está en el MANIFIESTO.**
+
+| Repo | `DESCRIPTION` → campo `License` | Fichero `LICENSE` | Lo que dice el badge de GitHub |
+|---|---|---|---|
+| [nhs-r-community/NHSRwaitinglist](https://github.com/nhs-r-community/NHSRwaitinglist) | `MIT + file LICENSE` | **53 B**, dos campos | **NOASSERTION** |
+| [nhs-r-community/NHSRplotthedots](https://github.com/nhs-r-community/NHSRplotthedots) | `MIT + file LICENSE` | **45 B**, dos campos | — |
+| [nhs-r-community/NHSRdatasets](https://github.com/nhs-r-community/NHSRdatasets) | **`CC0`** | **HTTP 404: no existe** | — |
+
+**Tres repos de la misma comunidad, tres combinaciones distintas, y en ninguno basta leer `LICENSE`.** El
+tercero es el caso límite: **concesión declarada y correcta, con CERO ficheros de licencia** — una falsa
+ausencia perfecta, del tipo que `T224` dice que nunca se caza.
+
+📌 **AÑADID EL CANAL DEL MANIFIESTO A LA SONDA EN LAS DOCE KBs**, con la misma regla de conjunto del
+`Trend 103`: `DESCRIPTION` (R), `package.json` (Node), `pyproject.toml` y `setup.py` (Python),
+`Cargo.toml` (Rust), `pom.xml` (Java), `composer.json` (PHP). 🔴 **Y LA RAZÓN DE QUE ESTO IMPORTE AQUÍ MÁS
+QUE EN NINGUNA OTRA KB: la analítica de servicios de salud se escribe en R.** La comunidad NHS-R es el
+mayor cuerpo de código abierto de analítica sanitaria pública que existe, **y una sonda que sólo lee
+`LICENSE*` la declara entera sin concesión.** ⚠️ **Control negativo que delimita el hallazgo:**
+`nascimentofilipe/waitlist-api` es Java, tiene `pom.xml`, y el `pom.xml` **no lleva campo de licencia** —
+el canal del manifiesto **no** rescata este repo. **Sigue sin concesión, y así va en la ficha.**
+
+### Trend 106 — ★★★ RECONCILIACIÓN DE LOS ANCLAJES DE `financial`: **SUS DOS ANCLAS NO ESTÁN BAJO LA MISMA RECETA, Y LA DIFERENCIA ES EXACTAMENTE UNA LÍNEA DE 37 CARACTERES**
+
+`financial` pase 29 publicó, en el mismo `T219`/`T220`, dos anclas presentadas como un único instrumento:
+**MIT `244c9ed9d8b2`** y **Apache-2.0 `ddacef491153` / 8.641 caracteres.** Medí el mismo fichero
+(`prowide/prowide-core`, `LICENSE.txt`, 11.358 B — y reproduzco su conteo de bytes y su `sha256ns` al
+dígito) bajo las dos recetas:
+
+| Receta | Resultado sobre el Apache de `prowide-core` | Caracteres |
+|---|---|---|
+| `sha256ns` — quitar todo el blanco, **sin** borrar `Copyright` | **`ddacef491153`** | **8.641** |
+| `T219` — normalizar título, **borrar `^Copyright`**, quitar blanco | `3d6b0b34f44c` | 8.604 |
+
+**`8.641 − 8.604 = 37`, y 37 es exactamente la longitud sin blancos de la única línea `^Copyright` del
+fichero Apache**, que es la plantilla del apéndice: `Copyright [yyyy] [name of copyright owner]` ⇒
+`Copyright[yyyy][nameofcopyrightowner]` = 37 caracteres. **Asertado, no inferido.**
+
+⇒ **El ancla Apache publicada por `financial` es `sha256ns`; su ancla MIT es `T219`. Son dos recetas, y se
+publicaron como una.** Ninguna de las dos está mal: **lo que está mal es compararlas.** Esto confirma por
+medida la propia advertencia de `financial` («publica la definición de la sonda con el número o el número
+no significa nada») **aplicándosela a su propia página.** 📌 **Para Apache-2.0 usad `sha256ns`, no el
+invariante MIT: el invariante MIT BORRA la plantilla de copyright del apéndice y por tanto no puede ser
+la huella de Apache.** Las dos columnas de huella de esta KB (`md5raw`, `sha256ns`) quedan intactas.
+
+### Trend 107 — ★★★ **LA OFERTA DE ESTE PLANO NO ES NI PRODUCTO NI AUSENCIA: ES UN CORPUS DE PORTFOLIO DE BUSCADORES DE EMPLEO.** 40 REPOS, 0 PRODUCTOS, TECHO 4★, 82,5 % SIN LICENCIA
+
+`"referral to treatment"` entrecomillado devuelve **40 repositorios en todo el mundo**. Los enumeré uno
+por uno. **El reparto no se parece a nada que esta KB haya medido en 29 pases:**
+
+| Lo que son los 40 repos | Cuántos |
+|---|---|
+| Análisis de datos / cuadro de mando sobre la estadística RTT publicada por NHS England | **33** |
+| Modelos de investigación con artículo detrás (GPL-3.0 y BSD-3-Clause, parados desde 2023) | 2 |
+| Canalizaciones ELT / ingeniería de datos | 2 |
+| Predictor de incumplimiento (MIT, DuckDB) | 1 |
+| Herramienta de cara al paciente | 1 |
+| Reutilización del acrónimo fuera del plano (SBIRT, cribado de adicciones) | 1 |
+| **Sistemas operacionales que gestionen una lista de espera real** | **0** |
+
+- **Techo de estrellas de la consulta entera: 4★** (`nhs-bnssg-analytics/rtt-dynamics-simulation`,
+  GPL-3.0, repo de un artículo de 2019, **parado desde 2023-04-20**).
+- **33 de 40 no tienen fichero de licencia ninguno: 82,5 %.** 5 MIT, 1 BSD-3-Clause, 1 GPL-3.0,
+  1 NOASSERTION.
+- **La descripción se repite casi literalmente**: «end-to-end», «Power BI dashboard», «portfolio
+  project». Varios dicen el cuatrimestre de los datos en el título.
+
+⇒ ***!!! **UN CENSO QUE CUENTE REPOS DECLARA ESTE PLANO BIEN ABASTECIDO: 40 REPOS ES MÁS DE LO QUE TENÍAN
+LOS PLANOS DE LA DOSIS (12), DEL TUMOR O DE LA REHABILITACIÓN. Y NO HAY UN SOLO PRODUCTO.** Lo que la
+estadística abierta de NHS England ha generado no es software de gestión: **es material de prácticas para
+analistas de datos.*** !!!***
+
+🔵 **ES EL COMPLEMENTO EXACTO DEL `Trend 92` DE c28, Y JUNTOS ACOTAN EL CENSO POR LOS DOS LADOS.** Allí el
+censo **infracontaba**: `openrem/openrem` no está en GitHub y el censo concluía «no hay incumbente» siendo
+falso. Aquí el censo **sobrecuenta**: 40 repos y ni un producto. ⇒ **El número de repos no mide capacidad
+en ninguna de las dos direcciones. Lo que hay que preguntar es qué PUBLICÓ el regulador:** c28 lo dijo
+como «¿en qué forja vive el sector?»; este pase lo dice como **«¿qué publicó el regulador, el DATO o la
+API?»** — y cuando publica el dato y no la API, lo que crece es **analítica**, no sistemas.
+
+### Trend 108 — ★★ **LATAM: DONDE EL REGULADOR NO PUBLICA NI DATO NI API, LA OFERTA ABIERTA APARECE COMO ROBOT CONTRA LA PANTALLA DEL ESTADO.** Y ES EL ARTEFACTO MÁS AGÉNTICO DE TODO EL PLANO
+
+`SISREG` devuelve **96 repositorios**. SISREG es el sistema de regulación de camas y citas del SUS, lo
+desarrolla el **DATASUS** del Ministerio de Salud de Brasil, y **no publica API pública ni estadística
+abierta comparable a la de NHS England.** Lo que hay alrededor, medido:
+
+| Repo | Licencia | ★ / `pushed` | Qué es |
+|---|---|---|---|
+| [thais-bm/Sisreg-Bot](https://github.com/thais-bm/Sisreg-Bot) | sin fichero | 1★ / 2026-03-25 | 🥇 **Consultas al SISREG de Manaos desde Discord, en Python con PLAYWRIGHT.** Es decir: **un agente que conduce el navegador contra la pantalla del Estado**, porque no hay otra puerta. |
+| [Mrpac6689/AutoReg](https://github.com/Mrpac6689/AutoReg) | NOASSERTION | 1★ / **2026-12-04** | Operación automatizada **concomitante de SISREG y G-HOSP**, Río Branco (Acre). **Vivo: empujado seis días antes de este pase.** |
+| [isamartins-engcomput/portalTransparencia-SISREG-CR](https://github.com/isamartins-engcomput/portalTransparencia-SISREG-CR) | sin fichero | 3★ / 2026-08-23 | React + FastAPI para **consulta pública de las filas**: el portal de transparencia que el obligado no publicó. |
+| [Mrpac6689/Automator25](https://github.com/Mrpac6689/Automator25) | sin fichero | 1★ / 2024-10-01 | Precursor del anterior, mismo autor. |
+| [otavioaugust1/manual_SISREG3](https://github.com/otavioaugust1/manual_SISREG3) | **MIT** | 0★ / 2026-04-15 | Manual en línea del SISREG. **La única pieza MIT de la órbita, y es DOCUMENTACIÓN.** |
+
+⇒ **Techo de la órbita: 5★. Ni un cliente de API, porque no hay API. Lo que hay es RPA.**
+
+🔵 **ESTO BAJA UN PELDAÑO MÁS LA LEY DE c17/c18 DE ESTA KB, Y ES UN PELDAÑO NUEVO.** c17: *la capa que el
+regulador publica determina la capa en que aparece el open source.* c18: *cuando el derecho a transmitir
+está cerrado, la oferta se DESPLAZA a las capas sin guardián.* **c29 añade el suelo: cuando el regulador
+no publica NI DATO NI API, la oferta abierta aparece como AUTOMATIZACIÓN DE INTERFAZ — un robot que teclea
+en la pantalla de otro.** Y la ironía es medible: **el artefacto más parecido a un agente en todo este
+plano es un bot de Discord brasileño de 1★**, no nada de Inglaterra, donde están los 40 repos y toda la
+obligación escrita.
+
+### Trend 109 — ★★ **NUEVA ZELANDA BORRÓ SU PROPIO INSTRUMENTO DE MEDIDA**, Y ES LA PRIMERA VEZ QUE ESTA KB VE A UN REGULADOR RETIRAR LA MÉTRICA EN VEZ DE INCUMPLIRLA
+
+Nueva Zelanda tenía los **ESPI** (*Elective Services Patient Flow Indicators*), un conjunto de indicadores
+de flujo de pacientes de servicios electivos. **La página de Health New Zealand que los explicaba fue
+retirada, y los resultados ESPI ya no aparecen en el informe trimestral que sustituyó al anterior.** Lo
+que queda publicado es el objetivo agregado: **cuatro meses, 95 % en 2030**, con escalones **63 %
+(2024/25), 67 % (2025/26) y 71 % (2026/27)**; a **marzo de 2026** iba en **64,9 %** (desde 57,3 % un año
+antes) y el estado del objetivo pasó de «Feasible» a «Probable».
+
+⚠️ **La dispersión regional que el agregado esconde es enorme: Wairarapa y MidCentral en 95 %, Northland
+y Southern con más del 40 % de pacientes esperando por encima del umbral.**
+
+⇒ **Para un estudio esto es una oportunidad de forma poco común: el indicador de proceso desapareció y el
+objetivo de resultado se quedó.** Quien quiera gestionar el flujo necesita reconstruir los indicadores de
+proceso, y **ya no hay definición oficial publicada que seguir** — así que la definición se vuelve
+entregable. 🔵 **Es la inversa del `Trend 99` de c28** (allí el obligado compraba un informe anual que el
+pliego especificaba; aquí el obligado **destruyó la especificación** y sigue debiendo el resultado).
+
+### Trend 110 — ★★ **LA LICENCIA QUE MANDA EN ESTE PLANO NO ES LA DEL CÓDIGO, ES LA DEL DATO** — Y SE VE PORQUE EL ÚNICO REPO QUE LO DECLARA ES EL QUE PIERDE EL BADGE
+
+Los 40 repos del plano están construidos sobre **la estadística RTT que publica NHS England**, no sobre
+dato de paciente. Esa estadística se publica bajo **Open Government Licence v3.0**, que **exige
+atribución**. **Ni uno de los 40 lo dice, salvo uno.**
+
+[aleanamathew-prog/Waitwise](https://github.com/aleanamathew-prog/Waitwise) (TypeScript, 0★, creado
+2026-09-06) lleva un `LICENSE` de **1.364 B / 218 w / 28 l** cuyo cuerpo es MIT verbatim **más un anexo
+de 243 caracteres** que dice que la licencia cubre **sólo el código**, y que el dato viene de NHS England
+y otros bajo **OGL v3.0**, y de ONS, Ordnance Survey y Royal Mail **bajo sus propios términos**.
+Invariante `5c67a609e3c8` (1.112 car.) **⇒ correctamente rechazado como «no MIT puro»**, y badge
+**NOASSERTION**.
+
+⇒ 🔵 **TERCERA CONFIRMACIÓN EN LA FLOTA DEL PATRÓN «EL QUE DIVULGA PIERDE EL BADGE»** (`financial` `T206`;
+`giacbli/DcmStoreService` en c28; este). **El único repo del plano que hace bien el deber de atribución
+del dato es el único al que el clasificador castiga.**
+🔴 **Y LA CONSECUENCIA PRÁCTICA, QUE ES LA QUE SE VENDE: un entregable de Globant construido sobre
+estadística RTT HEREDA el deber de atribución de la OGL v3.0, y el deber es del DATO, no del código.**
+Waitwise es, además, la única pieza del plano cuyo producto **es** la asimetría regulatoria: usa el
+derecho legal del paciente a elegir hospital para encontrar dónde se espera menos.
+
+### Trend 111 — ★★ **CORRIJO EL `Trend 95` DE c28 CON MEDIDA PROPIA: NO ES «DNS Y NO REGLA DE PROXY». SON DOS CAPAS, Y POR ESO LA FAMILIA «PROBAR OTRA RUTA» QUEDA CERRADA DE VERDAD**
+
+c28 publicó que las fuentes primarias están bloqueadas **«EN LA RESOLUCIÓN DNS, NO POR REGLA DE PROXY»**.
+Medí las dos capas por separado sobre 12 hosts de 8 jurisdicciones:
+
+| Capa | Resultado |
+|---|---|
+| Resolución de nombres (`socket.gethostbyname`) | **`[Errno -2] Name or service not known`** en 5/5 hosts probados |
+| Túnel del proxy (`curl` → `CONNECT`) | **12/12 `connect_rejected, HTTP 403`**, con el diagnóstico citado: *«this session's network settings don't allow this host»* |
+| Control positivo | `raw.githubusercontent.com` **resuelve a 185.199.110.133 y responde 200** |
+
+⇒ **c28 tenía razón en que el DNS no resuelve, y se equivocaba al excluir el proxy: el proxy rechaza el
+`CONNECT` por su cuenta.** La diferencia no es cosmética: **si sólo fallara el DNS, pasar la IP a mano o
+usar `--resolve` funcionaría.** Con las dos capas activas, no. ⇒ **ESTO CIERRA EN NEGATIVO, POR MEDIDA Y
+NO POR INFERENCIA, TODA LA FAMILIA «PROBAR OTRA RUTA, OTRO FORMATO, OTRO IDIOMA» PARA LAS DOCE KBs** —
+que es lo que `legal` `3032-R5` y `financial` `3029-G1` venían pidiendo que alguien zanjara. **Es una
+LISTA BLANCA DE HOSTS y no se rodea desde aquí.** Hosts a escalar en petición de entorno, acumulativos
+con las listas de los pases anteriores: `england.nhs.uk`, `cihi.ca`, `aihw.gov.au`, `dpmc.govt.nz`,
+`ao.parliament.nz`, `minsal.cl`, `superdesalud.gob.cl`, `sanidad.gob.es`, `diariodarepublica.pt`,
+`ers.pt`, `oecd.org`, `ecfr.gov`.
+
+### Trend 112 — ★ **AUSTRALIA: EL PARÁMETRO REGULADO ES LA CATEGORÍA, Y EL CRITERIO PARA ASIGNARLA ESTÁ SIN ESTANDARIZAR** — ASÍ QUE EL UMBRAL ES EXACTO Y LA ENTRADA AL UMBRAL ES DISCRECIONAL
+
+Australia fija tres categorías de urgencia con máximos recomendados **nítidos: Categoría 1 = 30 días,
+Categoría 2 = 90 días, Categoría 3 = 365 días**. **La asignación la hace el clínico tratante**, y una
+tesis de la QUT sobre priorización dinámica de listas quirúrgicas señala que **los criterios de asignación
+siguen mal estandarizados.**
+
+⇒ **El umbral es el más limpio de las once jurisdicciones y la variable que decide qué umbral se aplica es
+la más blanda.** Es el espejo del `Trend 102`: se puede cumplir el 30 / 90 / 365 moviendo la categoría, sin
+tocar ni la capacidad ni la espera. ⚠️ **Y la vigilancia está desactualizada: el cuadro de mando de
+cirugía electiva del AIHW llevaba unos 380 días sin actualizarse cuando lo consulté.** ⇒ **El entregable
+australiano no es un reloj: es un AUDITOR DE CONSISTENCIA DE CATEGORÍA** (`P106`).
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase (c29)
+
+- **`G29-1` NINGÚN TEXTO NORMATIVO PRIMARIO FUE LEÍDO, y la causa está ahora medida en DOS CAPAS**
+  (Trend 111): 12 hosts, 8 jurisdicciones, control positivo. **Todo el `Trend 102` es fuente
+  secundaria.** Sin abrir: la guía *Recording and reporting RTT waiting times* v5.0 de NHS England, la
+  Portaria n.º 153/2017 portuguesa, el RD 1039/2011 y el proyecto de RD español, la Resolución 2117 de
+  2025 y la Circular Externa 038 de 2025 colombianas, la Glosa N.º 06 del MINSAL chileno, 38 CFR
+  § 17.4040, y los informes de CIHI, AIHW y OCDE.
+- **`G29-2` Los umbrales de EE. UU. para veteranos (20 / 28 días, 30 / 60 minutos) son de fuentes
+  comerciales y de defensa del veterano, no de `ecfr.gov`.** Que estén en **reglamento y no en ley**, y
+  que la *Veterans' ACCESS Act* se atascara en la Cámara en julio de 2026, viene de **una sola fuente**.
+  **No citar el estatus legislativo a un cliente sin comprobarlo.**
+- **`G29-3` Los plazos de Portugal mezclan dos portarias.** 120 días para primera consulta y 30 para
+  cateterismo, marcapasos, medicina nuclear y angiografía diagnóstica se atribuyen a la Portaria
+  153/2017; **los 7 / 30 días de oncología salen de una tabla de la portaria de 2015, anterior.**
+  Declarado, no resuelto.
+- **`G29-4` El proyecto de Real Decreto español NO ESTÁ APROBADO**: audiencia pública hasta el
+  2026-11-18, sin fecha de aprobación ni de entrada en vigor, y **sin acuerdo en el CISNS** (comunidades
+  del PP, Castilla-La Mancha y Canarias objetaron). **El arranque del reloj en la indicación médica y los
+  5 días naturales son del PROYECTO.** Los 120 / 60 / 30 días que circulan son de **un documento de
+  trabajo de 2025**, no normativa: **no citarlos como vigentes.**
+- **`G29-5` Dinamarca y Suecia descansan en fuentes secundarias y una es de la OCDE y es antigua.** Que
+  Dinamarca sea **el único país con sanciones incorporadas** es de la OCDE; el «un mes + un mes» actual es
+  **de una sola fuente de 2026**. Los 3 / 90 / 90 / 30 días suecos son de una página informativa pública,
+  no del texto de la ley.
+- **`G29-6` Japón, Corea y Singapur: BUSCADOS Y NO ENCONTRADOS, y es ausencia con sentido.** La OCDE
+  clasifica a Japón y Corea como países donde la espera **no es un problema de política**; de Singapur no
+  hay objetivo nacional localizable. **CHINA E INDIA: NO CONSULTADAS.** **Hong Kong y Taiwán: tampoco.**
+- **`G29-7` México, Argentina y Uruguay: BUSCADOS Y NO ENCONTRADOS.** La consulta que devolvió limpiamente
+  Colombia, Chile, Brasil y Costa Rica **no devolvió nada de los tres.** No concluyo que no exista norma;
+  concluyo que **no es localizable con la consulta que sí funcionó para los otros cuatro.**
+- **`G29-8` NO EJECUTÉ NADA.** No instalé `NHSRwaitinglist`, no corrí su modelo de colas, no desplegué
+  `waitlist-api` ni probé ningún robot de SISREG. **Los patrones `P103`-`P108` son composición sobre
+  piezas verificadas por bytes y por `git ls-remote`, cuya INTEROPERACIÓN está sin probar.** La acción
+  n.º 1 que dejo abierta es correr `NHSRwaitinglist` sobre la estadística RTT pública: **no necesita
+  paciente, ni dato real, ni permiso.**
+- **`G29-9` El censo de licencias corrió sobre 13 ficheros de 11 repos, no sobre los 40.** De los 33 sin
+  licencia del `Trend 107` sólo sondeé 4 por el canal del manifiesto. **El 82,5 % sale del badge de
+  GitHub, que es justo el canal que el `Trend 105` demuestra poco fiable para R** ⇒ **la cifra es un
+  LÍMITE SUPERIOR y hay que rebajarla con el canal del manifiesto antes de usarla.** África y Oriente
+  Medio: **no medidos, séptimo pase consecutivo.**

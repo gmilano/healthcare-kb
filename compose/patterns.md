@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -3454,3 +3454,184 @@ hospitalario multinacional no puede comprar hoy a ningún fabricante, porque cad
 de su mercado. ⚠️ **HUECOS DECLARADOS: no verifiqué ninguno de los tres instrumentos del Golfo
 (`G28-8`); Corea, India, Australia y Taiwán no están (`G28-6`); México, Colombia, Chile y Perú tampoco
 (`G28-7`); y de Argentina lo medido es la AUSENCIA de norma ARN de NRD localizable.**
+
+## Pase 2026-12-10 (c29) — recetas del plano de la lista de espera y del tiempo máximo garantizado (P103-P109)
+
+> **Precondición común a las siete, y hay que decirla antes:** lo regulado en este plano **no es la
+> espera, es el reloj** (`Trend 102`). Por eso ninguna receta de aquí sustituye el sistema de admisiones
+> del cliente: **todas se entregan AL LADO del PAS/EPR que ya existe**, y lo que aportan es la regla, la
+> alarma o el expediente. ⚠️ **`G29-8`: NO EJECUTÉ NINGUNA.** Las piezas están verificadas por bytes y por
+> `git ls-remote`; **su interoperación está sin probar.**
+
+## P103 — La tabla de parámetros por jurisdicción como ENTREGABLE, porque las once jurisdicciones regulan **términos distintos de la misma fórmula** (Global) — **y es la cuarta industria de la flota que converge en esta primitiva**
+
+**El problema que resuelve:** un cliente multi-país pide «un sistema de listas de espera» y no existe tal
+cosa. `incumplimiento = (parada − arranque) > umbral(prioridad)`, y **cada jurisdicción escribe en norma
+un término diferente y deja los otros abiertos.**
+
+**Las piezas, nombradas:**
+- [nhs-r-community/NHSRwaitinglist](https://github.com/nhs-r-community/NHSRwaitinglist) — **MIT verbatim**
+  (`LICENSE.md` 1.082 B, inv `244c9ed9d8b2`), 23★ — motor de teoría de colas: **convierte un umbral en una
+  cifra de capacidad.**
+- [insightful-algorithms/nhs-rtt-cwt-elt-pipeline](https://github.com/insightful-algorithms/nhs-rtt-cwt-elt-pipeline)
+  — **MIT verbatim** (inv `244c9ed9d8b2`) — ingesta Airflow + dbt de RTT y Cancer Waiting Times.
+- El cuerpo de reglas RTT de NHS England v5.0 (feb. 2025) como **especificación de arranque y parada**:
+  es la única publicada por un regulador en el mundo medido, y es gratis.
+
+**El cableado:** la tabla es un YAML por jurisdicción, con **una columna `source_quality` para que las
+casillas no localizadas SIGAN VISIBLES** (es la disciplina que `financial` `Pattern 115` fijó y que esta
+receta hereda):
+
+| Jurisdicción | `arranque` | `parada` | `umbral` | `prioridad` | Consecuencia del incumplimiento | `source_quality` |
+|---|---|---|---|---|---|---|
+| Inglaterra | derivación a servicio dirigido por consultant o *interface service* | primer tratamiento definitivo · alta a lista de trasplante · *active monitoring* · rechazo · retorno a primaria · **anulación por DNA** | **18 semanas**, 92 % (2029); escalón 65 % marzo 2026 | no estratificada en el umbral | objetivo de gestión y publicación | **secundaria: la guía v5.0 NO fue abierta (`G29-1`)** |
+| España (**proyecto**) | **indicación médica**, alta en registro ≤ **5 días naturales** | no especificada en lo localizado | **el proyecto NO crea plazos nuevos** | no localizada | **prohibición de registros paralelos**; publicación trimestral; 25 procedimientos vigilados | **secundaria y NO VIGENTE (`G29-4`)** |
+| Portugal | «pedido» | «realização» | **120 días** 1.ª consulta; **30 días** cateterismo / marcapasos / medicina nuclear / angiografía; oncología **7 / 30** | «normal» · «prioritária» · «muito prioritária» | supervisión de la **ERS** | **secundaria, y los 7/30 son de la portaria de 2015 (`G29-3`)** |
+| Colombia | solicitud de cita | cita realizada | **5** pediatría · **8** obstetricia · **10** ginecología · **10** psiquiatría · **15** medicina interna | por especialidad | Fase I (meses 0-6) del MGTE | **secundaria (`G29-1`)** |
+| Australia | inscripción en lista | admisión | **30 / 90 / 365 días** | **Cat. 1 / 2 / 3, asignada por el clínico tratante** | objetivo recomendado | **secundaria; criterio de asignación SIN ESTANDARIZAR (`Trend 112`)** |
+| Nueva Zelanda | derivación | tratamiento | **4 meses**; 95 % en 2030, escalones 63 / 67 / 71 % | no localizada | objetivo de gobierno | **secundaria; los indicadores de flujo fueron RETIRADOS (`Trend 109`)** |
+| Chile (GES) | confirmación diagnóstica del problema GES | prestación otorgada | **por problema de salud**, 90 problemas en 2026 | por problema, no por paciente | 🔴 **derecho exigible: el asegurador debe designar otro prestador; reclamo escalable a la Superintendencia** | **secundaria (`G29-1`)** |
+| Dinamarca | remisión | diagnóstico / tratamiento | **1 mes + 1 mes** | no localizada | 🔴 **SANCIONES: según la OCDE, el único país que las incorpora**; derecho a tratarse en otro sitio a cargo de la región | **secundaria, y la OCDE es antigua (`G29-5`)** |
+| Suecia | contacto | visita / tratamiento | **3 días** valoración · **90** visita especialista · **90** tratamiento · **30** salud mental infantil | no localizada | *vårdgaranti* en la ley sanitaria | **secundaria (`G29-5`)** |
+| Noruega | remisión | tratamiento | 🔴 **NO HAY CONSTANTE: máximo INDIVIDUAL por condición, necesidad y gravedad** | la prioridad **ES** el umbral | — | **secundaria (`G29-5`)** |
+| Canadá | decisión de tratar | procedimiento | **sólo 5 áreas prioritarias** | por área | referencia de CIHI | **secundaria; sin medida de hombro, LCA, columna, hernia, vesícula, túnel carpiano, mano, pie y tobillo, ORL ni ginecología** |
+| EE. UU. (VA) | solicitud de cita | cita | **20 días** primaria/salud mental · **28 días** especializada · **30 / 60 min** de desplazamiento | por tipo de servicio | 🔴 **habilita atención pagada fuera del VA** | **secundaria; reglamento, no ley (`G29-2`)** |
+
+**Qué evidencia produce:** un documento de 12 filas que **demuestra al cliente que su proveedor actual
+está midiendo el término equivocado** en al menos una de sus geografías. 🔵 **Es la cuarta industria de la
+flota que converge en esta primitiva** (`gaming` c44 y c45, `legal` 32, `financial` 29) **y la primera que
+enumera y atribuye los cuatro términos.**
+
+## P104 — El disparador de elegibilidad del VA, porque es el único umbral de espera de EE. UU. que **MUEVE DINERO** (North America)
+
+**La asimetría:** EE. UU. no regula la espera en el sistema civil. Para veteranos sí, y el incumplimiento
+**no genera una sanción: genera un DERECHO A ATENCIÓN PAGADA FUERA** (20 / 28 días, 30 / 60 minutos).
+⇒ **El cálculo del umbral es un cálculo de facturación**, y ésa es la única configuración del plano en la
+que equivocarse tiene precio inmediato y bilateral.
+
+**Las piezas:** [reory/nhs-performance-dashboard](https://github.com/reory/nhs-performance-dashboard)
+(**MIT verbatim**, DuckDB, **el único predictor de incumplimiento del plano**) como motor, reparametrizado
+de 18 semanas a 20/28 días y **extendido con el término de desplazamiento**, que ninguna jurisdicción
+europea tiene. El término geográfico es lo que hay que construir: **un umbral de 30/60 minutos es un
+problema de isócronas, no de fechas.**
+
+**El cableado:** ingesta de solicitudes → reloj de 20/28 días por tipo de servicio → cálculo de isócrona
+por domicilio → **señal de elegibilidad ANTES del vencimiento**, no después. **El valor está en el «antes»:
+avisar el día 15 permite programar dentro; avisar el día 21 solo documenta el gasto.**
+
+⚠️ **`G29-2`: el estatus normativo es de fuente secundaria y comercial. Que estén en reglamento
+(38 CFR § 17.4040) y no en ley, y que la *Veterans' ACCESS Act* se atascara en julio de 2026, viene de UNA
+fuente. Comprobar antes de poner cifras en una propuesta.**
+
+## P105 — El expediente de la garantía GES incumplida, porque en Chile el incumplimiento es **un derecho del paciente con ruta de reclamo** (LATAM, Chile primero)
+
+**La obligación, y es la más exigible del plano:** la garantía de oportunidad del GES fija un máximo por
+problema de salud (**90 problemas en 2026**). Si el primer prestador no atiende a tiempo, **el asegurador
+debe designar otro**, y el afiliado puede reclamar por **incumplimiento de garantía de oportunidad** y
+**escalar a la Superintendencia de Salud**. **Cifra oficial: 68.878 garantías retrasadas a 2026-06-30**, en
+29 Servicios de Salud más Hospital Digital.
+
+**Las piezas:** [nhs-r-community/NHSRwaitinglist](https://github.com/nhs-r-community/NHSRwaitinglist)
+(**MIT**) para dimensionar cuánta capacidad falta por problema de salud, y
+[dhis2/dhis2-core](https://github.com/dhis2/dhis2-core) (**BSD-3-Clause**, titular University of Oslo,
+empujado el día de este pase) como capa de agregación territorial — **DHIS2 ya es el canal de reporte en
+la región, así que no hay que introducir una herramienta nueva.**
+
+**El cableado:** por cada garantía próxima a vencer, el sistema compone **el expediente que la ruta de
+reclamo necesita**: problema GES, fecha de confirmación diagnóstica, umbral aplicable, prestador asignado,
+designación alternativa si la hubo, y el reloj. ⇒ **El entregable no es un cuadro de mando: es el
+EXPEDIENTE, porque es lo que la norma chilena convierte en consecuencia.**
+
+🔵 **Y aquí LATAM NO llega última, lo que corrige el prior de la flota por tercera vez en tres pases:**
+Chile tiene **la consecuencia jurídica más fuerte de las once jurisdicciones medidas** y Colombia fijó
+umbrales por especialidad en 2025. **Lo que falta en LATAM no es la norma: es el software.**
+
+## P106 — Auditor de consistencia de CATEGORÍA, porque Australia regula el umbral con precisión y deja la puerta de entrada al umbral a discreción (APAC, Australia)
+
+**El hueco, medido:** Cat. 1 / 2 / 3 = **30 / 90 / 365 días**, exacto. **La asignación la hace el clínico
+tratante y los criterios siguen mal estandarizados.** ⇒ **El 30/90/365 se puede cumplir moviendo la
+categoría, sin tocar capacidad ni espera.** Y `"waiting list" prioritisation health` devuelve **0
+repositorios en el mundo**: nadie ha escrito esto en abierto.
+
+**El cableado:** no es un reloj, es un **detector de deriva**. Se agrupan los episodios por procedimiento,
+servicio y clínico, y se mide **la distribución de categorías asignadas** contra la distribución de los
+pares; las anomalías se presentan **como pregunta clínica, no como acusación** —
+[reory/nhs-performance-dashboard](https://github.com/reory/nhs-performance-dashboard) (**MIT**) sirve de
+armazón analítico y DuckDB aguanta el volumen.
+
+⚠️ **El cuadro de mando de cirugía electiva del AIHW llevaba unos 380 días sin actualizarse**, así que la
+referencia nacional está vieja: **la línea base hay que construirla con el dato del propio cliente.**
+🔴 **Y el límite ético va dicho en el entregable: un auditor de categoría mide VARIACIÓN, no intención.**
+
+## P107 — Reconstruir los indicadores de flujo que Nueva Zelanda retiró, porque el objetivo de resultado se quedó y la especificación desapareció (APAC, Nueva Zelanda)
+
+**La situación, que esta KB no había visto nunca:** los **ESPI** fueron retirados —la página que los
+explicaba ya no está y los resultados no aparecen en el informe trimestral que sustituyó al anterior— **y
+el objetivo de resultado sigue en pie: cuatro meses, 95 % en 2030, con escalón de 67 % para 2025/26 que a
+marzo de 2026 iba en 64,9 %.**
+
+⇒ **Quien quiera gestionar el flujo necesita indicadores de proceso y ya no hay definición oficial que
+seguir, así que LA DEFINICIÓN ES EL ENTREGABLE.** Es lo contrario del `Trend 99` de c28, donde el pliego
+especificaba el informe: aquí **el regulador destruyó la especificación y conservó la deuda.**
+
+**El cableado:** `NHSRwaitinglist` (**MIT**) da el marco de colas; la definición se escribe **anclada al
+cuerpo de reglas de NHS England**, que es la única especificación pública comparable, y se declara
+explícitamente como **derivada y no oficial**. ⚠️ **La dispersión regional es el argumento de venta:
+Wairarapa y MidCentral en 95 %, Northland y Southern con más del 40 % por encima del umbral** — el
+agregado nacional esconde un sistema de dos velocidades.
+
+## P108 — Validación de reloj y dimensionado de capacidad en Inglaterra, que es **la única receta de este pase que se puede ejecutar hoy y sin paciente** (EMEA, Inglaterra)
+
+**Por qué se puede ejecutar ya:** las tres piezas son públicas, permisivas y verificadas, y **el dato es
+estadística agregada publicada, no dato de paciente.**
+
+**El cableado, en tres pasos nombrados:**
+1. [insightful-algorithms/nhs-rtt-cwt-elt-pipeline](https://github.com/insightful-algorithms/nhs-rtt-cwt-elt-pipeline)
+   (**MIT verbatim**) ingiere RTT y Cancer Waiting Times.
+2. [nhs-r-community/NHSRwaitinglist](https://github.com/nhs-r-community/NHSRwaitinglist) (**MIT verbatim**)
+   convierte el umbral de 18 semanas en **capacidad requerida por especialidad y *trust***.
+3. [reory/nhs-performance-dashboard](https://github.com/reory/nhs-performance-dashboard) (**MIT verbatim**)
+   predice qué cohortes incumplen y cuándo.
+
+**Qué evidencia produce:** la distancia entre el **65,0 %** de abril de 2026 y el **92 % de 2029**,
+**traducida a plazas de quirófano y consultas por especialidad** — que es la única forma en que un objetivo
+de porcentaje se convierte en un plan de contratación. Con el escalón intermedio como control: **el 65 %
+de marzo se cumplió (65,3 %) y se perdió en abril, y más de 4 de cada 10 *trusts* no lograron la mejora
+exigida.**
+
+🔴 **OBLIGACIÓN DE ATRIBUCIÓN QUE VA EN EL ENTREGABLE Y QUE 39 DE LOS 40 REPOS DEL PLANO OMITEN
+(`Trend 110`): la estadística RTT se publica bajo Open Government Licence v3.0 y EXIGE ATRIBUCIÓN. La
+licencia que manda aquí es la del DATO, no la del código.** El único repo del plano que lo declara es
+[aleanamathew-prog/Waitwise](https://github.com/aleanamathew-prog/Waitwise), y es el que pierde el badge.
+
+⚠️ **`G29-8`: no lo he corrido. Es la acción n.º 1 que dejo abierta y no necesita paciente, ni dato real,
+ni permiso.**
+
+## P109 — Compuerta de licencia v13: las **dos formas nuevas** de este plano, y la primera regla de la flota que corrige una sonda por **parar demasiado pronto** (global)
+
+**v12 (c28) cerró tres formas del plano de la dosis. v13 añade dos, y las dos son de SONDA, no de
+fichero:**
+
+1. 🔴 **La sonda no puede parar en el primer `200`.** `NHSRwaitinglist` sirve `LICENSE` con 200 y 53
+   bytes de parámetros, y `LICENSE.md` con el MIT verbatim. **Recoge TODAS las rutas que devuelvan 200 y
+   reconcílialas.** **Inversa exacta de `T224`:** aquélla produce falsas ausencias, ésta **falsas
+   presencias de defecto.**
+2. 🔴 **La sonda tiene que leer el MANIFIESTO.** `DESCRIPTION` (R), `package.json`, `pyproject.toml`,
+   `setup.py`, `Cargo.toml`, `pom.xml`, `composer.json`. **En R la concesión vive ahí por diseño**, y la
+   analítica sanitaria se escribe en R. ⚠️ **Y el manifiesto no es infalible: `waitlist-api` tiene
+   `pom.xml` sin campo (no rescata) y `openemr` lleva dos grafías en dos manifiestos.**
+
+**Y el invariante MIT, con el modo 5 corregido** (`Trend 104`):
+
+```
+sed -E 's/^#+[[:space:]]*//' LIC | sed -E 's/^(The )?MIT License( \(MIT\))?$/MIT License/' \
+  | grep -v -E '^[[:space:]]*Copyright' | tr -d '[:space:]' | sha256sum | cut -c1-12
+# MIT verbatim => 244c9ed9d8b2  (869 caracteres)
+# Apache-2.0   => usar sha256ns, NO este invariante (Trend 106)
+```
+
+**Orden de aplicación de la compuerta, que es lo que la hace usable:** (a) todas las rutas, no la primera;
+(b) manifiesto; (c) invariante con `sed` de Markdown; (d) `sha256ns` para lo que no sea MIT; (e) **publica
+la definición de la sonda junto al número**, porque `legal` `+423` y `financial` `+425` sobre el mismo BSD
+eran una diferencia de sonda y no de fichero — **y mi propia sonda BSD da `resto 1.487` sobre
+`devon_rtt_model` con la definición que dejo escrita en `agents/top.md`.**
