@@ -919,6 +919,74 @@ Rica **no devolvió nada de México**: es ausencia de hallazgo, no ausencia de n
   incumplir. **La venta es de rendimiento y de facturación, no de compliance**, y confundirlo descalifica
   la propuesta en la primera reunión.
 
+#### Denegación y apelación de reclamaciones (c30, 2026-12-10) — 🥇 **LA PRIMERA VEZ EN ESTA KB QUE LA LEY NO EXIGE UN ARTEFACTO SINO QUE PROHÍBE UN ACTO: SIETE ESTADOS LEGISLARON EN 2026 QUE LA DENEGACIÓN LA FIRMA UNA PERSONA**
+
+**La obligación, y tiene dos caras opuestas que conviven en la misma región.**
+
+**Cara 1 — CMS manda el FORMATO y pone fecha.** **CMS-0057-F** obliga a Medicare Advantage, Medicaid,
+CHIP y planes cualificados a exponer **cuatro API FHIR** —Patient Access, Provider Access,
+Payer-to-Payer y **Prior Authorization**— con plazo **primarily 2027-01-01**, es decir **a 22 días de
+hoy**. En lo operativo ya está vigente desde 2026: **72 horas** para urgentes, **siete días
+naturales** para estándar, **motivo específico de denegación obligatorio**, y publicación de métricas
+de autorización previa (tasas de aprobación, de denegación y resultados de apelación) desde
+**2026-03-31**. Los estándares citados en la frontera son **FHIR R4 (4.0.1), US Core y SMART App
+Launch** (⚠️ esto último de blog de proveedor, `G30-1`).
+
+**Cara 2 — los estados prohíben el ACTO.** En 2026, **siete estados** (recuento de agregador,
+`G30-3`) han legislado el humano en el bucle:
+
+| Estado | Norma | Qué prohíbe exactamente | Vigor |
+|---|---|---|---|
+| **Arizona** | **HB 2175** | El *medical director* debe revisar **individualmente** cada denegación por necesidad médica; **prohibido basarse sólo en otra fuente** | **2026-07-01** |
+| **Iowa** | **HF 2635** | La IA **puede CRIBAR** una autorización previa; **sólo un humano puede denegar, retrasar o degradar**; denegación con explicación escrita que **nombre el criterio** | discutido (`G30-2`) |
+| **Indiana** | **HB 1271** | La IA **no puede ser base única del *downcoding***; obligación de declarar cuándo la IA intervino | **2026-07-01** |
+| **Georgia** | **SB 444** | Misma ola de humano en el bucle | 2027 |
+| **Washington** | **SB 5395** | Misma ola | 2026 |
+
+⚠️ **`G30-2`: las fuentes se contradicen sobre si el texto de HB 2175 nombra la IA explícitamente o
+el efecto es indirecto. No leí ningún estatuto (`G30-1`).**
+
+**La adopción del otro lado del mostrador.** Una recopilación cita a la **NAIC (mayo de 2025): 84 % de
+93 aseguradoras encuestadas usan IA o aprendizaje automático**. Y el motivo declarado de la ola
+legislativa son los informes de tasas de error altas en denegación automatizada: la demanda contra
+**`nH Predict` de UnitedHealth alega un 90 % de error** por falta de revisión humana (⚠️ **es una
+alegación judicial, no un hallazgo**). El **PHTI** concluyó que **no hay evidencia de que la IA
+reduzca el coste por reclamación de autorización previa** una vez contado el coste de la propia IA.
+
+**La oferta abierta, y es la asimetría del pase.** La capa que **lee** el veredicto es fuerte,
+permisiva y viva: [jf-tech/omniparser](https://github.com/jf-tech/omniparser) **1.084★ MIT verbatim**,
+[kputnam/stupidedi](https://github.com/kputnam/stupidedi) 294★ BSD-3, [azoner/pyx12](https://github.com/azoner/pyx12)
+191★ BSD-2 por bytes, [xlate/staedi](https://github.com/xlate/staedi) 156★ Apache. La capa que
+**actúa** sobre él tiene techo **21★ y sin licencia**
+([bharathpenakaa/claim-denial-reason-classifier](https://github.com/bharathpenakaa/claim-denial-reason-classifier)),
+y el mejor permisivo es de **12★** y lo publica Microsoft
+([microsoft/RHAIL-Claims-Denial-Navigator](https://github.com/microsoft/RHAIL-Claims-Denial-Navigator)).
+⚠️ **Y `"claim adjustment reason code"`, el nombre canónico del conjunto CARC, da 0 repos en el mundo.**
+
+**Players.** Del lado suite: **Waystar, R1 RCM, Experian Health, Epic** como *denials intelligence*.
+Del lado apelación: **Counterforce Health** (Carolina del Norte) con **~70 % de reversión alegada**
+(⚠️ **fuente secundaria, no citable**). **Tamaño:** el nicho de denegación se dispersa **2,82×** entre
+casas que dicen medir lo mismo — **0,85 / 1,35 / 1,49 / 2,40 mil millones USD para 2026** (el
+agregado de *claims management* va a 30-32 mil millones). ⇒ **Usar la dirección, no el punto
+(`G30-6`).**
+
+**Línea de venta de la región, en una frase:** el pagador estadounidense tiene el artefacto
+publicado, una fecha a 22 días y **una prohibición nueva sobre el acto central**. ⇒ **No se le vende
+un agente que deniegue —eso es vender un incumplimiento— se le vende el EXPEDIENTE que prueba la
+revisión humana que la ley de 2026 acaba de volver obligatoria, con el modelo degradado por diseño a
+cribado y redacción.** Y al prestador se le vende lo contrario: **el agente de apelación, que es
+legal porque apelar es ejercer un derecho propio.**
+
+##### Opportunities — el acto prohibido, el expediente que lo prueba, y el puente de 22 días · North America
+
+| Oportunidad | Por qué ahora | Pieza de partida (licencia por bytes) | Patrón |
+|---|---|---|---|
+| **El puente 835 → FHIR `ClaimResponse`** | CMS-0057-F a **22 días** y el veredicto viaja en X12, no en FHIR: `FHIR` 18.412 repos frente a **24** de `"X12 835"` | [jf-tech/omniparser](https://github.com/jf-tech/omniparser) **MIT verbatim** + [focuscarellc/visera-synthetic-835-examples](https://github.com/focuscarellc/visera-synthetic-835-examples) **MIT verbatim** + [hapifhir/hapi-fhir](https://github.com/hapifhir/hapi-fhir) **Apache** | 🥇 **`P110` — la ÚNICA del pase ejecutable hoy sin PHI ni credencial** |
+| **El expediente de revisión humana por decisión** | Arizona exige revisión **individual** y alguien tiene que PROBARLA; ninguna suite lo entrega porque la obligación es de 2026 | ninguna pieza de dominio nueva: esquema que **impide** al modelo escribir el veredicto + credencial del firmante + log encadenado | 🥇 **`P112`** |
+| **El asistente de apelación del prestador** | **Ninguna de las siete leyes regula APELAR**, y las dos mejores piezas del lado son una **sin licencia (21★)** y una **propietaria declarada** | [jamesrosing/your-procedure-is-denied](https://github.com/jamesrosing/your-procedure-is-denied) **Apache, concesión íntegra** + [jinger89/era](https://github.com/jinger89/era) **MIT verbatim** | **`P111`** |
+| **Banco de pruebas sin PHI** | El plano se puede trabajar entero con datos sintéticos permisivos | [owgreen-dev/x12sdk](https://github.com/owgreen-dev/x12sdk) **Apache** + [tuva-health/synthetic-data-generator](https://github.com/tuva-health/synthetic-data-generator) **Apache** + [dustinevan/x12-835-parity-validator](https://github.com/dustinevan/x12-835-parity-validator) **CC0** | soporte de `P110` |
+| ⚠️ **Lo que NO hay que vender aquí** | **Un agente que deniegue.** En AZ/IN/IA/GA/WA el acto está reservado a un profesional con licencia: **es vender un incumplimiento, y descalifica la propuesta en la primera reunión.** | — | — |
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -1748,6 +1816,52 @@ clínica, no una constante, y eso rompe cualquier producto que lo trate como con
   dinero por norma — **y es el menos medido de los cuatro nórdicos en esta ficha.** Hueco nominado.
 - ⚠️ **Obligación que va en todo entregable inglés: la estadística RTT se publica bajo Open Government
   Licence v3.0 y EXIGE ATRIBUCIÓN** (`Trend 110`). **39 de los 40 repos del plano la omiten.**
+
+#### Denegación y apelación de reclamaciones (c30, 2026-12-10) — 🔴 **EL PLANO NO EXISTE EN ESTA REGIÓN, Y LO DIGO EXPLÍCITAMENTE: SIN ADJUDICACIÓN COMERCIAL RECLAMACIÓN A RECLAMACIÓN NO HAY NI 835 NI CARC. ES UNA AUSENCIA CON SENTIDO, NO UN FALLO DE BÚSQUEDA**
+
+**Lo que busqué y no encontré, dicho antes que nada.** Busqué el equivalente europeo del par
+*remittance advice* / *claim denial* y **no existe en los sistemas de pagador único**: donde la
+cobertura es universal y el presupuesto es prospectivo, **no hay un veredicto por reclamación que
+apelar**. ⇒ **El artefacto central de este plano —un fichero con el motivo codificado del impago— no
+tiene análogo regulado en la mayor parte de EMEA.** 🔵 **Lo registro porque una región sin hallazgo y
+una región sin buscar se leen igual en una KB, y no son lo mismo.**
+
+**Lo que EMEA SÍ regula, y es otra capa.** La región regula **el dato** y **el riesgo**, no el
+veredicto:
+
+| Instrumento | Qué fija | Fecha según fuentes | Estado |
+|---|---|---|---|
+| **EHDS** (Espacio Europeo de Datos Sanitarios) | Marco del uso secundario de datos de salud, incluido el desarrollo de IA | **2026-03-26** según una fuente; **implantación progresiva hasta 2035** según otra | ⚠️ **contradictorio, `G30-1`** |
+| **AI Act** | Clasificación de riesgo; triaje de urgencias y clasificación de despacho caen en **Anexo III (alto riesgo)** | **marzo de 2026** según una fuente; **requisitos de alto riesgo desde agosto de 2026** según otra | ⚠️ **contradictorio** |
+
+Un estudio del **Parlamento Europeo** señala **incertidumbre jurídica donde el EHDS se cruza con el
+GDPR, el Data Governance Act y la exención de investigación del AI Act** — es decir, el problema de
+la región no es el veredicto, **es el permiso para usar el dato.** Un informe de la **OMS Europa**
+citado por terceros da **85 % de los países de la UE (23 de 27) con estrategia nacional de IA
+intersectorial** y **74 % usando diagnóstico asistido por IA**, con madurez desigual. La categoría de
+IA administrativa (agenda, facturación, documentación) se describe como la más extendida, en el
+**50-60 % de las organizaciones punteras** (⚠️ **cifra de blog, no citable**).
+
+**Players de la región:** **Philips**, **Siemens Healthineers**, **GE HealthCare** y **Viz.ai** como
+nombres de cabecera en IA sanitaria europea (informe de mercado comercial). El proyecto
+**SHAIPED**, con **4 millones de euros** para validar dispositivos médicos de IA a través del EHDS,
+aparece con **fechas internamente inconsistentes en su propia fuente** ⇒ **no citable.**
+
+⚠️ **EL HUECO QUE DEJO ABIERTO Y ES EL MÁS BARATO DE ESTA REGIÓN (`G30-8`).** La ausencia **no es
+total**: **Alemania** (DRG con revisión del **MDK/MD** y el formato de facturación **§ 301 SGB V**),
+**Países Bajos** y **Suiza** tienen **pagador múltiple con adjudicación y disputa real.**
+**NO LOS CONSULTÉ.** ⇒ **Hipótesis falsable que dejo escrita** (`P115`): *si la ley del `Trend 113` es
+correcta, Alemania debe mostrar parsers permisivos de § 301 y ninguna capa agéntica sobre la decisión
+del MD.* **Se resuelve con dos consultas entrecomilladas.**
+
+##### Opportunities — la única honesta es decir que el producto no se traslada · EMEA
+
+| Oportunidad | Por qué ahora | Pieza de partida | Patrón |
+|---|---|---|---|
+| **El informe de NO traslación** | Un encargo europeo vendido como «gestión de denegaciones» a un pagador único **no tiene objeto**. Decirlo antes de firmar es el entregable | el mapa de este pase: **no hay 835, no hay CARC, no hay apelación por reclamación** | 🥇 **`P115`** |
+| **Medir Alemania, Países Bajos y Suiza** | Son los únicos EMEA con pagador múltiple y **no están medidos**: es la casilla vacía más barata de la región | dos consultas: `"§ 301"` y `"MDK Pruefung"` entrecomilladas | **`P115`** (hipótesis falsable) |
+| **La capa permisiva que SÍ sirve aquí** | Lo que EMEA regula es el dato, y ahí el substrato es Apache y está vivo | [hapifhir/hapi-fhir](https://github.com/hapifhir/hapi-fhir) **Apache**, *grant* `c3716932c584`, empujado **2026-12-10** | soporte |
+| ⚠️ **Lo que NO hay que vender aquí** | **El producto norteamericano de denegación.** No hay veredicto por reclamación que apelar. Venderlo es prometer un ahorro sobre un flujo que no existe. | — | — |
 
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
@@ -2625,6 +2739,42 @@ tienen el problema.** 🔴 **CHINA E INDIA: NO CONSULTADAS. Hong Kong y Taiwán:
 - ⚠️ **Lo que NO hay que intentar vender: cumplimiento de espera en Japón, Corea o Singapur.** No es que
   esté mal medido: **es que no es un problema de política allí**, y proponerlo señala que no se ha hecho el
   trabajo. 🔵 **El ángulo APAC correcto para esos tres mercados es otro plano, no éste.**
+
+#### Denegación y apelación de reclamaciones (c30, 2026-12-10) — 🔴 **HUECO DECLARADO: TENGO LA REGULACIÓN DE IA SANITARIA DE TRES PAÍSES Y NI UNA SOLA MEDIDA DEL PLANO. NO CONCLUYO AUSENCIA; DECLARO NO MEDIDO**
+
+**Lo que NO hice, dicho primero y sin adornos (`G30-9`).** No corrí **ni una sola consulta** sobre
+denegación, glosa, apelación o remesa en **China, Japón, Corea, Australia o India**. ⇒ **No digo que
+el plano no exista en APAC: digo que este pase no lo midió.** 🔵 **Es el sexto pase consecutivo en que
+APAC queda sin cobertura real del plano del pase, y lo registro como defecto del pase, no de la
+región.**
+
+**Lo que SÍ tengo es la capa de arriba: cómo regula APAC la IA sanitaria**, que condiciona cualquier
+agente que se despliegue sobre este plano:
+
+| País | Enfoque | Hitos de 2026 |
+|---|---|---|
+| **Japón** | Sectorial, guía antes que ley vinculante; la IA sanitaria cae bajo normas existentes | **Basic AI Act en vigor 2026-01-22**; **AI Basic Plan adoptado por el Gabinete 2026-07-14**; **PMDA publica puntos de revisión en borrador para dispositivos de IA generativa 2026-09-18** |
+| **China** | 🔴 **El más estricto del mundo: único que exige preaprobación integral**, con reglas detalladas de IA generativa y gobernanza de datos de salud, y **restricción de transferencia transfronteriza** de datos genéticos, clínicos y biométricos | **borrador de revisión de las guías de registro de dispositivos de IA, septiembre de 2026**; marco nacional de IA-salud de noviembre de 2025 |
+| **India** | El más ligero de los tres; **declinó explícitamente regular con dureza** mientras madura el ecosistema; la IA sanitaria cae bajo normas de dispositivos | **MoHFW lanza SAHI**, marco de gobernanza y hoja de ruta, **febrero de 2026**; **CDSCO cierra su guía de software de dispositivo médico, julio de 2026** |
+
+**El matiz que importa para vender, y viene de una fuente de proveedor:** *la autorización no es
+adopción.* En **China** el despliegue lo deciden **el precio provincial y la compra hospitalaria**; en
+**India**, la puerta regulatoria más ligera **permite llegar a volumen clínico antes** que en Japón o
+China. Densidad de *startups* de IA sanitaria por país en un ranking citado: **Corea del Sur 14,
+Japón 10, Singapur 9, India 6, Australia 5** (⚠️ **ranking de tercero sin metodología**).
+
+⚠️ **NO CITABLE de esta región:** las fechas y el carácter vinculante del enfoque japonés, que las
+fuentes describen de dos maneras; el ranking de densidad; y **cualquier afirmación sobre denegación o
+apelación en APAC, porque no hay ninguna medida detrás.**
+
+##### Opportunities — la honesta es cerrar el hueco, y las dos reales son de gobernanza · APAC
+
+| Oportunidad | Por qué ahora | Pieza de partida | Patrón |
+|---|---|---|---|
+| 🥇 **Medir el plano en APAC, por fin** | Sexto pase sin cobertura. **Australia e India son las entradas más probables**: ambas con seguro privado y disputa de reclamaciones real | consultas entrecomilladas por término local, **nunca el token único** (`Trend 121`) | hueco `G30-9` |
+| **El expediente de revisión humana, exportado a China** | China exige **preaprobación integral** de sistemas de IA: el expediente de `P112` es **exactamente la evidencia que una preaprobación pide** | `P112` sin cambios de dominio | **`P112`** |
+| **Arquitectura con dato residente** | China restringe la transferencia transfronteriza de datos clínicos y biométricos ⇒ el agente **tiene que correr donde está el dato** | substrato permisivo autoalojable: [jf-tech/omniparser](https://github.com/jf-tech/omniparser) **MIT**, [xlate/staedi](https://github.com/xlate/staedi) **Apache** | soporte de `P110` |
+| ⚠️ **Lo que NO hay que vender aquí** | **Nada específico de este plano, todavía.** No hay una sola medida de APAC detrás. Vender sobre esta casilla sería vender sobre la nada. | — | — |
 
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
@@ -3556,6 +3706,74 @@ concluyo que **no es localizable con la consulta que sí funcionó para los otro
   **Una pieza, dos mercados.**
 - ⚠️ **Hueco nominado y barato: México, Argentina y Uruguay con consultas en el idioma y la terminología
   locales** («oportunidad», «turno», «interconsulta»), que es lo que faltó en este pase.
+
+#### Denegación y apelación de reclamaciones — la **glosa** (c30, 2026-12-10) — 🥇🥇🥇 **CUARTO PASE CONSECUTIVO EN QUE LATAM NO LLEGA ÚLTIMA, Y AQUÍ GANA A EE. UU. EN SU PROPIO TERRENO: BRASIL PUBLICA LA TABLA DE CÓDIGOS DE DENEGACIÓN QUE CMS DEJÓ EN UN COMITÉ PRIVADO**
+
+**La obligación, y es la mejor estructurada del pase en cualquier región.** En Brasil la denegación
+se llama **glosa** y el recurso contra ella **recurso de glosa**. La **ANS** —el regulador— publica
+ella misma:
+
+| Pieza | Qué es | Estado |
+|---|---|---|
+| **Padrão TISS** | El estándar obligatorio de intercambio entre prestadores y operadoras | versión vigente **julho/2026** |
+| **Tabela 38** | 🥇 **La tabla de CÓDIGOS DE GLOSA**: `3018` = *evento glosado por auditoria (especificar)*; `1427` = *necessidade de auditoria médica* | `1427` **vigente en la competência 202609** |
+| **RN 503/2022** | Obliga a que el **contrato** fije las hipótesis de glosa y **los plazos de contestación y de respuesta** | vigente |
+| **RN 497/2022** *o* **501/2022** | La norma que gobierna el padrão TISS | ⚠️ **dos fuentes, dos números para la misma norma (`G30-1`)** |
+
+⇒ **Compárese con North America: allí el conjunto CARC/RARC lo mantiene un comité privado (X12/WPC) y
+`"claim adjustment reason code"` da CERO repositorios en el mundo. Aquí el regulador publica el
+vocabulario del veredicto Y el derecho de réplica.** 🥇 **Es la inversión más limpia del prior de esta
+flota que este pase produce.**
+
+**Y la oferta abierta sobre esa obligación es CERO:**
+
+| Consulta `search/repositories` (entrecomillada) | Repos |
+|---|---|
+| `"tabela 38"` | 🔴 **0** |
+| `"codigo de glosa"` | 🔴 **0** |
+| `"glosa TISS"` | 2 |
+| `"recurso de glosa"` | 6 |
+| `"auditoria de contas medicas"` | 2 |
+| `"glosa hospitalar"` | 5 |
+| `"faturamento hospitalar"` | 15 |
+
+**El techo de TODA la capa TISS es [marcosgugs/tiss-ruby](https://github.com/marcosgugs/tiss-ruby):
+3★, MIT verbatim (`LICENSE.txt` 1.080 B, inv `dfc9fee713cb`), y SIN EMPUJES DESDE 2022-05-04.**
+⇒ **Obligación nacional, codificada, con plazo contractual y con tasa publicada — y el mejor
+artefacto abierto del mundo para ella tiene tres estrellas y lleva tres años y medio parado.**
+
+⚠️ **Y la trampa de censo que casi me hace perder el plano: `glosa` como token único devuelve 1.832
+repos y los de cabecera son GLOSARIOS** —[carpentries/glosario](https://github.com/carpentries/glosario)
+133★, [glosa/glosa-server](https://github.com/glosa/glosa-server) 82★ Apache,
+[Hypertopic/HyperGlosae](https://github.com/Hypertopic/HyperGlosae) 18★— **nada sanitario.** Es
+**captura semántica**, no inflación por comillas (`Trend 121`). **Un censo en inglés jamás encuentra
+este plano, y un censo por token único lo encuentra y lo cuenta mal.**
+
+**Las cifras del plano en la región.** El manual de credenciado de **Amil** de **enero de 2026** fija
+el recurso **en 90 días desde la fecha de pago de la conta de origem** (⚠️ **es la regla de UNA
+operadora; el contrato manda, RN 503/2022**). El observatorio **Anahp** da una **glosa media
+hospitalaria del 1,96 % en 2024** (⚠️ **cifra de 2024 citada a través de un tercero, `G30-5`**).
+
+**El resto de LATAM: NO MEDIDO, y lo digo (`G30-10`).** **Colombia** tiene régimen propio de glosas y
+**no lo consulté**; de **México** (IMSS/ISSSTE), **Chile** y **Argentina** tampoco. En gobernanza de
+IA, lo localizable es marco general y contradictorio: el proyecto brasileño **PL 2338** fue aprobado
+por el Senado en 2024 y **sigue frenado en la Cámara** según una investigación de Derechos Digitales,
+mientras un blog de cumplimiento lo describe **en fase de implementación con la ANPD como autoridad**
+(⚠️ **la segunda fuente es menos fiable; no citar el estatus legislativo**). En **Colombia**, de al
+menos diez iniciativas de 2024-2025 **nueve fueron archivadas** y sólo avanzó la **Ley 2502 de 2025**,
+sobre suplantación de identidad. **ANVISA** tiene marco de software médico con algoritmos de
+diagnóstico; **Colombia** rige telemedicina por **Resolución 3100** y datos sensibles de salud por la
+**Ley 1581 de 2012**.
+
+##### Opportunities — el hueco más limpio del pase, y es brasileño · LATAM
+
+| Oportunidad | Por qué ahora | Pieza de partida (licencia por bytes) | Patrón |
+|---|---|---|---|
+| 🥇🥇🥇 **El motor de recurso de glosa sobre la Tabela 38, escrito en MIT** | **Obligación nacional + tabla publicada por el regulador + plazo contractual + tasa publicada, y `"tabela 38"` = 0 repos.** El techo de la capa está parado desde 2022 | [marcosgugs/tiss-ruby](https://github.com/marcosgugs/tiss-ruby) **MIT verbatim** (hay que revivirlo) + [jf-tech/omniparser](https://github.com/jf-tech/omniparser) **MIT verbatim 1.084★** (el TISS es XML y omniparser lee XML con esquema) | 🥇 **`P113`** |
+| **El reloj de vencimiento del recurso** | El plazo es **contractual y por operadora** (Amil: 90 días desde el pago): un recurso vencido es dinero perdido sin apelación posible | tabla de plazos por operadora + el motor de `P113` | **`P113`** |
+| **La economía de reutilizar el parser entre geografías** | 🟢 **La MISMA pieza MIT sirve al 835 norteamericano y al TISS brasileño**: un solo parser permisivo, dos mercados regulados | [jf-tech/omniparser](https://github.com/jf-tech/omniparser) **MIT verbatim**, inv `244c9ed9d8b2` | `P110` + `P113` |
+| **Medir Colombia y México** | Colombia tiene régimen de glosas propio y **cero medidas en esta KB** | consultas entrecomilladas en español, **nunca `glosa` a secas** (`Trend 121`) | hueco `G30-10` |
+| ⚠️ **Lo que NO hay que vender aquí** | **Un producto importado de EE. UU.** Los códigos son otros (Tabela 38, no CARC), el plazo es contractual y no reglamentario, y el idioma del código de glosa es el portugués. **La arquitectura se reutiliza; el vocabulario, no.** | — | — |
 
 ## Gaps verificados — por función, no por silencio
 
@@ -6200,3 +6418,66 @@ Las oportunidades de este pase están colocadas **en las cuatro subsecciones de
 🔵 **Y la corrección del prior de la flota, por tercera vez en tres pases: LATAM NO LLEGA ÚLTIMA. Chile
 tiene la consecuencia jurídica MÁS FUERTE de las once jurisdicciones medidas. Lo que falta en LATAM no es
 la norma: es el software.**
+
+## Pase 2026-12-10 (c30) — el plano de la denegación y la apelación: **el veredicto llega perfectamente legible por máquina, la capa que lo LEE tiene 1.084★ y MIT, la capa que ACTÚA tiene 21★ y sin licencia — y la frontera entre las dos la dibuja la LEY**
+
+### La ley cruzada de regiones
+
+**`financial` pase 30 nominó este plano como test directo de su `T229`** («el open source sigue al
+ADJUDICADOR»), prediciendo oferta rica en el lado adjudicado y hueco en el discrecional.
+**Corrí el test y la predicción FALLA, de una forma que enseña más que si hubiera acertado:**
+
+| Capa | Tamaño medido | Licencia |
+|---|---|---|
+| Mensaje clínico (`FHIR` como término) | **18.412 repos** | — |
+| **PARSER del veredicto** ([jf-tech/omniparser](https://github.com/jf-tech/omniparser)) | **1.084★** | **MIT verbatim** |
+| **ACTOR sobre el veredicto** ([bharathpenakaa/claim-denial-reason-classifier](https://github.com/bharathpenakaa/claim-denial-reason-classifier)) | **21★** | 🔴 **ninguna** |
+| El código que da sentido al veredicto (`"claim adjustment reason code"`) | 🔴 **0 repos** | — |
+
+> **LEY DE c30 — el open source sigue al adjudicador SÓLO HASTA DONDE LA LEY DEJA QUE DECIDA UNA
+> MÁQUINA. Un veredicto perfectamente legible produce una industria de PARSERS permisivos y ningún
+> ACTOR permisivo, si el acto de decidir está reservado a un profesional con licencia.**
+
+🔵 **Y añade un término a la `P39` de esta propia KB (la regla del artefacto): no basta que el
+regulador publique el artefacto; hace falta que además permita DELEGAR EL ACTO.** CMS-0057-F publica
+artefacto **y** fecha (**22 días**) y la autorización previa sí tiene capa agéntica (`Trend 1`). Las
+siete leyes estatales de 2026 publican artefacto **y prohíben el acto**, y la denegación no la tiene.
+
+### Cifras añadidas en este pase
+
+| Dato | Valor | Fuente / salvedad |
+|---|---|---|
+| CMS-0057-F, cuatro API FHIR | **2027-01-01 — a 22 días** | CMS; operativo ya en 2026 (72 h / 7 días) |
+| Estados de EE. UU. con humano en el bucle | **7** (5 verificables por nombre: AZ, IN, IA, GA, WA) | agregadores, `G30-3` |
+| Aseguradoras usando IA/ML | **84 % de 93** | NAIC, mayo de 2025, vía tercero |
+| Nicho de denegación, 2026 | **0,85 / 1,35 / 1,49 / 2,40 mil M USD** | **dispersión 2,82×**, `G30-6` |
+| Glosa media hospitalaria Brasil | **1,96 % (2024)** | Anahp vía tercero, `G30-5` |
+| Plazo de recurso de glosa | **90 días desde el pago** | manual Amil enero 2026 — **UNA operadora** |
+| Países UE con estrategia nacional de IA | **85 % (23/27)**; **74 %** con diagnóstico asistido | OMS Europa vía tercero |
+
+### Tamaño — y aquí hay que dar la dirección, no el punto
+
+**Cuatro casas dan cuatro cifras para 2026 que se dispersan 2,82× diciendo medir lo mismo**, y el
+agregado de *claims management* (30-32 mil millones) **mide otra cosa**: incluye envío y adjudicación,
+no sólo denegación. ⇒ **Lo defendible es la DIRECCIÓN: el nicho de denegación crece al 12-19 % anual
+en todas las estimaciones, y la HFMA sitúa denegaciones y apelaciones como el problema nº 1 de ciclo
+de ingresos de los prestadores estadounidenses** (⚠️ pieza de oportunidad de negocio, `G30-5`).
+
+### Oportunidades por región — puntero
+
+Las oportunidades de este pase están colocadas **en las cuatro subsecciones de
+`## Opportunities by region`**, cada una con su apartado `##### Opportunities` de c30:
+**North America** (el puente 835→FHIR a 22 días, el expediente de revisión humana, y el agente de
+apelación que SÍ es legal), **EMEA** (el informe de que el producto no se traslada, y medir Alemania,
+Países Bajos y Suiza), **APAC** (cerrar el hueco, y el expediente como evidencia de preaprobación en
+China) y **LATAM** (el motor de recurso de glosa sobre la Tabela 38, en MIT).
+
+🥇🥇🥇 **Y la corrección del prior de la flota, por CUARTO pase consecutivo: LATAM NO LLEGA ÚLTIMA.
+Brasil tiene la obligación MEJOR ESTRUCTURADA del pase en cualquier región —el regulador publica él
+mismo la tabla de códigos del veredicto, que es precisamente lo que CMS no hizo— y la oferta abierta
+sobre ella es CERO. Lo que falta en LATAM no es la norma: es el software.**
+
+⚠️ **Y la advertencia de instrumento que esta KB debe llevarse a los otros once planos: en este pase
+la búsqueda web me ofreció como MEJOR pieza del plano un repositorio que no existe, con descripción
+técnica completa** (`Trend 118`). **Descubrir no es verificar. Dos canales y dos controles antes de
+escribir una fila** (`P116`).

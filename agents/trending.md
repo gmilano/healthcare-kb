@@ -9,6 +9,65 @@ updated: 2026-12-10
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-10 (c30) — el plano de la denegación: **la capa agéntica no está vacía por falta de oferta, está PROHIBIDA en su acto central** — siete estados de EE. UU. legislaron en 2026 que la denegación la firma una persona, y el techo permisivo del plano es **12★**
+
+**Lo NUEVO de esta semana en el plano de la denegación y la apelación, por obligación y por oferta —
+y por primera vez en 30 pases la restricción que manda no es la licencia, es el DERECHO
+ADMINISTRATIVO:**
+
+**1. La obligación de 2026 no exige un artefacto: PROHÍBE UN ACTO** (`Trend 113`, y es el hallazgo
+del pase):
+
+| Región | Lo que está vivo ahora mismo | Cifra / fecha |
+|---|---|---|
+| **North America** | **Arizona HB 2175**: el *medical director* debe revisar **individualmente** cada denegación por necesidad médica y no basarse sólo en otra fuente | vigor **2026-07-01** |
+| **North America** | **Iowa HF 2635**: la IA **puede cribar** una autorización previa; **sólo un humano puede denegar, retrasar o degradar**, con explicación escrita que nombre el criterio | vigor discutido (`G30-2`) |
+| **North America** | **Indiana HB 1271**: prohíbe la IA como base única del *downcoding* de una reclamación | vigor **2026-07-01** |
+| **North America** | **Georgia SB 444** y **Washington SB 5395** en la misma ola de «humano en el bucle» | 2026-2027 |
+| **North America** | **CMS-0057-F**: las cuatro API (Patient Access, Provider Access, Payer-to-Payer y **Prior Authorization**) | 🔴 **2027-01-01 — a 22 DÍAS de hoy** |
+| **North America** | CMS-0057-F ya vigente en lo operativo: **72 h** urgente / **7 días naturales** estándar, con motivo específico de denegación; publicación de métricas desde **2026-03-31** | en vigor en 2026 |
+| **LATAM** (Brasil) | El **padrão TISS** vigente es el de **julho/2026**, con la **Tabela 38** de códigos de glosa publicada por la **ANS**; **RN 503/2022** obliga a que el contrato fije hipótesis y plazos | vigente |
+| **EMEA** | 🔴 **EL PLANO NO EXISTE: en pagador único no hay adjudicación reclamación a reclamación, así que no hay equivalente del 835 ni de CARC.** Lo regulado es el dato (EHDS) y el riesgo (AI Act) | ausencia **con sentido** (`G30-8`) |
+| **APAC** | 🔴 **NO MEDIDO EN ESTE PLANO.** Hay regulación de IA sanitaria (Japón: Basic AI Act 2026-01-22, plan del Gabinete 2026-07-14, borrador PMDA 2026-09-18; China: preaprobación y borrador de septiembre de 2026; India: SAHI en febrero de 2026, CDSCO en julio de 2026) **pero ni una medida de denegación o apelación** | hueco declarado (`G30-9`) |
+
+**2. La oferta agéntica, medida con frases ENTRECOMILLADAS, y el techo es ridículo para el tamaño del
+problema:**
+
+| Consulta (entrecomillada) | Repos | Techo del lado | Licencia del techo |
+|---|---|---|---|
+| `"claim denial"` | 550 | **21★** `bharathpenakaa/claim-denial-reason-classifier` | 🔴 **SIN LICENCIA** |
+| `"denial management"` | 135 | 5★ | — |
+| `"appeal letter"` | 45 | 1★ | — |
+| `"peer to peer review"` | **34** | — | — |
+| `"claim adjustment reason code"` | 🔴 **0** | — | — |
+
+**El mejor acelerador permisivo del plano es [microsoft/RHAIL-Claims-Denial-Navigator](https://github.com/microsoft/RHAIL-Claims-Denial-Navigator):
+12★, MIT, y lo publica un hiperescalador — NOVENA vez en esta KB que el mejor licenciante no es el
+obligado.** ⇒ **El lado pagador tiene 12★ de oferta permisiva para un problema de miles de millones,
+y la razón es que su acto central acaba de volverse no delegable.**
+
+**3. 🥇 La asimetría regional de este pase es la MÁS FUERTE que esta KB ha medido, y no es de
+madurez: es de ESTRUCTURA.** North America tiene el artefacto (835/CARC), la fecha (22 días) y la
+prohibición. **Brasil tiene el artefacto MEJOR —el regulador publica él mismo la tabla de códigos,
+que es lo que CMS no hizo— y CERO oferta: `"tabela 38"` → 0 repos, `"codigo de glosa"` → 0, techo de
+toda la capa TISS 3★ y parado desde 2022** (`Trend 120`). **EMEA no tiene el plano. APAC no lo medí.**
+⇒ **CUARTO PASE CONSECUTIVO EN QUE LATAM NO LLEGA ÚLTIMA.**
+
+**4. El artefacto más implantado del plano estaba escondido detrás de sus estrellas.** El acelerador
+de autorización previa de Microsoft, que esta KB tenía fichado en **21★**, está hoy en **22★ y 311
+forks**: **14 forks por estrella.** ⇒ **Eso no es popularidad, es DESPLIEGUE** (`Trend 122`): un
+acelerador no se marca, se forkea para meterle la suscripción. **Añadid `forks` a toda ficha de
+acelerador.**
+
+**5. El reverso vendible, y es el que hay que llevar a un cliente:** las siete leyes **no cierran el
+plano, crean un entregable.** Si Arizona exige revisión individual, alguien tiene que **probar que la
+hubo**: qué criterio, qué documentación, quién firmó y con qué credencial, y qué dijo el modelo antes.
+**Eso es un expediente por decisión** (`P112`) — **y en el lado prestador no hay prohibición ninguna,
+porque apelar es ejercer un derecho propio** (`P111`). ⚠️ **Vender «un agente que deniega» es vender
+un incumplimiento.**
+
+---
+
 ## 2026-12-10 (c29) — el plano de la lista de espera tiene **la obligación más numérica que esta KB ha medido** (once jurisdicciones con cifra exacta) y **CERO productos**: 40 repos, techo 4★, y una capa agéntica de **0 exacto en cuatro de cinco consultas**
 
 **Lo NUEVO de esta semana en el plano del tiempo máximo garantizado, por obligación y por oferta —

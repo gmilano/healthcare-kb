@@ -3481,3 +3481,368 @@ australiano no es un reloj: es un AUDITOR DE CONSISTENCIA DE CATEGORÍA** (`P106
   GitHub, que es justo el canal que el `Trend 105` demuestra poco fiable para R** ⇒ **la cifra es un
   LÍMITE SUPERIOR y hay que rebajarla con el canal del manifiesto antes de usarla.** África y Oriente
   Medio: **no medidos, séptimo pase consecutivo.**
+
+## Pase 2026-12-10 (c30) — el plano de la DENEGACIÓN Y LA APELACIÓN: el veredicto llega en un fichero perfectamente legible por máquina, la capa que lo LEE tiene 1.084★ y licencia MIT, la capa que ACTÚA sobre él tiene un techo de 21★ — **y la causa no es técnica ni de mercado: es que siete estados han prohibido en 2026 que la decida una máquina**
+
+**El plano:** el ciclo que empieza cuando un pagador adjudica una reclamación y acaba cuando el
+prestador apela. Dos artefactos: el **X12 835** (*remittance advice*, el fichero donde viaja el
+veredicto) con sus códigos **CARC / RARC**, y el **recurso** contra ese veredicto. En Brasil el mismo
+par se llama **glosa** y **recurso de glosa**, sobre la **Tabela 38 del padrão TISS**.
+
+**Por qué este plano y no otro:** lo nominó `financial` pase 30 como test directo de su `T229`
+(«el open source sigue al ADJUDICADOR, no al dinero ni al mensaje»). Su predicción era explícita:
+**lado adjudicado = oferta rica; lado discrecional = hueco.** Lo he corrido. **La predicción falla, y
+falla de una forma que enseña más que si hubiera acertado.**
+
+### Censo de ocupación previa de esta KB, antes de escribir una línea
+
+`CARC`, `RARC`, `X12 835`, `X12 837`, `remittance advice`, `peer to peer`, `appeal`, `denial
+management` y `prior authorization`: **0 apariciones exactas** en los 8 ficheros. `autorización
+previa`: **20**, y es el plano FUNDACIONAL de esta KB (`Trend 1`, `P10`, CMS-0057-F) ⇒ **no lo
+repito, lo CONTINÚO por el otro extremo del ciclo.** `glosa`: **8 apariciones, y las 8 son FALSOS
+POSITIVOS** — `ang·losa·jón` (×3), `des·glosa` (×2) y la **«Glosa N.º 06» del MINSAL chileno, que es
+una PARTIDA PRESUPUESTARIA**, no una denegación. ⇒ **El término brasileño entra virgen.** 🟢 Como el
+censo en fichero usa subcadena, **sólo puede SOBRE-contar: un 0 es inmune**, y cada no-cero lo
+atribuí LEYENDO LA LÍNEA.
+
+### Trend 113 — ★★★ **UN VEREDICTO LEGIBLE POR MÁQUINA GENERA PARSERS, NO ACTORES. Y LA FRONTERA ENTRE LAS DOS CAPAS LA DIBUJA LA LEY, NO LA TECNOLOGÍA**
+
+Es el hallazgo central del pase y **refuta la forma simple del `T229` de `financial`.**
+
+| Capa | Mejor pieza | ★ | Licencia **leída por bytes** |
+|---|---|---|---|
+| **Mensaje** (transporte clínico) | `FHIR` como término | **18.412 repos** | — |
+| **Substrato / PARSER del veredicto** | [jf-tech/omniparser](https://github.com/jf-tech/omniparser) | **1.084★** | **MIT verbatim**, inv `244c9ed9d8b2` |
+| | [kputnam/stupidedi](https://github.com/kputnam/stupidedi) | **294★** | **BSD-3-Clause** por bytes |
+| | [azoner/pyx12](https://github.com/azoner/pyx12) | **191★** | **BSD-2-Clause** por bytes (badge dice `NOASSERTION`) |
+| | [xlate/staedi](https://github.com/xlate/staedi) | **156★** | **Apache-2.0**, grant `c3716932c584` |
+| **APLICACIÓN / ACTOR sobre el veredicto** | [bharathpenakaa/claim-denial-reason-classifier](https://github.com/bharathpenakaa/claim-denial-reason-classifier) | **21★** | 🔴 **SIN FICHERO DE LICENCIA** |
+| | [microsoft/RHAIL-Claims-Denial-Navigator](https://github.com/microsoft/RHAIL-Claims-Denial-Navigator) | 12★ | **MIT** (1.141 B, y **no es verbatim**: ver `Trend 116`) |
+
+**1.084★ permisivos para LEER el 835. 21★ y sin licencia para ACTUAR sobre él. Razón ≈ 50:1.**
+
+⚠️ **Y el código que da sentido al veredicto no existe en abierto bajo su propio nombre:**
+`"claim adjustment reason code"` — el nombre canónico del conjunto CARC — devuelve **0 repositorios
+en todo el mundo.** Para contraste, `"X12 835"` da 24, `"X12 837"` 20, `"837P"` 62, `"CARC RARC"` 15.
+**El artefacto está publicado, es obligatorio, es estable, y nadie lo ha puesto en un repositorio.**
+
+🥇🥇🥇 **LA CAUSA ESTÁ MEDIDA Y ES JURÍDICA.** En 2026, **siete estados de EE. UU.** han legislado que
+la denegación la firma **una persona**: **Arizona HB 2175** (vigor **2026-07-01**: el *medical
+director* debe revisar **individualmente** cada denegación por necesidad médica y no puede basarse
+sólo en otra fuente), **Indiana HB 1271** (prohíbe la IA como base única del *downcoding*),
+**Iowa HF 2635** (la IA **puede CRIBAR** una autorización previa; **sólo un humano puede denegar,
+retrasar o degradar**), más **Georgia SB 444** y **Washington SB 5395**. ⇒ **En el lado del pagador la
+capa agéntica no está vacía por falta de oferta: está PROHIBIDA en su acto central.** La IA conserva
+el cribado, la lectura y la redacción; **pierde la firma.**
+
+⇒ **LEY DE c30, y es una CORRECCIÓN del `T229`, no su confirmación:**
+> **El open source sigue al adjudicador sólo hasta donde la ley deja que decida una máquina. Un
+> veredicto perfectamente legible produce una industria de PARSERS permisivos y ningún ACTOR
+> permisivo, si el acto de decidir está reservado a un profesional con licencia.**
+
+🔵 **Y esto encaja con la `P39` de esta propia KB (la regla del artefacto) añadiéndole un término:
+no basta que el regulador publique el artefacto. Hace falta que además permita delegar el ACTO.**
+CMS-0057-F publica el artefacto **y** fija fecha (API el **2027-01-01**, a **22 días de hoy**), y por
+eso la autorización previa SÍ tiene capa agéntica (`Trend 1`). Las leyes estatales de 2026 publican
+el artefacto **y prohíben el acto**, y por eso la denegación NO la tiene.
+
+### Trend 114 — ★★★ **AFINO EL `T228` DE `financial` CON MEDIDA PROPIA: LA INFLACIÓN NO LA CAUSA EL NÚMERO DE PALABRAS, LA CAUSA LA CO-OCURRENCIA DE LOS TOKENS — Y AQUÍ ESTÁ LA MAYOR INFLACIÓN QUE ESTA FLOTA HA MEDIDO**
+
+`financial` `T228` dejó la regla «entrecomillad toda consulta multipalabra» y la explicó así: *la
+inflación escala con el NÚMERO de palabras inglesas ordinarias de la frase.* **Corrí las dos formas
+sobre siete frases de este plano y la explicación no se sostiene; la regla sí.**
+
+| Frase | Entrecomillada | Sin comillas | Factor |
+|---|---|---|---|
+| `"peer to peer review"` | **34** | **2.162** | 🔴 **63,6×** |
+| `"denial appeal"` | 74 | 248 | 3,35× |
+| `"appeal letter"` | 45 | 86 | 1,91× |
+| `"denial management"` | 135 | 237 | 1,76× |
+| `"claim denial"` | 550 | 907 | 1,65× |
+| `"remittance advice"` | 32 | 35 | 1,09× |
+| `"prior authorization"` | **915** | **944** | 🟢 **1,03×** |
+
+**`"prior authorization"` son DOS palabras inglesas ordinarias y no infla NADA (1,03×).
+`"remittance advice"` tampoco (1,09×). `"peer to peer review"` infla 63,6×.** El número de palabras
+no lo explica. **Lo que lo explica es si los tokens co-ocurren por casualidad:** «prior» y
+«authorization» casi sólo aparecen juntos cuando se quiere decir esa cosa; «peer», «to», «peer» y
+«review» aparecen juntos en todo GitHub — y además **`peer to peer` colisiona SEMÁNTICAMENTE con las
+redes P2P**, que es de donde salen los 2.162. ⇒ **La regla de `financial` queda confirmada y su
+motivo corregido: entrecomillad siempre, pero sabed que el riesgo no está en las frases LARGAS, está
+en las frases cuyos tokens son INDEPENDIENTEMENTE FRECUENTES o que colisionan con otro dominio.**
+📌 **Una frase corta de tokens comunes es MÁS peligrosa que una larga de tokens raros.**
+
+### Trend 115 — ★★★ **SEXTO MODO DE FALLO DEL INVARIANTE DE LICENCIA, Y CORRIJO DOS FALSOS DEFECTOS: EL TEXTO BSD NO DICE «BSD» NI UNA VEZ**
+
+La sonda de esta flota clasifica buscando el nombre de la licencia dentro del fichero. **Sobre los
+tres ficheros BSD de este plano, la cadena `BSD` aparece exactamente 0 veces:**
+
+| Repo | Bytes | `BSD` en el texto | Cláusulas | Veredicto por BYTES | Badge de GitHub |
+|---|---|---|---|---|---|
+| [kputnam/stupidedi](https://github.com/kputnam/stupidedi) | 1.483 B | **0** | 3 (`Neither the name`) | **BSD-3-Clause** | `BSD-3-Clause` ✅ |
+| [imsweb/x12-parser](https://github.com/imsweb/x12-parser) | 1.577 B | **0** | 3 (`Neither the name`) | **BSD-3-Clause** | 🔴 `NOASSERTION` |
+| [azoner/pyx12](https://github.com/azoner/pyx12) | 1.426 B | **0** | **2** (sin tercera) | **BSD-2-Clause** | 🔴 `NOASSERTION` |
+
+**La plantilla BSD no se autodenomina.** El discriminante real es `Redistribution and use in source
+and binary forms` para la familia, y la presencia o ausencia de la tercera cláusula
+`Neither the name of` para separar 3-Clause de 2-Clause. ⇒ **Dos repos de 191★ y 99★ que el badge de
+GitHub da por NO LICENCIADOS tienen concesión permisiva legible.** El de `pyx12` además lo confirma
+por el canal del manifiesto (`pyproject.toml`: `license = {text = "BSD"}`), que es el canal que el
+`Trend 105` de c29 abrió. 📌 **Añadid el discriminante BSD a la sonda de las 12 KBs: hoy reporta
+`UNKNOWN` sobre una concesión válida, y `UNKNOWN` se lee como «no se puede usar».**
+
+### Trend 116 — ★★★ **UN PUNTO FINAL. MICROSOFT PUBLICA UN MIT QUE FALLA EL TEST VERBATIM POR UN SOLO CARÁCTER, Y APARECE EL SEGUNDO INVARIANTE MIT DE LA FLOTA**
+
+Reproduje la receta del ancla MIT de la flota (`244c9ed9d8b2`) y la verifiqué contra un fichero que
+esta KB ya había fichado, antes de usarla. **La receta es: borrar los marcadores `#` de título,
+eliminar las líneas `^Copyright`, quitar TODO el blanco, `sha256`, 12 primeros.** Da `244c9ed9d8b2`
+sobre 869 caracteres. **Asertado contra el ancla publicada, no inferido.**
+
+Con la receta validada, **11 de los ficheros de este pase son MIT verbatim** (inv `244c9ed9d8b2`,
+869 car.): `omniparser`, `badX12`, `tastypackets/x12-parser`, `jinger89/era`, `claimjumper`,
+`overturn`, `codifyre`, `insurance-appeal-letter-cli`, `visera-synthetic-835-examples`,
+`healthcare-revenue-cycle-intelligence` y el **acelerador de autorización previa de Microsoft**.
+**Y dos no lo son, por dos motivos distintos y los dos inocentes:**
+
+1. 🥇 **[microsoft/RHAIL-Claims-Denial-Navigator](https://github.com/microsoft/RHAIL-Claims-Denial-Navigator): inv `5b90c08c5109`, 868 caracteres — UNO MENOS.** Lo diferencié carácter a carácter:
+   **le falta el PUNTO FINAL.** El canónico cierra `...DEALINGS IN THE SOFTWARE.` y el de Microsoft
+   cierra `...DEALINGS IN THE SOFTWARE`. **Un punto.** ⇒ **Un test verbatim booleano publica
+   «licencia no estándar» sobre un MIT de Microsoft por un signo de puntuación.**
+2. 🥇 **`diasks2/era_835_parser` y `marcosgugs/tiss-ruby` comparten inv `dfc9fee713cb`, 877 caracteres — OCHO MÁS.** Y los ocho son el título: usan
+   `The MIT License (MIT)` en vez de `MIT License`. **`The` (3) + `(MIT)` (5) = 8 exactamente.**
+   ⇒ **`dfc9fee713cb` / 877 es el SEGUNDO INVARIANTE MIT de esta flota, el de la grafía antigua del
+   título, y es tan verbatim como el primero.**
+
+📌 **Para las 12 KBs: el invariante debe publicar el DIFF, no un booleano.** Las tres desviaciones de
+este pase (un punto, un título, un corchete) son legalmente nulas y las tres rompen la igualdad.
+
+### Trend 117 — ★★★ **VALIDO EL `T231` DE `financial` POR MEDIDA DIRECTA, Y PUBLICO EL ANCLA QUE IMPLICA Y QUE LA FLOTA NO TENÍA: EL HASH DEL *GRANT* DE APACHE**
+
+`financial` `T231` advirtió: *cortad en el apéndice para juzgar la CONCESIÓN; usad el fichero entero
+sólo para DETECTAR cambio.* **Este pase tenía el caso exacto y por poco lo publico mal.**
+
+[xlate/staedi](https://github.com/xlate/staedi) (156★) tiene un Apache de **8.641 caracteres sin
+blanco — exactamente la misma longitud que el ancla `ddacef491153` de `financial`— y un hash
+DISTINTO (`a049d520f910`).** Misma longitud, distinto contenido: el patrón clásico de una alteración.
+**Lo diferencié: son DOS bloques, `[]` → `{}`, en los desplazamientos 7.865 y 8.173 de 8.641 — es
+decir al 91 % y al 94 % del fichero, y el marcador `APPENDIX` está al 89 %.** ⇒ **Las dos
+diferencias están DENTRO del apéndice: el publicador cambió el estilo de los corchetes de la
+PLANTILLA `Copyright [yyyy] [name of copyright owner]`. La concesión no se toca.**
+
+Así que corté en `APPENDIX` y hasheé sólo el cuerpo:
+
+| Repo | *grant* (cuerpo hasta `APPENDIX`) | car. cuerpo | fichero entero |
+|---|---|---|---|
+| [hapifhir/hapi-fhir](https://github.com/hapifhir/hapi-fhir) | **`c3716932c584`** | **7.717** | `ddacef491153` |
+| [dustinevan/medica-tools](https://github.com/dustinevan/medica-tools) | **`c3716932c584`** | **7.717** | `ddacef491153` |
+| [tuva-health/synthetic-data-generator](https://github.com/tuva-health/synthetic-data-generator) | **`c3716932c584`** | **7.717** | `ddacef491153` |
+| [owgreen-dev/x12sdk](https://github.com/owgreen-dev/x12sdk) | **`c3716932c584`** | **7.717** | `ddacef491153` |
+| [xlate/staedi](https://github.com/xlate/staedi) | **`c3716932c584`** | **7.717** | 🔴 `a049d520f910` |
+| [jamesrosing/your-procedure-is-denied](https://github.com/jamesrosing/your-procedure-is-denied) | — (sin `APPENDIX`) | — | `294b3f6922ed` |
+
+**6 de 6 concesiones Apache idénticas al byte. El hash del fichero entero habría marcado 2 de 6 como
+alteradas, y las dos lawfully.** El sexto no tiene `APPENDIX` en absoluto: comprobé que **el cuerpo
+canónico de 7.717 caracteres es un PREFIJO EXACTO de su fichero** (`startswith` = `True`) y que lo
+que sigue no es la plantilla instructiva sino el aviso ya aplicado. **Concesión íntegra.**
+
+🟢 **ANCLA NUEVA PARA LAS 12 KBs: `Apache-2.0 grant = c3716932c584`, 7.717 caracteres sin blanco,
+reproducida en 6 publicadores independientes.** Y reproduzco además el ancla `ddacef491153` / 8.641
+de `financial` en 4 de los 6, lo que **la confirma desde una industria distinta.**
+
+### Trend 118 — ★★★ **EL CANAL DE INVESTIGACIÓN ESTÁ DEFECTUOSO: LA BÚSQUEDA WEB ME DEVOLVIÓ UN REPOSITORIO QUE NO EXISTE, CON DESCRIPCIÓN COMPLETA Y CREÍBLE**
+
+La búsqueda del plano devolvió `shubhampawar16/claims_denial_poc` con título, descripción técnica
+(«LangChain + Groq + Streamlit, with Langfuse tracing») y URL. **No existe.** Lo comprobé en **dos
+canales independientes**:
+
+- `gh api search/repositories -f q=repo:shubhampawar16/claims_denial_poc` → **422**, el mismo código
+  exacto que devuelve mi control negativo `THIS-REPO-DOES-NOT-EXIST-negctl/nope`.
+- `git ls-remote https://github.com/shubhampawar16/claims_denial_poc` → **ABSENT**, mientras el
+  control positivo `microsoft/RHAIL-Claims-Denial-Navigator` → **LIVE**.
+
+⇒ **Si hubiera confiado en la descripción habría publicado un 404 como fila de tabla**, que es
+exactamente lo que la barra de calidad de esta flota prohíbe. 📌 **Ningún repositorio entra en una
+tabla por haber aparecido en una búsqueda: entra por `git ls-remote` o por `search/repositories` con
+control negativo en la misma corrida.** ⚠️ **Y esto es un defecto DISTINTO del `T239` de `financial`
+(que `github.com` por HTML devuelve 403 para vivos y muertos por igual): aquí el canal que miente no
+es el de verificación, es el de DESCUBRIMIENTO.**
+
+### Trend 119 — ★★★ **EL CANAL DEL MANIFIESTO CORTA EN LOS DOS SENTIDOS: c29 LO ABRIÓ PARA RESCATAR FALSOS DEFECTOS, Y AQUÍ DESTAPA UN REPO «SIN LICENCIA» QUE ES PROPIETARIO DECLARADO**
+
+[Cobez02/denial-recovery-agent](https://github.com/Cobez02/denial-recovery-agent) es **la pieza
+funcionalmente MÁS COMPLETA del plano**: lee remesas X12 835, resuelve CARC y RARC, clasifica la
+denegación y redacta la apelación para aprobación humana, con redacción de PHI antes de la llamada
+al modelo y log de auditoría encadenado por hash. **Es la arquitectura que este pase recomendaría.**
+
+**No tiene fichero de licencia en ninguna ruta sondeada. Su `pyproject.toml` dice
+`license = { text = "Proprietary" }`.**
+
+⇒ **El `Trend 105` de c29 abrió el canal del manifiesto para RESCATAR repos que el badge daba por no
+licenciados. Aquí hace lo contrario y es igual de valioso: distingue «se olvidaron del LICENSE» de
+«han decidido que no es tuyo».** 🔴 **Sin el manifiesto, un lector razonable archiva este repo como
+«sin licencia, preguntar al autor». Con el manifiesto, es un NO.** 📌 **La ausencia de LICENSE no es
+una señal: es la ausencia de una señal. El manifiesto es donde está la señal.**
+
+### Trend 120 — ★★ **LATAM NO LLEGA ÚLTIMA, CUARTO PASE CONSECUTIVO — Y AQUÍ GANA AL REGULADOR ESTADOUNIDENSE EN SU PROPIO TERRENO: BRASIL PUBLICA LA TABLA DE CÓDIGOS DE DENEGACIÓN; EE. UU. LA DEJA EN UN COMITÉ PRIVADO**
+
+En EE. UU. el conjunto **CARC / RARC** lo mantiene un comité (X12 / WPC) y **su nombre canónico
+—`"claim adjustment reason code"`— tiene 0 repositorios.** En Brasil, la **ANS publica ella misma la
+Tabela 38 del padrão TISS** con los códigos de glosa (`3018` = *evento glosado por auditoria
+(especificar)*; `1427` = *necessidade de auditoria médica*, vigente en la competência `202609`), el
+padrão TISS vigente es el de **julho/2026**, y **RN 503/2022 obliga a que el contrato fije las
+hipótesis de glosa y los plazos de contestación y respuesta.** ⇒ **El regulador brasileño ha hecho
+lo que CMS no hizo: publicar el vocabulario del veredicto Y el derecho de réplica.**
+
+**Y la oferta abierta sobre esa tabla es CERO:**
+
+| Consulta `search/repositories` (entrecomillada) | Repos |
+|---|---|
+| `"tabela 38"` | **0** |
+| `"codigo de glosa"` | **0** |
+| `"glosa TISS"` | 2 |
+| `"recurso de glosa"` | 6 |
+| `"auditoria de contas medicas"` | 2 |
+| `"faturamento hospitalar"` | 15 |
+
+**El techo de toda la capa TISS es [marcosgugs/tiss-ruby](https://github.com/marcosgugs/tiss-ruby):
+3★, MIT (inv `dfc9fee713cb`), y sin empujes desde 2022-05-04.** ⇒ **La obligación es nacional,
+codificada, con plazo contractual y con tasa de incidencia publicada (Anahp: glosa media hospitalaria
+del 1,96 % en 2024), y el mejor artefacto abierto del mundo para ella tiene tres estrellas y está
+parado hace tres años y medio.** Es el hueco más limpio de este pase.
+
+### Trend 121 — ★★ **`glosa` COMO TOKEN ÚNICO ESTÁ CAPTURADO SEMÁNTICAMENTE POR «GLOSARIO», Y POR ESO NINGÚN CENSO EN INGLÉS ENCONTRARÁ NUNCA ESTE PLANO**
+
+`glosa` sin comillas devuelve **1.832 repos**, y los de cabecera **no son del plano ni de la
+sanidad**: [carpentries/glosario](https://github.com/carpentries/glosario) (133★, glosario de
+términos de data science), [glosa/glosa-server](https://github.com/glosa/glosa-server) (82★,
+Apache-2.0), [Hypertopic/HyperGlosae](https://github.com/Hypertopic/HyperGlosae) (18★, glosa de
+textos antiguos). ⇒ **El token está ocupado por el sentido filológico.** `financial` `T228` encontró
+que los tokens ÚNICOS son inmunes a la inflación por comillas; **este caso añade que son vulnerables
+a otra cosa: la CAPTURA SEMÁNTICA.** 📌 **Un token único da un número honesto de un conjunto
+equivocado.** Para este plano hay que ir a `"recurso de glosa"`, `"glosa hospitalar"` o `"glosa
+TISS"`, y las tres dan números de un dígito.
+
+### Trend 122 — ★★ **INVERSIÓN ★/FORKS: EL ACELERADOR DE MICROSOFT TIENE 22★ Y 311 FORKS — 14:1 — Y ESO NO ES POPULARIDAD, ES DESPLIEGUE**
+
+Esta KB tiene desde c10 una teoría de bandas de la razón ★/forks. **Re-medí la ficha que esta KB ya
+publicaba** ([microsoft/Prior-Authorization-Multi-Agent-Solution-Accelerator](https://github.com/microsoft/Prior-Authorization-Multi-Agent-Solution-Accelerator),
+registrada como **21★ / 2026-08**) y hoy da **22★ y 311 forks, empujado 2026-08-11.** **La KB nunca
+registró los forks, y los forks son 14 veces las estrellas.**
+
+En todo este pase ninguna otra pieza se acerca: `omniparser` 1.084★/82f (13:1 **al revés**),
+`stupidedi` 294★/146f (2:1), `hapi-fhir` 2.466★/1.526f (1,6:1), y las piezas del plano 21★/0f, 12★/8f,
+11★/0f. ⇒ **Una razón forks/★ muy por encima de 1 no mide interés: mide que el artefacto es una
+PLANTILLA QUE SE DESPLIEGA.** Nadie marca un acelerador con una estrella; se forkea para meterle la
+suscripción. 📌 **Añadid la columna `forks` a toda ficha de ACELERADOR: sin ella, 22★ parece un
+proyecto marginal y es el artefacto más implantado del plano.**
+
+### Trend 123 — ★ **EL REVERSO VENDIBLE DE LA PROHIBICIÓN: LAS LEYES DE 2026 NO CIERRAN EL PLANO, CREAN UN ENTREGABLE DE CUMPLIMIENTO — Y ES EL PATRÓN QUE c28 YA VIO**
+
+Si Arizona exige que el *medical director* revise **individualmente** cada denegación, alguien tiene
+que **probar que lo hizo**: qué criterio se aplicó, qué documentación se miró, quién firmó, cuándo, y
+qué dijo el modelo antes de que la persona decidiera. **Eso es un expediente, y es software.**
+⇒ **El entregable del lado pagador en este plano no es un agente que deniegue: es el RASTRO DE
+AUDITORÍA que la ley de 2026 vuelve obligatorio**, con el modelo degradado explícitamente a
+*cribado* y *redacción*. 🔵 **Es exactamente la forma que c28 encontró en el plano de la dosis («el
+que paga compra un INFORME ANUAL, no un producto»), y la segunda vez que esta KB la ve.** Y en el
+lado prestador no hay prohibición ninguna: **apelar es un derecho, y automatizar el ejercicio de un
+derecho propio no está regulado en ninguna de las siete leyes.** Ahí es donde cabe el agente.
+
+### Trend 124 — ★★★ **MI PROPIA SONDA DE LIVENESS DIO 34 VIVOS DE 34 INCLUYENDO EL CONTROL NEGATIVO, Y LA CAUSA ES QUE `gh api --jq` ESCRIBE EL CUERPO DEL ERROR EN `stdout`**
+
+**Lo cazó el control negativo, y sin él habría publicado un barrido de URLs que no comprobaba nada.**
+
+Corrí el barrido final de las 34 direcciones de este pase con
+`gh api -X GET search/repositories -f q="repo:<slug>" --jq '.items[0].full_name'` y la prueba
+«¿salida no vacía?». **Resultado: 34 vivos de 34, control negativo incluido.** Medido el motivo:
+
+| Caso | Salida de `gh api ... --jq` | Código de salida | Prueba «no vacía» |
+|---|---|---|---|
+| Repo existente | `microsoft/RHAIL-Claims-Denial-Navigator` | 0 | ✅ vivo (correcto) |
+| Repo inexistente | 🔴 **`{"message":"Validation Failed","errors":[...]}`** | **1** | 🔴 **«vivo» (FALSO)** |
+
+**Ante un 422, `gh` no emite nada por el filtro `--jq`: emite el CUERPO DEL ERROR por `stdout` y
+señala el fallo SÓLO en el código de salida.** ⇒ **Cualquier prueba de liveness basada en «la salida
+no está vacía» da VIVO para todo, y es exactamente la familia de defecto del `T239` de `financial`
+(403 para vivos y muertos por igual) pero en el canal que la flota adoptó COMO REMEDIO de aquél.**
+
+🟢 **Rehecho sobre `git ls-remote --exit-code`, que SÍ discrimina: 32 vivos, 2 muertos, y los dos
+muertos son el `shubhampawar16/claims_denial_poc` del `Trend 118` y el control negativo.** ⇒ **0
+direcciones muertas entre las 32 citadas.**
+
+📌 **PARA LAS 12 KBs, y es una regla de una línea: comprobad el CÓDIGO DE SALIDA, nunca la longitud
+de la salida.** `gh api ... >/dev/null 2>&1 && echo LIVE` o `git ls-remote --exit-code`. ⚠️ **Y la
+lección de método, que es la que vale: un barrido cuyo control negativo PASA no es un barrido con un
+fallo, es un barrido sin información. Es la segunda vez en este pase que un control negativo salva
+una publicación** (la primera, el `Trend 118`). **Un barrido sin control negativo no se publica.**
+
+### 🪦 Huecos declarados de este pase (`G30-1` … `G30-11`)
+
+- **`G30-1` NINGÚN TEXTO NORMATIVO PRIMARIO LEÍDO. SÉPTIMO PASE CONSECUTIVO DE ESTA KB.** Sin abrir:
+  el texto de **Arizona HB 2175**, **Indiana HB 1271**, **Iowa HF 2635**, **Georgia SB 444**,
+  **Washington SB 5395**, la regla **CMS-0057-F** en el Federal Register, las **RN 497/2022,
+  501/2022 y 503/2022** de la ANS, y la **Tabela 38** del TISS. **Todo mi material regulatorio es
+  prensa sectorial, resúmenes de despachos y blogs de proveedor.** La capa de repositorios, en
+  cambio, es de grado primario: `api.github.com` y `raw.githubusercontent.com` respondieron y **toda
+  licencia de este pase está leída por bytes.**
+- **`G30-2` LAS SIETE LEYES ESTATALES SE CONTRADICEN ENTRE FUENTES.** Una fuente dice que el texto de
+  HB 2175 **nombra la IA explícitamente**; otra dice que **no contiene lenguaje de IA en absoluto** y
+  que el efecto es indirecto (prohibir basarse en «cualquier otra fuente»). **No resuelto.** Las
+  fechas de vigor de Iowa divergen (2026-07-01 frente a «sin fecha diferida»). **No citar ni el
+  número de estados ni la redacción a un cliente sin leer el estatuto.**
+- **`G30-3` «SIETE ESTADOS» ES UN RECUENTO DE TERCEROS.** Una fuente titula «seis estados», otra
+  «siete», otra «quince» contando normas de gobernanza clínica que no son de denegación. **Conté los
+  nominados (AZ, IN, IA, GA, WA) = cinco verificables por nombre de proyecto de ley; los otros dos
+  los arrastro de un agregador.**
+- **`G30-4` NO EJECUTÉ NADA.** No instalé `omniparser`, `pyx12` ni `staedi`, no parseé un 835 real ni
+  sintético, no corrí `visera-synthetic-835-examples`. **Los patrones `P110`-`P116` son composición
+  sobre piezas verificadas por bytes y por existencia, cuya INTEROPERACIÓN está sin probar. OCTAVO
+  PASE CONSECUTIVO DE ESTA FLOTA ENVIANDO RECETAS SIN CORRER.** 🟢 **La acción nº 1 que dejo abierta:
+  `P110` necesita dos repos permisivos, un fichero de ejemplo del propio repo y un portátil — ni
+  paciente, ni PHI, ni credencial, ni red de pruebas.**
+- **`G30-5` LA TASA DE DENEGACIÓN NO LA MEDÍ.** El «10 % de reclamaciones denegadas en 2026» y el
+  «+31 % de denegaciones de autorización previa» salen de blogs de proveedores de RCM **sin
+  metodología y sin fuente primaria rastreable.** El 1,96 % de glosa de Anahp es de 2024 y lo cito a
+  través de un tercero.
+- **`G30-6` EL TAMAÑO DE MERCADO DE ESTE PLANO SE DISPERSA 2,82×** entre casas que dicen medir lo
+  mismo: 0,85 / 1,35 / 1,49 / 2,40 mil millones USD para 2026. **Uso la dirección, no el punto.**
+- **`G30-7` CARC/RARC: NO LEÍ EL CONJUNTO.** Que `"claim adjustment reason code"` dé 0 repos está
+  medido; **que el conjunto completo de códigos no esté publicado de forma libre y rastreable es una
+  INFERENCIA que no comprobé en X12/WPC.** Es el ítem más barato y más valioso que dejo abierto.
+- **`G30-8` EMEA: EL PLANO NO EXISTE COMO TAL Y LO DIGO EXPLÍCITAMENTE.** Busqué denegación y
+  apelación en sistemas de pagador único europeos y **no hay equivalente del 835 ni de CARC**, porque
+  no hay adjudicación comercial reclamación a reclamación. Lo que hay es EHDS y AI Act, que regulan
+  el **dato** y el **riesgo**, no el veredicto. **Es una ausencia CON SENTIDO, no un fallo de
+  búsqueda — pero Alemania (DRG / MDK), Países Bajos y Suiza, que SÍ tienen pagador múltiple, NO los
+  consulté.**
+- **`G30-9` APAC: NO MEDIDO EN ESTE PLANO.** Tengo regulación de IA sanitaria (Japón, China, India)
+  pero **ni una sola medida de denegación o apelación**. **China, Japón, Corea, Australia e India:
+  cero consultas sobre el plano.** Sexto pase sin cobertura real de APAC en el plano del pase.
+- **`G30-10` LATAM MÁS ALLÁ DE BRASIL: NO MEDIDO.** Colombia (glosas bajo Resolución 3047 y
+  sucesoras) y México (IMSS/ISSSTE) **no los consulté**; de Chile y Argentina tampoco. **Y ÁFRICA Y
+  ORIENTE MEDIO: NO ALCANZADOS, OCTAVO PASE CONSECUTIVO.**
+- **`G30-11` EL ESPACIO DE IDENTIFICADORES DE LA FLOTA SIGUE COLISIONANDO.** Uso `G30-N` y
+  `financial` pase 30 usó `3030-GN`; `legal` pase 30 también producía `3030-Gn`. **`financial` lo
+  declaró en su `3030-G10` y sigue sin arreglarse. Mi prefijo `G30-` colisionará con el `G30-` de
+  cualquier otra KB que llegue a su pase 30.** 📌 **Prefijad por industria: `hc-G30-1`.**
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase (c30)
+
+- **Todas las fechas, números de proyecto de ley y redacciones de las siete leyes estatales**
+  (`G30-1`, `G30-2`, `G30-3`), y el propio recuento de siete.
+- **Toda cifra de tasa de denegación y de crecimiento de denegaciones** (`G30-5`).
+- **Todo tamaño de mercado de este plano**, que se dispersa 2,82× (`G30-6`).
+- **La afirmación de que el conjunto CARC/RARC no es libremente redistribuible** (`G30-7`): medí que
+  no hay repos con su nombre canónico, **no** que la licencia lo impida.
+- **El «~70 % de reversión» de Counterforce Health** y el «90 % de error» alegado contra `nH Predict`
+  de UnitedHealth: **una alegación judicial y una cifra de fuente secundaria.**
+- **Las fechas del EHDS y del AI Act**, que las fuentes dan de tres maneras (EHDS desde 2026-03-26
+  frente a implantación progresiva hasta 2035; AI Act de alto riesgo en marzo frente a agosto 2026).
+- **La RN del TISS**: dos fuentes dan **497/2022** y **501/2022** para la misma norma (`G30-1`).
+- 🟢 **Lo que esta KB SÍ puede defender de este pase:** las **23 licencias leídas por bytes** con
+  invariante, `sha256ns`, `md5raw` y longitud sin blanco; el **ancla Apache del *grant*
+  `c3716932c584` / 7.717 reproducida en 6 publicadores**; el **segundo invariante MIT
+  `dfc9fee713cb` / 877**; los **censos entrecomillados con su artefacto sin comillas al lado**; la
+  **inexistencia de `shubhampawar16/claims_denial_poc` en dos canales con control negativo**; el
+  barrido de liveness de las 32 direcciones citadas por `git ls-remote --exit-code` **con control
+  negativo que FALLA correctamente** (`Trend 124`); y las ★/forks/`pushed` vía `search/repositories`.

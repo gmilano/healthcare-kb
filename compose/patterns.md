@@ -3635,3 +3635,209 @@ sed -E 's/^#+[[:space:]]*//' LIC | sed -E 's/^(The )?MIT License( \(MIT\))?$/MIT
 la definición de la sonda junto al número**, porque `legal` `+423` y `financial` `+425` sobre el mismo BSD
 eran una diferencia de sonda y no de fichero — **y mi propia sonda BSD da `resto 1.487` sobre
 `devon_rtt_model` con la definición que dejo escrita en `agents/top.md`.**
+
+## Pase 2026-12-10 (c30) — recetas del plano de la denegación y la apelación (P110-P116)
+
+> **Precondición común a las siete, y hay que decirla antes:** en este plano **la ley de 2026 separa el
+> acto de DECIDIR del acto de LEER, REDACTAR y PROBAR** (`Trend 113`). Arizona HB 2175, Indiana HB 1271,
+> Iowa HF 2635, Georgia SB 444 y Washington SB 5395 reservan la **firma** de una denegación a un
+> profesional con licencia. ⇒ **Ninguna receta de aquí deniega nada.** Las del lado pagador producen
+> cribado, documentación y **prueba de revisión humana**; las del lado prestador **ejercen un derecho
+> propio**, que no está regulado. ⚠️ **`G30-4`: NO EJECUTÉ NINGUNA.** Las piezas están verificadas por
+> bytes y por existencia en dos canales; **su interoperación está sin probar.** 🟢 **Salvo `P110`, que es
+> la única que se puede correr hoy con un portátil y sin PHI, y por eso va primera.**
+
+## P110 — El puente 835 → FHIR, que es **la única receta de este pase ejecutable HOY, sin paciente, sin PHI y sin credencial** (North America)
+
+**El problema que resuelve:** el veredicto económico viaja en **X12 835**; la frontera que CMS-0057-F
+exige a **22 días** (2027-01-01) habla **FHIR R4 / US Core / SMART**. **Son dos vocabularios y nadie
+publica el puente.** `FHIR` da 18.412 repos; `"X12 835"` da **24**.
+
+**Las piezas, nombradas, las tres permisivas y las tres verificadas por bytes:**
+- [jf-tech/omniparser](https://github.com/jf-tech/omniparser) — **MIT verbatim** (`LICENSE` 1.070 B,
+  inv `244c9ed9d8b2`), **1.084★**, empujado 2026-11-27 — **parser declarativo: el 835 se describe en un
+  esquema, no se programa.**
+- [focuscarellc/visera-synthetic-835-examples](https://github.com/focuscarellc/visera-synthetic-835-examples)
+  — **MIT verbatim** (`LICENSE` 1.071 B, inv `244c9ed9d8b2`), 0★ — 🟢 **los ficheros 835 de ENTRADA, ya
+  sintéticos: aquí está la razón por la que esta receta no necesita PHI.**
+- [hapifhir/hapi-fhir](https://github.com/hapifhir/hapi-fhir) — **Apache-2.0**, *grant*
+  `c3716932c584` / 7.717 car., **2.466★**, empujado **2026-12-10** — el destino `ClaimResponse`.
+- [dustinevan/x12-835-parity-validator](https://github.com/dustinevan/x12-835-parity-validator) —
+  **CC0-1.0** (6.505 B), dominio público — **comprueba que lo que entró y lo que salió cuadran.**
+
+**El cableado:** `visera` da el 835 sintético → `omniparser` lo convierte a JSON con un esquema
+declarativo → un mapeador propio emite `ClaimResponse` con cada `adjudication.reason` llevando su
+**CARC** y cada `processNote` su **RARC** → `hapi-fhir` lo valida contra US Core → el validador CC0
+reconcilia importes. **Cuatro repos, tres licencias permisivas, cero datos reales.**
+
+**Qué evidencia produce:** un `ClaimResponse` válido **derivado de un 835 real en forma** y un informe
+de paridad de importes. ⇒ **Es la demostración que un pagador necesita 22 días antes de su fecha
+CMS-0057-F, y se construye sin tocar un solo dato de paciente.** 🥇 **`G30-4` dice que no la corrí;
+esta es la que hay que correr primero, y la lista de la compra está completa arriba.**
+
+## P111 — El asistente de apelación del lado PRESTADOR, porque es **el único lado de este plano sin prohibición legal** (North America)
+
+**El problema que resuelve:** las siete leyes de 2026 prohíben que una máquina **deniegue**. Ninguna
+dice nada de que una máquina **apele**. **Apelar es ejercer un derecho propio del prestador o del
+paciente, y automatizar el ejercicio de un derecho propio no está regulado en ninguna de ellas.**
+
+**El hueco, medido:** `"appeal letter"` da **45** repos entrecomillado; `"denial appeal"` **74**; y las
+dos mejores piezas del lado son **un repo de 21★ SIN LICENCIA**
+([bharathpenakaa/claim-denial-reason-classifier](https://github.com/bharathpenakaa/claim-denial-reason-classifier))
+y **uno PROPIETARIO DECLARADO en su manifiesto**
+([Cobez02/denial-recovery-agent](https://github.com/Cobez02/denial-recovery-agent), `Trend 119`).
+⇒ **La arquitectura correcta está publicada y NO es adoptable. Hay que reescribirla permisiva.**
+
+**Las piezas adoptables, nombradas:**
+- [jamesrosing/your-procedure-is-denied](https://github.com/jamesrosing/your-procedure-is-denied) —
+  **Apache-2.0**, concesión íntegra (cuerpo canónico de 7.717 car. **prefijo exacto**), 3★ — el único
+  del lado paciente con licencia limpia.
+- [Kilo-Projects-AtlasRearden8/insurance-appeal-letter-cli](https://github.com/Kilo-Projects-AtlasRearden8/insurance-appeal-letter-cli)
+  — **MIT verbatim**, licencia concordante en `LICENSE` y `pyproject.toml`, 0★ — la redacción.
+- [jinger89/era](https://github.com/jinger89/era) (**MIT verbatim**, 7★) o
+  [diasks2/era_835_parser](https://github.com/diasks2/era_835_parser) (**MIT verbatim**, inv
+  `dfc9fee713cb`, 3★) — lectura del 835 específica, más corta que un parser universal.
+
+**El cableado, y la disciplina que lo hace vendible:** 835 → clasificación por **CARC/RARC** → una
+**vía de reglas CITADA** (qué criterio de la política se invoca) separada de la **vía del modelo**
+(que sólo redacta) → **cola de revisión humana** → log **append-only encadenado por hash**.
+⚠️ **La redacción de PHI ocurre ANTES de cualquier llamada al modelo**, que es la única parte de la
+arquitectura de `Cobez02` que se puede copiar sin copiar su código: **es un requisito, no un diseño.**
+
+**Qué evidencia produce:** por cada apelación, **el código que la motivó, el criterio citado, el
+borrador y quién lo aprobó.** ⇒ **Eso es lo que un director financiero de hospital compra**, y es lo
+que diferencia esto de las suites de *denials intelligence* (Waystar, R1 RCM, Experian, Epic), que
+dan el *dashboard* y no el expediente.
+
+## P112 — El expediente de REVISIÓN HUMANA, porque las leyes de 2026 no cierran el plano: **crean un entregable de cumplimiento** (North America)
+
+**El problema que resuelve:** **Arizona HB 2175 exige que el *medical director* revise
+INDIVIDUALMENTE cada denegación por necesidad médica** y no se base sólo en otra fuente. **Iowa HF
+2635 permite que la IA CRIBE y exige que un humano DENIEGUE**, con explicación escrita que nombre el
+criterio aplicado. **Indiana HB 1271 prohíbe la IA como base única del *downcoding*.** ⇒ **Alguien
+tiene que PROBAR que la persona revisó. Hoy eso no es un producto.**
+
+**Las piezas:** no hace falta ninguna pieza nueva de dominio. **La receta es `P111` con el flujo
+invertido** (pagador en vez de prestador) más tres propiedades que son requisitos legales, no
+funcionalidades:
+1. **Separación demostrable de cribado y decisión:** el modelo escribe en un campo que **no puede**
+   contener el veredicto. **La prohibición se implementa en el esquema, no en la política de uso.**
+2. **Identidad y licencia del firmante** registradas con la decisión, porque Arizona pide un *medical
+   director* y Iowa un *clinical peer*: **el expediente tiene que decir QUIÉN y con qué credencial.**
+3. **Log append-only encadenado por hash** del orden de los hechos: **qué vio el modelo, qué dijo,
+   cuándo lo vio la persona y qué firmó.** Sin el orden, el expediente no prueba nada.
+
+**Qué evidencia produce:** 🥇 **el artefacto exacto que un regulador estatal pedirá en una
+inspección, y que ninguna suite de RCM entrega hoy porque la obligación es de 2026.** 🔵 **Es la
+segunda vez que esta KB encuentra esta forma: c28 la vio en el plano de la dosis («el que paga compra
+un INFORME ANUAL, no un producto»). Aquí el que paga compra UN EXPEDIENTE POR DECISIÓN.**
+
+⚠️ **`G30-2` y `G30-3`: las redacciones y el recuento de leyes son de fuentes secundarias. Esta
+receta se diseña contra el estatuto leído, no contra este párrafo.**
+
+## P113 — El motor de **recurso de glosa** sobre la Tabela 38 del TISS, escrito en MIT — **el hueco más limpio de este pase** (LATAM, Brasil primero)
+
+**El problema que resuelve:** Brasil tiene lo que EE. UU. no tiene: **el regulador publica él mismo
+el vocabulario del veredicto.** La **ANS** publica el **padrão TISS (julho/2026)** y la **Tabela 38**
+de códigos de glosa (`3018` = *evento glosado por auditoria (especificar)*; `1427` = *necessidade de
+auditoria médica*, vigente en la competência `202609`), y **RN 503/2022 obliga a que el contrato fije
+las hipótesis de glosa y los plazos de contestación y de respuesta.**
+
+**Y la oferta abierta es cero:** `"tabela 38"` → **0 repos.** `"codigo de glosa"` → **0.**
+`"glosa TISS"` → 2. `"recurso de glosa"` → 6. **El techo de toda la capa es
+[marcosgugs/tiss-ruby](https://github.com/marcosgugs/tiss-ruby): 3★, MIT verbatim (inv
+`dfc9fee713cb`), y PARADO desde 2022-05-04.** ⚠️ **Y `glosa` como token único NO sirve para
+buscarlo: devuelve 1.832 repos de GLOSARIOS** (`Trend 121`).
+
+**Las piezas, nombradas:**
+- [marcosgugs/tiss-ruby](https://github.com/marcosgugs/tiss-ruby) — **MIT verbatim** (`LICENSE.txt`
+  1.080 B, inv `dfc9fee713cb` / 877 car.) — **el único punto de partida que existe**, y hay que
+  revivirlo: tres años y medio sin empujes.
+- [jf-tech/omniparser](https://github.com/jf-tech/omniparser) — **MIT verbatim**, 1.084★ — **el TISS
+  es XML; omniparser lee XML con esquema declarativo igual que lee X12.** 🟢 **Es la misma pieza que
+  `P110`, y ésa es la economía de este pase: un parser permisivo sirve a las dos geografías.**
+- La **Tabela 38** y el padrão TISS publicados por la ANS como **especificación gratuita**.
+
+**El cableado:** fichero TISS del hospital → `omniparser` a JSON → tabla de códigos de glosa con
+**plazo contractual por operadora** (el manual de credenciado de Amil de enero de 2026 fija **90 días
+desde el pago de la conta de origem**; ⚠️ **es la regla de UNA operadora, el contrato manda**) →
+generación del **recurso** con el código y la justificación → reloj de vencimiento por lote.
+
+**Qué evidencia produce:** 🥇 **la tasa de glosa recuperada y los recursos vencidos sin presentar.**
+Con la referencia Anahp de **1,96 % de glosa media hospitalaria en 2024** (⚠️ `G30-5`: cifra de 2024
+citada a través de un tercero), **un hospital mediano puede dimensionar el retorno antes de firmar.**
+🔵 **Y es el CUARTO pase consecutivo en que LATAM no llega última: aquí el regulador brasileño ha
+hecho lo que CMS no hizo** (`Trend 120`).
+
+## P114 — Compuerta de licencia v14: **el discriminante BSD, el DIFF en vez del booleano, y el corte en el apéndice** (global)
+
+**Las tres formas NUEVAS que este plano aportó, y las tres invalidan fichas ya publicadas en esta
+flota:**
+
+1. 🥇 **El texto BSD no dice «BSD» ni una vez.** En 3 de 3 ficheros BSD de este pase la cadena `BSD`
+   aparece **0 veces** (`Trend 115`). ⇒ **Discriminad por `Redistribution and use in source and
+   binary forms` para la familia, y por la presencia de la tercera cláusula `Neither the name of`
+   para separar 3-Clause de 2-Clause.** **Corregí dos falsos defectos de 191★ y 99★ que el badge de
+   GitHub da por `NOASSERTION`** ([azoner/pyx12](https://github.com/azoner/pyx12),
+   [imsweb/x12-parser](https://github.com/imsweb/x12-parser)).
+2. 🥇 **El invariante debe publicar el DIFF, no un booleano.** Las tres desviaciones de este pase son
+   legalmente nulas y las tres rompen la igualdad: **un PUNTO FINAL que falta** (Microsoft,
+   inv `5b90c08c5109`, 868 car.), **un TÍTULO antiguo** (`The MIT License (MIT)` = **+8 car.
+   exactos**, inv `dfc9fee713cb`, 877 car., **el segundo invariante MIT de esta flota**) y **un
+   CORCHETE** (ver 3).
+3. 🥇 **Para Apache, cortad en `APPENDIX` y hashead el CUERPO.** El *grant* canónico es
+   **`c3716932c584` / 7.717 caracteres sin blanco, reproducido en 6 publicadores independientes.**
+   [xlate/staedi](https://github.com/xlate/staedi) tiene el fichero entero distinto del ancla —misma
+   longitud, otro hash— **sólo por `[]`→`{}` al 91 % y al 94 %, dentro del apéndice** (`Trend 117`).
+   **Por hash de fichero entero lo habría publicado como ALTERADO, y es lawful.** ⇒ **Valida el
+   `T231` de `financial` por medida directa.**
+
+**Y la cuarta, que es de signo contrario y vino de c29:** 🥇 **el canal del MANIFIESTO corta en los
+dos sentidos.** c29 (`Trend 105`) lo abrió para **rescatar** repos que el badge daba por no
+licenciados. **Aquí destapa que [Cobez02/denial-recovery-agent](https://github.com/Cobez02/denial-recovery-agent)
+—la pieza funcionalmente más completa del plano— declara `license = { text = "Proprietary" }` sin
+fichero LICENSE** (`Trend 119`). ⇒ **Antes de archivar un repo como «sin licencia, preguntar al
+autor», leed el manifiesto: puede ser un NO explícito.**
+
+**Qué evidencia produce:** una ficha de licencia que un abogado puede auditar: **bytes, invariante con
+su receta publicada, `sha256ns`, *grant* para Apache, y el diff cuando no cuadra.**
+
+## P115 — El puerto de este plano a los pagadores MÚLTIPLES de EMEA, declarado como **hipótesis NO MEDIDA** (EMEA)
+
+**Por qué esta receta se escribe sin piezas:** busqué denegación y apelación en EMEA y **el plano no
+existe en pagador único.** Sin adjudicación comercial reclamación a reclamación **no hay equivalente
+del 835 ni de CARC**: lo que EMEA regula es el **dato** (EHDS) y el **riesgo** (AI Act), no el
+veredicto. **Es una ausencia CON SENTIDO, y la declaro como tal en vez de callarla.**
+
+**Pero la ausencia no es total y señalo exactamente dónde mirar:** **Alemania** (sistema DRG con
+revisión del **MDK/MD**), **Países Bajos** y **Suiza** tienen **pagador múltiple con adjudicación y
+disputa**. ⚠️ **No los consulté (`G30-8`).** ⇒ **La hipótesis falsable que dejo:** *si la ley de la
+regulación del `Trend 113` es correcta, Alemania debe mostrar parsers permisivos de su formato de
+facturación (§ 301 SGB V) y ninguna capa agéntica sobre la decisión del MD.* **Un pase futuro la
+corre con dos consultas entrecomilladas: `"§ 301"` y `"MDK Pruefung"`.**
+
+**Qué evidencia produce hoy:** **el informe de que el producto norteamericano NO se traslada**, que
+es exactamente lo que evita un encargo mal vendido en EMEA. 🔵 **Una ausencia informada es
+información; el silencio se lee como cobertura.**
+
+## P116 — El censo de DOS CANALES antes de escribir una fila, porque **la búsqueda web me devolvió un repositorio que no existe** (global)
+
+**El problema que resuelve:** la búsqueda del plano devolvió `shubhampawar16/claims_denial_poc` con
+título, descripción técnica detallada y URL, **como el mejor candidato funcional del plano.** No
+existe: **`search/repositories` → 422, el mismo código que el control negativo
+`THIS-REPO-DOES-NOT-EXIST-negctl/nope`; `git ls-remote` → ABSENT**, con control positivo LIVE en la
+misma corrida (`Trend 118`).
+
+**El cableado, y son cuatro líneas:**
+1. **Descubrir** por búsqueda web o por `search/repositories` — **esto NO verifica nada.**
+2. **Existir** por `git ls-remote` **y** por `search/repositories -f q=repo:<slug>`, **con un control
+   negativo y un control positivo en la MISMA corrida.**
+3. **Licenciar** por bytes desde `raw.githubusercontent.com`, **recogiendo TODAS las rutas que
+   devuelvan 200** (c29 `Trend 105`) **y leyendo el manifiesto** (`P114`).
+4. ⚠️ **NO usar `curl -sI` sobre `github.com`**: el `T239` de `financial` midió que devuelve 403 para
+   vivos y para inexistentes por igual. **El canal que miente aquí es distinto: es el de
+   DESCUBRIMIENTO, no el de verificación.**
+
+**Qué evidencia produce:** la garantía de que ninguna fila de una tabla de esta flota es un 404.
+📌 **Es la regla más barata de todo el pase y la que más vergüenza ahorra: un 404 publicado como
+hallazgo sobrevive en la KB hasta que alguien hace clic.**

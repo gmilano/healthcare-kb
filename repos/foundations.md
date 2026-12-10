@@ -1952,3 +1952,45 @@ la especificación ejecutable de las reglas de arranque y parada** (`Trend 102`)
 Australia regula y deja sin estandarizar (`Trend 112`)— no tiene NI UN repositorio en el mundo.**
 Para contraste, `"theatre scheduling"` da **24** y `"operating room" scheduling optimization` da **19**:
 **el quirófano sí tiene literatura abierta; la cola que lo alimenta, no.** Ahí está el hueco.
+
+## Pase 2026-12-10 (c30) — el substrato de la DENEGACIÓN: **este plano NO tiene hueco de substrato, tiene el substrato permisivo más fuerte que esta KB ha medido** — 1.084★ en MIT para leer el veredicto, y nada permisivo para actuar sobre él
+
+**El substrato de este plano es el formato EDI X12** (el 835 de remesa y el 837 de reclamación), y
+**es la primera vez en 30 pases que el substrato de un plano de esta KB no sólo existe sino que es
+abundante, permisivo, vivo y con un líder claro.** El hueco está una capa más arriba
+(ver `agents/top.md`), y por eso este pase es el inverso exacto de c28.
+
+### Las 11 piezas de substrato, por capa — licencia leída POR BYTES el 2026-12-10
+
+| Pieza | Capa | Licencia verificada por bytes | ★ / forks | `pushed` | Para qué sirve de verdad aquí |
+|---|---|---|---|---|---|
+| [jf-tech/omniparser](https://github.com/jf-tech/omniparser) | **parser universal** | `LICENSE` **1.070 B** · **MIT verbatim** · inv `244c9ed9d8b2` | 🥇 **1.084★** / 82f | **2026-11-27** | 🥇 **LA PIEZA MÁS FUERTE DEL PLANO Y LA MÁS PERMISIVA.** Parser declarativo de EDI/X12, CSV, JSON, XML y fixed-width a JSON, con esquema. **Lee el 835 sin escribir un parser.** Vivo y MIT verbatim. **Es el punto de partida por defecto de cualquier encargo de este plano.** |
+| [kputnam/stupidedi](https://github.com/kputnam/stupidedi) | **X12 completo (Ruby)** | `LICENSE` **1.483 B** · **BSD-3-Clause por BYTES** · inv `cee61006b2d3` · ⚠️ **la cadena `BSD` aparece 0 veces en el fichero** (`Trend 115`) | **294★** / 146f | 2026-09-16 | La implementación X12 más completa del ecosistema Ruby: gramáticas, validación, generación. **Permisiva y madura.** |
+| [azoner/pyx12](https://github.com/azoner/pyx12) | **X12 ↔ XML (Python)** | `LICENSE.txt` **1.426 B** · **BSD-2-Clause por BYTES** (sólo 2 cláusulas) · `pyproject.toml`: `license = {text = "BSD"}` · 🔴 **badge GitHub: `NOASSERTION`** | **191★** / 106f | **2026-11-29** | 🥇 **FALSO DEFECTO CORREGIDO:** 191★ que el badge da por no licenciados y que **tienen concesión BSD legible en dos canales.** Validación y traducción X12 ↔ XML, específicamente HIPAA. **Vivo.** |
+| [xlate/staedi](https://github.com/xlate/staedi) | **X12/EDIFACT (Java)** | `LICENSE` **11.357 B** · **Apache-2.0**, ***grant* `c3716932c584` / 7.717 car. — IDÉNTICO al ancla** · ⚠️ fichero entero `a049d520f910` ≠ ancla **sólo por `[]`→`{}` DENTRO del apéndice** (`Trend 117`) | **156★** / 45f | **2026-12-07** | Lectura/escritura/validación EDI por streaming con API tipo StAX. **Apache-2.0 limpio y vivo.** 🥇 **Y es el caso que valida el `T231` de `financial`: por hash del fichero entero lo habría publicado como ALTERADO, y es lawful.** |
+| [BerryWorksSoftware/edireader](https://github.com/BerryWorksSoftware/edireader) | **X12/EDIFACT (Java)** | badge **GPL-3.0** (no leído por bytes en este pase) | 142★ / — | 2026-10-14 | Parser EDI maduro. ⚠️ **COPYLEFT: para un entregable propietario, sólo como sistema externo.** |
+| [imsweb/x12-parser](https://github.com/imsweb/x12-parser) | **X12 (Java)** | `LICENSE` **1.577 B** · **BSD-3-Clause por BYTES** · inv `3a4f4b6ea50f` · 🔴 **badge GitHub: `NOASSERTION`** | 99★ / 45f | **2026-11-24** | 🥇 **SEGUNDO FALSO DEFECTO CORREGIDO EN ESTE PASE.** Parser X12 de un contratista de registros de cáncer (IMS). **Permisivo y vivo.** |
+| [tastypackets/x12-parser](https://github.com/tastypackets/x12-parser) | **X12 (Node)** | `LICENSE` **1.071 B** · **MIT verbatim** · inv `244c9ed9d8b2` · `package.json` concuerda | 63★ / 12f | **2026-12-05** | Parser X12 en JS, **dos canales de licencia concordantes**, empujado esta semana. |
+| [albmarin/badX12](https://github.com/albmarin/badX12) | **X12 (Python)** | `LICENSE` **1.074 B** · **MIT verbatim** · inv `244c9ed9d8b2` · `pyproject.toml` concuerda | 60★ / 29f | 2026-04-13 | Parser X12 a JSON/XML en Python puro. **MIT en dos canales.** |
+| [owgreen-dev/x12sdk](https://github.com/owgreen-dev/x12sdk) | **SDK X12 + sintéticos** | `LICENSE` **11.357 B** · **Apache-2.0**, *grant* **`c3716932c584`** · `pyproject.toml`: `Apache-2.0` | 5★ / 1f | **2026-12-09** | SDK X12 con generación de datos **sintéticos**. **Empujado ayer.** 🟢 **Permite trabajar el plano SIN PHI.** |
+| [jinger89/era](https://github.com/jinger89/era) | **835 específico** | `LICENSE` **1.065 B** · **MIT verbatim** · inv `244c9ed9d8b2` · `package.json`: `"MIT"` | 7★ / 1f | 2025-05-20 | Parser de **ERA (835) específico**, no genérico. **Más corto el camino que con un parser universal.** ⚠️ Parado desde mayo de 2025. |
+| [diasks2/era_835_parser](https://github.com/diasks2/era_835_parser) | **835 específico** | `LICENSE.txt` **1.080 B** · **MIT verbatim con TÍTULO ANTIGUO** · inv **`dfc9fee713cb`** / 877 car. (`Trend 116`) | 3★ / 3f | 2026-09-30 | Parser 835 en Ruby. 🥇 **Define, junto a `tiss-ruby`, el SEGUNDO INVARIANTE MIT de esta flota: `The MIT License (MIT)` = +8 caracteres exactos sobre el canónico.** |
+
+### Las dos piezas de contexto obligado, ya fichadas por esta KB y re-medidas hoy
+
+| Pieza | Licencia por bytes | ★ / forks | `pushed` | Papel en este plano |
+|---|---|---|---|---|
+| [hapifhir/hapi-fhir](https://github.com/hapifhir/hapi-fhir) | `LICENSE.txt` **11.357 B** · **Apache-2.0** · *grant* **`c3716932c584`** · entero `ddacef491153` **(reproduzco el ancla de `financial` al dígito)** | **2.466★** / 1.526f | **2026-12-10** | **La capa de MENSAJE, y es enorme.** `FHIR` como término da **18.412 repos** frente a los 24 de `"X12 835"`. ⇒ **El transporte clínico está resuelto; el veredicto económico, no.** Es el objetivo de CMS-0057-F (FHIR R4 en la frontera de la API). |
+| [openemr/openemr](https://github.com/openemr/openemr) | badge **GPL-3.0** (c29 lo leyó: `LICENSE` 35.147 B) | **5.683★** / 3.174f | **2026-12-10** | **El único sistema abierto con facturación X12 837P/835 NATIVA y certificación ONC.** ⚠️ **COPYLEFT.** ⇒ **Es el banco de pruebas del plano, no el entregable.** |
+
+### El substrato de datos sintéticos, que es lo que permite trabajar este plano sin PHI
+
+| Pieza | Licencia por bytes | ★ | `pushed` | Nota |
+|---|---|---|---|---|
+| [tuva-health/synthetic-data-generator](https://github.com/tuva-health/synthetic-data-generator) | `LICENSE` **11.358 B** · **Apache-2.0** · *grant* `c3716932c584` · `pyproject.toml`: `Apache-2.0` | 1★ / 0f | 2026-08-30 | Generador de reclamaciones sintéticas del proyecto Tuva. **Apache limpio.** |
+| [focuscarellc/visera-synthetic-835-examples](https://github.com/focuscarellc/visera-synthetic-835-examples) | `LICENSE` **1.071 B** · **MIT verbatim** · inv `244c9ed9d8b2` | 0★ / 0f | 2026-11-13 | 🟢 **Ejemplos de 835 SINTÉTICOS en MIT.** **Es el fichero de entrada de `P110`: cero estrellas y exactamente lo que hace falta para correr el patrón sin paciente.** |
+| [dustinevan/x12-835-parity-validator](https://github.com/dustinevan/x12-835-parity-validator) | `LICENSE` **6.505 B** · **CC0-1.0** | 0★ / 0f | **2026-12-01** | Validador de paridad de 835. **CC0 = dominio público, el grado más permisivo posible.** |
+| [dustinevan/medica-tools](https://github.com/dustinevan/medica-tools) | `LICENSE` **11.358 B** · **Apache-2.0** · *grant* `c3716932c584` | 0★ / 0f | 2026-09-23 | Utillaje del mismo autor. Apache limpio. |
+
+⇒ **13 piezas permisivas verificadas por bytes para LEER, VALIDAR y GENERAR el artefacto del
+veredicto. Ni una sola permisiva, viva y con tracción para ACTUAR sobre él.** Ése es el plano.

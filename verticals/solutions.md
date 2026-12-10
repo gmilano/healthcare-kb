@@ -1118,3 +1118,44 @@ El motivo es el `Trend 102`: lo regulado es el reloj, el reloj ya vive en el PAS
 el PAS no está en el perímetro de ningún encargo razonable.** 🔵 **Lo que sí está es la alarma, la
 validación, el auditor de categoría y el expediente de incumplimiento** — cuatro entregables que no
 requieren tocar el sistema de registro.
+
+## Pase 2026-12-10 (c30) — la vertical de la DENEGACIÓN: **el «Odoo» de este plano existe, se llama OpenEMR, es el ÚNICO sistema abierto del mundo con facturación X12 837P/835 nativa y certificación ONC — y es GPL-3.0**, así que el nivel de entrada está ocupado por una pieza que no se puede entregar cerrada
+
+**La pregunta de esta sección, como en los 29 pases anteriores: ¿qué ocupa hoy el nivel de entrada, y
+qué puede hacer un estudio ENCIMA sin reescribirlo?**
+
+### Lo que realmente ocupa el nivel de entrada, por región
+
+| Región | Qué ocupa el nivel de entrada | Licencia / naturaleza | Qué puede hacer un estudio encima |
+|---|---|---|---|
+| **North America** | El **RCM del EHR** (Epic, Cerner/Oracle) y, en abierto, **[openemr/openemr](https://github.com/openemr/openemr)** — el único con **837P/835 nativo + certificación ONC** | propietario; OpenEMR **GPL-3.0** | 🔴 **El nivel de entrada abierto está OCUPADO y es COPYLEFT.** ⇒ **No se parte de OpenEMR para entregar: se usa como BANCO DE PRUEBAS y como sistema externo con el que se integra.** Lo que se entrega al lado es el **rastro de auditoría de revisión humana** que exigen AZ/IN/IA/GA/WA (`P112`), que no toca el sistema de registro. |
+| **North America** (incumbentes de denegación) | **Waystar, R1 RCM, Experian Health, Epic** como suites de *denials intelligence* | propietario | **Competir con la suite es perder.** Lo que la suite no da es la **prueba de que una PERSONA revisó**: eso es nuevo de 2026 y es un expediente, no un *dashboard*. |
+| **EMEA** | 🔴 **NADA, Y ES UNA AUSENCIA CON SENTIDO.** En pagador único no hay adjudicación comercial reclamación a reclamación, así que **no existe el equivalente del 835 ni de CARC** | — | **El plano no se traslada.** Lo que EMEA regula es el **dato** (EHDS) y el **riesgo** (AI Act), no el veredicto. ⚠️ **Alemania (DRG/MDK), Países Bajos y Suiza SÍ tienen pagador múltiple y NO los medí** (`G30-8`). |
+| **APAC** | 🔴 **NO MEDIDO EN ESTE PLANO** (`G30-9`) | — | Declarado como hueco, no como ausencia. |
+| **LATAM** (Brasil) | 🥇 **El par ANS: el padrão TISS (julho/2026) y la Tabela 38 de códigos de glosa**, dentro del sistema de faturamento del hospital o de la operadora | el padrão es **estatal y publicado**; el software, propietario | 🥇 **ES EL HUECO MÁS LIMPIO DEL PASE.** La obligación es **nacional, codificada y con plazo contractual** (RN 503/2022), hay **tasa publicada** (Anahp: 1,96 % en 2024) — y **el mejor artefacto abierto del mundo sobre la Tabela 38 tiene 3★ y está parado desde 2022** (`P113`). |
+| **LATAM** (Colombia, México) | 🔴 **NO MEDIDOS** (`G30-10`) | — | Colombia tiene régimen de glosas propio; declarado sin medir. |
+
+### Las plataformas abiertas que **podrían** alojar este plano, y lo que les falta exactamente
+
+| Plataforma | Licencia | ★ / forks | `pushed` | Qué tiene y qué le FALTA para este plano |
+|---|---|---|---|---|
+| [openemr/openemr](https://github.com/openemr/openemr) | **GPL-3.0** | **5.683★** / 3.174f | **2026-12-10** | 🥇 **TIENE lo que ninguna otra: 837P/835 nativo, certificación ONC, portal, FHIR R4.** **LE FALTA** la capa de denegación: clasificación CARC/RARC, cola de apelación, expediente de revisión humana. ⚠️ **Y es copyleft: la capa nueva se entrega AL LADO, por API.** |
+| [openmrs/openmrs-core](https://github.com/openmrs/openmrs-core) | MPL-2.0 w/ Healthcare Disclaimer (badge `NOASSERTION`, aviso propio — ver c20) | ~2.020★ | vivo | **NO tiene módulo de facturación ni de reclamaciones en el núcleo**; la ruta habitual es **Bahmni**, que añade **Odoo** para facturar. ⇒ **Para este plano OpenMRS entra por Bahmni/Odoo, no por su núcleo.** |
+| [hapifhir/hapi-fhir](https://github.com/hapifhir/hapi-fhir) | **Apache-2.0** (*grant* `c3716932c584`) | **2.466★** / 1.526f | **2026-12-10** | 🟢 **La pieza PERMISIVA sobre la que sí se puede construir cerrado.** Es la frontera que CMS-0057-F exige (FHIR R4 / US Core / SMART) **a 22 días**. **LE FALTA** todo el lado X12: HAPI habla FHIR, el veredicto viaja en 835. ⇒ **El puente 835 ↔ FHIR es trabajo de estudio, y es `P110`.** |
+| [jf-tech/omniparser](https://github.com/jf-tech/omniparser) | **MIT verbatim** | **1.084★** / 82f | 2026-11-27 | 🟢 **Es el «Odoo» del PARSEO, no de la vertical**: resuelve la lectura del 835 de forma declarativa y permisiva. **LE FALTA** todo lo clínico y todo lo de negocio. **Es cimiento, no plataforma.** |
+
+### 🔴 El hallazgo de vertical de este pase, y es nuevo en esta KB
+
+**En los 29 pases anteriores, cuando esta KB encontraba el nivel de entrada OCUPADO, lo ocupaba un
+propietario (c22: oligopolio de cuatro), un organismo de la ONU en copyleft (c25: CanReg5), un
+paquete de la OMS fuera de GitHub (c27: DHIS2) o un robot de interfaz (c29: SISREG).**
+
+**Aquí lo ocupa, por primera vez, el EMR abierto más implantado del mundo — con la funcionalidad
+exacta del plano ya dentro — y el problema no es que falte: es que es GPL-3.0 y está empujado HOY.**
+
+⇒ **La consecuencia práctica es la inversa de la de c29.** En la lista de espera la oportunidad era
+*escribir en MIT lo que sólo existía en GPL o sin licencia*. **Aquí no hace falta reescribir nada: el
+substrato permisivo YA existe y es abundante** (`repos/foundations.md`: 13 piezas verificadas).
+**Lo que hay que escribir es la capa de ARRIBA, y hay que escribirla sabiendo que en siete estados la
+decisión no la puede firmar la máquina.** 🔵 **Es la primera vertical de esta KB donde el límite del
+entregable lo fija el DERECHO ADMINISTRATIVO y no la licencia del software.**

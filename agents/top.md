@@ -2026,3 +2026,72 @@ una concesión». **Es un FALSO DEFECTO, la inversa exacta de la falsa ausencia 
 del mismo error: tratar una lista de rutas como un `switch` en vez de como un conjunto.** ⇒ **Antes de
 publicar «sin licencia» o «licencia defectuosa» en cualquiera de las 12 KBs: recoged TODAS las rutas que
 devuelvan 200, y leed `DESCRIPTION` / `package.json` / `pyproject.toml` / `Cargo.toml` / `pom.xml`.**
+
+## Pase 2026-12-10 (c30) — el plano de la DENEGACIÓN Y LA APELACIÓN: la capa agéntica existe, es joven, es MIT en su mayoría — y su techo es **21★**, porque en siete estados de EE. UU. **la ley de 2026 prohíbe que la máquina firme la denegación**
+
+**El plano:** lo que pasa cuando un pagador adjudica una reclamación (fichero **X12 835**, códigos
+**CARC / RARC**) y el prestador **apela**. En Brasil: **glosa** y **recurso de glosa** sobre la
+**Tabela 38 del TISS**.
+
+**La asimetría que define este plano, y es nueva en esta KB:** no es «obligación fuerte / oferta
+nula» como en c22, c24, c25, c27 y c28, ni «obligación débil / oferta rica» como en c26. **Es
+oferta PARTIDA EN DOS POR UNA LÍNEA JURÍDICA**: la capa que **lee** el veredicto llega a 1.084★ con
+licencia MIT (ver `repos/foundations.md`), y la capa que **actúa** sobre él no pasa de 21★ y está en
+su mayoría sin licencia. ⇒ **El cuello de botella de este plano no es el dato, ni el modelo, ni el
+formato: es que el acto de denegar está reservado por ley a un profesional con licencia.**
+
+### La capa agéntica del plano, medida con frases ENTRECOMILLADAS (`T228`, y ver `Trend 114`)
+
+| Consulta `search/repositories` (entrecomillada) | Repos | Sin comillas | Factor |
+|---|---|---|---|
+| `"claim denial"` | 550 | 907 | 1,65× |
+| `"prior authorization"` | 915 | 944 | **1,03×** |
+| `"denial management"` | 135 | 237 | 1,76× |
+| `"denial appeal"` | 74 | 248 | 3,35× |
+| `"appeal letter"` | 45 | 86 | 1,91× |
+| `"peer to peer review"` | **34** | **2.162** | 🔴 **63,6×** |
+| `"remittance advice"` | 32 | 35 | 1,09× |
+| `"claim adjustment reason code"` | 🔴 **0** | — | — |
+
+⚠️ **`"claim adjustment reason code"` es el nombre canónico del conjunto CARC y da CERO repositorios
+en todo el mundo.** El vocabulario que convierte una denegación en un dato tratable está publicado,
+es obligatorio y es estable — **y no está en ningún repositorio bajo su propio nombre.**
+
+### Los agentes y aceleradores reales del plano — licencia leída POR BYTES el 2026-12-10
+
+| Repo | Licencia verificada por bytes | ★ / forks | `pushed` | Qué hace de verdad aquí | Región |
+|---|---|---|---|---|---|
+| [microsoft/Prior-Authorization-Multi-Agent-Solution-Accelerator](https://github.com/microsoft/Prior-Authorization-Multi-Agent-Solution-Accelerator) | `LICENSE` **1.074 B** · **MIT verbatim** · inv `244c9ed9d8b2` | **22★ / 311f** | 2026-08-11 | 🥇 **El artefacto más IMPLANTADO del plano, y las estrellas lo esconden: 14 forks por estrella es firma de DESPLIEGUE, no de interés** (`Trend 122`). Multi-agente de autorización previa. **Útil como forma, y ahora también como evidencia de adopción.** ⚠️ Ficha re-medida: esta KB lo tenía en 21★ y **sin columna de forks**. | North America |
+| [microsoft/RHAIL-Claims-Denial-Navigator](https://github.com/microsoft/RHAIL-Claims-Denial-Navigator) | `LICENSE` **1.141 B** · **MIT** · inv `5b90c08c5109` (868 car.) ⚠️ **NO verbatim: le falta el PUNTO FINAL** (`Trend 116`) | 12★ / 8f | 2026-02-16 | 🥇 **El único acelerador de DENEGACIÓN publicado por un hiperescalador.** Navegación de denegaciones de reclamación. **Es el techo permisivo del lado pagador, y lo publica Microsoft, no el regulador — NOVENA vez en esta KB que el mejor licenciante no es el obligado.** | North America |
+| [abrahamnewwine-web/healthcare-revenue-cycle-intelligence](https://github.com/abrahamnewwine-web/healthcare-revenue-cycle-intelligence) | `LICENSE` **1.072 B** · **MIT verbatim** · inv `244c9ed9d8b2` | 11★ / 0f | 2026-11-13 | Inteligencia de ciclo de ingresos con analítica de denegaciones. **Vivo y permisivo; 0 forks ⇒ nadie lo ha desplegado.** | North America |
+| [jamesrosing/your-procedure-is-denied](https://github.com/jamesrosing/your-procedure-is-denied) | `LICENSE` **10.761 B** · **Apache-2.0**, concesión íntegra: **el cuerpo canónico de 7.717 car. es PREFIJO EXACTO** (`Trend 117`) | 3★ / 2f | 2026-11-06 | **Lado PACIENTE/PRESTADOR: apelación contra la denegación.** Es el lado donde **no hay prohibición legal** (`Trend 123`). | North America |
+| [sputhenofficial/claimjumper](https://github.com/sputhenofficial/claimjumper) | `LICENSE` **1.083 B** · **MIT verbatim** · inv `244c9ed9d8b2` | 1★ / 0f | 2026-07-21 | Lectura de remesas y denegaciones. **Pieza de recambio, no producto.** | North America |
+| [Thanveer29/overturn](https://github.com/Thanveer29/overturn) | `LICENSE` **1.078 B** · **MIT verbatim** · inv `244c9ed9d8b2` | 1★ / 0f | 2026-09-28 | Revocación de denegaciones («overturn»). **El nombre dice la tarea; el tamaño dice el estado.** | North America |
+| [iamjohnyogesh-bit/codifyre-ai-denial-management-analytics](https://github.com/iamjohnyogesh-bit/codifyre-ai-denial-management-analytics) | `LICENSE` **1.073 B** · **MIT verbatim** · inv `244c9ed9d8b2` | 1★ / 0f | **2026-11-25** | Analítica de gestión de denegaciones. **El más reciente del plano.** | North America |
+| [Kilo-Projects-AtlasRearden8/insurance-appeal-letter-cli](https://github.com/Kilo-Projects-AtlasRearden8/insurance-appeal-letter-cli) | `LICENSE` **1.076 B** · **MIT verbatim** · inv `244c9ed9d8b2` · `pyproject.toml` concuerda | 0★ / 0f | 2026-10-29 | CLI de redacción de cartas de apelación. **Dos canales de licencia concordantes y cero estrellas.** | North America |
+
+**Son 8 filas y son 8 repositorios reales, verificados por bytes y por existencia.** No hay fila de
+cabecera ni de ejemplo en esta tabla.
+
+### 🔴 Las dos piezas que NO entran en la tabla, y por qué — las dos son hallazgos
+
+| Pieza | Por qué NO entra |
+|---|---|
+| [bharathpenakaa/claim-denial-reason-classifier](https://github.com/bharathpenakaa/claim-denial-reason-classifier) | **Es el TECHO DEL PLANO con 21★** y **no tiene fichero de licencia en ninguna ruta sondeada, ni declaración en manifiesto.** ⇒ **La pieza más estrellada del plano es la menos adoptable.** Vive, empujado 2026-10-31. |
+| [Cobez02/denial-recovery-agent](https://github.com/Cobez02/denial-recovery-agent) | 🥇 **Es la pieza funcionalmente MÁS COMPLETA del plano** (lee 835, resuelve CARC/RARC, clasifica, redacta apelación, redacta PHI antes de llamar al modelo, log encadenado por hash) **y su `pyproject.toml` declara `license = { text = "Proprietary" }` sin fichero LICENSE.** ⇒ **No es un olvido: es un NO** (`Trend 119`). |
+
+⚠️ **Y una tercera que la búsqueda me ofreció y NO EXISTE:** `shubhampawar16/claims_denial_poc`
+vino con descripción técnica completa y creíble. **`search/repositories` devuelve 422 —el mismo código
+que mi control negativo— y `git ls-remote` dice ABSENT** (`Trend 118`). **No es una fila: es un 404.**
+
+### Lo que esto significa para un encargo
+
+🔵 **El lado PAGADOR está cerrado por ley para el acto de denegar y ABIERTO para todo lo demás.**
+Arizona HB 2175, Indiana HB 1271, Iowa HF 2635, Georgia SB 444 y Washington SB 5395 dejan a la IA el
+**cribado**, la **recuperación de documentación** y la **redacción**, y reservan la **firma** a un
+profesional. ⇒ **Vender un «agente que deniega» es vender un incumplimiento.** Lo vendible es el
+**rastro de auditoría de la revisión humana** que esas mismas leyes vuelven obligatorio (`P112`).
+
+🔵 **El lado PRESTADOR / PACIENTE no tiene prohibición alguna**: apelar es ejercer un derecho propio.
+**Es ahí donde el agente es legal, y es ahí donde la oferta abierta es más pobre** (`P111`).
+⚠️ **Y las dos mejores piezas de ese lado son un repo sin licencia de 21★ y uno propietario de 0★.**

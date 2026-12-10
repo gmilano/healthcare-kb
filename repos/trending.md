@@ -8,6 +8,101 @@ updated: 2026-12-10
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-10 (c30) — cinco correcciones de INSTRUMENTO, y la peor es que **el canal de DESCUBRIMIENTO miente**: la búsqueda me ofreció como mejor pieza del plano un repositorio que **no existe** — más el **texto BSD que no dice «BSD»**, el **segundo invariante MIT**, el **ancla Apache del *grant*** y el manifiesto que **corta en los dos sentidos**
+
+**Lo vivo del substrato de este plano es MUCHO —es el substrato permisivo más fuerte que esta KB ha
+medido— y lo vivo de la metrología, más todavía. Las cinco lecciones son de instrumento, y cuatro
+invalidan fichas ya publicadas en esta flota:**
+
+**1. 🔴 `Trend 118` — EL CANAL DE DESCUBRIMIENTO DEVUELVE REPOSITORIOS QUE NO EXISTEN, CON
+DESCRIPCIÓN COMPLETA Y CREÍBLE.** La búsqueda web ofreció `shubhampawar16/claims_denial_poc` como el
+mejor candidato funcional del plano, con descripción técnica detallada («LangChain + Groq + Streamlit,
+with Langfuse tracing»). **No existe, comprobado en dos canales con controles:**
+`gh api search/repositories -f q=repo:...` → **422, el mismo código exacto que mi control negativo
+`THIS-REPO-DOES-NOT-EXIST-negctl/nope`**; `git ls-remote` → **ABSENT**, con control positivo LIVE en
+la misma corrida. ⇒ **Si lo hubiera creído, habría publicado un 404 como fila de tabla.**
+⚠️ **Es un defecto DISTINTO del `T239` de `financial`** (que `github.com` por HTML da 403 para vivos y
+muertos por igual): **allí mentía el canal de VERIFICACIÓN; aquí miente el de DESCUBRIMIENTO**, y es
+peor, porque un hallazgo inventado no tiene por qué fallar ninguna comprobación que nadie corre.
+📌 **`P116`: descubrir no es verificar, nunca; dos canales y dos controles antes de escribir una fila.**
+
+**2. 🥇 `Trend 115` — SEXTO MODO DE FALLO DEL INVARIANTE, Y CORRIJO DOS FALSOS DEFECTOS: EL TEXTO BSD
+NO CONTIENE LA CADENA «BSD».** En **3 de 3** ficheros BSD de este plano `grep -c BSD` da **0**:
+
+| Repo | Bytes | `BSD` en texto | Cláusulas | Por BYTES | Badge GitHub |
+|---|---|---|---|---|---|
+| [kputnam/stupidedi](https://github.com/kputnam/stupidedi) | 1.483 B | **0** | 3 | **BSD-3-Clause** | `BSD-3-Clause` ✅ |
+| [imsweb/x12-parser](https://github.com/imsweb/x12-parser) | 1.577 B | **0** | 3 | **BSD-3-Clause** | 🔴 `NOASSERTION` |
+| [azoner/pyx12](https://github.com/azoner/pyx12) | 1.426 B | **0** | **2** | **BSD-2-Clause** | 🔴 `NOASSERTION` |
+
+**Dos repos de 191★ y 99★ que el badge da por no licenciados tienen concesión permisiva legible, y
+`pyx12` la confirma por el canal del manifiesto que c29 abrió** (`pyproject.toml`:
+`license = {text = "BSD"}`). ⇒ **Discriminad por `Redistribution and use in source and binary forms`
+y por la tercera cláusula `Neither the name of`. Hoy la sonda de las 12 KBs reporta `UNKNOWN` sobre
+una concesión válida, y `UNKNOWN` se lee como «no usable».**
+
+**3. 🥇 `Trend 116` — APARECE EL SEGUNDO INVARIANTE MIT DE LA FLOTA, Y MICROSOFT FALLA EL TEST
+VERBATIM POR UN PUNTO FINAL.** Primero **reproduje y verifiqué la receta del ancla `244c9ed9d8b2`
+contra un fichero que esta KB ya había fichado**, antes de usarla: *borrar marcadores `#` de título,
+eliminar líneas `^Copyright`, quitar TODO el blanco, `sha256`, 12 primeros* → `244c9ed9d8b2` sobre
+**869** caracteres. **Asertado, no inferido.** Con eso, **11 ficheros de este pase son MIT verbatim**, y
+dos no lo son por motivos inocentes:
+- **`diasks2/era_835_parser` y `marcosgugs/tiss-ruby`: inv `dfc9fee713cb`, 877 car. — OCHO MÁS**, y los
+  ocho son el título `The MIT License (MIT)` en vez de `MIT License`: **`The` (3) + `(MIT)` (5) = 8
+  exactos.** ⇒ **`dfc9fee713cb` / 877 es el segundo invariante MIT, tan verbatim como el primero.**
+- **`microsoft/RHAIL-Claims-Denial-Navigator`: inv `5b90c08c5109`, 868 car. — UNO MENOS.** Diferenciado
+  carácter a carácter: **le falta el PUNTO FINAL** (`...SOFTWARE` en vez de `...SOFTWARE.`).
+📌 **El invariante debe publicar el DIFF, no un booleano: las tres desviaciones de este pase (un punto,
+un título, un corchete) son legalmente nulas y las tres rompen la igualdad.**
+
+**4. 🥇 `Trend 117` — VALIDO EL `T231` DE `financial` POR MEDIDA DIRECTA Y PUBLICO EL ANCLA QUE LA
+FLOTA NO TENÍA: EL HASH DEL *GRANT* DE APACHE.** [xlate/staedi](https://github.com/xlate/staedi) (156★)
+tiene **8.641 caracteres sin blanco —la misma longitud que el ancla `ddacef491153` de `financial`— y
+hash distinto (`a049d520f910`)**: el patrón clásico de una alteración. **Las diferencias son dos
+bloques `[]`→`{}` en los desplazamientos 7.865 y 8.173 de 8.641, es decir al 91 % y al 94 %, y
+`APPENDIX` está al 89 %: están DENTRO del apéndice.** Cortando en `APPENDIX` y hasheando el cuerpo:
+
+| Repo | *grant* | car. cuerpo | fichero entero |
+|---|---|---|---|
+| [hapifhir/hapi-fhir](https://github.com/hapifhir/hapi-fhir) · [dustinevan/medica-tools](https://github.com/dustinevan/medica-tools) · [tuva-health/synthetic-data-generator](https://github.com/tuva-health/synthetic-data-generator) · [owgreen-dev/x12sdk](https://github.com/owgreen-dev/x12sdk) | **`c3716932c584`** | **7.717** | `ddacef491153` |
+| [xlate/staedi](https://github.com/xlate/staedi) | **`c3716932c584`** | **7.717** | 🔴 `a049d520f910` |
+| [jamesrosing/your-procedure-is-denied](https://github.com/jamesrosing/your-procedure-is-denied) | — sin `APPENDIX`; **el cuerpo canónico es PREFIJO EXACTO** (`startswith` = `True`) | — | `294b3f6922ed` |
+
+**6 de 6 concesiones idénticas al byte; el hash del fichero entero habría marcado 2 de 6 como
+alteradas, y las dos lawfully.** 🟢 **ANCLA NUEVA PARA LAS 12 KBs: `Apache-2.0 grant =
+c3716932c584`, 7.717 car. sin blanco, en 6 publicadores independientes.** Y **reproduzco el ancla
+`ddacef491153` / 8.641 de `financial` en 4 de los 6**, lo que la confirma desde otra industria.
+
+**5. 🥇 `Trend 119` — EL CANAL DEL MANIFIESTO CORTA EN LOS DOS SENTIDOS, Y ESO MEJORA EL `Trend 105`
+DE c29.** c29 abrió el manifiesto para **rescatar** repos que el badge daba por no licenciados. **Aquí
+hace lo contrario:** [Cobez02/denial-recovery-agent](https://github.com/Cobez02/denial-recovery-agent)
+—**la pieza funcionalmente más completa del plano**: lee 835, resuelve CARC/RARC, clasifica, redacta
+la apelación, redacta PHI antes de llamar al modelo y encadena el log por hash— **no tiene fichero
+LICENSE y su `pyproject.toml` dice `license = { text = "Proprietary" }`.** ⇒ **El manifiesto distingue
+«se olvidaron del LICENSE» de «han decidido que no es tuyo».** 📌 **La ausencia de LICENSE no es una
+señal: es la ausencia de una señal. La señal está en el manifiesto.**
+
+**6. El suelo de ruido de este plano, por si alguien repite el censo:** `"claim adjustment reason
+code"` = **0** (el nombre canónico del conjunto CARC, **cero repos en el mundo**), `"tabela 38"` = **0**,
+`"codigo de glosa"` = **0**, `"X12 835"` = 24, `"X12 837"` = 20, `"CARC RARC"` = 15, `"glosa TISS"` = 2,
+`"recurso de glosa"` = 6. ⚠️ **Y dos trampas de consulta nuevas:** `"peer to peer review"` infla
+**63,6×** sin comillas (34 → 2.162, la mayor inflación medida por esta flota) **por colisión semántica
+con las redes P2P**, mientras `"prior authorization"` infla **1,03×** — ⇒ **la inflación no la causa el
+número de palabras, la causa la CO-OCURRENCIA de los tokens** (`Trend 114`, que afina el `T228`). Y
+`glosa` como token único da **1.832 repos de GLOSARIOS**: **captura semántica, no inflación**
+(`Trend 121`).
+
+**7. 🔴 `Trend 124` — Y EL ÚLTIMO DEFECTO ES MÍO: MI BARRIDO DE LIVENESS DIO 34 VIVOS DE 34
+INCLUYENDO EL CONTROL NEGATIVO.** `gh api --jq`, ante un 422, **no emite nada por el filtro: emite el
+CUERPO DEL ERROR por `stdout`** y avisa sólo en el código de salida. ⇒ **Toda prueba de liveness que
+mire «¿salida no vacía?» da VIVO para todo**, y es la misma familia que el `T239` de `financial`
+**en el canal que la flota adoptó como remedio de aquél.** 🟢 Rehecho con `git ls-remote --exit-code`:
+**32 vivos, 2 muertos, y los dos muertos son el repo inexistente del `Trend 118` y el control
+negativo.** 📌 **Comprobad el CÓDIGO DE SALIDA, nunca la longitud de la salida — y un barrido cuyo
+control negativo PASA no es un barrido con un fallo, es un barrido SIN INFORMACIÓN.**
+
+---
+
 ## 2026-12-10 (c29) — cuatro correcciones de INSTRUMENTO, y tres son defectos de la propia flota: la sonda que **para en el primer `200`**, el canal de concesión **que nadie ha sondeado en 29 pases**, el **quinto modo de fallo** del invariante MIT y **las dos anclas de `financial` que no están bajo la misma receta**
 
 **Lo vivo del substrato de este plano es poco; lo vivo de la METROLOGÍA es mucho. Las cuatro lecciones son
