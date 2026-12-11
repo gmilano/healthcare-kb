@@ -1205,3 +1205,58 @@ piezas permisivas de `repos/foundations.md` (c31); la plataforma **se construye*
   y `OptiscanAI` ya hablan DICOM, así que el encaje es directo.
 - **CARE (MIT)** y **Bahmni (MPL-2.0)** son la vía cuando el despliegue es de recursos limitados, que
   es el escenario de los dos únicos precedentes de volumen del plano (Chile y Aravind).
+## Pase 2026-12-11 (c32) — verticales de farmacovigilancia: **la vertical de referencia del mundo es de PAGO y la opera una fundación de la OMS** — el patrón «Odoo» vuelve a no trasladarse, y esta vez por una razón distinta
+
+En `c15` esta KB concluyó que el patrón «Odoo» (vertical abierta, enorme, customizable) **no se
+traslada a salud**. Este plano lo confirma por una vía nueva: aquí **sí** existe la vertical de
+referencia, está desplegada en los sistemas nacionales de más de un centenar de países… y **no es
+abierta**, sin ser tampoco un producto comercial al uso.
+
+### Plataformas reales del plano, con su situación de licencia
+
+| Plataforma | Qué es | Licencia / modelo | Customizable con capa agéntica |
+|---|---|---|---|
+| **VigiFlow** (Uppsala Monitoring Centre) | el sistema de gestión de casos del **Programa de Vigilancia Farmacéutica Internacional de la OMS**; alimenta **VigiBase** | 🔴 **NO abierto.** La UMC cobra **cuota de licencia escalada por el método Atlas del Banco Mundial** (fuente secundaria, `G32-3`) | ❌ no hay código; sí hay integración por E2B(R3) |
+| [FreeVigilance/E2B](https://github.com/FreeVigilance/E2B) | el único intento de vertical PV completa abierta que he encontrado vivo | 🔴 **GPL-3.0** · 35.129 B · **2★** · rama `master` · push 2024-06-04 | ⚠️ copyleft: una capa agéntica encima que se distribuya contagia |
+| **OpenVigil** | análisis de desproporcionalidad sobre datos tipo FAERS, web | 🔴 **GPLv2 / GPLv3** · alojado en **SourceForge, no GitHub** | ⚠️ copyleft |
+| [pharmacologie-caen/vigicaen](https://github.com/pharmacologie-caen/vigicaen) | toolbox R de análisis de **VigiBase** (publicado en JOSS) | 🔴 **CeCILL-2.1** declarada en `DESCRIPTION`; badge `NOASSERTION` | ⚠️ copyleft francés |
+| [Shakesbeery/vigipy](https://github.com/Shakesbeery/vigipy) | la matemática de señal (PRR/ROR/BCPNN/MGPS) como librería | 🟢 **MIT** · `1.020 B / fe2a9817987f` | ✅ **sí — es la pieza sobre la que se construye** |
+| **ERPNext / Frappe Health** | el ERP hospitalario abierto que el sector cita como «el Odoo de salud» | 🔴 **GPL-3.0** (confirmado por reseña secundaria; el módulo sanitario lo lleva ahora el proyecto Marley Health) | ⚠️ copyleft; sirve como sistema de registro, no como motor PV |
+| **VigiMed** (ANVISA) | la pasarela **obligatoria** de notificación en Brasil | 🔴 sistema público, no distribuible | ❌ integración por formato, no por código |
+
+### La regla de personalización de este plano, por licencia
+
+1. 🟢 **MIT disponible y suficiente para la MATEMÁTICA**: `vigipy` cubre la detección de señal
+   completa. Ahí no hace falta nada propietario.
+2. 🟢 **Apache-2.0 disponible para el SOBRE y la DEDUPLICACIÓN**: `e2br3` + `icsrmaker` +
+   `vigiTwin`. Las tres permisivas, las tres verificadas por bytes en este pase.
+3. 🔴 **Nada abierto para el DICCIONARIO.** Y es el único punto obligatorio de los tres
+   (`Trend 131`).
+4. 🔴 **Nada abierto y permisivo para la VERTICAL COMPLETA.** La única candidata abierta es GPL-3.0
+   con 2★ y sin push desde 2024.
+
+⇒ 📌 **La propuesta vendible no es «te montamos la vertical». Es «te montamos las tres capas
+permisivas encima de tu VigiFlow/Argus/ARISg y nos paramos en MedDRA, que ya pagas tú».** Esta KB ya
+lo intuía (`agents/top.md`: «el cliente ya paga MedDRA»); lo que añade este pase es la **banda de
+precio** y la **prueba de que la frontera está declarada por los propios autores** de los repos.
+
+### ★ La banda de precio de MedDRA, que convierte el bloqueo legal en una línea de presupuesto
+
+| Suscriptor | Cuota anual MedDRA 2026 (fuente secundaria, `G32-3`) |
+|---|---|
+| Autoridades reguladoras | **0 USD** |
+| Organizaciones sin ánimo de lucro / no comerciales / académicas | **0 USD** |
+| Comercial, tramo mínimo (ingresos < 1 M USD) | **139 USD** |
+| Comercial, tramo alto (ingresos 1–5 B USD) | **37.035 USD** |
+| Alcance | **una sola suscripción por empresa**, de ámbito corporativo |
+| 2027 | **+3 %** sobre las tarifas de 2026, en renovaciones a partir de 2027 |
+
+📌 **Y aquí está la inversión comercial del pase: el obstáculo que mata la REDISTRIBUCIÓN abierta
+cuesta, a escala de una empresa grande, unas decenas de miles de dólares al año.** Es
+**jurídicamente absoluto y económicamente trivial**. ⇒ **no se vende un producto que incluya MedDRA;
+se vende una capa que se conecta al MedDRA del cliente.** La distinción no es de matiz: decide si la
+propuesta es viable o no lo es.
+
+⚠️ **Toda esta tabla es de fuente secundaria.** `meddra.org`, `files.meddra.org` y `admin.ich.org`
+devuelven **403** en este entorno (`Trend 138`). Queda abierto como **`G32-3`** y **no debe citarse
+a un cliente sin releerlo en la fuente**.

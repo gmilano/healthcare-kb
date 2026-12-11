@@ -2052,3 +2052,82 @@ correcta a la pregunta equivocada.
 
 ⇒ **Resumen del substrato: 7 piezas entregables, 7 piezas estrella inentregables, 1 dataset
 limpio, y 8.506 repos de los que el 40 % nació este año sin que ninguno pase de 50★.**
+## Pase 2026-12-11 (c32) — el substrato de la FARMACOVIGILANCIA: **la institución que opera la base mundial publica en Apache-2.0, y tiene 3★** — más la prueba de que una corrección publicada en `c29` no se aplicó (ni por mí)
+
+El substrato de este plano es **real, permisivo y diminuto**. No hay hueco de substrato: hay
+substrato sin adopción. Y la pieza institucional más importante del plano **no se detecta con el
+probador de licencias que esta flota ha venido usando** (`Trend 133`).
+
+### Repos fundacionales verificados — los seis, con licencia leída por bytes
+
+Seis filas reales, `git ls-remote --exit-code` rc=0 en las seis, licencia leída desde
+`raw.githubusercontent.com`. **Mínimo de cinco cumplido con piezas reales, sin relleno.**
+
+| Repo | Licencia (verificada por bytes) | ★ | Rama | Para qué sirve en este plano |
+|---|---|---|---|---|
+| [Uppsala-Monitoring-Centre/vigiTwin](https://github.com/Uppsala-Monitoring-Centre/vigiTwin) | **Apache-2.0** · 11.358 B raw → canónico **9.984 B / `2fe6060f4405`** (byte-idéntico a `apache.org`) | 3★ | `main` | **adjudicación de duplicados** de notificaciones de acontecimientos adversos + el marco de evaluación con que se mide. La deduplicación es el primer coste real de un departamento de seguridad |
+| [Uppsala-Monitoring-Centre/sweep-omop-etl](https://github.com/Uppsala-Monitoring-Centre/sweep-omop-etl) | **Apache-2.0** · 11.304 B raw → **9.963 B / `44959c7aa814`**, colapsado **`efc42672d5e2` ✅** ⇒ *concesión verbatim, re-indentada* (`Trend 132`) | 3★ | `main` | ETL de registros nacionales suecos (Socialstyrelsen, SCB) a **OMOP CDM**: el puente entre registro público y modelo común |
+| [Uppsala-Monitoring-Centre/phpid_granularity_script](https://github.com/Uppsala-Monitoring-Centre/phpid_granularity_script) | **MIT** · 1.060 B raw → **1.020 B / `fe2a9817987f`** (invariante) | 1★ | `main` | granularidad de los **PhPID** (identificador global de producto farmacéutico) de la UMC |
+| [UtkaarshS/e2br3](https://github.com/UtkaarshS/e2br3) | **Apache-2.0** · 11.325 B raw → canónico **9.984 B / `2fe6060f4405`** | 0★ | `main` | parser **ICH E2B(R3)**: lee ICSR XML a modelos tipados, JSON/CSV, CLI y validación XSD. ⚠️ alfa y **sin escritura de R3** en 0.1 |
+| [devopam/icsrmaker](https://github.com/devopam/icsrmaker) | **Apache-2.0** · 11.357 B raw → canónico **9.984 B / `2fe6060f4405`** | 0★ | `main` | el lado que a `e2br3` le falta: **generación** del sobre ICSR |
+| [Shakesbeery/vigipy](https://github.com/Shakesbeery/vigipy) | **MIT** · 1.068 B raw → **1.020 B / `fe2a9817987f`** | 20★ | `master` | **desproporcionalidad**: PRR, ROR, BCPNN, MGPS. La matemática de la detección de señal, en MIT. Push 2026-10-21 (vivo) |
+
+### 🔴🔴 El hallazgo de substrato del pase: `DESCRIPTION` es un canal de concesión, y nadie lo lee
+
+`WangLabCSU/faers` es el **segundo repo más estrellado del plano (56★)**, está vivo (push
+2026-11-12), y su badge en GitHub es **`NOASSERTION`**. Su `LICENSE` son **43 bytes**:
+
+```
+YEAR: 2023
+COPYRIGHT HOLDER: faers authors
+```
+
+No hay concesión ahí. La concesión está en `DESCRIPTION`:
+
+```
+Package: faers
+Title: R interface for FDA Adverse Event Reporting System
+License: MIT + file LICENSE
+```
+
+**Es MIT.** Y el probador de licencias de esta flota —siete rutas: `LICENSE`, `LICENSE.md`,
+`LICENSE.txt`, `license`, `COPYING`, `LICENCE`, `LICENSE-MIT`— **no incluye `DESCRIPTION`**, así que
+devuelve «43 bytes sin texto de concesión» y la pieza se descarta.
+
+Lo medí sobre 7 repos R del plano (de 64 que hay), y el resultado es peor que un caso aislado:
+
+| Repo R | Badge GitHub | `LICENSE` | `DESCRIPTION: License:` | Veredicto |
+|---|---|---|---|---|
+| `WangLabCSU/faers` | `NOASSERTION` | **43 B (stub)** | `MIT + file LICENSE` | 🟢 **es MIT** |
+| `Uppsala-Monitoring-Centre/PVgravID` | `NOASSERTION` | **46 B (stub)** | `MIT + file LICENSE` | 🟢 **es MIT** |
+| `cran/PhViD` | `NONE` | **no existe** | `GPL-2` | 🔴 copyleft |
+| `ngiangre/kidsides` | `NONE` | **no existe** | `CC BY 4.0` | ⚠️ licencia de datos sobre código |
+| `pharmacologie-caen/vigicaen` | `NOASSERTION` | **no existe** | `CeCILL-2.1` | 🔴 copyleft francés |
+| `waseem-medhat/openfda-ror` | `NONE` | no existe | — (no es paquete R) | 🔴 sin concesión real |
+| `sid190/pharmacovigilance` | `NONE` | no existe | — (no es paquete R) | 🔴 sin concesión real |
+
+📌 **4 de 7 declaran una licencia que el probador no ve**, y **2 de esos 4 son MIT adoptable**, uno de
+ellos de la propia UMC. ⇒ **En R, `DESCRIPTION` ES el fichero de licencia.**
+
+⚠️ **Y la atribución honesta: esto NO es nuevo en esta KB.** `c29` ya lo publicó como `Trend 103` y
+`Trend 105`, con diez falsos negativos medidos y la instrucción de añadir el canal del manifiesto a
+la sonda **en las doce KBs**. Lo de arriba es **confirmación independiente en otro plano**; lo
+verdaderamente nuevo —y peor— es que **la sonda que traje a este pase seguía sin el canal**
+(`Trend 133`). `P124` publica el probador ya corregido, con las constantes al lado, para que no haya
+que reconstruirlo otra vez.
+
+⚠️ **Y un `NOASSERTION` nuevo para el registro: `CeCILL-2.1`** (licencia nacional francesa,
+copyleft, compatible con GPL pero **no permisiva**) en `pharmacologie-caen/vigicaen`, el toolbox R de
+análisis de VigiBase. El detector no la conoce; el equipo jurídico sí debería.
+
+### Huecos de substrato que declaro, en vez de callarlos
+
+- 🔴 **`G32-6` — `Uppsala-Monitoring-Centre/WHO-UMC-IDMP-Service` no tiene fichero de licencia** (7
+  rutas, 404), con push de **2026-12-09**. Es la guía FHIR de los identificadores globales de
+  medicamento y sustancia (PhPID/GSID) de la institución del programa de la OMS. **Sin concesión no
+  se puede construir encima, y es la pieza de identificación que todo lo demás necesita.**
+- 🔴 El techo del plano, [KarelDO/BioDEX](https://github.com/KarelDO/BioDEX) (69★, **MIT**, 1.075 B
+  → `fe2a9817987f`), lleva **sin push desde 2024-01-29**. La mejor licencia del plano está parada.
+- ⚠️ `UtkaarshS/e2br3` **lee** R3 pero no lo **escribe** (declarado por su propio README en 0.1), y
+  `devopam/icsrmaker` lo escribe pero tiene 0★. **La pareja funciona; ninguna de las dos mitades
+  tiene usuarios.**

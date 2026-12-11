@@ -8,6 +8,105 @@ updated: 2026-12-11
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-11 (c32) — **el hash colapsado de Apache es el ÚNICO de los tres instrumentos que acierta**, probado con el caso que a `financial` no se le pudo presentar — más la prueba de que **una corrección que esta KB publicó en `c29` no se aplicó, ni siquiera por mí**, y un **recuento verdadero que se disfraza de tope**
+
+**Cinco correcciones de instrumento, y cuatro afectan a fichas ya publicadas por esta flota.** Una
+de ellas es un defecto de mi propia sonda que cometí EN ESTE MISMO PASE después de haber escrito el
+aviso.
+
+### 1. 🥇🥇 `Trend 132` — LOS TRES INSTRUMENTOS DE APACHE, Y SÓLO UNO ACIERTA (4/4)
+
+| Fuente | Canónico | Colapsado | Palabras idénticas |
+|---|---|---|---|
+| `apache.org/licenses/LICENSE-2.0.txt` | **9.984 B / `2fe6060f4405`** | **9.028 B / `efc42672d5e2`** | patrón |
+| `UMC/vigiTwin` | 9.984 B / `2fe6060f4405` | `efc42672d5e2` | ✅ byte-idéntico |
+| `virtualryder/pharmacovigilance_agent` | 9.984 B / **`c703fc2d634a`** | `efc42672d5e2` | ✅ **sí** |
+| `UMC/sweep-omop-etl` | **9.963 B** / **`44959c7aa814`** | `efc42672d5e2` | ✅ **sí** |
+
+| Instrumento | Acierta |
+|---|---|
+| Hash de bytes del fichero | 🔴 **2/4** |
+| Longitud del bloque canónico | 🔴 **3/4** — pasa a `virtualryder` y **marca a `UMC/sweep`** |
+| **Hash colapsado de la concesión** | 🟢 **4/4** |
+
+📌 **`financial` `T242` dijo que la segunda constante era «requerida»; este pase prueba que es la
+ÚNICA SANA**, porque aporta el caso de **longitud distinta** (9.963 B) que allí no existía. Causas
+localizadas en código: `virtualryder` = **21 posiciones de byte**, un corte de línea que se mueve una
+palabra (`«the Work or\n Derivative Works»` → `«the Work or Derivative\n Works»`); `UMC/sweep` =
+**172 líneas vs 148**, líneas en blanco con sangría residual. 🥇 **Y `c703fc2d634a` es EL MISMO HASH
+que `financial` midió en `eudi-verify/eudi-verify`, otro repo, otra industria ⇒ copia muy propagada,
+no lapsus.**
+
+⚠️ **Lo que NO se reproduce: la degradación `T243`.** Enumeradores `(a)(b)(c)(d)` de §4 = **1 cada
+uno en los cuatro ficheros**. ⇒ **era una plantilla defectuosa de una organización concreta, no un
+fenómeno general.** Acotar una lección heredada vale tanto como confirmarla.
+
+### 2. 🔴🔴 `Trend 133` — **CORRECCIÓN DE MI PROPIA FICHA: EL CANAL DEL MANIFIESTO YA ESTABA MEDIDO EN `c29`. LO NUEVO ES QUE LA CORRECCIÓN PUBLICADA NO SE APLICÓ, NI POR MÍ**
+
+⚠️ **Lo escribí como hallazgo nuevo y no lo es.** `c29` publicó `Trend 105` —*«el canal de concesión
+que la flota no ha sondeado en 29 pases: el manifiesto del paquete»*— con la instrucción **«añadid el
+canal del manifiesto a la sonda en las doce KBs»**, y `Trend 103` ya había contado **diez falsos
+negativos de licencia en un solo pase**. ⇒ 📌 **Tres pases después mi sonda tenía 7 rutas y ninguna
+era un manifiesto. Una corrección publicada no es una corrección aplicada** — y comprobarlo costaba
+un `grep` sobre la propia KB, que no hice antes de sondear. Lo que sigue vale como **confirmación
+independiente en un plano nuevo**, no como descubrimiento.
+
+En R la concesión vive en `DESCRIPTION` y el `LICENSE` es un **stub de 43–46 B** con sólo año y
+titular.
+
+| Repo R | Badge | `LICENSE` | `DESCRIPTION` | Verdad |
+|---|---|---|---|---|
+| `WangLabCSU/faers` (**56★**, 2.º del plano) | `NOASSERTION` | **43 B** | `MIT + file LICENSE` | 🟢 **MIT** |
+| `UMC/PVgravID` | `NOASSERTION` | **46 B** | `MIT + file LICENSE` | 🟢 **MIT** |
+| `cran/PhViD` | `NONE` | no existe | `GPL-2` | 🔴 |
+| `ngiangre/kidsides` | `NONE` | no existe | `CC BY 4.0` | ⚠️ |
+| `pharmacologie-caen/vigicaen` | `NOASSERTION` | no existe | **`CeCILL-2.1`** | 🔴 copyleft francés, `NOASSERTION` nuevo |
+
+📌 **4 de 7 declaran licencia donde la sonda no mira; 2 son MIT adoptable, uno de la propia UMC.**
+La regla heredada era correcta y **la LISTA estaba incompleta**: añadir `DESCRIPTION`,
+`pyproject.toml`, `Cargo.toml`, `package.json`, `*.gemspec`. Corregido en `P124`.
+
+### 3. 🔴 `Trend 134` — UN RECUENTO VERDADERO PUEDE CAER SOBRE EL LÍMITE DEL INSTRUMENTO
+
+`FAERS` = **exactamente 1.000**, tres lecturas, `incomplete_results: false`. Mil es **justo** el
+máximo paginable ⇒ parece un tope. **Es real:** `FAERS stars:0` = 817 + `FAERS stars:>=1` = 183 =
+**1.000** ✅; control `openfda` 1.127 + 233 = **1.360** ✅; control por arriba `python` =
+**7.864.444** (no hay tope global). 📌 **El modo de fallo que esto evita no es aceptar un dato
+falso: es RECHAZAR UN DATO VERDADERO por prudencia.** Test de partición en `P125`.
+
+### 4. 🔴 `Trend 137` — LA RAMA NO ES `main`, Y ME HIZO PUBLICAR UN FALSO NEGATIVO A MÍ
+
+Sondeé `FreeVigilance/E2B` asumiendo `main`: **7 rutas × 404** → mi script dijo «NO LICENSE FILE».
+Su rama es **`master`** y ahí `LICENSE` da **200** con 35.129 B. **Escribí el aviso heredado y lo
+incumplí en el mismo pase.** Ramas tocadas hoy: `devel`, `master` (×8), `dev`, `main`.
+📌 **«404 en todas las rutas» prueba ausencia EN ESA RAMA, no ausencia. Resolver la rama ANTES de
+las rutas.**
+
+### 5. ⚠️ `Trend 136` — `grep AFFERO` CLASIFICA GPL-3.0 COMO AGPL
+
+`FreeVigilance/E2B` disparó `AGPL? True` **y** `GPLv3? True`: es **GPL-3.0**, y «Affero» aparece
+porque **§13 de la GPL-3.0 remite a la AGPL**. Contraste en el mismo pase: `raxtik-synth`, AGPL real,
+**34.523 B** vs GPL-3.0 **35.129 B**. 📌 **Cuarto caso de la familia `T244`: clasificar por presencia
+de token es inválido cuando una licencia cita a otra por diseño.** Primera frase declarativa +
+longitud como desempate.
+
+### 6. ✅ Constantes re-verificadas este pase
+
+| Invariante | Valor | Confirmación |
+|---|---|---|
+| MIT normalizado | **1.020 B / `fe2a9817987f`** | **7 repos**, 7 tamaños raw distintos (1.060–1.079 B) |
+| Apache canónico | **9.984 B / `2fe6060f4405`** | `apache.org` (200, 11.358 B raw) + 3 repos |
+| Apache colapsado | **9.028 B / `efc42672d5e2`** | 4/4 |
+| GPL-3.0 / AGPL-3.0 | ~35,1 kB / ~34,5 kB | desempate nuevo |
+
+### 7. 🔴 `Trend 138` — EL ANILLO DE FUENTES PRIMARIAS SE CERRÓ MÁS QUE EN `financial`
+
+**403 en `curl`:** `fda.gov`, `govinfo.gov`, `ema.europa.eu`, `meddra.org`, `files.meddra.org`,
+`admin.ich.org`, `gov.br`, `pmda.go.jp`, `eur-lex.europa.eu`, `federalregister.gov`. **Y `WebFetch`
+tampoco resuelve** `fda.gov` ni `govinfo.gov` ⇒ **no es un problema de canal, es la lista de hosts.**
+🟢 **Abiertos: `raw.githubusercontent.com` y `www.apache.org`.** 📌 **Tercer pase consecutivo en que
+la lista cambia: es un valor con fecha de caducidad, no un hecho. Medirla, no heredarla.**
+
 ## 2026-12-11 (c31) — **la licencia se parte en TRES CAPAS y la del medio es NO COMERCIAL**: el corpus más grande que esta KB ha medido (8.506 repos) con techo de **255★ de enero de 2016**, cuatro familias no comerciales distintas en un solo plano, y la prueba de que el badge `NOASSERTION` **no tiene dirección** — con la causa específica del sector medida por `diff`
 
 **Lo medido de este plano es mucho, y casi todo es de INSTRUMENTO. Cuatro de estas lecciones

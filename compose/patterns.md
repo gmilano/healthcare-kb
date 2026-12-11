@@ -4040,3 +4040,149 @@ del alcance depende de esa frase.
 **Qué evidencia produce:** el único expediente que un programa de cribado EMEA puede evaluar hoy sin
 cambiar su política — y si la consulta cerrada el **2026-08-03** acaba moviendo la recomendación,
 es el expediente que ya estará escrito.
+### P123 · El triaje de ICSR que se detiene en la frontera de MedDRA
+
+**El patrón vendible del plano de farmacovigilancia.** Todo lo que está antes del diccionario es
+permisivo y verificado; el diccionario es del cliente; lo que sale es un sobre E2B(R3) válido.
+
+**Repos, con licencia leída por bytes en `c32`:**
+
+| Etapa | Pieza | Licencia verificada |
+|---|---|---|
+| 1. Ingesta y parseo de ICSR entrante | [UtkaarshS/e2br3](https://github.com/UtkaarshS/e2br3) | **Apache-2.0** · 9.984 B / `2fe6060f4405` |
+| 2. Deduplicación / adjudicación de duplicados | [Uppsala-Monitoring-Centre/vigiTwin](https://github.com/Uppsala-Monitoring-Centre/vigiTwin) | **Apache-2.0** · 9.984 B / `2fe6060f4405` |
+| 3. Señal (PRR, ROR, BCPNN, MGPS) | [Shakesbeery/vigipy](https://github.com/Shakesbeery/vigipy) | **MIT** · 1.020 B / `fe2a9817987f` |
+| 4. Consulta de casos públicos / contexto | [drvvek/faers_mcp](https://github.com/drvvek/faers_mcp) (MCP) | **MIT** · 1.020 B / `fe2a9817987f` |
+| 5. 🔴 **Codificación MedDRA** | **NINGUNA — es del cliente** | 🔴 suscripción IFPMA/MSSO |
+| 6. Generación del sobre E2B(R3) | [devopam/icsrmaker](https://github.com/devopam/icsrmaker) | **Apache-2.0** · 9.984 B / `2fe6060f4405` |
+| 7. Normalización a modelo común (opcional) | [Uppsala-Monitoring-Centre/sweep-omop-etl](https://github.com/Uppsala-Monitoring-Centre/sweep-omop-etl) | **Apache-2.0** · 9.963 B / `44959c7aa814`, colapsado `efc42672d5e2` |
+
+**El cableado:**
+
+```
+ICSR entrante (XML/correo/portal)
+      │
+      ▼
+[e2br3]  parse + validación XSD ──► modelos tipados (JSON)
+      │                              ⚠️ e2br3 0.1 NO escribe R3: sólo lee
+      ▼
+[vigiTwin]  adjudicación de duplicados  ──► case_id canónico
+      │
+      ├──► [vigipy]  PRR/ROR/BCPNN/MGPS  ──► señales priorizadas
+      │
+      ▼
+╔═══════════ FRONTERA DE LICENCIA ═══════════╗
+║  Codificación MedDRA: la hace el CLIENTE   ║
+║  con SU suscripción. El agente propone     ║
+║  término candidato; NO lo redistribuye.    ║
+╚════════════════════════════════════════════╝
+      │
+      ▼
+[icsrmaker]  sobre E2B(R3) ──► pasarela (ESG NextGen / EudraVigilance / VigiMed)
+```
+
+**La regla arquitectónica, y es la que hace legal al producto:** el agente puede **proponer** un
+término MedDRA y **nunca almacenar ni servir el diccionario**. La propuesta cruza el límite HTTP
+como un **código** que el sistema del cliente resuelve contra su propia copia licenciada. Es el
+mismo patrón de frontera que `P13` aplicó a los pesos de modelo en imagen, trasladado de los pesos
+al vocabulario.
+
+**Por qué este patrón es defendible y no una opinión:** los propios autores del plano lo escribieron
+en sus ficheros de licencia. `PrashantRGore/icsr-multi-agent-pipeline`: *«E2B(R3) XML exports require
+manual MedDRA coding before submission»*. `neksa/openfda-faers`: *«A licence granted here cannot and
+does not extend to them»*. **El punto de parada no lo elegimos nosotros; está declarado por el
+substrato.**
+
+⚠️ **Lo que falta y hay que cotizar como desarrollo, no como integración:** la escritura de R3 en
+`e2br3` (0.1 sólo lee) y la validación contra un conjunto de ICSR etiquetado — el pipeline
+multiagente del plano declara explícitamente **no estar validado** contra ninguno.
+
+### P124 · El probador de licencias corregido — lee el MANIFIESTO y resuelve la RAMA primero
+
+**Tres defectos reales de la sonda heredada, los tres medidos en `c32`, los tres corregidos aquí.**
+
+```bash
+#!/usr/bin/env bash
+# licence-gate.sh v3 — c32. Corrige tres defectos medidos:
+#  (1) Trend 137: resolver la RAMA antes de las rutas. "404 en todas las rutas"
+#      sólo prueba ausencia EN ESA RAMA. Me produjo un falso negativo en
+#      FreeVigilance/E2B (main: 7x404 | master: 200, 35.129 B).
+#  (2) Trend 133: DESCRIPTION / pyproject.toml / Cargo.toml / package.json son
+#      CANALES DE CONCESION. 4 de 7 repos R del plano declaran licencia ahi y la
+#      sonda de 7 rutas no la ve. 2 de esos 4 eran MIT adoptable.
+#  (3) Trend 132: el hash del fichero completo y la LONGITUD fallan en ambas
+#      direcciones. Solo el hash COLAPSADO de la concesion acierta 4/4.
+set -uo pipefail
+H="$1"   # owner/repo
+
+# --- (1) la rama, desde metadatos; nunca asumida ---
+BR=$(gh api -X GET search/repositories -f q="repo:$H" \
+     | python3 -I -c 'import sys,json;i=json.load(sys.stdin)["items"];print(i[0]["default_branch"] if i else "")')
+[ -z "$BR" ] && echo "$H: sin metadatos (search NO_RESULT no prueba inexistencia: usa ls-remote)" && exit 2
+
+# --- (2) rutas de licencia Y DE MANIFIESTO ---
+for P in LICENSE LICENSE.md LICENSE.txt license COPYING LICENCE LICENSE-MIT \
+         DESCRIPTION pyproject.toml Cargo.toml package.json; do
+  B=$(curl -sf --max-time 25 "https://raw.githubusercontent.com/$H/$BR/$P") || continue
+  N=$(printf '%s' "$B" | wc -c)
+  # un LICENSE de <200 B es un STUB: la concesion esta en el manifiesto
+  if [ "$N" -lt 200 ] && [ "$P" = "LICENSE" ]; then
+    echo "$H: LICENSE es un stub de ${N}B -> sigo al manifiesto"; continue
+  fi
+  echo "$H @ $BR :: $P (${N}B)"
+  printf '%s' "$B" | grep -iE '^(License|license)\s*[:=]' | head -2   # manifiesto
+  # --- (3) invariantes. Clasificar por la PRIMERA FRASE DECLARATIVA (T244) ---
+  printf '%s' "$B" | python3 -I -c '
+import sys,hashlib,re
+t=sys.stdin.read()
+first=" ".join(t.split())[:120]
+print("  1a frase:",first)
+# AVISO Trend 136: "AFFERO" aparece en GPL-3.0 §13. No clasificar por token.
+if re.match(r"\s*GNU GENERAL PUBLIC LICENSE", t): print("  => GPL-3.0 (no AGPL, aunque cite Affero)")
+i,j=t.find("TERMS AND CONDITIONS"),t.find("END OF TERMS AND CONDITIONS")
+if i>=0 and j>i:
+    c=t.replace("\r","")[i:j]; coll=" ".join(c.split())
+    print("  apache canon   :",len(c.encode()),hashlib.sha256(c.encode()).hexdigest()[:12])
+    print("  apache COLAPSADO:",len(coll.encode()),hashlib.sha256(coll.encode()).hexdigest()[:12],
+          "<= 9028/efc42672d5e2 == concesion verbatim")
+ls=[l for l in t.split("\n")]
+if ls and re.match(r"\s*MIT License\s*$",ls[0],re.I): ls=ls[1:]
+ls=[l for l in ls if not re.match(r"\s*copyright",l,re.I)]
+m=" ".join(" ".join(ls).split())
+print("  mit normalizado :",len(m.encode()),hashlib.sha256(m.encode()).hexdigest()[:12],
+      "<= 1020/fe2a9817987f == MIT canonico")'
+  exit 0
+done
+echo "$H @ $BR :: sin concesion en 11 rutas -> NOASSERTION real"
+```
+
+**Las constantes que esta sonda compara (todas re-verificadas en `c32`):**
+
+| Invariante | Valor | Confirmaciones |
+|---|---|---|
+| MIT normalizado | **1.020 B / `fe2a9817987f`** | **7 repos** este pase, con 7 tamaños raw distintos (1.060–1.079 B) |
+| Apache canónico | **9.984 B / `2fe6060f4405`** | `apache.org` + 3 repos |
+| **Apache colapsado (la concesión)** | **9.028 B / `efc42672d5e2`** | 🟢 **4 de 4, el único instrumento sano** |
+| Variantes de envoltura conocidas | `c703fc2d634a` (9.984 B, corte de línea — **visto en 2 industrias**), `44959c7aa814` (9.963 B, re-indentado) | |
+| GPL-3.0 vs AGPL-3.0 | ~**35,1 kB** vs ~**34,5 kB** | desempate de longitud para `Trend 136` |
+
+### P125 · El test de partición — distinguir un recuento real de un tope del instrumento
+
+**Dos consultas. Úsalo SIEMPRE que un total caiga sobre un número redondo o sobre un límite conocido
+de la API (1.000 es el máximo paginable de `search/repositories`).**
+
+```bash
+part(){  # part "<consulta>"  -> comprueba que las mitades disjuntas SUMAN
+  T=$(gh api -X GET search/repositories -f q="$1"             -f per_page=1 | python3 -I -c 'import sys,json;print(json.load(sys.stdin)["total_count"])')
+  A=$(gh api -X GET search/repositories -f q="$1 stars:0"     -f per_page=1 | python3 -I -c 'import sys,json;print(json.load(sys.stdin)["total_count"])')
+  B=$(gh api -X GET search/repositories -f q="$1 stars:>=1"   -f per_page=1 | python3 -I -c 'import sys,json;print(json.load(sys.stdin)["total_count"])')
+  echo "$1: total=$T  0★=$A  >=1★=$B  suma=$((A+B))  $([ $((A+B)) -eq "$T" ] && echo 'REAL ✅' || echo 'ARTEFACTO 🔴')"
+}
+part 'FAERS'     # total=1000 0★=817 >=1★=183 suma=1000 REAL ✅  <- cae sobre el limite y es verdadero
+part 'openfda'   # total=1360 0★=1127 >=1★=233 suma=1360 REAL ✅ <- control
+```
+
+📌 **Por qué importa: el modo de fallo que esto evita no es aceptar un dato falso, es RECHAZAR UN
+DATO VERDADERO por prudencia.** `FAERS` = 1.000 exactamente, tres lecturas, `incomplete_results:
+false`, y es real. Sin este test, la lectura disciplinada («mil es justo el tope, no me lo creo») es
+la lectura equivocada.

@@ -1006,6 +1006,51 @@ calidad, así que **el presupuesto es operativo y ya existe**.
 ⚠️ **Lo que NO hay que vender aquí:** otro clasificador (el acto diagnóstico está regulado y
 resuelto), ni cifras de reembolso — las fuentes dan ~$47 / «los $40» / $60 / $80-120 **sin origen**
 (marcado no citable en `intel/trends.md` §c31).
+#### c32 · Farmacovigilancia — 🔴 **la región más grande es la ÚLTIMA en estandarizar el formato: siete años por detrás de Japón**
+
+⚠️ **Toda fecha de este bloque es de FUENTE SECUNDARIA** (`Trend 138`: `fda.gov` y `govinfo.gov`
+devuelven 403 en `curl` y no resuelven en `WebFetch`). Direcciones fiables, precisión no verificada.
+
+- **La obligación de segundo nivel, que es el hallazgo:** `21 CFR 314.80(g)(1)` exige que los
+  informes de seguridad se envíen **electrónicamente** y **delega en una *guidance* el cómo**
+  (método de transmisión, soportes, formatos, preparación y organización de ficheros). ⇒ **el
+  contenido real del deber está en un documento formalmente NO VINCULANTE**, que es exactamente la
+  trampa de nivel que `financial` `T240` predijo para este sector.
+- **La *guidance* se movió hace cuatro días:** «Providing Submissions in Electronic Format —
+  Postmarketing Safety Reports», con un borrador revisado citado en el Federal Register de
+  **2026-12-07**. Un deber cuyo contenido cambia por borrador es un deber que hay que **vigilar**,
+  no leer una vez.
+- 🔴 **`G32-1` — la fecha de E2B(R3) está EN CONFLICTO entre secundarias:** un aviso del Federal
+  Register citado como **2026-10-01** (con E2B(R2) aceptado hasta 2026-09-30) frente a páginas de la
+  propia FDA y guías que citan **2026-04-01**. Si la primera es la correcta, **la transición cerró
+  hace diez semanas** y todo sistema que siga emitiendo R2 está fuera de norma hoy.
+- 🔴 **`G32-2` — el sistema cambió de NOMBRE:** varias fuentes indican que **FAERS pasó a llamarse
+  AEMS** (*FDA Adverse Event Monitoring System*). **Esta KB tiene 10 menciones escritas con el
+  nombre antiguo.** Sin verificar en fuente primaria.
+- **Vías de envío:** ESG NextGen (directa) y el Safety Reporting Portal.
+- **Contexto de IA clínica:** más de **240 proyectos de ley** sobre IA en salud en **43 estados** a
+  mediados de 2026; TRAIGA (Texas) obliga a divulgar el uso de IA en diagnóstico o tratamiento; una
+  orden ejecutiva de diciembre apunta a un marco federal que desplace a los estados.
+- **Players:** Microsoft, IBM, NVIDIA, GE HealthCare, Google, Oracle, **IQVIA** (el integrador
+  dominante de seguridad de fármacos), Medtronic, Philips, Siemens Healthineers, Tempus AI.
+
+##### Opportunities — el vigilante del segundo nivel, y el emisor que ya no cumple · North America
+
+1. 🥇 **Vigilancia de la *guidance*, no de la ley.** La consulta `"guidance document tracking"` da
+   **0 repos en todo GitHub** (medido). El deber se define en documentos que cambian por borrador y
+   **nadie vigila el instrumento que lo transporta**. Producto: un observador de *guidances* de la
+   FDA con diferencias por versión y mapeo a campos E2B(R3) afectados. Quinta región/industria
+   consecutiva en que la cláusula de inmedibilidad se cumple.
+2. 🥇 **Auditoría «¿sigues emitiendo R2?».** Si `G32-1` se resuelve en **2026-10-01**, hay una
+   población de emisores fuera de norma **ahora mismo**. Entregable de dos semanas: leer el tráfico
+   ICSR del cliente con [UtkaarshS/e2br3](https://github.com/UtkaarshS/e2br3) (Apache-2.0) y
+   certificar versión de formato. **Se vende contra una fecha, no contra una mejora.**
+3. **Deduplicación con pieza institucional.** [vigiTwin](https://github.com/Uppsala-Monitoring-Centre/vigiTwin)
+   (Apache-2.0, de la UMC) ataca el coste operativo más medible de un departamento de seguridad.
+4. ⚠️ **No vender «IA que decide causalidad».** El propio pipeline de referencia del plano declara
+   **no estar validado** contra ningún conjunto de ICSR etiquetado (`G32-7`: cero acciones de
+   ejecución observadas, pero el riesgo clínico no es el regulatorio).
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -1908,6 +1953,49 @@ inentregable sin negociar licencia (`P120`).
 
 ⚠️ **Vender aquí el *deck* norteamericano nombra una autorización que en esta jurisdicción NO
 EXISTE.**
+#### c32 · Farmacovigilancia — 🥇 **la pasarela más estricta del planeta: aquí el formato antiguo NO se acepta, se RECHAZA** — y el instrumento vuelve a estar un nivel más abajo
+
+⚠️ **Fuentes secundarias** (`Trend 138`: `ema.europa.eu` y `eur-lex.europa.eu`, 403).
+
+- **La obligación:** E2B(R3) es **obligatorio para todo ICSR y SUSAR hacia EudraVigilance desde
+  2022-06-30**, junto con la terminología ISO de forma farmacéutica y vía de administración. Y el
+  punto que la diferencia de EE. UU.: **EudraVigilance NO acepta mensajes en E2B(R2)** — no hay
+  periodo de gracia, hay rechazo.
+- **El segundo nivel, otra vez:** la Directiva 2001/83/CE y el Reg. 726/2004 delegan el detalle en
+  el **Reglamento de Ejecución (UE) 520/2012** y en los **módulos GVP**, que son *guidance* de la
+  EMA. ⇒ **misma forma que en EE. UU.: el deber se cita en el acto y se ESCRIBE en el nivel de
+  abajo.** ⚠️ Ni el 520/2012 ni ningún módulo GVP han podido leerse en este entorno.
+- **La lista de documentos de referencia de la EMA se actualizó el 2026-02-23** (guía de
+  implementación E2B(R3) y listas de códigos UE).
+- **Suiza se mueve a finales de este mes:** Swissmedic actualiza **ElViS** a E2B(R3) **a finales de
+  2026**, con guía en versión 2.0 de 2026-08-01. **Es la fecha viva más cercana de la región.**
+- **Contexto de IA:** el **EHDS** empezó a aplicarse en **marzo de 2026** con calendario escalonado;
+  el **«Digital Omnibus on AI»** aplazó las obligaciones de alto riesgo a **2027-12-02**
+  (autónomos) y **2028-08-02** (**IA embebida en productos regulados, incluidos los dispositivos
+  médicos**) — ⚠️ y esto confirma y EXTIENDE la corrección fleet-wide de `financial` `32.3`: **el
+  aplazamiento alcanza de lleno al dispositivo médico**. El *AI Airlock* de la MHRA ha completado dos
+  fases. NHS England espera adopción de voz ambiental por ICB y proveedores **desde abril de 2026**.
+- **Players / reguladores:** EMA y **BfArM** copresiden el grupo HMA-EMA de IA; principios guía
+  conjuntos EMA-FDA publicados en **enero de 2026**; EIT Health financia validación hasta
+  **650.000 €** por proyecto (fuente fina, tratar como pista).
+
+##### Opportunities — el rechazo como argumento de venta, y la pieza del regulador sin licencia · EMEA
+
+1. 🥇 **«Tu mensaje no se devuelve con aviso: se rechaza.»** EMEA es la única región donde el
+   incumplimiento de formato es **inmediato y binario**. Eso convierte la validación previa al envío
+   en un producto con valor evidente: `e2br3` (Apache-2.0) + validación XSD + listas de códigos UE.
+2. 🥇 **Swissmedic / ElViS a E2B(R3) «a finales de 2026» es una ventana que se cierra en semanas.**
+   Migración acotada, fecha pública, alcance pequeño: el tipo de encargo que abre cuenta.
+3. **La capa que la UMC publica en abierto es europea y permisiva**: `vigiTwin` y `sweep-omop-etl`
+   (Apache-2.0), `phpid_granularity_script` (MIT). Construir **con** la institución del programa de
+   la OMS, no contra ella.
+4. 🔴 **`G32-6` y es una oportunidad, no sólo un hueco:** `WHO-UMC-IDMP-Service` —la guía FHIR de
+   los identificadores globales de medicamento (PhPID/GSID), con push de **2026-12-09**— **no tiene
+   fichero de licencia**. Pedir a la UMC una concesión explícita cuesta un correo y desbloquea la
+   capa de identificación de todo el plano.
+5. ⚠️ **No prometer cumplimiento del 520/2012 ni de módulos GVP concretos:** no se han leído
+   (`Trend 138`). Vender la **pasarela**, que sí está medida.
+
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -2841,6 +2929,46 @@ permisivo y vivo** del campo entero es [yukkai/UrFound](https://github.com/yukka
 y [HUANGLIZI/VisionUnite](https://github.com/HUANGLIZI/VisionUnite) (MIT, 63★) aporta la capa
 conversacional. Ambos de grupos APAC. ⛔ En cambio [sStonemason/RET-CLIP](https://github.com/sStonemason/RET-CLIP)
 (74★, 2.º del campo) **no tiene fichero de licencia**: inusable.
+#### c32 · Farmacovigilancia — 🥇🥇 **APAC TIENE EL MANDATO MÁS ANTIGUO DEL MUNDO, Y ESO INVIERTE EL RELATO HABITUAL DE LA REGIÓN**
+
+⚠️ **Fuentes secundarias** (`Trend 138`: `pmda.go.jp`, 403).
+
+- 🥇 **Japón obliga a E2B(R3) desde 2019-04-01** (con aceptación transitoria desde abril de 2016),
+  con notificación a **JADER** en **7 o 15 días naturales** según gravedad y previsibilidad.
+  ⇒ 📌 **Japón llevaba SIETE AÑOS con el formato obligatorio cuando Estados Unidos cerró su
+  transición en 2026.** La región que suele describirse como «mosaico regulatorio en desarrollo» es
+  la que lleva más tiempo con el instrumento cerrado.
+- **China (NMPA):** `G32-5` — contradicción no resuelta entre fuentes. Una da **ADR post-comercial
+  obligatorio desde 2022-07-01** y SUSAR de IND desde mayo de 2019; otra describe la red nacional
+  (NCADRM) operando en **E2B(R2)** con plazo de **24 horas**. **24 horas sería el plazo más corto
+  medido en cualquier región por esta KB** — y precisamente por eso no debe citarse sin verificar.
+- **Contexto de IA, denso en 2026:** Singapur revisó sus directrices de IA en salud en **marzo de
+  2026** (responsabilidades separadas para desarrollador, organización que despliega y clínico, y
+  ciclo de vida completo hasta la retirada) y lanzó un marco de gobernanza de **IA agéntica en enero
+  de 2026**; la **Ley Marco de IA de Corea del Sur** rige desde **enero de 2026** con obligaciones
+  de gestión de riesgo para sistemas de alto impacto, incluida la salud; **Vietnam** clasifica la IA
+  sanitaria como alto riesgo con evaluación y registro previos, por fases desde 2026; **Taiwán**
+  tiene su primera ley nacional de IA desde **enero de 2026**; India finalizó en 2026 su guía de
+  software como dispositivo, **con protocolo de cambio de algoritmo**.
+- **Players:** Harrison.ai (Australia), VUNO (Corea; su línea LungCT pasó a Coreline Soft a
+  principios de 2026), Helixon (China), GE HealthCare. El ministerio coreano seleccionó **seis
+  consorcios en agosto de 2026** para acelerar comercialización de dispositivos médicos con IA.
+
+##### Opportunities — vender la plantilla japonesa, y el protocolo de cambio de algoritmo · APAC
+
+1. 🥇 **Japón es la referencia de madurez, y se puede vender a EMEA y a NA como plantilla.** Siete
+   años de operación E2B(R3) con plazos de 7/15 días es el único cuerpo de experiencia real del
+   plano. **Posicionamiento: «el proceso que Japón ya tiene, aplicado a tu transición».**
+2. 🥇 **El protocolo de cambio de algoritmo de India es el producto que ninguna otra región pide
+   todavía.** Un sistema de IA que se reentrena necesita un expediente de cambio; India lo exige por
+   escrito. Entregable: expediente de cambio automatizado (versión de modelo → evidencia → impacto).
+   **Se construye una vez y sirve para el MDR europeo cuando llegue en 2028.**
+3. ⚠️ **Si el plazo de 24 h de China se confirma (`G32-5`), define la arquitectura, no el calendario
+   del proyecto:** 24 horas excluye cualquier cola de revisión manual y obliga a triaje automático
+   con escalado. **Verificarlo antes de dimensionar.**
+4. ⚠️ **Singapur separa responsabilidades por ROL.** Una propuesta que no diga qué responsabilidad
+   asume Globant como «desarrollador» frente a la del «deployer» no es evaluable allí.
+
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -3867,6 +3995,62 @@ fecha, **ningún instrumento nacional** (`G31-7`).
 🥇 **Nota de substrato: LATAM aporta el único dataset retiniano regional del plano** —y es
 `mBRSET`/`BRSET`, bajo **PhysioNet Credentialed 1.5.0** (DUA firmada; ⚠️ el *paper* dice CC BY 4.0 y
 **manda PhysioNet**). Ver `P121`.
+#### c32 · Farmacovigilancia — 🥇 **LATAM tiene la obligación MÁS NUMÉRICA del plano y CERO regla de IA sobre ella: el hueco más limpio y más defendible del pase**
+
+⚠️ **Fuentes secundarias** (`Trend 138`: `gov.br`, 403; `G32-4`: texto consolidado de la RDC
+406/2020 no leído).
+
+- **Brasil (ANVISA), RDC 406/2020 + IN 63/2020 — y es un deber con números exactos:**
+
+| Deber | Cifra |
+|---|---|
+| Evento adverso **grave** en territorio nacional | **15 días corridos** desde la recepción de la información |
+| Situación de **urgencia** que afecte a la seguridad del paciente | **72 horas** |
+| Evento adverso **no grave** | 🔴 **sin plazo** de envío a ANVISA |
+| Conservación de notificaciones | **mínimo 20 años** |
+| Autoinspección | preferentemente anual, **sin exceder 2 años** |
+| Vía | **VigiMed**, sistema electrónico obligatorio de ANVISA |
+
+- 🔴 **Y el hueco, que es el activo del pase:** una fuente sostiene que **ni ARCSA (Ecuador), ni
+  ANVISA, ni COFEPRIS (México) han escrito ninguna regla de IA para farmacovigilancia**. Es una
+  afirmación **negativa** de fuente única (`G32-8`) — pero si se sostiene, LATAM tiene **la
+  obligación operativa cuantificada y ningún requisito que impida automatizarla**. 📌 **Es el
+  inverso exacto de `c30`, donde siete estados de EE. UU. PROHIBIERON que la máquina firmase.**
+- **Reglas de IA clínica que SÍ llegaron en 2026, y son todas de este año:** Brasil **CFM
+  2.454/2026** (2026-08-26: clasifica la IA médica por riesgo y **obliga a registrar su uso y
+  divulgarlo al paciente**); Colombia **Resolución 1644** (2026-07-31: IA en papel de apoyo al
+  juicio clínico); Perú **D.S. 115-2025-PCM** (2026-09-10: IA que guía cribado, diagnóstico o
+  pronóstico = alto riesgo) + **R.M. 903-2026/MINSA** sobre cómo el ministerio compra y opera IA;
+  Paraguay, **Dinavisa Resolución 047/2026**, crea una unidad de IA. Un proyecto en el Senado
+  brasileño para extender la regulación de IA a salud seguía pendiente de comisión.
+- **Players y adopción:** planes nacionales de IA en Argentina, Brasil, Chile y Colombia; el plan
+  federal brasileño es un programa de **cuatro años y 4.000 M USD**; **ADRES** (pagador público
+  colombiano) puso en marcha en **julio de 2026** una plataforma de IA para analizar reclamaciones
+  **con auditores humanos supervisando**; imagen diagnóstica es el caso de uso más maduro; un
+  directorio cuenta **62 empresas de agentes de IA en salud** en la región.
+- **Barrera estructural:** fragmentación de datos — historia clínica en papel o en silos.
+
+##### Opportunities — el plazo de 72 horas y el expediente que la CFM obliga a guardar · LATAM
+
+1. 🥇 **Las 72 horas de urgencia son el requisito que decide la arquitectura, y se vende solo.** Es
+   el plazo más corto verificable de la región y **excluye la cola de revisión manual**. Receta:
+   `P123` con triaje automático y escalado humano sólo sobre lo priorizado por
+   [vigipy](https://github.com/Shakesbeery/vigipy) (MIT).
+2. 🥇 **El expediente que la CFM 2.454/2026 obliga a guardar es un producto, no un trámite.** Brasil
+   exige **registrar el uso de IA médica y divulgarlo al paciente**. Quien automatiza
+   farmacovigilancia en Brasil necesita, por ley, el registro de que lo automatizó. **Se vende el
+   registro junto con el motor** — el mismo patrón que `c30` encontró en el expediente de denegación.
+3. 🥇 **El hueco de `G32-8` es el argumento más fuerte del pase, y hay que venderlo CON su
+   incertidumbre:** «no hay regla de IA específica para farmacovigilancia en ARCSA/ANVISA/COFEPRIS
+   **según una fuente que no hemos podido verificar en el regulador**; por eso proponemos diseñar
+   contra la RDC 406/2020, que sí es numérica». **Honestidad que además es mejor ingeniería.**
+4. ⚠️ **`VigiMed` tiene 13 repos en todo GitHub** (medido). No hay ecosistema: hay una pasarela y
+   nada alrededor. **Es hueco de producto, no silencio de medición.**
+5. 🔴 **Lo que NO hay en esta región, dicho explícitamente:** ni una pieza abierta brasileña,
+   mexicana o argentina de farmacovigilancia con licencia permisiva verificada. Busqué el corpus
+   (`pharmacovigilance`, 1.957 repos) y el techo del plano es estadounidense y está parado desde
+   2024. **Mi predicción sellada `32-P8` acertó, y es el enésimo pase consecutivo en que acierta.**
+
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -6651,3 +6835,65 @@ arquitecturar descubre el problema cuando ya no se puede cambiar el modelo.**
 ⚠️ **No hay cifra de mercado propia de este plano en este pase y no reciclo las de pases anteriores,
 que son de *agentic AI in healthcare* y miden otra cosa.** Las cifras de reembolso de `CPT 92229`
 están marcadas **no citables** (fuentes dan ~$47 / «los $40» / $60 / $80-120 sin origen).
+## Pase 2026-12-11 (c32) — el plano de la farmacovigilancia: **el deber es universal, el formato es el MISMO en las cuatro regiones, y el orden de madurez está INVERTIDO respecto del tamaño de mercado**
+
+Este plano se distingue de los 31 anteriores de esta KB en algo estructural: **no hay divergencia
+regulatoria sustantiva.** Las cuatro regiones obligan a lo mismo (notificar acontecimientos
+adversos), por la misma vía (electrónica), **en el mismo formato (ICH E2B(R3))**. La variación no
+está en el *qué*, está en **cuándo cada región cerró el instrumento** — y ahí el orden sorprende.
+
+### La asimetría del pase, medida en fechas
+
+| Región | Formato obligatorio desde | Rigor de la pasarela | Plazo más corto |
+|---|---|---|---|
+| **APAC** (Japón) | 🥇 **2019-04-01** (transitorio desde 2016) | notificación a JADER | 7 días |
+| **EMEA** (UE) | **2022-06-30** | 🥇 **R2 RECHAZADO, sin gracia** | 15 días (por GVP, no leído) |
+| **LATAM** (Brasil) | VigiMed, obligatorio | sistema público | 🥇 **72 horas** (urgencia) |
+| **North America** | ⚠️ **2026-10-01 o 2026-04-01** (`G32-1`) | R2 aceptado durante la transición | 15 días |
+
+⇒ 📌 **La región con el mercado más grande es la ÚLTIMA en estandarizar, con siete años de retraso
+respecto de Japón, y es la única donde la fecha exacta no se puede verificar.** El relato habitual
+—«Norteamérica va delante, APAC es un mosaico en desarrollo»— **está invertido en este plano.**
+
+📌 **Y la asimetría vendible, que es la predicción `32-P6` CORREGIDA por la medida:** sellé que
+«EMEA tiene el instrumento y NA tiene el volumen». Es cierto a medias y la mitad buena es otra:
+**EMEA tiene el RIGOR (rechazo binario), APAC tiene la EXPERIENCIA (siete años), LATAM tiene el
+RELOJ (72 h) y NA tiene el DINERO Y LA INCERTIDUMBRE.** Se vende así: **cita la experiencia japonesa,
+véndele el rigor europeo al norteamericano que acaba de cerrar su transición, y construye contra el
+reloj brasileño porque es el que fuerza la arquitectura.**
+
+### El tercer nivel, que es lo que este plano aporta al mapa de mercado
+
+Ninguna de las cuatro regiones puede cumplirse **sin emitir términos MedDRA**, y MedDRA no es
+abierto en ninguna de ellas (`Trend 131`). ⇒ **existe un proveedor único, global y no sustituible en
+la cadena de valor de las cuatro regiones, y no aparece en ningún mapa de competidores** porque no
+es un competidor: es el idioma obligatorio. La banda de precio (0 USD para reguladores y no
+comerciales, **139–37.035 USD** comercial, una suscripción por empresa) está en
+`verticals/solutions.md`, marcada como `G32-3`.
+
+### Posicionamiento Globant en este plano
+
+1. 🟢 **Las tres capas permisivas existen y están verificadas por bytes** (parseo, deduplicación,
+   señal): Apache-2.0 y MIT, de la propia UMC en dos casos. **No hay que construir desde cero.**
+2. 🟢 **El punto de parada es legalmente nítido y lo declaran los propios autores del substrato.**
+   Un alcance con frontera declarada se cotiza mejor que uno difuso.
+3. 🔴 **No hay vertical abierta permisiva que comprar.** La única candidata abierta es GPL-3.0 con
+   2★ y sin push desde 2024. **Se integra sobre el sistema del cliente; no se sustituye.**
+4. 🥇 **La capa agéntica tiene 26 piezas, 21 dueños, techo de 1★ y 25 de 26 nacidas en 2026.**
+   Categoría sin definir y sin incumbente. **Es la ventana más abierta que esta KB ha medido en
+   cuatro pases** — y la razón por la que mi predicción de «cero» falló es, precisamente, la buena
+   noticia.
+
+### Gaps de este plano, por función
+
+| Función | Estado medido |
+|---|---|
+| Parseo de ICSR entrante | 🟢 `e2br3` Apache-2.0 — ⚠️ **no escribe R3** |
+| Generación del sobre | 🟢 `icsrmaker` Apache-2.0 — 0★ |
+| Deduplicación | 🟢 `vigiTwin` Apache-2.0 (UMC) — 3★ |
+| Detección de señal | 🟢 `vigipy` MIT — 20★, vivo |
+| **Codificación MedDRA** | 🔴 **nada abierto, en ninguna parte** |
+| Identificación de producto (PhPID/GSID) | 🔴 `WHO-UMC-IDMP-Service` **sin licencia** (`G32-6`) |
+| Vigilancia de la *guidance* que define el deber | 🔴 **0 repos en GitHub** |
+| Validación contra ICSR etiquetado | 🔴 declarada ausente por el propio pipeline de referencia |
+| Oriente Medio y África | 🔴 **sin medir** (`G32-9`) |

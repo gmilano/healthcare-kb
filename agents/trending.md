@@ -9,6 +9,90 @@ updated: 2026-12-11
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-11 (c32) — el plano de la FARMACOVIGILANCIA: **la capa agéntica NO está vacía — está recién nacida y sin peso (26 repos, 21 dueños, techo 1★, 25 de 26 creadas en 2026)**, y el acto que hay que automatizar termina en un **diccionario de pago cuyo precio es trivial y cuya licencia es absoluta**
+
+**Mi predicción central de este pase falló, y es la mejor noticia del pase.** Sellé que la capa
+agéntica daría **cero** —como en `c31`— y dio **26**. Leer las 26 filas, en vez de corregir el
+número y seguir, es lo que produjo el diagnóstico: no es ausencia de oferta, es una **categoría
+recién nacida sin ningún incumbente**.
+
+### 1. La obligación de este plano, por región — y el orden de madurez está INVERTIDO
+
+| Región | E2B(R3) obligatorio desde | Rigor | Plazo más corto |
+|---|---|---|---|
+| **APAC** (Japón) | 🥇 **2019-04-01** | JADER | 7 días |
+| **EMEA** (UE) | **2022-06-30** | 🥇 **R2 rechazado, sin gracia** | 15 días |
+| **LATAM** (Brasil) | VigiMed obligatorio | sistema público | 🥇 **72 h** (urgencia) |
+| **North America** | ⚠️ **2026-10-01 o 2026-04-01** (`G32-1`, en conflicto) | R2 aceptado en transición | 15 días |
+
+📌 **Japón llevaba siete años con el formato cerrado cuando EE. UU. cerró su transición.** El relato
+de que Norteamérica va delante **no se sostiene en este plano**.
+
+### 2. La capa agéntica, medida fila por fila — la CUARTA forma que esta KB documenta
+
+| Métrica | Valor |
+|---|---|
+| `pharmacovigilance MCP` | **26** (mi predicción: 0) |
+| Filas realmente del plano | ~24 de 26 — **no es ruido** |
+| Dueños distintos | **21** |
+| Techo de estrellas | 🔴 **1★** |
+| Repos a 0★ | **24 (92 %)** |
+| Creados en 2026 | **25 de 26** |
+| `"adverse event reporting agent"` (entrecomillada) | **0** ✅ |
+
+Las cuatro formas que esta KB ha medido ya: `c29` corpus de portfolio (40 repos / 4★) · `c30` techo
+21★ con el acto **prohibido** · `c31` **cero exacto** con el acto **autorizado** · **`c32` enjambre
+recién nacido y sin peso**. ⇒ 📌 **«Hay 26 repos» y «hay oferta» no son la misma frase**
+(`Trend 135`).
+
+### 3. Lo NUEVO y adoptable de esta semana — y lo que hay que RECHAZAR aunque el buscador lo corone
+
+🟢 **Adoptable, licencia leída por bytes:** `vigiTwin` (Apache-2.0, UMC, deduplicación) ·
+`sweep-omop-etl` (Apache-2.0, UMC, ETL a OMOP) · `phpid_granularity_script` (MIT, UMC) · `vigipy`
+(MIT, 20★, señal) · `e2br3` (Apache-2.0, parseo R3) · `icsrmaker` (Apache-2.0, generación) ·
+`faers_mcp` (MIT, MCP) · **`WangLabCSU/faers` (56★) — ES MIT**, declarado en `DESCRIPTION`
+(`Trend 133`).
+
+🔴 **A rechazar:** `FreeVigilance/E2B` — el buscador lo sirvió como pieza estrella del plano con su
+propia frase *«el único software libre y de código abierto para farmacovigilancia»*; es **GPL-3.0,
+2★, rama `master`, sin push desde 2024-06-04**. · `raxtik-synth` **AGPL-3.0** · `bips-hb/pvm`
+**GPL-3.0** · `jihyechoi77/malade` (30★) **sin licencia** · `WHO-UMC-IDMP-Service` **sin licencia**
+(`G32-6`) · `ToolOracle/healthguard` **sin licencia** y apunta a servicio propio.
+
+### 4. 📊 Puntuación del sobre sellado (`compose/predictions_c32.md`, **2.868 B / `bb3d50fd70db`**, sellado `2026-12-11T20:35:18Z` ANTES de la primera búsqueda)
+
+| id | Predicción | Resultado | Medida |
+|---|---|---|---|
+| `32-P1` | `pharmacovigilance stars:>=10` = 12 ± 3 | 🟢 **HIT** | **13** (la KB publicaba 12; +1) |
+| `32-P2` | capa agéntica = 0 en MCP y en agente entrecomillado | 🔴 **FAIL / parcial** | `pharmacovigilance MCP` = **26**; entrecomillada = **0** |
+| `32-P3` | «el único E2B completo es GPL-3.0» se reproduce | 🟢 **HIT, con matiz** | `FreeVigilance/E2B` **es** GPL-3.0 (35.129 B) — pero 2★ y es **autodescripción**, no una medida |
+| `32-P4` | MedDRA sin distribución permisiva | 🟢 **HIT** | los propios autores declaran el límite: *«a licence granted here cannot and does not extend to them»* |
+| `32-P5` | `guidance/label/recall … tracking` ≤ 5 cada una | 🟡 **SPLIT (2 de 3)** | `guidance document tracking` **0** ✅ · `label change tracking` **0** ✅ · `recall tracking` **48** ❌ |
+| `32-P6` | EMEA instrumento / NA volumen | 🟡 **PARCIAL** | cierto a medias; el eje real es **EMEA rigor / APAC experiencia / LATAM reloj / NA dinero** |
+| `32-P7` | segundo nivel ausente del substrato (MDCG = 0) | 🔴 **FAIL** | `MDCG` = **60**; `"Common Specifications" medical device` = **0** |
+| `32-P8` | LATAM con obligación escrita y cero producto abierto | 🟢 **HIT** | RDC 406/2020 numérica; `VigiMed` = **13 repos**, ninguno permisivo verificado |
+
+**4 HIT · 2 PARCIAL/SPLIT · 2 FAIL.** 📌 **Y mantengo la regla heredada porque aquí se justificó
+otra vez: las dos que FALLARON son las que enseñaron.** `32-P2` (fallé el cero y encontré la cuarta
+forma de capa agéntica) y `32-P7` (predije que el segundo nivel estaría ausente del substrato y hay
+**60** repos con `MDCG`). **Las dos podían fallar contra algo ya medido, y fallaron. Una predicción
+que no puede fallar es un adorno.**
+
+⚠️ **Autocrítica honesta sobre `32-P1`:** acerté porque la KB ya publicaba el número y predije que
+no se movería. **Es la predicción más fácil del sobre** y debería valer menos que las otras siete.
+
+### 5. Lo que NO pude medir, dicho explícitamente
+
+🔴 **Ni una fuente primaria reguladora fue alcanzable en este entorno** — `fda.gov`, `govinfo.gov`,
+`ema.europa.eu`, `meddra.org`, `files.meddra.org`, `admin.ich.org`, `gov.br`, `pmda.go.jp`,
+`eur-lex.europa.eu`, `federalregister.gov`: **403 en `curl`, y `WebFetch` no resuelve** los dos que
+probé por ese canal (`Trend 138`). ⇒ **toda fecha regulatoria de este pase es secundaria y está
+marcada como tal.** Nueve huecos declarados, `G32-1`…`G32-9`, en `intel/trends.md`.
+
+🟢 **Lo que SÍ está abierto y es el canal que sostuvo el pase:** `raw.githubusercontent.com` (sirve
+repos no adjuntados a la sesión) y `www.apache.org` — ~25 ficheros de licencia leídos por bytes sin
+adjuntar ni un repositorio.
+
 ## 2026-12-11 (c31) — el plano de la RETINOPATÍA DIABÉTICA: **el único acto DIAGNÓSTICO del mundo sanitario donde la ley AUTORIZA expresamente a la máquina a decidir sin médico** — y donde esa autorización llevó a un uso del **0,09 %**, mientras el despliegue nacional más antiguo del planeta está en **LATAM desde 2018**
 
 **Este pase INVIERTE el de ayer y hay que decirlo sin rodeos.** `c30` cerró con una causa: la capa

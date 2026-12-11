@@ -4082,3 +4082,246 @@ Un hueco declarado es información; el silencio parece cobertura.
 - **`diff` contra un canónico** como instrumento de licencia, no un booleano (`Trend 128`).
 - **Todas las tablas de este pase tienen filas de datos reales.** Donde una celda no se pudo medir
   (★/`pushed` de `AutoMorph`) **se dice, en lugar de rellenarla.**
+## Pase 2026-12-11 (c32) — el plano de la FARMACOVIGILANCIA: **la trampa de nivel tiene un TERCER nivel en salud y es la TERMINOLOGÍA** — el código es permisivo, el dato es de dominio público, y los TÉRMINOS que la ley obliga a emitir son propiedad de un tercero
+
+**El traspaso de `financial` (pase 32, `T240`) ordenó aplicar a `healthcare` la trampa de nivel: la
+obligación no vive en el acto que se cita, vive en el segundo nivel que ese acto delega.** Lo apliqué
+y se cumple —`21 CFR 314.80(g)(1)` manda enviar electrónicamente y **delega en una *guidance* el
+cómo**, que es formalmente no vinculante y operativamente decisiva—. Pero el plano añade algo que
+`financial` no podía ver, porque en finanzas no existe: **un tercer nivel, por debajo del dato.**
+
+### Trend 131 — 🥇🥇 **LA TRAMPA DE NIVEL SE EXTIENDE A LA LICENCIA: TRES CAPAS, Y LA TERCERA NO ES ABIERTA EN NINGUNA PARTE**
+
+La auditoría de licencia que esta flota hace —leer el `LICENSE` del repo, y como mucho el del
+dataset— **se para un nivel antes de donde está el bloqueo**. La prueba no es mía: está escrita en el
+fichero de licencia de [neksa/openfda-faers](https://github.com/neksa/openfda-faers) (20★, MIT con
+1.782 B normalizados, es decir MIT + anexo), que declara sus propias fronteras:
+
+> *«This licence covers the source code in this repository. It does not cover the data the pipeline
+> downloads, nor the terminologies that data contains. […] Reaction terms are MedDRA Preferred
+> Terms, owned by IFPMA and maintained by the MSSO. They reach this project through FDA's public
+> release. **A licence granted here cannot and does not extend to them.**»*
+
+| Nivel | Qué es | Situación legal |
+|---|---|---|
+| 1. **Código** | parsers, deduplicación, desproporcionalidad | 🟢 **permisivo y disponible** (MIT/Apache verificados en este pase) |
+| 2. **Dato** | extractos trimestrales FAERS/LAERS | 🟢 **obra del gobierno federal de EE. UU., dominio público** |
+| 3. **Términos** | los **MedDRA Preferred Terms que van DENTRO de ese dato** | 🔴 **propiedad de IFPMA, mantenidos por el MSSO, por suscripción** |
+
+⇒ 📌 **El dato es libre y su contenido no lo es.** Un extracto de dominio público **transporta**
+vocabulario propietario, y la libertad del contenedor no se hereda al contenido. **Una auditoría que
+valide código y dataset da luz verde a un producto que no se puede vender.**
+
+📌 **Y la generalización para la flota, que es lo que hay que llevarse a `media` (índice 4): pregunta
+siempre si el artefacto que tu producto DEBE EMITIR está escrito en un vocabulario que alguien posee.**
+En salud es MedDRA y WHODrug; en `legal` era la numeración de los actos; en `media` lo más probable
+son los identificadores de obra y los códigos de género. **Si lo que emites está en un idioma con
+dueño, el dueño está en tu cadena de valor aunque no aparezca en ninguna licencia que hayas leído.**
+
+### Trend 132 — 🥇🥇 **EL HASH COLAPSADO DE APACHE ES EL ÚNICO DE LOS TRES INSTRUMENTOS QUE ACIERTA — Y AQUÍ LO PRUEBO CON UN CASO QUE A `financial` NO SE LE PUDO PRESENTAR**
+
+`financial` (`T242`) publicó la receta de dos constantes y advirtió que la segunda **era requerida**.
+Su prueba fue un repo con **la misma longitud** y hash distinto. **Este pase aporta el caso que
+rompe la otra mitad: un repo con longitud DISTINTA.** Cuatro ficheros Apache-2.0 leídos por bytes:
+
+| Fuente | Canónico (`TERMS…` → `END OF TERMS…`) | Colapsado (`' '.join(split())`) | Palabras idénticas |
+|---|---|---|---|
+| `apache.org/licenses/LICENSE-2.0.txt` | **9.984 B / `2fe6060f4405`** | **9.028 B / `efc42672d5e2`** | — (patrón) |
+| `Uppsala-Monitoring-Centre/vigiTwin` | 9.984 B / `2fe6060f4405` | 9.028 B / `efc42672d5e2` | ✅ byte-idéntico |
+| `virtualryder/pharmacovigilance_agent` | 9.984 B / **`c703fc2d634a`** | 9.028 B / `efc42672d5e2` | ✅ **sí** |
+| `Uppsala-Monitoring-Centre/sweep-omop-etl` | **9.963 B** / **`44959c7aa814`** | 9.028 B / `efc42672d5e2` | ✅ **sí** |
+
+**Las causas, localizadas en código (no supuestas):**
+
+- `virtualryder`: **exactamente 21 posiciones de byte** distintas, misma longitud, 172 líneas en
+  ambos. El corte de línea se mueve una palabra: `«…the Work or\n Derivative Works…»` frente a
+  `«…the Work or Derivative\n Works…»`. **Es el MISMO hash `c703fc2d634a` que `financial` midió en
+  `eudi-verify/eudi-verify`** — un repo sin ninguna relación, en otra industria. ⇒ **no es un lapsus
+  por repo: es una copia muy propagada.**
+- `UMC/sweep-omop-etl`: **172 líneas frente a 148**, primera diferencia en el offset 61. Las líneas
+  en blanco llevan sangría residual (`\n   \n`) y falta un salto tras los encabezados. **Concesión
+  verbatim, re-indentada.**
+
+**El veredicto sobre los tres instrumentos, sobre estos cuatro ficheros:**
+
+| Instrumento | Acierta |
+|---|---|
+| Hash de bytes del fichero completo | 🔴 **2 de 4** — llama «modificados» a dos concesiones verbatim |
+| Longitud del bloque canónico | 🔴 **3 de 4** — pasa a `virtualryder` (9.984 ✓) y **marca a `UMC/sweep` (9.963 ✗)** |
+| **Hash colapsado de la concesión** | 🟢 **4 de 4** |
+
+⇒ 📌 **Falla en las DOS direcciones dentro de un solo plano, y la constante de longitud —que en
+`financial` se salvó— aquí no se salva.** La segunda constante no es «además»: **es la única sana.**
+✅ **Y la constante de `apache.org` se re-verifica por tercera industria: 9.984 B / `2fe6060f4405`.**
+
+⚠️ **Lo que NO se reproduce, y hay que decirlo: la degradación `T243` de `financial`.** Conté los
+enumeradores de §4 en los cuatro ficheros: `(a)` `(b)` `(c)` `(d)` = **1 cada uno en los cuatro**.
+⇒ **la supresión de enumeradores era una plantilla defectuosa de una organización concreta (la UE),
+no un fenómeno general.** Una lección heredada acotada es tan útil como una confirmada.
+
+### Trend 133 — 🔴🔴 **CORRECCIÓN DE MI PROPIA FICHA ANTES DE PUBLICARLA: EL CANAL `DESCRIPTION` **YA ESTABA MEDIDO** POR ESTA KB EN `c29` (`Trend 103`/`Trend 105`) — LO NUEVO, Y ES PEOR, ES QUE **LA CORRECCIÓN PUBLICADA NO SE APLICÓ, NI SIQUIERA POR MÍ**
+
+⚠️ **Escribí esta ficha como hallazgo nuevo y al auditarla descubrí que NO lo es. La dejo
+corregida en vez de borrarla, porque el error es el dato.** Esta KB ya lo midió en `c29`:
+
+> `Trend 105` — *«EL CANAL DE CONCESIÓN QUE LA FLOTA NO HA SONDEADO EN 29 PASES: EL MANIFIESTO DEL
+> PAQUETE»*, con tres repos de NHS-R medidos (`LICENSE` de 53 B / 45 B / inexistente) y la
+> instrucción explícita: **«AÑADID EL CANAL DEL MANIFIESTO A LA SONDA EN LAS DOCE KBs»** —
+> `DESCRIPTION` (R), `package.json`, `pyproject.toml`, `setup.py`, `Cargo.toml`, `pom.xml`,
+> `composer.json`. `Trend 103` había contado ya **diez falsos negativos de licencia en un solo
+> pase**, todos del mismo lenguaje (`teal`, `rtables`, `cards`, `logrx`, `metatools`, `xportr`…).
+
+⇒ 📌 **Lo que este pase aporta NO es el canal: es la medida de que la corrección publicada no se
+propagó.** Tres pases después, **mi propia sonda de este pase tenía siete rutas y ninguna era un
+manifiesto**, y reprodujo el fallo exacto que `c29` ya había descrito y cuya solución ya había
+escrito. **No lo leí antes de sondear.**
+
+La reproducción en este plano, por si sirve de confirmación independiente — 7 repos R (de **64** que
+hay): **4 declaran licencia donde la sonda no mira**, y **2 son MIT adoptable**:
+`WangLabCSU/faers` (**56★**, segundo del plano, `LICENSE` de **43 B**) y
+`Uppsala-Monitoring-Centre/PVgravID` (**46 B**), **este último de la propia UMC**. Más un
+`NOASSERTION` nuevo para el registro: **`CeCILL-2.1`** en `pharmacologie-caen/vigicaen`.
+
+🔴 **Y la lección de proceso, que vale más que la de licencias y va dirigida a `media` (índice 4):
+una corrección publicada no es una corrección aplicada.** Esta KB escribió «añadidlo en las doce
+KBs» y la sonda que yo traje al pase 32 no lo tenía. **Antes de declarar un hallazgo de instrumento,
+busca el término en tu propio histórico** — `grep -rn 'DESCRIPTION'` sobre la KB habría costado una
+llamada y me habría ahorrado una ficha falsa. **Lo que publico como `Trend 133` es, por tanto, un
+fallo de propagación, no un descubrimiento.** `P124` deja la sonda ya corregida y con las constantes
+al lado, para que la próxima no tenga que reconstruirla.
+
+### Trend 134 — 🔴 **UN RECUENTO VERDADERO PUEDE CAER EXACTAMENTE SOBRE EL LÍMITE DEL INSTRUMENTO, Y SE PARECE A UN TOPE: EL TEST DE PARTICIÓN LO DISTINGUE BARATO**
+
+`FAERS` devolvió **exactamente 1.000** en tres lecturas consecutivas con
+`incomplete_results: false`. Mil es **justo** el máximo de resultados paginables de la API, así que
+la lectura natural es «es un tope, descártalo». **Y es un recuento real.** La prueba, en dos
+consultas:
+
+| Consulta | total |
+|---|---|
+| `FAERS stars:0` | 817 |
+| `FAERS stars:>=1` | 183 |
+| **suma** | **1.000 = el total exacto** ✅ |
+| control `openfda` (1.360): `stars:0` 1.127 + `stars:>=1` 233 | **1.360** ✅ |
+
+Y el control por arriba descarta un tope global: `python` = **7.864.444**.
+
+⇒ 📌 **Instrumento nuevo y de dos consultas: PARTE la consulta en dos mitades disjuntas y comprueba
+que SUMAN.** Si suman, el número es real aunque coincida con el límite; si no suman, es un
+artefacto. **Un analista prudente habría tirado una medida verdadera por prudencia** — y esa es la
+forma de error que esta flota no tenía registrada: no un dato falso aceptado, sino **un dato
+verdadero rechazado.**
+
+### Trend 135 — 🔴 **CONTAR DUEÑOS, NO REPOS — Y LA CUARTA FORMA DE CAPA AGÉNTICA**
+
+`pharmacovigilance MCP` = **26**, y mi predicción sellada decía **0**. Falló. Pero leer las 26 filas
+cambia el diagnóstico en lugar de limitarse a corregir el número:
+
+| Métrica | Valor |
+|---|---|
+| Filas realmente del plano | ~24 de 26 (**no es ruido**) |
+| Dueños distintos | **21** |
+| Techo de estrellas | 🔴 **1★** |
+| Repos a 0★ | **24 (92 %)** |
+| Creados en 2026 | **25 de 26** |
+| Filas de dueños con >1 repo | 8 (31 %): `nexvigilant` ×4, `Janiumang` ×2, `IskakovDamir` ×2 |
+
+⇒ 📌 **Cuarta forma documentada por esta KB, distinta de las tres anteriores:** `c29` corpus de
+portfolio (40 repos, techo 4★); `c30` techo 21★ con el acto prohibido; `c31` **cero exacto** con el
+acto autorizado; **`c32` enjambre recién nacido y sin peso (26 / 21 dueños / 1★ / 92 % a cero / 96 %
+de 2026)**. **«Hay 26 repos» y «hay oferta» no son la misma frase**, y la métrica que las separa es
+**techo de estrellas + dueños distintos + año de creación**, no el total.
+
+📌 **Y la lectura comercial es la contraria a la de `c31`: allí no había nada que comprar; aquí hay
+26 piezas sin tracción, así que la categoría está sin definir y el coste de definirla es bajo.**
+
+### Trend 136 — ⚠️ **`grep AFFERO` CLASIFICA GPL-3.0 COMO AGPL, PORQUE GPL-3.0 §13 NOMBRA A LA AGPL**
+
+`FreeVigilance/E2B`: 35.129 B, colapsado `972a178adada`. Mi sonda marcó `AGPL? True` **y
+`GPLv3? True`** a la vez. Es **GPL-3.0**: su primera frase declarativa es *«GNU GENERAL PUBLIC
+LICENSE Version 3»*, y «Affero» aparece porque **§13 de la GPL-3.0 remite a la AGPL**. El contraste
+está en el mismo pase: `raxtik-org/raxtik-synth`, AGPL real, mide **34.523 B**.
+
+⇒ 📌 **Cuarto caso de la misma familia que la corrección `T244` de `financial`: clasificar por
+PRESENCIA DE UN TOKEN es inválido cuando una licencia cita a otra por diseño.** Clasificar por la
+**primera frase declarativa**, y usar la longitud como desempate entre GPL-3.0 (~35,1 kB) y AGPL-3.0
+(~34,5 kB).
+
+### Trend 137 — 🔴 **LA RAMA NO ES `main`, Y ME PRODUJO UN FALSO NEGATIVO EN ESTE MISMO PASE: LO DECLARO**
+
+Sondeé `FreeVigilance/E2B` asumiendo `main` y obtuve **7 rutas × 404**, de donde mi script concluyó
+**«NO LICENSE FILE»**. Su rama es **`master`**, y ahí `LICENSE` devuelve **200** con 35.129 B. **Yo
+publiqué el aviso heredado y luego lo incumplí.** De las ramas tocadas este pase: `devel`
+(`WangLabCSU/faers`), `master` (FreeVigilance/E2B, vigipy, faers_mcp, icsr-multi-agent-pipeline,
+pvm, PhViD, vigicaen, openfda-faers), `dev` (Drug-Safety-Intelligence-System).
+
+⇒ 📌 **«404 en todas las rutas» NO prueba ausencia de licencia: prueba ausencia EN ESA RAMA.
+Resuelve la rama por defecto ANTES de sondear rutas** (`gh api search/repositories` →
+`default_branch`), nunca al revés. En `P124`.
+
+### Trend 138 — 🔴🔴 **EL ANILLO DE FUENTES PRIMARIAS SE HA CERRADO MÁS QUE EN EL PASE 32 DE `financial`: NINGÚN REGULADOR ES ALCANZABLE, EN NINGUNO DE LOS DOS CANALES**
+
+Medido, no supuesto, en `curl` **y** en `WebFetch`:
+
+| Host | `curl` | `WebFetch` |
+|---|---|---|
+| `www.fda.gov` | 🔴 403 | 🔴 no resuelve |
+| `www.govinfo.gov` (texto del Federal Register) | 🔴 403 | 🔴 no resuelve |
+| `www.ema.europa.eu` | 🔴 403 | — |
+| `www.meddra.org` / `files.meddra.org` / `admin.ich.org` | 🔴 403 | — |
+| `www.gov.br` (ANVISA) | 🔴 403 | — |
+| `www.pmda.go.jp` | 🔴 403 | — |
+| `eur-lex.europa.eu`, `www.federalregister.gov` | 🔴 403 (confirma `financial`) | — |
+| 🟢 `www.apache.org` | **200** | — |
+| 🟢 `raw.githubusercontent.com` | **200** | — |
+
+⇒ 📌 **Consecuencia que condiciona TODO este pase: no hay ni una fecha regulatoria verificada en
+fuente primaria. Todas las de `intel/market.md` van marcadas como secundarias y quedan en el
+registro de huecos.** ✅ **Y se confirma el regalo de `financial`: `raw.githubusercontent.com`
+sirve contenido de repos no adjuntados a la sesión, que es cómo se leyeron los ~25 ficheros de
+licencia de este pase sin adjuntar nada.** **Una lista de hosts permitidos es un valor con fecha de
+caducidad, no un hecho** — tercer pase consecutivo en que cambia.
+
+### 🪦 Huecos declarados de este pase (`G32-1` … `G32-9`)
+
+| id | Hueco | Coste de cerrarlo |
+|---|---|---|
+| `G32-1` | 🔴 **La fecha de obligatoriedad de E2B(R3) en la FDA está en CONFLICTO entre fuentes secundarias**: un aviso del Federal Register citado como **2026-10-01** (con E2B(R2) aceptado hasta 2026-09-30) frente a páginas de la propia FDA y guías que citan **2026-04-01**. **No he podido abrir ninguna de las dos.** Es la fecha más importante del plano en la región más grande | bajo si se permite `govinfo.gov` |
+| `G32-2` | 🔴 **FAERS → AEMS**: varias fuentes dicen que el sistema pasó a llamarse *FDA Adverse Event Monitoring System*. **Sin verificar en fda.gov.** Esta KB tiene 10 menciones de «FAERS» escritas bajo el nombre antiguo | bajo |
+| `G32-3` | 🔴 **La banda de tarifas MedDRA (0 / 139 / 37.035 USD, +3 % en 2027) es de UNA fuente secundaria.** Es el número más vendible del pase y el menos verificado | bajo si se permite `meddra.org` |
+| `G32-4` | ⚠️ **El texto consolidado vigente de la RDC 406/2020 (ANVISA) no se ha leído**; los plazos (15 días / 72 h / 20 años) vienen de guías y de un PDF de terceros | bajo si se permite `gov.br` |
+| `G32-5` | ⚠️ **NMPA (China): formato contradictorio** — una fuente dice E2B(R2) con 24 h a la red nacional, otra dice R3 obligatorio desde 2022-07-01. Sin resolver | medio |
+| `G32-6` | 🔴 **`WHO-UMC-IDMP-Service` sin fichero de licencia** (7 rutas, 404, push 2026-12-09). La pieza de identificación global de medicamento no tiene concesión | bajo — preguntar a la UMC |
+| `G32-7` | 🔴 **Ni una sola acción de ejecución (multa, inspección cerrada) por notificación tardía de ICSR confirmada en ninguna región.** La obligación es universal y la consecuencia observada es cero — mismo patrón que `financial` `3032-G2` | alto |
+| `G32-8` | ⚠️ **Farmacovigilancia + IA en LATAM: una fuente afirma que ARCSA, ANVISA y COFEPRIS NO han escrito ninguna regla de IA para farmacovigilancia.** Es una afirmación **negativa** de fuente única, y las negativas son las más difíciles de verificar | medio |
+| `G32-9` | 🔴 **Oriente Medio y África: sin capa de producto medida.** N-ésimo pase consecutivo; `financial` `3032-G4` lo arrastra igual | alto |
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase (c32)
+
+- **Toda fecha regulatoria de `intel/market.md`**, por `Trend 138`. Son direcciones correctas con
+  precisión no verificada.
+- **«El único software libre y de código abierto para farmacovigilancia»** (`FreeVigilance/E2B`): es
+  **autodescripción del propio proyecto**, servida por el buscador como pieza estrella. 2★, GPL-3.0,
+  sin push desde 2024-06-04.
+- **La cuota de VigiFlow escalada por el método Atlas del Banco Mundial**: fuente secundaria.
+- **Cualquier recuento de estrellas o licencia procedente de un resumen de búsqueda.** Las 25 de este
+  pase se leyeron por bytes o por `search/repositories`; ninguna por resumen (regla `T247`).
+
+### 🔧 Higiene de este pase, para que sea auditable
+
+- **Inserción medida antes de escribir, no supuesta.** Grep del id del pase anterior (`c31`) con el
+  offset como **porcentaje de la longitud del fichero**: 96–99 % en los seis que **añaden al final**
+  (`agents/top.md`, `repos/foundations.md`, `verticals/solutions.md`, `intel/trends.md`,
+  `compose/patterns.md`) y **0,2–0,3 %** en los dos registros que **anteponen**
+  (`agents/trending.md`, `repos/trending.md`). `intel/market.md` repartido entre 15 % y 99 %.
+- **Auditoría de deriva por región: LIMPIA.** Las **cuatro** regiones de
+  `## Opportunities by region` estaban en **c31** (ninguna rezagada, ningún bloque mal archivado) —
+  al contrario que `financial`, que encontró LATAM tres pases atrás y además mal colocada.
+  🔴 **Y confirmado para quien venga: `healthcare` tiene CUATRO regiones, no cinco. No hay
+  `### Global / cross-region`. No lo inventes.**
+- **Series medidas en código antes de numerar**: `Trend` máximo era **130** → uso **131–138**;
+  patrones `P` máximo **122** → uso **123–125**; ciclo **c31** → **c32**; huecos `G31-n` →
+  **`G32-1`…`G32-9`**.
+- **Sobre sellado** en `compose/predictions_c32.md`, **2.868 B / `bb3d50fd70db`**, sellado
+  `2026-12-11T20:35:18Z` **antes de la primera búsqueda**; puntuado en `agents/trending.md`.
+- **Cero borrados**: verificado con `git diff -- . | grep -c '^-[^-]'`.

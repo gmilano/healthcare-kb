@@ -2149,3 +2149,97 @@ derivación y recitación** (`P119`), que no es un problema de IA.
 📌 **El único modelo fundacional retiniano permisivo y vivo del campo entero (38 repos) es
 [yukkai/UrFound](https://github.com/yukkai/UrFound), MIT, 1.063 B, `66f4d51c8767` — y tiene 27★
 frente a los 126★ del no comercial.** La mejor pieza técnica y la única pieza legal no coinciden.
+## Pase 2026-12-11 (c32) — el plano de la FARMACOVIGILANCIA: **la capa agéntica NO está vacía, está RECIÉN NACIDA Y SIN PESO** — 26 repos, 21 dueños, techo de **1★** y 25 de 26 creados en 2026, mientras el acto que hay que automatizar termina en un **diccionario de pago**
+
+**Este pase rompe el patrón de los cuatro anteriores y hay que decirlo antes de la tabla.** `c29`
+midió un *corpus de portfolio* (40 repos, techo 4★). `c30` midió un techo de 21★ con el acto
+**prohibido**. `c31` midió un **cero exacto** con el acto **autorizado**. Aquí la medida es una
+**cuarta forma** que esta KB no había visto: **oferta amplia, nueva y sin ningún peso**.
+
+### El censo del plano, medido (no supuesto)
+
+| Consulta a `search/repositories` | total | Lectura |
+|---|---|---|
+| `pharmacovigilance` | **1.957** | el corpus del plano |
+| `pharmacovigilance stars:>=10` | **13** | ⚠️ esta KB publicó **12**; se movió en +1 |
+| `pharmacovigilance MCP` | **26** | 🔴 **NO es cero** — ver abajo, el cero era mi predicción y falló |
+| `"adverse event reporting agent"` (entrecomillada) | **0** | sin comillas = 11, puro ruido de «agent» |
+| `ICSR` | **487** | |
+| `ICSR E2B` | **11** | la capa de formato real |
+| `"E2B(R3)"` | **15** | |
+| `MedDRA` | **184** | y ninguno puede redistribuir el diccionario (`Trend 131`) |
+| `EudraVigilance` | **7** | la pasarela más estricta del mundo, 7 repos |
+| `VigiMed` | **13** | la pasarela de LATAM |
+| `pharmacovigilance quantum zebra` (control inventado) | **0** | ✅ |
+
+### 🔴 La capa agéntica, leída FILA POR FILA — y por eso cambia el diagnóstico
+
+Las 26 filas **no son ruido**: ~24 son farmacovigilancia de verdad. Lo que las descalifica no es el
+tema, es el **peso**:
+
+| Métrica de la capa agéntica (26 filas leídas) | Valor |
+|---|---|
+| Dueños distintos | **21** |
+| Techo de estrellas | 🔴 **1★** |
+| Repos a 0★ | **24 de 26 (92 %)** |
+| Creados en 2026 | **25 de 26** |
+| Filas que pertenecen a un dueño con >1 repo | 8 (31 %) — `nexvigilant` ×4, `Janiumang` ×2, `IskakovDamir` ×2 |
+
+📌 **Diagnóstico: no es ausencia de oferta ni concentración de un autor; es una capa que nació este
+año y todavía no ha sido adoptada por nadie.** Y eso es una oportunidad de distinto signo que la de
+`c31`: allí no había nada que comprar; aquí hay 26 piezas y **ninguna tiene tracción, así que el
+primero que publique una con soporte define la categoría.**
+
+### Agentes y piezas agénticas verificadas — licencia leída POR BYTES
+
+Las cinco filas que siguen son las únicas de las 26 con **licencia permisiva verificada por bytes y
+repositorio vivo** (`git ls-remote` rc=0). **No añado filas de relleno: cinco reales son cinco.**
+
+| Agente / pieza | Repo | Licencia (verificada por bytes) | ★ | Rama | Qué hace |
+|---|---|---|---|---|---|
+| `faers_mcp` | [drvvek/faers_mcp](https://github.com/drvvek/faers_mcp) | **MIT** · 1.063 B raw → **1.020 B / `fe2a9817987f`** (invariante) | 1★ | `master` | servidor MCP sobre openFDA: búsqueda de casos, ROR/PRR, MGPS |
+| `RWE-MCP-Registry` | [Black-Swan-Causal-Labs/RWE-MCP-Registry](https://github.com/Black-Swan-Causal-Labs/RWE-MCP-Registry) | **MIT** · 1.079 B raw → **1.020 B / `fe2a9817987f`** | 1★ | `main` | catálogo revisado de servidores MCP y agentes de evidencia del mundo real |
+| `mcp-server-openfda` | [Janiumang/mcp-server-openfda](https://github.com/Janiumang/mcp-server-openfda) | **MIT** · 1.067 B raw → **1.020 B / `fe2a9817987f`** | 0★ | `main` | MCP conversacional sobre openFDA |
+| `pharmacovigilance_agent` | [virtualryder/pharmacovigilance_agent](https://github.com/virtualryder/pharmacovigilance_agent) | **Apache-2.0** · *concesión verbatim, envoltura no canónica* — 9.984 B / `c703fc2d634a`, **colapsado `efc42672d5e2` ✅** (`Trend 132`) | 0★ | `main` | agente de farmacovigilancia; sustituye a `virtualryder/pharmacovigilence-agent`, **que está ARCHIVADO** |
+| `icsr-multi-agent-pipeline` | [PrashantRGore/icsr-multi-agent-pipeline](https://github.com/PrashantRGore/icsr-multi-agent-pipeline) | **MIT + inventario de terceros** · 8.421 B raw (badge `NOASSERTION`) — ver abajo | 1★ | `master` | 7 agentes LangGraph: intake → PII → causalidad → export E2B(R3) |
+
+### 🥇 La fila que más enseña: `NOASSERTION` que esconde una licencia MEJOR documentada
+
+`PrashantRGore/icsr-multi-agent-pipeline` lleva badge **`NOASSERTION`**. Su `LICENSE` son 8.421 B que
+**empiezan por `MIT License`** y siguen con un **`THIRD-PARTY NOTICES`** de 20 componentes con su
+licencia y titular, más un bloque `TERMINOLOGY AND DATA SOURCES` que declara CTCAE v5 (dominio
+público EE. UU.), OAE (CC BY 4.0) y RxNorm (NLM, dominio público).
+
+⇒ 📌 **Esto confirma el `Trend 128` de `c31` («`NOASSERTION` no tiene dirección») en un plano nuevo
+y añade la causa concreta: un inventario de terceros embebido en el fichero de licencia.** El badge
+dice «no sé»; el fichero dice más que un MIT canónico. **Clasificar por la PRIMERA FRASE DECLARATIVA
+y no por presencia de frases conocidas** (la corrección `T244` de `financial`) es lo que salva esta
+fila.
+
+Y el propio fichero marca dónde se para el agente, con dos frases que valen como especificación:
+
+> *«E2B(R3) XML exports require manual MedDRA coding before submission to any ICH M2-compliant
+> regulatory gateway»* · *«This software has NOT been validated against a labelled ICSR benchmark
+> dataset»*
+
+📌 **Leído como especificación: el agente hace intake, PII, deduplicación, causalidad y narrativa, y
+se DETIENE en la codificación MedDRA.** No por falta de capacidad técnica, sino porque el diccionario
+es de pago y su licencia no se puede traspasar (`Trend 131`). **Ese punto de parada es exactamente la
+frontera del producto vendible** — y está en `P123`.
+
+### ⛔ Capa de corrección — lo que un agente de este plano elegiría primero y NO puede usar
+
+| Pieza | Lo que parece | Lo que es, leído por bytes |
+|---|---|---|
+| [FreeVigilance/E2B](https://github.com/FreeVigilance/E2B) | «el único software libre y de código abierto para farmacovigilancia» (afirmación **del propio proyecto**, servida por el buscador como pieza estrella del plano) | 🔴 **GPL-3.0** · 35.129 B · colapsado `972a178adada` · **2★** · rama **`master`**, no `main` · último push **2024-06-04** |
+| [bips-hb/pvm](https://github.com/bips-hb/pvm) | 33★, el 4.º del corpus | 🔴 **GPL-3.0** · `LICENSE.md` 34.904 B — copyleft, no adoptable en producto cerrado |
+| [raxtik-org/raxtik-synth](https://github.com/raxtik-org/raxtik-synth) | generador de datos sintéticos PV (CIOMS I, MedWatch 3500A, E2B) | 🔴 **AGPL-3.0** · 34.523 B — la peor licencia posible para un servicio |
+| [jihyechoi77/malade](https://github.com/jihyechoi77/malade) | 30★, el multiagente académico de referencia del plano | 🔴 **Sin fichero de licencia** (7 rutas, 404) — confirma lo que esta KB ya decía en `c-anteriores` |
+| [bmascat/pharmacovigilance-literature-mining](https://github.com/bmascat/pharmacovigilance-literature-mining) | 18★, minería de literatura | 🔴 **AGPL-3.0** (badge) |
+| [Uppsala-Monitoring-Centre/WHO-UMC-IDMP-Service](https://github.com/Uppsala-Monitoring-Centre/WHO-UMC-IDMP-Service) | la guía de implementación FHIR de los identificadores globales de medicamento, **de la institución que opera VigiBase**, push 2026-12-09 | 🔴 **Sin fichero de licencia** (7 rutas, 404) — `G32-6` |
+| [ToolOracle/healthguard](https://github.com/ToolOracle/healthguard) | MCP de cumplimiento con 12 herramientas **MDR/IVDR + farmacovigilancia** | 🔴 **Sin fichero de licencia** (404) y apunta a un servicio alojado propio |
+
+📌 **El techo del plano (69★, [KarelDO/BioDEX](https://github.com/KarelDO/BioDEX), MIT, invariante
+`fe2a9817987f` confirmado) no se ha tocado desde 2024-01-29.** La mejor licencia del plano está
+parada, y la pieza con más tracción viva (56★, `WangLabCSU/faers`) es la que **rompe el probador de
+licencias de esta flota** (`Trend 133`).
