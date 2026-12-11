@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📡 Tendencias — Healthcare
@@ -3846,3 +3846,239 @@ una publicación** (la primera, el `Trend 118`). **Un barrido sin control negati
   **inexistencia de `shubhampawar16/claims_denial_poc` en dos canales con control negativo**; el
   barrido de liveness de las 32 direcciones citadas por `git ls-remote --exit-code` **con control
   negativo que FALLA correctamente** (`Trend 124`); y las ★/forks/`pushed` vía `search/repositories`.
+
+---
+
+## Pase 2026-12-11 (c31) — el plano de la RETINOPATÍA DIABÉTICA: **el único acto diagnóstico donde la ley AUTORIZA a la máquina a decidir sin médico desde 2018 — y el resultado fue un uso del 0,09 %**, mientras el despliegue nacional más antiguo del mundo está en **Chile**, el corpus abierto es el **mayor de esta KB (8.506 repos)** y su pieza estrella **prohíbe el uso comercial**
+
+**El plano:** el cribado de retinopatía diabética. Un acto repetible, con cohorte definida (todo
+paciente con diabetes), artefacto único (la foto de fondo de ojo), desenlace binario (¿derivar o
+recitar a 12 meses?) y la ceguera evitable como coste del error.
+
+**Por qué este plano y no otro:** es el **control experimental de `c30`**. `c30` cerró con una causa
+—la capa agéntica de la denegación está vacía *porque la ley prohíbe que la máquina decida*— y la
+generalización tentadora era «donde la ley prohíbe, no hay oferta». **La retinopatía diabética es el
+único plano del mundo sanitario donde la ley hace lo CONTRARIO de forma explícita.** Si la hipótesis
+de `c30` fuese general, aquí debería haber oferta agéntica abundante. **No hay ninguna.**
+
+### Censo de ocupación previa de esta KB, antes de escribir una línea
+
+`IDx`, `92229`, `autonomous AI`, `fundus`, `dialysis`, `patient-reported`, `SMART Guidelines`:
+**0 apariciones** en los 8 ficheros. `retinopat` 2, `diabet` 4, `oftalm`/`ophthalm` 13/12 (todas en
+listas genéricas de especialidad, ninguna sobre el cribado). ⇒ **plano virgen, confirmado antes de
+investigar.**
+
+### Trend 125 — ★★★ **LA LEY DEL PLANO: EL ORDEN DE PERMISIVIDAD REGULATORIA ES EXACTAMENTE EL INVERSO DEL ORDEN DE DESPLIEGUE REAL — Y ESO REFUTA LA CAUSA QUE `c30` DIO POR BUENA**
+
+Las cuatro regiones, ordenadas por lo que la ley permite:
+
+1. 🟢 **North America — permiso MÁXIMO.** La FDA autorizó el **diagnóstico autónomo sin médico** por
+   **De Novo `DEN180001`** (`IDx-DR`, **2018-04-11**): el primer dispositivo de IA autónoma de
+   diagnóstico de **cualquier** especialidad. Tres 510(k) más en el mismo *product code*:
+   `EyeArt v2.2.0` (`K223357`, 2023-06-16), `AEYE-DS` (`K240058`, 2024-04-23) e `iPredict-DR`
+   (`K253704`, **2026-07-02**, sobre cámara `iCare DRSplus` operable por personal mínimamente
+   cualificado). **Y se paga: `CPT 92229`**, análisis autónomo de imagen retiniana **sin
+   interpretación médica**, vigente desde **2021-01**.
+   🔴 **Uso real: `0,09 %`** de los pacientes con diabetes, 2021-2023.
+2. 🔴 **EMEA — permiso DENEGADO, con la mejor evidencia del planeta.** El **UK NSC** abrió consulta el
+   **2026-05-11** (cierre **2026-08-03**) y mantiene que **no recomienda** el *automated grading* en
+   el DESP. Su propia revisión concede que algunos sistemas **igualan a un primer lector humano**.
+   Y la base empírica es la mayor que existe: **8 algoritmos con marcado CE sobre 1,2 millones de
+   imágenes** del noreste de Londres, **83,7 %–98,7 %** de exactitud para enfermedad que requiere
+   intervención.
+3. 🟡 **APAC — permiso CONDICIONADO y desplegado.** `SELENA+` integrado en el `SiDRP` de Singapur en
+   **triaje semiautomático**: sensibilidad **94,7 %** / especificidad **82,2 %** para RD referible,
+   frente a **98,9 % / 97,2 %** humanos; >**100.000** cribados/año, ahorro modelado ~**20 %**. China:
+   **Clase III del NMPA** a `CARE`, `EyeWisdom`, `VoxelCloud Retina`, `AIDRScreening`,
+   `Smart Eye Sugar Net`, `AI-100` (`Airdoc` el primero). India: **CDSCO** a `Medios AI` (Remidio).
+   `ARDA` (Google/Verily): >**1 millón** de cribados en India, Tailandia y Australia, con ancla en
+   **Aravind Eye Care** (Madurai).
+4. 🥇🥇 **LATAM — SIN permiso especial alguno, y el despliegue nacional MÁS ANTIGUO DEL MUNDO.**
+   **`DART`, dentro del programa `Hospital Digital` del MINSAL de Chile, en producción pública desde
+   mayo de 2018** — el mismo mes y año en que la FDA acababa de autorizar el primer dispositivo
+   autónomo, y **ocho años antes de que el UK NSC siga consultando**. Cifra reportada:
+   **1.368.471** diagnósticos (prensa, `G31-2`).
+
+📌 **La correlación es NEGATIVA y es el activo comercial del pase.** Quien más autoriza, menos usa.
+Quien mejor evidencia tiene, no autoriza. Quien nada autorizó específicamente, lleva 1,37 millones de
+diagnósticos. ⇒ 🔴 **CORRECCIÓN A `c30`: la prohibición explicaba la ausencia de OFERTA, no la
+ausencia de USO, y levantar la prohibición NO produce la oferta. `c30` había fundido dos variables
+independientes en una sola causa. Este plano las separa con un control limpio: permiso concedido +
+pago garantizado + 8.506 repos de substrato = CERO agentes.**
+
+### Trend 126 — ★★★ **EL CORPUS MÁS GRANDE QUE ESTA KB HA MEDIDO (8.506 REPOS) ES UN «CORPUS DE PORTFOLIO» A ESCALA INDUSTRIAL: TECHO DE 255★ FECHADO EN ENERO DE 2016, Y DOS REPOS VIVOS CON ≥50★**
+
+| Consulta | total | Lectura |
+|---|---|---|
+| `diabetic retinopathy` | **8.506** | mayor corpus de 31 pases |
+| `diabetic retinopathy created:>2026-01-01` | **3.397** | **40 % nació este año** |
+| `diabetic retinopathy stars:>=50` | 18 | |
+| `diabetic retinopathy stars:>=100` | 8 | |
+| 🔴 `... stars:>=50 pushed:>2026-01-01` | **2** | `DDR-dataset` (135★ MIT) y `DGDR` (55★ **sin licencia**) |
+| 🔴 `... stars:>=20 pushed:>2026-06-01` | **1** | |
+
+El techo absoluto es [sveitser/kaggle_diabetic](https://github.com/sveitser/kaggle_diabetic): **255★,
+MIT, último push `2016-01-29`** — una solución de competición Kaggle de hace **diez años**. Los cinco
+primeros por estrellas son todos soluciones Kaggle de 2015-2021.
+
+📌 **Es el patrón `CORPUS DE PORTFOLIO` de `c29` (40 repos, techo 4★) multiplicado por 200: 8.506
+repos no son una oferta, son el dataset público de Kaggle resuelto 8.506 veces como trabajo de
+curso.** Y 📌 **cierra el `Trend 125` sin apelar a la regulación: nadie mantiene nada aquí, luego no
+hay sobre qué construir. El cuello de botella del plano no es legal ni técnico: es que la demanda
+real vive en PROGRAMAS DE SALUD PÚBLICA y el corpus abierto vive en PORTFOLIOS DE ESTUDIANTE, y
+esos dos mundos no se tocan.**
+
+🔵 **Corolario que corrige la tesis de `c21` desde el otro lado:** `c21` concluyó que lo que genera
+oferta abierta es el **DATASET PÚBLICO**, no la especificación libre. Este plano tiene el dataset
+público más usado de la medicina (Kaggle DR / EyePACS, APTOS, Messidor) y **generó 8.506 repos y cero
+productos**. ⇒ **El dataset público genera CÓDIGO, no PRODUCTO. `c21` tenía razón sobre el volumen y
+se queda corta sobre la naturaleza: un dataset público es condición suficiente para un corpus y
+NO es condición de nada más.**
+
+### Trend 127 — ★★★ **LA LICENCIA SE PARTE EN TRES CAPAS —CÓDIGO, PESOS, DATOS— Y EN ESTE PLANO LA DEL MEDIO ES NO COMERCIAL: EXTIENDE EL `T229` DE `financial` A UNA TERCERA CAPA**
+
+`financial` (`T229`) estableció que la licencia se parte por capa **plataforma/aplicación**. Aquí
+aparece la capa **PESOS**, que es donde está todo el valor, y es la que está cerrada:
+
+- **Código** (`AutoMorph` Apache-2.0, `rrwnet` MIT, `DDR-dataset` MIT) → 🟢 entregable.
+- 🔴 **PESOS** → **cuatro familias no comerciales distintas en un solo plano**: **CC BY-NC 4.0**
+  (`RETFound` 19.338 B `517acfe79046`; `MIRAGE` 19.347 B `41003d4a7474`), **PolyForm Noncommercial
+  1.0.0** (`retinalysis-vascx`, Erasmus MC, 4.623 B), **licencia propia redactada a mano**
+  (`RETFound_Green`: *«Justin's Custom Non-Commercial Research Licence»*, 1.527 B) y **CC BY-SA 4.0**
+  vírica (`DeepDRiD` 20.139 B).
+- **DATOS** → `mBRSET` tiene `LICENSE` **MIT** para el código y las imágenes están bajo
+  **PhysioNet Credentialed Health Data License 1.5.0** (registro + formación en sujetos humanos + DUA
+  firmada). ⚠️ Y **BRSET** tiene conflicto sin resolver: el *paper* dice **CC BY 4.0**, la página de
+  PhysioNet dice **Credentialed 1.5.0**. **Manda PhysioNet.**
+
+🔴 **El caso que cuesta dinero:** `rmaphoh/RETFound_MAE` es el modelo fundacional retiniano de
+referencia (Nature 2023, Moorfields/UCL), la primera pieza que elegiría cualquiera, y **prohíbe el
+uso comercial**. Su autor publica `AutoMorph` bajo **Apache-2.0**: 🥇 **el mismo laboratorio libera el
+PIPELINE en permisiva y el MODELO en no comercial. Y `j-morano` hace lo mismo: `rrwnet` MIT,
+`MIRAGE` CC BY-NC.** ⇒ 📌 **No es una política de organización, es una política de CAPA, y la
+practican autores individuales sobre sus propios repos. Preguntar «¿qué licencia usa este grupo?» da
+la respuesta equivocada en los dos sentidos.**
+
+📌 **`P117` (compuerta v15): CORRER LA COMPUERTA TRES VECES —código, pesos, datos— Y NO INFERIR UNA
+DE OTRA. Un repo MIT que descarga pesos CC BY-NC produce un entregable no comercial, y su `LICENSE`
+dice MIT con total honestidad.**
+
+### Trend 128 — ★★★ **`NOASSERTION` NO TIENE DIRECCIÓN: `c30` LO VIO ESCONDER CONCESIONES PERMISIVAS, AQUÍ ESCONDE PROHIBICIONES — Y LA CAUSA PROPIA DEL SECTOR ES QUE **EL DESCARGO MÉDICO ROMPE LA DETECCIÓN DE LICENCIA**
+
+Tres causas distintas del mismo valor de badge, medidas en un solo plano:
+
+| Causa | Caso | Significado real |
+|---|---|---|
+| (a) Licencia **no comercial** no parseable | `MIRAGE`, `retinalysis-vascx`, `openmedlab/RETFound_MAE` | 🔴 **restrictiva** |
+| (b) **BSD** genuino no reconocido | `ZucksLiu/OCTCubeM` (1.549 B) | 🟢 permisiva |
+| (c) 🥇 **MIT canónico + DESCARGO MÉDICO apéndice** | `Omm-Sanjog/DR-Retinopathy-Fundus-Camera-` (1.418 B) | 🟢 permisiva |
+
+🥇 **La causa (c) es propia del sector sanitario y está medida con `diff`, no con un booleano.**
+Contra un MIT canónico (`nkicsl/DDR-dataset`, 1.063 B), el delta es **puramente aditivo**: la línea de
+copyright (4 autores) más, al final, un `MEDICAL DISCLAIMER: This software is a research prototype.
+It is not a medical device...`. **El texto de la concesión MIT es byte a byte idéntico.** El descargo
+**no restringe la licencia**: declara que no es un dispositivo médico.
+
+📌 **CONSECUENCIA PARA TODA KB SANITARIA: el acto responsable de añadir un descargo médico DESTRUYE
+la detección de licencia de GitHub. Luego `NOASSERTION` en salud está SESGADO HACIA LOS REPOS MÁS
+CUIDADOSOS — el sesgo contrario al que cualquiera asumiría.** Y 📌 **el instrumento correcto es el
+`diff`, que es `P114` de `c30` aplicado: ningún `grep` de sí/no podía demostrar que el delta era
+aditivo.**
+
+### Trend 129 — ★★ **LA BANDA DE BYTES FALLA EN LOS DOS SENTIDOS SOBRE EL MISMO PLANO, Y AQUÍ FALLA HACIA LO RESTRICTIVO, QUE ES LA DIRECCIÓN QUE CUESTA DINERO**
+
+| Fichero | Bytes | Qué es de verdad |
+|---|---|---|
+| `azoner/pyx12` (c30) | 1.426 | BSD-2-Clause 🟢 |
+| `imsweb/x12-parser` (c30) | 1.483 | BSD-3-Clause 🟢 |
+| 🔴 **`RETFound_Green`** | **1.527** | **NO COMERCIAL, redactada a mano** 🔴 |
+| `ZucksLiu/OCTCubeM` | 1.549 | BSD genuino 🟢 |
+
+**Una licencia no comercial queda EMPAREDADA entre dos BSD genuinos medidos por esta misma KB.** Una
+banda de tamaño la habría dado por BSD y habríamos entregado un modelo que prohíbe vender. Y en el
+otro sentido: `Omm-Sanjog` a **1.418 B** cae **fuera** de la banda MIT de esta KB (1.062–1.093 B)
+**siendo MIT íntegro**.
+
+🟢 **Lo que SÍ transfiere, 4 de 4 sin fallo:** la prueba de `financial`
+(`grep -c "END OF TERMS AND CONDITIONS" >= 1` **Y** `head -3 | grep -cE "Apache License" >= 1`)
+**aceptó** `AutoMorph` y `admiralophtha`, **rechazó** `RETFound` y `RETFound_Green`.
+🔵 **Extensiones medidas:** `admiralophtha` sirve Apache-2.0 en `LICENSE.md` de **10.467 B**, una
+**duodécima** longitud que no estaba en las once de `financial`; y `AutoMorph` + `OptiscanAI` sirven
+los dos **11.357 B / `c71d239df917`**, el mismo fichero que `financial` registró en `sd-jwt-js` y
+`spruceid/ssi` y `legal` en `cn-law-hub` — **quinta aparición en tres industrias, lo que confirma que
+un `sha256` compartido prueba variante canónica común, NO origen común.**
+
+### Trend 130 — ★★ **EL COCIENTE DE ENTRECOMILLADO MIDE FUERZA DE COLOCACIÓN, NO NÚMERO DE PALABRAS: UN TÉRMINO DE DOS PALABRAS CON COCIENTE 1,004×**
+
+`diabetic retinopathy`: **8.506 → 8.472 = 1,004×**. `RETFound` (una palabra): 1,0×. `retinal fundus`:
+1,39×. `retinopathy screening`: 1,43×. `diabetic retinopathy agent`: **16 → 1 = 16×**.
+
+📌 **Afina el `T218`/`T228` de `financial` y el `Trend 114` propio: el cociente no mide cuántas
+palabras tiene la consulta, mide CUÁNTO SE SEPARAN esas palabras en el corpus. «diabetic» casi nunca
+aparece sin «retinopathy». ⇒ Un cociente ≈1 IDENTIFICA el término de arte del dominio y es la mejor
+clave de descubrimiento; un cociente alto (16×) avisa de que estás pegando una palabra genérica
+(«agent») a un término de arte y midiendo ruido.**
+
+### 🪦 Huecos declarados de este pase (`G31-1` … `G31-9`)
+
+Un hueco declarado es información; el silencio parece cobertura.
+
+- **`G31-1` — La recomendación del UK NSC es SECUNDARIA.** `nationalscreening.blog.gov.uk`
+  **no resuelve** en esta sesión (`getaddrinfo ENOTFOUND`). La redacción exacta («does not currently
+  recommend») y las fechas de consulta vienen de resumen de búsqueda, **no del texto de gov.uk**.
+  🔴 **Es el hueco de mayor valor que puede cerrar el próximo pase de healthcare: el gate de EMEA se
+  está citando sin leer la fuente primaria.**
+- **`G31-2` — La cifra chilena (1.368.471) es de PRENSA.** `portalbp.paho.org` (buenas prácticas de
+  la OPS) **no resuelve**. No pude confirmar el período que cubre la cifra ni si corresponde a
+  diagnósticos de RD o a todo el Hospital Digital. **El hecho (producción pública desde 2018-05) está
+  en dos fuentes; la MAGNITUD, en una y secundaria.**
+- **`G31-3` — El `0,09 %` es secundario.** `www.lek.com` **no resuelve**. La cifra (uso de `92229` en
+  pacientes con diabetes, 2021-2023) procede de resumen de búsqueda sobre un estudio de
+  reclamaciones que no he leído.
+- **`G31-4` — Censo de dispositivos CE de EMEA, NO OBTENIDO.** `link.springer.com` y `www.aao.org`
+  **no resuelven**. Sé que hay **8 algoritmos con marcado CE** validados sobre 1,2 M de imágenes, pero
+  **no tengo la lista nominal ni su clase MDR**.
+- **`G31-5` — No existe plataforma open source de programa de cribado.** Buscado explícitamente. Lo
+  más cercano es [clinicedc/edc-retinopathy](https://github.com/clinicedc/edc-retinopathy), **GPL-3.0
+  y 0★**, que es un módulo de EDC con API de cámara y DICOM, no un programa.
+- **`G31-6` — Capa agéntica CERO, medida:** `retinopathy MCP` → **0**;
+  `diabetic retinopathy agent stars:>=5` → **0**.
+- **`G31-7` — México sin instrumento.** Sólo un **piloto en Jalisco** (graduadores certificados + IA
+  para derivar a segundo nivel), **sin fecha** en la fuente. Ningún programa ni norma nacional de
+  cribado de RD localizado.
+- **`G31-8` — La lista Clase III del NMPA chino es de una revisión de 2025.** No confirmé ninguna
+  aprobación de 2026 ni leí el registro del NMPA.
+- **`G31-9` — `iPredict-DR`: fecha y número de un AGREGADOR.** `2026-07-02` / `K253704` vienen de un
+  listado de terceros, **no de la base de datos de la FDA**. Y las fuentes discrepan en la naturaleza
+  del acto: unas dicen *510(k)*, el marco promocional sugiere autonomía tipo De Novo. **El De Novo
+  confirmado es el de 2018 (`DEN180001`, IDx-DR); éste no.**
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase (c31)
+
+- **Cualquier cifra de reembolso de `CPT 92229`.** Las fuentes dan **~$47** (hoja de tarifas 2026),
+  **«los $40»** (Medicare), y **$60 / $80-120** (comercial) **sin citar origen**. ⇒ **Decir que
+  «se paga» es defendible; decir cuánto, no.** Hay que ir al *fee schedule* de CMS.
+- **La fecha de creación de `CPT 92229`:** vigente **2021-01** según unas fuentes, «creado en 2020»
+  según otras. Conflicto impreso sin resolver.
+- **El estado de `SELENA+`:** «integrado en el programa nacional» (fuentes 2025-2026) vs **«sigue en
+  fase piloto»** (páginas de SiDRP y BioSpectrum, probablemente desfasadas). **La discrepancia es de
+  fecha de la fuente, no de hecho**, pero no la he resuelto contra Synapxe.
+- **El estudio de Porto Alegre (100 % de sensibilidad, 0 falsos negativos):** **n=134**. Una
+  sensibilidad del 100 % con esa muestra **no es una cifra de despliegue**, es un piloto.
+- **Las cifras de mercado de cribado de RD con IA**: no medí ninguna en este pase y no reciclo las de
+  pases anteriores, que son de *agentic AI in healthcare* y no de este plano.
+
+### 🔧 Higiene de este pase, para que sea auditable
+
+- **Existencia:** **18 direcciones** verificadas con `git ls-remote` (devuelve SHA de `HEAD`);
+  **0 muertas**. `curl -sI` sobre `github.com` sigue siendo inútil aquí (403 para vivos y muertos por
+  igual, como documentó esta KB).
+- **Licencias leídas por BYTES** desde `raw.githubusercontent.com/<slug>/HEAD/<fichero>`, con
+  tamaño y `sha256` publicados, probando 5 rutas (`LICENSE`, `.md`, `.txt`, `COPYING`,
+  `LICENSE-APACHE`) antes de declarar «sin licencia» — **4 repos declarados sin licencia con las 5
+  rutas en 404** (`RET-CLIP`, `DGDR`, `NetraScan`, `Eye-Disease-Screening-System`).
+- **Metadatos** (★, `pushed`, `archived`) vía `gh api search/repositories`, que es el sustituto que
+  `financial` (`T235`) documentó para los endpoints de organización bloqueados aquí.
+- **`diff` contra un canónico** como instrumento de licencia, no un booleano (`Trend 128`).
+- **Todas las tablas de este pase tienen filas de datos reales.** Donde una celda no se pudo medir
+  (★/`pushed` de `AutoMorph`) **se dice, en lugar de rellenarla.**

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -1159,3 +1159,49 @@ substrato permisivo YA existe y es abundante** (`repos/foundations.md`: 13 pieza
 **Lo que hay que escribir es la capa de ARRIBA, y hay que escribirla sabiendo que en siete estados la
 decisión no la puede firmar la máquina.** 🔵 **Es la primera vertical de esta KB donde el límite del
 entregable lo fija el DERECHO ADMINISTRATIVO y no la licencia del software.**
+
+---
+
+## Pase 2026-12-11 (c31) — el vertical de la RETINOPATÍA DIABÉTICA: **no existe una plataforma open source de programa de cribado** — los verticales reales de este plano son PROGRAMAS NACIONALES, y el más antiguo es de LATAM
+
+**Lo buscado y no encontrado, dicho explícitamente:** una plataforma abierta que haga lo que un
+programa de cribado necesita —convocatoria de la cohorte diabética, captura, control de calidad de
+imagen, gradación, **derivación** y **recitación a 12 meses** con trazabilidad—. **No existe.**
+Lo más cercano medido:
+
+| Pieza | Licencia por bytes | ★ | `pushed` | Qué hace de verdad | Región |
+|---|---|---|---|---|---|
+| [clinicedc/edc-retinopathy](https://github.com/clinicedc/edc-retinopathy) | `LICENSE` **35.149 B** · **GPL-3.0** | **0★** | 2026-09-23 | 🥇 **Lo único con forma de flujo**: expone una API para cámara de fondo de ojo; resuelve el sujeto, sube imágenes, **ficheros DICOM** e informes, y consulta estado. Módulo del EDC clínico, **no un programa de cribado** | Global |
+| [mpairwe7/OptiscanAI](https://github.com/mpairwe7/OptiscanAI) | `LICENSE` **11.357 B** · **Apache-2.0** · `c71d239df917` | 1★ | 2026-11-21 | Cribado retiniano con ingesta **DICOM**, operación offline y cobro por MTN MoMo; pensado para la Uganda rural | EMEA |
+| [Omm-Sanjog/DR-Retinopathy-Fundus-Camera-](https://github.com/Omm-Sanjog/DR-Retinopathy-Fundus-Camera-) | `LICENSE` **1.418 B** · **MIT íntegro + descargo médico** | 0★ | 2026-11-02 | Cámara de fondo de ojo de bajo coste que **grada offline en una Raspberry Pi 5** (EfficientNet-B0, ONNX, captura con compuerta de calidad). QWK 0,877, sensibilidad de RD referible 93,7 % | APAC |
+
+⚠️ **Tres filas y ninguna es una plataforma.** La de más forma de flujo es **GPL-3.0 con 0★**, lo que
+significa que no hay comunidad detrás, y su copyleft obliga a la arquitectura *agente al lado* si el
+entregable del cliente no debe heredar la obligación.
+
+### Los verticales que SÍ existen son programas nacionales, y ninguno es software que puedas descargar
+
+| Programa | Región | Estado medido | Qué se puede reutilizar |
+|---|---|---|---|
+| 🥇 **`DART` / `Hospital Digital` (MINSAL, Chile)** | **LATAM** | 🟢 **En producción pública desde mayo de 2018**; **1.368.471** diagnósticos reportados (prensa, `G31-2`) | **El MODELO OPERATIVO, no el código**: IA + telemedicina sobre atención primaria pública. Es el precedente más fuerte del mundo y está en español |
+| **`SiDRP` + `SELENA+` (Synapxe / SNEC, Singapur)** | **APAC** | 🟡 Integrado en el programa nacional en **triaje semiautomático**; >100.000 cribados/año; ahorro modelado ~**20 %** | La **arquitectura de triaje semiautomático**: la IA filtra, el humano confirma. Es la plantilla que EMEA aceptará antes que la autónoma |
+| **`DESP` (NHS England)** | **EMEA** | 🔴 **El UK NSC NO recomienda el *automated grading*** (consulta 2026-05-11, cierre 2026-08-03) | La **especificación de gradación y el gate de evidencia**: 8 algoritmos CE sobre 1,2 M de imágenes, 83,7–98,7 % |
+| **`ARDA` (Google/Verily) en Aravind Eye Care y Tailandia** | **APAC** | 🟢 >**1 millón** de pacientes cribados en India, Tailandia y Australia | El precedente de **volumen en recursos limitados**; el modelo es cerrado |
+| **Atención primaria, Porto Alegre (Brasil)** | **LATAM** | 🟡 Estudio: **100 % de sensibilidad, 0 falsos negativos** (n=134, smartphone+IA) en el Programa Nacional de Saúde da Família; **sin estrategia nacional de cribado** | La prueba de que el **smartphone basta**; y el límite: la IA «sólo puede apoyar al médico o usarse en investigación» |
+
+📌 **Lectura para el studio: en este plano NO se parte de una plataforma, se parte de un PROGRAMA.**
+El activo reutilizable no es un repo, es el **precedente chileno** —ocho años de producción pública
+en un sistema de salud latinoamericano— y la **arquitectura singapurense de triaje semiautomático**,
+que es la única que un regulador EMEA está dispuesto a mirar hoy. El código se compone con las 7
+piezas permisivas de `repos/foundations.md` (c31); la plataforma **se construye**, porque no existe.
+
+### Encaje con los verticales ya listados arriba
+
+- **Medplum (Apache-2.0)** o **OpenMRS (MPL-2.0)** aportan el registro del paciente, el agendamiento y
+  la recitación; ninguno trae oftalmología, pero el bucle de derivación/recitación —que es el cuello
+  de botella REAL de este plano (`0,09 %` de uso en EE. UU. con permiso y pago concedidos)— es
+  exactamente lo que estas plataformas ya hacen.
+- **dcm4chee (MPL-1.1)** es el archivo DICOM donde viven las imágenes de fondo de ojo; `edc-retinopathy`
+  y `OptiscanAI` ya hablan DICOM, así que el encaje es directo.
+- **CARE (MIT)** y **Bahmni (MPL-2.0)** son la vía cuando el despliegue es de recursos limitados, que
+  es el escenario de los dos únicos precedentes de volumen del plano (Chile y Aravind).

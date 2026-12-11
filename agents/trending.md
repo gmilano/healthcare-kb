@@ -1,13 +1,74 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-12-11 (c31) — el plano de la RETINOPATÍA DIABÉTICA: **el único acto DIAGNÓSTICO del mundo sanitario donde la ley AUTORIZA expresamente a la máquina a decidir sin médico** — y donde esa autorización llevó a un uso del **0,09 %**, mientras el despliegue nacional más antiguo del planeta está en **LATAM desde 2018**
+
+**Este pase INVIERTE el de ayer y hay que decirlo sin rodeos.** `c30` cerró con una causa: la capa
+agéntica de la denegación está vacía **porque siete estados prohibieron en 2026 que la decida una
+máquina**. La tentación era elevar eso a ley general («donde la ley prohíbe, no hay oferta»). Este
+plano es el **control experimental** de esa hipótesis, y la refuta: aquí la ley **PERMITE** —de forma
+explícita, con código de facturación y con tarifa— y **la capa agéntica sigue valiendo CERO**.
+
+### 1. La obligación/permiso de este plano, por región — y la permisividad va EN ORDEN INVERSO al despliegue (`Trend 125`)
+
+| Región | Lo que la ley permite o manda hoy | Cifra / fecha |
+|---|---|---|
+| **North America** | 🟢 **La FDA autoriza el diagnóstico AUTÓNOMO sin médico.** `IDx-DR` por **De Novo `DEN180001`** — el primer dispositivo de IA autónoma de diagnóstico de cualquier especialidad | **2018-04-11** |
+| **North America** | Tres 510(k) posteriores en el mismo *product code*: `EyeArt v2.2.0` (Eyenuk) `K223357`; `AEYE-DS` (Aeye Health) `K240058`; `iPredict-DR` (iHealthScreen) `K253704`, sobre cámara `iCare DRSplus` | 2023-06-16 / 2024-04-23 / **2026-07-02** (`G31-9`) |
+| **North America** | 🟢 **Y además se PAGA:** `CPT 92229` (análisis autónomo de imagen retiniana con diagnóstico, sin interpretación médica) | vigente desde **2021-01** (fuentes discrepan: «creado en 2020») |
+| **North America** | 🔴 **Y aun así NO SE USA: `0,09 %`** de los pacientes con diabetes recibieron imagen con IA bajo ese código en **2021-2023** (estudio de reclamaciones de EE. UU., vía secundaria `G31-3`) | **0,09 %** |
+| **EMEA** | 🔴 **El programa de cribado NO lo recomienda.** El **UK NSC** abrió consulta y mantiene que **no recomienda** el *automated grading* en el DESP; la revisión de evidencia concede que algunos sistemas **igualan a un primer lector humano** y podrían probarse en servicio real | consulta **2026-05-11**, cierre **2026-08-03** (`G31-1`) |
+| **EMEA** | Y la evidencia es la mejor del mundo: **8 algoritmos con marcado CE sobre 1,2 millones de imágenes** del noreste de Londres, exactitud **83,7 %–98,7 %** para enfermedad que requiere intervención | estudio 2025 |
+| **APAC** | 🟡 **Despliegue nacional en modelo de triaje SEMIautomático**: `SELENA+` integrado en el **SiDRP** de Singapur; sensibilidad **94,7 %** / especificidad **82,2 %** para RD referible, frente a **98,9 % / 97,2 %** de los lectores humanos | >**100.000** cribados/año |
+| **APAC** | China: **Clase III del NMPA** a `CARE`, `EyeWisdom`, `VoxelCloud Retina`, `AIDRScreening`, `Smart Eye Sugar Net`, `AI-100`; `Airdoc` fue el primero. India: licencia **CDSCO** a `Medios AI` (Remidio) | revisión 2025 (`G31-8`) |
+| **APAC** | `ARDA` (Google/Verily) con **>1 millón de pacientes cribados** en India, Tailandia y Australia; sede ancla **Aravind Eye Care**, Madurai | >1 M |
+| 🥇 **LATAM** | 🟢🟢 **EL DESPLIEGUE NACIONAL EN PRODUCCIÓN PÚBLICA MÁS ANTIGUO DEL MUNDO EN ESTE PLANO: `DART`, dentro del programa `Hospital Digital` del MINSAL de Chile, desde mayo de 2018** — ocho años antes de que el UK NSC siga consultando | **2018-05**; **1.368.471** diagnósticos reportados (prensa, `G31-2`) |
+| **LATAM** | Brasil, en cambio: **no hay estrategia nacional de cribado de RD** y el uso de IA «sólo puede utilizarse para apoyar a profesionales médicos o en protocolos de investigación»; un estudio de Porto Alegre en atención primaria dio **100 % de sensibilidad sin falsos negativos** (n=134, smartphone + IA) | reportado **2026-07** |
+| **LATAM** | México: sólo localicé un **piloto en Jalisco** con graduadores certificados + IA para derivar a segundo nivel, **sin fecha**; ningún instrumento nacional | hueco declarado (`G31-7`) |
+
+📌 **LA LEY DEL PLANO, Y ES LA MÁS VENDIBLE QUE ESTA KB HA ESCRITO: el orden de PERMISIVIDAD
+REGULATORIA es exactamente el INVERSO del orden de DESPLIEGUE REAL.** Norteamérica autoriza lo
+máximo (diagnóstico autónomo sin médico) y usa el **0,09 %**. El Reino Unido tiene la mejor evidencia
+del planeta y **no lo autoriza**. Chile no tiene ninguna autorización especial de IA autónoma y lleva
+**1,37 millones de diagnósticos desde 2018**. ⇒ **El permiso regulatorio no es el cuello de botella de
+este plano, y por tanto tampoco lo era la prohibición en `c30`: la prohibición de `c30` explicaba la
+ausencia de OFERTA, no la ausencia de USO. Son dos fenómenos distintos y `c30` los había fundido.**
+
+### 2. La capa agéntica, medida — y es CERO, con la autorización legal ya concedida
+
+| Consulta | Repos | Lectura |
+|---|---|---|
+| `retinopathy MCP` | 🔴 **0** | no existe un solo servidor MCP de este plano |
+| `diabetic retinopathy agent stars:>=5` | 🔴 **0** | ni un agente con tracción mínima |
+| `diabetic retinopathy agent` (sin comillas) | 16 | ruido: «agent» como palabra suelta |
+| `diabetic retinopathy agent` (entrecomillada) | **1** | la frase exacta existe una vez en GitHub |
+
+⚠️ **Contraste que es el hallazgo:** el corpus del plano tiene **8.506 repos** (el mayor que esta KB
+ha medido en 31 pases) y su capa agéntica tiene **0**. En `c25` y `c28` la capa agéntica vacía se
+explicaba por substrato pobre o por guardián regulatorio. **Aquí el substrato es gigantesco y el
+guardián ya dijo sí.** La causa es otra y está en `intel/trends.md` §31 (`Trend 126`): el corpus no es
+oferta, es **trabajo de curso**.
+
+### 3. Lo NUEVO y adoptable de esta semana — y lo que hay que RECHAZAR aunque sea la pieza estrella
+
+🔴 **El modelo fundacional de referencia del plano NO es adoptable comercialmente, y es el error de
+licencia más caro que se puede cometer aquí:** `rmaphoh/RETFound_MAE` (Nature 2023, Moorfields/UCL),
+la pieza que cualquiera elegiría primero, es **CC BY-NC 4.0** —leída por bytes: **19.338 B**,
+`sha256 517acfe79046`, `Creative Commons Attribution-NonCommercial 4.0 International`—. **No commercial
+use.** Detalle de instrumento: el *fork* `openmedlab/RETFound_MAE` sirve el **fichero idéntico**
+(mismo `sha256`), así que aquí el *fork* **no diverge** y la lectura del fork era correcta.
+
+➡️ La tabla de lo adoptable, las cuatro familias no comerciales y la compuerta de licencia **v15**
+están en `repos/foundations.md` y `repos/trending.md` de este mismo pase.
+
 
 ## 2026-12-10 (c30) — el plano de la denegación: **la capa agéntica no está vacía por falta de oferta, está PROHIBIDA en su acto central** — siete estados de EE. UU. legislaron en 2026 que la denegación la firma una persona, y el techo permisivo del plano es **12★**
 

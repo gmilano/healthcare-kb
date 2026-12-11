@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -3841,3 +3841,202 @@ misma corrida (`Trend 118`).
 **Qué evidencia produce:** la garantía de que ninguna fila de una tabla de esta flota es un 404.
 📌 **Es la regla más barata de todo el pase y la que más vergüenza ahorra: un 404 publicado como
 hallazgo sobrevive en la KB hasta que alguien hace clic.**
+
+---
+
+## P117 — Compuerta de licencia v15: **las TRES CAPAS (código / pesos / datos)**, y la regla de que `NOASSERTION` NO TIENE DIRECCIÓN (global)
+
+**El problema que resuelve:** un repo con `LICENSE` MIT que descarga pesos **CC BY-NC** produce un
+entregable **no comercial**, y su `LICENSE` dice MIT con total honestidad. Las catorce versiones
+anteriores de esta compuerta preguntaban por **un** fichero. En cuanto hay pesos, ésa es la pregunta
+equivocada.
+
+**Las tres pasadas, en orden, y ninguna predice a la otra:**
+
+```bash
+# ---- PASADA 1: el CÓDIGO ----
+for f in LICENSE LICENSE.md LICENSE.txt COPYING LICENSE-APACHE LICENSE-MIT; do
+  curl -sS -w '%{http_code}' -o L.tmp "https://raw.githubusercontent.com/$SLUG/HEAD/$f"
+done                                  # 5+ rutas antes de decir "sin licencia"
+wc -c L.tmp; sha256sum L.tmp          # publicar SIEMPRE tamaño y digest
+
+# familia por TEXTO, nunca por tamaño (Trend 129)
+grep -c "END OF TERMS AND CONDITIONS" L.tmp   # >=1  +  head -3 "Apache License"  => Apache-2.0
+grep -c "Permission is hereby granted, free of charge" L.tmp   # => MIT
+grep -c "Redistribution and use in source and binary forms" L.tmp # => BSD (contar cláusulas)
+grep -oE "Creative Commons Attribution-[A-Za-z-]+ 4\.0 International" L.tmp  # => variante CC EXACTA
+grep -c "PolyForm Noncommercial" L.tmp        # => PolyForm NC
+# >>> NINGUNA COINCIDE  =>  PARAR Y LEERLA A MANO. Es el caso RETFound_Green.
+
+# ---- PASADA 2: los PESOS ----  (README, model card, HuggingFace, script de descarga)
+grep -riE "non-?commercial|CC[ -]BY[ -]NC|research use only|not for clinical" README* docs/ 2>/dev/null
+
+# ---- PASADA 3: los DATOS ----  (la página del dataset, NO el repo)
+#   PhysioNet credentialed / CC BY-SA vírica / reglas de competición Kaggle
+```
+
+**Las dos reglas nuevas, ambas medidas en `c31`:**
+
+1. 🔴 **`NOASSERTION` no tiene dirección.** `c30` lo vio esconder **BSD genuino**; `c31` lo vio
+   esconder **CC BY-NC y PolyForm NC**. **No se puede inferir «probablemente permisiva» ni
+   «probablemente restrictiva». Sólo los bytes resuelven.**
+2. 🥇 **En salud hay una causa extra y sesga al revés de lo que uno supondría: añadir un
+   `MEDICAL DISCLAIMER` al texto MIT rompe la detección de GitHub.** Para distinguir un descargo
+   (inocuo) de una restricción (fatal), **el instrumento es `diff` contra un canónico**, no un `grep`:
+
+```bash
+diff canonical_mit.txt L.tmp     # delta sólo ADITIVO tras la cláusula de garantía => sigue siendo MIT
+```
+
+**Qué evidencia produce:** un dictamen de licencia por capa, con tamaño y `sha256` de cada fichero
+leído, que sobrevive a una auditoría de *due diligence*. 📌 **Y evita el error caro de este plano:
+entregar `RETFound` a un cliente.**
+
+---
+
+## P118 — El expediente del **precedente chileno**, porque es el único despliegue nacional en producción del mundo y está en español (LATAM primero, reutilizable en las cuatro regiones)
+
+**El problema que resuelve:** la objeción que mata un proyecto de cribado con IA no es técnica, es
+*«¿quién lo ha hecho de verdad, en un sistema público, a escala?»*. La respuesta por defecto del
+mercado es la aprobación de la FDA de 2018, que **no es un despliegue** — y el `0,09 %` de uso lo
+demuestra.
+
+- **El precedente:** `DART` dentro de **`Hospital Digital`** del **MINSAL de Chile**, en producción
+  pública **desde mayo de 2018**, con **1.368.471** diagnósticos reportados (⚠️ cifra de prensa,
+  `G31-2`: citarla como «reportada», nunca como auditada).
+- **El contraste que lo hace vendible:** North America autoriza el diagnóstico autónomo sin médico
+  desde 2018 y lo usa en el **0,09 %** de los pacientes con diabetes; EMEA tiene **8 algoritmos CE
+  validados sobre 1,2 M de imágenes** y su comité nacional **sigue sin recomendarlo**.
+- **El entregable:** un expediente de 6-8 páginas que ponga en una tabla, por región, **permiso
+  regulatorio** vs **despliegue real**, y que concluya lo que concluye el `Trend 125`: **el permiso no
+  es el cuello de botella**. Para un cliente LATAM es además un argumento de soberanía: el precedente
+  es regional.
+
+**Cómo se cablea la demo que lo acompaña:** `P120`.
+
+**Qué evidencia produce:** desplaza la conversación de «¿es legal?» a «¿por qué el que puede no lo
+hace?», que es la pregunta cuya respuesta vende servicios (`P119`).
+
+---
+
+## P119 — El **cerrador del bucle de derivación y recitación**, porque el `0,09 %` NO es un problema de IA (North America primero)
+
+**El problema que resuelve, y es el hallazgo del pase convertido en oferta:** en EE. UU. la IA
+autónoma está **autorizada** (`DEN180001`), **pagada** (`CPT 92229`) y **disponible en cuatro
+productos cleared**, y se usa en el **0,09 %** de los pacientes con diabetes. Vender otro
+clasificador a ese mercado es resolver el problema que ya está resuelto.
+
+**Lo que falta es el bucle, y es software de gestión, no de visión:**
+
+1. **Identificar la cohorte** — consulta FHIR `Condition` (diabetes) cruzada con `Observation`
+   (último cribado ocular > 12 meses) sobre **Medplum (Apache-2.0)** u **OpenMRS (MPL-2.0)**; en el
+   EHR del incumbente, asumir **sólo lectura** (regla ya establecida en esta KB).
+2. **Convocar** — campaña de recitación con el agendamiento de la propia plataforma.
+3. **Capturar** — la cámara habla **DICOM**; el archivo es **dcm4chee (MPL-1.1)**. Si el escenario es
+   de recursos limitados, [Omm-Sanjog/DR-Retinopathy-Fundus-Camera-](https://github.com/Omm-Sanjog/DR-Retinopathy-Fundus-Camera-)
+   (**MIT**, 1.418 B) grada **offline en una Raspberry Pi 5**, y
+   [mpairwe7/OptiscanAI](https://github.com/mpairwe7/OptiscanAI) (**Apache-2.0**) ya ingiere DICOM.
+4. **Gradar** — aquí va el dispositivo **cleared** del cliente (no un modelo abierto: en EE. UU. el
+   acto diagnóstico está regulado y hay cuatro productos autorizados). El valor del studio **no está
+   en este paso**.
+5. 🥇 **Cerrar** — `ServiceRequest` de derivación a oftalmología **con acuse**, y recitación a 12
+   meses si es negativo. **Éste es el paso que nadie entrega y el que explica el 0,09 %.**
+6. **Registrar** — *event log* por decisión: quién gradó (máquina o persona), con qué versión, qué se
+   derivó y qué pasó después.
+
+**Qué evidencia produce:** la métrica que el comprador ya tiene que reportar —**cobertura de cribado
+ocular de la población diabética**— y no un AUC. 📌 **Es el patrón de este pase con comprador más
+claro, porque el cuello de botella medido es operativo y el presupuesto operativo ya existe.**
+
+---
+
+## P120 — La **pila de cribado retiniano comercialmente limpia**, construida para EVITAR la pieza estrella (global)
+
+**El problema que resuelve:** la pila por defecto de cualquier ingeniero del plano empieza por
+`RETFound` y termina siendo **inentregable**.
+
+```
+[Datos]   nkicsl/DDR-dataset (MIT, 1.063 B) — 13.673 imágenes, el dataset limpio del plano
+              +  mBRSET / BRSET  →  SÓLO con DUA de PhysioNet firmada (NO redistribuir)
+              ✖  DeepDRiD (CC BY-SA 4.0) si el derivado debe ser cerrado: ShareAlike es vírica
+              ↓
+[Calidad + morfología]  rmaphoh/AutoMorph (Apache-2.0, 11.357 B, c71d239df917)
+              ↓   control de calidad de imagen y métricas vasculares de extremo a extremo
+[Vasos A/V]   j-morano/rrwnet (MIT, 1.069 B)
+              ↓
+[Backbone]    yukkai/UrFound (MIT, 1.063 B)  ← el ÚNICO fundacional retiniano permisivo y vivo (27★)
+              ✖✖  RETFound / RETFound_Green / MIRAGE / retinalysis-vascx / RET-CLIP  → NO COMERCIAL o SIN LICENCIA
+              ↓
+[Conversacional]  HUANGLIZI/VisionUnite (MIT, 1.065 B)
+              ↓
+[Flujo]       Medplum (Apache-2.0) + dcm4chee (MPL-1.1)   ·   bucle de P119
+              ↓
+[Ensayo clínico, si aplica]  pharmaverse/admiralophtha (Apache-2.0, 10.467 B)
+```
+
+⚠️ **La sustitución clave y su coste honesto:** `UrFound` (27★) en lugar de `RETFound` (126★ en su
+fork). **Se renuncia a la pieza con mejor pedigrí (Nature 2023) para conservar el derecho a vender.**
+Si el cliente exige `RETFound`, el único camino legal es **negociar licencia con UCL/Moorfields**, y
+eso es una conversación de contrato, no de arquitectura. **Decirlo antes de escribir código es el
+valor.**
+
+**Qué evidencia produce:** un árbol de dependencias en el que **cada nodo tiene licencia leída por
+bytes con tamaño y `sha256`**, listo para adjuntar al contrato.
+
+---
+
+## P121 — El **dossier de licencias de DATASET** como entregable propio, porque el `LICENSE` del repo responde a otra pregunta (global)
+
+**El problema que resuelve:** `luisnakayama/mBRSET` tiene un `LICENSE` **MIT** de 1.070 B. Es MIT de
+verdad. **Y las imágenes no son MIT**: están bajo **PhysioNet Credentialed Health Data License
+1.5.0**, que exige registro, formación en investigación con sujetos humanos y **DUA firmada**, y
+prohíbe compartirlas con no acreditados. Un `grep` del repo da una respuesta correcta a la pregunta
+equivocada.
+
+**El entregable, una fila por dataset:** nombre · dónde viven los datos (**no** el repo) · licencia de
+los **datos** · qué exige (acreditación / DUA / atribución / ShareAlike) · **¿puede el modelo
+entrenado entregarse a un cliente?** · conflictos detectados.
+
+**Las filas ya medidas, para arrancar:**
+
+| Dataset | Datos | Licencia de los DATOS | ¿Modelo entregable? |
+|---|---|---|---|
+| DDR | GitHub | **MIT** | 🟢 Sí |
+| mBRSET | PhysioNet | **Credentialed 1.5.0** | 🟡 Sí, con DUA; imágenes no redistribuibles |
+| BRSET | PhysioNet | **Credentialed 1.5.0** ⚠️ (el *paper* dice CC BY 4.0 — **manda PhysioNet**) | 🟡 Igual |
+| DeepDRiD | GitHub | **CC BY-SA 4.0** | 🔴 ShareAlike: puede arrastrar al derivado |
+| Kaggle DR / EyePACS | Kaggle | **Reglas de competición** (leer una por una) | 🔴 Verificar antes de cualquier uso |
+
+**Qué evidencia produce:** el documento que un comité de ética o un *due diligence* pide y que casi
+nadie tiene. 📌 **Y es el entregable más barato de todo este pase: son cinco páginas web leídas.**
+
+---
+
+## P122 — El piloto EMEA de **«reemplazo del primer lector»**, recortado a la medida del gate que el UK NSC YA declaró (EMEA)
+
+**El problema que resuelve:** en EMEA no se puede vender cribado autónomo —el **UK NSC no lo
+recomienda**— y vender el *deck* norteamericano allí **nombra una autorización que no existe en esa
+jurisdicción**. Pero el propio comité dejó la puerta abierta en su redacción: su revisión concede que
+algunos sistemas **igualan a un primer lector humano** y **podrían probarse en servicios reales**.
+
+**El alcance, recortado a esa frase y a nada más:**
+
+- La IA ocupa **la plaza del PRIMER lector**, nunca la del árbitro. El segundo lector humano y el
+  arbitraje **se quedan intactos**. No es cribado autónomo y no hay que presentarlo como tal.
+- **La métrica del piloto es la concordancia con el primer lector humano**, no la sensibilidad
+  absoluta — porque es el umbral que el comité nombró.
+- La plantilla operativa **ya existe y está desplegada**: el modelo **semiautomático de Singapur**
+  (`SELENA+` / `SiDRP`), con **94,7 % / 82,2 %** frente a **98,9 % / 97,2 %** humanos y **~20 %** de
+  ahorro modelado. **Esa brecha de especificidad es precisamente el argumento de por qué la IA va
+  primera y no última.**
+- **El entregable es el expediente de evidencia**, no el modelo: protocolo, cohorte, concordancia por
+  subgrupo (el estudio de 1,2 M de imágenes del noreste de Londres existe **y la equidad por subgrupo
+  es tema abierto publicado**), y el *event log* por imagen.
+
+⚠️ **Declarado como hipótesis NO MEDIDA:** `G31-1` dice que la redacción del UK NSC la tengo por vía
+secundaria. **Antes de ofertar esto hay que leer la recomendación en gov.uk**, porque todo el recorte
+del alcance depende de esa frase.
+
+**Qué evidencia produce:** el único expediente que un programa de cribado EMEA puede evaluar hoy sin
+cambiar su política — y si la consulta cerrada el **2026-08-03** acaba moviendo la recomendación,
+es el expediente que ya estará escrito.

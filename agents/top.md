@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -2095,3 +2095,57 @@ profesional. ⇒ **Vender un «agente que deniega» es vender un incumplimiento.
 🔵 **El lado PRESTADOR / PACIENTE no tiene prohibición alguna**: apelar es ejercer un derecho propio.
 **Es ahí donde el agente es legal, y es ahí donde la oferta abierta es más pobre** (`P111`).
 ⚠️ **Y las dos mejores piezas de ese lado son un repo sin licencia de 21★ y uno propietario de 0★.**
+
+---
+
+## Pase 2026-12-11 (c31) — el plano de la RETINOPATÍA DIABÉTICA: **la capa agéntica es CERO, con el permiso legal YA CONCEDIDO** — y por eso este plano REFUTA la causa que `c30` dio por buena
+
+**No añado ni una fila a la tabla principal en este pase, y eso es el hallazgo.** La capa agéntica de
+este plano no existe. Medido, no supuesto:
+
+| Consulta a `search/repositories` | total | Control |
+|---|---|---|
+| `retinopathy MCP` | 🔴 **0** | — |
+| `diabetic retinopathy agent stars:>=5` | 🔴 **0** | — |
+| `diabetic retinopathy agent` (entrecomillada) | **1** | 16 sin comillas = ruido de la palabra «agent» |
+| `diabetic retinopathy` (el corpus entero) | **8.506** | el mayor que esta KB ha medido |
+
+⚠️ **Escribir aquí una fila habría exigido inventarla. Hay 8.506 repos en el plano y ninguno es un
+agente.** (Las 7 piezas permisivas que SÍ existen son modelos y pipelines, no agentes, y por eso van
+a `repos/foundations.md` de este pase y no a esta tabla. **Una pieza en el fichero equivocado es una
+fila de relleno con otro nombre.**)
+
+### 🥇 Por qué esto REFUTA la causa que dio `c30`, y es la corrección más importante del pase
+
+`c30` cerró con una explicación causal limpia: la capa agéntica de la denegación tiene techo de 21★
+**porque siete estados prohibieron en 2026 que la máquina firme la denegación**. La generalización
+tentadora era: *donde la ley prohíbe el acto, no hay oferta agéntica*.
+
+**Este plano es el control de esa hipótesis y la rompe, porque aquí la ley hace lo contrario:**
+
+- 🟢 La FDA autorizó el **diagnóstico autónomo sin médico** por De Novo **`DEN180001`** el
+  **2018-04-11** (`IDx-DR`) — **el primer dispositivo de IA autónoma de diagnóstico de cualquier
+  especialidad médica**, y hay tres 510(k) más en el mismo *product code*.
+- 🟢 Existe código de facturación propio, **`CPT 92229`**, para análisis autónomo de imagen retiniana
+  **sin interpretación médica**, y se paga.
+- 🔴 **Y el uso fue del `0,09 %`** de los pacientes con diabetes en 2021-2023.
+
+⇒ 📌 **PERMISO CONCEDIDO + PAGO GARANTIZADO + SUBSTRATO DE 8.506 REPOS = CERO AGENTES.** La
+prohibición de `c30` explicaba la ausencia de **oferta**; no explica la ausencia de **uso**, y este
+plano demuestra que levantar la prohibición **no produce** la oferta. **Son dos variables
+independientes y `c30` las había fundido en una.** Lo que falta aquí no es permiso: es el **bucle de
+derivación y recitación** (`P119`), que no es un problema de IA.
+
+### ⛔ Capa de corrección — las piezas que un agente de este plano elegiría primero y NO puede usar
+
+| Pieza | Lo que parece | Lo que es, leído por bytes |
+|---|---|---|
+| [rmaphoh/RETFound_MAE](https://github.com/rmaphoh/RETFound_MAE) | El modelo fundacional retiniano de referencia (Nature 2023, Moorfields/UCL) | 🔴 **CC BY-NC 4.0** · 19.338 B · `517acfe79046` — **prohíbe el uso comercial** |
+| [j-morano/MIRAGE](https://github.com/j-morano/MIRAGE) | 59★, badge `NOASSERTION` | 🔴 **CC BY-NC 4.0** · 19.347 B · `41003d4a7474` |
+| [justinengelmann/RETFound_Green](https://github.com/justinengelmann/RETFound_Green) | Variante eficiente de RETFound | 🔴 **Licencia propia redactada a mano (CNCRL)** · 1.527 B — prohíbe hasta los proyectos donde una empresa **sólo aporta personal** |
+| [Eyened/retinalysis-vascx](https://github.com/Eyened/retinalysis-vascx) | 18★, badge `NOASSERTION` | 🔴 **PolyForm Noncommercial 1.0.0** (Erasmus MC) · 4.623 B |
+| [sStonemason/RET-CLIP](https://github.com/sStonemason/RET-CLIP) | 74★, 2.º modelo fundacional del campo | 🔴 **Sin fichero de licencia** (4 rutas, 404) |
+
+📌 **El único modelo fundacional retiniano permisivo y vivo del campo entero (38 repos) es
+[yukkai/UrFound](https://github.com/yukkai/UrFound), MIT, 1.063 B, `66f4d51c8767` — y tiene 27★
+frente a los 126★ del no comercial.** La mejor pieza técnica y la única pieza legal no coinciden.

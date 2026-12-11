@@ -1,12 +1,146 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-12-11 (c31) — **la licencia se parte en TRES CAPAS y la del medio es NO COMERCIAL**: el corpus más grande que esta KB ha medido (8.506 repos) con techo de **255★ de enero de 2016**, cuatro familias no comerciales distintas en un solo plano, y la prueba de que el badge `NOASSERTION` **no tiene dirección** — con la causa específica del sector medida por `diff`
+
+**Lo medido de este plano es mucho, y casi todo es de INSTRUMENTO. Cuatro de estas lecciones
+corrigen o extienden fichas ya publicadas en esta flota, y una de ellas corrige `c30` desde el lado
+opuesto.**
+
+### 1. 🥇🥇 `Trend 127` — LA LICENCIA SE PARTE POR CAPAS, Y EN ESTE PLANO LA CAPA DEL MEDIO ES LA QUE MATA LA VENTA
+
+El KB `financial` (`T229`) estableció que la licencia se parte por capa **plataforma/aplicación**.
+Este plano añade una **tercera capa** y es la peor posible, porque es la que aporta todo el valor:
+
+| Capa | Lo que se encontró | Licencia típica medida | ¿Entregable a cliente? |
+|---|---|---|---|
+| **Código** (pipelines, segmentación, I/O) | `AutoMorph`, `rrwnet`, `DDR-dataset` | **MIT / Apache-2.0** | 🟢 **Sí** |
+| 🔴 **PESOS** (modelos fundacionales retinianos) | `RETFound`, `MIRAGE`, `RETFound_Green`, `retinalysis-vascx` | **CC BY-NC / PolyForm NC / licencia propia** | 🔴 **NO** |
+| **DATOS** (los datasets que entrenan) | `BRSET`/`mBRSET`, `DeepDRiD`, Kaggle DR | **DUA acreditada / CC BY-SA** | 🟡 Con condiciones |
+
+**Las cuatro familias no comerciales, leídas por BYTES una por una:**
+
+| Repo | ★ | Fichero | Bytes | `sha256` | Familia real | Badge GitHub |
+|---|---|---|---|---|---|---|
+| [rmaphoh/RETFound_MAE](https://github.com/rmaphoh/RETFound_MAE) | — | `LICENSE` | **19.338** | `517acfe79046` | **CC BY-NC 4.0** | — |
+| [openmedlab/RETFound_MAE](https://github.com/openmedlab/RETFound_MAE) | 126 | `LICENSE` | **19.338** | `517acfe79046` | **CC BY-NC 4.0** (fichero IDÉNTICO) | 🔴 `NOASSERTION` |
+| [j-morano/MIRAGE](https://github.com/j-morano/MIRAGE) | 59 | `LICENSE` | **19.347** | `41003d4a7474` | **CC BY-NC 4.0** | 🔴 `NOASSERTION` |
+| [Eyened/retinalysis-vascx](https://github.com/Eyened/retinalysis-vascx) | 18 | `LICENSE` | **4.623** | `a8c69419f1ee` | **PolyForm Noncommercial 1.0.0** (Erasmus MC) | 🔴 `NOASSERTION` |
+| [justinengelmann/RETFound_Green](https://github.com/justinengelmann/RETFound_Green) | — | `LICENSE` | **1.527** | `4c048644d584` | 🔴 **licencia PROPIA redactada a mano: «Justin's Custom Non-Commercial Research Licence (CNCRL)»** | — |
+| [deepdrdoc/DeepDRiD](https://github.com/deepdrdoc/DeepDRiD) | 75 | `LICENSE` | **20.139** | `87a816969906` | **CC BY-SA 4.0** (vírica en derivados) | `CC-BY-SA-4.0` ✅ |
+
+📌 **`P117` (compuerta v15): LA COMPUERTA DE LICENCIA HAY QUE CORRERLA TRES VECES — código, PESOS y
+DATOS — Y LA RESPUESTA DE UNA NO PREDICE LA DE OTRA.** Un repo MIT que descarga pesos CC BY-NC
+produce un entregable **no comercial**, y el `LICENSE` del repo dice MIT con total honestidad.
+**Preguntar «¿qué licencia tiene?» es una pregunta mal formada en cuanto hay pesos de por medio.**
+
+### 2. 🔴🔴 `Trend 128` — `NOASSERTION` **NO TIENE DIRECCIÓN**, Y AQUÍ ESTÁ LA CAUSA ESPECÍFICA DEL SECTOR SANITARIO, MEDIDA POR `diff`
+
+`c30` concluyó que `NOASSERTION` **esconde concesiones permisivas reales** (dos repos BSD de 191★ y
+99★ que el badge daba por no licenciados). **Este plano encuentra el mismo valor de badge
+escondiendo lo contrario**: licencias **restrictivas** que GitHub no sabe parsear. Tres causas
+distintas, medidas en un solo plano:
+
+| Causa de `NOASSERTION` | Caso medido | Significado real |
+|---|---|---|
+| (a) Licencia **no comercial** no parseable | `MIRAGE`, `retinalysis-vascx`, `openmedlab/RETFound_MAE` | 🔴 **restrictiva** |
+| (b) **BSD** genuino no reconocido | `ZucksLiu/OCTCubeM` (1.549 B, texto BSD) | 🟢 **permisiva** |
+| (c) 🥇 **MIT canónico + DESCARGO MÉDICO añadido** | `Omm-Sanjog/DR-Retinopathy-Fundus-Camera-` (1.418 B) | 🟢 **permisiva** |
+
+🥇 **La causa (c) es un hallazgo propio del sector y explica por qué los repos sanitarios salen
+`NOASSERTION` con tanta frecuencia. Medido con `diff` contra un MIT canónico (`nkicsl/DDR-dataset`,
+1.063 B), y el delta es PURAMENTE ADITIVO:** la línea de copyright (4 autores) y, al final,
+
+> `MEDICAL DISCLAIMER: This software is a research prototype. It is not a medical device, has not been`
+> `clinically validated or approved by any regulatory authority, and must not be used for diagnosis or`
+> `treatment decisions.`
+
+**El texto de la concesión MIT es BYTE A BYTE IDÉNTICO.** El descargo **no es una restricción de
+licencia**, es una declaración de no-dispositivo. ⇒ 📌 **EL ACTO RESPONSABLE DE PONER UN DESCARGO
+MÉDICO DESTRUYE LA DETECCIÓN DE LICENCIA DE GITHUB. En una KB sanitaria, `NOASSERTION` está
+SESGADO hacia los repos más cuidadosos, que es justo el sesgo contrario al que uno asumiría.**
+📌 **Y el instrumento correcto es el `diff`, no el booleano — que es exactamente `P114` de `c30`
+aplicado: el `diff` demostró que el delta era aditivo, cosa que ningún `grep` de sí/no podía decir.**
+
+### 3. 🔴 `Trend 129` — LA BANDA DE BYTES FALLA, Y AQUÍ FALLA HACIA EL LADO PELIGROSO
+
+`financial` (`T230`) declaró muerto el discriminante por longitud de Apache-2.0. Este plano lo mata
+para **MIT y BSD**, y con una colisión que es una trampa real:
+
+| Fichero | Bytes | Qué es de verdad |
+|---|---|---|
+| `imsweb/x12-parser` (medido en `c30`) | 1.483 | BSD-3-Clause 🟢 |
+| 🔴 **`RETFound_Green`** | **1.527** | **NO COMERCIAL, redactada a mano** 🔴 |
+| `ZucksLiu/OCTCubeM` | 1.549 | BSD genuino 🟢 |
+| `azoner/pyx12` (medido en `c30`) | 1.426 | BSD-2-Clause 🟢 |
+
+➡️ **Una licencia NO COMERCIAL de 1.527 B queda EMPAREDADA entre dos BSD genuinos de 1.483 B y
+1.549 B, todos medidos por esta misma KB.** Una banda de tamaño habría clasificado `RETFound_Green`
+como BSD y habríamos entregado a un cliente un modelo que prohíbe el uso comercial.
+📌 **La banda de bytes no sólo sobre-fusiona (c30/T230): en este plano sobre-fusiona hacia lo
+RESTRICTIVO, que es la dirección que cuesta dinero.** Y `Omm-Sanjog` a **1.418 B** cae **fuera** de la
+banda MIT documentada por esta KB (1.062–1.093 B) **siendo MIT íntegro**: el mismo instrumento falla
+en los dos sentidos sobre el mismo plano.
+
+**Lo que SÍ funciona, y transfiere desde `financial` sin un solo falso positivo en 4 de 4:** la prueba
+`grep -c "END OF TERMS AND CONDITIONS" >= 1 AND head -3 | grep -cE "Apache License" >= 1` **aceptó**
+`AutoMorph` y `admiralophtha` y **rechazó correctamente** `RETFound` y `RETFound_Green`.
+🔵 **Extensión medida: `pharmaverse/admiralophtha` sirve Apache-2.0 en `LICENSE.md` de 10.467 B — una
+DUODÉCIMA longitud distinta, que no estaba en las once de `financial`.** Y
+🔵 **`AutoMorph` y `mpairwe7/OptiscanAI` sirven los dos `11.357 B` / `sha256 c71d239df917`: el MISMO
+fichero que `financial` registró en `sd-jwt-js` y `spruceid/ssi` y `legal` en `cn-law-hub`. Quinta
+aparición en la flota de esa variante canónica, en tres industrias — confirma que un `sha256`
+compartido prueba variante común, NO origen común.**
+
+### 4. 🥇 `Trend 126` — EL CORPUS MÁS GRANDE DE ESTA KB Y EL MÁS INÚTIL: 8.506 REPOS CON TECHO DE 2016
+
+| Consulta a `search/repositories` | total | Lectura |
+|---|---|---|
+| `diabetic retinopathy` | **8.506** | el mayor corpus medido en 31 pases |
+| `diabetic retinopathy stars:>=50` | 18 | |
+| `diabetic retinopathy stars:>=100` | 8 | |
+| `diabetic retinopathy created:>2026-01-01` | **3.397** | **40 % del corpus nació este año** |
+| 🔴 `diabetic retinopathy stars:>=50 pushed:>2026-01-01` | **2** | |
+| 🔴 `diabetic retinopathy stars:>=20 pushed:>2026-06-01` | **1** | |
+
+**El techo absoluto del corpus es [sveitser/kaggle_diabetic](https://github.com/sveitser/kaggle_diabetic),
+255★, MIT, último push `2016-01-29`** — una solución de competición Kaggle de hace **diez años**. Los
+cinco primeros por estrellas son todos soluciones Kaggle de 2015-2021. **Los únicos dos vivos con
+≥50★ son [nkicsl/DDR-dataset](https://github.com/nkicsl/DDR-dataset) (135★, MIT, `2026-09-28`) y
+[chehx/DGDR](https://github.com/chehx/DGDR) (55★, 🔴 sin fichero de licencia, `2026-04-04`).**
+
+📌 **Es el `CORPUS DE PORTFOLIO` de `c29` a escala industrial: 3.397 repos nuevos en un año que no
+acumulan ni 50 estrellas. 8.506 repos no son una oferta; son el dataset de Kaggle resuelto 8.506
+veces como trabajo de curso. Y explica el `Trend 126` sin recurrir a la regulación: nadie mantiene
+nada aquí, así que no hay sobre qué construir una capa agéntica.**
+
+### 5. 📊 `Trend 130` — EL COCIENTE DE ENTRECOMILLADO MIDE **FUERZA DE COLOCACIÓN**, NO NÚMERO DE PALABRAS
+
+`financial` (`T218`) midió que entrecomillar divide los totales, y que un término de **una** palabra
+da cociente 1,0 porque no se puede partir. Este plano encuentra **un término de DOS palabras con
+cociente 1,0**:
+
+| Consulta | Sin comillas | Entrecomillada | Cociente |
+|---|---|---|---|
+| `diabetic retinopathy` | 8.506 | **8.472** | 🥇 **1,004×** |
+| `RETFound` | 97 | 97 | 1,0× (una palabra) |
+| `retinal fundus` | 1.448 | 1.045 | 1,39× |
+| `retinopathy screening` | 848 | 591 | 1,43× |
+| `diabetic retinopathy agent` | 16 | **1** | **16×** |
+
+📌 **«diabetic retinopathy» es un término de arte INSEPARABLE: «diabetic» casi nunca aparece sin
+«retinopathy» en GitHub. ⇒ El cociente no mide cuántas palabras tiene la consulta, mide CUÁNTO SE
+SEPARAN ESAS PALABRAS EN EL CORPUS. Corolario operativo: un cociente ≈1 identifica el término de arte
+del dominio y es la mejor clave de descubrimiento; un cociente alto (16×) avisa de que estás pegando
+una palabra genérica («agent») a un término de arte y midiendo ruido.**
+
 
 ## 2026-12-10 (c30) — cinco correcciones de INSTRUMENTO, y la peor es que **el canal de DESCUBRIMIENTO miente**: la búsqueda me ofreció como mejor pieza del plano un repositorio que **no existe** — más el **texto BSD que no dice «BSD»**, el **segundo invariante MIT**, el **ancla Apache del *grant*** y el manifiesto que **corta en los dos sentidos**
 

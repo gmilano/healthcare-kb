@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -987,6 +987,25 @@ legal porque apelar es ejercer un derecho propio.**
 | **Banco de pruebas sin PHI** | El plano se puede trabajar entero con datos sintéticos permisivos | [owgreen-dev/x12sdk](https://github.com/owgreen-dev/x12sdk) **Apache** + [tuva-health/synthetic-data-generator](https://github.com/tuva-health/synthetic-data-generator) **Apache** + [dustinevan/x12-835-parity-validator](https://github.com/dustinevan/x12-835-parity-validator) **CC0** | soporte de `P110` |
 | ⚠️ **Lo que NO hay que vender aquí** | **Un agente que deniegue.** En AZ/IN/IA/GA/WA el acto está reservado a un profesional con licencia: **es vender un incumplimiento, y descalifica la propuesta en la primera reunión.** | — | — |
 
+
+#### c31 · Cribado de retinopatía diabética — **el permiso ya está concedido y el mercado NO lo usa: 0,09 %**
+
+**Lo medido:** la FDA autorizó el **diagnóstico autónomo sin médico** por **De Novo `DEN180001`**
+(`IDx-DR`, **2018-04-11**) — primer dispositivo de IA autónoma de diagnóstico de **cualquier**
+especialidad — más tres 510(k) en el mismo *product code*: `EyeArt v2.2.0` (`K223357`, 2023-06-16),
+`AEYE-DS` (`K240058`, 2024-04-23), `iPredict-DR` (`K253704`, **2026-07-02**, ⚠️ `G31-9`). Existe
+código propio, **`CPT 92229`**, para análisis autónomo de imagen retiniana **sin interpretación
+médica**, y se paga. 🔴 **Uso: `0,09 %`** de los pacientes con diabetes (2021-2023, ⚠️ `G31-3`).
+
+**La oportunidad, y no es un modelo:** el cuello de botella está **medido** y es el **bucle de
+derivación y recitación** (`P119`), no el clasificador. Hay cuatro productos autorizados compitiendo
+en gradar y **nadie entrega el circuito que convoca a la cohorte diabética, acusa recibo de la
+derivación y recita a 12 meses**. El comprador ya reporta cobertura de cribado ocular como métrica de
+calidad, así que **el presupuesto es operativo y ya existe**.
+
+⚠️ **Lo que NO hay que vender aquí:** otro clasificador (el acto diagnóstico está regulado y
+resuelto), ni cifras de reembolso — las fuentes dan ~$47 / «los $40» / $60 / $80-120 **sin origen**
+(marcado no citable en `intel/trends.md` §c31).
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -1863,6 +1882,32 @@ del MD.* **Se resuelve con dos consultas entrecomilladas.**
 | **La capa permisiva que SÍ sirve aquí** | Lo que EMEA regula es el dato, y ahí el substrato es Apache y está vivo | [hapifhir/hapi-fhir](https://github.com/hapifhir/hapi-fhir) **Apache**, *grant* `c3716932c584`, empujado **2026-12-10** | soporte |
 | ⚠️ **Lo que NO hay que vender aquí** | **El producto norteamericano de denegación.** No hay veredicto por reclamación que apelar. Venderlo es prometer un ahorro sobre un flujo que no existe. | — | — |
 
+
+#### c31 · Cribado de retinopatía diabética — **la mejor evidencia del mundo y el permiso DENEGADO**
+
+**Lo medido:** el **UK NSC** abrió consulta el **2026-05-11** (cierre **2026-08-03**) y mantiene que
+**no recomienda** el *automated grading* en el **DESP**; su propia revisión concede que algunos
+sistemas **igualan a un primer lector humano** y podrían probarse en servicio real (⚠️ redacción por
+vía secundaria, `G31-1`). La base empírica es la mayor que existe: **8 algoritmos con marcado CE sobre
+1,2 millones de imágenes** del noreste de Londres, **83,7 %–98,7 %** de exactitud para enfermedad que
+requiere intervención. ⚠️ **No tengo la lista nominal de esos 8 dispositivos ni su clase MDR**
+(`G31-4`).
+
+**La oportunidad:** el **piloto de «reemplazo del primer lector»** (`P122`), recortado exactamente a
+la frase que el comité ya escribió — la IA ocupa la plaza del primer lector, el segundo lector humano
+y el arbitraje quedan intactos, y **la métrica es la concordancia con el primer lector humano**, no la
+sensibilidad absoluta. El entregable es el **expediente de evidencia** (protocolo, concordancia por
+subgrupo, *event log* por imagen), no el modelo. Si la consulta mueve la recomendación, el expediente
+ya estará escrito.
+
+🔵 **Substrato local aprovechable:** [rmaphoh/AutoMorph](https://github.com/rmaphoh/AutoMorph)
+(Apache-2.0) y [j-morano/rrwnet](https://github.com/j-morano/rrwnet) (MIT) salen de grupos europeos;
+[mpairwe7/OptiscanAI](https://github.com/mpairwe7/OptiscanAI) (Apache-2.0, DICOM, offline) nació para
+la Uganda rural. ⛔ Y la pieza europea estrella —**`RETFound`**, de Moorfields/UCL— es **CC BY-NC 4.0**:
+inentregable sin negociar licencia (`P120`).
+
+⚠️ **Vender aquí el *deck* norteamericano nombra una autorización que en esta jurisdicción NO
+EXISTE.**
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -2776,6 +2821,26 @@ apelación en APAC, porque no hay ninguna medida detrás.**
 | **Arquitectura con dato residente** | China restringe la transferencia transfronteriza de datos clínicos y biométricos ⇒ el agente **tiene que correr donde está el dato** | substrato permisivo autoalojable: [jf-tech/omniparser](https://github.com/jf-tech/omniparser) **MIT**, [xlate/staedi](https://github.com/xlate/staedi) **Apache** | soporte de `P110` |
 | ⚠️ **Lo que NO hay que vender aquí** | **Nada específico de este plano, todavía.** No hay una sola medida de APAC detrás. Vender sobre esta casilla sería vender sobre la nada. | — | — |
 
+
+#### c31 · Cribado de retinopatía diabética — **el triaje SEMIautomático desplegado, que es la plantilla que EMEA aceptará**
+
+**Lo medido:** `SELENA+` integrado en el **`SiDRP`** de Singapur en **triaje semiautomático**:
+sensibilidad **94,7 %** / especificidad **82,2 %** para RD referible, frente a **98,9 % / 97,2 %** de
+los lectores humanos; >**100.000** cribados/año y ahorro modelado ~**20 %** (⚠️ «nacional» vs «piloto»
+según la fecha de la fuente, no resuelto). China: **Clase III del NMPA** a `CARE`, `EyeWisdom`,
+`VoxelCloud Retina`, `AIDRScreening`, `Smart Eye Sugar Net`, `AI-100`, con `Airdoc` el primero
+(⚠️ revisión de 2025, `G31-8`). India: **CDSCO** a `Medios AI` (Remidio). `ARDA` (Google/Verily):
+>**1 millón** de cribados en India, Tailandia y Australia, ancla en **Aravind Eye Care** (Madurai).
+
+**La oportunidad:** APAC es donde está **la arquitectura de referencia** del plano —la IA filtra, el
+humano confirma— y donde hay **dos precedentes de volumen en recursos limitados**. El activo
+exportable es el **diseño del triaje**, reutilizable en el piloto EMEA (`P122`) y en LATAM.
+
+🔵 **Substrato local permisivo, inusualmente bueno:** el **único modelo fundacional retiniano
+permisivo y vivo** del campo entero es [yukkai/UrFound](https://github.com/yukkai/UrFound) (MIT, 27★),
+y [HUANGLIZI/VisionUnite](https://github.com/HUANGLIZI/VisionUnite) (MIT, 63★) aporta la capa
+conversacional. Ambos de grupos APAC. ⛔ En cambio [sStonemason/RET-CLIP](https://github.com/sStonemason/RET-CLIP)
+(74★, 2.º del campo) **no tiene fichero de licencia**: inusable.
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -3775,6 +3840,33 @@ diagnóstico; **Colombia** rige telemedicina por **Resolución 3100** y datos se
 | **Medir Colombia y México** | Colombia tiene régimen de glosas propio y **cero medidas en esta KB** | consultas entrecomilladas en español, **nunca `glosa` a secas** (`Trend 121`) | hueco `G30-10` |
 | ⚠️ **Lo que NO hay que vender aquí** | **Un producto importado de EE. UU.** Los códigos son otros (Tabela 38, no CARC), el plazo es contractual y no reglamentario, y el idioma del código de glosa es el portugués. **La arquitectura se reutiliza; el vocabulario, no.** | — | — |
 
+
+#### c31 · Cribado de retinopatía diabética — 🥇 **LATAM TIENE EL DESPLIEGUE NACIONAL MÁS ANTIGUO DEL MUNDO, Y ES EL ACTIVO COMERCIAL DEL PASE**
+
+**Lo medido:** **`DART`, dentro del programa `Hospital Digital` del MINSAL de Chile, en producción
+pública desde mayo de 2018** — el mismo mes en que la FDA autorizaba el primer dispositivo autónomo, y
+**ocho años antes de que el UK NSC siga consultando**. Cifra reportada: **1.368.471** diagnósticos
+(⚠️ prensa, sin período verificado, `G31-2`). Brasil: **no hay estrategia nacional de cribado de RD** y
+la IA «sólo puede utilizarse para apoyar a profesionales médicos o en protocolos de investigación»;
+un estudio de atención primaria en Porto Alegre dio **100 % de sensibilidad sin falsos negativos**
+(⚠️ **n=134**, smartphone + IA, no es cifra de despliegue). México: sólo un **piloto en Jalisco** sin
+fecha, **ningún instrumento nacional** (`G31-7`).
+
+**La oportunidad, y es doble:**
+
+1. 🥇 **El expediente del precedente chileno (`P118`)**, que es **el activo más vendible de este plano
+   en las CUATRO regiones** — porque responde la objeción que mata estos proyectos («¿quién lo ha
+   hecho de verdad, en un sistema público, a escala?») con un caso **latinoamericano y en español**.
+   Para un cliente LATAM es además argumento de soberanía: el precedente es regional, no importado.
+2. **Brasil, donde el hueco es de PROGRAMA, no de modelo:** existe el dataset nacional
+   ([mBRSET](https://github.com/luisnakayama/mBRSET), capturado con **smartphone**, y BRSET), existe
+   la prueba de que el smartphone basta, y **no existe la estrategia de cribado**. El entregable es el
+   diseño del programa sobre atención primaria (Saúde da Família) con la pila de `P120` y el bucle de
+   `P119`, respetando el límite declarado: **la IA apoya al médico, no decide**.
+
+🥇 **Nota de substrato: LATAM aporta el único dataset retiniano regional del plano** —y es
+`mBRSET`/`BRSET`, bajo **PhysioNet Credentialed 1.5.0** (DUA firmada; ⚠️ el *paper* dice CC BY 4.0 y
+**manda PhysioNet**). Ver `P121`.
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -6481,3 +6573,81 @@ sobre ella es CERO. Lo que falta en LATAM no es la norma: es el software.**
 la búsqueda web me ofreció como MEJOR pieza del plano un repositorio que no existe, con descripción
 técnica completa** (`Trend 118`). **Descubrir no es verificar. Dos canales y dos controles antes de
 escribir una fila** (`P116`).
+
+---
+
+## Pase 2026-12-11 (c31) — el plano de la RETINOPATÍA DIABÉTICA: **el permiso regulatorio NO es el cuello de botella** — el mercado con más autorización lo usa al 0,09 %, el de mejor evidencia no lo autoriza, y el despliegue nacional más antiguo del mundo es chileno
+
+### Lo que define este plano como mercado
+
+Es el **único acto diagnóstico del mundo sanitario donde un regulador autorizó expresamente a una
+máquina a decidir sin médico**, y lleva ocho años así. Por eso es el mejor laboratorio que esta KB ha
+encontrado para separar dos preguntas que el sector confunde: *¿se puede?* y *¿se usa?*
+
+### Permiso regulatorio vs despliegue real — la tabla que es el entregable (`Trend 125`)
+
+| Región | Permiso | Despliegue real | Correlación |
+|---|---|---|---|
+| **North America** | 🟢 **Máximo**: De Novo `DEN180001` (2018-04-11) + 3× 510(k) + `CPT 92229` con pago | 🔴 **0,09 %** de los pacientes con diabetes (2021-2023) | **inversa** |
+| **EMEA** | 🔴 **Denegado**: el UK NSC **no recomienda** el *automated grading* (consulta 2026-05-11 → 2026-08-03) | 🟡 La mejor evidencia del planeta: **8 algoritmos CE / 1,2 M de imágenes**, 83,7-98,7 % | **inversa** |
+| **APAC** | 🟡 **Condicionado**: Clase III del NMPA (6 productos), CDSCO a `Medios AI` | 🟢 `SELENA+`/`SiDRP` >100.000/año; `ARDA` >1 M en India/Tailandia/Australia | directa |
+| 🥇 **LATAM** | ⚪ **Ninguno específico de IA autónoma** | 🟢🟢 **`DART`/`Hospital Digital` (MINSAL Chile) en producción pública desde 2018-05; 1.368.471 diagnósticos reportados** | **inversa** |
+
+📌 **La lectura comercial, y es la que hay que llevar a una reunión: quien más autoriza, menos usa.
+Luego la pregunta del cliente no es «¿nos deja el regulador?» sino «¿por qué el que ya puede, no lo
+hace?». Y la respuesta está medida: falta el BUCLE DE DERIVACIÓN Y RECITACIÓN (`P119`), que no es un
+problema de IA.**
+
+### Estructura real de la oferta open source — medida, no supuesta
+
+Consultas a `search/repositories` del **2026-12-11**:
+
+| Consulta | total_count |
+|---|---|
+| `diabetic retinopathy` | **8.506** — el mayor corpus que esta KB ha medido en 31 pases |
+| `diabetic retinopathy created:>2026-01-01` | **3.397** (40 % del corpus nació este año) |
+| `diabetic retinopathy stars:>=100` | 8 |
+| 🔴 `diabetic retinopathy stars:>=50 pushed:>2026-01-01` | **2** |
+| 🔴 `diabetic retinopathy stars:>=20 pushed:>2026-06-01` | **1** |
+| 🔴 `retinopathy MCP` | **0** |
+| 🔴 `diabetic retinopathy agent stars:>=5` | **0** |
+
+**Techo del corpus:** [sveitser/kaggle_diabetic](https://github.com/sveitser/kaggle_diabetic), **255★,
+MIT, último push `2016-01-29`**. Los cinco primeros por estrellas son soluciones Kaggle de 2015-2021.
+
+📌 **8.506 repos no son una oferta: son el dataset público de Kaggle resuelto 8.506 veces como trabajo
+de curso (`Trend 126`). Y eso corrige la tesis de `c21` desde el otro lado: el dataset público genera
+CÓDIGO, no PRODUCTO.**
+
+### 🔴 El riesgo de licencia que define la economía de este plano
+
+**La licencia se parte en tres capas y la del medio —los PESOS— es no comercial** (`Trend 127`):
+
+| Capa | Licencia típica medida | Entregable |
+|---|---|---|
+| Código | MIT / Apache-2.0 | 🟢 Sí |
+| **PESOS** | **CC BY-NC 4.0 · PolyForm NC · licencia propia** | 🔴 **No** |
+| Datos | DUA acreditada de PhysioNet · CC BY-SA vírica | 🟡 Con condiciones |
+
+**`rmaphoh/RETFound_MAE`** (Nature 2023, Moorfields/UCL), la pieza que cualquiera elegiría primero,
+es **CC BY-NC 4.0** (19.338 B, `sha256 517acfe79046`). **El único modelo fundacional retiniano
+permisivo y vivo de un campo de 38 repos es `yukkai/UrFound`, MIT, con 27★.**
+⇒ 📌 **La mejor pieza técnica y la única pieza legal no coinciden, y la diferencia es de 126★ a 27★.
+Un proyecto de este plano que no corra la compuerta de licencia de tres capas (`P117`) antes de
+arquitecturar descubre el problema cuando ya no se puede cambiar el modelo.**
+
+### Posicionamiento Globant en este plano
+
+1. 🥇 **El expediente del precedente chileno (`P118`)** es el activo más vendible y sirve en las cuatro
+   regiones, porque responde la objeción que mata estos proyectos con un caso latinoamericano.
+2. **El bucle de derivación y recitación (`P119`)** es la única oferta con comprador y presupuesto ya
+   existentes en North America.
+3. **El piloto de «primer lector» (`P122`)** es lo único presentable en EMEA hoy.
+4. **El dossier de licencias de dataset (`P121`)** es el entregable más barato del pase: cinco páginas
+   web leídas, y casi nadie lo tiene.
+5. ⛔ **No competir en el clasificador.** Hay cuatro productos *cleared* en EE. UU., seis Clase III en
+   China y 8.506 repos abiertos. **Ese segmento está resuelto y regulado.**
+
+⚠️ **No hay cifra de mercado propia de este plano en este pase y no reciclo las de pases anteriores,
+que son de *agentic AI in healthcare* y miden otra cosa.** Las cifras de reembolso de `CPT 92229`
+están marcadas **no citables** (fuentes dan ~$47 / «los $40» / $60 / $80-120 sin origen).

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -1994,3 +1994,61 @@ abundante, permisivo, vivo y con un líder claro.** El hueco está una capa más
 
 ⇒ **13 piezas permisivas verificadas por bytes para LEER, VALIDAR y GENERAR el artefacto del
 veredicto. Ni una sola permisiva, viva y con tracción para ACTUAR sobre él.** Ése es el plano.
+
+---
+
+## Pase 2026-12-11 (c31) — el substrato de la RETINOPATÍA DIABÉTICA: **8.506 repos y sólo SIETE piezas entregables a un cliente** — porque el valor está en los PESOS y los pesos de este plano son NO COMERCIALES
+
+Este plano tiene el corpus más grande que esta KB ha medido (**8.506** repos, `Trend 126`) y la
+proporción adoptable más baja. La razón no es la calidad: es que **la licencia se parte en tres capas
+y la del medio —los pesos— es no comercial** (`Trend 127`). Todo lo de abajo está verificado por
+`git ls-remote` y leído **por bytes** desde `raw.githubusercontent.com/<slug>/HEAD/<fichero>`.
+
+### 🟢 Entregable a cliente — las 7 piezas permisivas, verificadas por bytes
+
+| Repo | Licencia por bytes | ★ | `pushed` | Para qué sirve | Región |
+|---|---|---|---|---|---|
+| [uni-medical/Project-Imaging-X](https://github.com/uni-medical/Project-Imaging-X) | `LICENSE` **1.081 B** · **MIT** · `b89418277611` | 503★ | 2026-10-15 | La pieza con más tracción de todo el campo oftalmológico permisivo; utillaje de imagen médica general | Global |
+| [rmaphoh/AutoMorph](https://github.com/rmaphoh/AutoMorph) | `LICENSE` **11.357 B** · **Apache-2.0** · `c71d239df917` · *eotc=1* | — | — | **Cuantificación morfológica retiniana de extremo a extremo** (calidad de imagen → segmentación → métricas vasculares). 🥇 **Del MISMO autor que RETFound y con licencia OPUESTA: lo que no puedes vender es el modelo, no el pipeline.** | EMEA |
+| [HUANGLIZI/VisionUnite](https://github.com/HUANGLIZI/VisionUnite) | `LICENSE` **1.065 B** · **MIT** · `3e7f8b39bd72` | 63★ | 2026-07-03 | Modelo visión-lenguaje oftalmológico con capacidad conversacional | APAC |
+| [j-morano/rrwnet](https://github.com/j-morano/rrwnet) | `LICENSE` **1.069 B** · **MIT** · `0e04ee50d07a` | 54★ | 2026-08-05 | Segmentación arteria/vena con corrección recursiva de refinamiento | EMEA |
+| [yukkai/UrFound](https://github.com/yukkai/UrFound) | `LICENSE` **1.063 B** · **MIT** · `66f4d51c8767` | 27★ | 2025-12-28 | 🥇 **El ÚNICO modelo fundacional retiniano con licencia permisiva de todo el campo** (ver tabla de abajo) | APAC |
+| [pharmaverse/admiralophtha](https://github.com/pharmaverse/admiralophtha) | `LICENSE.md` **10.467 B** · **Apache-2.0** · `26bd623fc4cd` · *eotc=1* | 22★ | 2026-12-09 | ADaM/CDISC para ensayos clínicos oftalmológicos; la capa de datos regulatoria del plano. 🔵 **Duodécima longitud Apache distinta de la flota** | Global |
+| [mpairwe7/OptiscanAI](https://github.com/mpairwe7/OptiscanAI) | `LICENSE` **11.357 B** · **Apache-2.0** · `c71d239df917` | 1★ | 2026-11-21 | Cribado retiniano con ingesta **DICOM** y despliegue offline; nacido para Uganda, con facturación MTN MoMo | EMEA |
+
+**7 filas, todas verificadas, ninguna de relleno.** Si una celda no se pudo medir, no se escribió:
+`AutoMorph` no trae `★`/`pushed` porque su consulta de metadatos no los devolvió en esta corrida, y
+**eso se dice en lugar de inventarlo** (es el defecto de canal de metadatos que esta KB documentó).
+
+### 🔴 La capa de corrección — NO entregable, por mucho que sea la pieza estrella
+
+| Repo | Licencia REAL leída por bytes | ★ | Por qué NO |
+|---|---|---|---|
+| [rmaphoh/RETFound_MAE](https://github.com/rmaphoh/RETFound_MAE) | **CC BY-NC 4.0** · 19.338 B · `517acfe79046` | — | 🔴 **El modelo fundacional retiniano de referencia (Nature 2023, Moorfields/UCL) PROHÍBE EL USO COMERCIAL.** Es la primera pieza que elegiría cualquiera y es inentregable |
+| [openmedlab/RETFound_MAE](https://github.com/openmedlab/RETFound_MAE) | **CC BY-NC 4.0** · 19.338 B · `517acfe79046` (fichero **idéntico**) | 126★ | Mismo caso; el *fork* NO diverge. Badge `NOASSERTION` |
+| [j-morano/MIRAGE](https://github.com/j-morano/MIRAGE) | **CC BY-NC 4.0** · 19.347 B · `41003d4a7474` | 59★ | 🔴 No comercial. Badge `NOASSERTION`. **Mismo autor que `rrwnet` (MIT): un autor, dos licencias opuestas según la capa** |
+| [justinengelmann/RETFound_Green](https://github.com/justinengelmann/RETFound_Green) | 🔴 **Licencia PROPIA: «Justin's Custom Non-Commercial Research Licence (CNCRL)»** · 1.527 B · `4c048644d584` | — | Prohíbe explícitamente el uso por *Commercial Entity* y por *Industry-Involved Project*, **incluyendo proyectos donde una empresa sólo aporta personal o puede revisar resultados** — es decir, prohíbe el modelo de trabajo de un *studio* |
+| [Eyened/retinalysis-vascx](https://github.com/Eyened/retinalysis-vascx) | **PolyForm Noncommercial 1.0.0** (Erasmus MC) · 4.623 B · `a8c69419f1ee` | 18★ | 🔴 No comercial. Badge `NOASSERTION` |
+| [sStonemason/RET-CLIP](https://github.com/sStonemason/RET-CLIP) | 🔴 **SIN FICHERO DE LICENCIA** (4 rutas, 404) | 74★ | Sin concesión = todos los derechos reservados. Es el 2.º modelo fundacional por estrellas |
+| [chehx/DGDR](https://github.com/chehx/DGDR) | 🔴 **SIN FICHERO DE LICENCIA** (4 rutas, 404) | 55★ | Uno de los dos únicos repos vivos con ≥50★ del corpus, y no se puede usar |
+
+📌 **El campo de modelos fundacionales retinianos tiene 38 repos y UNO SOLO permisivo y vivo
+(`UrFound`, 27★).** Censo: de los 15 primeros por estrellas, **7 `NOASSERTION` o `NONE`, 4 MIT
+—y tres de esos cuatro MIT están por debajo de 3★—**. ⇒ **La pieza técnicamente mejor del plano y la
+pieza legalmente usable NO son la misma, y la distancia entre ellas es de 126★ a 27★.**
+
+### El substrato de DATOS — tercera capa de la compuerta, y la que nadie mira
+
+| Dataset | Licencia del REPO | Licencia de los DATOS | Nota |
+|---|---|---|---|
+| [nkicsl/DDR-dataset](https://github.com/nkicsl/DDR-dataset) | **MIT** · 1.063 B · `af96932cf82f` | igual | 🟢 **13.673 imágenes. La opción más limpia del plano.** 135★, vivo (`2026-09-28`) |
+| [luisnakayama/mBRSET](https://github.com/luisnakayama/mBRSET) | **MIT** · 1.070 B · `5a5f6e973c42` | 🟡 **PhysioNet Credentialed Health Data License 1.5.0** | 🥇 **Dataset retiniano BRASILEÑO, capturado con smartphone.** El `LICENSE` MIT cubre **el código, no las imágenes**: éstas exigen registro, formación en sujetos humanos y DUA firmada |
+| BRSET (PhysioNet `brazilian-ophthalmological/1.0.2`) | — | 🟡 **Credentialed 1.5.0** (el *paper* dice **CC BY 4.0** — ⚠️ conflicto sin resolver) | Dataset oftalmológico multietiqueta brasileño. **La página de PhysioNet manda sobre el paper** |
+| [deepdrdoc/DeepDRiD](https://github.com/deepdrdoc/DeepDRiD) | **CC BY-SA 4.0** · 20.139 B · `87a816969906` | igual | 🔴 **ShareAlike: vírica en los derivados.** Un modelo entrenado aquí puede arrastrar la obligación |
+
+📌 **`mBRSET` es la razón por la que la compuerta necesita una tercera pasada: su `LICENSE` dice MIT,
+es MIT de verdad, y las imágenes NO son MIT.** Un `grep` del `LICENSE` del repo da una respuesta
+correcta a la pregunta equivocada.
+
+⇒ **Resumen del substrato: 7 piezas entregables, 7 piezas estrella inentregables, 1 dataset
+limpio, y 8.506 repos de los que el 40 % nació este año sin que ninguno pase de 50★.**
