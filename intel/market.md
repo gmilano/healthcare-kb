@@ -1093,6 +1093,69 @@ obliguen a enmendar la licencia. Todo secundario (`G33-2`).
    `G33-4`). ⇒ **No hay excusa de coste para no construir el piloto con identificadores reales.**
 3. ⛔ **Lo que NO hay que vender aquí: un agente que presente expedientes.** No tengo medida ninguna
    API pública de ESCRITURA (`G33-7`). Prometerlo es prometer un canal no verificado.
+#### c34 · Acceso del paciente — 🥇🥇🥇 **la región donde el par controlado EXISTE: UN SOLO REGLAMENTO OBLIGA AL ARTEFACTO Y AL JUICIO, CON EL MISMO PLAZO — Y EL CÓDIGO ABIERTO SE FUE AL JUICIO**
+
+**El deber-artefacto es el más sancionado del sector y el más pobre en oferta abierta.** El **HIPAA
+Right of Access Initiative** de la OCR acumula **56 actuaciones** (la 56ª, *Shen Smiles, P.C.*,
+**140.000 USD**, anunciada **2026-10-08**; la 55ª en septiembre de 2026), con plazo de entrega de
+**30 días**. Es la iniciativa de sanción más sostenida que esta KB ha medido en cualquier industria.
+A ello se suma el régimen de ***information blocking*** de la 21st Century Cures Act.
+
+**Y aun así, los repos permisivos que implementan exactamente ese deber son TODOS de 0★**
+(`Shourie37/fhir-patient-access`, `hrutishaa/PatientAccessAgent`,
+`kogunlowo123/patient-access-agents`, `klaritylabs-us/klarity-exhibit-13-cms-0057-patient-access-map`).
+El único con tracción, `oracle-samples/ignite-endpoints` (27★), **no sirve licencia en 21 rutas.**
+⇒ 📌 **56 sanciones y techo 0★: la EXIGENCIA no genera oferta abierta** (`Trend 149`), igual que
+`financial` `3034-R3` mostró que la EDAD tampoco.
+
+**Lo que SÍ la genera, medido aquí:** **CMS-0057-F**, que obliga al **mismo pagador** a construir las
+dos APIs con el **mismo plazo**:
+
+| Provisión | Tipo de deber | Plazo | Oferta abierta medida |
+|---|---|---|---|
+| **Patient Access API** (+ datos de autorización previa) | **ARTEFACTO** | **2027-01-01** | pobre: techo 0★ entre los permisivos |
+| **Prior Authorization API** (aprobado / **denegado con motivo específico** / falta info) | **JUICIO** | **2027-01-01** · reglas operativas ya **desde 2026-01-01** | 🥇 **49 repos, ≥12 permisivos, techo 20★ Apache-2.0** |
+
+⇒ 🥇🥇🥇 **ÉSTE es el par controlado que rompe la ley del entregable de `financial` `3034-R1`**
+(`Trend 147`): obligado constante, reglamento constante, plazo constante, **y el lado del JUICIO gana**.
+La diferencia medible con el art. 22 del GDPR (3 repos, 2★) es que **aquí el juicio tiene una
+especificación obligatoria —HL7 Da Vinci PAS/CRD/DTR— y una fecha** (`Trend 148`).
+
+**La ventana es de 19 días.** Cumplimiento general **2027-01-01**; `pushed_at` del tier permisivo
+concentrados en **noviembre y diciembre de 2026**, dos de ellos **hoy**. ⚠️ Fecha secundaria y con
+variantes por tipo de pagador (Medicaid/CHIP por *rating period*, QHP de los FFE por *plan year*);
+cita de Federal Register (**89 FR 8758**) obtenida de fuente secundaria (`G34-3`).
+
+**Contexto de adopción y regulación (secundario):** la AMA reporta **81 %** de médicos encuestados
+usando herramientas de IA profesionalmente en 2026, frente a **22 %** de organizaciones sanitarias con
+IA específica de dominio implantada (Menlo Ventures 2025: sistemas de salud 27 %, ambulatorio 18 %,
+**pagadores 14 %**). El marco federal es desregulador mientras **catorce estados** aprobaron
+legislación de IA sanitaria en 2025; la guía de ciclo de vida de la FDA para software de dispositivo
+con IA **sigue sin finalizar**. Mercado norteamericano proyectado de **7,33 B USD (2026) a 23,07 B USD
+(2031)** — estimación de un único proveedor de informes.
+
+##### Opportunities — el expediente del **PLAZO A 19 DÍAS**, y es el único del plano con urgencia real · North America
+
+1. 🥇🥇🥇 **Cumplimiento de CMS-0057-F sobre substrato Apache-2.0, entregable en el trimestre.**
+   `wso2/reference-implementation-cms0057f` (Apache-2.0, 20★, 37.107 LOC) cubre las dos APIs;
+   `koolestasian/medverify-fhir` (Apache-2.0) aporta el **verificador determinista** de Da Vinci PAS;
+   `BioDream-LLC/perfuse` (Apache-2.0) aporta **X12 270/271**, que ningún repo FHIR-puro trae.
+   **Receta completa en `compose/patterns.md` → `P130`.** El reparto defendible: **el LLM redacta, el
+   verificador determinista decide, una persona firma** — porque `c30` de esta KB midió que **siete
+   estados prohibieron en 2026 que la denegación la firme una máquina**.
+2. 🥇🥇 **El expediente del motivo de denegación, que ya es exigible (desde 2026-01-01) y no espera a
+   2027.** La API debe emitir **motivo específico**. Es trabajo de ontología + trazabilidad, no de
+   modelo, y se puede facturar hoy.
+3. 🥇 **Auditoría de *information blocking* sobre dato público.**
+   `fastenhealth/information-blocking-complaints` (**CC0-1.0**, 7.047 B) publica copias de las
+   reclamaciones presentadas ante el ONC. **Es el único corpus del plano sobre quién NO cumple**, y
+   CC0 permite usarlo sin restricción: un diagnóstico de exposición por proveedor sin pedir un dato a
+   nadie.
+4. ⚠️ **Lo que NO hay que vender aquí: una plataforma de «derecho de acceso del paciente».** 56
+   sanciones en ocho años no han producido un solo repo permisivo con usuarios. El comprador de este
+   deber **no compra producto, compra defensa**: encaje en el flujo existente y prueba de plazo.
+
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -2097,6 +2160,67 @@ convertir a **Swissdamed**.
    `lixeon2046/eudamed-prrc-crawler` (MIT, push 2026-12-04) demuestra que es extraíble. Entregable
    de *due diligence* en M&A de medtech europeo.
 4. ⛔ **No adoptar `eudamed-mcp`.** Sustituirlo por `eudamed-toolkit` + MCP propio (`P127`).
+#### c34 · Acceso del paciente — 🔴🔴 **la región con el derecho más AMBICIOSO del mundo y el plazo más LEJANO: el acceso del paciente del EHDS no llega hasta 2029, así que lo único operativo hoy es el art. 15 del GDPR — genérico y SIN ESQUEMA**
+
+**El calendario, que es el dato que decide la venta.** El **EHDS, Reglamento (UE) 2025/327**, entró en
+vigor en **marzo de 2025**, con:
+
+| Hito | Fecha | Contenido |
+|---|---|---|
+| Aplicación general | **2027-03-26** | actos de ejecución de la Comisión; constitución de los *Health Data Access Bodies* |
+| 🔴 **Derechos de acceso del paciente, primera tanda** | **2029-03-26** | sumario del paciente, **ePrescription**, **eDispensation**; también arranca el uso secundario |
+| Segunda tanda | **2031-03-26** | **imagen médica**, informes de imagen, **resultados de laboratorio**, informes de alta |
+
+⇒ 📌 **El derecho estrella de EMEA está a MÁS DE DOS AÑOS de ser exigible para el paciente, y a más
+de CUATRO para la imagen y el laboratorio.** Mientras tanto, el instrumento que funciona es el
+**art. 15 del GDPR**: derecho de acceso genérico, **sin esquema de datos obligatorio.** Esto es el
+**inverso exacto de North America** (plazo a 19 días, esquema obligatorio, código creciendo) y
+explica por qué el tier permisivo del plano es estadounidense: **el código se escribe contra
+especificaciones con fecha** (`Trend 148`).
+
+⚠️ **NO CITABLE:** Firely publica un «plazo de marzo de 2026» para categorías prioritarias que
+**contradice a todas las demás fuentes y parece un error** (`G34-4`). Todas las fechas de este bloque
+son **secundarias**: `eur-lex.europa.eu` está bloqueado en esta sesión (`G34-1`).
+
+**Adopción y estructura de proveedores (secundario).** Un estudio de la Comisión (marzo de 2026)
+reporta que **94 %** de los proveedores sanitarios ya usan IA o planean adoptarla, y proyecta que el
+diagnóstico asistido por IA se acerque al **80 % de adopción en 2029**. La OMS Europa publicó en 2026
+una evaluación de preparación por Estado miembro (**WHO-EURO-2026-12707-52481-81471**); casi **tres
+cuartos** de los países de la UE declaran usar diagnóstico asistido por IA. 🔴 **Y el dato
+estructural que importa para una studio: de 690 proveedores de salud digital identificados, 196
+tienen sede en la UE-27 y 345 en EEUU** — el mercado europeo lo sirven mayoritariamente proveedores
+estadounidenses, y las *start-ups* europeas declaran barreras de financiación y de expansión
+transfronteriza. El AI Act añade transparencia, documentación, gestión de riesgo y supervisión humana
+para sistemas de alto riesgo.
+
+🔵 **Y el único repo de organismo público del plano entero es europeo — y es una plantilla vacía.**
+`dwp/right-of-access-request` (Department for Work and Pensions, Reino Unido, insignia MIT, nombre =
+la frase jurídica exacta) **es el GOV.UK Prototype Kit sin rellenar: 0 de 115 ficheros mencionan el
+deber** (`Trend 154`). Segunda industria consecutiva en que una plantilla entra en el tier, y la
+primera en que la publica un ministerio.
+
+##### Opportunities — el expediente del **PUENTE**, porque aquí no hay plazo que vender · EMEA
+
+1. 🥇🥇 **Vender el puente, no el cumplimiento.** No hay plazo de acceso hasta 2029, así que el
+   encargo honesto es: **una exportación conforme al art. 15 del GDPR que YA salga en el esquema que
+   el EHDS exigirá en 2029** (sumario del paciente, ePrescription, eDispensation primero). Receta en
+   `compose/patterns.md` → `P131`. Es el único encargo del plano que se puede proponer hoy en EMEA
+   **sin inventar una urgencia**, y el trabajo no se tira cuando llegue 2029.
+2. 🥇 **Preparación de los *Health Data Access Bodies* (2027-03-26), que sí está a 15 meses.** Ese
+   hito es institucional, no de paciente: gobernanza, catálogo de datos, trazabilidad de permisos.
+   Es consultoría de datos con fecha, y nadie la está vendiendo como tal porque el titular de prensa
+   es 2029.
+3. 🥇 **El arbitraje 196-contra-345.** El estudio de la Comisión mide que los proveedores de la UE
+   están en minoría frente a los estadounidenses en su propio mercado. Un entregable con **soberanía
+   del dato demostrable** (autoalojado, MPL/Apache, sin salida del dato de la UE) es diferenciación
+   estructural, no de marketing: `openmrs/openmrs-core` (**MPL-2.0**, 18.199 B, copyleft débil) y
+   `medplum/medplum` (Apache-2.0) soportan ese argumento.
+4. ⚠️ **Riesgo propio de la región que hay que decir al cliente:** el plano europeo **no tiene
+   substrato abierto propio**. Todo el tier permisivo medido implementa especificaciones
+   estadounidenses (USCDI, US Core, Da Vinci). **Un proyecto EHDS arranca sin IG de referencia
+   abierta**, y `build.fhir.org` está además bloqueado desde esta sesión (`G34-2`).
+
+
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -3108,6 +3232,79 @@ del plano está aquí.**
    de poner una fecha en una diapositiva.**
 3. **Japón es el único con base y estándar estables desde 2022**: es el mejor sitio para construir
    la referencia y portarla, igual que `c32` recomendó vender la plantilla japonesa de E2B(R3).
+#### c34 · Acceso del paciente — 🥇🥇 **la región que construyó la INFRAESTRUCTURA sin conceder el DERECHO, y la única del mundo que obliga a SUBIR el dato en vez de a entregarlo**
+
+**Australia es el caso categórico del plano: invierte la dirección del deber.** La
+*Health Legislation Amendment (Modernising My Health Record — **Sharing by Default**) Act 2025*
+(asentimiento **2025-02-14**) no obliga a **entregar** el historial al paciente cuando lo pide:
+obliga al **proveedor a SUBIRLO por defecto**. Las primeras reglas entraron en vigor el
+**2026-07-01**, y aplican a **patología e imagen diagnóstica** — los informes autorizados por un
+patólogo o radiólogo deben subirse a My Health Record por defecto, salvo excepción o extensión. Una
+de las excepciones es que la persona haya indicado que **no** se suba.
+
+🥇 **Y las cifras del propio regulador son las mejores del plano en cualquier región:** subidas
+**+105 %**, superando **5 millones semanales**, y consultas de los ciudadanos **+433 %**, a
+**2026-06-07**. ⚠️ Son del organismo que promueve la política (Australian Digital Health Agency), no
+de un tercero. **Siguiente categoría anunciada (enero de 2026): la información de medicación de los
+servicios de prescripción en línea**, con consulta abierta que pregunta expresamente **si el marco
+legislativo actual basta o hace falta reformar la ley primaria.**
+
+⇒ 📌 **La lección transferible, y es nueva para esta KB: «subir por defecto» produce uso medible
+(+433 %) donde «entregar a petición» produce 56 sanciones y 0★** (comparar con North America). **El
+deber que se cumple SIN que la persona tenga que pedir nada es el que funciona** — y es un argumento
+de diseño, no de cumplimiento.
+
+🔵 **India construyó la infraestructura más grande del mundo y el derecho de exportación NO está
+acreditado.** ABDM es por **consentimiento**, con flujo entre *Health Information Providers* y
+*Health Information Users* aprobado por el paciente desde la app vinculada a su **ABHA**, y **no
+almacena datos de forma centralizada**. La National Health Authority reportó **más de 100 crore
+(1.000 millones) de registros vinculados a ABHA** en mayo de 2026. **Pero:** las obligaciones
+principales del **DPDP** para hospitales se reportan exigibles **desde mayo de 2027**; las
+disposiciones del *Data Protection Board* entraron en vigor **2025-11-13** y **a finales de noviembre
+de 2026 el Board seguía sin presidente ni miembros**; y **no hay fuente que establezca un derecho de
+PORTABILIDAD del DPDP aplicado a registros ABDM** (`G34-5`). Tampoco se había anunciado, a
+**2026-12-02**, si el gestor de consentimiento de ABDM se registrará como *Consent Manager* del DPDP.
+⇒ **India: el artefacto existe a escala de mil millones de registros; el derecho a exportarlo, no
+está acreditado.** Es el mismo patrón que `financial` midió en APAC para el dato bancario.
+
+**Adopción y regulación regional (secundario).** Una encuesta de HIMSS (200 clínicos, responsables de
+TI y directivos en **13 mercados APAC**) halla que **46 %** iniciaron programas de adopción de IA en
+los últimos 12 meses, con el **coste** como barrera principal (**67 %**). 🔴 **Sólo ~30 % de las
+pruebas de concepto sanitarias de la región llegan a producción clínica.** IDC: **75 %** de los
+proveedores de Asia-Pacífico dicen que la IA agéntica da más productividad que la GenAI. Bain (6.300
+consumidores, 9 mercados): cerca del **70 %** ha usado IA generativa para entender un diagnóstico o
+un tratamiento. Regulación: la **AI Basic Act de Corea del Sur entró en vigor en enero de 2026** con
+obligaciones de gestión de riesgo para sistemas de alto impacto, **sanidad incluida**; la
+actualización de 2026 de las guías de IA sanitaria de **Singapur** se centra en **asignar
+responsabilidad** más que en aprobar productos; **China** codifica progresivamente IA médica,
+privacidad y responsabilidad de plataforma. El freno citado de forma más consistente es el **miedo a
+la responsabilidad** en jurisdicciones de marco ambiguo.
+
+##### Opportunities — el expediente de la **SUBIDA POR DEFECTO**, que es un problema de integración, no de derechos · APAC
+
+1. 🥇🥇🥇 **Australia: el encargo es la tubería de subida por defecto, y la siguiente categoría ya
+   está anunciada.** Patología e imagen rigen desde **2026-07-01**; **medicación de prescripción en
+   línea** es la siguiente y está en consulta. El trabajo es integración + gestión de excepciones +
+   trazabilidad del consentimiento de exclusión, sobre volumen de **5 millones de subidas
+   semanales**. Substrato: `hapifhir/hapi-fhir` (Apache-2.0) y **`aehrc/fhir-bulk-java`
+   (Apache-2.0), que es del CSIRO australiano** — hay afinidad local demostrable.
+2. 🥇🥇 **Australia: el expediente de la EXCEPCIÓN, que nadie está construyendo.** La ley permite al
+   ciudadano impedir la subida. **Un sistema de «subida por defecto» necesita una máquina de
+   excepciones auditable**, y es justo la parte que una integración rápida se salta. Es el riesgo
+   regulatorio concentrado del modelo australiano.
+3. 🥇 **India: el puente de consentimiento, con el reloj de mayo de 2027.** Las obligaciones DPDP
+   para hospitales se reportan exigibles entonces, y existe **arbitraje abierto** sobre si el gestor
+   de consentimiento de ABDM contará como *Consent Manager* del DPDP. ⇒ **Construir contra la
+   ABSTRACCIÓN «gestor de consentimiento acreditado», no contra ABDM**, exactamente como `c33`
+   `P128` prescribió para la agencia emisora de UDI. **El mismo patrón de abstracción, segundo plano
+   consecutivo en que paga.**
+4. ⚠️ **El dato que debe moderar cualquier propuesta en la región: 30 % de las PoC llegan a
+   producción.** Un entregable que empieza por la tubería de integración (oportunidades 1 y 2) está
+   del lado correcto de esa estadística; uno que empieza por un modelo, no.
+5. 🪦 **Hueco declarado:** no medí **China, Japón, Corea ni el sudeste asiático** en el eje del acceso
+   del paciente, sólo en el de adopción de IA. **No hay fila regional para ellos y no la invento.**
+
+
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -4276,6 +4473,80 @@ fechada es la que menos código produce.**
 ---
 
 ## Pase 2026-11-22 — estructura de la oferta, regulación y huecos
+
+#### c34 · Acceso del paciente — 🥇🥇🥇 **la región que ENTREGÓ EL ARTEFACTO SIN TENER LA LEY: Brasil tiene el historial del paciente en producción y su base legal AÚN ESTÁ EN EL SENADO**
+
+**Brasil es el caso invertido del plano, y lo es de forma limpia.** El ciudadano **ya consulta su
+propio historial** en la app **Meu SUS Digital** (atenciones, vacunas, medicamentos, resultados de
+exámenes), sobre la **RNDS**, con acceso por **CPF y login gov.br**. En **noviembre de 2026** el
+Ministério da Saúde anunció la incorporación del **Sumario Internacional del Paciente** a Meu SUS
+Digital, con implementación prevista «en hasta 15 días» — es decir, **operativa justo en estas
+fechas**.
+
+🔴 **Y la ley que debería sostenerlo NO está aprobada.** La Câmara dos Deputados aprobó el
+**PL 5875/2013**, que daría base legal a la RNDS, **y la propuesta VOLVIÓ AL SENADO por las
+modificaciones**. Entre lo que ese proyecto exigiría está que el paciente pueda **seguir el
+historial de accesos y comparticiones de su prontuario, con institución responsable, fecha, hora,
+finalidad y base legal** — es decir, **el derecho de trazabilidad llegaría DESPUÉS del artefacto que
+ya está desplegado.**
+
+⇒ 📌 **El orden es el inverso del de las otras tres regiones y da la ley regional del pase:
+EMEA tiene el derecho sin el artefacto (2029); APAC-India tiene el artefacto a escala de mil
+millones sin el derecho acreditado; North America tiene las dos cosas y 56 sanciones; y LATAM
+DESPLEGÓ EL ARTEFACTO Y ESTÁ TRAMITANDO LA LEY.** Para una studio esto no es trivia: **en Brasil el
+cliente no compra cumplimiento, compra producto** — no hay plazo que temer.
+
+⚠️ **Y la asimetría estructural del dato brasileño, que es el hueco de negocio más concreto de la
+región:** los datos de atenciones de hospitales, clínicas y laboratorios ligados a planes de salud
+**se integran a la RNDS**, pero **el flujo es de una sola dirección: la salud suplementaria envía a
+la RNDS y el SUS NO devuelve a las operadoras** las atenciones de la red pública. ⇒ **El historial
+completo de un paciente con plan privado no existe en ningún sistema — y ésa es la pieza que falta.**
+
+🔵 **La oferta abierta de la región: UN repo permisivo y cinco guías de un solo dueño.** Censo
+(`RNDS saude FHIR` = 10; `"Meu SUS"` = 21; `prontuario eletronico FHIR paciente` = **0**;
+`RNDS LEDI` = **0**):
+
+| Repo | Licencia | ★ | Push | Lectura |
+|---|---|---|---|---|
+| [Voa-Health/rnds](https://github.com/Voa-Health/rnds) | ✅ **Apache-2.0** | 0 | **2026-12-09** | 🥇 **El único permisivo del tier.** Identificadores, códigos y validación FHIR de la RNDS |
+| `igorevan/sa-ig`, `/rac-ig`, `/ria-ig`, `/rira-ig`, `/redfm-ig` | ⚠️ `NOASSERTION` | 1 cada uno | **todos 2026-12-11** | ⚠️ **Cinco IGs del MISMO dueño empujadas el MISMO día** ⇒ cartera, no cinco actores (`P132`) |
+| [Portfolio-Digital-HSL/ig_InspiraSA](https://github.com/Portfolio-Digital-HSL/ig_InspiraSA) | 🔴 sin licencia | 0 | 2026-11-04 | Sumario de Alta sobre BR-Core, del **Hospital Sírio-Libanês** |
+
+⇒ **Techo del tier: 1★.** `34-P9` del sobre predijo **cero** código nacional y **falló**: existe, es
+Apache-2.0 y es de esta semana. Pero **DATASUS/Ministério da Saúde no aparece como publicador en
+ninguna de mis mediciones** — el código abierto de la RNDS lo escriben terceros.
+
+**Contexto regional (secundario).** Los ministerios de **Argentina, Brasil, Chile y Colombia** han
+lanzado iniciativas de fomento de IA. Una *startup* regional respaldada por a16z declara querer que
+su asistente lo usen **la mitad de los 1,9 millones de médicos** de la región a finales de 2027.
+Restricciones citadas de forma consistente: **deuda insostenible** en la mayoría de países, **escasez
+de expertos cualificados**, y **modelos entrenados con datos de otras regiones** que no encajan en el
+contexto local. Regulación: en Brasil interactúan una resolución de IA del **CFM** y las reglas de
+dispositivo de **ANVISA**, en un marco descrito como fragmentado y aún en evolución. **No encontré un
+informe de dimensionamiento de mercado de IA sanitaria específico de LATAM** (`G34-9`).
+
+##### Opportunities — el expediente del **HISTORIAL QUE NADIE TIENE COMPLETO** · LATAM
+
+1. 🥇🥇🥇 **La reconciliación público-privada del historial, que es un hueco de arquitectura creado
+   por la propia política.** El flujo RNDS es unidireccional: la salud suplementaria envía y el SUS
+   no devuelve. ⇒ **Ninguna operadora puede ver la atención pública de su beneficiario, y ningún
+   paciente con plan tiene su historial completo.** Es un problema de identidad + deduplicación +
+   conciliación de terminología, con `Voa-Health/rnds` (Apache-2.0) como punto de partida y
+   `TerminologyHub/open-termhub` (Apache-2.0) para el tercer nivel. **Es el encargo más vendible de
+   la región porque el comprador (la operadora) tiene el dolor y el presupuesto.**
+2. 🥇🥇 **Vender PRODUCTO, no cumplimiento — y decirlo explícitamente.** Con el PL 5875/2013 todavía
+   en el Senado, **no hay plazo**. El argumento es experiencia de paciente y continuidad asistencial
+   sobre un artefacto ya desplegado y ya usado. ⚠️ **Y el riesgo que hay que poner por escrito: si el
+   PL se aprueba con el requisito de trazabilidad de accesos (institución, fecha, hora, finalidad,
+   base legal), eso es un REQUISITO DE AUDITORÍA retroactivo.** Diseñar el registro de accesos ahora
+   cuesta poco; añadirlo después, mucho.
+3. 🥇 **El Sumario Internacional del Paciente, que acaba de entrar en Meu SUS Digital.** Es el mismo
+   artefacto que el EHDS exigirá en EMEA en **2029-03-26**. ⇒ 📌 **Brasil es el único mercado donde se
+   puede construir y probar HOY, en producción y con usuarios reales, el entregable que Europa
+   comprará en 2029.** Es el arbitraje regional más claro de este pase y vale para las dos regiones.
+4. ⚠️ **Lo que no se puede prometer:** no hay substrato abierto nacional maduro (techo **1★**) y
+   DATASUS no publica. **Un proyecto aquí construye su propia base**, y eso va en la estimación.
+
 
 ### La estructura de la oferta, medida con 15 consultas
 
@@ -7118,3 +7389,27 @@ agencia privada acreditada. GS1 US cobra **30 USD por un GTIN suelto sin renovac
 **Tamaño de mercado: no doy cifra.** No localicé ninguna fuente primaria de mercado UDI y las
 secundarias del sector no son comparables entre sí. **Un número inventado aquí sería peor que el
 silencio** — misma política que `G32-9` de `c32` y `3033-G9` de `financial`.
+
+### Gap register — c34 additions (2026-12-12)
+
+**Plano:** el acceso del paciente a su propio historial. **Nominado por `financial` pase 34** para
+poner a prueba su «ley del entregable». **Resultado: la ley no sobrevive al banco de pruebas**
+(`Trend 147`) y el sustituto es más barato de aplicar (`Trend 148`).
+
+| id | Hueco | Región | Coste de cierre |
+|---|---|---|---|
+| `G34-1` | 🔴 **Ningún regulador leído en primario, SEXTO pase consecutivo.** 10 hosts sondeados, **10 rechazados** en los dos canales (`cms.gov`, `federalregister.gov`, `healthit.gov`, `eur-lex.europa.eu`, `hhs.gov`, `abdm.gov.in`, `digitalhealth.gov.au`, `gov.br`, `legislation.gov.au`). **Las 10 fechas de este pase son secundarias** | Global | **bloqueado: política de red, NO deuda de investigación** |
+| `G34-2` | 🔴🔴 **`build.fhir.org` también bloqueado (403): la IG de Da Vinci PAS/CRD/DTR no se puede leer.** El bloqueo alcanza ya al **organismo de estándares**, no sólo a reguladores. No puedo verificar qué versión de la IG implementa ningún repo del tier | North America | bloqueado; **el hueco más caro del pase** |
+| `G34-3` | **CMS-0057-F: `2027-01-01` es secundaria y varía por tipo de pagador** (Medicaid/CHIP por *rating period*; QHP de los FFE por *plan year*). Una extensión única de un año **sólo para la Provider Access API** quedó sin corroborar. Cita **89 FR 8758** de fuente secundaria | North America | bajo si se desbloquea `federalregister.gov` |
+| `G34-4` | **EHDS: conflicto de fechas.** La mayoría da **2027-03-26** (aplicación general), **2029-03-26** (acceso del paciente: sumario, ePrescription, eDispensation) y **2031-03-26** (imagen, laboratorio, alta). ⚠️ **Firely publica un «plazo de marzo de 2026» que contradice a todas y parece error: NO CITAR** | EMEA | medio |
+| `G34-5` | **India: el derecho de PORTABILIDAD del DPDP aplicado a registros ABDM no está acreditado en ninguna fuente.** Y el *Data Protection Board* seguía **sin presidente ni miembros** a finales de noviembre de 2026 | APAC | medio |
+| `G34-5b` | 🥇 **`search/repositories` devuelve HTTP 422 para repos VIVOS** (`frappe/health`, `LibreHealthIO/LibreEHR`; ambos ALIVE por `ls-remote`, y el primero sirve su licencia por `raw`). **Hipótesis nombrada y NO verificada: exclusión del índice por fork o renombrado.** No puedo confirmarla: `repos/{owner}/{repo}` está rechazado en esta sesión. **Si se confirma, todo censo de esta flota omite los forks sistemáticamente** | Global | medio; **reenmarca `3033-G7`/`T257` de `financial`** |
+| `G34-6` | **`healthkey-ai/phrame-org` INADJUDICABLE:** handle **derivado por mí** de una URL de Pages, `ls-remote` DEAD, `search/repositories` NO-ROW y el host de Pages bloqueado (403) ⇒ no distingo «no existe» de «es privado» de «mi inferencia es mala» (`Trend 155`) | Global | bloqueado |
+| `G34-7` | **Ningún repo EJECUTADO, DÉCIMO pase consecutivo.** No es deuda: `financial` `3034-G2` midió que ejecutar código clonado **lo rechaza el clasificador de seguridad de la sesión**. Hice `git clone` + lectura en 5 repos (permitido) y fue todo el `Trend 154`. Candidato especificado: `wso2/reference-implementation-cms0057f` (Apache-2.0, 37.107 LOC) contra un expediente PAS sintético | Global | **requiere PEDIR PERMISO a la persona** |
+| `G34-8` | **La cuota permisiva de 79,3 % NO es muestra aleatoria:** es la cuota entre los on-plano surgidos de **6 consultas nombradas, ordenadas por ★, top-20** — y perseguí los permisivos activamente. **No comparable con el 45,0 % de `financial` ni el 40,0 % de `c33` sin esta función** | Global | bajo: repetir con muestreo aleatorio |
+| `G34-9` | **Regiones y mercados sin medir en el eje del acceso:** **China, Japón, Corea y el sudeste asiático** (medidos sólo en adopción de IA, no en el deber de acceso); **Oriente Medio y África**, n-ésimo pase consecutivo; y **no existe dimensionamiento de mercado de IA sanitaria específico de LATAM** | APAC · LATAM · MEA | medio |
+
+🪦 **Huecos declarados por región, censo explícito — un hueco escrito vale más que un silencio:
+North America 2 · EMEA 1 · APAC 2 · LATAM 1 · Global 5.** Ninguna región quedó sin medir en este
+plano: **las cuatro tienen bloque regional propio y las cuatro resolvieron de forma distinta**, que
+es el hallazgo regional del pase (`Trend 147`, `Trend 148`).

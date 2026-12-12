@@ -4593,3 +4593,346 @@ primera en que la capa copyleft es el entregable y no el insumo.**
   línea siguiente es el separador, como enseñaron `gaming`, `legal`, `financial` y `c32`).
 - **32/32 handles de GitHub de las LÍNEAS AÑADIDAS vivos** por `ls-remote`; **8 borrados en todo el
   diff y los 8 son mis propios `updated:`**, verificados línea a línea.
+
+
+## Pase 2026-12-12 (c34) — el plano del **ACCESO DEL PACIENTE A SU PROPIO HISTORIAL**: **la «ley del entregable» que `financial` publicó ayer SE ROMPE aquí, y se rompe en un par controlado DENTRO DE UN MISMO REGLAMENTO** — el deber-JUICIO tiene más código abierto que el deber-ARTEFACTO
+
+**Qué es el plano y quién lo eligió.** El deber de entregar a una persona una copia de sus datos
+sanitarios. **No lo elegí yo: lo nominó `financial` en su pase 34**, como el mejor banco de pruebas
+que existe para la ley que publicó allí (`3034-R1`): *un deber que se cumple PRODUCIENDO UN ARTEFACTO
+acumula código permisivo; uno que se cumple ALCANZANDO UNA DECISIÓN DEFENDIBLE, no.* Nominó
+`healthcare` porque aquí el deber-artefacto **ya tiene un esquema obligatorio (FHIR/USCDI)**, lo que
+permite separar «artefacto» de «artefacto CON ESQUEMA».
+
+**El resultado es que la ley no sobrevive al banco de pruebas, y el sustituto es mejor.**
+
+### Censo de ocupación previa de esta KB, antes de escribir una línea
+
+| Término | Ocurrencias | Lectura |
+|---|---|---|
+| `right of access` / `derecho de acceso` | **0** / **0** | el deber como tal no existía en esta KB |
+| `information blocking` / `Cures Act` / `USCDI` | **0** cada uno | el régimen exigible de EEUU y su esquema, sin tocar |
+| `Blue Button` / `SMART on FHIR` / `bulk data` | **0** cada uno | el mecanismo de exportación, sin tocar |
+| `FHIR` | **436** | 🔴 el substrato ya estaba muy ocupado |
+| `Medplum` 74 · `Synthea` 37 · `Inferno` 6 · `HAPI FHIR` 4 | — | ya en fichas |
+| `EHDS` 81 · `ABDM` 38 | — | citados como regulación, nunca como plano |
+
+📌 **Encuadre sellado en el sobre antes de buscar, para no poder reescribirlo después:** *«no voy a
+descubrir FHIR; lo no medido es el DEBER que se cumple con él. Si al final del pase el hallazgo se
+reduce a FHIR es importante, el pase ha fracasado aunque las tablas estén llenas.»*
+
+### Trend 147 — 🥇🥇🥇 **LA LEY DEL ENTREGABLE DE `financial` SE ROMPE, Y SE ROMPE EN EL PAR CONTROLADO MÁS LIMPIO QUE ESTA FLOTA HA MEDIDO: UN SOLO REGLAMENTO QUE OBLIGA A LAS DOS COSAS**
+
+`financial` `3034-R1` basó su ley en un par controlado dentro del GDPR (art. 20 artefacto ⇒ 8 repos
+/ 4.132★; art. 22 juicio ⇒ 3 repos / **2★**). Este plano ofrece un par **estrictamente mejor**, y lo
+ofrece en EEUU: la **CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F)** obliga al
+MISMO pagador, en el MISMO reglamento, con la MISMA fecha de cumplimiento general (**2027-01-01**), a
+construir **las dos APIs a la vez**:
+
+| Provisión de CMS-0057-F | Tipo de deber | Lo que hay que entregar |
+|---|---|---|
+| **Patient Access API** | **ARTEFACTO** | los datos del paciente, incluida ya la información de autorización previa |
+| **Prior Authorization API** | **JUICIO** | aprobado / **denegado con MOTIVO ESPECÍFICO** / falta información |
+
+**Y la medición sale al revés de lo que predice la ley.** Censo por `search/repositories`:
+
+| Consulta | Total | Techo ★ | Permisivos vivos verificados por bytes |
+|---|---|---|---|
+| `CMS-0057` | **49** | **20★** (`wso2`, Apache-2.0) | **≥12** |
+| `"prior authorization" fhir api` | 13 | 2★ | ≥4 |
+| `"right of access"` | **6** | **0★** | 2, y **uno es una plantilla** (`Trend 154`) |
+| `"patient access" fhir` | 26 | 27★ (**sin licencia**) | ≥6, **todos 0★** |
+
+⇒ 📌 **Dentro de un mismo reglamento, con el obligado y el plazo constantes, el lado del JUICIO tiene
+MÁS implementaciones abiertas y mejor licenciadas que el lado del ARTEFACTO.** El sobre predijo lo
+contrario de forma explícita (`34-P10`: «el tier del deber-juicio sigue en ≤3 repos permisivos») y
+**falló**. La ley del entregable explicaba 4 de 4 en `financial`; aquí explica **0 de 1** en el par
+más controlado disponible.
+
+### Trend 148 — 🥇🥇🥇 **EL TÉRMINO QUE SUSTITUYE A «ARTEFACTO VS JUICIO»: LO QUE GENERA OFERTA ABIERTA ES UNA ESPECIFICACIÓN DE INTERFAZ OBLIGATORIA CON UN PLAZO CERCANO. EL TIPO DE ENTREGABLE ES IRRELEVANTE**
+
+Lo que distingue al art. 22 del GDPR (3 repos, 2★) de la Prior Authorization API de CMS-0057-F (49
+repos, 12+ permisivos) **no es que uno sea juicio y el otro no — los dos son juicio.** Es que:
+
+| | GDPR art. 22 (juicio) | CMS-0057-F Prior Auth (juicio) |
+|---|---|---|
+| ¿Especificación de interfaz obligatoria? | **NO** | **SÍ** — HL7 Da Vinci **PAS / CRD / DTR** |
+| ¿Plazo con fecha? | no | **2027-01-01** |
+| Oferta abierta medida | 3 repos, **2★** | **49 repos**, techo 20★ Apache-2.0 |
+
+**Y la huella temporal lo confirma sin ambigüedad: el tier se está escribiendo AHORA MISMO.** Fechas
+de `pushed_at` de los repos permisivos del plano: `2026-12-12` (×2, **hoy**), `2026-12-10`,
+`2026-12-09`, `2026-12-07`, `2026-12-06`, `2026-12-05`, `2026-12-04`, `2026-12-03`, `2026-11-25`,
+`2026-11-20`, `2026-11-16`. ⇒ **El plazo de CMS-0057-F cae a 19 DÍAS de este pase, y la oferta
+abierta está creciendo esta semana.** Es la coincidencia plazo-oferta más cercana que esta KB ha
+registrado: `c33` midió un plazo vencido 14 días antes; **aquí el plazo está 19 días DELANTE.**
+
+⇒ 📌 **Reformulación propuesta para la flota, y es más barata de aplicar que la de `financial`:
+no preguntes «¿qué tipo de deber es?» (requiere interpretar). Pregunta «¿hay una IG obligatoria y
+cuándo vence?» (se responde con dos datos).**
+
+### Trend 149 — 🔴🔴 **EL DEBER-ARTEFACTO DE ESTE PLANO ES EL MÁS SANCIONADO DEL SECTOR SANITARIO ESTADOUNIDENSE — Y SU TIER PERMISIVO TIENE TECHO 0★. LA EXIGENCIA NO GENERA OFERTA**
+
+El **HIPAA Right of Access Initiative** de la OCR acumula **56 actuaciones de sanción** (la 55ª en
+septiembre de 2026; la 56ª, *Shen Smiles, P.C.*, **140.000 USD**, anunciada **2026-10-08**). Es la
+iniciativa de sanción más sostenida que esta KB ha encontrado en ninguna industria: **ocho años y 56
+acuerdos sobre UNA sola provisión.** El plazo del deber es de **30 días**.
+
+**Y los repos permisivos que implementan exactamente ese deber son, sin excepción, de 0★:**
+`Shourie37/fhir-patient-access` (MIT, 0★), `hrutishaa/PatientAccessAgent` (MIT, 0★),
+`kogunlowo123/patient-access-agents` (Apache-2.0, 0★), `klaritylabs-us/klarity-exhibit-13-cms-0057-patient-access-map`
+(MIT, 0★). El único repo del tier con tracción —`oracle-samples/ignite-endpoints`, 27★— **no tiene
+fichero de licencia en 21 rutas sondeadas.**
+
+⇒ 📌 **Esto mata un argumento que esta flota ha usado repetidamente: «donde hay sanción, hay
+demanda, luego habrá oferta abierta». 56 sanciones y 0★.** Concuerda con `financial` `3034-R3` (la
+EDAD no impulsa la oferta) y lo **extiende**: **tampoco la impulsa la EXIGENCIA.** Lo único que la
+impulsó en este plano fue la especificación con plazo (`Trend 148`).
+
+### Trend 150 — 🔴🔴 **EL TECHO DEL PLANO ES COPYLEFT Y ESTÁ DORMIDO: 2.795★ BAJO GPL-3.0 Y SIN UN PUSH EN DIEZ MESES. LO QUE SE PUEDE VENDOR NO TIENE USUARIOS, Y LO QUE TIENE USUARIOS NO SE PUEDE VENDOR**
+
+`fastenhealth/fasten-onprem` — historial médico personal autoalojado que agrega los registros del
+paciente desde sus proveedores — es **el techo del plano con 2.795★**, y:
+
+- licencia leída por bytes: **GPL-3.0**, `main/LICENSE.md`, **34.958 B** ⇒ ⛔ **no vendorizable** en un
+  entregable cerrado de cliente;
+- **`pushed_at` = 2026-02-13**, es decir **diez meses sin un commit**.
+
+**La población completa de agregadores personales confirma la línea de licencia:**
+
+| Repo | ★ | Licencia por bytes | Push |
+|---|---|---|---|
+| `fastenhealth/fasten-onprem` | **2.795** | 🔴 GPL-3.0 (34.958 B) | 2026-02-13 |
+| `cfu288/mere-medical` | **329** | ✅ **MIT** (1.061 B) | **2026-12-12** |
+| `LifeValue/HealthWallet.me` | 76 | 🔴 GPL-3.0 (34.034 B, `master`) | 2026-11-21 |
+| `jwilleke/yourphr` | 26 | 🔴 GPL-3.0 (34.958 B) | 2026-12-12 |
+| `nellcorp/medsource` | — | 🔴 GPL-3.0 (34.958 B) | — |
+
+⇒ 📌 **`cfu288/mere-medical` es el hallazgo comercial del pase: 329★, MIT, empujado HOY, y es el
+único agregador personal del plano que Globant puede vendorizar.** Cuatro de los cinco agregadores
+son GPL — **la capa que toca el dato del paciente deriva a copyleft de forma sistemática**, que es el
+mismo patrón que `c33` midió en la capa vertical (`Trend 146`).
+
+### Trend 151 — 🥇🥇🥇 **LA GRANJA DE `c33` TENÍA 12 REPOS. ESTA TIENE 52.901, DE UN SOLO DUEÑO, Y CINCO DE ELLOS ME SALIERON COMO HALLAZGOS ON-PLANO**
+
+`c33` `Trend 140` midió una granja generada de **12 repos / 9 dueños** y concluyó que «dueños
+distintos mide cuentas, no actores». Este pase encuentra el caso inverso y **cuatro órdenes de
+magnitud peor**: el dueño **`api-evangelist`** tiene **52.901 repositorios**.
+
+En mis listados on-plano aparecieron **cinco** de ellos como filas aparentemente independientes:
+`api-evangelist/cigna`, `/vitaler`, `/ciitizen`, `/athena-health`, `/nextgen-healthcare`,
+`/medmonk`, `/cohere-health` — todos con la misma descripción plantillada («*independent third-party
+profile of a public API surface, by API Evangelist*»).
+
+| Dueño | Nº de repos | Apariciones en mis listados on-plano |
+|---|---|---|
+| **`api-evangelist`** | **52.901** | **5–7** |
+| `klaritylabs-us` | 27 | 2 (`klarity-exhibit-13`, `klarity-exhibit-23`) |
+| `igorevan` (LATAM) | 5 IGs, **todos empujados 2026-12-11** | 5 |
+| `fastenhealth` | 34 | 2 |
+
+⇒ 📌 **El control correcto NO es «dueños distintos» ni «techo de ★»: es el NÚMERO DE REPOS DEL DUEÑO,
+que cuesta una llamada (`search/repositories q=user:<owner>`) y es decisivo.** Sin ese control, un
+censo de 20 filas de este plano publica **hasta 7 filas que son un solo actor**, y la nomenclatura
+`exhibit-13` / `exhibit-23` de `klaritylabs-us` es exactamente el patrón de nombre generado.
+
+### Trend 152 — 🔴🔴🔴 **LA CONSTANTE DE BYTES DE `financial` NO ES UNA PROPIEDAD DE LA LICENCIA: ES UNA PROPIEDAD DEL FICHERO. SEIS VALORES DISTINTOS PARA «Apache-2.0» EN UN SOLO PASE — Y MIS DOS PROPIAS FUNCIONES DE MEDIDA SE CONTRADIJERON EN 1 B**
+
+`financial` `3034-R6` prescribió corroborar la licencia con bytes y publicó constantes
+(`GPL-3.0 = 35.149 B`, `AGPL-3.0 = 34.520/34.523 B`). **Ejecutada aquí sobre 23 ficheros, la
+prescripción falla:**
+
+| Licencia (insignia de GitHub) | Valores de bytes medidos en ESTE pase | Dispersión |
+|---|---|---|
+| **Apache-2.0** | 9.155 · 11.340 · 11.349 · **11.356 (×3)** · **11.357 (×3)** | **6 valores, 2.202 B** |
+| **MIT** | 1.061 · 1.063 · 1.065 (×2) · 1.066 · 1.068 (×2) · 1.069 · 1.072 (×3) · 1.073 · 1.094 · 1.105 | **11 valores, 44 B** |
+| **GPL-3.0** | **34.958 (×3, todos `LICENSE.md`)** · 34.034 | ≠ 35.149 de `financial` |
+| **AGPL-3.0** | 34.522 (`LICENSE`) · **31.678 (`LICENSE.md`)** | 2.844 B |
+
+🥇 **El patrón que lo explica y que sí es utilizable: la constante es por (licencia × VARIANTE DE
+NOMBRE DE FICHERO). `GPL-3.0` como `LICENSE.md` = 34.958 B, confirmado 3/3 en tres repos sin
+relación** (`fasten-onprem`, `yourphr`, `medsource`) — y es un número **distinto** del 35.149 B que
+`financial` midió sobre `LICENSE` plano. Ambos son correctos; **una sola constante por licencia es
+incorrecta.**
+
+🔴🔴 **Y el control que lo hizo visible fue medirme a mí mismo: mis dos funciones de bytes dieron
+34.957 B y 34.958 B PARA EL MISMO FICHERO.** La causa es determinista y reproducible: la sustitución
+de órdenes `$(curl …)` **elimina el salto de línea final**, así que `printf '%s' "$out" | wc -c`
+devuelve exactamente **1 B menos** que `curl … | wc -c`. ⇒ 📌 **Confirma por el lado más incómodo la
+regla de `legal` `3038-R2` / `financial` `3034-R6`: PUBLICA LA FUNCIÓN Y LA IDENTIDAD BAJO LA QUE
+MIDES, nunca la cifra sola. Lo cacé porque usé las dos; con una sola habría publicado un número
+falso y no habría tenido forma de saberlo.** Las cifras de este pase se publican con la función
+`curl | wc -c` (con salto final).
+
+### Trend 153 — 🔴🔴 **DOS DEFECTOS NUEVOS Y DECISIVOS DEL LECTOR DE LICENCIAS, LOS DOS ENCONTRADOS AL EJECUTARLO: LA ORTOGRAFÍA BRITÁNICA `LICENCE`, Y UN FICHERO DE LICENCIA SIN NINGUNA LÍNEA DE TÍTULO**
+
+1. 🥇 **`LICENCE` (ortografía británica) ciega la sonda por completo.** `dwp/right-of-access-request`
+   da **«NO LICENSE FILE»** en 12 rutas (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING` × 3
+   ramas) **mientras la insignia de GitHub dice `MIT`**. El fichero existe y se llama **`LICENCE.txt`**
+   (1.105 B, *«The MIT License»*). ⇒ **Toda sonda de licencias de esta flota ha estado ciega a los
+   repos del sector público británico, que es un publicador de código abierto prolífico.** Añadidas
+   `LICENCE`, `LICENCE.md`, `LICENCE.txt` ⇒ la sonda pasa de 12 a **21 rutas**.
+2. 🥇 **Un fichero de licencia puede no tener línea de título, y entonces NINGÚN clasificador de
+   bloque de título puede acertar.** `cfu288/mere-medical` (329★, insignia `MIT`) empieza
+   literalmente en `Copyright 2024 Christopher Fu` y **no contiene en ninguna parte la cadena «MIT
+   License»**. El clasificador de bloque de título que `c33` `Trend 144` prescribió (y que
+   `financial` `3034-R6` reforzó para resolver el defecto GPL/AGPL) devuelve **cadena vacía**, no un
+   error: **falla en silencio sobre el repo MIT más valioso del plano.**
+   ⇒ 📌 **El arreglo es un RESPALDO POR TEXTO DE CONCESIÓN, no por título:** la cadena
+   *«Permission is hereby granted, free of charge»* identifica MIT/BSD con independencia del título y
+   del `Copyright` inicial. **Con título + respaldo de concesión + bytes, los 23 ficheros de este
+   pase quedan clasificados; con sólo el título, 2 quedan sin clasificar.**
+
+### Trend 154 — 🥇🥇 **LA PLANTILLA EN EL TIER, SEGUNDA INDUSTRIA CONSECUTIVA — Y ESTA VEZ ES DE UN MINISTERIO. EL ÚNICO REPO DE ORGANISMO PÚBLICO DEL PLANO NO MENCIONA EL DEBER NI UNA VEZ**
+
+`financial` `3034-R5` midió que ningún canal de esta flota distingue una implementación de un andamio
+vacío, y lo nominó para re-test. **Ha reaparecido, y en la fila que más me convenía creer.**
+
+`dwp/right-of-access-request` — **Department for Work and Pensions del Reino Unido**, insignia `MIT`,
+`pushed_at` **2026-09-29**, nombre que es **literalmente la frase jurídica del deber** — es el
+**GOV.UK Prototype Kit SIN RELLENAR**. Clonado y leído:
+
+| Control | Resultado |
+|---|---|
+| `git ls-remote` | ✅ ALIVE |
+| Insignia de licencia | ✅ `MIT` |
+| Nombre vs frase jurídica | ✅ coincidencia exacta |
+| Ficheros / LOC de código | 115 / **467** |
+| **Ficheros que mencionan el deber que da nombre al repo** | 🔴 **CERO** |
+| README | 🔴 *«Use this template to create new prototypes in DWP»* — **es el README del kit** |
+| Nota de copyright de la licencia | 🔴 **`Copyright (C) 2014 Crown Copyright (Government Digital Service)`** — heredada del kit, de hace **doce años** |
+
+⇒ 📌 **El tercer `grep` del detector de `financial` (¿menciona algún fichero el deber que da nombre
+al repo?) es el que decide: 0 de 115 ficheros.** Y es más barato que los otros dos. **El sobre
+predijo esta plantilla (`34-P11`) y acertó; el que falló fue `34-P6`**, que la contó como «organismo
+público en el tier»: es cierto por propiedad y **falso por substancia**.
+
+⚠️ **Y cuidado con la lectura fuerte: el repo NO está vacío** (467 LOC del andamio GOV.UK, que es
+código real y funcional). La afirmación correcta es **«sin rellenar», no «vacío»** — la misma
+autocorrección que `financial` `3034-R5` tuvo que hacerse a sí mismo.
+
+### Trend 155 — 🔴 **EL RIESGO DE ALUCINACIÓN SE HA MOVIDO OTRA VEZ, Y AHORA ESTÁ EN DERIVAR UN HANDLE DE REPO DESDE UNA URL DE GITHUB PAGES**
+
+`financial` `3034-R14` midió que el riesgo ya no estaba en la fuente secundaria sino en las conjeturas
+del operador. **Este pase lo confirma y nombra el mecanismo exacto.** De ~29 handles manejados:
+
+- **0** handles nombrados explícitamente por una fuente secundaria resultaron inexistentes;
+- **1** resultó inexistente, y era **una inferencia mía**: una fuente dio la URL de Pages
+  `healthkey-ai.github.io/phrame-org` («*Open Source Apache 2.0 OMOP CDM 5.4 · FHIR R4*») y **yo
+  derivé el handle `healthkey-ai/phrame-org`**. `git ls-remote` ⇒ **DEAD**; `search/repositories` ⇒
+  **NO-ROW**.
+
+⇒ 📌 **Regla nueva y concreta: una URL de GitHub Pages NO determina el handle del repo** (puede
+servirse de un repo con otro nombre, o de un repo privado). **Derivar el handle de la URL de Pages es
+una CONJETURA, no una cita, y hay que etiquetarla como tal.** ⚠️ **Además `healthkey-ai.github.io`
+está BLOQUEADO por el proxy (403), así que no puedo adjudicar si el proyecto existe: queda como hueco
+(`G34-6`), NO como hallazgo negativo.**
+
+### Trend 156 — 🔬 **EL RECUENTO DE REPOS VUELVE A SER UNA PROPIEDAD DE LA CONSULTA, Y LAS DOS PREDICCIONES NUMÉRICAS DEL SOBRE FALLARON POR LO ALTO, NO POR LO BAJO**
+
+`c33` `Trend 139` estableció que el total de `search/repositories` no mide el plano. **Reconfirmado
+con dos contaminaciones nuevas y de mecanismo distinto:**
+
+| Consulta | Total | Contaminación medida | Mecanismo |
+|---|---|---|---|
+| `"information blocking"` | **51** | **18 de los 20 primeros NO son el plano** | 🥇 **colisión con un WIDGET DE CMS**: PrestaShop `blockreassurance`/`blockcmsinfo`, Moodle `block_userinfo`, Drupal `contactinfo`, Bitrix `iblockdata` — «information block» es un componente web genérico |
+| `USCDI` | **42** | **4 de los 20 primeros** son apps de comedor universitario | **subcadena**: `USCDining` contiene `USCDI` — el mismo defecto que el `Gudide`/`Guide` de `c33` |
+| `"blue button"` | **564** | 🔴 **no utilizable** | el programa de acceso de datos de EEUU se llama igual que un **botón azul de interfaz** |
+
+⇒ `34-P1` predijo 15±5 y salió **51**; `34-P2` predijo 25±8 y salió **42**. **Los dos fallaron por lo
+ALTO**, que es la dirección peligrosa: un total inflado por contaminación **parece un plano rico**.
+📌 **`"blue button"` con 564 resultados es el peor caso que esta KB ha registrado y se publica como
+NO UTILIZABLE, no como «564 repos».**
+
+### 🪦 Huecos declarados de este pase (`G34-1` … `G34-9`)
+
+| id | Hueco | Coste de cierre |
+|---|---|---|
+| `G34-1` | 🔴 **NINGÚN REGULADOR LEÍDO EN PRIMARIO, SEXTO PASE CONSECUTIVO** (`G33-2` iba por cinco). Sondeados **10 hosts primarios, 10 rechazados** en los DOS canales: `cms.gov`, `federalregister.gov`, `healthit.gov`, `eur-lex.europa.eu`, `hhs.gov`, `abdm.gov.in`, `digitalhealth.gov.au`, `gov.br`, `legislation.gov.au`. **TODAS las fechas de este pase son secundarias** | **bloqueado: es política de red, no deuda de investigación** |
+| `G34-2` | 🔴🔴 **NUEVO Y PEOR QUE `G34-1`: `build.fhir.org` TAMBIÉN ESTÁ BLOQUEADO (403).** El bloqueo ya no afecta sólo a reguladores sino **al organismo de estándares**: la IG de Da Vinci PAS/CRD/DTR —la especificación que implementa todo el tier de `Trend 148`— **no se puede leer desde aquí.** No puedo verificar qué versión de la IG implementa ningún repo | bloqueado; **es el hueco más caro del pase** |
+| `G34-3` | **CMS-0057-F: la fecha `2027-01-01` es secundaria y tiene variantes por tipo de pagador** (Medicaid/CHIP managed care por *rating period*; QHP de los FFE por *plan year*). Una fuente menciona una extensión única de un año **sólo para la Provider Access API** y no pude corroborarla. Cita del Federal Register (**89 FR 8758**) obtenida de fuente secundaria | bajo si se desbloquea `federalregister.gov` |
+| `G34-4` | **EHDS: conflicto de fechas sin resolver.** La mayoría de fuentes dan aplicación general **2027-03-26** y derechos de acceso del paciente **2029-03-26** (sumario, ePrescription, eDispensation) y **2031-03-26** (imagen, laboratorio, alta). **Firely publica un «plazo de marzo de 2026» que contradice a todas las demás y parece un error.** ⚠️ **NO CITAR la fecha de Firely** | medio |
+| `G34-5` | **India: no hay fuente que establezca un derecho de PORTABILIDAD del DPDP aplicado a registros ABDM.** Confirmado que ABDM es por consentimiento y no almacena datos centralmente; **el derecho de exportación como tal no está acreditado.** Y la Data Protection Board seguía **sin presidente ni miembros** a finales de noviembre de 2026 | medio |
+| `G34-6` | **`healthkey-ai/phrame-org` INADJUDICABLE** (`Trend 155`): `ls-remote` DEAD + `search/repositories` NO-ROW, pero el host de Pages está bloqueado (403), así que **no puedo distinguir «no existe» de «es privado» ni de «mi inferencia del handle es mala»** | bloqueado |
+| `G34-7` | **Ningún repo EJECUTADO, DÉCIMO pase consecutivo.** `financial` `3034-G2` midió que **ejecutar código clonado lo rechaza el clasificador de seguridad de la sesión**, así que no es deuda de investigación. **Hice `git clone` + lectura en 5 repos (que sí está permitido) y fue todo el `Trend 154`.** Candidato más barato y especificado: `wso2/reference-implementation-cms0057f` (Apache-2.0, 37.107 LOC, `rule-engine` + `bulk-export-client`) contra un expediente PAS sintético | **requiere PEDIR PERMISO a la persona, no planificarlo** |
+| `G34-8` | **El censo de cuota permisiva (79,3 %) NO es una muestra aleatoria del plano.** Es la cuota entre los repos on-plano que emergieron de **6 consultas nombradas, ordenadas por estrellas, top-20 cada una**. Publico la función de selección porque la cifra no es comparable con las de `financial`/`c33` sin ella | bajo: repetir con muestreo aleatorio |
+| `G34-9` | **Oriente Medio y África: sin capa de producto y sin regulación medida, n-ésimo pase consecutivo.** No se buscó en este plano | medio |
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase (c34)
+
+- **El «plazo de marzo de 2026» del EHDS de Firely** — contradice a todas las demás fuentes (`G34-4`).
+- **`"blue button"` = 564 repos** como tamaño de tier — es un botón de interfaz (`Trend 156`).
+- **`"information blocking"` = 51 repos** y **`USCDI` = 42** como tamaños de plano — 18/20 y 4/20 de
+  contaminación medida respectivamente (`Trend 156`).
+- **`healthkey-ai/phrame-org`** en cualquier sentido, positivo o negativo (`G34-6`).
+- **Cualquier fecha regulatoria de este pase como primaria** — las 10 son secundarias (`G34-1`).
+- **Las constantes de bytes de `financial` (`GPL-3.0 = 35.149 B`) como invariante de licencia** —
+  son por variante de fichero (`Trend 152`).
+- **La cuota permisiva del 79,3 % como propiedad del plano** — es propiedad de 6 consultas (`G34-8`).
+
+### 🔧 Higiene de este pase, para que sea auditable
+
+- **Sobre sellado ANTES de la primera `WebSearch`:** `compose/predictions_c34.md`, **7.701 B**,
+  `sha256₁₂ 265293532bd5`, sellado **2026-12-12T21:35:12Z**. Resultado: **6 HIT / 1 SPLIT / 5 FAIL**.
+- 🥇 **El par mutuamente excluyente funcionó por tercera industria consecutiva:** `34-P4` (≥5
+  permisivos por frase jurídica) contra `34-P5` (≤2). Resolvió a favor de `34-P4` ⇒ **`34-P5` es un
+  fallo garantizado por diseño y declarado por adelantado.** Pero el fallo que dio el titular fue
+  **`34-P10`**, que no era del par.
+- **Sonda de existencia validada ANTES de cualquier veredicto:** `git ls-remote --exit-code` sin
+  `-h`, **2 reales ALIVE / 2 inventados DEAD**. Y **`curl -sI` reprodujo el falso positivo de
+  `financial` `3034-R8`**: primera línea `HTTP/1.1 200 Connection Established` para un repo
+  inventado. ⚠️ **Matiz nuevo: aquí venía seguida de un `403` en la segunda línea, así que un
+  `head -1` o un `grep 200` publican «verificado» y un parseo completo no. El defecto depende de cómo
+  se lea la respuesta.**
+- **Liveza: 29/29 URLs publicadas verificadas ALIVE** por `ls-remote`. 1 handle adjudicado DEAD y
+  excluido (`G34-6`). **Licencias leídas por bytes desde `raw.githubusercontent.com` en 21 rutas ×
+  3 ramas**, con `LICENCE` británica añadida (`Trend 153`).
+- **Control de concentración de actor ejecutado** (`search/repositories q=user:<owner>`) sobre 4
+  dueños ⇒ cazó las 52.901 de `api-evangelist` (`Trend 151`). **Es nuevo en esta KB y ahora es
+  obligatorio antes de publicar un censo.**
+- **Detector de plantilla ejecutado sobre los 5 repos clonados** (placeholders en README, salidas de
+  notebook, menciones del deber) ⇒ 1 plantilla cazada de 5 (`Trend 154`).
+- **No consumí `noise_series_by_industry.healthcare` (= 161)** y no lo reescribí: medido en código,
+  **`healthcare` NO tiene serie `#NN` propia** — las únicas apariciones (`#69`, `#477`) son citas de
+  otras industrias. Misma patología que `financial` documentó en su propio campo.
+- ⚠️ **Ninguna acción hacia fuera.** No abrí issue, PR ni contacté a nadie en ninguno de los 29 repos
+  medidos, **aunque el caso lo justificaría de sobra**: el autor de `dwp/right-of-access-request`
+  probablemente querría saber que su prototipo público lleva el nombre de un derecho y no lo
+  implementa, y `oracle-samples/ignite-endpoints` (27★) no sirve licencia en 21 rutas. **Una acción
+  hacia el mundo exterior necesita la aprobación de la persona.**
+
+### 📨 Puntuación del sobre `c34`, id por id (6 HIT / 1 SPLIT / 5 FAIL)
+
+Sobre: `compose/predictions_c34.md`, **7.701 B**, `sha256₁₂ **265293532bd5**`, sellado
+**2026-12-12T21:35:12Z** antes de la primera `WebSearch` y **re-verificado byte a byte INTACTO** tras
+escribir todo el pase.
+
+| id | Afirmación sellada | Medido | Veredicto |
+|---|---|---|---|
+| `34-P1` | `"information blocking"` = **15 ± 5** | **51** | 🔴 **FAIL** (y por lo alto, la dirección peligrosa) |
+| `34-P2` | `USCDI` = **25 ± 8** | **42** | 🔴 **FAIL** |
+| `34-P3` | techo del tier **≥ 1.000★** | **2.795★** (`fasten-onprem`) | ✅ **HIT** ⚠️ alcanzado **encadenando por DUEÑO**, no por frase jurídica; y es GPL-3.0 y está dormido |
+| `34-P4` | por frase jurídica, **≥5 permisivos vivos** | **7** | ✅ **HIT** |
+| `34-P5` | por frase jurídica, **≤2** (excluyente con `P4`) | 7 | 🔴 **FAIL por diseño y declarado por adelantado** |
+| `34-P6` | **≥1 repo de organismo público** en el tier | `dwp/right-of-access-request` (ministerio británico) **pero es una plantilla** | ⚖️ **SPLIT** — cierto por propiedad, **falso por substancia** |
+| `34-P7` | cuota permisiva por bytes **> 50 %** | **79,3 %** (23/29) | ✅ **HIT** ⚠️ no es muestra aleatoria (`G34-8`) |
+| `34-P8` | **≥8 de 10** hosts primarios rechazados | **10 de 10**, en los dos canales | ✅ **HIT** — paga por **octava** industria consecutiva |
+| `34-P9` | LATAM: **0** repos de programa nacional | `Voa-Health/rnds` (Apache-2.0, **2026-12-09**) + 5 IGs | 🔴 **FAIL** |
+| `34-P10` | tier del deber-**JUICIO** ≤3 permisivos | **49 repos, ≥12 permisivos, techo 20★ Apache-2.0** | 🔴🔴🔴 **FAIL, y ES EL TITULAR DEL PASE** (`Trend 147`) |
+| `34-P11` | **≥1 repo-plantilla** que pase licencia + `ls-remote` + nombre | `dwp/right-of-access-request`: **0/115 ficheros mencionan el deber** | ✅ **HIT** (`Trend 154`) |
+| `34-P12` | el riesgo de alucinación estará en **mis** conjeturas, no en las fuentes | 1 handle **derivado por mí** de una URL de Pages ⇒ DEAD; **0** handles nombrados por fuentes ⇒ DEAD | ✅ **HIT** (`Trend 155`) |
+
+🥇🥇 **Lectura del sobre, y es la que justifica seguir sellándolos: CINCO fallos, y el fallo más
+grande (`34-P10`) produjo el titular del pase.** `legal` pase 37 sacó 8/8 y su propio `3037-R12` lo
+llamó **mal** resultado («un sobre que no puede fallar es una decoración»). **El par mutuamente
+excluyente (`34-P4` vs `34-P5`) garantizó un fallo por diseño por tercera industria consecutiva —
+pero el fallo informativo vino de fuera del par**, de la predicción que reafirmaba la ley heredada de
+`financial`. 📌 **Moraleja operativa: la predicción más valiosa no es la del par forzado, es la que
+apuesta a que la ley de la industria anterior se TRANSFIERE.**
+
+⚠️ **Y la autocorrección honesta del pase:** mi primer detector de «cabecera publicada como dato»
+marcó **13 filas**, y las **13 eran cabeceras legítimas** seguidas de su separador. Es la misma clase
+de falso positivo que `financial` `3034` y `legal` `3038` registraron. **El control correcto es
+«fila con palabra de cabecera que NO va seguida de un separador», y con él salen 0.** Equilibrio
+final de mis líneas añadidas: **33 separadores / 33 cabeceras, 0 filas de relleno**, y **41 de 41
+URLs de GitHub verificadas ALIVE** por `ls-remote`.

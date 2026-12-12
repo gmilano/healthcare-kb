@@ -4325,3 +4325,143 @@ incluyen **CIIA y ZIIA** además de GS1; en EEUU y la UE conviven **GS1, HIBCC e
 📌 **Lo que se vende es la tabla, no el código.** El parser es un *commodity* Apache-2.0; **el
 entregable es haber establecido que el identificador tiene un dueño distinto por jurisdicción y
 haber puesto esa variabilidad en un puerto antes de escribir la primera línea.**
+
+
+## P129 — Compuerta de licencia **v17**: resolver **ORTOGRAFÍA, CAJA y RAMA** antes de la ruta, y clasificar por **TEXTO DE CONCESIÓN** cuando no hay título (global)
+
+**Por qué existe.** La v16 (`P126`, `c33`) resolvía rama antes de ruta y quitaba el `Copyright` antes
+de clasificar. **Este pase le encontró tres agujeros nuevos, cada uno con una víctima real y
+nombrada.**
+
+| Agujero | Víctima medida | Consecuencia si no se tapa |
+|---|---|---|
+| **Ortografía británica `LICENCE`** | `dwp/right-of-access-request` (Ministerio británico) | Todo el sector público del Reino Unido sale «sin licencia» |
+| **Minúsculas `license.txt`** | `frappe/erpnext` (**42.114★**) y `frappe/health` | **El ERP abierto más estrellado del mundo sale «sin licencia»** |
+| **Fichero SIN línea de título** | `cfu288/mere-medical` (329★, MIT) | El repo MIT más valioso del plano queda **sin clasificar, en silencio** |
+
+**La receta, concreta:**
+
+```bash
+# 1) RAMA primero: la por defecto NO es 'main'. Medidas en este pase:
+#    main · master (hapi-fhir, openemr, openmrs, LibreEHR, fhir-ipa) · develop (frappe/*)
+BRANCHES="main master develop"
+# 2) Producto cartesiano de ortografía x caja x extensión  => 13 nombres, no 4
+NAMES="LICENSE LICENCE license licence LICENSE.md LICENCE.md license.md \
+       LICENSE.txt LICENCE.txt license.txt licence.txt COPYING COPYING.txt"
+# 3) Bytes con UNA funcion declarada. 'curl | wc -c' CONSERVA el salto final;
+#    '$(curl ...)' lo COME => 1 B de diferencia sobre el MISMO fichero (Trend 152).
+bytes() { curl -s --max-time 20 "$1" | wc -c; }
+# 4) Clasificar: bloque de titulo (12 primeras lineas) ...
+# 5) ... y si sale VACIO, RESPALDO POR TEXTO DE CONCESION:
+#    "Permission is hereby granted, free of charge"  => MIT/BSD
+#    "Licensed under the Apache License"             => Apache-2.0
+#    §13 "Use with the GNU Affero" aparece DENTRO de GPL-3.0 => nunca clasificar AGPL por subcadena
+```
+
+**Constantes de bytes, corregidas a (licencia × variante de fichero)** — no una por licencia:
+
+| Licencia | Variante | Bytes medidos |
+|---|---|---|
+| GPL-3.0 | texto plano (`LICENSE`, `license.txt`) | **35.147 – 35.149** ✅ *confirma `financial` `3034-R6`* |
+| GPL-3.0 | **`LICENSE.md`** | **34.958** (3/3 repos sin relación) |
+| AGPL-3.0 | `LICENSE` | 34.522 |
+| AGPL-3.0 | **`LICENSE.md`** | **31.678** |
+| Apache-2.0 | `LICENSE`/`.txt` | **9.155 · 9.765 · 11.340 · 11.349 · 11.356 · 11.357** |
+| MIT | cualquiera | **1.061 – 1.105** |
+| MPL-2.0 | `LICENSE` | 18.199 |
+
+⇒ **Puerta de salida:** un veredicto de licencia sólo se publica con **(nombre de fichero + rama +
+bytes + función de medida)** adjuntos. Sin los cuatro, no es un veredicto.
+
+## P130 — El expediente de **CMS-0057-F a 19 días**: la única ventana de este plano con plazo, oferta abierta y licencia limpia a la vez (North America)
+
+**La situación, medida.** CMS-0057-F obliga a los pagadores de Medicare Advantage, Medicaid/CHIP
+(gestionado y FFS) y los QHP de los FFE a tener **Patient Access API** y **Prior Authorization API**
+con cumplimiento general **2027-01-01** — **19 días después de este pase**. Las reglas operativas de
+plazos y **motivos de denegación** rigen ya **desde 2026-01-01**. ⚠️ Fechas secundarias (`G34-3`).
+
+**El montaje, pieza por pieza, todo Apache-2.0 o MIT:**
+
+```
+   ┌─ wso2/reference-implementation-cms0057f  (Apache-2.0, 11.356 B, 20★, 37.107 LOC)
+   │     ├─ fhir-service            -> la Patient Access API (lado ARTEFACTO)
+   │     ├─ bulk-export-client      -> entrega masiva; enchufa aehrc/fhir-bulk-java
+   │     ├─ cds-service + rule-engine -> la Prior Auth API (lado JUICIO)
+   │     └─ fhir-questionnaire-generation-pipeline -> DTR
+   │
+   ├─ koolestasian/medverify-fhir   (Apache-2.0, 11.357 B) VERIFICADOR DETERMINISTA
+   │     -> Rust + PyO3 sobre Da Vinci PAS. Va ANTES del LLM, no despues.
+   │
+   ├─ BioDream-LLC/perfuse          (Apache-2.0, 11.357 B) la capa X12
+   │     -> 270/271 de elegibilidad; es lo que NINGUN repo FHIR-puro trae
+   │
+   └─ agdanish/authrex              (MIT, 1.094 B) los 7 agentes LangGraph
+         -> solo la CAPA DE REDACCION, nunca la de decision
+```
+
+**La regla de arquitectura que sale de la medición, y es la parte vendible:** la Prior Auth API debe
+comunicar *aprobado / **denegado con motivo específico** / falta información*. **El motivo específico
+es una obligación de JUICIO y `c30` de esta KB ya midió que siete estados prohibieron en 2026 que la
+denegación la firme una máquina.** ⇒ 📌 **El LLM redacta el expediente y la justificación; la
+DECISIÓN la emite `medverify-fhir` de forma determinista y auditable, y la firma una persona.** Ese
+reparto es simultáneamente el que cumple y el que se puede defender ante un regulador.
+
+⚠️ **Lo que NO se puede prometer:** `build.fhir.org` está bloqueado en esta sesión (`G34-2`), así que
+**no he podido verificar qué versión de la IG de Da Vinci PAS implementa ninguna de estas piezas.**
+Verificarlo es el primer día del proyecto, no un detalle.
+
+## P131 — El **agregador personal vendorizable**, construido para evitar el de 2.795★ (global, con EMEA como comprador natural)
+
+**Por qué existe.** El techo del plano, `fastenhealth/fasten-onprem` (2.795★), es **GPL-3.0 y lleva
+diez meses sin un commit**. Cuatro de los cinco agregadores personales son GPL (`Trend 150`). **Hay
+exactamente una pieza MIT con tracción real.**
+
+```
+   cfu288/mere-medical  (MIT, 1.061 B, 329★, push 2026-12-12)
+     -> agrega portales de pacientes por FHIR; es el NUCLEO vendorizable
+          +
+   trifork/hapi-fhir-export-client (MIT, 1.063 B) sobre hapifhir/hapi-fhir (Apache-2.0)
+     -> la exportacion masiva, para el lado institucional
+          +
+   alvinhenrick/ccda2fhir (MIT, 1.069 B, Rust, USCDI v1/v3)
+     -> lo que llega del portal es C-CDA, no FHIR limpio. ESTA es la pieza que falta siempre.
+          +
+   TerminologyHub/open-termhub (Apache-2.0) -> el tercer nivel de c32: la TERMINOLOGIA
+          +
+   medplum/medplum (Apache-2.0, 2.865★) -> si hace falta backend multi-tenant
+```
+
+⚠️ **Y la trampa de licencia que hay que mirar DOS veces: el `LICENSE` de `mere-medical` no contiene
+la cadena «MIT License» en ninguna parte** — empieza en `Copyright 2024 Christopher Fu`. Es MIT (lo
+dice el texto de concesión y la insignia), pero **ningún clasificador de título lo ve** (`P129`).
+**Si tu auditoría de licencias lo marca como “desconocido”, el defecto es de la auditoría.**
+
+**Por qué EMEA es el comprador natural:** el derecho de acceso del EHDS **no llega hasta 2029-03-26**
+(sumario, ePrescription, eDispensation) y **2031-03-26** (imagen, laboratorio, alta). Hasta entonces
+el único instrumento operativo es el **art. 15 del GDPR**, que es genérico y **no trae esquema**. ⇒
+📌 **Vender aquí no es vender cumplimiento (no hay plazo), es vender el PUENTE: una exportación
+conforme al art. 15 que ya salga en el esquema que el EHDS exigirá en 2029.** Es el único encargo del
+plano que se puede proponer en EMEA hoy sin inventar una urgencia.
+
+## P132 — La **compuerta de concentración de actor**: una llamada que impide publicar un censo falso (global)
+
+**Por qué existe.** `c33` `Trend 140` midió que «dueños distintos» cuenta cuentas, no actores. **Este
+pase midió el caso inverso y cuatro órdenes de magnitud peor:** `api-evangelist` tiene **52.901
+repos** y aportó **hasta 7 filas** aparentemente independientes a mis listados on-plano.
+
+```bash
+# UNA llamada por dueño, antes de publicar cualquier censo:
+gh api -X GET search/repositories -f q="user:$OWNER" -f per_page=1 --jq '.total_count'
+```
+
+| Umbral medido | Lectura | Caso real de este pase |
+|---|---|---|
+| **> 1.000 repos** | ⛔ **granja**: colapsa a UNA fila, o se excluye | `api-evangelist` = **52.901** |
+| 20 – 1.000 | ⚠️ revisar nomenclatura generada | `klaritylabs-us` = 27 (`exhibit-13`, `exhibit-23`) |
+| **≥3 repos del mismo dueño empujados el MISMO día** | ⚠️ cartera, no actores | `igorevan` = 5 IGs de RNDS, **todos `2026-12-11`** |
+| < 20 y fechas dispersas | ✅ actor normal | `fastenhealth` = 34 |
+
+⚠️ **Y la puerta tiene un agujero conocido que hay que declarar al usarla: `search/repositories`
+devuelve HTTP 422 para algunos repos VIVOS** (`frappe/health`, `LibreHealthIO/LibreEHR`), así que
+**esta compuerta no puede auditar a los dueños de esos repos.** Un `422` es un error, no un cero
+(`verticals/solutions.md`, `G34-5b`).

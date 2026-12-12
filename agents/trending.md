@@ -9,6 +9,29 @@ updated: 2026-12-12
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-12 (c34) — el plano del **ACCESO DEL PACIENTE A SU HISTORIAL**: **la capa agéntica apareció en el lado de la DENEGACIÓN, no en el del paciente — y el reglamento que obliga a las dos cosas es el MISMO**
+
+**Lo nuevo de esta semana, en una frase:** CMS-0057-F obliga al mismo pagador a construir la
+**Patient Access API** (artefacto) y la **Prior Authorization API** (juicio) con la misma fecha
+(**2027-01-01**, a **19 días**), y los agentes abiertos se han escrito **para el juicio**.
+
+| Qué apareció | Repo | Licencia leída por bytes | Lectura |
+|---|---|---|---|
+| Copiloto de autorización previa oncológica con **7 agentes LangGraph** | [agdanish/authrex](https://github.com/agdanish/authrex) · push **2026-06-21** | ✅ **MIT** — 1.094 B | ✅ La arquitectura multiagente más explícita del plano |
+| Verificador **determinista** de políticas (Rust + PyO3) sobre Da Vinci PAS | [koolestasian/medverify-fhir](https://github.com/koolestasian/medverify-fhir) · push **2026-12-05** | ✅ **Apache-2.0** — 11.357 B | ✅ La pieza que un agente necesita y casi nunca existe |
+| Agentes de acceso del paciente: derivaciones FHIR + elegibilidad X12 270/271 | [kogunlowo123/patient-access-agents](https://github.com/kogunlowo123/patient-access-agents) · push **2026-11-25** | ✅ **Apache-2.0** — 11.357 B | ✅ 11.914 LOC, 20 ficheros mencionan el deber |
+| Copiloto de autorización previa v0.2 | [rtmalikian/prior-auth-copilot](https://github.com/rtmalikian/prior-auth-copilot) · push **2026-10-30** | ✅ **MIT** — 1.072 B | ✅ Muy temprano |
+| Agente de voz+chat sobre FHIR R4 con guardrails | [hrutishaa/PatientAccessAgent](https://github.com/hrutishaa/PatientAccessAgent) · push **2026-10-29** | ✅ **MIT** — 1.073 B | ⚠️ **El nombre engaña: es agendamiento, no acceso al historial** |
+| Asistente que redacta solicitudes de autorización previa | [Sakshi3027/prior-auth-assistant](https://github.com/Sakshi3027/prior-auth-assistant) · push 2026-08-17 | 🔴 **sin licencia** (21 rutas) | ⛔ El de más estrellas de su consulta y **no se puede usar** |
+
+⛔ **Y el que hay que descartar aunque CUATRO canales lo aprueben:**
+[dwp/right-of-access-request](https://github.com/dwp/right-of-access-request) (**Ministerio
+británico de Trabajo y Pensiones**, insignia MIT, nombre = la frase jurídica exacta) es el **GOV.UK
+Prototype Kit sin rellenar**: **0 de 115 ficheros mencionan el deber** y su licencia es
+`Crown Copyright 2014` heredada del kit. **Segunda industria consecutiva con una plantilla dentro del
+tier**, y esta vez de un organismo público.
+
+
 ## 2026-12-12 (c33) — el plano de la **IDENTIFICACIÓN ÚNICA DE DISPOSITIVOS**: **el único servidor MCP del plano está desplegado, funciona y PROHÍBE EL USO COMERCIAL — bajo insignia `NOASSERTION`**
 
 **Lo nuevo de esta semana, en una frase:** la capa agéntica de UDI no está vacía ni es un enjambre —

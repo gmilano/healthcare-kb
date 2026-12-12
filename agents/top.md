@@ -2291,3 +2291,52 @@ requiere autenticación»* — es decir, **el lado del deber no tiene API públi
 | AgentClinic (banco de pruebas clínico) | [SamuelSchmidgall/AgentClinic](https://github.com/SamuelSchmidgall/AgentClinic) | ✅ **MIT** — 1.074 B (`LICENSE.txt`), norm. **1.020 B / `fe2a9817987f`** | La ruta no es `LICENSE`; sondea `LICENSE.txt` siempre |
 | Biomni (agente biomédico, Stanford) | [snap-stanford/Biomni](https://github.com/snap-stanford/Biomni) | ✅ **Apache-2.0** — 11.357 B, colapsado **9.028 B / `efc42672d5e2`** | Confirma el invariante en un cuarto repo del pase |
 | Lista curada de agentes de salud | [AgenticHealthAI/Awesome-AI-Agents-for-Healthcare](https://github.com/AgenticHealthAI/Awesome-AI-Agents-for-Healthcare) | 🔴 **SIN FICHERO DE LICENCIA** (ni manifiesto) | Una lista sin licencia no se puede redistribuir |
+
+
+## Pase 2026-12-12 (c34) — el plano del **ACCESO DEL PACIENTE A SU PROPIO HISTORIAL**: la capa agéntica de este plano **no está en el lado del paciente, está en el lado de la DENEGACIÓN** — y es permisiva, viva y se escribió este trimestre
+
+**Qué es el plano.** El deber de entregar a una persona una copia de sus datos sanitarios (HIPAA
+*right of access*, 30 días, **56 sanciones**; *information blocking* de la Cures Act; EHDS en la UE;
+ABDM en India; My Health Record en Australia; Meu SUS Digital en Brasil). Lo nominó `financial` en su
+pase 34 para poner a prueba su **ley del entregable**.
+
+### 🥇🥇🥇 La fila que cambia la recomendación: **el agente del deber-ARTEFACTO tiene 0★; el agente del deber-JUICIO tiene licencia Apache y 11.914 LOC**
+
+Las dos provisiones viven en **el mismo reglamento** (CMS-0057-F, cumplimiento general
+**2027-01-01**, a **19 días de este pase**): Patient Access API (artefacto) y Prior Authorization API
+(juicio). La ley del entregable predecía oferta en el artefacto y vacío en el juicio. **Salió al
+revés** (`Trend 147`).
+
+| Agente | Repo | Licencia **leída por bytes** | Insignia | ★ | Rama | Push | LOC | Veredicto Globant |
+|---|---|---|---|---|---|---|---|---|
+| **Agentes de acceso del paciente**: admisión de derivaciones FHIR, elegibilidad X12 270/271, resolución de restricciones | [kogunlowo123/patient-access-agents](https://github.com/kogunlowo123/patient-access-agents) | ✅ **Apache-2.0** — 11.357 B | `Apache-2.0` | 0 | `main` | 2026-11-25 | **11.914** | ✅ **El más completo del lado ARTEFACTO.** 20 ficheros mencionan el deber: es implementación, no andamio |
+| Copiloto de autorización previa oncológica, lado prestador, **7 agentes LangGraph** | [agdanish/authrex](https://github.com/agdanish/authrex) | ✅ **MIT** — 1.094 B | `MIT` | 1 | `main` | 2026-06-21 | — | ✅ **La arquitectura multiagente más explícita del plano.** Útil como referencia de forma |
+| Verificador de políticas determinista **Rust + PyO3** sobre HL7 **Da Vinci PAS** | [koolestasian/medverify-fhir](https://github.com/koolestasian/medverify-fhir) | ✅ **Apache-2.0** — 11.357 B | `Apache-2.0` | 1 | `main` | **2026-12-05** | — | ✅ **La pieza que un agente necesita y que casi nunca existe: un verificador DETERMINISTA junto al modelo** |
+| Motor de flujo de autorización previa **FHIR-native**, implementación de referencia | [Nirmitee-tech/fhir-prior-auth-engine](https://github.com/Nirmitee-tech/fhir-prior-auth-engine) | ✅ **Apache-2.0** — 11.340 B | `Apache-2.0` | 2 | `main` | 2026-08-31 | — | ✅ Adoptable; el motor de reglas del lado JUICIO |
+| Copiloto de autorización previa, código abierto | [rtmalikian/prior-auth-copilot](https://github.com/rtmalikian/prior-auth-copilot) | ✅ **MIT** — 1.072 B | `MIT` | 1 | `main` | 2026-10-30 | — | ✅ Adoptable; muy temprano (v0.2) |
+| Agente de voz + chat de **programación de citas** sobre FHIR R4, con auth y guardrails | [hrutishaa/PatientAccessAgent](https://github.com/hrutishaa/PatientAccessAgent) | ✅ **MIT** — 1.073 B | `MIT` | 0 | `main` | 2026-10-29 | 1.637 | ⚠️ Adoptable, pero **el nombre engaña**: es agendamiento, NO acceso al historial |
+| Servidor FHIR R4 de **sólo lectura** donde un token OAuth firmado abre **un solo** historial | [Shourie37/fhir-patient-access](https://github.com/Shourie37/fhir-patient-access) | ✅ **MIT** — 1.072 B | `MIT` | 0 | `main` | 2026-11-16 | 1.351 | ✅ **El andamio de autorización más limpio del plano** para el alcance «un paciente, sus datos» |
+| Asistente que redacta solicitudes de autorización previa, lado prestador | [Sakshi3027/prior-auth-assistant](https://github.com/Sakshi3027/prior-auth-assistant) | 🔴 **sin fichero de licencia** (21 rutas × 3 ramas) | `NONE` | 2 | `main` | 2026-08-17 | — | ⛔ **NO ADOPTABLE** sin licencia, pese a ser el de más estrellas de su consulta |
+
+### ⛔ La fila que hay que leer antes de creerse el tier: **un agente de ministerio que no implementa nada**
+
+| «Agente» | Repo | Por qué lo aprobaron CUATRO canales | Por qué NO lo es |
+|---|---|---|---|
+| «Solicitud de derecho de acceso» del **Department for Work and Pensions** (Reino Unido) | [dwp/right-of-access-request](https://github.com/dwp/right-of-access-request) | `ls-remote` ALIVE · insignia **`MIT`** · nombre = **la frase jurídica exacta** del deber · organismo público real · push **2026-09-29** | 🔴 **Es el GOV.UK Prototype Kit SIN RELLENAR.** **0 de 115 ficheros mencionan el deber.** README = el del kit. Licencia = `Copyright (C) 2014 Crown Copyright (GDS)`, heredada. Y el fichero se llama **`LICENCE.txt`** (ortografía británica), que ciega la sonda de bytes (`Trend 153`) |
+
+⇒ 📌 **Lo cazó únicamente `git clone` + leer los ficheros, y el control decisivo fue el más barato de
+los tres: ¿menciona ALGÚN fichero el deber que da nombre al repo?** Segunda industria consecutiva con
+una plantilla dentro del tier (`financial` `3034-R5`).
+
+### 📌 Lectura agregada para la studio
+
+1. **Si el encargo es «dale al paciente sus datos»: no hay agente que comprar, hay un servidor que
+   configurar.** El lado artefacto del plano es `Shourie37/fhir-patient-access` + un agregador, y el
+   agregador vendorizable es **`cfu288/mere-medical` (MIT, 329★)**, no el de 2.795★ (GPL-3.0 y
+   dormido desde febrero — `Trend 150`).
+2. **Si el encargo es «cumple CMS-0057-F»: el tier existe, es Apache-2.0 y el plazo son 19 días.**
+   Empieza por `wso2/reference-implementation-cms0057f` (`repos/foundations.md`) y añade
+   `medverify-fhir` como verificador determinista.
+3. ⚠️ **Control obligatorio antes de citar cualquier censo de este plano: el número de repos del
+   DUEÑO.** `api-evangelist` tiene **52.901** y aportó hasta 7 filas falsamente independientes a mis
+   listados (`Trend 151`).

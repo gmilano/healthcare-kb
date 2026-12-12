@@ -1302,3 +1302,65 @@ OpenMRS para historia clínica. El registro UDI vive como expediente dentro de u
 script suelto. ⇒ 📌 **La vertical de este plano es un hueco real, y el camino de entrada es
 `qms-baseline` + la capa de lectura MIT (`eudamed-toolkit`, `php-access-gudid-consumer`) + el parser
 de GS1 — no una plataforma que haya que encontrar.**
+
+
+## Pase 2026-12-12 (c34) — las plataformas verticales del **ACCESO DEL PACIENTE**: **la sonda de licencias de esta flota habría declarado SIN LICENCIA al ERP abierto más estrellado del mundo** (42.114★) — y el fallo es la CAJA DE LAS LETRAS
+
+**Qué se puede personalizar con IA encima, y bajo qué licencia de verdad.** Licencias leídas **por
+bytes** desde `raw.githubusercontent.com`, liveza por `git ls-remote --exit-code`.
+
+| Plataforma | Repo | Licencia **leída por bytes** | Insignia | ★ | **Rama por defecto** | Push | Qué aporta a este plano |
+|---|---|---|---|---|---|---|---|
+| **Medplum** — backend sanitario FHIR-nativo | [medplum/medplum](https://github.com/medplum/medplum) | ✅ **Apache-2.0** — 9.765 B (`LICENSE.txt`) | `Apache-2.0` | **2.865** | `main` | **2026-12-12** | 🥇 **La base vendorizable del plano.** Ya en fichas de esta KB (74 menciones) |
+| **HAPI FHIR** — el servidor FHIR de referencia en Java | [hapifhir/hapi-fhir](https://github.com/hapifhir/hapi-fhir) | ✅ **Apache-2.0** — 11.357 B (`LICENSE.txt`) | `Apache-2.0` | **2.469** | **`master`** | 2026-12-11 | ✅ Donde se enchufa `trifork/hapi-fhir-export-client` para la exportación masiva |
+| **OpenEMR** — historia clínica y gestión de consulta | [openemr/openemr](https://github.com/openemr/openemr) | 🔴 **GPL-3.0** — **35.147 B** | `GPL-3.0` | **5.690** | **`master`** | **2026-12-12** | ⛔ No vendorizable en cerrado. Es el sistema con el que el paciente pide su historial en miles de consultas |
+| **ERPNext** — el ERP abierto más estrellado de GitHub | [frappe/erpnext](https://github.com/frappe/erpnext) | 🔴 **GPL-3.0** — **35.149 B** en **`develop/license.txt`** | `GPL-3.0` | **42.114** | **`develop`** | **2026-12-12** | ⛔ GPL. ⚠️ **Y desmiente la afirmación «ERPNext es MIT» que circula en material de vendors** |
+| **Frappe Health** — módulo sanitario sobre ERPNext | [frappe/health](https://github.com/frappe/health) | 🔴 **GPL-3.0** — **35.149 B** en **`develop/license.txt`** | — | — | **`develop`** | — | ⛔ GPL, hereda de ERPNext. ⚠️ **`search/repositories` devuelve HTTP 422 para este repo** (ver abajo) |
+| **OpenMRS** — la plataforma de HCE del sur global | [openmrs/openmrs-core](https://github.com/openmrs/openmrs-core) | ✅ **MPL-2.0** — 18.199 B (*«Mozilla»* en el bloque de título) | 🔴 **`NOASSERTION`** | **2.022** | **`master`** | 2026-12-11 | ⚠️ **Copyleft DÉBIL y por fichero**: utilizable junto a código propietario con cuidado. **La insignia dice `NOASSERTION` y la licencia es real** |
+| **LibreHealth EHR** | [LibreHealthIO/LibreEHR](https://github.com/LibreHealthIO/LibreEHR) | — | — | — | — | — | ⚠️ ALIVE por `ls-remote`, pero **HTTP 422 en `search/repositories`**: no puedo publicar sus metadatos |
+
+### 🔴🔴🔴 El defecto de instrumento de este fichero, y es el más caro de los tres de este pase: **LA CAJA DE LAS LETRAS**
+
+`raw.githubusercontent.com` **distingue mayúsculas de minúsculas.** El ecosistema Frappe nombra su
+licencia **`license.txt` en minúsculas** y su rama por defecto es **`develop`**. Resultado con la
+sonda heredada (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING` × `main`/`master`/`develop`):
+
+| Repo | Veredicto de la sonda heredada | Verdad medida |
+|---|---|---|
+| `frappe/erpnext` (**42.114★**) | 🔴 **«SIN FICHERO DE LICENCIA»** | **GPL-3.0, 35.149 B**, en `develop/license.txt` |
+| `frappe/health` | 🔴 **«SIN FICHERO DE LICENCIA»** | **GPL-3.0, 35.149 B**, en `develop/license.txt` |
+
+⇒ 📌 **Tres defectos de ortografía acumulados en un solo pase, y los tres se arreglan con la misma
+línea de código:** `LICENCE` británica (`Trend 153`), **ausencia de línea de título** (`Trend 153`) y
+ahora **minúsculas**. La sonda pasa a **(LICENSE|LICENCE|license|licence) × (sin ext|.md|.txt) +
+COPYING × (main|master|develop)**.
+
+🥇🥇 **Y el premio al control cruzado: estos 35.149 B son EXACTAMENTE la constante que `financial`
+`3034-R6` publicó para GPL-3.0.** Es decir: **la constante de `financial` era CORRECTA para su
+variante de fichero** (texto plano), y los 34.958 B que medí en `LICENSE.md` son otra variante
+(`Trend 152`). **Las dos cifras son ciertas; lo falso era tratar una sola como invariante de la
+licencia.** `openemr/openemr` da 35.147 B en `LICENSE` plano — 2 B de diferencia, misma licencia.
+
+### 🥇🥇 Y un hueco heredado que este fichero RESUELVE a medias: el `NO-ROW` de `financial` `T257` / `3033-G7` **no es un cero, es un ERROR HTTP 422**
+
+`financial` `3034-R9` midió que `NO-ROW` acertó 3 de 3 (los tres repos eran invenciones del operador)
+y dejó `OpenBB` como anomalía única. **Aquí la anomalía reproduce, y con el mecanismo aislado.**
+Misma forma de consulta, **mismo dueño**:
+
+| Consulta | Resultado |
+|---|---|
+| `repo:frappe/erpnext` | ✅ **FILA** (★42.114, `develop`) |
+| **`repo:frappe/health`** | 🔴 **HTTP 422 `Validation Failed`** — *«the listed users and repositories cannot be searched»* |
+| `repo:medplum/medplum` | ✅ **FILA** (★2.865, `main`) |
+| **`repo:LibreHealthIO/LibreEHR`** | 🔴 **HTTP 422** |
+
+**Y los dos repos que dan 422 están VIVOS:** `ls-remote` ALIVE en ambos, y `frappe/health` **sirve su
+fichero de licencia** por `raw`. ⇒ 📌 **`NO-ROW` y `422` son clases distintas y hay que tratarlas
+distinto: un `422` es un ERROR, no un resultado vacío. Un script que lea `.total_count` de un 422 no
+obtiene número, y uno que interprete «fallo = 0 repos» marca como inexistente un repo vivo de
+2.000★.** ⚠️ **Hipótesis NOMBRADA pero NO verificada (`G34-5b`): los dos repos con 422 podrían estar
+excluidos del índice de búsqueda por ser forks o renombrados —`LibreEHR` se describe como fork de
+OpenEMR y `frappe/health` como renombrado de `frappe/healthcare`—. No puedo confirmarlo porque
+`repos/{owner}/{repo}` está rechazado en esta sesión. Si la hipótesis se confirma, TODO censo de
+esta flota basado en `search/repositories` omite los forks de forma sistemática,** y en sanidad el
+fork **es** el mecanismo de distribución de las HCE.

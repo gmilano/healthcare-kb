@@ -2182,3 +2182,92 @@ la API pública de EUDAMED, según el README de `eudamed-mcp`, *«no tiene opera
 no requiere autenticación»*. ⇒ **El hueco no es de código: es de CANAL.** Mientras no se mida un
 canal de escritura autenticado (`G33-7`, **nominado**), **ningún agente puede cerrar el bucle**, y
 prometerlo en una propuesta sería prometer lo que no está verificado.
+
+
+## Pase 2026-12-12 (c34) — el substrato del **ACCESO DEL PACIENTE A SU HISTORIAL**: **la cuota permisiva más alta que esta flota ha medido (79,3 %) — y la cifra NO es propiedad del plano, es propiedad de mis seis consultas**
+
+**Censo del plano, medido y no supuesto.** 29 repos on-plano, liveza por `git ls-remote --exit-code`
+(**29/29 ALIVE**), licencia leída **por bytes** desde `raw.githubusercontent.com` sobre **21 rutas ×
+3 ramas** (con `LICENCE` británica añadida este pase, `Trend 153`):
+
+| Métrica del censo (N = 29) | Valor |
+|---|---|
+| **Permisivos verificados POR BYTES** (MIT ×14, Apache-2.0 ×8, CC0-1.0 ×1) | **23 — 79,3 %** |
+| Declaradamente NO permisivos (GPL-3.0 ×4, AGPL-3.0 ×2) | **6 — 20,7 %** |
+| **SIN FICHERO DE LICENCIA** (21 rutas × 3 ramas sondeadas) | **3** (`ignite-endpoints` 27★, `fhir-ipa`, `PrivacyExport`) |
+| De los permisivos, **con 0★** | **9** |
+
+🔴🔴 **AVISO METODOLÓGICO QUE VA ANTES DE LA CIFRA, Y SIN ÉL LA CIFRA NO ES COMPARABLE (`G34-8`):**
+el 79,3 % es la cuota permisiva **entre los repos on-plano que emergieron de 6 consultas nombradas,
+ordenadas por estrellas, top-20 cada una**. **No es una muestra aleatoria del plano**, y yo perseguí
+activamente los permisivos. `financial` midió 45,0 %, el plano de identidad de esta KB 29 % y UDI
+(`c33`) 40,0 % — **con funciones de selección distintas.** Publico la función porque `legal`
+`3038-R2` tiene razón: la cifra sola no vale nada.
+
+### 🥇🥇🥇 La pieza que hay que clonar primero, y el plazo que la hace urgente
+
+| Repo | Licencia por bytes | ★ | Rama | Push | LOC | Qué trae dentro | Veredicto |
+|---|---|---|---|---|---|---|---|
+| [wso2/reference-implementation-cms0057f](https://github.com/wso2/reference-implementation-cms0057f) | ✅ **Apache-2.0** — 11.356 B | **20** | `main` | 2026-10-27 | **37.107** (578 ficheros) | `bulk-export-client`, `cds-service`, `rule-engine`, `fhir-service`, `file-service`, `fhir-questionnaire-generation-pipeline`, `demo-backends` | 🥇 **EL ACTIVO DEL PASE.** Implementación de referencia de **todas** las provisiones de CMS-0057-F, de un vendor serio, Apache-2.0. **15 ficheros mencionan el deber: es implementación, no andamio** |
+
+**Por qué ahora:** el cumplimiento general de CMS-0057-F es **2027-01-01**, a **19 días de este
+pase**. ⚠️ Fecha **secundaria** y con variantes por tipo de pagador (`G34-3`).
+
+### El substrato por capas, con licencia leída por bytes
+
+**Capa 1 — exportación masiva (el mecanismo con el que se cumple el deber-artefacto)**
+
+| Repo | Licencia por bytes | ★ | Rama | Push | Nota |
+|---|---|---|---|---|---|
+| [smart-on-fhir/fhir-bulk-data-docs](https://github.com/smart-on-fhir/fhir-bulk-data-docs) | 🔴 **sin fichero de licencia** | **79** | `master` | 2021-01-13 | 🔴 **El techo de la capa es la ESPECIFICACIÓN, sin licencia y dormida desde 2021.** No vendorizable |
+| [smart-on-fhir/bulk-data-implementations](https://github.com/smart-on-fhir/bulk-data-implementations) | ✅ **Apache-2.0** — 11.356 B | 18 | `master` | 2026-08-03 | ✅ El índice oficial de clientes Bulk FHIR. Punto de partida |
+| [aehrc/fhir-bulk-java](https://github.com/aehrc/fhir-bulk-java) | ✅ **Apache-2.0** — **9.155 B** | 6 | `main` | 2026-07-30 | ✅ Cliente Java de Bulk Data Export, del CSIRO australiano. ⚠️ **9.155 B: Apache recortado, no canónico** (`Trend 152`) |
+| [trifork/hapi-fhir-export-client](https://github.com/trifork/hapi-fhir-export-client) | ✅ **MIT** — 1.063 B | 1 | `main` | 2026-11-16 | ✅ Exportación masiva sobre HAPI FHIR |
+
+**Capa 2 — el agregador personal (lo que el paciente usa de verdad)**
+
+| Repo | Licencia por bytes | ★ | Rama | Push | Veredicto |
+|---|---|---|---|---|---|
+| [cfu288/mere-medical](https://github.com/cfu288/mere-medical) | ✅ **MIT** — 1.061 B | **329** | `main` | **2026-12-12** | 🥇 **EL ÚNICO AGREGADOR PERSONAL VENDORIZABLE.** Agrega portales de pacientes por FHIR. ⚠️ **Su `LICENSE` NO contiene la cadena «MIT License»** y ciega a todo clasificador de título (`Trend 153`) |
+| [fastenhealth/fasten-onprem](https://github.com/fastenhealth/fasten-onprem) | 🔴 **GPL-3.0** — 34.958 B (`LICENSE.md`) | **2.795** | `main` | **2026-02-13** | ⛔ **El techo del plano, y es copyleft Y lleva DIEZ MESES sin un commit** (`Trend 150`) |
+| [LifeValue/HealthWallet.me](https://github.com/LifeValue/HealthWallet.me) | 🔴 **GPL-3.0** — 34.034 B | 76 | **`master`** | 2026-11-21 | ⛔ No vendorizable. Flutter, offline-first |
+| [jwilleke/yourphr](https://github.com/jwilleke/yourphr) | 🔴 **GPL-3.0** — 34.958 B | 26 | `main` | 2026-12-12 | ⛔ No vendorizable. Importa *bundles* FHIR exportados; **visor, no agregador** |
+| [nellcorp/medsource](https://github.com/nellcorp/medsource) | 🔴 **GPL-3.0** — 34.958 B | — | `main` | — | ⛔ No vendorizable |
+
+⇒ 📌 **4 de 5 agregadores personales son GPL. La capa que toca el dato del paciente deriva a copyleft
+de forma sistemática**, igual que la capa vertical de `c33` (`Trend 146`).
+
+**Capa 3 — el esquema obligatorio (USCDI / US Core) y la conversión**
+
+| Repo | Licencia por bytes | ★ | Push | Nota |
+|---|---|---|---|---|
+| [alvinhenrick/ccda2fhir](https://github.com/alvinhenrick/ccda2fhir) | ✅ **MIT** — 1.069 B | 1 | **2026-12-12** | ✅ Conversor C-CDA → FHIR R4 en **Rust**, US Core 6.1 / **USCDI v1 y v3**. Empujado hoy |
+| [argonautproject/USCDIV7](https://github.com/argonautproject/USCDIV7) | ✅ **MIT** — 1.065 B | 0 | 2026-10-19 | ✅ Diseño de US Core V10 para los elementos de **USCDI V7**. Es el borde del esquema |
+| [Healthedata1/USCDI5-Sandbox](https://github.com/Healthedata1/USCDI5-Sandbox) | ✅ **MIT** — 1.065 B | 1 | 2024-11-19 | ✅ IG de pruebas para perfiles USCDI5 |
+| [TerminologyHub/open-termhub](https://github.com/TerminologyHub/open-termhub) | ✅ **Apache-2.0** — 11.356 B (`LICENSE.txt`) | 2 | 2026-12-10 | ✅ Servicio de terminología FHIR en un contenedor. **Cubre el «tercer nivel» que `c32` midió** |
+| [onc-healthit/ccda-uscdi-certification-testdata](https://github.com/onc-healthit/ccda-uscdi-certification-testdata) | 🔴 **sin licencia** | 2 | 2026-08-28 | ⚠️ Datos de prueba de certificación, **del propio ONC** — y sin licencia |
+
+**Capa 4 — integración y plataforma**
+
+| Repo | Licencia por bytes | ★ | Push | Nota |
+|---|---|---|---|---|
+| [BioDream-LLC/perfuse](https://github.com/BioDream-LLC/perfuse) | ✅ **Apache-2.0** — 11.357 B | 3 | 2026-12-04 | ✅ Motor de integración sanitaria: HL7 v2, FHIR, DICOM **y X12**. El X12 es lo raro y lo que hace falta aquí |
+| [SmartHealthNetwork/shn-sdk](https://github.com/SmartHealthNetwork/shn-sdk) | ✅ **Apache-2.0** — 11.349 B | 2 | 2026-12-06 | ✅ SDK y CLI en **Go** para elegibilidad |
+| [node-on-fhir/node-on-fhir-v2](https://github.com/node-on-fhir/node-on-fhir-v2) | 🔴 **AGPL-3.0** — 31.678 B (`LICENSE.md`) | **90** | 2024-12-03 | ⛔ **El techo de la consulta `USCDI` y es AGPL.** Stack para apps «MACRA y 21st Century Cures compliant» |
+| [msampath/cms-0057-sandbox](https://github.com/msampath/cms-0057-sandbox) | 🔴 **AGPL-3.0** — 34.522 B | 1 | 2026-12-03 | ⛔ Demo end-to-end de CMS-0057 con datos públicos de BCBS IL |
+
+**Capa 5 — el dato sobre el incumplimiento (inusual y vendible)**
+
+| Repo | Licencia por bytes | ★ | Push | Nota |
+|---|---|---|---|---|
+| [fastenhealth/information-blocking-complaints](https://github.com/fastenhealth/information-blocking-complaints) | ✅ **CC0-1.0** — 7.047 B | 7 | 2026-10-22 | 🥇 **Copias públicas de las reclamaciones de *information blocking* presentadas ante el ONC.** Es el único corpus del plano sobre quién NO cumple. **CC0 ⇒ usable sin restricción** |
+
+### ⛔ Lo que parece substrato y no lo es
+
+| Repo | Por qué aparece | Por qué se descarta |
+|---|---|---|
+| [oracle-samples/ignite-endpoints](https://github.com/oracle-samples/ignite-endpoints) | 27★, el más estrellado de `"patient access" fhir`, de Oracle | 🔴 **Sin fichero de licencia en 21 rutas × 3 ramas** |
+| [HL7/fhir-ipa](https://github.com/HL7/fhir-ipa) | 6★, es la *International Patient Access IG* del propio HL7 | 🔴 **Sin fichero de licencia**; rama **`master`** |
+| [NationsEmpire/PrivacyExport](https://github.com/NationsEmpire/PrivacyExport) | Exporta los datos personales de un usuario en ZIP «conforme al art. 20» | 🔴 **Sin fichero de licencia**. Genérico, no sanitario |
+| [dwp/right-of-access-request](https://github.com/dwp/right-of-access-request) | MIT, organismo público, nombre = la frase jurídica | 🔴 **Plantilla GOV.UK sin rellenar; 0/115 ficheros mencionan el deber** (`Trend 154`) |
+| `healthkey-ai/phrame-org` | Una fuente lo describió como «Apache 2.0, OMOP CDM 5.4, FHIR R4» | 🔴 **INADJUDICABLE: handle derivado por mí de una URL de Pages**, `ls-remote` DEAD, `search/repositories` NO-ROW y el host de Pages bloqueado (`G34-6`, `Trend 155`) |

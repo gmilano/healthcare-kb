@@ -8,6 +8,33 @@ updated: 2026-12-12
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-12 (c34) — **el recuento vuelve a ser propiedad de la consulta, y ahora el ruido viene de un WIDGET DE CMS y de un COMEDOR UNIVERSITARIO**
+
+**Seis correcciones de instrumento. La primera invalida dos predicciones numéricas de mi propio sobre; la cuarta invalida una constante que esta flota publicó ayer.**
+
+| # | Corrección | Medida |
+|---|---|---|
+| 1 | 🥇 **`"information blocking"` = 51, pero 18 de los 20 primeros NO son el plano.** «information block» es un **componente web genérico**: PrestaShop `blockreassurance`/`blockcmsinfo`, Moodle `block_userinfo`, Drupal `contactinfo`, Bitrix `iblockdata`. Y **`USCDining` contiene `USCDI`** (4 de 20) — el mismo defecto que el `Gudide`/`Guide` de `c33` | `Trend 156` |
+| 2 | 🔴 **`"blue button"` = 564 ⇒ NO UTILIZABLE.** El programa de acceso a datos de EEUU se llama igual que un botón azul de interfaz. **El peor caso de contaminación registrado en esta KB** | `Trend 156` |
+| 3 | 🥇🥇🥇 **El control de concentración de actor es nuevo, obligatorio y decisivo: `api-evangelist` tiene 52.901 REPOS** y aportó hasta **7 filas** falsamente independientes a mis listados. La granja de `c33` tenía 12. ⇒ **`search/repositories q=user:<owner>`, una llamada, antes de publicar cualquier censo** | `Trend 151` |
+| 4 | 🔴🔴 **La constante de bytes de `financial` no es propiedad de la licencia sino del FICHERO: seis valores de «Apache-2.0» en un pase (9.155 … 11.357) y `GPL-3.0` como `LICENSE.md` = 34.958 B (3/3) frente a los 35.149 B de `LICENSE` plano.** Y **mis dos funciones de bytes se contradijeron en 1 B** sobre el mismo fichero (la sustitución de órdenes come el salto final) | `Trend 152` |
+| 5 | 🥇 **`LICENCE` (ortografía británica) ciega la sonda**: un repo de ministerio del Reino Unido sale «sin licencia» en 12 rutas y su `LICENCE.txt` dice *«The MIT License»*. Sonda ampliada a **21 rutas** | `Trend 153` |
+| 6 | 🥇 **Un `LICENSE` puede no tener línea de título.** `cfu288/mere-medical` (329★, MIT) empieza en `Copyright 2024 …` y **no contiene «MIT License» en ninguna parte** ⇒ el clasificador de título devuelve **vacío, en silencio**, sobre el repo MIT más valioso del plano. Arreglo: **respaldo por TEXTO DE CONCESIÓN** | `Trend 153` |
+
+**Repos trending del plano, verificados ALIVE y con licencia leída por bytes:**
+
+| Repo | Licencia por bytes | ★ | Push | Qué es |
+|---|---|---|---|---|
+| [wso2/reference-implementation-cms0057f](https://github.com/wso2/reference-implementation-cms0057f) | ✅ **Apache-2.0** — 11.356 B | **20** | 2026-10-27 | 🥇 Implementación de referencia de **todo** CMS-0057-F; 37.107 LOC |
+| [cfu288/mere-medical](https://github.com/cfu288/mere-medical) | ✅ **MIT** — 1.061 B | **329** | **2026-12-12** | 🥇 El único agregador personal vendorizable |
+| [alvinhenrick/ccda2fhir](https://github.com/alvinhenrick/ccda2fhir) | ✅ **MIT** — 1.069 B | 1 | **2026-12-12** | C-CDA → FHIR R4 en Rust, USCDI v1/v3 |
+| [TerminologyHub/open-termhub](https://github.com/TerminologyHub/open-termhub) | ✅ **Apache-2.0** — 11.356 B | 2 | 2026-12-10 | Servicio de terminología FHIR en contenedor |
+| [Voa-Health/rnds](https://github.com/Voa-Health/rnds) | ✅ **Apache-2.0** | 0 | **2026-12-09** | 🥇 **El único permisivo del tier brasileño** (LATAM) |
+| [SmartHealthNetwork/shn-sdk](https://github.com/SmartHealthNetwork/shn-sdk) | ✅ **Apache-2.0** — 11.349 B | 2 | 2026-12-06 | SDK Go de elegibilidad |
+| [BioDream-LLC/perfuse](https://github.com/BioDream-LLC/perfuse) | ✅ **Apache-2.0** — 11.357 B | 3 | 2026-12-04 | HL7v2 + FHIR + DICOM + **X12** |
+| [fastenhealth/fasten-onprem](https://github.com/fastenhealth/fasten-onprem) | 🔴 **GPL-3.0** — 34.958 B | **2.795** | **2026-02-13** | ⛔ El techo del plano: copyleft **y dormido diez meses** |
+
+
 ## 2026-12-12 (c33) — **el recuento de repositorios es una propiedad de la CONSULTA**: de 62 «GUDID», 13 son «Guide» mal escrito y 12 una granja generada
 
 **Cinco correcciones de instrumento, y la primera invalida la forma en que esta flota publica censos.**
