@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -1051,6 +1051,48 @@ devuelven 403 en `curl` y no resuelven en `WebFetch`). Direcciones fiables, prec
    **no estar validado** contra ningún conjunto de ICSR etiquetado (`G32-7`: cero acciones de
    ejecución observadas, pero el riesgo clínico no es el regulatorio).
 
+
+#### c33 · UDI — 🔴 **la región con el mandato MÁS ANTIGUO del planeta y, por eso, la que ya no tiene urgencia que vender**
+
+**El deber está cerrado desde hace cuatro años.** La FDA escalonó UDI por clase de riesgo: los
+implantables y de soporte vital debían estar en **GUDID el 2015-09-24**, y el último tramo —clase I
+y no clasificados— cerró **etiquetado el 2022-09-24** y **presentación a GUDID el 2022-12-08**
+(secundario, `G33-2`). **Todas las fechas UDI de EEUU han pasado.** No encontré ningún plazo UDI
+nuevo en 2026.
+
+⇒ 📌 **Consecuencia comercial, y es incómoda: en Norteamérica UDI NO es una venta de cumplimiento,
+porque no queda fecha que meter miedo.** Es una venta de **calidad de dato y de reutilización**:
+AccessGUDID es público y consultable, y la capa que lo lee tiene licencia limpia
+([MedicalMundi/php-access-gudid-consumer](https://github.com/MedicalMundi/php-access-gudid-consumer),
+MIT verificado por bytes; [ikmdev/gudid-data](https://github.com/ikmdev/gudid-data), Apache-2.0).
+
+🔴 **Y el hallazgo de método que NA aporta al plano: es la región donde el corpus está más
+contaminado.** De los 62 repos que `GUDID` devuelve, **25 no son el plano** (13 subcadena, 12 granja
+generada, `Trend 139`/`Trend 140`). **La oferta estadounidense real son ~37 repos y su techo es de
+2★.** Una propuesta que presuma de «decenas de proyectos open source» sobre este registro está
+contando misiles de Unity y guías de senderismo.
+
+**Lo que sí se mueve en NA, y es el contexto que paga:** la FDA llevaba **1.524 dispositivos con IA
+autorizados** a mediados de 2026, ~3/4 en radiología; **ninguno de IA generativa**, aunque en marzo
+de 2026 concedió designación *breakthrough* a una aplicación genAI de cara al paciente (RecovryAI) y
+abrió expediente público sobre genAI el **2026-08-18**. El **QMSR** —la armonización del sistema de
+calidad con ISO 13485— **entró en vigor el 2026-02-02**, y la guía final de ciberseguridad de
+dispositivos salió en **febrero de 2026**. Canadá publicó guía final revisada de dispositivos con
+aprendizaje automático en **abril de 2026**, con **PCCP** para que los cambios autorizados no
+obliguen a enmendar la licencia. Todo secundario (`G33-2`).
+
+##### Opportunities — el expediente de CALIDAD DE DATO sobre un registro ya obligatorio · North America
+
+1. **Auditoría de coherencia GUDID ↔ etiqueta ↔ ERP del cliente.** El deber está cumplido sobre el
+   papel desde 2022; **lo que nadie ha medido es si el registro sigue diciendo la verdad** cuatro
+   años después de la carga inicial. Entregable: un informe de divergencias. Pila: `gudid-data`
+   (Apache-2.0) + `php-access-gudid-consumer` (MIT) + `gs1-syntax-engine` (Apache-2.0, 54★) para
+   validar el carrier.
+2. **El tercer nivel cuesta 30 USD para un piloto.** Un GTIN suelto de GS1 US son **30 USD sin
+   renovación**; el prefijo de empresa empieza en 250 USD + 50 USD/año (`Trend 142`, secundario
+   `G33-4`). ⇒ **No hay excusa de coste para no construir el piloto con identificadores reales.**
+3. ⛔ **Lo que NO hay que vender aquí: un agente que presente expedientes.** No tengo medida ninguna
+   API pública de ESCRITURA (`G33-7`). Prometerlo es prometer un canal no verificado.
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -1996,6 +2038,65 @@ EXISTE.**
 5. ⚠️ **No prometer cumplimiento del 520/2012 ni de módulos GVP concretos:** no se han leído
    (`Trend 138`). Vender la **pasarela**, que sí está medida.
 
+
+#### c33 · UDI — 🥇🥇🥇 **la región donde el deber ACABA DE NACER: EUDAMED se volvió obligatorio hace SIETE MESES y el plazo de legados cayó 14 DÍAS antes de este pase**
+
+**La inversión regional completa respecto a `c32`.** En farmacovigilancia APAC tenía el mandato más
+antiguo y EMEA la pasarela más estricta. **En UDI, EMEA tiene el mandato MÁS NUEVO del mundo
+desarrollado**, y eso lo convierte en la única región con urgencia real que vender:
+
+| Hito | Fecha | Estado |
+|---|---|---|
+| Decisión de la Comisión que declara funcionales los módulos | **2025-11-26** (Decisión (UE) 2025/2371) | secundario |
+| **Módulos obligatorios** (registro de actores, **UDI/dispositivos**, organismos notificados y certificados, vigilancia del mercado) | **2026-05-28**, por las transitorias del **Reglamento (UE) 2024/1860** | secundario |
+| Dispositivos nuevos: registro en el módulo UDI **antes** de la puesta en el mercado | **2026-05-28** | secundario |
+| **Dispositivos legados** aún comercializados | **2026-11-28** (algunas fuentes: 27-nov) | 🔴 **cayó hace 14 días; sin verificar** (`G33-6`) |
+| Módulos de vigilancia e investigaciones clínicas | **NO obligatorios todavía** | la nota de funcionalidad se preveía para Q4 2026, propuesta |
+
+⇒ 📌 **Comparación que es la frase de apertura de cualquier propuesta EMEA: EEUU cerró la
+presentación a GUDID el 2022-12-08; la UE cerró la equivalente el 2026-05-28. Son TRES AÑOS Y MEDIO
+de diferencia, y la UE lleva siete meses, no diez años, con el deber vivo.**
+
+🥇 **Y EMEA es, además, donde está la oferta real: `EUDAMED` devuelve 72 repos frente a los 37 reales
+de `GUDID`** (ambos totales validados con el test de partición, `Trend 139`). **Predije 25 ± 6 y
+fallé por 2,9× (`33-P2`): la capa europea es casi el doble que la americana, y está viva** —
+`lixeon2046/eudamed-prrc-crawler` con push de **2026-12-04**, `Charles-Fang-95/EUDAMEDbulkupload`
+de **2026-11-23**, `Delapro/EUDAMED` de **2026-11-09**.
+
+🔴 **La trampa de licencia está aquí, no en NA.** El único servidor MCP del plano
+([tkausch/eudamed-mcp](https://github.com/tkausch/eudamed-mcp)) y su cliente Swift son **PolyForm
+Noncommercial 1.0.0** bajo insignia `NOASSERTION` (`Trend 141`), y el repo más estrellado
+([openregulatory/eudamed-api](https://github.com/openregulatory/eudamed-api), 20★) **no tiene
+fichero de licencia**. **De las 13 piezas EUDAMED medidas, 5 no tienen concesión alguna y 3 son no
+permisivas.**
+
+**Vecindario regulatorio que encarece el proyecto:** MDR/IVDR y AI Act se solapan y la industria
+europea habla de un «modelo de ciclo de vida continuo»; una propuesta movería MDR/IVDR del anexo I
+sección A a la B del AI Act para que la mayoría de dispositivos con IA cumplan principalmente por
+MDR/IVDR. **Las fuentes se contradicen sobre el calendario del AI Act** (un *Digital Omnibus* que
+llevaría las obligaciones de alto riesgo en dispositivos a agosto de 2028 frente a quien sostiene
+que el grueso se aplica desde el 2026-08-02): **no citable** sin primario. El **EHDS** empezó a
+aplicarse de forma escalonada en marzo de 2026. Suiza es destino aparte: existe
+[zdavatz/eudamed2swissdamed](https://github.com/zdavatz/eudamed2swissdamed) (GPL-3.0) sólo para
+convertir a **Swissdamed**.
+
+##### Opportunities — el expediente del PLAZO QUE ACABA DE VENCER · EMEA
+
+1. 🥇 **Barrido de legados post-28-nov-2026.** Es la oferta más urgente del plano entero: todo
+   fabricante con cartera anterior a mayo de 2026 tenía que registrarla y **el plazo acaba de
+   pasar**. Entregable: inventario de huecos UDI-DI + XML de carga masiva. Pila:
+   [Widaeus/eudamed-toolkit](https://github.com/Widaeus/eudamed-toolkit) (MIT por bytes) +
+   [ankit28200/eudamed-xml-bulk-converter](https://github.com/ankit28200/eudamed-xml-bulk-converter)
+   (**sin licencia — copiar la FORMA, offline en navegador, no el código**) +
+   `gs1-syntax-engine` (Apache-2.0). **Primero verificar `G33-6`.**
+2. **Vigilancia del registro ajeno como producto.** EUDAMED es **público y de sólo lectura sin
+   autenticación**: se puede vigilar la cartera de un competidor, o la propia cadena de suministro.
+   Ya hay forma de referencia: `nicholasfitzhugh/EUDAMED_surveil` y
+   `dandr94/eudamed-economic-operators-scraper` (MIT).
+3. **Rastreo de PRRC.** La persona responsable del cumplimiento normativo es un campo de EUDAMED:
+   `lixeon2046/eudamed-prrc-crawler` (MIT, push 2026-12-04) demuestra que es extraíble. Entregable
+   de *due diligence* en M&A de medtech europeo.
+4. ⛔ **No adoptar `eudamed-mcp`.** Sustituirlo por `eudamed-toolkit` + MCP propio (`P127`).
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -2969,6 +3070,44 @@ conversacional. Ambos de grupos APAC. ⛔ En cambio [sStonemason/RET-CLIP](https
 4. ⚠️ **Singapur separa responsabilidades por ROL.** Una propuesta que no diga qué responsabilidad
    asume Globant como «desarrollador» frente a la del «deployer» no es evaluable allí.
 
+
+#### c33 · UDI — 🥇 **la región que todavía tiene plazos POR VENIR, y la única donde el emisor del identificador puede no ser GS1**
+
+**Es la única región del plano con fechas futuras**, y por tanto la única donde la venta de
+cumplimiento sigue abierta por años:
+
+| País | Estado medido (secundario, `G33-2`) |
+|---|---|
+| **China (NMPA)** | Despliegue escalonado. En **marzo de 2026** NMPA + Comisión Nacional de Salud + Administración de Seguridad Sanitaria anunciaron fases adicionales para el resto de **clase II** y los **IVD de clase I**. Una fuente da **junio de 2026** para clase II + IVD clase I y **junio de 2029** para toda la clase I; otra titula «expansión 2027/2029». 🔴 **CONTRADICCIÓN SIN RESOLVER (`G33-3`): no citar fecha china** |
+| **Japón (MHLW/PMDA)** | Requisitos de código de barras **en vigor desde 2022-12-01**, con excepciones por tipo. Usa **estándares GS1** y base de registro (**J-Med Net**) |
+| **Corea del Sur (MFDS)** | UDI y trazabilidad **operativos** |
+| Taiwán, Arabia Saudí | Wikipedia los lista con sistema UDI; **no verificado** (`G33-9`) |
+
+🥇 **La particularidad que sólo APAC tiene, y que rompe un supuesto que una propuesta daría por
+hecho: en China las agencias emisoras acreditadas incluyen CIIA y ZIIA además de GS1.** ⇒ 📌 **El
+tercer nivel de `Trend 142` no es «GS1» — es «la agencia emisora acreditada en esa jurisdicción».**
+Un diseño que codifique GTIN/GS1 como única fuente de identificador **no entra en China.** Esa es la
+diferencia de arquitectura, no de configuración, y es el tipo de hallazgo que hay que poner en la
+primera página de un proyecto multirregión.
+
+🔴 **Y el contraste de oferta: APAC tiene el mandato más largo por delante y la capa de código más
+delgada del plano.** La única pieza APAC-origen que medí es
+[pitang1965/gudid-search](https://github.com/pitang1965/gudid-search) (japonés, consulta openFDA
+por nombre de empresa) — **1★ y SIN FICHERO DE LICENCIA**. No encontré ninguna pieza open source
+para NMPA UDI ni para J-Med Net. **Mandato vivo, oferta ausente: el hueco de producto más grande
+del plano está aquí.**
+
+##### Opportunities — el expediente MULTI-EMISOR, que es un problema de diseño · APAC
+
+1. 🥇 **Capa de abstracción de agencia emisora.** Un cliente con cartera global necesita emitir
+   GS1 en EEUU/UE/Japón y **CIIA/ZIIA en China**. Entregable: un adaptador con el emisor como
+   parámetro. Pila: `gs1-syntax-engine` (Apache-2.0) para el lado GS1 + un resolutor propio.
+   **Vender el diseño, no la configuración** (`P128`).
+2. **El plazo chino como ancla temporal, con la fecha abierta.** Hay fases para el resto de clase II
+   e IVD clase I y un horizonte de 2029 para clase I. **Resolver `G33-3` contra el texto NMPA antes
+   de poner una fecha en una diapositiva.**
+3. **Japón es el único con base y estándar estables desde 2022**: es el mejor sitio para construir
+   la referencia y portarla, igual que `c32` recomendó vender la plantilla japonesa de E2B(R3).
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -4051,6 +4190,54 @@ fecha, **ningún instrumento nacional** (`G31-7`).
    (`pharmacovigilance`, 1.957 repos) y el techo del plano es estadounidense y está parado desde
    2024. **Mi predicción sellada `32-P8` acertó, y es el enésimo pase consecutivo en que acierta.**
 
+
+#### c33 · UDI — 🥇🥇 **LATAM tiene el deber de MARCAR vivo ESTE AÑO y el de TRANSMITIR a TRES AÑOS DE DISTANCIA: vender el pipeline de presentación aquí es vender un cumplimiento que Brasil no debe todavía**
+
+**Brasil es el plano, y su estructura es distinta a la de las otras tres regiones.** RDC 591/2021
+fijó el calendario de UDI, **RDC 884/2024 lo prorrogó un año**, y la **IN 426/2026** creó la base
+**SIUD** (secundario, con conflicto declarado en `G33-5`):
+
+| Obligación | Clase IV | Clase III | Clase II | Clase I |
+|---|---|---|---|---|
+| **Marcado** en etiqueta/envase | 2025-07-10 | **2026-01-10** ✅ *vivo este año* | 2027-01-10 | 2028-01-10 |
+| Marcado permanente (reutilizables) | 2027-07-10 | +2 años | +2 años | +2 años |
+| **Transmisión de datos a SIUD** | **~2029** | | | **~2032** |
+
+**SIUD + IN 426/2026 en vigor desde 2026-03-01** según varias fuentes, con la obligación de
+transmitir el **UDI-DI antes de que el dispositivo llegue al mercado**; una nota de 2025 decía que
+la IN aún no estaba publicada. 🔴 **Conflicto declarado, no resuelto (`G33-5`).**
+
+⇒ 🥇🥇 **LA INVERSIÓN ESTRUCTURAL, Y ES LA FRASE VENDIBLE DEL PASE PARA LATAM: en Brasil el deber de
+MARCAR llega AÑOS ANTES que el deber de TRANSMITIR.** Clase III ya debe llevar UDI en el rótulo
+desde **enero de 2026**; la transmisión comercial escalonada no empieza hasta **~2029**. **En la UE
+y en EEUU las dos mitades llegaron casi juntas; en Brasil están separadas por tres años.**
+📌 **Por tanto el producto brasileño de 2026 es una herramienta de ETIQUETA Y MARCADO —generación,
+validación y verificación del carrier— NO un pipeline de presentación a base de datos.** Vender hoy
+un *submission pipeline* a SIUD es exactamente el error que `financial` pase 33 cazó al apuntar un
+dosier de reservas a Brasil y que `legal` pase 37 cazó al apuntar un dosier del Anexo III a un
+despacho privado: **vender un cumplimiento que la ley local no exige aún.**
+
+🔴 **Oferta LATAM-origen: CERO.** No encontré ni un repositorio de origen latinoamericano para UDI,
+RDC 591, SIUD ni ANVISA en todo el censo. `RDC 591` devuelve **0** ocurrencias en esta KB antes de
+este pase y no localicé código. **Es el mismo patrón que `c32` midió en farmacovigilancia (un único
+artefacto y archivado) y que el plano de identidad midió antes: la región con la obligación más
+fechada es la que menos código produce.**
+
+##### Opportunities — el expediente del MARCADO, no de la presentación · LATAM
+
+1. 🥇 **Validador de carrier UDI para clase III brasileña, desplegable ya.** El deber está vivo
+   desde 2026-01-10. Entregable: validación de UDI-DI + UDI-PI contra el estándar del emisor, con
+   informe por SKU. Pila: [gs1/gs1-syntax-engine](https://github.com/gs1/gs1-syntax-engine)
+   (Apache-2.0, 54★, es **del propio GS1**) + [galenzo17/gs1-go](https://github.com/galenzo17/gs1-go)
+   (MIT, sin dependencias, cabe en un *sidecar*). **Ambos ya estaban en esta KB: aquí se reutilizan,
+   no se descubren.**
+2. **Preparación de clase II con 12 meses de margen.** El plazo es 2027-01-10: es la única ventana
+   del plano donde se puede vender preparación en vez de remedio.
+3. ⛔ **NO vender transmisión a SIUD como urgencia.** Está a ~2029 para clase IV y ~2032 para clase I
+   (y esos plazos son de blog comercial, `G33-5`). **Ofrecerlo como deber inminente es falso.**
+4. **El gancho que `c32` dejó servido y aquí aplica igual:** la CFM 2.454/2026 brasileña obliga a
+   registrar el uso de IA y a comunicarlo al paciente ⇒ si se automatiza la verificación de UDI con
+   IA, **el registro de que se automatizó es parte del entregable, por ley.**
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -6897,3 +7084,37 @@ comerciales, **139–37.035 USD** comercial, una suscripción por empresa) está
 | Vigilancia de la *guidance* que define el deber | 🔴 **0 repos en GitHub** |
 | Validación contra ICSR etiquetado | 🔴 declarada ausente por el propio pipeline de referencia |
 | Oriente Medio y África | 🔴 **sin medir** (`G32-9`) |
+
+## Pase 2026-12-12 (c33) — el plano de la **identificación única de dispositivos**: **el deber es el mismo en cuatro regiones y la FECHA no — y la región con el mandato más nuevo es EMEA, que es lo contrario de lo que `c32` midió**
+
+**El plano.** Marcar cada dispositivo médico con un identificador único y registrarlo en una base de
+datos estatal. Séptimo plano de la familia «mantener / saber lo que declaraste».
+
+**El mapa en una tabla, que es lo que se lleva a una reunión:**
+
+| Región | Instrumento | Estado del deber | Oferta open source real | Qué vender |
+|---|---|---|---|---|
+| **North America** | FDA UDI Rule / **GUDID** | 🔴 **CERRADO desde 2022-12-08** (último tramo). Nada nuevo en 2026 | **~37 repos reales** de 62 devueltos; techo 2★ | calidad de dato, no cumplimiento |
+| **EMEA** | MDR 2017/745 + Reg. (UE) **2024/1860** / **EUDAMED** | 🥇 **ABIERTO Y NUEVO: obligatorio 2026-05-28; legados 2026-11-28, hace 14 días** | **72 repos**, los más vivos del plano | barrido de legados, urgencia real |
+| **APAC** | NMPA / MHLW-PMDA / MFDS | 🥇 **FUTURO**: China por fases (jun-2026 y jun-2029, **contradicho**), Japón desde 2022-12-01, Corea operativo | casi nula; 1 pieza japonesa, 1★, sin licencia | abstracción **multi-emisor** (CIIA/ZIIA ≠ GS1) |
+| **LATAM** | ANVISA RDC 591/2021 + RDC 884/2024 + IN 426/2026 / **SIUD** | **MARCADO vivo (clase III desde 2026-01-10)**; **TRANSMISIÓN ~2029-2032** | 🔴 **CERO de origen LATAM** | **etiqueta y marcado**, nunca presentación |
+
+🥇 **La asimetría vendible, y es nueva respecto a todo lo que esta KB tiene escrito:**
+**el mismo deber está en cuatro estados distintos del ciclo de vida a la vez** — cerrado en NA,
+recién nacido en EMEA, por venir en APAC, y **partido en dos mitades separadas por tres años en
+LATAM**. ⇒ **No existe un producto UDI global: existen cuatro productos y comparten un parser.**
+
+🔴 **La inversión respecto a `c32`, explícita porque contradice una conclusión publicada:** en
+farmacovigilancia APAC tenía el mandato más antiguo (E2B(R3) desde 2019) y EMEA la pasarela más
+estricta. **En UDI es EMEA quien acaba de empezar y NA quien lleva cuatro años cerrado.**
+⇒ 📌 **«EMEA tiene el instrumento, APAC la implementación» NO es una ley de la flota: es una
+propiedad del plano. Medirlo cada vez.**
+
+**El tercer nivel, confirmado y re-dimensionado** (`Trend 142`): el identificador lo emite una
+agencia privada acreditada. GS1 US cobra **30 USD por un GTIN suelto sin renovación** y
+**250–10.500 USD de alta + 50–2.100 USD/año por prefijo de empresa** (secundario, `G33-4`).
+**Para un piloto el tercer nivel cuesta 30 USD; para un catálogo es una partida anual.**
+
+**Tamaño de mercado: no doy cifra.** No localicé ninguna fuente primaria de mercado UDI y las
+secundarias del sector no son comparables entre sí. **Un número inventado aquí sería peor que el
+silencio** — misma política que `G32-9` de `c32` y `3033-G9` de `financial`.

@@ -1,12 +1,45 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-12-12 (c33) — **el recuento de repositorios es una propiedad de la CONSULTA**: de 62 «GUDID», 13 son «Guide» mal escrito y 12 una granja generada
+
+**Cinco correcciones de instrumento, y la primera invalida la forma en que esta flota publica censos.**
+
+| # | Corrección | Medida |
+|---|---|---|
+| 1 | 🥇 **Un total verdadero puede no medir el plano.** `GUDID` = 62, **validado REAL** por el test de partición (57 + 5). Y aun así **25 de 62 no son el plano**: 13 por subcadena (`Gudide` = «Guide» mal escrito, apellidos `Gudidevini`/`gudida`) + 12 de granja generada. Plano real: **37** | `Trend 139` |
+| 2 | 🥇 **El discriminante de `c32` falla**: la granja tiene **9 dueños distintos**, 0★ de techo y 12/12 creados en 2025-26 ⇒ aprueba las cuatro casillas de «enjambre recién nacido» y **no es oferta**. «Dueños distintos» mide **cuentas**, no actores | `Trend 140` |
+| 3 | 🔴 **`users/*` y `repos/{owner}/{repo}` ahora dan 403** para repos no adjuntos ⇒ **`search/repositories` es el ÚNICO canal de metadatos**, y es justo el del punto ciego inmedible de `financial` `T257`. **Se perdió el canal de verificación independiente** | `Trend 143` |
+| 4 | 🔴 **Reproduje la trampa de rama de `c32` en este mismo pase.** Codifiqué `main` y `gs1/GS1_DigitalLink_Resolver_CE` salió «sin licencia» en 4 rutas; su rama es **`master`**, con `LICENSE` de **11.357 B** — un byte-count **que esta KB ya tenía bien**. Tercer pase que muerde | `Trend 143` |
+| 5 | 🔴 **Defecto en la sonda heredada `P124`, hallado por EJECUTARLA**: una línea `Copyright` delante de la concesión ciega la clasificación por primera frase. `crewAIInc/crewAI` es **MIT** (norm. 1.020 B / `fe2a9817987f`) y la regla heredada **no lo ve** | `Trend 144` |
+
+### Repos que entran en el radar esta semana
+
+| Repo | Licencia por bytes | ★ | Push | Nota |
+|---|---|---|---|---|
+| [phax/phase4](https://github.com/phax/phase4) | **Apache-2.0** raw **10.173 B** → canónico `2fe6060f4405`, colapsado `efc42672d5e2` | 247 | **2026-12-11** | 🔬 **Longitud cruda que esta flota NO había registrado** (le falta el apéndice) y aun así da los dos constantes exactos. AS4 genérico: **no es del plano**, aparece porque EUDAMED usa AS4 |
+| [lixeon2046/eudamed-prrc-crawler](https://github.com/lixeon2046/eudamed-prrc-crawler) | **MIT** → `fe2a9817987f` | 1 | **2026-12-04** | La pieza más fresca del plano |
+| [Charles-Fang-95/EUDAMEDbulkupload](https://github.com/Charles-Fang-95/EUDAMEDbulkupload) | 🔴 ninguna | 2 | **2026-11-23** | Carga masiva; sin concesión |
+| [Delapro/EUDAMED](https://github.com/Delapro/EUDAMED) · [Delapro/GUDID](https://github.com/Delapro/GUDID) | **MIT** 1.061 B → `fe2a9817987f` | 6 · 0 | 2026-11-09 · 2026-10-20 | Mismo autor, los dos registros; **las dos piezas MIT mejor mantenidas que cubren ambos lados** |
+| [ikmdev/gudid-data](https://github.com/ikmdev/gudid-data) | **Apache-2.0** 11.357 B → `efc42672d5e2` | 0 | 2026-06-28 | Substrato de datos con concesión limpia |
+| [entius84/qms-baseline](https://github.com/entius84/qms-baseline) | 🔴 **declaración PARTIDA** de 1.002 B: Apache-2.0 código + **CC BY-SA 4.0 SOPs** | — | 2026 | **Decimosegunda causa de lectura errónea**: dice «Apache» y **no trae `TERMS AND CONDITIONS`** ⇒ no es la licencia |
+| [tkausch/eudamed-mcp](https://github.com/tkausch/eudamed-mcp) | 🔴 **PolyForm NC 1.0.0** → **4.218 B / `f9182283a36f`** | 2 | 2026-10-30 | 🆕 **Causa nueva de `NOASSERTION`.** PolyForm vive en **687 repos** de GitHub |
+
+**Vocabulario que FUNCIONÓ:** `EUDAMED` (72, acuñado y limpio), `"UDI-DI"` (98), `GTIN` (827),
+`AccessGUDID` (9), `HIBCC` (10), `"PolyForm Noncommercial"` (687).
+**MUERTO o contaminado:** 🔴 **`UDI` en `grep` — 366 por subcadena frente a 4 con frontera de
+palabra, inflación 91,5× por `estudio`/`auditoría`/`studio`/`auditable`/`audit`/`adjudicación`: la
+peor mina que esta KB ha medido**; `GUDID` (62, el 40 % fuera del plano); `"Basic UDI-DI"` = **0**
+pese a ser el término del propio certificado europeo, frente a `"UDI-DI"` = 98 ⇒ **el vocabulario
+legal y el de ingeniería no se cruzan**, enésima instancia; `"unique device identification"` = 9,
+nueve veces menos que su propia sigla. **Controles inventados: 0/0/0.**
 
 ## 2026-12-11 (c32) — **el hash colapsado de Apache es el ÚNICO de los tres instrumentos que acierta**, probado con el caso que a `financial` no se le pudo presentar — más la prueba de que **una corrección que esta KB publicó en `c29` no se aplicó, ni siquiera por mí**, y un **recuento verdadero que se disfraza de tope**
 

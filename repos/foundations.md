@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -2131,3 +2131,54 @@ análisis de VigiBase. El detector no la conoce; el equipo jurídico sí deberí
 - ⚠️ `UtkaarshS/e2br3` **lee** R3 pero no lo **escribe** (declarado por su propio README en 0.1), y
   `devopam/icsrmaker` lo escribe pero tiene 0★. **La pareja funciona; ninguna de las dos mitades
   tiene usuarios.**
+
+## Pase 2026-12-12 (c33) — el substrato de la **IDENTIFICACIÓN ÚNICA DE DISPOSITIVOS**: **la capa que LEE los registros existe y es permisiva; la que ESCRIBE en ellos no existe, y no por falta de código**
+
+**Censo del plano, medido no supuesto.** 20 repos realmente sobre el plano, licencia leída por
+bytes desde `raw.githubusercontent.com`, liveza por `git ls-remote`:
+
+| Métrica del censo (N = 20) | Valor |
+|---|---|
+| **Permisivos verificados POR BYTES** (MIT ×7, Apache-2.0 ×1) | **8 — 40,0 %** |
+| **SIN FICHERO DE LICENCIA** (8 rutas + 7 manifiestos sondeados) | **7 — 35,0 %** |
+| Declaradamente NO permisivos (PolyForm-NC ×2, GPL-3.0 ×2, GPL-2.0 ×1) | **5 — 25,0 %** |
+
+⇒ 📌 **Tercera industria consecutiva que refuta «el open source es permisivo por defecto»:
+`financial` midió **45,0 %**, el plano de identidad de esta KB **29 %**, y UDI **40,0 %**. Sellé
+`33-P4` = 55 % ± 13 pp y fallé por **2,0 pp** por debajo de la banda.** El fallo es útil: un acierto
+en 42 % habría confirmado una creencia falsa.
+⚠️ **Y la cifra es «de la población visible por búsqueda»** (`financial` `T257`), que en este pase
+es más grave que nunca porque **`search/repositories` es ya el único canal de metadatos que queda**
+(`Trend 143`).
+
+### Piezas fundacionales del plano, por capa
+
+| Capa | Repo | Licencia (bytes) | ★ | Rama | Push | Por qué es fundacional |
+|---|---|---|---|---|---|---|
+| **Carrier / sintaxis UDI** | [gs1/gs1-syntax-engine](https://github.com/gs1/gs1-syntax-engine) | **Apache-2.0** 10.173 B → colapsado `efc42672d5e2` | 54 | `main` | — | **Es del propio GS1**: la validación de referencia del identificador que la ley obliga a emitir |
+| Carrier en Go, sin dependencias | [galenzo17/gs1-go](https://github.com/galenzo17/gs1-go) | **MIT** | 2 | — | — | Cabe en un *sidecar*; ya en esta KB |
+| Resolutor de GS1 Digital Link | [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE) | **Apache-2.0** 11.357 B | 66 | 🔴 **`master`** | 2026-11-02 | Comunidad oficial. ⚠️ **`main` NO EXISTE: ver la trampa de rama en `Trend 143`** |
+| **Lectura de EUDAMED** | [Widaeus/eudamed-toolkit](https://github.com/Widaeus/eudamed-toolkit) | **MIT** 1.070 B → `fe2a9817987f` | 0 | `main` | 2026-08-19 | ✅ **La base limpia del plano europeo** |
+| Documentación de la API de EUDAMED | [openregulatory/eudamed-api](https://github.com/openregulatory/eudamed-api) | 🔴 **ninguna** | 20 | `master` | 2025-04-26 | El más estrellado y **sin concesión**: documentación, no dependencia |
+| Auditoría comunitaria de EUDAMED | [openregulatory/eudamed-audit](https://github.com/openregulatory/eudamed-audit) | 🔴 **ninguna** | 4 | `master` | 2024-11-07 | Útil como fuente de huecos del propio registro |
+| **Lectura de GUDID** | [MedicalMundi/php-access-gudid-consumer](https://github.com/MedicalMundi/php-access-gudid-consumer) | **MIT** 1.069 B → `fe2a9817987f` | 2 | `main` | 2024-03-05 | La pieza GUDID mejor licenciada |
+| Datos GUDID empaquetados | [ikmdev/gudid-data](https://github.com/ikmdev/gudid-data) | **Apache-2.0** 11.357 B → `efc42672d5e2` | 0 | `main` | 2026-06-28 | Substrato de datos con concesión limpia |
+| **Mensajería AS4 (transporte UE)** | [phax/phase4](https://github.com/phax/phase4) | **Apache-2.0** 10.173 B → `efc42672d5e2` | **247** | `master` | 2026-12-11 | El repo más grande que la consulta devuelve, y **NO es del plano**: es AS4 genérico. Ver la nota de frontera |
+| **Ontología del registro** | [shd8/eudamed-onto](https://github.com/shd8/eudamed-onto) · [mariaisabelsoler/eudamed-mdr-ivdr-ontology](https://github.com/mariaisabelsoler/eudamed-mdr-ivdr-ontology) | 🔴 ninguna | 0 | `main` | 2026 | Dos intentos independientes de ontologizar MDR/IVDR: señal de que el modelo de datos duele |
+
+🔴 **NOTA DE FRONTERA, y la declaro porque es donde se esconde el razonamiento motivado.** Sellé
+`33-P3` = «el techo de estrellas de la capa de REGISTRO es ≤ 60★». **Con frontera estricta
+(artefactos de registro UDI) el techo es 20★ → ACIERTO. Incluyendo todo lo que la consulta devuelve,
+`phax/phase4` tiene 247★ → FALLO.** Doy las dos lecturas en vez de elegir la que me conviene:
+`phase4` es un cliente/servidor **AS4** de propósito general que aparece porque EUDAMED usa AS4 para
+intercambio, no porque trate de UDI. ⇒ 📌 **Un «techo de estrellas» no está definido hasta que la
+frontera del plano lo está, y la frontera es exactamente donde cabe hacer trampa.**
+
+### El hueco de substrato, que es el hallazgo negativo del pase
+
+**Las 20 piezas LEEN. Ninguna ESCRIBE.** Búsqueda, extracción, conversión a XML, ontologías,
+vigilancia — todo del lado de la consulta. **Cero agentes de presentación.** La causa medida es que
+la API pública de EUDAMED, según el README de `eudamed-mcp`, *«no tiene operaciones de escritura y
+no requiere autenticación»*. ⇒ **El hueco no es de código: es de CANAL.** Mientras no se mida un
+canal de escritura autenticado (`G33-7`, **nominado**), **ningún agente puede cerrar el bucle**, y
+prometerlo en una propuesta sería prometer lo que no está verificado.

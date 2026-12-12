@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -4186,3 +4186,142 @@ part 'openfda'   # total=1360 0★=1127 >=1★=233 suma=1360 REAL ✅ <- control
 DATO VERDADERO por prudencia.** `FAERS` = 1.000 exactamente, tres lecturas, `incomplete_results:
 false`, y es real. Sin este test, la lectura disciplinada («mil es justo el tope, no me lo creo») es
 la lectura equivocada.
+
+## P126 — Compuerta de licencia v16: **resolver la RAMA antes de la RUTA, y clasificar DESPUÉS de quitar el `Copyright`** (global)
+
+**Las dos correcciones que este pase pagó en carne propia.** `c32` publicó la trampa de rama y yo la
+reproduje igualmente (`Trend 143`); y la regla «clasifica por la primera frase declarativa» no ve la
+MIT de `crewAI` (`Trend 144`). Esta versión arregla las dos **en el orden correcto**.
+
+```bash
+# uso: licgate <owner/repo>
+licgate(){
+  H="$1"
+  # ETAPA 0 — LA RAMA SALE DE LOS METADATOS, NO DE UNA SUPOSICION. Es el unico canal que queda.
+  BR=$(gh api -X GET search/repositories -f q="repo:$H" -f per_page=1 2>/dev/null \
+       | python3 -I -c 'import sys,json
+d=json.load(sys.stdin)
+print(d["items"][0]["default_branch"] if d.get("items") else "")' )
+  # 422 en repo: es REAL y frecuente (financial T257): cae a ls-remote --symref, no a "main"
+  [ -z "$BR" ] && BR=$(git ls-remote --symref "https://github.com/$H" HEAD 2>/dev/null \
+                        | sed -n 's#^ref: refs/heads/\([^[:space:]]*\).*#\1#p')
+  [ -z "$BR" ] && { echo "$H :: RAMA NO RESUELTA -> NO CONCLUIR NADA"; return 1; }
+  for P in LICENSE LICENSE.txt LICENSE.md LICENCE LICENSE-MIT COPYING COPYING.txt license; do
+    T=$(curl -sfL --max-time 20 "https://raw.githubusercontent.com/$H/$BR/$P") || continue
+    [ ${#T} -lt 40 ] && continue
+    printf '%s' "$T" | python3 -I -c '
+import sys,re,hashlib
+t=sys.stdin.read().replace("\r","")
+# ETAPA 1 — QUITAR LAS LINEAS Copyright ANTES DE CLASIFICAR. Este es el arreglo de Trend 144.
+body=[l for l in t.split("\n") if not re.match(r"\s*copyright",l,re.I)]
+first=" ".join(" ".join(body).split())[:400]
+fl=first.lower()
+if   "apache license" in fl:                              k="Apache-2.0"
+elif re.match(r"(mit license|permission is hereby granted)",fl): k="MIT"
+elif "polyform noncommercial" in fl:                      k="PolyForm-NC"   # NUEVO, c33
+elif "gnu affero" in fl:                                  k="AGPL-3.0"
+elif "gnu general public" in fl:                          k="GPL"           # OJO: GPL-3.0 §13 NOMBRA a la AGPL
+else:                                                     k="DESCONOCIDA"
+print("  clase:",k,"| raw:",len(t.encode()),"B")
+# ETAPA 2 — EL HASH. Su AUSENCIA es la senal de que el fichero NO es la licencia.
+if k=="Apache-2.0":
+    i,j=t.find("TERMS AND CONDITIONS"),t.find("END OF TERMS AND CONDITIONS")
+    if i>=0 and j>i:
+        c=t[i:j]; coll=" ".join(c.split())
+        print("  canonico :",len(c.encode()),hashlib.sha256(c.encode()).hexdigest()[:12],"<= 9984/2fe6060f4405")
+        print("  COLAPSADO:",len(coll.encode()),hashlib.sha256(coll.encode()).hexdigest()[:12],"<= 9028/efc42672d5e2  (8/8, el sano)")
+    else:
+        print("  🔴 dice Apache y NO TRAE TERMS AND CONDITIONS -> NO ES LA LICENCIA.")
+        print("     Es un AVISO o una DECLARACION PARTIDA (ej. qms-baseline, 1.002 B: Apache code + CC BY-SA docs)")
+elif k=="MIT":
+    ls=[l for l in t.split("\n")]
+    if ls and re.match(r"\s*MIT License\s*$",ls[0],re.I): ls=ls[1:]
+    ls=[l for l in ls if not re.match(r"\s*copyright",l,re.I)]
+    m=" ".join(" ".join(ls).split())
+    print("  normalizado:",len(m.encode()),hashlib.sha256(m.encode()).hexdigest()[:12],"<= 1020/fe2a9817987f  (9/9)")
+elif k=="PolyForm-NC":
+    ls=[re.sub(r"^#+\s*","",l) for l in t.split("\n")]
+    ls=[l for l in ls if not re.match(r"\s*Required Notice",l,re.I)]
+    n=" ".join(" ".join(ls).split())
+    print("  normalizado:",len(n.encode()),hashlib.sha256(n.encode()).hexdigest()[:12],"<= 4218/f9182283a36f")
+    print("  ⛔ PROHIBE EL USO COMERCIAL. GitHub la etiqueta NOASSERTION. NO ADOPTABLE.")
+'
+    return 0
+  done
+  # ETAPA 3 — el canal MANIFIESTO, que c29 ordeno anadir y c32 encontro sin anadir
+  for P in Cargo.toml package.json pyproject.toml setup.py composer.json pom.xml DESCRIPTION; do
+    T=$(curl -sfL --max-time 20 "https://raw.githubusercontent.com/$H/$BR/$P") || continue
+    echo "$T" | grep -iE '^\s*(license|License:)' | head -2 | sed "s/^/  $H @ $BR :: MANIFIESTO -> /"
+  done
+  echo "  $H @ $BR :: sin concesion en 8 rutas ni 7 manifiestos -> NOASSERTION real"
+}
+```
+
+**Constantes que compara, todas re-verificadas en `c33`:**
+
+| Invariante | Valor | Confirmaciones |
+|---|---|---|
+| MIT normalizado | **1.020 B / `fe2a9817987f`** | **9 repos**, 8 longitudes crudas distintas (1.055–1.090 B) |
+| Apache canónico | **9.984 B / `2fe6060f4405`** | 4/4 este pase, **sobre raw de 10.173 y 11.357 B** |
+| **Apache colapsado (la concesión)** | **9.028 B / `efc42672d5e2`** | 🟢 **8/8 acumulado con `c32`** — el único instrumento sano |
+| 🆕 **PolyForm Noncommercial 1.0.0** | **4.218 B / `f9182283a36f`** | 2 repos, crudos 4.456 / 4.454 B (difieren en un `#`) |
+| GPL-3.0 vs AGPL-3.0 vs GPL-2.0 | ~35,1 kB · ~34,5 kB · **18,0 kB** | GPL-2.0 medido nuevo en `c33` |
+
+## P127 — El **MCP de EUDAMED comercialmente limpio**, construido para EVITAR el que ya existe (EMEA)
+
+**El problema.** La pieza que una propuesta querría enseñar —un servidor MCP ya desplegado sobre
+EUDAMED— es [tkausch/eudamed-mcp](https://github.com/tkausch/eudamed-mcp), y es **PolyForm
+Noncommercial 1.0.0**: prohíbe el uso comercial, y GitHub dice `NOASSERTION` (`Trend 141`).
+**Adoptarlo por la insignia es el error más caro disponible en este plano.**
+
+**La receta, pieza por pieza:**
+
+| Paso | Pieza | Licencia verificada | Por qué ésta |
+|---|---|---|---|
+| 1. Cliente de lectura | [Widaeus/eudamed-toolkit](https://github.com/Widaeus/eudamed-toolkit) | **MIT** 1.020 B / `fe2a9817987f` | Hace el trabajo de cliente y extracción **sin la prohibición** |
+| 2. Operadores económicos | [dandr94/eudamed-economic-operators-scraper](https://github.com/dandr94/eudamed-economic-operators-scraper) | **MIT** idem | Importadores y fabricantes |
+| 3. PRRC | [lixeon2046/eudamed-prrc-crawler](https://github.com/lixeon2046/eudamed-prrc-crawler) | **MIT** idem | Persona responsable; push 2026-12-04 |
+| 4. Validación del carrier | [gs1/gs1-syntax-engine](https://github.com/gs1/gs1-syntax-engine) | **Apache-2.0** → `efc42672d5e2` | Del propio GS1 |
+| 5. Capa MCP | **escrita por nosotros** | la que elija el cliente | 6 herramientas, calcadas en FORMA a las de `eudamed-mcp`: `search_actors`, `get_actor`, `search_udi_devices`, `get_udi_device`, `search_reference_data`, `get_reference_value` |
+
+⚖️ **La frontera legal, dicha con precisión:** se puede **leer el README de `eudamed-mcp` y copiar la
+LISTA DE HERRAMIENTAS** —qué operaciones expone un MCP sobre un registro público es un hecho
+funcional, no código— y **no se puede copiar, derivar ni enlazar su implementación.** El cliente de
+lectura sale de `eudamed-toolkit`, que es MIT. **Esa distinción es exactamente el entregable que una
+consultora aporta y que un escáner automático no sabe hacer.**
+
+🎯 **Dónde se vende:** barrido de dispositivos legados tras el plazo del **2026-11-28** (verificar
+`G33-6` primero). La API pública es **de sólo lectura y sin autenticación**, así que el piloto no
+necesita credenciales de nadie: se puede demostrar el mismo día.
+
+## P128 — La **abstracción de agencia emisora**, porque el tercer nivel no es «GS1» sino «el emisor acreditado en esa jurisdicción» (APAC primero, global después)
+
+**El supuesto que rompe un proyecto multirregión.** Una implementación que codifique GTIN/GS1 como
+única fuente del identificador **no entra en China**: las agencias emisoras acreditadas allí
+incluyen **CIIA y ZIIA** además de GS1; en EEUU y la UE conviven **GS1, HIBCC e ICCBBA**
+(`Trend 142`, `G33-3` para las fechas chinas).
+
+**El diseño, en tres piezas y una tabla de configuración:**
+
+1. **Puerto `IssuingAgency`** con tres operaciones: `emitir(catalogo) -> UDI-DI`,
+   `validar(UDI-DI) -> bool`, `parsear(carrier) -> {DI, PI}`.
+2. **Adaptador GS1** = [gs1/gs1-syntax-engine](https://github.com/gs1/gs1-syntax-engine)
+   (Apache-2.0, 54★) para parseo y validación, y
+   [galenzo17/gs1-go](https://github.com/galenzo17/gs1-go) (MIT, **sin dependencias**) cuando tiene
+   que vivir en un *sidecar*.
+3. **Adaptadores HIBCC / ICCBBA / CIIA / ZIIA** = **no hay código open source medido.** Se declaran
+   como puerto sin implementación y **se dice al cliente que son desarrollo**, en vez de descubrirlo
+   a mitad del proyecto.
+
+| Destino | Registro | Emisor(es) | Deber vivo en 2026-12 |
+|---|---|---|---|
+| EEUU | GUDID | GS1, HIBCC, ICCBBA | cerrado desde 2022-12-08 |
+| UE | EUDAMED | GS1, HIBCC, ICCBBA, IFA | **obligatorio desde 2026-05-28** |
+| Suiza | **Swissdamed** | idem | destino aparte: [zdavatz/eudamed2swissdamed](https://github.com/zdavatz/eudamed2swissdamed) (GPL-3.0) lo demuestra |
+| China | NMPA | **GS1, CIIA, ZIIA** | por fases; **fecha contradicha, `G33-3`** |
+| Japón | J-Med Net | GS1 | desde 2022-12-01 |
+| Brasil | **SIUD** | GS1 | **marcado** clase III desde 2026-01-10; **transmisión ~2029** |
+
+📌 **Lo que se vende es la tabla, no el código.** El parser es un *commodity* Apache-2.0; **el
+entregable es haber establecido que el identificador tiene un dueño distinto por jurisdicción y
+haber puesto esa variabilidad en un puerto antes de escribir la primera línea.**

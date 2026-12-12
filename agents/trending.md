@@ -1,13 +1,57 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-12-12 (c33) — el plano de la **IDENTIFICACIÓN ÚNICA DE DISPOSITIVOS**: **el único servidor MCP del plano está desplegado, funciona y PROHÍBE EL USO COMERCIAL — bajo insignia `NOASSERTION`**
+
+**Lo nuevo de esta semana, en una frase:** la capa agéntica de UDI no está vacía ni es un enjambre —
+**son DOS piezas reales, y la mejor de las dos no se puede usar.**
+
+| Qué apareció | Repo | Licencia leída por bytes | Lectura |
+|---|---|---|---|
+| Servidor MCP sobre la API pública de EUDAMED, con instancia desplegada en Railway y 6 herramientas | [tkausch/eudamed-mcp](https://github.com/tkausch/eudamed-mcp) · push **2026-10-30** | 🔴 **PolyForm Noncommercial 1.0.0** — 4.456 B, norm. **4.218 B / `f9182283a36f`** | ⛔ **NO ADOPTABLE.** GitHub dice `NOASSERTION` |
+| Su cliente Swift (paginación, reintentos, resolución de etiquetas) | [tkausch/eudamed-public](https://github.com/tkausch/eudamed-public) · push **2026-09-06** | 🔴 **PolyForm NC 1.0.0** — 4.454 B, **mismo hash normalizado** | ⛔ Cae con el MCP |
+| Puente de armonización UDI con IA | [satnaam005/eudamed-ai-bridge](https://github.com/satnaam005/eudamed-ai-bridge) | ✅ **MIT** → `fe2a9817987f` | ✅ 0★, muy temprano |
+| Rastreador de PRRC | [lixeon2046/eudamed-prrc-crawler](https://github.com/lixeon2046/eudamed-prrc-crawler) · push **2026-12-04** | ✅ **MIT** → `fe2a9817987f` | ✅ **la novedad más fresca del plano: 8 días** |
+| Carga masiva en EUDAMED | [Charles-Fang-95/EUDAMEDbulkupload](https://github.com/Charles-Fang-95/EUDAMEDbulkupload) · push **2026-11-23** | 🔴 sin fichero de licencia | ⚠️ copiar la forma, no el código |
+
+🔴 **Y la otra cara: 12 de los 62 repos que devuelve `GUDID` son una granja con nombre de modelo**
+(`Gemini-GUDID-012726`, `GPT51-GUDID-agent-120825`, `Claude-Chrismas-GUDID-Agent-122525`…), 0★,
+`NOASSERTION` 12/12, dueños del tipo `Nombre`+6 dígitos. **Pasan las cuatro casillas del
+discriminante de `c32` y no son oferta.** Es la **quinta forma** de capa agéntica (`Trend 140`).
+
+### 📊 Marcador del sobre sellado de `c33`
+
+**`compose/predictions_c33.md`, 4.731 B / `sha256 b9974022836f`, sellado `2026-12-12T09:36:35Z`
+antes de la primera `WebSearch`.** Resultado: **2 ACIERTOS · 4 PARCIALES · 2 FALLOS.**
+
+| id | Predicción | Medido | Veredicto |
+|---|---|---|---|
+| `33-P1` | `GUDID` = **40 ± 10** repos | **62** por el instrumento; **37** de plano real | 🟡 **PARCIAL y es el más instructivo**: acertó sobre el mundo, falló contra el instrumento (`Trend 139`) |
+| `33-P2` | `EUDAMED` = **25 ± 6** repos | **72** | 🔴 **FALLO** por 2,9×. Productivo: **la capa europea es el doble que la americana** |
+| `33-P3` | Techo de ★ de la capa de registro **≤ 60★** | **20★** estricto · **247★** inclusivo | 🟡 **PARCIAL con frontera declarada** (`repos/foundations.md`) |
+| `33-P4` | Cuota permisiva por bytes **55 % ± 13 pp** | **40,0 %** | 🔴 **FALLO por 2,0 pp.** Mata una creencia: un acierto en 42 % la habría confirmado |
+| `33-P5` | `"UDI compliance tracking"` = **0** | **0** | ✅ **ACIERTO. Cláusula de inmedibilidad 7 de 7** |
+| `33-P6` | Capa agéntica = **cuarta forma** de `c32` | criterios cumplidos por **artefacto generado**, no por oferta | 🟡 **PARCIAL → produjo la QUINTA FORMA** (`Trend 140`) |
+| `33-P7` | El identificador exige **pago anual recurrente** | **recurrente por cartera, 30 USD perpetuos por dispositivo suelto** | 🟡 **PARCIAL, y la inversión es la parte vendible** (`Trend 142`) |
+| `33-P8` | EUDAMED obligatorio **después** de GUDID | **2026-05-28** vs **2022-12-08** | ✅ **ACIERTO por 3,5 años** |
+
+📌 **Las TRES estimaciones puntuales (`P1`, `P2`, `P4`) fallaron, y eso es el instrumento
+funcionando, tercer pase consecutivo en que ocurre.** `P1` produjo la ley del recuento contaminado;
+`P2` reveló que EMEA —no NA— tiene la oferta; `P4` falló por 2,0 pp y mató una creencia que un
+acierto habría fosilizado. **MANTENER la regla de `financial` pase 33 (≥3 puntuales con `Y/X ≤ 0,25`)
+y la de `c32` (≥2 falsables contra algo ya medido).**
+🥇 **Y se confirma por segundo pase que NO predecir las sondas heredadas las hace rendir: ejecutar
+`P124` encontró el defecto del `Copyright` (`Trend 144`), que una predicción habría tapado.**
+⚠️ **Regla nueva propia: `33-P3` casi fue insanitable por no fijar la frontera del plano en el
+sobre. Una predicción sobre un «techo» DEBE declarar su criterio de inclusión al sellarla.**
 
 ## 2026-12-11 (c32) — el plano de la FARMACOVIGILANCIA: **la capa agéntica NO está vacía — está recién nacida y sin peso (26 repos, 21 dueños, techo 1★, 25 de 26 creadas en 2026)**, y el acto que hay que automatizar termina en un **diccionario de pago cuyo precio es trivial y cuya licencia es absoluta**
 

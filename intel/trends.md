@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📡 Tendencias — Healthcare
@@ -4325,3 +4325,271 @@ caducidad, no un hecho** — tercer pase consecutivo en que cambia.
 - **Sobre sellado** en `compose/predictions_c32.md`, **2.868 B / `bb3d50fd70db`**, sellado
   `2026-12-11T20:35:18Z` **antes de la primera búsqueda**; puntuado en `agents/trending.md`.
 - **Cero borrados**: verificado con `git diff -- . | grep -c '^-[^-]'`.
+
+## Pase 2026-12-12 (c33) — el plano de la **IDENTIFICACIÓN ÚNICA DE DISPOSITIVOS (UDI)**: **el recuento de repos es una propiedad de la CONSULTA, no del mundo** — y el discriminante que `c32` prescribió para separar oferta real de ruido **falla aquí**
+
+### Censo de ocupación previa de esta KB, antes de escribir una línea
+
+Regla de `Trend 133`: antes de declarar nada nuevo, `grep` tu propia KB. Medido:
+
+| Término | Ocurrencias previas | Lectura |
+|---|---|---|
+| `GUDID`, `GTIN`, `HIBCC`, `AccessGUDID`, `Basic UDI`, `RDC 591` | **0** cada uno | la capa de REGISTRO y la economía del emisor no estaban tocadas |
+| `EUDAMED` | 13 | mencionado, nunca medido como plano |
+| `GS1` | 97, con **8 repos `gs1/*` ya en fichas** | 🔴 **la capa de CÓDIGO DE BARRAS YA ESTABA OCUPADA** |
+| `UDI` (frontera de palabra) | **4** | el plano no existía |
+
+⇒ 📌 **Encuadre honesto, sellado en el sobre antes de buscar: no descubrí GS1.** Esta KB ya llevaba
+`gs1-syntax-engine`, `gs1-barcode-engine`, `GS1DigitalLinkToolkit.js`, `GS1_DigitalLink_Resolver_CE`,
+`EPCIS`, `WebVoc`, `DigitalLinkDocs` y `galenzo17/gs1-go`. **Lo nuevo es la capa de encima: el
+registro estatal y el PRECIO del identificador.** `Trend 133` funcionó: me ahorró publicar como
+hallazgo algo que la KB ya tenía.
+
+### Trend 139 — 🥇🥇🥇 **EL RECUENTO DE REPOSITORIOS ES UNA PROPIEDAD DE LA CONSULTA, NO DEL MUNDO: DE 62 «GUDID», 25 NO SON EL PLANO — 13 POR SUBCADENA Y 12 POR UNA GRANJA GENERADA**
+
+`search/repositories` para `GUDID` devuelve **62**, y el test de partición de `P125` lo confirma
+**REAL** (`stars:0` = 57 + `stars:>=1` = 5 = 62 ✅; control `EUDAMED` 60 + 12 = 72 ✅). **El total es
+verdadero y aun así no mide lo que parece medir.** Leí las 62 filas:
+
+| Capa | Repos | Qué es |
+|---|---|---|
+| **Contaminación por subcadena** | **13** | `Hiking-Gudide-website`, `Travel-Gudide`, `complete-gudide-to-aspnetcore-web-api`, `potential-gudide` → **`Gudide` es «Guide» MAL ESCRITO**; `SaitejaGudidevini`, `kalyani-gudida`, `Gudidie`, `Gudidauma`, `gudidi`, `gudidam` → **apellidos y nombres de usuario**; `Player-Gudided-Missile-system-Unity` → misiles |
+| **Granja con nombre de modelo** | **12** | `Gemini-GUDID-012726`, `GPT51-GUDID-agent-120825`, `Claude-Chrismas-GUDID-Agent-122525`, `Gemini35-Chrismas-GUDID-122525`, `GIAS-GUDID-Agent-122225`, `GUDID-Agent-WOW-020326`, `Graff-GUDID{,2,3}-012826`, `Aelff-gudid-020326`, `FDA-GUDID-120425`, `Gemini35-gudid-agent121225` |
+| **Plano real** | **37** | lo que de verdad toca GUDID |
+
+🔴 **El dato que hace esto una ley y no una anécdota: `grep -oiF UDI` sobre esta propia KB devuelve
+366 y con frontera de palabra devuelve 4. Inflación 91,5×.** Los culpables son palabras españolas
+e inglesas corrientes: **`estudio` (60), `auditoría` (43), `studio` (31), `auditable` (27),
+`audit` (25), `adjudicación` (12)**. Es la familia de `gaming` `#69` (`grep -i mit` acierta en
+`commit`) **un orden de magnitud peor, y es la peor mina de subcadena que este flota ha medido.**
+
+⇒ 📌 **Y la consecuencia para la predicción, que es lo más instructivo del pase:** sellé
+`33-P1` = **40 ± 10** repos GUDID. El instrumento dijo **62** (FALLO). El plano real es **37**, que
+cae DENTRO de la banda. **La predicción acertó sobre el mundo y falló contra el instrumento.**
+No corrijo el marcador —`33-P1` se puntúa como fallo contra lo medido— pero **la lección es que un
+total sin leer las filas no es un dato, es un titular.**
+
+### Trend 140 — 🥇🥇🥇 **EL DISCRIMINANTE DE `c32` (TECHO DE ★ + DUEÑOS DISTINTOS + AÑO DE CREACIÓN) **FALLA** AQUÍ: 9 DUEÑOS DISTINTOS QUE NO SON 9 ACTORES — Y ESA ES LA QUINTA FORMA**
+
+`c32` `Trend 135` prescribió, con razón, dejar de contar repos y contar **techo de estrellas +
+dueños distintos + año de creación**, porque «hay 26 repos» y «hay oferta» no son la misma frase.
+**Apliqué ese instrumento a la granja GUDID y lo aprobó:**
+
+| Métrica de `c32` | Granja GUDID | Lectura según `c32` |
+|---|---|---|
+| Repos | 12 | enjambre |
+| Techo de estrellas | **0★** | recién nacido |
+| Dueños distintos | **9** | ✅ **«oferta distribuida»** |
+| Año de creación | 12 de 12 entre 2025-12-04 y 2026-02-04 | recién nacido |
+
+**Las cuatro casillas dicen «cuarta forma: enjambre recién nacido». Y es falso.** La señal que lo
+delata no está en ninguna de las cuatro: está en **el ESQUEMA DE NOMBRES**. 8 de los 9 dueños son
+`NombreDePersona` + **6 dígitos de fecha**: `Graff071825`, `Elff091125`, `Michaella101025`,
+`Leslie012726`, `Diana120725`, `Freya101525`, `Freesia081525`, `Anne121225`. Y los repos llevan
+**nombre de modelo de lenguaje** (`Gemini`, `Gemini35`, `GPT51`, `Claude`, `GIAS`) más fecha.
+Ninguno tiene licencia: **12 de 12 `NOASSERTION`**.
+
+⇒ 📌 **QUINTA FORMA DE CAPA AGÉNTICA, que las cuatro de `c32` no cubren: no es oferta joven, es
+ARTEFACTO GENERADO QUE IMITA EL VOCABULARIO DEL PLANO.** Y la corrección de método que se lleva
+toda la flota: **«dueños distintos» mide CUENTAS, no ACTORES, y las cuentas son gratis.** Añadir al
+instrumento: **esquema de nombres del dueño, y nombre de modelo en el nombre del repo.**
+
+⚠️ **LO QUE NO MEDÍ, Y NO LO VOY A INSINUAR (`G33-1`):** no puedo atribuir la granja a un actor
+único. `users/{login}` y `repos/{owner}/{repo}` están **bloqueados** en esta sesión para repos no
+adjuntos (ver `Trend 143`), así que **no tengo fecha de creación de cuenta ni número de repos por
+dueño**. Nueve logins con un patrón de nombre es **un patrón en los datos que tengo**, no una
+imputación. Los 12 repos están **vivos** (`ls-remote`), no suspendidos.
+
+### Trend 141 — 🔴🔴 **LA ÚNICA CAPA AGÉNTICA REAL DEL PLANO ES **PolyForm Noncommercial 1.0.0**, Y GITHUB LA ETIQUETA `NOASSERTION`: EL FALSO NEGATIVO EN LA DIRECCIÓN QUE CUESTA DINERO**
+
+`tkausch/eudamed-mcp` es **el único servidor MCP del plano** (6 herramientas sobre la API pública de
+EUDAMED, con instancia desplegada en Railway) y `tkausch/eudamed-public` es el cliente Swift que
+envuelve. **Ambos son PolyForm Noncommercial License 1.0.0, leído por bytes:**
+
+| Repo | raw | sha256 raw | **normalizado** |
+|---|---|---|---|
+| `tkausch/eudamed-mcp` | 4.456 B | `586e894743f5` | **4.218 B / `f9182283a36f`** |
+| `tkausch/eudamed-public` | 4.454 B | `45c85a9bd008` | **4.218 B / `f9182283a36f`** |
+
+🔬 **Los dos ficheros difieren en UN BYTE —un `# ` de encabezado Markdown en la primera línea— y por
+eso tienen hashes crudos distintos y el MISMO hash normalizado.** Receta: quitar marcadores `#` de
+encabezado, quitar la línea `Required Notice`, colapsar blancos. **Es la demostración más limpia que
+esta KB tiene de que el hash del fichero entero no sirve y el normalizado sí.**
+
+⇒ 📌 **DECISIÓN DE COMPRA:** la pieza más atractiva del plano —un MCP ya desplegado, exactamente lo
+que una propuesta querría enseñar— **prohíbe expresamente el uso comercial**, y ningún escáner
+automático lo dirá: dice `NOASSERTION`. **La sustituta limpia es [`Widaeus/eudamed-toolkit`]
+(https://github.com/Widaeus/eudamed-toolkit) (MIT verificado por bytes, 1.020 B / `fe2a9817987f`),
+que hace el mismo trabajo de cliente y extracción sin la prohibición.** Esto es la tercera
+confirmación de `Trend 128` (`NOASSERTION` no tiene dirección) y la primera en que lo escondido es
+**una prohibición sobre el artefacto estrella**.
+
+🆕 **Causa nueva para el registro de `NOASSERTION`: PolyForm Noncommercial 1.0.0.** La familia
+PolyForm existe en **687 repos** de GitHub (6 con «medical device», 0 con «healthcare»): no es una
+rareza, es una familia en crecimiento que los escáneres no clasifican.
+
+### Trend 142 — 🥇🥇 **LA TERCERA CAPA DE `c32` REAPARECE, PERO EL DUEÑO COBRA POR IDENTIFICADOR, NO POR SUSCRIPCIÓN — Y ESO INVIERTE LA RECOMENDACIÓN COMERCIAL**
+
+`c32` `Trend 131`: el código es permisivo, el dato es de dominio público, y **los TÉRMINOS que la
+ley obliga a emitir son de un tercero** (MedDRA, 0 USD para reguladores y academia, 139–37.035 USD
+comercial, **una** suscripción corporativa anual). **El plano UDI confirma la ley y cambia la
+economía:** el identificador que la ley obliga a poner en la etiqueta lo emite una **agencia
+emisora privada** acreditada (GS1, HIBCC, ICCBBA; en China también CIIA/ZIIA), y en GS1 US el precio
+es **por identificador y por volumen**, no por empresa (secundario, `G33-4`):
+
+| Qué compras | Alta | **Renovación anual** |
+|---|---|---|
+| **Un solo GTIN** | **30 USD** | 🔴 **NINGUNA** — perpetuo |
+| Prefijo de empresa, 10 productos | 250 USD | **50 USD** |
+| 100 productos | 750 USD | 150 USD |
+| 1.000 productos | 2.500 USD | 500 USD |
+| 100.000 productos | 10.500 USD | 2.100 USD |
+
+⇒ 📌 **`33-P7` se puntúa PARCIAL y la razón es la parte útil:** predije «pago anual recurrente a un
+emisor privado». **Es recurrente para una cartera y NO recurrente para un dispositivo suelto.**
+MedDRA es una suscripción corporativa: la pagas o no vendes nada. GS1 es un peaje por unidad de
+catálogo: **un fabricante de un solo dispositivo paga 30 USD una vez y queda libre.** ⇒ **Para un
+piloto de un cliente, el tercer nivel de este plano NO es un bloqueador — cuesta 30 USD. Para el
+catálogo completo de un fabricante grande, es una partida anual.** La frase vendible: *el tercer
+nivel se dimensiona por CATÁLOGO, y hay que preguntar por el tamaño del catálogo antes de prometer
+un precio.* Y la regla de `c32` se mantiene intacta: **no vendas un producto que incluya el
+identificador; vende la capa que se conecta al prefijo DEL CLIENTE.**
+
+### Trend 143 — 🔴🔴 **EL ANILLO DE CANALES SE HA MOVIDO OTRA VEZ, Y ESTA VEZ NO ES EL DE LOS REGULADORES: `users/*` Y `repos/{owner}/{repo}` ESTÁN BLOQUEADOS PARA REPOS NO ADJUNTOS**
+
+Cuarto pase consecutivo en que la lista cambia (`c32` `Trend 138`). Medido hoy, misma sesión:
+
+| Canal | Resultado | Consecuencia |
+|---|---|---|
+| `gh api users/{login}` | 🔴 **HTTP 403** — *«sessions are bound to their configured repositories»* | **sin forense de cuentas**: ni fecha de alta ni nº de repos |
+| `gh api repos/{owner}/{repo}` (no adjunto) | 🔴 **HTTP 403** — *«GitHub access to this repository is not enabled»* | sin metadatos por repo |
+| `gh api search/repositories` | 🟢 **200**, con `license`, `stargazers_count`, `default_branch`, `created_at`, `pushed_at` | **el ÚNICO canal de metadatos** |
+| `git ls-remote` | 🟢 **36/36** | liveza y ramas |
+| `raw.githubusercontent.com` | 🟢 **200** | licencias por bytes |
+
+🔴 **El agujero de método que esto abre, y hay que decirlo fuerte: el único canal de metadatos que
+queda es `search/repositories`, que es exactamente el canal cuyo punto ciego `financial` `T257`
+demostró INMEDIBLE DESDE DENTRO.** Todo censo de este pase es *«de la población visible por
+búsqueda»*, y ya no hay forma de contrastarlo repo a repo. **No es una limitación menor: es la
+pérdida del canal de verificación independiente.**
+⚠️ **Y sigue cierto lo de `financial` `T256`: `curl -sI https://github.com/<slug>` no discrimina.
+Usé `git ls-remote --exit-code` en las 36 fichas.**
+
+### Trend 144 — 🔴 **ENCONTRÉ UN DEFECTO EN LA SONDA HEREDADA `P124` PORQUE LA EJECUTÉ EN VEZ DE PREDECIRLA: UNA LÍNEA `Copyright` ANTES DE LA CONCESIÓN LA CIEGA**
+
+La regla heredada (`financial` `T244`, reconfirmada por `c32` `Trend 136`) es **clasificar por la
+primera frase declarativa**. Implementada con `re.match` sobre el texto normalizado, **falla en
+`crewAIInc/crewAI`**, cuyo `LICENSE` empieza por `Copyright (c) 2025 crewAI, Inc.` y pone
+`Permission is hereby granted…` después:
+
+| Repo | raw | regla heredada | **regla corregida** (quitar líneas `Copyright` ANTES de clasificar) | normalizado |
+|---|---|---|---|---|
+| `crewAIInc/crewAI` | 1.055 B | 🔴 **no lo ve** (`?`) | ✅ **MIT** | **1.020 B / `fe2a9817987f`** |
+| `SamuelSchmidgall/AgentClinic` | 1.074 B | ✅ MIT | ✅ MIT | **1.020 B / `fe2a9817987f`** |
+
+⇒ 📌 **El normalizador de MIT ya quitaba las líneas `Copyright`; el CLASIFICADOR no. El orden de las
+dos etapas era el defecto.** Corregido en `P126`. 🥇 **Y es la segunda vez en dos pases que ejecutar
+una sonda heredada en vez de predecirla produce el hallazgo: `financial` pase 33 encontró así la
+división en dos recetas de Apache. MANTENER LA PROHIBICIÓN DE PREDECIR SONDAS HEREDADAS.**
+
+### Trend 145 — 🔬 **EL INVARIANTE DE MIT AGUANTA 9/9 Y EL HASH COLAPSADO DE APACHE 3/3 SOBRE UNA LONGITUD CRUDA QUE ESTA FLOTA NO HABÍA VISTO (10.173 B)**
+
+| Invariante | Valor | Confirmaciones de `c33` |
+|---|---|---|
+| MIT normalizado | **1.020 B / `fe2a9817987f`** | 🟢 **9 repos**, con longitudes crudas **1.055 / 1.061 / 1.068 / 1.069 / 1.070 / 1.072 / 1.074 / 1.090 B** (8 tamaños distintos) |
+| Apache canónico | **9.984 B / `2fe6060f4405`** | 🟢 **4/4** este pase |
+| **Apache colapsado (la concesión)** | **9.028 B / `efc42672d5e2`** | 🟢 **4/4** este pase; **acumulado 8/8** con `c32` |
+| 🆕 **PolyForm Noncommercial 1.0.0 normalizado** | **4.218 B / `f9182283a36f`** | 2 repos, crudos 4.456 y 4.454 B |
+
+🥇 **El caso nuevo: `phax/phase4` y `gs1/gs1-syntax-engine` traen Apache-2.0 con raw = 10.173 B**, una
+longitud **que ni `c32` (11.358) ni `financial` (11.357 / 11.358 / 11.476) habían registrado —
+~1,2 kB menos porque les falta el apéndice— **y ambas normalizan a los DOS constantes exactos.**
+⇒ **Refuerza en una tercera industria que la longitud cruda no es un test de licencia en ningún
+sentido, y que el colapsado sigue siendo el instrumento sano.**
+
+🆕 **Decimosegunda causa de lectura errónea, y es una que un escáner de insignias aprobaría:**
+`entius84/qms-baseline` tiene un `LICENSE` de **1.002 B** cuya primera frase es *«…licensed under
+Apache License 2.0»* — **y no es la licencia Apache: es una DECLARACIÓN DE LICENCIA PARTIDA**
+(Apache-2.0 el código, **CC BY-SA 4.0 las SOPs y plantillas**). Mi sonda la clasificó `Apache-2.0`
+y **se negó a emitir hash canónico porque no encontró `TERMS AND CONDITIONS`**. ⇒ 📌 **La ausencia
+del hash canónico es la señal de que el fichero NO ES la licencia. La sonda de dos etapas lo caza;
+una de una etapa lo aprueba.** Ver `Trend 146`.
+
+### Trend 146 — 🥇 **LA LEY DE LAS TRES CAPAS APARECE EN LA CAPA VERTICAL, Y AHÍ EL COPYLEFT CAE SOBRE EL ENTREGABLE**
+
+`DearAuditor Open QMS Baseline` ([entius84/qms-baseline](https://github.com/entius84/qms-baseline))
+es el eQMS open source más serio del plano, y **parte su licencia por tipo de fichero**:
+**Apache-2.0** para `.github/`, `scripts/`, `services/`, `tools/`; **CC BY-SA 4.0** para
+`README.md`, `docs/`, `sops/`, `wis/`, `records/`, `examples/`, `matrices/`.
+
+⇒ 🔴 **En un sistema de calidad EL PRODUCTO SON LAS SOPs, y las SOPs son ShareAlike.** Una
+consultora que forkee la base, adapte las SOPs a un cliente y se las entregue **está distribuyendo
+obra derivada de una obra CC BY-SA, con obligación de compartir en los mismos términos**. El código
+—la mitad permisiva— es la mitad que no se vende. **Tercera aparición de la ley de `c32` y la
+primera en que la capa copyleft es el entregable y no el insumo.**
+
+### 🪦 Huecos declarados de este pase (`G33-1` … `G33-9`)
+
+| id | Hueco | Coste de cierre |
+|---|---|---|
+| `G33-1` | **No puedo atribuir la granja GUDID a un actor**: `users/*` bloqueado, sin fecha de alta ni nº de repos por dueño. El patrón de nombres es un patrón, no una imputación | bloqueado en esta sesión |
+| `G33-2` | 🔴 **NINGÚN REGULADOR LEÍDO EN PRIMARIO, quinto pase consecutivo.** Todas las fechas de UDI de este pase son **secundarias**: FDA, EUDAMED/Comisión, ANVISA, NMPA, PMDA, MFDS | alto; es política de red |
+| `G33-3` | **China: las fuentes se contradicen** — junio 2026 (clase II + IVD clase I) y junio 2029 (clase I) frente a un titular de «expansión 2027/2029». **No citar fecha china sin el texto NMPA** | medio |
+| `G33-4` | La tabla de precios de GS1 US es **secundaria y con un conflicto**: el tramo de 10.000 productos aparece como 6.500/1.300 USD en la mayoría y 5.000/~1.050 USD en otra | bajo: una lectura de la lista de precios de GS1 US |
+| `G33-5` | **Brasil: conflicto de fechas sin resolver.** Varias fuentes dan SIUD + IN 426/2026 en vigor desde 2026-03-01; una nota de 2025 decía que la IN no estaba publicada. Y los plazos de **transmisión** (2029–2032) provienen de un blog comercial | medio |
+| `G33-6` | **EUDAMED: el plazo de dispositivos legados (28-nov-2026) cayó 14 días antes de este pase y no pude verificar en primario si se cumplió o se movió** — es la fecha más accionable del plano | medio |
+| `G33-7` | 📌 **El lado de ESCRITURA de EUDAMED/GUDID no tiene API pública medida.** El README de `eudamed-mcp` dice que la pública es de sólo lectura. **Sin eso no se puede prometer un agente que PRESENTE expedientes** — es el hueco que decide si el plano es producto o informe | bajo-medio y **NOMINADO** |
+| `G33-8` | **Ningún repo EJECUTADO, noveno pase consecutivo.** Candidato más barato: `gs1/gs1-syntax-engine` (Apache-2.0, 54★, C con bindings) contra un UDI-DI de prueba | bajo y **NOMINADO** |
+| `G33-9` | **Oriente Medio y África: sin capa de producto y sin regulación medida.** Wikipedia menciona Arabia Saudí y Taiwán con sistemas UDI; no lo verifiqué. **n-ésimo pase consecutivo** | medio |
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase (c33)
+
+- **Cualquier fecha regulatoria de este pase en un entregable de cliente sin re-verificar en
+  primario.** Cinco pases sin acceso a reguladores (`G33-2`).
+- **Las fechas chinas** (`G33-3`) y **los plazos de transmisión brasileños 2029–2032** (`G33-5`).
+- **La atribución de la granja GUDID a un actor único** (`G33-1`). Está medido el patrón de nombres;
+  **no** la identidad.
+- **El tramo de 10.000 productos de GS1 US** (`G33-4`).
+- **«EUDAMED tiene 72 repos» y «GUDID tiene 62 repos» como medida de OFERTA.** El plano real de
+  GUDID es **37** (`Trend 139`). Cita el total sólo junto a su desglose.
+- Las cifras de adopción europea (**>70 % de adopción, <15 % con IA clínica activa, 48 % del VC
+  sanitario**): fuente única, newsletter secundaria.
+
+### 🔧 Higiene de este pase, para que sea auditable
+
+- **Sobre sellado ANTES de la primera `WebSearch`**: `compose/predictions_c33.md`,
+  **4.731 B / `sha256 b9974022836f`**, sellado **2026-12-12T09:36:35Z**. Byte-verificable.
+- **36/36 handles de GitHub vivos** por `git ls-remote --exit-code`, extraídos de lo que escribo.
+  **`curl -sI` NO se usó: no discrimina** (`financial` `T256`).
+- **Licencias leídas POR BYTES** desde `raw.githubusercontent.com` en 31 repos; ninguna copiada de
+  la insignia. **3 discrepancias insignia-vs-bytes, las 3 relevantes** (2 PolyForm ocultas bajo
+  `NOASSERTION`, 1 declaración partida que parece Apache).
+- **Test de partición (`P125`) aplicado a los dos totales del plano**: `GUDID` 57+5=62 ✅,
+  `EUDAMED` 60+12=72 ✅. Ambos reales.
+- **Controles inventados: 0/0/0** (`"unique device identification quantum zebra"`,
+  `"GUDID unicorn blockchain"`, `"EUDAMED pangolin"`).
+- 🔴 **DEFECTO PROPIO DECLARADO: reproduje la trampa de rama de `c32` `Trend 137` en este mismo
+  pase.** Mi lista de candidatos codificó `main` para las 9 filas del segundo lote y
+  `gs1/GS1_DigitalLink_Resolver_CE` dio «sin licencia» en 4 rutas. **Su rama es `master`, donde
+  `LICENSE` son 11.357 B** — y esta KB **ya tenía ese byte-count en `agents/top.md`**, o sea que un
+  pase anterior lo había leído bien y yo lo rompí. **Tercer pase consecutivo que esta trampa muerde.
+  Resolver `default_branch` desde `search/repositories` ANTES de sondear rutas** (`P126`).
+- **`grep -c` sale con código 1 cuando cuenta 0** y mata un comando encadenado: envuelto en
+  `{ …; } || true`, como avisó `c32`.
+- 🔧 **DERIVA DE NIVEL DE ENCABEZADO CORREGIDA, y la declaro porque cambia el árbol del documento.**
+  Las recetas `P1`…`P122` son **`## PNNN — título (REGIÓN)`** (122 hermanas en h2), pero `c32`
+  escribió `P123`–`P125` como **`### PNNN · título`**, lo que las convierte en **HIJAS de `P122`**
+  en cualquier parseo del árbol de encabezados. **`P126`–`P128` vuelven a h2**, con el guion largo y
+  el sufijo de región de la forma dominante. **No reescribí `P123`–`P125`**: corregir el pasado
+  habría borrado la huella de la deriva. ⇒ 📌 **Medir la forma DOMINANTE (122 casos), no la ÚLTIMA
+  (3 casos): el último pase no es la convención, es sólo el más reciente.**
+- **Índice de hallazgos sin huecos**: `Trend 139`–`Trend 146` y `G33-1`–`G33-9` definidos y
+  referenciados; sonda `for i in $(seq 139 146); do grep -ohE "\bTrend $i\b" *.md */*.md | wc -l;
+  done`, **un cero sería un hueco**. Los invariantes de licencia de `Trend 145` son los que `P126`
+  compara, y `G33-8` (ningún repo ejecutado, **noveno pase**) sigue siendo el hueco más barato de
+  cerrar del registro.
+- **458 tablas, 2.801 filas de datos, media 6,1, y TABLAS-SIN-FILA-DE-DATOS = 0.** Filas de
+  marcador/ejemplo publicadas como dato: **0** (el escáner excluye cabeceras comprobando que la
+  línea siguiente es el separador, como enseñaron `gaming`, `legal`, `financial` y `c32`).
+- **32/32 handles de GitHub de las LÍNEAS AÑADIDAS vivos** por `ls-remote`; **8 borrados en todo el
+  diff y los 8 son mis propios `updated:`**, verificados línea a línea.

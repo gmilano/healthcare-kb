@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -2243,3 +2243,51 @@ frontera del producto vendible** — y está en `P123`.
 `fe2a9817987f` confirmado) no se ha tocado desde 2024-01-29.** La mejor licencia del plano está
 parada, y la pieza con más tracción viva (56★, `WangLabCSU/faers`) es la que **rompe el probador de
 licencias de esta flota** (`Trend 133`).
+
+## Pase 2026-12-12 (c33) — el plano de la **IDENTIFICACIÓN ÚNICA DE DISPOSITIVOS (UDI)**: la capa agéntica de este plano **existe, está desplegada y es NO COMERCIAL** — y GitHub la etiqueta `NOASSERTION`
+
+**Qué es el plano.** El deber de marcar cada dispositivo médico con un identificador único y de
+registrarlo en una base de datos estatal: **GUDID** (FDA, EEUU) y **EUDAMED** (Comisión Europea).
+Es el séptimo plano de la familia «mantener / saber lo que declaraste», y lo elegí porque pone a
+prueba la **ley cabecera de `c32`**: *¿reaparece el TERCER NIVEL —el vocabulario que alguien POSEE—
+en un plano distinto?* La respuesta es **sí, y esta vez el dueño cobra por identificador.**
+
+### 🔴🔴 La fila que cambia una decisión de compra: el único servidor MCP del plano es **PolyForm Noncommercial**
+
+| Agente | Repo | Licencia **leída por bytes** | Insignia de GitHub | ★ | Rama | Push | Veredicto Globant |
+|---|---|---|---|---|---|---|---|
+| **Servidor MCP de EUDAMED** (6 herramientas: `search_actors`, `get_actor`, `search_udi_devices`, `get_udi_device`, `search_reference_data`, `get_reference_value`) | [tkausch/eudamed-mcp](https://github.com/tkausch/eudamed-mcp) | 🔴 **PolyForm Noncommercial 1.0.0** — 4.456 B, norm. **4.218 B / `f9182283a36f`** | ⚠️ `NOASSERTION` | 2 | `main` | 2026-10-30 | ⛔ **NO ADOPTABLE.** Prohíbe el uso comercial de forma expresa |
+| Cliente Swift de la API pública de EUDAMED (paginación, reintentos, resolución de etiquetas) | [tkausch/eudamed-public](https://github.com/tkausch/eudamed-public) | 🔴 **PolyForm Noncommercial 1.0.0** — 4.454 B, norm. **4.218 B / `f9182283a36f`** | ⚠️ `NOASSERTION` | 3 | `main` | 2026-09-06 | ⛔ **NO ADOPTABLE.** Es la librería que el MCP envuelve: cae con él |
+| Puente de armonización UDI con IA | [satnaam005/eudamed-ai-bridge](https://github.com/satnaam005/eudamed-ai-bridge) | ✅ **MIT** — 1.072 B, norm. **1.020 B / `fe2a9817987f`** | `MIT` | 0 | `main` | 2026-04-04 | ✅ Adoptable; muy temprano, úsalo como referencia de forma |
+| Extractor de operadores económicos de EUDAMED | [dandr94/eudamed-economic-operators-scraper](https://github.com/dandr94/eudamed-economic-operators-scraper) | ✅ **MIT** — 1.072 B, norm. **1.020 B / `fe2a9817987f`** | `MIT` | 0 | `main` | 2025-06-26 | ✅ Adoptable |
+| Cliente + herramientas de extracción de EUDAMED | [Widaeus/eudamed-toolkit](https://github.com/Widaeus/eudamed-toolkit) | ✅ **MIT** — 1.070 B, norm. **1.020 B / `fe2a9817987f`** | `MIT` | 0 | `main` | 2026-08-19 | ✅ **La pieza limpia que sustituye al MCP de PolyForm** |
+| Rastreador de PRRC en EUDAMED (persona responsable del cumplimiento normativo) | [lixeon2046/eudamed-prrc-crawler](https://github.com/lixeon2046/eudamed-prrc-crawler) | ✅ **MIT** — 1.090 B, norm. **1.020 B / `fe2a9817987f`** | `MIT` | 1 | `main` | 2026-12-04 | ✅ Adoptable; **push de hace 8 días** |
+| Consumidor PHP de AccessGUDID | [MedicalMundi/php-access-gudid-consumer](https://github.com/MedicalMundi/php-access-gudid-consumer) | ✅ **MIT** — 1.069 B, norm. **1.020 B / `fe2a9817987f`** | `MIT` | 2 | `main` | 2024-03-05 | ✅ Adoptable; la pieza GUDID mejor licenciada |
+| Datos GUDID empaquetados | [ikmdev/gudid-data](https://github.com/ikmdev/gudid-data) | ✅ **Apache-2.0** — 11.357 B, canónico **9.984 B / `2fe6060f4405`**, colapsado **9.028 B / `efc42672d5e2`** | `Apache-2.0` | 0 | `main` | 2026-06-28 | ✅ Adoptable |
+| Referencia no oficial de la API de EUDAMED | [openregulatory/eudamed-api](https://github.com/openregulatory/eudamed-api) | 🔴 **SIN FICHERO DE LICENCIA** (8 rutas + 7 manifiestos, nada) | `NOASSERTION` | 20 | `master` | 2025-04-26 | ⚠️ **El repo más estrellado del plano NO TIENE CONCESIÓN.** Úsalo como documentación, no como código |
+| Generador de XML para carga en EUDAMED | [AttilaJakosa-MC/EUDAMED_XML_Generator](https://github.com/AttilaJakosa-MC/EUDAMED_XML_Generator) | 🔴 **SIN FICHERO DE LICENCIA** | `NOASSERTION` | 3 | `main` | 2026-05-20 | ⚠️ Sin concesión |
+| Conversor Excel→XML de UDI, 100 % offline en el navegador | [ankit28200/eudamed-xml-bulk-converter](https://github.com/ankit28200/eudamed-xml-bulk-converter) | 🔴 **SIN FICHERO DE LICENCIA** | `NOASSERTION` | 1 | `main` | 2026-03-25 | ⚠️ Sin concesión, pero la **forma** (offline, sin subir datos) es la correcta para un cliente |
+| EUDAMED → Swissdamed (el registro suizo) | [zdavatz/eudamed2swissdamed](https://github.com/zdavatz/eudamed2swissdamed) | **GPL-3.0** — 35.149 B | `GPL-3.0` | 0 | `main` | 2026-04-29 | ⚠️ Copyleft; sirve de prueba de que **Suiza es un destino aparte** |
+| Lector de GUDID en Python | [quiandy/gudid_reader](https://github.com/quiandy/gudid_reader) | **GPL-3.0** — 35.149 B | `GPL-3.0` | 0 | `main` | 2023-06-28 | ⚠️ Copyleft |
+| Parser del XML descargable de AccessGUDID | [MDNukem/gudid-parser](https://github.com/MDNukem/gudid-parser) | **GPL-2.0** — 18.047 B | `GPL-2.0` | 0 | `master` | 2015-08-01 | ⚠️ Copyleft y abandonado (11 años) |
+
+📌 **Las 14 filas son repos reales, verificados `git ls-remote --exit-code` = 36/36 vivos, y la
+licencia de cada una está LEÍDA POR BYTES desde `raw.githubusercontent.com`, no copiada de la
+insignia.** Dos filas contradicen su insignia y **ambas en la dirección peligrosa**.
+
+### El agente que este plano NO tiene
+
+No hay ningún agente que **presente** un expediente UDI a GUDID ni a EUDAMED. Todo lo medido
+**LEE** los registros (búsqueda, extracción, conversión); nada **ESCRIBE** en ellos. La API pública
+de EUDAMED, según el propio README de `eudamed-mcp`, *«no tiene operaciones de escritura y no
+requiere autenticación»* — es decir, **el lado del deber no tiene API pública en absoluto**.
+⇒ 📌 **La capa de presentación es un hueco de producto, no un hueco de código.**
+
+### Frameworks horizontales re-verificados en este pase (bytes, no insignia)
+
+| Pieza | Repo | Licencia leída por bytes | Nota de instrumento |
+|---|---|---|---|
+| CrewAI (multi-agente) | [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | ✅ **MIT** — 1.055 B, norm. **1.020 B / `fe2a9817987f`** | 🔴 **La regla heredada «clasifica por la primera frase declarativa» NO LA VE**: el fichero empieza por `Copyright (c) 2025 crewAI, Inc.` y la concesión va después. Ver `Trend 144` |
+| AgentClinic (banco de pruebas clínico) | [SamuelSchmidgall/AgentClinic](https://github.com/SamuelSchmidgall/AgentClinic) | ✅ **MIT** — 1.074 B (`LICENSE.txt`), norm. **1.020 B / `fe2a9817987f`** | La ruta no es `LICENSE`; sondea `LICENSE.txt` siempre |
+| Biomni (agente biomédico, Stanford) | [snap-stanford/Biomni](https://github.com/snap-stanford/Biomni) | ✅ **Apache-2.0** — 11.357 B, colapsado **9.028 B / `efc42672d5e2`** | Confirma el invariante en un cuarto repo del pase |
+| Lista curada de agentes de salud | [AgenticHealthAI/Awesome-AI-Agents-for-Healthcare](https://github.com/AgenticHealthAI/Awesome-AI-Agents-for-Healthcare) | 🔴 **SIN FICHERO DE LICENCIA** (ni manifiesto) | Una lista sin licencia no se puede redistribuir |

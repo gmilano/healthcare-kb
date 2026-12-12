@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -1260,3 +1260,45 @@ propuesta es viable o no lo es.
 ⚠️ **Toda esta tabla es de fuente secundaria.** `meddra.org`, `files.meddra.org` y `admin.ich.org`
 devuelven **403** en este entorno (`Trend 138`). Queda abierto como **`G32-3`** y **no debe citarse
 a un cliente sin releerlo en la fuente**.
+
+## Pase 2026-12-12 (c33) — verticales de UDI: **el «Odoo» de este plano es un eQMS, y el único serio parte su licencia de forma que el COPYLEFT cae sobre el entregable y no sobre el código**
+
+**La pregunta de la vertical.** ¿Existe un sistema open source, instalable y customizable, que un
+fabricante de dispositivos use como sistema de registro para UDI? **Sí, pero no es un sistema UDI:
+es un eQMS**, y la obligación UDI vive dentro de él como un expediente más.
+
+| Plataforma | Repo / sitio | Licencia **medida** | Qué es | Veredicto Globant |
+|---|---|---|---|---|
+| **DearAuditor Open QMS Baseline** | [entius84/qms-baseline](https://github.com/entius84/qms-baseline) | 🔴 **PARTIDA**: `LICENSE` de 1.002 B que declara **Apache-2.0 para código** (`.github/`, `scripts/`, `services/`, `tools/`) y **CC BY-SA 4.0 para SOPs, plantillas y docs** (`docs/`, `sops/`, `wis/`, `records/`, `examples/`, `matrices/`) | eQMS nativo de GitHub: *issues*, PRs, Actions y Releases **son** el sistema de calidad. Cubre ISO 9001, ISO 13485, ISO 14971, IEC 62304, IEC 62366-1, ISO/IEC 27001, ISO/IEC 42001, GDPR | ⚠️ **ADOPTABLE CON CUIDADO QUIRÚRGICO.** Ver el aviso de abajo: **el copyleft está en la mitad que se entrega** |
+| **OpenQMS.net** | openqms.net | **AGPL** | eQMS autoalojable en .NET + SQLite | ⚠️ AGPL: si se expone como servicio, obliga. Una reseña lo llama joven y sin trazabilidad demostrada de requisitos de dispositivo |
+| **OxiQMS** | [ryancinsight/OxiQMS](https://github.com/ryancinsight/OxiQMS) | ✅ **MIT** — 🔴 **sólo en `Cargo.toml`, NO hay fichero `LICENSE`** | QMS en Rust orientado a 21 CFR 820, ISO 13485, ISO 14971 | ⚠️ Experimental por su propio README. **Caso de libro del canal MANIFIESTO de `c29`** |
+| **Redmine** | redmine.org | **GPL-2.0** | Gestor de proyectos autoalojable | ⚠️ **No es un eQMS**: una reseña lo dice explícitamente. Requiere configuración y validación |
+| Lista curada de eQMS de dispositivos | [alianov/Awesome-Medical-Device-QMS](https://github.com/alianov/Awesome-Medical-Device-QMS) | ✅ **MIT** 1.068 B → `fe2a9817987f` | Catálogo de opciones | ✅ Punto de partida; **la lista sí tiene licencia, al revés que la de agentes de salud** |
+
+### 🔴🔴 El aviso que cambia la propuesta, y es la ley de las tres capas aplicada a la vertical
+
+`qms-baseline` reparte licencias **por tipo de fichero**, y la reparte justo donde duele:
+
+> **Código → Apache-2.0. SOPs, instrucciones de trabajo, plantillas, matrices y documentación →
+> CC BY-SA 4.0.**
+
+📌 **En un sistema de calidad el entregable al cliente SON LAS SOPs.** El código es andamiaje. Una
+consultora que forkee la base, **adapte las SOPs a un cliente concreto y se las entregue, está
+distribuyendo obra derivada de una obra ShareAlike**, con obligación de licenciar la adaptación en
+los mismos términos. ⇒ **La mitad permisiva es la mitad que no se vende, y la mitad que se vende es
+copyleft.** Tercera aparición de la ley de `c32` `Trend 131` y la primera en la capa vertical.
+
+**Cómo se usa de todas formas, que es lo que el cliente quiere oír:** el propio proyecto dice que se
+espeja en un repositorio privado controlado, se adapta, se valida y se aprueba antes de usarlo, y el
+proveedor vende aparte paquetes de validación. ⇒ **Uso interno y espejo privado no son
+distribución.** La obligación ShareAlike se dispara **al entregar las SOPs adaptadas como producto**.
+**Camino limpio: entregar la CONFIGURACIÓN y la VALIDACIÓN como servicio, y dejar que las SOPs
+derivadas vivan bajo CC BY-SA en el repositorio del cliente.** Eso es vendible y es legal.
+
+### Lo que esta vertical NO tiene
+
+**No hay ninguna plataforma vertical open source de UDI.** Nada equivalente a Odoo para ERP u
+OpenMRS para historia clínica. El registro UDI vive como expediente dentro de un eQMS, o como
+script suelto. ⇒ 📌 **La vertical de este plano es un hueco real, y el camino de entrada es
+`qms-baseline` + la capa de lectura MIT (`eudamed-toolkit`, `php-access-gudid-consumer`) + el parser
+de GS1 — no una plataforma que haya que encontrar.**
