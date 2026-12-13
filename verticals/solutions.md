@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -1364,3 +1364,38 @@ OpenEMR y `frappe/health` como renombrado de `frappe/healthcare`—. No puedo co
 `repos/{owner}/{repo}` está rechazado en esta sesión. Si la hipótesis se confirma, TODO censo de
 esta flota basado en `search/repositories` omite los forks de forma sistemática,** y en sanidad el
 fork **es** el mecanismo de distribución de las HCE.
+
+## 2026-12-13 (c35) — las verticales que YA están conectadas a un hub nacional (y la única que implementa el deber de consentimiento)
+
+**Criterio de este bloque:** no «plataforma open source de salud» en abstracto, sino **plataforma en
+producción clínica real que ya habla con un hub nacional obligatorio o puede hacerlo con un módulo
+existente**. Es la diferencia entre partir de algo que funciona y construir el EMR de cero.
+
+| Plataforma | Repo | Licencia verificada por bytes | SPDX | ★ | `pushed` | Estado 2026 y por qué importa |
+|---|---|---|---|---|---|---|
+| **OpenEMR** — el EMR open source más usado del mundo | [openemr/openemr](https://github.com/openemr/openemr) | ✅ **35.147 B** · `sha256₁₂ 8ceb4b9ee5ad` | `GPL-3.0` | **5.691** | **2026-12-13** | 🥇 **Certificación ONC Ambulatory renovada para OpenEMR 8 en enero de 2026**; API FHIR con **US Core 4.0.0**, SMART on FHIR y **bulk export**. ⚠️ **GPL-3.0: copyleft fuerte.** Se integra, no se mete en un producto cerrado |
+| **Medplum** — backend sanitario para construir productos encima | [medplum/medplum](https://github.com/medplum/medplum) | ✅ **9.765 B** · `0477dcb7f150` | `Apache-2.0` | **2.866** | **2026-12-13** | 🥇 **La licencia correcta para un producto de cliente** (Apache-2.0) con el segundo mayor respaldo del tier. **Es el default de Globant si el encargo es construir, no desplegar** |
+| **OpenMRS** — el EMR de referencia de salud global | [openmrs/openmrs-core](https://github.com/openmrs/openmrs-core) | ✅ **18.199 B** · `cdac49b80fab` | `MPL-2.0` | **2.022** | 2026-12-11 | ✅ **O3 Reference Application 3.7.1 (2026-07-13)**; FHIR R4 vía módulo **FHIR2**. 🔴 **Límite medido y caro: el módulo FHIR2 NO crea órdenes de medicación ni de laboratorio por API.** Si el encargo incluye prescribir, eso se construye |
+| **Bahmni** — distribución hospitalaria sobre OpenMRS (+OpenELIS, +Odoo) | [Bahmni/openmrs-module-bahmniapps](https://github.com/Bahmni/openmrs-module-bahmniapps) | ✅ **18.072 B** · `067a5a52a4f3` | `MPL-2.0` | **160** | 2026-12-11 | 🥇 **Bahmni Lite 2.0 (octubre 2026): frontend modernizado, FHIR R4 en los flujos clínicos núcleo y salto de OpenMRS Core 2.5.14 → 2.6.15**, más parche de seguridad de octubre 2026. **142 repos en la org** · ⚠️ **corrección de handle: el módulo núcleo NO se llama `openmrs-module-bahmnicore`** (ver `repos/trending.md`) |
+| **EHRbase** — servidor **openEHR** | [ehrbase/ehrbase](https://github.com/ehrbase/ehrbase) | ✅ **11.357 B** · `58d1e17ffe51` | `Apache-2.0` | **394** | 2026-12-11 | ✅ **La vía openEHR, que es la que están eligiendo Oriente Medio y África** para salir del «legacy middleware trap». Se puentea a FHIR con [ehrbase/fhir-bridge](https://github.com/ehrbase/fhir-bridge) (32★) |
+| **DHIS2** — sistema de información sanitaria nacional | [dhis2/dhis2-core](https://github.com/dhis2/dhis2-core) | ✅ **1.517 B** · `4fc00af93f1b` | `BSD-3-Clause` | **364** | 2026-12-12 | 🥇 **La licencia más permisiva de todo este bloque (BSD-3)** y el despliegue público más amplio del mundo en países de renta baja y media. Puente FHIR: `dhis2/dhis2-fhir-adapter` 🔴 **DEPRECADO**, fork activo en `ITINordic` |
+| **openIMIS** — gestión de **seguro** de salud | [openimis/openimis-dist_dkr](https://github.com/openimis/openimis-dist_dkr) | ⚠️ `NOASSERTION` (texto propio) | `NOASSERTION` | 19 | 2026-12-12 | ✅ La pieza de **aseguramiento** (no clínica) para esquemas públicos. ⚠️ Licencia no SPDX: requiere lectura jurídica |
+| **gICS** — *Generic Informed Consent Service* | [mosaic-hgw/gICS](https://github.com/mosaic-hgw/gICS) | ✅ **34.520 B** · `57c8ff33c9c0` | `AGPL-3.0` | 18 | 2025-02-12 | 🥇 **La ÚNICA plataforma del censo que implementa el deber de consentimiento informado como servicio**, y la cabeza de ese plano. 🔴 **AGPL-3.0: el copyleft de red.** Se despliega al lado, **nunca** se enlaza dentro de un SaaS cerrado |
+
+**8 filas, 8 plataformas reales en producción, 0 filas de cabecera o de ejemplo.** Las 8 ALIVE por
+`git ls-remote`; **7 con licencia leída por bytes**.
+
+### 📌 La lectura de licencia que decide la arquitectura, y es la inversa del plano del hub
+
+En el **tier del hub y del conector** la licencia dominante es **permisiva** (MIT/Apache/CC0). En el
+**tier de las verticales** las tres plataformas de más estrellas son **GPL-3.0, Apache-2.0 y
+MPL-2.0**, y la única que implementa el consentimiento es **AGPL-3.0**.
+
+⇒ 📌 **Regla de composición, concreta:** la **base** (servidor FHIR) puede ir dentro del producto; la
+**vertical** se despliega **al lado** y se integra por API. **OpenEMR (GPL-3.0) y gICS (AGPL-3.0) no
+se enlazan, se llaman.** Un encargo que meta gICS dentro de un SaaS cerrado obliga a publicar el
+SaaS. **Es el error más caro que se puede cometer en este plano y no se ve hasta la due diligence.**
+
+⇒ 🥇 **Y el atajo que paga:** si el cliente necesita consentimiento granular y no puede aceptar AGPL,
+el camino es **`NirvyaLabs/krama-core` (Apache-2.0)**, que trae flujos de consentimiento ABDM, en
+lugar de gICS. **Misma función, licencia compatible con producto cerrado, 1/6 de las estrellas.**

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -2340,3 +2340,57 @@ una plantilla dentro del tier (`financial` `3034-R5`).
 3. ⚠️ **Control obligatorio antes de citar cualquier censo de este plano: el número de repos del
    DUEÑO.** `api-evangelist` tiene **52.901** y aportó hasta 7 filas falsamente independientes a mis
    listados (`Trend 151`).
+
+## 2026-12-13 (c35) — el plano del **HUB NACIONAL OBLIGATORIO**: la capa agéntica se posó sobre **MCP⇄FHIR**, y ninguno de los hubs mandatados tiene agente propio
+
+**Nominación de `financial` pase 35, ejecutada:** medir si una interfaz **acordada una vez por un
+consorcio** y una interfaz **impuesta por separado a cada obligado** producen formas distintas de
+estate **colgando del MISMO deber** (`3035-R2`). El deber elegido: *entregar el registro clínico a
+través de un hub nacional o de red* — TEFCA/QHIN (EEUU), EHDS/MyHealth@EU (UE), NHS Spine
+(Inglaterra), ABDM (India), RNDS (Brasil), **SATUSEHAT (Indonesia)**.
+
+🥇 **El tier agéntico de este plano NO está en los hubs: está en el adaptador MCP⇄FHIR.** Ninguno de
+los seis programas nacionales publica un agente. Los nueve agentes adoptables de abajo se conectan al
+**estándar** (FHIR R4), no al **mandato**, y por eso son reutilizables entre regiones — que es
+exactamente lo que hace que se puedan vender dos veces.
+
+| Qué hace | Repo | Licencia (verificada por bytes) | SPDX | ★ | `pushed` | Lectura para la studio |
+|---|---|---|---|---|---|---|
+| **63 herramientas MCP** para sanidad taiwanesa: validación FHIR R4 / TW Core, ICD-10, SNOMED CT, LOINC, fármacos TFDA | [healthymind-tech/Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP) | ✅ **MIT** | `MIT` | **175** | 2026-12-01 | 🥇 **El techo del tier agéntico del plano, y es APAC.** La plantilla de «MCP nacional»: terminología local + validación de perfil nacional |
+| Expone **cualquier** servidor o API FHIR como servidor MCP | [wso2/fhir-mcp-server](https://github.com/wso2/fhir-mcp-server) | ✅ **Apache-2.0** | `Apache-2.0` | **139** | 2026-11-06 | ✅ **La pieza genérica más adoptable.** Respaldo corporativo (WSO2) y licencia que no obliga a nada |
+| Servidor MCP para EMR basados en FHIR | [the-momentum/fhir-mcp-server](https://github.com/the-momentum/fhir-mcp-server) | ✅ **MIT** | `MIT` | **102** | 2025-10-23 | ⚠️ Adoptable; **sin push en 14 meses** — vendorizar, no depender |
+| MCP «enterprise-grade» para EMR FHIR, pensado para plataformas agénticas | [langcare/langcare-mcp-fhir](https://github.com/langcare/langcare-mcp-fhir) | ✅ **MIT** | `MIT` | **78** | 2026-04-14 | ✅ Adoptable |
+| **Guardrails entre el agente y el dato clínico**: redacción de PHI, auditoría inmutable, step-up auth | [aks129/HealthClawGuardrails](https://github.com/aks129/HealthClawGuardrails) | ✅ **MIT** | `MIT` | **36** | **2026-12-13** | 🥇 **La pieza que todo encargo necesita y casi nadie tiene.** Push el mismo día de este pase. **Es el candidato nº 1 a vendorizar** |
+| Middleware **SMART on FHIR para agentes**: el paciente entra en su EHR y el agente lee la historia por MCP | [livekit-examples/fhir-gateway](https://github.com/livekit-examples/fhir-gateway) | ✅ **MIT** | `MIT` | 0 | 2026-12-10 | ✅ **El andamio de autorización del lado paciente.** 0★ pero publicado por LiveKit: código de ejemplo mantenido, no hobby |
+| Plataforma clínica **multiagente** contra cualquier servidor FHIR R4 (triaje, farmacia, especialista) | [mwaseem75/fhir-agents](https://github.com/mwaseem75/fhir-agents) | ✅ **MIT** | `MIT` | 0 | 2026-08-26 | ✅ **La referencia de FORMA multiagente del plano**, y liberada de la dependencia de IRIS (es un fork «IRIS-free») |
+| SDK FHIR R4 + cumplimiento para **ABDM** (India): ABHA, flujos de consentimiento, cifrado | [NirvyaLabs/krama-core](https://github.com/NirvyaLabs/krama-core) | ✅ **Apache-2.0** | `Apache-2.0` | 3 | 2026-09-04 | ✅ **El único SDK de hub nacional con licencia permisiva y capa de consentimiento** en el censo |
+| MCP para datos de salud **controlados por el ciudadano** en la UE, self-hosted | [sattva2020/myhealth-mcp](https://github.com/sattva2020/myhealth-mcp) | ✅ **Apache-2.0** | `Apache-2.0` | 1 | 2026-05-29 | ⚠️ Muy temprano; útil como referencia de alcance EHDS |
+
+**Nueve filas, nueve repos reales, nueve `git ls-remote` ALIVE.** No hay fila de cabecera ni de
+ejemplo en esta tabla.
+
+### ⛔ Las dos filas que NO entran en el tier, y por qué
+
+| Candidato | Por qué parecía del tier | Por qué queda fuera |
+|---|---|---|
+| [jmandel/health-skillz](https://github.com/jmandel/health-skillz) | **84★**, sería el nº 3 del tier; es una Skill de Claude para leer el historial por SMART on FHIR; autor con autoridad reconocida en el plano (`jmandel` publica también `tefca-model`) | 🔴 **Sin fichero de licencia** en 7 rutas. **Sin licencia = todos los derechos reservados**, no dominio público. ⛔ No adoptable, se cita como señal de dirección |
+| [CDCgov/dibbs-query-connector](https://github.com/CDCgov/dibbs-query-connector) | 19★, **CC0-1.0**, organismo público real (CDC de EEUU), push **2026-12-08**, y es literalmente *un cliente FHIR para consultar vía QHIN de TEFCA* | ⚖️ **No es un agente**, es un conector — va a `repos/foundations.md`. Se nombra aquí porque es **el único artefacto de hub de EEUU con código vivo y licencia utilizable** |
+
+### 📌 Lectura agregada para la studio
+
+1. 🥇 **Si el encargo dice «conecta la IA al hub nacional»: no hay agente de hub que comprar.** Se
+   compone **`wso2/fhir-mcp-server` (Apache-2.0) + `aks129/HealthClawGuardrails` (MIT)** sobre el
+   servidor FHIR del cliente, y el conector nacional se escribe (ver `compose/patterns.md`, `P35-1`).
+2. 🥇 **El techo del tier es APAC y es una plantilla, no un producto.** `Taiwan-Health-MCP` (175★) se
+   copia cambiando la terminología y el perfil nacional: ICD-10/SNOMED/LOINC + TW Core ⇒ + RNDS,
+   + TW Core ⇒ + NRCES (India), ⇒ + ISiK (Alemania). **Es el arbitraje de reutilización más barato
+   del pase.**
+3. ⚠️ **Control obligatorio antes de citar cualquier censo de este plano, tercer pase consecutivo: el
+   número de repos del DUEÑO.** `api-evangelist` pasó de **52.901** (c34) a **52.953** hoy, **+52 en
+   un mes**, y en este pase volvió a aportar filas (`api-evangelist/zus-health`,
+   `api-evangelist/nhs-england-digital`) que parecen hallazgos independientes y no lo son.
+4. 🔴 **`curl -sI` NO sirve para verificar existencia en esta sesión y la instrucción estándar que lo
+   pide es inejecutable aquí.** Par de control de este pase: un handle **real** y uno **inventado**
+   devuelven la respuesta **idéntica** (`HTTP/1.1 200 Connection Established` + `403 Forbidden`,
+   `Content-Length: 736` los dos). **Cero bits de información de existencia.** El canal válido es
+   `git ls-remote --exit-code`, y aquí distingue 1 real ALIVE / 2 inventados DEAD.

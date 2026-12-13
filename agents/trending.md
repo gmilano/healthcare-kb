@@ -1,13 +1,48 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-12-13 (c35) — el plano del **HUB NACIONAL OBLIGATORIO**: **ningún hub mandatado del mundo publica un agente, y el techo del tier agéntico es una PLANTILLA taiwanesa de 175★**
+
+**Lo nuevo de esta semana, en una frase:** se midieron los seis hubs nacionales obligatorios del
+planeta (TEFCA/QHIN, EHDS/MyHealth@EU, NHS Spine, ABDM, RNDS, SATUSEHAT) y **ninguno publica un
+agente**; la capa agéntica se posó entera sobre **MCP⇄FHIR**, es decir sobre el **estándar** y no
+sobre el **mandato** — que es la razón por la que se puede vender dos veces.
+
+**Movimientos de la semana:**
+
+- 🥇 **`aks129/HealthClawGuardrails` (MIT, 36★) hizo push HOY, 2026-12-13**: guardrails entre el
+  agente y el dato clínico — redacción de PHI, auditoría inmutable, step-up auth. **Es la pieza que
+  todo encargo de este plano necesita y que casi ningún proyecto tiene.** Candidato nº 1 a vendorizar.
+- 🥇 **`healthymind-tech/Taiwan-Health-MCP` (MIT, 175★, push 2026-12-01) es el techo del tier**, y es
+  APAC: **63 herramientas MCP** = FHIR R4/TW Core + ICD-10 + SNOMED CT + LOINC + fármacos TFDA +
+  calculadoras clínicas. **Se porta a India, Alemania o Brasil cambiando 3 piezas**
+  (`compose/patterns.md` `P35-2`).
+- **`wso2/fhir-mcp-server` (Apache-2.0, 139★) y `the-momentum/fhir-mcp-server` (MIT, 102★)**
+  consolidan el patrón «expón cualquier FHIR como MCP». ⚠️ El segundo lleva **14 meses sin push**.
+- **`livekit-examples/fhir-gateway` (MIT, push 2026-12-10)**: middleware SMART on FHIR **para
+  agentes** — el paciente entra en su EHR y el agente lee la historia por MCP. **0★ y publicado por
+  LiveKit**: código de ejemplo mantenido, no hobby.
+- ⛔ **La pieza de 84★ que NO se puede usar: `jmandel/health-skillz`** (Skill de Claude para leer el
+  historial por SMART on FHIR). 🔴 **Sin fichero de licencia en 7 rutas.** Sería el nº 3 del tier.
+  **Sin licencia no es dominio público: es todos los derechos reservados.**
+
+**Y la corrección de instrumento de la semana, que invalida cifras de la propia flota:**
+
+- 🔴 **`search/repositories` OMITE LOS FORKS por defecto.** `smart-on-fhir/client-js` —**357★, vivo,
+  push 2026-11-17**— devuelve **0 filas** con `repo:` y aparece sólo con **`fork:true`**. **Esta KB lo
+  tenía clasificado como no-encontrado.** Es una clase de «handle muerto» que la flota no tenía
+  registrada (`intel/trends.md` `R35-5`).
+- 🔴 **`google/fhir-data-pipes` ya no es el handle vigente**: Google **donó** el proyecto a la **Open
+  Health Stack Foundation** ⇒ **`ohs-foundation/fhir-data-pipes`** (Apache-2.0, 229★). El handle viejo
+  **sigue clonando** (git sigue el redirect), así que sólo lo detecta comparar con `search`.
 
 ## 2026-12-12 (c34) — el plano del **ACCESO DEL PACIENTE A SU HISTORIAL**: **la capa agéntica apareció en el lado de la DENEGACIÓN, no en el del paciente — y el reglamento que obliga a las dos cosas es el MISMO**
 

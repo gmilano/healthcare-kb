@@ -1,12 +1,57 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-12-13 (c35) — **seis siglas de programa nacional, seis homógrafos: `spine` es un motor de animación 2D y `rnds` es «Research & Development»**
+
+**Cuatro correcciones de instrumento. La primera da una regla predictiva nueva; la segunda invalida
+una constante que esta flota publicó ayer; la tercera encuentra una clase de «repo muerto» que no
+estaba en la lista; la cuarta es la tercera reproducción del mismo falso positivo de `curl`.**
+
+**1 — 🥇 Todo acrónimo de hub nacional está contaminado, y la excepción explica el mecanismo:**
+
+| Token | Total | Qué devuelve de verdad |
+|---|---|---|
+| `spine` | **11.988** | **Spine 2D de Esoteric Software** (`spine-runtimes` 5.400★) y `spine/spine`, librería **MVC de JavaScript** (3.695★). **~0 on-plano** |
+| `rnds` | **2.084** | **«RnD» = Research & Development** + **Random Network Distillation** + `react-rnd`. **1 de 30 on-plano** |
+| `abdm` | **638** | **«AB Download Manager»**, `AbductiveMLLM`, `videojsABdm` |
+| `ehds` | **217** | **electrohidrodinámica**, **Edge Histogram Descriptor**, y **un usuario llamado `ehds`** |
+| `tefca` | **19** | **`TEFCANTEEN`** (gestión de **comedor**), `tefCam`, `tEFCA_Lattice_Solver` (**redes metabólicas**) |
+| `qhin` | **22** | **los dos primeros son `qhints-rs`** (navegación tipo Vimium, 29★) y **`qhint`** (tests jsHint, 22★) |
+| ✅ `satusehat` | **245** | 🥇 **10 de 12 on-plano. Cero contaminación.** |
+
+⇒ 📌 **Regla nueva (`R35-2`): un programa nacional es censable si inventó una PALABRA; no lo es si
+eligió un INITIALISMO.** «SATUSEHAT» (*una salud*) no existía antes y no choca con nada. Las cinco
+siglas de 4-5 letras chocan **todas**.
+⇒ 🔧 **Y la sonda que lo caza por 6 consultas: leer el SEGUNDO resultado.** Si el segundo no es del
+plano, el total no mide el plano.
+
+**2 — 🔴 La huella de licencia funciona y NO es portable.** La receta MIT de `financial` colapsa **12
+de 15 ficheros MIT reales** (de 12 autores en 6 países) al **mismo byte y mismo hash**, desde tamaños
+crudos de **1.065 a 1.121 B**. Pero mi resultado es **1.021 B / `783d6159681f`** y el publicado es
+**1.020 B / `fe2a9817987f`**: **un byte** ⇒ hash distinto. **Hay que publicar el SCRIPT, no la
+constante.** Control positivo que cierra el mecanismo: los **3** ficheros `CC0-1.0` del plano
+(**India NHA, CDC de EEUU, ONC de EEUU**) son **idénticos byte a byte — 7.048 B / `a2010f343487`** —
+porque **CC0 no tiene línea de copyright que variar**. Y el golpe final al emparejamiento por
+longitud: **tres huellas Apache-2.0 distintas comparten la longitud exacta de 10.223 B.**
+
+**3 — 🔴 Clase nueva de sospechoso: el FORK.** Ver el bloque de `agents/trending.md` de hoy.
+Auditoría completa de esta KB: **990 handles, 24 sospechosos (2,4 %), 3 muertos (0,30 %)** — y uno de
+los muertos es **`CDCgov/prime-reportstream`**, el repo principal de PRIME ReportStream del CDC de
+EEUU, **muerto en las tres variantes de casing**.
+
+**4 — 🔴 `curl -sI` sigue sin servir, tercer pase consecutivo, ahora con par de control.** Un handle
+**real** y uno **inventado** devuelven la **misma respuesta byte a byte**: `200 Connection
+Established` + `403 Forbidden`, `Content-Length: 736` los dos. **Cero bits de existencia.** El canal
+válido es `git ls-remote --exit-code`. ⚠️ **Refinamiento nuevo del canal de medida:** `repo:` es
+**case-SENSITIVE** y `user:` es **case-INSENSITIVE** (`user:hl7` = `user:HL7` = 356 repos). **La
+sensibilidad es del cualificador, no del motor.**
 
 ## 2026-12-12 (c34) — **el recuento vuelve a ser propiedad de la consulta, y ahora el ruido viene de un WIDGET DE CMS y de un COMEDOR UNIVERSITARIO**
 

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -4465,3 +4465,128 @@ gh api -X GET search/repositories -f q="user:$OWNER" -f per_page=1 --jq '.total_
 devuelve HTTP 422 para algunos repos VIVOS** (`frappe/health`, `LibreHealthIO/LibreEHR`), así que
 **esta compuerta no puede auditar a los dueños de esos repos.** Un `422` es un error, no un cero
 (`verticals/solutions.md`, `G34-5b`).
+
+## 2026-12-13 (c35) — recetas del plano del **HUB NACIONAL OBLIGATORIO** (`P35-1` … `P35-5`)
+
+> **Regla de arquitectura que sale de `R35-1` y gobierna las cinco recetas:** la **base** se elige por
+> el **ESTÁNDAR** (FHIR), nunca por el mandato; el **mandato** se atiende con un **conector** que se
+> escribe o se adapta. Elegir la base por el mandato compra código dormido de 165★ en lugar de código
+> vivo de 2.469★. Todas las licencias de abajo están **verificadas por bytes** y todos los repos
+> **ALIVE** por `git ls-remote`.
+
+### `P35-1` — 🥇 Conector de hub nacional con capa agéntica (la receta genérica del plano)
+
+**Encargo típico:** *«conecta nuestra IA al hub nacional y que no se nos escape un dato».*
+
+```
+   [EMR del cliente]
+          │ HL7 v2 / CDA / FHIR
+          ▼
+   (1) hapifhir/hapi-fhir ......... Apache-2.0 · 2.469★ · 11.357 B / c71d239df917
+          │                         ← LA BASE. El estándar, no el mandato.
+          ▼
+   (2) <conector del hub> ......... se ESCRIBE, partiendo de la tabla de abajo
+          │                         ← LA PIEZA DEL MANDATO.
+          ▼
+   (3) aks129/HealthClawGuardrails  MIT · 36★ · 1.100 B / 3746e880ca50
+          │                         ← redacción de PHI + auditoría inmutable + step-up auth
+          ▼
+   (4) wso2/fhir-mcp-server ....... Apache-2.0 · 139★ · 11.357 B / c71d239df917
+          │                         ← expone el FHIR como MCP
+          ▼
+      [agente]
+```
+
+**Punto de partida del paso (2), por región — y es lo único que cambia entre encargos:**
+
+| Región | Hub | Partir de | Licencia | ★ |
+|---|---|---|---|---|
+| **APAC** | SATUSEHAT (Indonesia) | [ahmadfauzirahman99/simrs-api](https://github.com/ahmadfauzirahman99/simrs-api) + [ivanwilliammd/satusehat-integration](https://github.com/ivanwilliammd/satusehat-integration) | `MIT` + `MIT` | 150 + 88 |
+| **APAC** | ABDM (India) | [NirvyaLabs/krama-core](https://github.com/NirvyaLabs/krama-core) | `Apache-2.0` | 3 |
+| **EMEA** | MyHealth@EU | [Sundhedsdatastyrelsen/ehdsi](https://github.com/Sundhedsdatastyrelsen/ehdsi) | `MIT` | 7 |
+| **EMEA** | ISiK (Alemania) | [gematik/spec-ISiK-Connect](https://github.com/gematik/spec-ISiK-Connect) | `Apache-2.0` | 4 |
+| **North America** | TEFCA / QHIN | [CDCgov/dibbs-query-connector](https://github.com/CDCgov/dibbs-query-connector) | `CC0-1.0` | 19 |
+| **LATAM** | RNDS (Brasil) | [kyriosdata/rnds](https://github.com/kyriosdata/rnds) | `Apache-2.0` | 51 |
+
+⚠️ **Lo que NO se puede prometer:** 🔴 **no existe conector de hub mantenido por el operador del hub
+en ninguna región.** El de Inglaterra (`nhsconnect/integration-adaptors`) está **ARCHIVADO** desde
+2024-08. **El paso (2) es trabajo de la studio, siempre, y va en la estimación.**
+
+### `P35-2` — 🥇 El «MCP nacional»: clonar la plantilla de Taiwán a otra jurisdicción
+
+**La reutilización más barata del pase.** `healthymind-tech/Taiwan-Health-MCP` (**MIT**, **175★**,
+1.069 B / `6e3e91ad6352`) es el techo del tier agéntico y es **estructuralmente una plantilla**: 63
+herramientas MCP = terminología local + validación de perfil nacional + calculadoras clínicas.
+
+**Receta de port, 3 piezas que se sustituyen y nada más:**
+
+| Pieza | Taiwán (original) | Sustituir por (India) | Sustituir por (Alemania) | Sustituir por (Brasil) |
+|---|---|---|---|---|
+| Perfil FHIR nacional | TW Core | **NRCES R4** (vía [VenuAjitesh/FHIR-Mapper](https://github.com/VenuAjitesh/FHIR-Mapper), `Apache-2.0`, 6★) | **ISiK** (`gematik/spec-ISiK-Connect`) | **RNDS** (`kyriosdata/rnds`) |
+| Terminología | ICD-10 · SNOMED CT · LOINC | las mismas + ABDM | las mismas | las mismas |
+| Vademécum | fármacos **TFDA** | fármacos CDSCO | fármacos BfArM | fármacos **ANVISA** |
+
+⇒ 📌 **Las dos capas caras (el servidor MCP y las calculadoras clínicas) NO se tocan.** Es un port de
+configuración y terminología, no de arquitectura.
+⚠️ **Y el aviso de licencia:** MIT permite el port cerrado. Si en el camino se mete `mosaic-hgw/gICS`
+(**AGPL-3.0**), **el port entero queda contaminado**: gICS se llama por API, nunca se enlaza
+(ver `verticals/solutions.md`).
+
+### `P35-3` — Consentimiento granular sin tocar AGPL
+
+**Encargo típico:** *«necesitamos consentimiento por finalidad, auditable, y el producto es cerrado».*
+
+La cabeza del plano del consentimiento es [mosaic-hgw/gICS](https://github.com/mosaic-hgw/gICS)
+(18★), **AGPL-3.0** (34.520 B / `57c8ff33c9c0`) ⇒ **copyleft de red: inutilizable dentro de un SaaS
+cerrado.** Dos salidas, y la segunda es la que se vende:
+
+1. **Despliegue adyacente:** gICS como servicio propio, llamado por HTTP. Cumple AGPL porque no se
+   enlaza. ✅ Máxima funcionalidad, ⚠️ una pieza más que operar.
+2. 🥇 **Sustitución permisiva:** [NirvyaLabs/krama-core](https://github.com/NirvyaLabs/krama-core)
+   (`Apache-2.0`, 11.357 B / `c71d239df917`) trae **flujos de consentimiento de ABDM + cifrado +
+   ABHA**. **Misma función nuclear, licencia compatible con producto cerrado, 1/6 de las estrellas.**
+
+⚠️ **Lo que NO se puede prometer:** los generadores permisivos que aparecieron en el censo
+(`interactionlab/informed-consent-generator` MIT, `valentin-schwind/informed-consent-generator` MIT,
+`josecols/icf-mt` Apache-2.0) son de **consentimiento de INVESTIGACIÓN** (IRB/HREC), **no clínico**
+(`intel/trends.md` `R35-4`). **Sirven para un estudio, no para el flujo asistencial.**
+
+### `P35-4` — Demostrar antes de tener datos del cliente (la receta que desbloquea la venta)
+
+**El problema real de todo encargo de este plano:** no hay datos para la demo y conseguir un extracto
+clínico real tarda meses.
+
+```
+(1) synthetichealth/synthea ...... Apache-2.0 · 3.518★ · 11.357 B / b40930bbcf80
+         │  genera poblaciones sintéticas completas con historia longitudinal
+         ▼  (FHIR R4 nativo)
+(2) samply/blaze ................. Apache-2.0 · 235★ · 11.358 B / 568680731e1c
+         │  servidor FHIR con CQL INTERNO → cohortes y medidas de calidad sin capa extra
+         ▼
+(3) ohs-foundation/fhir-data-pipes  Apache-2.0 · 229★
+         │  ETL a analítica (⚠️ handle nuevo: era google/fhir-data-pipes)
+         ▼
+(4) livekit-examples/fhir-gateway   MIT · 1.070 B / 9c5cc6e1269f
+         │  SMART on FHIR para que el agente lea la historia por MCP
+         ▼
+     [demo con voz, sin un solo dato real]
+```
+
+⇒ 📌 **Las cuatro piezas son Apache-2.0 o MIT y ninguna obliga a publicar nada.** Es la cadena
+**entera** sin un dato de paciente, y por eso se puede montar antes de firmar el acuerdo de
+tratamiento de datos. **`synthea` es el repo de más estrellas de todo el censo (3.518★): usarlo no es
+una concesión, es la mejor pieza disponible.**
+
+### `P35-5` — ⛔ Antirreceta: las cuatro piezas que NO hay que meter sin avisar al cliente
+
+| Pieza | ★ | Por qué parece la elección obvia | Qué pasa si se mete |
+|---|---|---|---|
+| [OHDSI/CommonDataModel](https://github.com/OHDSI/CommonDataModel) | **1.105** | Es **el** modelo de datos de investigación clínica del mundo | 🔴 **Sin licencia en 7 rutas.** Sin licencia = todos los derechos reservados. **Se descubre en la due diligence, no antes** |
+| [openemr/openemr](https://github.com/openemr/openemr) | **5.691** | El EMR open source más usado, y con certificación ONC renovada en enero de 2026 | ⚠️ **GPL-3.0.** Se integra por API; **enlazarlo obliga a publicar el derivado** |
+| [mosaic-hgw/gICS](https://github.com/mosaic-hgw/gICS) | 18 | La única implementación real del deber de consentimiento | 🔴 **AGPL-3.0: copyleft de RED.** Enlazado dentro de un SaaS **obliga a publicar el SaaS** |
+| [b2ihealthcare/snow-owl](https://github.com/b2ihealthcare/snow-owl) | **292** | El servidor de terminología de referencia, Apache-2.0 | 🔴 **ARCHIVADO.** Funciona hoy; **no se puede prometer soporte**. Alternativa viva: [wardle/hades](https://github.com/wardle/hades) (`EPL-2.0`, 73★) |
+
+⇒ 📌 **Las cuatro pasan `git ls-remote`, tres de las cuatro pasan la insignia de licencia de GitHub, y
+las cuatro son trampas de distinto tipo: ausencia de licencia, copyleft fuerte, copyleft de red y
+abandono.** **Ninguna se detecta mirando el número de estrellas**, que es exactamente por lo que se
+eligen.

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -1156,6 +1156,53 @@ con IA **sigue sin finalizar**. Mercado norteamericano proyectado de **7,33 B US
    deber **no compra producto, compra defensa**: encaje en el flujo existente y prueba de plazo.
 
 
+
+#### Censo c35 (2026-12-13) — el plano del **HUB NACIONAL**: TEFCA es un CONTRATO, no un artefacto, y la regulación de IA fue HACIA ATRÁS
+
+**Lo que se movió, y una de las dos cosas es un retroceso:**
+
+- 🔴 **HTI-5 es final: publicado el 2026-10-28, con la mayoría de cambios efectivos el 2026-12-28.**
+  **Elimina las *model cards* estandarizadas (divulgaciones de DSI predictivo) y los requisitos de
+  gestión de riesgo del soporte a la decisión predictivo.** Mantiene **FHIR** como estándar de
+  interoperabilidad a largo plazo. Y el resto de HTI-2 se retiró en diciembre de 2025.
+  ⇒ 📌 **Norteamérica se movió HACIA ATRÁS en transparencia de IA clínica y HACIA ADELANTE en
+  interoperabilidad, en el mismo reglamento.** Esto cambia qué se vende: **la *model card* dejó de ser
+  obligación federal y pasó a ser diferenciador comercial** (y sigue siendo obligación en Colorado y
+  Texas, que tienen ley propia de IA).
+- **CMS-0057-F:** las cuatro APIs FHIR (Patient Access, Provider Access, Payer-to-Payer, Prior
+  Authorization) vencen **generalmente el 2027-01-01**, con fecha exacta por tipo de pagador.
+  **Faltan 19 días** desde este pase. Requisitos operativos ya vivos desde **2026-01-01** (plazos de
+  respuesta y motivos de denegación) y **2026-03-31** (primer reporte público de métricas).
+  **`CMS-0062-P` (abril de 2026) extendería la autorización previa electrónica a FÁRMACOS**, que
+  `CMS-0057-F` excluye.
+- **TEFCA: 11 QHINs designados** (Oracle Health fue el 11.º y el 4.º del año). **+10.600
+  organizaciones vivas** en TEFCA a 2025-11-17. Participación **técnicamente voluntaria** a marzo de
+  2026: casi todos entran como *Participant* o *Subparticipant* de un QHIN, no como QHIN.
+- **CMS WISeR Model** (autorización previa con IA en Medicare Original) **en vigor desde enero de 2026**.
+
+**El estate de código, medido — y es la fila que define la región:**
+
+| Capa | Qué hay | Lectura |
+|---|---|---|
+| Hub (TEFCA) | `tefca` = **19 repos** totales, **~11 de los 19 fuera de plano** (incluido **`TEFCANTEEN`**, un sistema de gestión de **comedor**). `qhin` = 22, y **los dos primeros son un navegador de SO y un runner de jsHint** | 🔴 **TEFCA es un ACUERDO JURÍDICO, no un artefacto de software.** Los QHINs son empresas privadas (Epic, Oracle, Surescripts) y **no publican código** |
+| Único artefacto utilizable | [CDCgov/dibbs-query-connector](https://github.com/CDCgov/dibbs-query-connector) — `CC0-1.0` (7.048 B / `a2010f343487`), **19★**, push **2026-12-08** | ✅ **El único repo de TEFCA con código vivo y licencia usable, y es del CDC** |
+| Referencia normativa | [onc-healthit/ASTP-TEFCA-FHIR-Architecture-Prototype](https://github.com/onc-healthit/ASTP-TEFCA-FHIR-Architecture-Prototype) — `CC0-1.0`, **0★** | ⚠️ Evalúa la **etapa 3** del roadmap FHIR de TEFCA |
+| 🔴 **Estate del regulador** | **`onc-healthit`: 69 repos, licencia modal `NONE` — 59,4 % SIN LICENCIA** | 🔴🔴 **Más de la mitad del estate de la ONC no se puede usar.** Sin licencia = todos los derechos reservados |
+
+**Oportunidades, por orden de valor:**
+
+1. 🥇 **El conector TEFCA para el lado *Participant*, que es donde está la demanda y donde no hay
+   oferta.** 11 QHINs y +10.600 organizaciones conectadas, y **un (1) repo abierto con licencia
+   usable**. Receta: `P35-1` con `CDCgov/dibbs-query-connector` como punto de partida.
+2. 🥇 **19 días para CMS-0057-F ⇒ el encargo ya no es construir, es certificar y reportar.** La
+   métrica pública de autorización previa (obligatoria desde 2026-03-31) es un entregable recurrente,
+   no un proyecto.
+3. **La *model card* como producto comercial, no como cumplimiento.** HTI-5 la eliminó a nivel
+   federal y Colorado y Texas la mantienen por ley estatal ⇒ **un cliente multiestado la necesita
+   igual, y ahora sin plantilla federal que copiar.**
+4. ⚠️ **Lo que NO se puede prometer:** reutilizar el estate de la ONC (59,4 % sin licencia) ni el de
+   los QHINs (privado). **Y `CDCgov/prime-reportstream`, citado por esta KB, está MUERTO** en las tres
+   variantes de casing.
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -2221,6 +2268,61 @@ primera en que la publica un ministerio.
    abierta**, y `build.fhir.org` está además bloqueado desde esta sesión (`G34-2`).
 
 
+
+#### Censo c35 (2026-12-13) — el plano del **HUB NACIONAL**: la Comisión va a SUMINISTRAR el software de referencia (el brazo consorcio puro), y el reloj de la Ley de IA se movió HACIA ATRÁS
+
+**Lo que se movió, y aquí también hay un retroceso:**
+
+- 🔴 **El Ómnibus Digital, Reg. (UE) 2026/1744, en vigor el 2026-07-27, APLAZA el plazo de alto riesgo
+  de la Ley de IA para la IA embebida en productos regulados —los dispositivos médicos incluidos— de
+  `2027-08-02` a `2028-08-02`.** ⇒ **EMEA se movió hacia atrás un año entero en el reloj.**
+- ✅ **Pero NO se ablandó el régimen:** la Comisión propuso en diciembre de 2025 mover los
+  dispositivos a una parte más ligera de la Ley y **el Parlamento y el Consejo lo RECHAZARON en mayo
+  de 2026**; el texto final del **2026-07-08** mantiene los dispositivos médicos con IA en la
+  **Sección A del Anexo I**. **Doble régimen pleno: MDR/IVDR + Ley de IA.** Deberes del *deployer*
+  (un hospital que usa IA bajo su propia autoridad **es** *deployer*) desde **2028-08-02**.
+  **`EN 18286:2026`** es la primera norma armonizada de gestión de calidad referenciada en el DOUE
+  para la Ley de IA.
+- **EHDS = Reg. (UE) 2025/327**, en vigor marzo de 2025, **aplicación general 2027-03-26**, uso
+  primario escalonado **hasta marzo de 2031**; obligaciones de los fabricantes de sistemas EHR
+  **2028-03-26**; derechos de acceso del paciente para sumario y ePrescripción **2029-03-26**, e
+  imagen/laboratorio/alta **2031-03-26**. ✅ **`G34-4` RESUELTO:** la mayoría de fuentes concuerdan y
+  **el «plazo de marzo de 2026» de Firely sigue marcado como NO CITABLE** (era un error).
+- 🥇 **Y el dato que importa para `3035-R2`: el Reglamento de Ejecución (UE) 2026/2083 (DOUE
+  2026-09-21/22, en vigor 2026-10-11) establece que LA COMISIÓN SUMINISTRARÁ software de referencia a
+  los puntos nacionales de contacto**, más un servicio central de terminología, una red segura de
+  comunicaciones y un servicio central de configuración. **Desde 2029-03-26 el paciente podrá llevar
+  atributos en su Cartera de Identidad Digital Europea y el proveedor que pida datos por MyHealth@EU
+  DEBERÁ aceptarlos.** Alemania: la ley **GeDIG** (consejo de ministros, julio de 2026) conectaría la
+  historia electrónica a MyHealth@EU.
+
+⇒ 📌 **Esto es el brazo CONSORCIO de `3035-R2` apareciendo en el BOLETÍN OFICIAL: una interfaz
+acordada una vez y un software de referencia suministrado desde el centro.** 🔴 **Y no lo pude
+encontrar en GitHub** (`G35-3`): lo más cercano es la implementación **danesa**.
+
+**El estate de código, medido:**
+
+| Capa | Qué hay | Lectura |
+|---|---|---|
+| Punto nacional de contacto | 🥇 [Sundhedsdatastyrelsen/ehdsi](https://github.com/Sundhedsdatastyrelsen/ehdsi) — **`MIT`** (1.078 B / `f45505567941`), 7★, push **2026-12-07** | ✅ **El único punto nacional de contacto del EHDS con código abierto, vivo y MIT.** Es el punto de partida de EMEA |
+| Perfil nacional alemán | [gematik/spec-ISiK-Connect](https://github.com/gematik/spec-ISiK-Connect) — `Apache-2.0` (11.543 B / `4f8af7432a34`) | ✅ Especificación **+** implementación de referencia juntas. `gematik` = **284 repos**, modal `Apache-2.0` **78,0 %** |
+| 🔴 NHS Spine | [nhsconnect/integration-adaptors](https://github.com/nhsconnect/integration-adaptors) — `Apache-2.0`, **19★**, push **2024-08-05** | 🔴🔴 **ARCHIVADO.** El operador del hub publicó **UN** adaptador para todos los obligados y lo abandonó. **`nhsconnect`: 121 repos, modal `NONE` — 53,0 % SIN LICENCIA** |
+| Token del plano | `ehds` = 217 repos, contaminado por **electrohidrodinámica** y por **un usuario llamado `ehds`** | ⚠️ No publicable como tamaño de plano |
+| ✅ **Oriente Medio y África** (cierra parcialmente `G34-9`) | **Africa CDC avaló en febrero de 2026 su *Continental Health Data Governance Framework***, alineado con **FHIR** y con consentimiento activo e interoperabilidad transfronteriza. En el Golfo, **Riayati** (EAU), **NPHIES** (Arabia Saudí) y **Malaffi** (Abu Dabi) **exigen integración FHIR**. Y hay un giro hacia **openEHR** para escapar del *legacy middleware trap* | ⚠️ **Ninguna de las tres plataformas del Golfo tiene estate de código medido** (`G35-9`). La mayoría de países africanos **carece de ley específica de datos de salud** |
+
+**Oportunidades, por orden de valor:**
+
+1. 🥇 **El año de aplazamiento de la Ley de IA es una ventana de venta, no un descanso.** El doble
+   régimen MDR/IVDR + Ley de IA **se confirmó** (el intento de ablandarlo fue rechazado): quien
+   empiece el expediente ahora llega a **2028-08-02**; quien espere, no.
+2. 🥇 **El punto nacional de contacto del EHDS, partiendo de Dinamarca.** `Sundhedsdatastyrelsen/ehdsi`
+   es MIT ⇒ **se puede portar a otro Estado miembro sin fricción de licencia.** 27 Estados miembros,
+   un solo repo abierto. **Es el arbitraje regional más claro de EMEA en este pase.**
+3. **Alemania es el mercado con el perfil más maduro** (ISiK, especificación + implementación, 284
+   repos Apache-2.0) **y con GeDIG en camino.**
+4. ⚠️ **Lo que NO se puede prometer:** reutilizar el estate del NHS de Inglaterra (**53,0 % sin
+   licencia** y su adaptador **archivado**), ni leer ninguna IG en primario (`build.fhir.org` y
+   `hl7.org` **bloqueados**, séptimo pase).
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -3305,6 +3407,70 @@ la responsabilidad** en jurisdicciones de marco ambiguo.
    del paciente, sólo en el de adopción de IA. **No hay fila regional para ellos y no la invento.**
 
 
+
+#### Censo c35 (2026-12-13) — el plano del **HUB NACIONAL**: 🥇 **APAC GANA EL PLANO**, y el mayor estate de conector de hub del mundo es INDONESIA y es MIT
+
+**El hallazgo regional del pase está aquí.** De los seis hubs nacionales obligatorios medidos,
+**el único con un estate de código grande, vivo, permisivo y con publicadores independientes es
+SATUSEHAT (Indonesia)** — por delante de EEUU, de la UE y de Inglaterra.
+
+| | Medido |
+|---|---|
+| Token `satusehat` | **245 repos**, y 🥇 **10 de los 12 primeros son del plano: CERO contaminación** (el único token limpio de los seis — ver `R35-2`) |
+| Cabeza | [ahmadfauzirahman99/simrs-api](https://github.com/ahmadfauzirahman99/simrs-api) — **`MIT`** (1.121 B / `2b9be45c1c00`), **150★**, push **2026-12-08**. Gateway SIMRS⇄BPJS Kesehatan⇄SATUSEHAT con tester de API |
+| Segundo y tercero | [ivanwilliammd/satusehat-integration](https://github.com/ivanwilliammd/satusehat-integration) `MIT`, **88★** · [bofandra/satusehat-integration-sdk](https://github.com/bofandra/satusehat-integration-sdk) `Apache-2.0`, **36★** |
+| Cliente JS | [ssecd/ihs](https://github.com/ssecd/ihs) — `MIT`, 18★ |
+| Mandato | **Permenkes 24/2022** (registro clínico electrónico obligatorio), **Permenkes 6/2026** (conexión hospitalaria a SATUSEHAT; efecto **2026-06-12** según fuente secundaria), **Ley 17/2023**. **SATUSEHAT EMR** lanzado ~**2026-09-01**, por fases (primero RSUP Dr. Wahidin Sudirohusodo en Makassar y RS PON en Yakarta) |
+
+⇒ 📌 **Tres publicadores independientes con 150/88/36★ es señal de TIER REAL, no de autor único.** Es
+la forma «por obligado» de `3035-R2` en su estado más puro, y es la que está viva.
+
+**India — ABDM, la mayor escala de identidad sanitaria del planeta:**
+
+- **97,61 crore (≈976 M) cuentas ABHA** a **2026-09-17** (96,43 crore a 2026-08-12; 94,87 crore a
+  2026-07-20). **Más de 100 crore (≈1.000 M) registros clínicos vinculados** desde mayo de 2026.
+  **5,36 lakh instalaciones** en el Health Facility Registry a 2026-07-20.
+- Incentivos del **Digital Health Incentive Scheme** pagados: **>₹107 crore** a hospitales,
+  **>₹26 crore** a empresas de soluciones digitales, **₹2,95 crore** a diagnóstico, laboratorios y
+  farmacias.
+- **Bain & Company 2026:** **78 % de los consumidores indios usan GenAI para entender diagnósticos**,
+  73 % para preparar la consulta, 72 % para navegar el sistema. ⚠️ **Pero India va por DEBAJO de la
+  media APAC en adopción de sitios alternativos de atención: 42 % vs 57 %.**
+- Estate: [NHA-ABDM/UHI](https://github.com/NHA-ABDM/UHI) `CC0-1.0`, **165★** — **la cabeza del tier
+  del hub mundial** — ⚠️ **sin push desde 2024-09**. Capa permisiva viva:
+  [NirvyaLabs/krama-core](https://github.com/NirvyaLabs/krama-core) `Apache-2.0`.
+
+**Australia — el mandato más duro del mundo, y funcionó:**
+
+- 🥇 **«Compartir por defecto» EN VIGOR desde el 2026-07-01** (*Health Legislation Amendment
+  (Modernising My Health Record — Sharing by Default) Act 2025*): patología e imagen **deben**
+  subirse a My Health Record salvo excepción. **Las imágenes en sí quedan excluidas; los informes, no.**
+- 🥇 **El mecanismo de cumplimiento es FINANCIERO, no sancionador: el beneficio de Medicare sólo se
+  paga si la información se subió.** (También hay sanciones civiles.) **Excepción si el paciente dice
+  que no se suba.**
+- **Resultado medido a 2026-06-07: las consultas de informes por parte de los ciudadanos subieron
+  un 433 % y las subidas por parte de los proveedores un 105 %.**
+- **Siguiente tanda: medicación de servicios de prescripción electrónica** (anuncio de enero de 2026,
+  en consulta pública). ⚠️ **$47,5 M en el presupuesto 2026-27 — NO verificado contra documento oficial.**
+- Estate: **`AuDigitalHealth`: 69 repos, y la licencia modal es `NOASSERTION` — 78,3 % con texto
+  propio NO SPDX.** Ejemplo: [AuDigitalHealth/mhr-fhir-client-dotnet](https://github.com/AuDigitalHealth/mhr-fhir-client-dotnet).
+
+⇒ 📌 **Australia replica el patrón de `financial` `3035-R3`: el despliegue más exigente del mundo con
+la concesión de licencia más débil.** Cada reutilización necesita lectura jurídica individual.
+
+**Oportunidades, por orden de valor:**
+
+1. 🥇🥇 **Indonesia es el mejor punto de entrada de la flota en este plano: mandato vivo, estate MIT,
+   245 repos y un gateway de 150★ con push de hace 5 días.** Receta `P35-1` + `P35-2`.
+2. 🥇 **El «MCP nacional» taiwanés (`Taiwan-Health-MCP`, MIT, 175★) es el techo agéntico mundial y es
+   una plantilla portable.** APAC es a la vez el mejor mercado y el mejor proveedor de patrón.
+3. 🥇 **Australia: el incentivo es Medicare, no la multa.** Eso convierte el cumplimiento en un caso
+   de negocio con ROI calculable por informe subido — **el argumento comercial más limpio de las
+   cuatro regiones.**
+4. **India: el hueco es la capa de consentimiento permisiva.** `UHI` (165★) está dormido desde 2024 y
+   `krama-core` (Apache-2.0) tiene 3★. **Hay sitio para una pieza de referencia.**
+5. ⚠️ **Lo que NO se puede prometer:** la cifra de incumplimiento indonesia (`G35-5`), ni reutilizar
+   el estate australiano sin lectura jurídica (78,3 % no SPDX).
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -4435,6 +4601,47 @@ fechada es la que menos código produce.**
 4. **El gancho que `c32` dejó servido y aquí aplica igual:** la CFM 2.454/2026 brasileña obliga a
    registrar el uso de IA y a comunicarlo al paciente ⇒ si se automatiza la verificación de UDI con
    IA, **el registro de que se automatizó es parte del entregable, por ley.**
+
+#### Censo c35 (2026-12-13) — el plano del **HUB NACIONAL**: Brasil tiene el hub mandatado y FHIR-nativo, y el mayor repo permisivo de la región lleva **28 meses sin push**
+
+**Lo que está acreditado:**
+
+- **La RNDS es la plataforma oficial de intercambio de datos del SUS y establece HL7 FHIR como
+  estándar de interoperabilidad para todo el sistema de salud**, junto a la *Estratégia de Saúde
+  Digital 2020-2028* y al *Plano de IA 2024-2028*.
+- **Una ordenanza del Ministerio de Salud de octubre de 2025 exige que los resultados de laboratorio
+  se estructuren y se envíen a la RNDS.** ⇒ 📌 **Es el equivalente funcional del mandato australiano
+  de patología, pero sin el gancho financiero de Medicare.**
+- **ConecteSUS / Meu SUS Digital alcanza a más de 150 M de brasileños** (vacunación, resultados de
+  exámenes, prescripción digital, resúmenes de atención). ⚠️ **Cifra de fuente comercial, no oficial.**
+- **Regulación de IA: el PL 2.338/2023 pasó el Senado en diciembre de 2024 y sigue en la Cámara de
+  Diputados** — **dos años.** Prevé a la **ANPD** coordinando un sistema nacional de IA con agencias
+  sectoriales como **ANVISA**, que ya supervisa software como dispositivo médico y diagnóstico con IA.
+- ⚠️ **La implementación del Plano de IA tiene como traba declarada la interoperabilidad de datos.**
+
+**El estate de código, medido:**
+
+| Capa | Qué hay | Lectura |
+|---|---|---|
+| Hub (RNDS) | [kyriosdata/rnds](https://github.com/kyriosdata/rnds) — `Apache-2.0` (11.357 B / `c71d239df917`), **51★**, push **2024-08-28** | ✅ **El mayor repo permisivo de LATAM en este plano** ⚠️ **28 meses sin push: es BASE, no dependencia.** Y es de un **individuo**, no del Ministerio |
+| Token del plano | 🔴 `rnds` = **2.084 repos** y **sólo 1 de los 30 primeros es del plano** | 🔴 **El peor homógrafo del pase después de `spine`:** «RnD» = *Research & Development*, **RND** = *Random Network Distillation*, `react-rnd`. **No publicable como tamaño** (`R35-2`) |
+| Estate del Ministerio | **No se encontró org de código del Ministerio da Saúde ni de DATASUS en este censo** | 🔴 **El operador del hub no publica.** Mismo patrón que los QHINs de EEUU, inverso al de India y Alemania |
+| Mercado | **LATAM = 4-7 % del mercado global de IA sanitaria** según fuente (≈**$1,4 B** sobre un global de ≈$35 B). **La menor cobertura analítica de las cinco regiones** | ⚠️ Usar la **dirección**, no el punto: las estimaciones globales 2026 van de **$18 B a $56 B**, un factor **3,1×** |
+
+**Oportunidades, por orden de valor:**
+
+1. 🥇 **El mandato de laboratorio estructurado de octubre de 2025 es el encargo más concreto de la
+   región, y nadie tiene el conector.** El único punto de partida permisivo (`kyriosdata/rnds`) lleva
+   28 meses sin push ⇒ **se vendoriza y se mantiene, y eso es trabajo facturable, no deuda.**
+2. 🥇 **El arbitraje regional que sigue vivo desde `c34` y este pase refuerza: Brasil es FHIR-nativo
+   por mandato y la UE comprará el mismo artefacto en 2027-2031.** Construir el conector RNDS en
+   Brasil y reusar la capa FHIR para el EHDS es el mismo código dos veces facturado (`P35-1`).
+3. **La ventana del PL 2.338/2023: dos años en la Cámara.** ⇒ 📌 **Diseñar HOY la trazabilidad de
+   accesos (institución, fecha, hora, finalidad, base legal) cuesta poco; añadirla cuando el PL pase
+   es retroactivo y caro.**
+4. ⚠️ **Lo que NO se puede prometer:** no hay substrato nacional abierto y mantenido (techo **51★** y
+   dormido) y **el Ministerio no publica código**. **Un proyecto aquí construye su propia base, y eso
+   va en la estimación.** Tampoco hay cifra oficial de cobertura: los 150 M son de fuente comercial.
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -7413,3 +7620,22 @@ poner a prueba su «ley del entregable». **Resultado: la ley no sobrevive al ba
 North America 2 · EMEA 1 · APAC 2 · LATAM 1 · Global 5.** Ninguna región quedó sin medir en este
 plano: **las cuatro tienen bloque regional propio y las cuatro resolvieron de forma distinta**, que
 es el hallazgo regional del pase (`Trend 147`, `Trend 148`).
+
+🪦 **Huecos declarados por región en el plano del hub nacional (c35, 2026-12-13) — un hueco escrito
+vale más que un silencio:** **North America 2 · EMEA 3 · APAC 2 · LATAM 2 · Global 4.**
+
+Las cuatro regiones tienen bloque propio y **las cuatro resolvieron el mismo deber de forma
+distinta**, que es el hallazgo regional del pase: **EEUU lo resolvió con un CONTRATO privado (TEFCA,
+11 QHINs, cero código de los obligados), la UE lo está resolviendo con SOFTWARE DE REFERENCIA
+suministrado desde el centro (Reg. 2026/2083, aún no localizable en GitHub — `G35-3`), Inglaterra lo
+resolvió con UN adaptador central que ARCHIVÓ, e Indonesia lo resolvió dejando que cada obligado
+escriba el suyo — y es el único de los cuatro cuyo estate está vivo.**
+
+⇒ 📌 **Y es la medición que confirma `3035-R2` y a la vez le quita la cláusula de magnitud
+(`R35-1`): la masa del plano no está en el hub (394★) ni en los conectores (846★ en muestra), sino en
+`hapifhir/hapi-fhir` + `microsoft/fhir-server` — 3.872★ que ningún Estado mandató.**
+
+✅ **`G34-9` (Oriente Medio y África) queda PARCIALMENTE CERRADO en el bloque EMEA de este censo**,
+por primera vez: Africa CDC (framework continental avalado en febrero de 2026, alineado con FHIR) y
+las plataformas del Golfo (Riayati, NPHIES, Malaffi, todas exigiendo FHIR). **Sigue sin medirse el
+estate de código de ninguna** (`G35-9`).

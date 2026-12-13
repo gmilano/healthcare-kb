@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -2271,3 +2271,56 @@ de forma sistemática**, igual que la capa vertical de `c33` (`Trend 146`).
 | [NationsEmpire/PrivacyExport](https://github.com/NationsEmpire/PrivacyExport) | Exporta los datos personales de un usuario en ZIP «conforme al art. 20» | 🔴 **Sin fichero de licencia**. Genérico, no sanitario |
 | [dwp/right-of-access-request](https://github.com/dwp/right-of-access-request) | MIT, organismo público, nombre = la frase jurídica | 🔴 **Plantilla GOV.UK sin rellenar; 0/115 ficheros mencionan el deber** (`Trend 154`) |
 | `healthkey-ai/phrame-org` | Una fuente lo describió como «Apache 2.0, OMOP CDM 5.4, FHIR R4» | 🔴 **INADJUDICABLE: handle derivado por mí de una URL de Pages**, `ls-remote` DEAD, `search/repositories` NO-ROW y el host de Pages bloqueado (`G34-6`, `Trend 155`) |
+
+## 2026-12-13 (c35) — las bases del plano del **HUB NACIONAL**: la masa NO está en el hub ni en el conector, está en el estándar que nadie mandató
+
+🥇 **El hallazgo que reordena esta lista.** El tier del **hub mandatado** suma **44 repos / 394★** en
+total. Dos repos del **estándar vendor-neutral** —que ningún Estado obligó a nadie a usar— suman
+**3.872★**: `hapifhir/hapi-fhir` (2.469★) + `microsoft/fhir-server` (1.403★). Eso es **9,8× todo el
+tier del hub** y **4,6× la muestra del tier conector** (846★).
+
+⇒ 📌 **El mandato decide DÓNDE aparece el código; no crea la masa.** Para la studio esto es una
+instrucción de presupuesto: **la base se elige por el estándar, nunca por el mandato**, y el mandato
+se atiende con un conector escrito a medida (`compose/patterns.md`, `P35-1`).
+
+### Capa 1 — el estándar (aquí va la base del proyecto, siempre)
+
+| Base | Repo | Licencia verificada por bytes | SPDX | ★ | `pushed` | Nota |
+|---|---|---|---|---|---|---|
+| **El stack FHIR de referencia en Java.** Cliente + servidor + validador | [hapifhir/hapi-fhir](https://github.com/hapifhir/hapi-fhir) | ✅ **11.357 B** · `sha256₁₂ c71d239df917` | `Apache-2.0` | **2.469** | 2026-12-11 | 🥇 **El techo absoluto del sector.** Si el cliente es Java, no hay decisión que tomar |
+| Servidor FHIR de Microsoft, el de más estrellas con licencia **MIT** | [microsoft/fhir-server](https://github.com/microsoft/fhir-server) | ✅ **1.162 B** · `27ebda9d51f0` | `MIT` | **1.403** | 2026-12-12 | 🥇 **La licencia más permisiva del techo del sector.** MIT, no Apache: ni cláusula de patentes ni aviso de cambios |
+| Generador de **pacientes sintéticos** | [synthetichealth/synthea](https://github.com/synthetichealth/synthea) | ✅ **11.357 B** · `b40930bbcf80` | `Apache-2.0` | **3.518** | 2026-11-25 | 🥇 **El repo de más estrellas de todo el censo**, y el que permite demostrar sin tocar un dato real. **Obligatorio en cualquier demo** |
+| Servidor FHIR con **motor CQL interno** | [samply/blaze](https://github.com/samply/blaze) | ✅ **11.358 B** · `568680731e1c` | `Apache-2.0` | **235** | **2026-12-13** | ✅ Si el encargo tiene lógica clínica (medidas de calidad, cohortes), CQL dentro del servidor ahorra una capa entera |
+| Servidor FHIR en **.NET** | [FirelyTeam/spark](https://github.com/FirelyTeam/spark) | ✅ **1.594 B** · `22d1203144f6` | `BSD-3-Clause` | **284** | 2026-12-12 | ✅ La opción .NET viva. Firely es además el implementador de referencia del ecosistema |
+| Implementación **REST segura** en Node | [bluehalo/node-fhir-server-core](https://github.com/bluehalo/node-fhir-server-core) | ✅ **1.073 B** · `a2b6b629a48c` | `MIT` | **416** | 2026-02-15 | ⚠️ Adoptable; **10 meses sin push** — vendorizar |
+| Servidor FHIR en **Rust** | [HeliosSoftware/hfs](https://github.com/HeliosSoftware/hfs) | ✅ **1.068 B** · `99b586ab9e5e` | `MIT` | **68** | 2026-12-12 | ✅ La opción de rendimiento, viva y MIT |
+| Servidor de **terminología** (SNOMED CT, LOINC, ICD) | [b2ihealthcare/snow-owl](https://github.com/b2ihealthcare/snow-owl) | ✅ **11.357 B** · `b40930bbcf80` | `Apache-2.0` | **292** | 2026-07-03 | 🔴 **ARCHIVADO.** Funciona, pero **no se puede prometer soporte**. Alternativa viva: [wardle/hades](https://github.com/wardle/hades) (`EPL-2.0`, 73★) |
+| **ETL FHIR → analítica** (antes `google/fhir-data-pipes`) | [ohs-foundation/fhir-data-pipes](https://github.com/ohs-foundation/fhir-data-pipes) | ✅ `Apache-2.0` (metadatos) | `Apache-2.0` | **229** | 2026-12-08 | ⚠️ **CORRECCIÓN DE HANDLE:** Google **donó** este proyecto a la **Open Health Stack Foundation**. El handle viejo clona (git sigue el redirect) pero **`search/repositories` no lo encuentra** |
+
+### Capa 2 — el conector del hub nacional (esto se escribe; aquí están los únicos puntos de partida reales)
+
+| Programa / región | Repo | Licencia verificada | SPDX | ★ | `pushed` | Nota |
+|---|---|---|---|---|---|---|
+| **SATUSEHAT** (Indonesia) — gateway SIMRS⇄BPJS⇄SATUSEHAT con tester de API | [ahmadfauzirahman99/simrs-api](https://github.com/ahmadfauzirahman99/simrs-api) | ✅ **1.121 B** · `2b9be45c1c00` | `MIT` | **150** | 2026-12-08 | 🥇🥇 **EL CONECTOR DE HUB NACIONAL MÁS GRANDE Y MÁS VIVO DEL PLANO, EN CUALQUIER REGIÓN.** MIT. Es el punto de partida de APAC |
+| **SATUSEHAT** — librería para construir recursos FHIR R4 | [ivanwilliammd/satusehat-integration](https://github.com/ivanwilliammd/satusehat-integration) | ✅ **1.102 B** · `f8aa80865d09` | `MIT` | **88** | 2026-11-21 | ✅ La capa de recursos, separada del transporte. Composición limpia con la fila anterior |
+| **SATUSEHAT** — SDK de referencia para integrar instalaciones sanitarias | [bofandra/satusehat-integration-sdk](https://github.com/bofandra/satusehat-integration-sdk) | ✅ **11.357 B** · `c71d239df917` | `Apache-2.0` | **36** | 2026-11-18 | ✅ Tercer repo independiente del mismo mandato: **señal de tier real, no de autor único** |
+| **SATUSEHAT** — cliente Node/Deno/Bun | [ssecd/ihs](https://github.com/ssecd/ihs) | ✅ **1.087 B** · `ae217766c6d1` | `MIT` | **18** | 2026-03-31 | ✅ La opción JS |
+| **ABDM / UHI** (India) — protocolo abierto de la **National Health Authority** | [NHA-ABDM/UHI](https://github.com/NHA-ABDM/UHI) | ✅ **7.048 B** · `a2010f343487` | `CC0-1.0` | **165** | 2024-09-05 | 🥇 **La cabeza del tier del hub**, y es de un organismo público. ⚠️ **Sin push desde 2024-09** |
+| **ABDM** — SDK FHIR R4 + consentimiento | [NirvyaLabs/krama-core](https://github.com/NirvyaLabs/krama-core) | ✅ **11.357 B** · `c71d239df917` | `Apache-2.0` | 3 | 2026-09-04 | ✅ La capa de consentimiento de India, permisiva |
+| **RNDS** (Brasil) — integración con la Rede Nacional de Dados em Saúde | [kyriosdata/rnds](https://github.com/kyriosdata/rnds) | ✅ **11.357 B** · `c71d239df917` | `Apache-2.0` | **51** | 2024-08-28 | ✅ **El mayor repo permisivo de LATAM en este plano.** ⚠️ Sin push desde 2024-08 — es base, no dependencia |
+| **TEFCA / QHIN** (EEUU) — cliente FHIR para que la salud pública consulte vía QHIN | [CDCgov/dibbs-query-connector](https://github.com/CDCgov/dibbs-query-connector) | ✅ **7.048 B** · `a2010f343487` | `CC0-1.0` | **19** | 2026-12-08 | 🥇 **El único artefacto de TEFCA con código vivo y licencia utilizable.** CDC de EEUU |
+| **TEFCA** — prototipo de arquitectura FHIR de la **ONC/ASTP** | [onc-healthit/ASTP-TEFCA-FHIR-Architecture-Prototype](https://github.com/onc-healthit/ASTP-TEFCA-FHIR-Architecture-Prototype) | ✅ **7.048 B** · `a2010f343487` | `CC0-1.0` | 0 | 2025-08-29 | ⚠️ Evalúa la **etapa 3** del roadmap FHIR de TEFCA. 0★, pero es del regulador: vale como referencia normativa |
+| **MyHealth@EU** (UE) — implementación **danesa** del eHDSI | [Sundhedsdatastyrelsen/ehdsi](https://github.com/Sundhedsdatastyrelsen/ehdsi) | ✅ **1.078 B** · `f45505567941` | `MIT` | 7 | 2026-12-07 | 🥇 **El único punto nacional de contacto del EHDS con código abierto, vivo y MIT.** Es la referencia de EMEA |
+| **NHS Spine** (Inglaterra) — adaptadores a los servicios nacionales del NHS | [nhsconnect/integration-adaptors](https://github.com/nhsconnect/integration-adaptors) | ✅ **11.357 B** · `c71d239df917` | `Apache-2.0` | **19** | 2024-08-05 | 🔴 **ARCHIVADO.** El operador del hub publicó **UN** adaptador para todos los obligados y lo **abandonó**. Ver `intel/trends.md` `Trend 158` |
+| **ISiK** (Alemania) — módulo «Connect» de `gematik` | [gematik/spec-ISiK-Connect](https://github.com/gematik/spec-ISiK-Connect) | ✅ **11.543 B** · `4f8af7432a34` | `Apache-2.0` | 4 | 2025-11-11 | ✅ Especificación **+** implementación de referencia en el mismo repo |
+| **IHE ITI / MHD** — gateway de acceso móvil sobre HAPI | [i4mi/MobileAccessGateway](https://github.com/i4mi/MobileAccessGateway) | ✅ `Apache-2.0` (metadatos) | `Apache-2.0` | 14 | 2025-10-03 | ✅ El puente FHIR⇄IHE XDS, que es lo que de verdad hay en los hospitales europeos |
+
+### ⛔ La base que NO se puede adoptar, y es de las más citadas del sector
+
+| Repo | ★ | Problema | Consecuencia |
+|---|---|---|---|
+| [OHDSI/CommonDataModel](https://github.com/OHDSI/CommonDataModel) | **1.105** | 🔴 **Sin fichero de licencia en 7 rutas probadas** (`LICENSE`, `LICENSE.txt`, `LICENSE.md`, `LICENCE`, `LICENCE.txt`, `COPYING`, `license`) | ⛔ **La definición y los DDL del OMOP CDM —el modelo de datos de investigación clínica más usado del mundo— se publican SIN CONCESIÓN DE DERECHOS.** Sin licencia = todos los derechos reservados. **Esto hay que decírselo al cliente antes de meterlo en una arquitectura**, no después |
+| [smart-on-fhir/client-js](https://github.com/smart-on-fhir/client-js) | **357** | ⚠️ Es un **FORK** (`fork: true`) y su licencia es un texto propio de **571 B** (`Copyright 2015 Boston Children's Hospital`), que GitHub clasifica como `NOASSERTION` | ⚠️ Adoptable con lectura jurídica previa; **y es invisible para `search/repositories`** salvo con `fork:true` (ver `repos/trending.md`) |
+
+**26 filas de datos, 26 repos reales, 0 filas de cabecera o de ejemplo.** Las 26 verificadas ALIVE por
+`git ls-remote`; **24 con licencia leída por bytes** desde `raw.githubusercontent.com`.

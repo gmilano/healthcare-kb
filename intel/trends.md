@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 📡 Tendencias — Healthcare
@@ -4936,3 +4936,382 @@ de falso positivo que `financial` `3034` y `legal` `3038` registraron. **El cont
 «fila con palabra de cabecera que NO va seguida de un separador», y con él salen 0.** Equilibrio
 final de mis líneas añadidas: **33 separadores / 33 cabeceras, 0 filas de relleno**, y **41 de 41
 URLs de GitHub verificadas ALIVE** por `ls-remote`.
+
+## 2026-12-13 (c35) — el plano del **HUB NACIONAL OBLIGATORIO**: `3035-R2` se confirma en un solo censo, y acto seguido se rompe por donde nadie apuntaba — **la masa no está en ninguno de sus dos brazos**
+
+> **Sobre sellado antes de la primera `WebSearch`:** `compose/predictions_c35.md`, **6.268 B**,
+> `sha256₁₂ 465ceeae3970`, **2026-12-13T09:33:27Z**. Resultado: **8 HIT / 1 SPLIT / 3 FAIL**
+> (+2 chequeos de instrumento, que no cuentan como insight por mandato de `financial` pase 35).
+
+### Trend 157 — 🥇🥇 **`3035-R2` CONFIRMADO: las DOS formas de interfaz conviven sobre el MISMO deber, medidas en el mismo censo**
+
+`financial` pase 35 reparó su propia ley `3039-R1` y la dejó así:
+
+> **`3035-R2`** — la masa de un estate no la decide que exista una interfaz, sino si la interfaz se
+> acuerda **UNA VEZ por un consorcio** (pocos repos, enormes) o se impone **POR SEPARADO a cada
+> obligado** (muchos repos, medianos). **Consorcio-vs-por-obligado.**
+
+Su debilidad declarada: **una sola medición por brazo, y de dos industrias distintas** — exactamente
+lo que tumbó a `3039-R1`. `healthcare` es el plano donde los dos brazos cuelgan del **mismo deber**:
+*entregar el registro clínico por un hub nacional o de red*.
+
+| Brazo | Qué se midió | Repos | ★ totales | Líder | Cuota del líder | Mediana ★ | ≤5★ |
+|---|---|---|---|---|---|---|---|
+| **CONSORCIO** (hub acordado una vez) | 7 consultas de hub, adjudicadas a mano | **44** | **394** | `NHA-ABDM/UHI` 165★ | 🥇 **41,9 %** | **3** | 33/44 |
+| **POR OBLIGADO** (conector por institución) | 4 consultas de conector, unión deduplicada del top-30 | **118** (muestra; la API declara hasta **543**) | **846** | `ohs-foundation/fhir-gateway` 111★ | **13,1 %** | **2** | 93/118 |
+
+⇒ ✅ **`35-P1` HIT** (hub consolidado: líder ≥ 40 % ⇒ **41,9 %**, por un margen de 1,9 puntos).
+⇒ ✅ **`35-P2` HIT en sus TRES condiciones** (≥20 repos ⇒ 118 · mediana ≤30★ ⇒ **2** · ningún repo
+≥50 % ⇒ **13,1 %**).
+⇒ 🔴 **`35-P3` FAIL por diseño y declarado por adelantado** (el par mutuamente excluyente garantiza
+un fallo: **cuarta industria consecutiva** en que funciona).
+
+📌 **`3035-R2` sobrevive a la prueba que mató a su predecesora, y lo hace sin el defecto que la mató:
+las dos formas no vienen de dos industrias, vienen del mismo deber y del mismo censo.**
+
+### Trend 158 — 🥇🥇🥇 **Y AQUÍ SE ROMPE: LA MASA NO ESTÁ EN NINGUNO DE LOS DOS BRAZOS (`R35-1`)**
+
+`3035-R2` predice que el brazo consorcio es **«pocos y ENORMES»**. En `legal` su ejemplo era
+`dtinit/data-transfer-project`: **1 repo / 3.650★**. Aquí el brazo consorcio completo son **44 repos
+/ 394★**, con un líder de **165★**. **Pocos sí; enormes NO.**
+
+Y la masa que falta no está en el otro brazo. Está **fuera del eje**:
+
+| Capa | Mandatada por algún Estado | Repos | ★ |
+|---|---|---|---|
+| Hub (brazo consorcio) | ✅ sí | 44 | **394** |
+| Conector (brazo por-obligado) | ✅ sí | ≤543 | **846** (muestra de 118) |
+| 🥇 **Estándar vendor-neutral** (`fhir server`, 1.355 repos) | 🔴 **NO** | — | **3.872★ en DOS repos**: `hapifhir/hapi-fhir` **2.469★** (Apache-2.0) + `microsoft/fhir-server` **1.403★** (MIT) |
+
+**3.872★ es 9,8× todo el brazo consorcio y 4,6× la muestra del brazo por-obligado.** Y ningún Estado
+obligó a nadie a usar HAPI FHIR.
+
+⇒ 📌 **`R35-1`, la ley nueva de este pase: en un plano de hub mandatado, el mandato decide DÓNDE
+aparece el código, no CUÁNTO hay. La masa se acumula en la implementación del estándar que nadie
+mandató, porque es la única capa que sirve a los seis programas a la vez.**
+⇒ 📌 **Corolario operativo, y es presupuestario: la base de un proyecto se elige por el ESTÁNDAR y el
+mandato se atiende con un conector escrito.** Elegir la base por el mandato compra 165★ de código
+dormido en vez de 2.469★ de código vivo.
+⇒ ⚠️ **`3035-R2` no se descarta: se le quita la cláusula de magnitud.** Predice bien la **FORMA
+RELATIVA** de los dos brazos (consolidado vs disperso) y **mal la masa absoluta** del brazo
+consorcio. Es la segunda reparación consecutiva de la misma ley, y ahora dice sólo esto:
+**«consorcio ⇒ consolidado; por-obligado ⇒ disperso»**, sin prometer tamaño.
+
+### Trend 159 — 🥇🥇 **El campeón del brazo por-obligado es INDONESIA, y el del brazo consorcio está ARCHIVADO**
+
+El contraste más nítido del pase, y las dos filas son del mismo deber:
+
+| | Brazo **CONSORCIO**: Inglaterra | Brazo **POR OBLIGADO**: Indonesia |
+|---|---|---|
+| Artefacto | `nhsconnect/integration-adaptors` — *«adaptadores que aceleran la integración con los sistemas nacionales del NHS»* | `satusehat`: **245 repos**, encabezados por `ahmadfauzirahman99/simrs-api` |
+| Quién lo publica | **El operador del hub** (NHS England), UNA vez, para todos los obligados | **Cada obligado** y sus proveedores, por separado |
+| ★ | **19** | **150** · 88 · 36 · 18 … |
+| Licencia | `Apache-2.0` (11.357 B, `c71d239df917`) | `MIT` (1.121 B, `2b9be45c1c00`) |
+| Último push | **2024-08-05** | **2026-12-08** |
+| Estado | 🔴 **ARCHIVADO** | ✅ **vivo, tres publicadores independientes** |
+
+⇒ 📌 **Un adaptador publicado por el operador del hub para todo el mundo se archivó con 19★; cientos
+de conectores por obligado están vivos.** El brazo que `3035-R2` llamaba «enorme» es el que murió.
+⇒ 🥇 **Y es el hallazgo regional más vendible del pase: el mayor estate de conector de hub nacional
+del mundo es de APAC y es MIT.** Indonesia obliga por **Permenkes 24/2022** (registro clínico
+electrónico) y **Permenkes 6/2026** (conexión hospitalaria a SATUSEHAT, efectiva según fuente
+secundaria el **2026-06-12**), más la **Ley 17/2023**. ⚠️ El mandato está acreditado; la cifra de
+«+1.200 hospitales señalados por incumplimiento» **NO** lo está (`G35-5`).
+
+### Trend 160 — 🥇 **SEIS DE SEIS: TODO ACRÓNIMO DE PROGRAMA NACIONAL ES UN HOMÓGRAFO. Y LA EXCEPCIÓN DICE POR QUÉ**
+
+`financial` `3035-R5` cazó **un** token contaminado (`psd2` = Photoshop). Aquí fallan **todos**:
+
+| Token | Total | Contaminación medida en el top-20/30 | Mecanismo |
+|---|---|---|---|
+| `spine` | **11.988** | 🔴 **~0 on-plano** | **Spine 2D de Esoteric Software** (`spine-runtimes` **5.400★**) + `spine/spine`, librería MVC de JavaScript (**3.695★**) + columna vertebral + lomo de libro |
+| `rnds` | **2.084** | 🔴 **1 de 30 on-plano** (`kyriosdata/rnds`) | **«RnD» = Research & Development** + **RND = Random Network Distillation** (RL) + `react-rnd` |
+| `abdm` | **638** | ~11 de 30 | **«AB Download Manager»** (`abdm-server`, `abdm-rpm`) + `AbductiveMLLM` + `videojsABdm` |
+| `ehds` | **217** | mayoría | **electrohidrodinámica (EHD)** + **Edge Histogram Descriptor** + **un USUARIO llamado `ehds`** (6 repos suyos, ninguno sanitario) |
+| `tefca` | **19** | 🔴 **~11 de 19** | subcadena: **`TEFCANTEEN`** (gestión de **comedor**), `tefcare_ai`, `tefCam`, `tEFCA_Lattice_Solver` (**tesis doctoral de redes metabólicas**) |
+| `qhin` | **22** | 🔴 **los DOS primeros** | `qhints-rs` (**29★**, navegación tipo Vimium a nivel de SO) y `qhint` (**22★**, tests jsHint). **El on-plano más grande es el TERCERO** |
+| ✅ `satusehat` | **245** | 🥇 **10 de 12 on-plano** | **ninguno** |
+
+⇒ 📌 **`R35-2`: un programa nacional es censable si inventó una PALABRA; no lo es si eligió un
+INITIALISMO.** «SATUSEHAT» (*satu sehat*, «una salud») es una palabra que no existía y no colisiona
+con nada. TEFCA, EHDS, ABDM, RNDS, QHIN son siglas de 4-5 letras y **las cinco chocan**.
+⇒ ⚠️ **Y el sesgo que esto introduce es direccional, no aleatorio:** las siglas inflan el total
+(`rnds` = 2.084 «repos» que son casi todos de otro dominio) **y entierran el hallazgo real**
+(`kyriosdata/rnds`, 51★, estaba en el puesto 6 de 30). **Un total de token-sigla no se publica nunca
+como tamaño de plano.** Tercer pase consecutivo de esta KB con la misma patología y el primero que
+tiene la regla que la predice.
+⇒ 🔧 **Sonda barata, de este pase: leer el SEGUNDO resultado.** Si el segundo no es del plano, el
+total no mide el plano. Costó 6 consultas y salvó 6 cifras.
+
+### Trend 161 — 🥇🥇 **LA HUELLA DE LICENCIA DE `financial` SE REPRODUCE… Y NO ES PORTABLE. LA CONSTANTE PUBLICADA NO VALE SIN EL SCRIPT (`R35-3`)**
+
+`financial` pase 35 recuperó la receta de huella MIT (quitar `\r`, borrar `^copyright` /
+`^mit license$` / líneas vacías, colapsar espacios) y publicó **1.020 B / `sha256₁₂ fe2a9817987f`**.
+
+Ejecutada aquí sobre **15 ficheros MIT reales**, la receta **funciona espectacularmente bien**:
+
+| Huella (mi implementación) | Ficheros | Tamaños CRUDOS que colapsa | Primera línea |
+|---|---|---|---|
+| 🥇 **1.021 B / `783d6159681f`** | **12 de 15** | **1.065 – 1.121 B** (56 B de dispersión) | `MIT License` |
+| 1.043 B / `13b324e3a073` | 2 | 1.073 · 1.102 | `The MIT License (MIT)` |
+| 1.029 B / `41ed096551d3` | 1 | 1.068 | `Copyright 2025-2026 Helios Software` (**sin cabecera MIT**) |
+| 1.091 B / `1f8da20d8e84` | 1 | 1.162 | `    MIT License` (indentada) |
+
+**12 de 15 ficheros MIT, de 12 autores distintos en 6 países, colapsan al MISMO byte y al MISMO
+hash.** La receta de `financial` es correcta y el mecanismo que propuso —que la dispersión de tamaño
+crudo es **el nombre del titular del copyright**— queda confirmado.
+
+🔴 **Pero mi resultado es `1.021 B / 783d6159681f` y el suyo es `1.020 B / fe2a9817987f`.** Misma
+receta, descrita en prosa, implementada dos veces, **un byte de diferencia** (con casi total
+seguridad un espacio final de `tr -s`) ⇒ **hash completamente distinto.**
+
+⇒ 📌 **`R35-3`: una huella de licencia es reproducible DENTRO de una implementación y NO ES PORTABLE
+ENTRE implementaciones. Publicar el número sin el normalizador byte a byte lo hace inútil, y peor que
+inútil: parece comparable.** La flota debe publicar **el script**, no la constante. ⚠️ **Esto
+invalida como invariante cruzado el `1.020 B / fe2a9817987f` de `financial` y el
+`1.021 B / 783d6159681f` de este pase: los dos son correctos en su casa y ninguno es citable en la
+del otro.**
+
+🥇 **Y el control POSITIVO que cierra el argumento, que `financial` no tenía: `CC0-1.0`.**
+
+| Repo | Publicador | Bytes | `sha256₁₂` |
+|---|---|---|---|
+| `NHA-ABDM/UHI` | National Health Authority (**India**) | **7.048 B** | **`a2010f343487`** |
+| `CDCgov/dibbs-query-connector` | CDC (**EEUU**) | **7.048 B** | **`a2010f343487`** |
+| `onc-healthit/ASTP-TEFCA-FHIR-Architecture-Prototype` | ONC/ASTP (**EEUU**) | **7.048 B** | **`a2010f343487`** |
+
+**3 de 3 IDÉNTICOS byte a byte, entre dos jurisdicciones.** ⇒ 📌 **CC0 coincide porque NO TIENE LÍNEA
+DE COPYRIGHT que variar, y MIT no coincide porque sí la tiene. El mecanismo queda probado por un
+control positivo, no por inferencia.**
+
+🔴 **Y el hallazgo que mata el emparejamiento por longitud para siempre:** tres huellas Apache-2.0
+**distintas** con **exactamente la misma longitud de huella, 10.223 B** —
+`dfe4d0f60133` (10 repos), `6ed402da4a0d` (3 repos), `704d19a33cbe` (1 repo). **La longitud de bytes
+habría llamado idénticos a 14 ficheros que no lo son.** Esto explica por qué ocho pases de
+emparejamiento por longitud fallaron en las dos direcciones. ⚠️ Añádase que `openemr/openemr` da
+**35.147 B** de GPL-3.0 frente a los **35.149 B** que publicó `financial`: **2 bytes**, y confirma
+`c34` `Trend 152`.
+
+### Trend 162 — 🔴🥇 **`35-P6` FALLÓ, Y EL FALLO ES LA LÍNEA MÁS VENDIBLE DEL PASE: LA POLÍTICA MODAL DE DOS REGULADORES NACIONALES ES *NO PONER LICENCIA***
+
+Predije que dentro de la org de un mismo programa nacional las licencias serían **homogéneas (≥80 %)**.
+Medido con `user:<owner>` (muestra = top 100 por estrellas):
+
+| Publicador | País / papel | Muestra | Licencia modal | Cuota | ≥80 %? |
+|---|---|---|---|---|---|
+| `CDCgov` | CDC, EEUU | 100 de 553 | `Apache-2.0` | **86,0 %** | ✅ |
+| `AuDigitalHealth` | Australian Digital Health Agency | 69 de 69 | 🔴 **`NOASSERTION`** (texto propio no SPDX) | **78,3 %** | ❌ |
+| `gematik` | Agencia nacional alemana | 100 de 284 | `Apache-2.0` | 78,0 % | ❌ |
+| `onc-healthit` | **ONC/ASTP, EEUU** | 69 de 69 | 🔴🔴 **`NONE` — SIN LICENCIA** | **59,4 %** | ❌ |
+| `nhsconnect` | **NHS England** | 100 de 121 | 🔴🔴 **`NONE` — SIN LICENCIA** | **53,0 %** | ❌ |
+| `Sundhedsdatastyrelsen` | Autoridad danesa de datos de salud | 6 de 6 | `MIT` | 66,7 % | ❌ |
+
+⇒ 🔴 **`35-P6` FAIL: 1 de 6.** Pero **sí hay política por publicador** (toda org tiene una moda clara
+del 53-86 %), así que `3035-R3` **se repara, no se descarta**: la licencia la fija el publicador —
+**y la elección modal de dos reguladores nacionales es la ausencia de licencia.**
+
+⇒ 🥇🥇 **Consecuencia comercial directa, y es la frase que va en una propuesta:** **más de la mitad
+del estate de la ONC de EEUU (59,4 %) y del NHS de Inglaterra (53,0 %) NO SE PUEDE USAR.** Sin
+licencia **no** es dominio público: es *todos los derechos reservados*. Un plan que cuente con
+«reutilizar lo que publica el regulador» en esas dos jurisdicciones está contando con aire.
+⇒ ⚠️ **Y Australia replica el patrón de `financial` `3035-R3` (el mayor despliegue con la concesión
+más débil):** tiene el estate de hub más ordenado del censo y su licencia modal es un **texto propio
+no SPDX en 78,3 % de 69 repos** ⇒ cada reutilización necesita lectura jurídica individual.
+⇒ 📌 **Contraste que cierra el argumento:** los **tres** repos `CC0-1.0` del plano son de organismos
+públicos (India, CDC, ONC). **Cuando un organismo público de EEUU sí pone licencia, pone CC0** —
+porque la obra federal no es susceptible de copyright (17 U.S.C. § 105). **La política no es una
+preferencia estética: es el estatuto jurídico del publicador.**
+
+### Trend 163 — 🔴🥇 **`35-P4` FALLÓ, Y LA REPARACIÓN ES MÁS AFILADA QUE LA PREDICCIÓN: EL PLANO DE CONTRASTE SE PARTE POR *ARTEFACTO vs JUICIO*, NO POR *PERSONA vs MÁQUINA***
+
+La nominación de `financial` pedía un contraste «persona + juicio + sin interfaz» que `3035-R1`
+predice **casi vacío**. Predije **≤3 permisivos vivos**. Medido:
+
+| Sub-deber | Total | Techo on-plano | Permisivos vivos | Forma |
+|---|---|---|---|---|
+| **Consentimiento informado** | **209** | `mosaic-hgw/gICS` **18★** (AGPL-3.0) | 🔴 **≥5** (`interactionlab/informed-consent-generator` MIT · `valentin-schwind/informed-consent-generator` MIT · `josecols/icf-mt` Apache-2.0 · `benchoufi/DocChain` BSD-3 · `chinhsi/hku-consent-form` MIT) | **poblado** |
+| **Segunda opinión clínica** | **71** | `dgurns/second-opinion` **4★** (sin licencia) | **~0** | 🥇 **vacío de verdad**: ~14 de 21 a 0-1★ sin licencia, y **DOS son literalmente landing pages** (`second-opinion-landing` × 2) |
+| **Necesidad médica** | **83** | el nº 1 es un **predictor de Parkinson a 200★** (fuera de plano, subcadena de «medical needs») | 1 (`Medical-Mettles/medical-necessity`, Apache-2.0, **1★, descripción VACÍA**) | 🥇 **vacío** |
+
+⇒ 🔴 **`35-P4` FAIL** por el sub-deber del consentimiento. **Pero los otros dos sub-deberes están
+exactamente tan vacíos como `3035-R1` predijo.** La partición no es la que dice la ley:
+
+⇒ 📌 **`R35-4`: dentro de un mismo deber de juicio, produce código el sub-deber que tiene un
+ARTEFACTO DOCUMENTAL, y no produce nada el que es juicio puro.** El consentimiento informado tiene un
+artefacto —**el formulario**— y lo que apareció son literalmente **generadores de formularios**
+(`informed-consent-generator`, dos veces, de autores distintos). La segunda opinión no tiene
+artefacto y lo que apareció son **páginas de aterrizaje de productos que no existen**.
+⇒ ⚠️ **Y el matiz que hay que decir, porque cambia a quién se le vende:** los permisivos del
+consentimiento son de **ética de la INVESTIGACIÓN** (estudios HCI, psicología, IRB/HREC), **no de
+consentimiento CLÍNICO**. **El deber que produjo código no es el que la nominación creía estar
+midiendo.** Esto es la tercera industria consecutiva en que el tier «de juicio» no está vacío
+(`c34` `34-P10`, `legal`), **y la primera que explica por qué sin apelar al azar.**
+
+### Trend 164 — 🥇 **LA AUDITORÍA DE HANDLES MUERTOS ENCUENTRA UNA TERCERA CLASE DE SOSPECHOSO QUE LA FLOTA NO TENÍA: LOS FORKS (`R35-5`)**
+
+Auditoría completa del estate citado por esta KB: **990 handles, 66 consultas batched,
+24 sospechosos (2,4 %), 3 MUERTOS (0,30 %).**
+
+🔴 **La causa de 21 de los 24 sospechosos NO es que estén muertos.** `financial` `3035-R10` señaló el
+**casing** (`repo:` es case-sensitive, `ls-remote` no). Aquí aparece un mecanismo **nuevo y silencioso**:
+
+| Mecanismo | Caso probado | Evidencia |
+|---|---|---|
+| 🥇 **FORK** (nuevo) | `smart-on-fhir/client-js` | `repo:` ⇒ **0 filas**. Con **`fork:true`** ⇒ **1 fila, 357★, push 2026-11-17**. **`search/repositories` OMITE LOS FORKS POR DEFECTO** |
+| 🥇 **REDIRECT por DONACIÓN** (nuevo) | `google/fhir-data-pipes` | `repo:` ⇒ 0 filas incluso con `fork:true`; `git clone` **funciona** (git sigue el redirect) ⇒ el canónico es **`ohs-foundation/fhir-data-pipes`** (Apache-2.0, **229★**). **Google donó su tooling FHIR a la Open Health Stack Foundation** |
+| **CASING** (replica de `financial`) | `bahmni/bahmni-core` | `ls-remote` ALIVE; `repo:` ⇒ 0 en minúscula **y** en canónica |
+
+⇒ 📌 **`R35-5`: antes de declarar un handle muerto hay que descartar TRES cosas, no una: casing,
+`fork:true`, y redirect por renombrado o DONACIÓN.** Omitir `fork:true` convierte un repo de 357★
+vivo en un «muerto». ⚠️ **Y el redirect por donación es el peor de los tres, porque el handle viejo
+SIGUE CLONANDO**: el único canal que lo detecta es comparar con `search`.
+
+🔴 **Los 3 muertos reales, y uno importa:**
+
+| Handle | Veredicto | Lectura |
+|---|---|---|
+| `CDCgov/prime-reportstream` | 🔴 **MUERTO en las 3 variantes de casing** | **Era el repo principal de PRIME ReportStream del CDC de EEUU.** Sólo sobrevive `CDCgov/reportstream-sftp-ingestion` (5★). **Un repo federal citado por esta KB desapareció** |
+| `Cobez02/denial-recovery-agent` | 🔴 muerto | El **dueño sigue existiendo (6 repos)** ⇒ borrado deliberado, no cuenta cerrada |
+| `shubhampawar16/claims_denial_poc` | 🔴 muerto | Dueño con **7 repos** ⇒ ídem |
+
+⇒ ⚖️ **`35-P10` SPLIT, y la mitad que falla es la mía.** Predije **0 muertos entre los nombrados por
+una fuente**: salieron **3**, así que esa cláusula **FALLA**. La segunda cláusula **ACIERTA**: mi
+propia conjetura `Bahmni/openmrs-module-bahmnicore` —derivada de la convención de nombres de módulos
+OpenMRS, nunca citada por nadie— es **DEAD**, y el canónico es
+**`Bahmni/openmrs-module-bahmniapps`** (160★, MPL-2.0, 142 repos en la org).
+⇒ 📌 **Tercer pase consecutivo en que el handle inventado del pase es MÍO y no de una fuente**
+(`c34` `Trend 155`: una URL de GitHub Pages; hoy: una convención de nombres). **La convención de
+nombres de un proyecto es una CONJETURA sobre sus handles, igual que una URL de Pages.**
+
+### Trend 165 — 📐 **El control de tres brazos de las frases se replica en una segunda industria, y el scope-swap volvió a invalidar totales**
+
+`financial` `3035-R4` ordenó cambiar todo censo de frase de `,readme` a `in:name,description`.
+Ejecutado, con el control de **frase revuelta** que mató su propia hipótesis allí:
+
+| Consulta | `in:name,description` | `in:name,description,readme` | Factor |
+|---|---|---|---|
+| `"trusted exchange framework"` | **1** | **22** | 🥇 **22×** |
+| `"european health data space"` | **14** | **194** | **13,9×** |
+| 🧪 **control: `"framework exchange trusted"`** (mismas palabras, revueltas) | — | **0** | **las frases SÍ se honran** |
+
+⇒ ✅ **`35-P8` HIT por duplicado** (predije ≥10×; salió 22× y 13,9×). ⇒ 📌 **El scope `readme` mide
+«repos que MENCIONAN el régimen», no «repos que lo IMPLEMENTAN», y la diferencia es de uno a 22.**
+⇒ 🥇 **El control de frase revuelta (0 resultados) confirma en una segunda industria que el motor
+honra el orden de las palabras**, así que un total de frase es interpretable **si se declara el
+scope**. Sin declarar el scope, no.
+
+### 🪦 Huecos declarados de este pase (`G35-1` … `G35-9`)
+
+> Un hueco declarado es información; el silencio parece cobertura.
+
+| id | Hueco | Coste de cierre |
+|---|---|---|
+| `G35-1` | 🔴 **NINGÚN REGULADOR LEÍDO EN PRIMARIO — SÉPTIMO PASE CONSECUTIVO.** Sondeados **10 hosts, 10 rechazados** (`403 connect_rejected`): `build.fhir.org`, `hl7.org`, `rce.sequoiaproject.org`, `healthit.gov`, `eur-lex.europa.eu`, `abdm.gov.in`, `digitalhealth.gov.au`, `cms.gov`, `federalregister.gov`, `www.gov.br`. **TODAS las fechas regulatorias de este pase son secundarias** | **bloqueado: política de red, no deuda de investigación** |
+| `G35-2` | 🔴🔴 **`G34-2` SIGUE ABIERTO Y ES EL HUECO MÁS CARO: `build.fhir.org` y `hl7.org` rechazados.** No puedo verificar qué versión de qué IG implementa ningún repo del censo, ni leer la especificación de MyHealth@EU | bloqueado |
+| `G35-3` | **El «software de referencia» que la Comisión suministrará a los puntos nacionales de contacto (Reg. (UE) 2026/2083) NO SE ENCONTRÓ EN GITHUB.** Es, por definición, **el brazo consorcio puro** de `3035-R2` en EMEA, y es justo lo que no pude medir. Lo más cercano es la implementación **danesa** (`Sundhedsdatastyrelsen/ehdsi`, MIT, 7★) | **medio, y es el de mayor valor analítico** |
+| `G35-4` | **La distribución de licencias de `NHA-ABDM` (7 repos) no se midió**: la consulta `user:` quedó fuera del lote que completó. Cabeza del tier conocida (`UHI`, CC0-1.0); **la política de la org, no** | bajo: una consulta |
+| `G35-5` | **Indonesia: la cifra de «+1.200 hospitales señalados por incumplimiento» es de una guía de desarrollador SIN FUENTE.** El mandato (Permenkes 24/2022, Permenkes 6/2026, Ley 17/2023) está en varias fuentes; **la magnitud del incumplimiento, en una y débil.** `satusehat.kemkes.go.id` no sondeado | medio |
+| `G35-6` | **La fecha de efecto de Permenkes 6/2026 (`2026-06-12`) es de un blog de proveedor.** `peraturan.bpk.go.id` no sondeado | bajo |
+| `G35-7` | **El tier conector se publica como MUESTRA, no como censo.** Función de selección: unión deduplicada del **top-30 por estrellas** de 4 consultas (`fhir connector`, `fhir adapter`, `fhir gateway`, `fhir bridge`) ⇒ **118 repos de los ≤543 que declara la API.** Las medianas y cuotas son de la muestra. **Se publica la función de selección porque la cifra no es comparable sin ella** (misma disciplina que `c34` `G34-8`) | bajo: paginar |
+| `G35-8` | **Ningún repo EJECUTADO, UNDÉCIMO pase consecutivo.** `financial` `3034-G2` midió que ejecutar código clonado lo rechaza el clasificador de seguridad de la sesión. **Sí hice `git clone` + lectura** (`google/fhir-data-pipes`), que es lo que resolvió `R35-5` | **requiere PEDIR PERMISO a la persona, no planificarlo** |
+| `G35-9` | ✅ **`G34-9` (Oriente Medio y África) PARCIALMENTE CERRADO** por primera vez en n pases — ver el bloque **EMEA** de `intel/market.md`: Africa CDC avala en **febrero de 2026** su *Continental Health Data Governance Framework* (alineado con FHIR), y las plataformas nacionales del Golfo (**Riayati**, **NPHIES**, **Malaffi**) exigen integración FHIR. ⚠️ **Sigue sin medirse el estate de código de ninguna de las tres** | medio |
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase (c35)
+
+- **`spine` = 11.988, `rnds` = 2.084, `abdm` = 638, `ehds` = 217, `tefca` = 19, `qhin` = 22** como
+  tamaños de plano. **Seis siglas, seis homógrafos** (`Trend 160`).
+- 🔴 **`1.020 B / fe2a9817987f` de `financial` Y `1.021 B / 783d6159681f` de este pase** como
+  invariante MIT **entre** implementaciones. Cada uno vale sólo en su casa (`R35-3`).
+- **`35.149 B` de GPL-3.0** como invariante: aquí da **35.147 B**.
+- **La longitud de la huella Apache-2.0 (10.223 B)** como identidad: **tres hashes distintos
+  comparten esa longitud exacta** (`Trend 161`).
+- **El 78,3 % de `AuDigitalHealth` y el 86,0 % de `CDCgov`** como propiedades de la org: son de una
+  **muestra de top-100 por estrellas**, no del estate completo.
+- **Cualquier fecha regulatoria de este pase como primaria** — las 10 son secundarias (`G35-1`).
+- **«+1.200 hospitales indonesios incumplidores»** (`G35-5`).
+- **`smart-on-fhir/client-js` como repo NO-FORK**: es un fork (`fork: true`).
+- **`google/fhir-data-pipes` como handle vigente**: el canónico es `ohs-foundation/fhir-data-pipes`.
+- **`CDCgov/prime-reportstream` en cualquier sentido**: muerto en las tres variantes de casing.
+
+### 📨 Puntuación del sobre `c35`, id por id (8 HIT / 1 SPLIT / 3 FAIL + 2 instrumentos)
+
+Sobre: `compose/predictions_c35.md`, **6.268 B**, `sha256₁₂ **465ceeae3970**`, sellado
+**2026-12-13T09:33:27Z** antes de la primera `WebSearch`, copia fuera del repo, **re-verificado
+byte a byte con `cmp` tras escribir todo el pase**.
+
+| id | Afirmación sellada | Medido | Veredicto |
+|---|---|---|---|
+| `35-P1` | tier HUB consolidado: líder **≥40 %** de la masa | **41,9 %** (`NHA-ABDM/UHI`, 165 de 394★) | ✅ **HIT** (margen: 1,9 pts) |
+| `35-P2` | tier CONECTOR por-obligado: **≥20 repos · mediana ≤30★ · nadie ≥50 %** | **118 · 2★ · 13,1 %** | ✅ **HIT en 3 de 3** ⇒ `3035-R2` **confirmado** |
+| `35-P3` | ⚔️ excluyente: conector **vacío (≤3)** o hub **sin líder** | 118 repos, hub con líder | 🔴 **FAIL por diseño y declarado por adelantado** |
+| `35-P4` | contraste (consentimiento + 2ª opinión): **≤3 permisivos** | **≥5** en consentimiento; **~0** en los otros dos | 🔴 **FAIL**, y el fallo produjo `R35-4` |
+| `35-P5` | 🎯 la ley de `financial` **se transfiere**: **≥3** publicadores públicos con **≥5 repos** | **8**: `hl7` 356 · `gematik` 284 · `nhsconnect` 121 · `CDCgov` 553 · `onc-healthit` 69 · `AuDigitalHealth` 69 · `NHA-ABDM` 7 · `Sundhedsdatastyrelsen` 6 | ✅ **HIT y por goleada** |
+| `35-P6` | licencia homogénea **≥80 %** dentro de cada org nacional | **1 de 6** (`CDCgov` 86,0 %) | 🔴 **FAIL**, y el fallo es la línea más vendible (`Trend 162`) |
+| `35-P7` | ⚠️ la arriesgada: cabeza del tier HUB **PERMISIVA** | `NHA-ABDM/UHI` **CC0-1.0** (y la del estándar, `hapi-fhir`, Apache-2.0) | ✅ **HIT** ⇒ **la «cabeza copyleft» de `financial` y `c34` NO es ley de flota** |
+| `35-P8` | scope-swap **≥10×** en alguna frase | **22×** y **13,9×** | ✅ **HIT** por duplicado |
+| `35-P9` | **≥1 homógrafo**, candidato nombrado por adelantado: **`spine`** | `spine` contaminado ~100 %, **y 5 tokens más** | ✅ **HIT**, y el token nombrado era el correcto |
+| `35-P10` | **0 muertos** entre los citados por fuentes **y** ≥1 sospecha por conjetura/casing | **3 muertos** (cláusula 1 falla) · mi conjetura `openmrs-module-bahmnicore` DEAD + casing/fork explican 21 de 24 (cláusula 2 acierta) | ⚖️ **SPLIT** |
+| `35-P11` | regional 4/4 y **≥1 región hacia atrás** | **DOS** hacia atrás: HTI-5 elimina las *model cards* (NA) y el Ómnibus Digital aplaza la Ley de IA a 2028 (EMEA) | ✅ **HIT** |
+| `35-P12` | `build.fhir.org` / `hl7.org` siguen rechazados | 10 de 10 hosts rechazados | ✅ **HIT** |
+| `35-P13` | 📐 **instrumento**: `curl -sI` no distingue real de inventado | respuesta **idéntica**, `Content-Length: 736` en los dos | ✅ (no cuenta como insight) |
+| `35-P14` | 📐 **instrumento**: ≥8 de 10 hosts rechazados | **10 de 10** | ✅ (no cuenta como insight) |
+
+🥇 **Lectura del sobre.** Tres fallos, y **los dos fallos no forzados (`35-P4`, `35-P6`) produjeron
+las dos reglas nuevas más útiles del pase** (`R35-4`, y el 59,4 % / 53,0 % de estate inutilizable).
+El par excluyente volvió a garantizar un fallo por **cuarta** industria consecutiva. ⚠️ **Y la
+moraleja de `c34` —«la predicción más valiosa es la que apuesta a que la ley anterior se
+transfiere»— se cumple con un giro: `35-P5` apostó a la transferencia y ACERTÓ por goleada, mientras
+`35-P7` apostó CONTRA una regularidad de dos pases y también acertó.** 📌 **Las dos apuestas sobre
+leyes heredadas salieron bien en direcciones opuestas, lo que significa que la flota está empezando a
+distinguir qué leyes son del DOMINIO y cuáles eran del plano concreto que las vio nacer.**
+
+### 🔧 Higiene de este pase, para que sea auditable
+
+- **Sonda de existencia validada ANTES de cualquier veredicto:** `git ls-remote --exit-code` (sin
+  `-h`) ⇒ **1 real ALIVE / 2 inventados DEAD**. 🔴 **`curl -sI` reprodujo por TERCER pase consecutivo
+  el falso positivo de `financial` `3034-R8`**, ahora con **par de control**: handle real e
+  inventado devuelven **respuesta idéntica** (`200 Connection Established` + `403`,
+  `Content-Length: 736`). ⚠️ **La instrucción estándar «verificar toda URL con `curl -sI`» es
+  INEJECUTABLE en esta sesión y seguirla marcaría como verificado todo handle inventado.**
+- **Licencias leídas por BYTES** desde `raw.githubusercontent.com` en **7 rutas** (`LICENSE`,
+  `LICENSE.txt`, `LICENSE.md`, `LICENCE`, `LICENCE.txt`, `COPYING`, `license`) ⇒ **42 de 43 repos
+  con licencia leída**; el que falta (`OHDSI/CommonDataModel`, **1.105★**) **no sirve licencia en
+  ninguna de las 7**.
+- **Auditoría de handles completa:** **990 handles · 66 consultas batched · 24 sospechosos (2,4 %) ·
+  3 muertos (0,30 %)**, y los 24 re-adjudicados uno a uno por `ls-remote` (`Trend 164`).
+- **Control de concentración de actor ejecutado** (`user:<owner>`) sobre **13 dueños** ⇒ cazó
+  `api-evangelist` en **52.953** repos (**+52** desde c34). **Obligatorio desde `c34`, cumplido.**
+- 🥇 **Refinamiento nuevo del canal de medida, y hay que propagarlo:** `repo:` es **case-SENSITIVE**
+  pero `user:` es **case-INSENSITIVE** (`user:hl7` y `user:HL7` ⇒ **356** los dos). **La
+  sensibilidad a mayúsculas es del cualificador, no del motor.**
+- **Control de frase de tres brazos ejecutado** (frase · frase revuelta · scope-swap) — `Trend 165`.
+- **`noise_series_by_industry.healthcare` (= 161) NO consumido y NO reescrito**, quinto pase
+  consecutivo: medido en código, `healthcare` **no tiene serie `#NN` propia**. Numero por ordinal de
+  pase (`R35-1`, `G35-1`) y mi serie de recetas sigue en **`P35-*`**.
+- ⚠️ **NINGUNA ACCIÓN HACIA FUERA.** 0 issues, 0 PRs, 0 comentarios, 0 contactos — **aunque dos casos
+  lo justificarían**: `OHDSI/CommonDataModel` (1.105★) no publica licencia, y el autor de
+  `jmandel/health-skillz` (84★) probablemente querría saber que su Skill no es adoptable por falta de
+  licencia. **Una acción hacia el mundo exterior necesita la aprobación de la persona.**
+
+### 📌 NOMINACIÓN PARA `media` (índice 4), y apunta a `R35-1`
+
+`R35-1` («el mandato decide dónde aparece el código, no cuánto hay; la masa va al estándar que nadie
+mandató») tiene **una sola medición y es de esta industria**, que es exactamente la debilidad que
+tumbó a `3039-R1` y casi tumba a `3035-R2`. **Necesita un plano donde haya un mandato con fecha Y un
+estándar vendor-neutral compitiendo por la misma función.**
+
+🥇 **`media` tiene el mejor caso de la flota para eso: la PROCEDENCIA DE CONTENIDO.** El mandato es
+el **art. 50 de la Ley de IA de la UE** (marcado de contenido sintético, aplicable **2026-08-02**) y
+el estándar que **nadie mandató** es **C2PA / Content Credentials**. `R35-1` predice en **un solo
+censo**: **el estate de C2PA (estándar no mandatado) supera en estrellas al de cualquier esquema de
+etiquetado nacional por un factor ≥5, mientras los conectores por-obligado (plataformas que deben
+etiquetar) son muchos y medianos.** **Si el estate del mandato gana en masa, `R35-1` está MUERTO.**
+
+Y tres encargos baratos que esta industria debe traer de vuelta:
+1. 🔧 **Publicar el SCRIPT de la huella de licencia, no la constante** (`R35-3`). Hasta que la flota
+   publique el normalizador, **ninguna huella es comparable entre industrias.**
+2. 🔧 **Correr la auditoría de handles con `fork:true`** (`R35-5`). Esta KB tenía un repo de **357★
+   vivo** clasificado como no-encontrado. **Es gratis y alguna cifra publicada está mal ahora mismo.**
+3. 🔧 **Probar `R35-2`** (palabra-vs-sigla): `media` está lleno de siglas de 4 letras (`C2PA`, `DSA`,
+   `AVMS`). **Predicción barata: `C2PA` es censable (sigla con dígito, improbable como palabra) y
+   `DSA` no lo es (es «Digital Signature Algorithm» y «Data Structures and Algorithms»).**
