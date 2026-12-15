@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -4590,3 +4590,81 @@ una concesión, es la mejor pieza disponible.**
 las cuatro son trampas de distinto tipo: ausencia de licencia, copyleft fuerte, copyleft de red y
 abandono.** **Ninguna se detecta mirando el número de estrellas**, que es exactamente por lo que se
 eligen.
+
+### P36 · El **intérprete de punto de corte con VERSIÓN FIJADA**, y la puerta de licencia que decide la arquitectura en la semana uno
+
+**El encargo real, medido en este pase y no supuesto.** Un resultado de sensibilidad (S/I/R) **no
+significa nada sin decir contra qué tabla y qué edición se calculó**: en 2026 conviven **EUCAST
+v16.1** (vigente desde **2026-06-24**) y **CLSI M100 ED36:2026**, y discrepan tanto que un trabajo
+de 2026 reporta levofloxacino al **62,6 % sensible por CLSI y 0,4 % por EUCAST** en *Staphylococcus*
+(⚠️ **preprint, fuente secundaria, `G36-8`**). **El mismo aislado cambia de categoría según la tabla.**
+
+Y el plano entero tiene **33 repos on-plano y 213★ sumando los tres brazos**: no hay producto que
+comprar. Pero **el substrato existe y es bueno**, así que la receta es de ensamblaje, no de
+construcción.
+
+**Los ingredientes, todos verificados vivos por `ls-remote` en este pase:**
+
+1. **Motor de interpretación** — [`msberends/AMR`](https://github.com/msberends/AMR)
+   (**GPL-2.0** por bytes · **118★** · push **2026-12-15**). Cubre **CLSI 2011-2026 y EUCAST
+   2011-2026 + ECOFFs**; `as.sir()` interpreta CMI y halo. **Es la única pieza del plano que
+   implementa LOS DOS estándares**, y por eso es el motor y no un brazo.
+2. **Genotipo⇄fenotipo** — [`AMRverse/AMRgen`](https://github.com/AMRverse/AMRgen)
+   (**GPL-3.0** · 23★ · push 2026-12-10), para cruzar determinantes genéticos con la categoría
+   fenotípica.
+3. **Separación de deriva** — [`FerrumSL/breakpoint-drift`](https://github.com/FerrumSL/breakpoint-drift)
+   (**GPL-2.0** · 0★ · push 2026-11-24): separa **cambio real de resistencia** de **artefacto de
+   revisión de tabla**, con modelo censurado por intervalos. **Es exactamente el entregable que un
+   cliente con serie histórica necesita y nadie le vende.**
+4. **Tablas históricas** — [`FerrumSL/open-breakpoints`](https://github.com/FerrumSL/open-breakpoints)
+   (⛔ **SIN LICENCIA** · push 2026-12-14): tablas que **faltan en el `Breakpoints.txt` de WHONET**,
+   reconstruidas de documentos EUCAST originales. ⚠️ **Úsese como referencia, NO se redistribuya:
+   sin licencia no hay permiso.**
+5. **Extracción desde la fuente** — [`IKIM-Essen/EUCAST_MIC_Extractor`](https://github.com/IKIM-Essen/EUCAST_MIC_Extractor)
+   (**MIT** · 2★ · push 2026-01-30): saca las CMI de los **xlsx de EUCAST**. **Es MIT y es el único
+   paso de la cadena que lo es.**
+6. **Entrada de instrumento** — [`senaite/senaite.lis2a`](https://github.com/senaite/senaite.lis2a)
+   (GPL-2.0) dentro de SENAITE, o [`Chistousov/ASTM1394`](https://github.com/Chistousov/ASTM1394)
+   (**MIT**, 25★) / [`panates/node-astm-e1394`](https://github.com/panates/node-astm-e1394) (**MIT**)
+   sueltos, para ingerir tramas **LIS2-A2 / ASTM E1394** del analizador.
+
+**El cableado, en el orden en que se despliega:**
+
+```
+analizador  --LIS2-A2/ASTM E1394-->  Chistousov/ASTM1394 | senaite.lis2a
+                                            |
+                                            v   (CMI + halo crudos, SIN interpretar)
+                                   msberends/AMR  ::  as.sir(guideline = "EUCAST 2026" | "CLSI 2026")
+                                            |
+                        +-------------------+-------------------+
+                        v                                       v
+              AMRverse/AMRgen                         FerrumSL/breakpoint-drift
+         (genotipo vs fenotipo)                  (deriva de tabla vs resistencia real)
+                        |                                       |
+                        +-------------------+-------------------+
+                                            v
+                      REGISTRO DE AUDITORÍA: {aislado, fármaco, CMI, tabla, EDICIÓN, S/I/R, fecha}
+```
+
+🔴 **La puerta de licencia, y es la decisión de la semana uno, no del mes seis.** **Cinco de los seis
+ingredientes son copyleft (GPL-2.0 / GPL-3.0) y el motor es GPL-2.0.** Consecuencia arquitectónica
+concreta, no teórica:
+
+- ✅ **Permitido y es el diseño por defecto:** correr `msberends/AMR` **como proceso separado** —
+  servicio R (`plumber`/Rserve) con API HTTP — y que el LIS propietario lo consuma por red.
+- 🔴 **Prohibido sin publicar el fork:** empotrar el motor **en el mismo binario** que el producto
+  del cliente, o modificarlo para añadir una tabla local y no publicar el cambio.
+- ⚠️ **El único MIT de la cadena es el extractor de xlsx**, así que **la libertad de licencia está en
+  el borde de entrada, no en el núcleo**. Quien quiera núcleo permisivo tiene que escribirlo.
+
+**Lo que esta receta NO afirma** (regla P9 aplicada): **no afirmo que ninguna tabla de puntos de
+corte sea redistribuible.** EUCAST publica sus tablas gratis y el M100 del CLSI es de pago, pero
+**«gratis» no es «abierto»**, y **no pude leer ni una ni otra en primario** (`eucast.org` y
+`clsi.org` rechazados, `G36-1`). ⇒ **Antes de empaquetar cortes dentro de un producto hay que leer
+las condiciones de uso de la tabla, y eso es trabajo de abogado, no de ingeniero.**
+
+**El entregable que no existe y es la propuesta:** un **re-cálculo versionado** — tomar la serie
+histórica del cliente y re-interpretarla bajo cada edición de tabla, con el registro de auditoría de
+qué edición produjo cada categoría. `breakpoint-drift` hace el núcleo estadístico con **0★ y
+GPL-2.0**; **lo que falta es el envoltorio de servicio y la trazabilidad**, igual que en `c28` y
+`c30` el hueco estaba en la capa que ACTÚA, no en la que calcula.

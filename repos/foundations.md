@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -2324,3 +2324,53 @@ se atiende con un conector escrito a medida (`compose/patterns.md`, `P35-1`).
 
 **26 filas de datos, 26 repos reales, 0 filas de cabecera o de ejemplo.** Las 26 verificadas ALIVE por
 `git ls-remote`; **24 con licencia leída por bytes** desde `raw.githubusercontent.com`.
+
+### Piso — el **PUNTO DE CORTE** de sensibilidad antimicrobiana (`c36`, 2026-12-15): el único experimento controlado de ACCESO que esta KB ha podido montar
+
+**Por qué este plano es un experimento y no un censo más.** Dos estándares compiten por **la misma
+función clínica** (CMI ⇒ S/I/R) y se diferencian en **una sola variable**: el precio de la
+especificación. **EUCAST publica sus tablas gratis; el M100 del CLSI es un documento de pago.**
+Misma industria, misma capa, mismo año, misma función ⇒ el régimen de acceso queda aislado.
+
+**La cabeza del plano es AGNÓSTICA del estándar, y eso es lo primero que hay que decir porque
+rompe la partición:**
+
+| Repo | Licencia **leída por bytes** | SPDX de la API | ★ | `pushed` | Qué cubre |
+|---|---|---|---|---|---|
+| [`msberends/AMR`](https://github.com/msberends/AMR) | **GPL-2.0** (`LICENSE` **13.170 B / `9addde5c7390`**) | 🔴 **`NOASSERTION`** | **118** | **2026-12-15** | CLSI 2011-2026 **y** EUCAST 2011-2026 + ECOFFs; `as.sir()` interpreta CMI y halo. `DESCRIPTION` declara **v3.1.1.9003** |
+
+🔴 **Corrección de licencia publicada, y es la cabeza del plano:** `search/repositories` devuelve
+**`NOASSERTION`** para `msberends/AMR`. **Los bytes dicen GPL-2.0** sin ambigüedad. ⇒ **Un filtro por
+`spdx_id` descarta la pieza más importante de este plano como «sin licencia determinable».** Es la
+misma clase de error que `foundations.md:1727` ya documentó, ahora sobre la cabeza de un plano.
+
+**Los tres brazos, medidos. El tercero no estaba en el sobre y es el que más enseña:**
+
+| Brazo | Estándar | **Acceso a la spec** | Repos on-plano | ★ totales | **Mantenidos** (push ≥ 2025-12-15) | Sin licencia | Cabeza |
+|---|---|---|---|---|---|---|---|
+| **EUCAST** | tablas EUCAST v16.1 | 🟢 **GRATIS** | **23** | **28** | **18/23 = 78,3 %** | 12 (52,2 %) | [`AMRverse/AMRgen`](https://github.com/AMRverse/AMRgen) **23★** GPL-3.0 |
+| **CLSI-M100** | CLSI M100 ED36:2026 | 🔴 **DE PAGO** | **10** | **0** | **7/10 = 70,0 %** | 8 (80,0 %) | [`DeboleenaAdhikary/Resistance-Prediction`](https://github.com/DeboleenaAdhikary/Resistance-Prediction) **0★** |
+| 🥇 **CLSI-LIS** | CLSI LIS01-A2 / LIS2-A2 (= ASTM E1394) | 🔴 **DE PAGO, el MISMO publicador** | **14** | **185** | **6/14 = 42,9 %** | 3 (21,4 %) | [`kxepal/python-astm`](https://github.com/kxepal/python-astm) **67★** |
+
+**Función de selección publicada, porque la cifra no es comparable sin ella** (disciplina de `G34-8`
+y `G35-7`): brazo EUCAST = consulta `eucast` completa (28 brutos); brazo CLSI-M100 = unión de
+`clsi breakpoint` + `clsi m100`; brazo CLSI-LIS = unión de `clsi lis` + `LIS2-A2` +
+`ASTM 1394 in:name,description`. **Exclusiones declaradas una a una (7 contaminantes + 2 de doble
+brazo), no agregadas.**
+
+**Los repos del brazo CLSI-LIS que la studio puede usar mañana** (es el único brazo con masa):
+
+| Repo | Licencia | ★ | `pushed` | Nota |
+|---|---|---|---|---|
+| [`kxepal/python-astm`](https://github.com/kxepal/python-astm) | `NOASSERTION` | 67 | 2024-04-11 | Cliente/servidor ASTM E1394 en Python. **Cabeza del brazo y parado hace 2 años** |
+| [`roy-harmon/UniversaLIS`](https://github.com/roy-harmon/UniversaLIS) | ⛔ **SIN LICENCIA** | 61 | 2025-08-01 | Implementación LIS2-A2 en C#. **61★ y no es adoptable** |
+| [`Chistousov/ASTM1394`](https://github.com/Chistousov/ASTM1394) | **MIT** | 25 | 2022-05-25 | Parser Java. **Licencia limpia** |
+| [`SwatInc/SwatInc.Lis.Lis01A2`](https://github.com/SwatInc/SwatInc.Lis.Lis01A2) | **GPL-3.0** | 25 | 2024-03-22 | LIS01-A2 (capa de transporte) |
+| [`senaite/senaite.lis2a`](https://github.com/senaite/senaite.lis2a) | **GPL-2.0** | 3 | 2024-08-04 | **Dentro de un LIMS desplegado** (SENAITE) ⇒ el único con vertical detrás |
+| [`panates/node-astm-e1394`](https://github.com/panates/node-astm-e1394) | **MIT** | 0 | 2026-11-30 | El más reciente; Node |
+| [`vheinitz/lisbench`](https://github.com/vheinitz/lisbench) | **MIT** | 0 | 2026-12-12 | Banco de pruebas de LIS, empujado esta semana |
+
+⇒ 🥇 **El brazo con masa es el único cuya cabeza está PARADA (2024-04-11) y cuyo nº 2 (61★) no
+tiene licencia.** El brazo pobre en masa (EUCAST) es el más vivo. **La masa y el mantenimiento
+apuntan en direcciones opuestas en este plano**, que es exactamente el hueco que `financial` pase 40
+dejó abierto.

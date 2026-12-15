@@ -1,13 +1,44 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-12-15 (c36) — el plano del **PUNTO DE CORTE**: el tier agéntico más pobre de los 27 planos de esta KB (techo **0★**), y el control de actor caza a **dos publicadores masivos que esta KB ya citaba**
+
+**Lo nuevo de esta semana, en una frase:** se midió la capa que convierte una CMI en S/I/R contra las
+tablas de **EUCAST** (gratis) y **CLSI M100** (de pago), y **ningún agente del plano tiene un solo
+usuario** — el techo agéntico es **0★** sobre **33 repos on-plano**, el más bajo que esta KB ha
+registrado.
+
+**Los cinco agentes reales del plano, y se dicen cinco porque son cinco:**
+
+| Agente | Licencia | ★ | `pushed` | Qué hace de verdad |
+|---|---|---|---|---|
+| [`abusuraihsakhri/eucast-mic-breakpoint-interpreter`](https://github.com/abusuraihsakhri/eucast-mic-breakpoint-interpreter) | **MIT** | 0 | 2026-10-13 | ⚠️ **No embebe la tabla**: el usuario aporta los cortes. Comparador, no intérprete |
+| [`AdilK83/AST_Discordance_Studio`](https://github.com/AdilK83/AST_Discordance_Studio) | ⛔ sin licencia | 0 | 2026-12-08 | Mide el **desacuerdo CLSI⇄EUCAST**. Único de su función y no adoptable |
+| [`nguyenthanhtruongbiotechnology/clsi-eucast-discordance`](https://github.com/nguyenthanhtruongbiotechnology/clsi-eucast-discordance) | **MIT** | 0 | 2026-11-18 | Misma función, licencia utilizable |
+| [`aurthurm/beak-whonet-amrie`](https://github.com/aurthurm/beak-whonet-amrie) | ⛔ sin licencia | 0 | 2026-11-18 | Único puente a **WHONET** del censo |
+| [`ngoc220700-vietnam/bmx-support-hub`](https://github.com/ngoc220700-vietnam/bmx-support-hub) | ⛔ sin licencia | 0 | 2026-12-15 | **APAC (Vietnam)**, empujado el día del pase |
+
+🔴🥇 **La corrección que es sobre esta KB y no sobre el mundo.** El control de concentración de actor
+(obligatorio desde `c34`) encontró que **dos dueños ya citados en `agents/top.md` son publicadores a
+granel**: **`abusuraihsakhri` con 568 repos** (y sobre él se midió la constante MIT
+`1.020 B / fe2a9817987f`) y **`nexorin9` con 1.801 repos**. ⇒ 📌 **`R36-3`: el control de actor hay
+que correrlo HACIA ATRÁS sobre lo ya publicado, no sólo en la puerta del censo nuevo.** En una cuenta
+de 1.801 repos **un push reciente no es señal de mantenimiento**, y esta KB lo venía leyendo como si
+lo fuera.
+
+**Dónde está realmente la capacidad de este plano:** no en agentes sino en **dos paquetes de R con
+publicación revisada detrás** — [`msberends/AMR`](https://github.com/msberends/AMR) (**118★**,
+**GPL-2.0 leída por bytes**, push **2026-12-15**, cubre CLSI **y** EUCAST 2011-2026) y
+[`AMRverse/AMRgen`](https://github.com/AMRverse/AMRgen) (23★, GPL-3.0). **Quien quiera un agente de
+punto de corte lo construye encima de GPL-2.0 o no lo construye.**
 
 ## 2026-12-13 (c35) — el plano del **HUB NACIONAL OBLIGATORIO**: **ningún hub mandatado del mundo publica un agente, y el techo del tier agéntico es una PLANTILLA taiwanesa de 175★**
 

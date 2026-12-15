@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -1399,3 +1399,27 @@ SaaS. **Es el error más caro que se puede cometer en este plano y no se ve hast
 ⇒ 🥇 **Y el atajo que paga:** si el cliente necesita consentimiento granular y no puede aceptar AGPL,
 el camino es **`NirvyaLabs/krama-core` (Apache-2.0)**, que trae flujos de consentimiento ABDM, en
 lugar de gICS. **Misma función, licencia compatible con producto cerrado, 1/6 de las estrellas.**
+
+### Censo c36 (2026-12-15) — el plano del **PUNTO DE CORTE**: la vertical existe, está en copyleft y el punto de corte entra por el LIMS, no por el EMR
+
+**El hallazgo de capa de este plano:** no hay ninguna plataforma vertical cuyo producto sea
+interpretar puntos de corte. **La interpretación es una FUNCIÓN DENTRO del LIMS**, y el único LIMS
+abierto desplegado que la toca lo hace por su módulo de instrumento, no por su módulo clínico.
+
+| Plataforma | Repo | Licencia verificada | ★ | `pushed` | Estado 2026 y por qué importa |
+|---|---|---|---|---|---|
+| **SENAITE** — LIMS clínico y ambiental | [`senaite/senaite.lis2a`](https://github.com/senaite/senaite.lis2a) | **GPL-2.0** | 3 | 2024-08-04 | **El único LIMS abierto del censo con conector LIS2-A2 propio.** La interpretación llega por el **marco de instrumento**, no por una tabla de cortes |
+| **OpenELIS Global** — LIS de salud pública | [`DIGI-UW/openelis-amr-reference`](https://github.com/DIGI-UW/openelis-amr-reference) | ⚠️ `NOASSERTION` | 0 | 2026-11-12 | **Implementación de referencia AMR de OpenELIS.** `DIGI-UW` publica **117 repos** (actor institucional, no masivo) |
+| **Bahmni** — HIS (OpenMRS + OpenELIS + Odoo) | — *medido en pases previos* | **AGPL-3.0** (secundario) | — | — | Integra **OpenELIS** como módulo de laboratorio ⇒ **la ruta de despliegue real del punto de corte en LMIC es Bahmni⇄OpenELIS**, no un producto de AST |
+| **WHONET** — el estándar de facto de vigilancia AMR | *sin repo canónico localizado* | 🔴 **no localizado en GitHub** | — | — | ⚠️ El puente abierto más cercano es [`aurthurm/beak-whonet-amrie`](https://github.com/aurthurm/beak-whonet-amrie) (**0★, sin licencia**). **El software que más laboratorios del mundo usan para esto no tiene presencia abierta medible** |
+
+⇒ 📌 **`R36-4`: el punto de corte no es un producto, es un CAMPO de otro producto.** Por eso el censo
+de «plataformas de punto de corte» sale vacío mientras el de **conectores de instrumento** (185★)
+sale lleno: **lo que se compra es el LIMS; la tabla es una dependencia suya.** Para la studio esto
+cambia el objeto de la propuesta: **no se vende un intérprete, se vende un módulo versionado dentro
+del LIMS que el cliente ya tiene.**
+
+🔴 **Y el hueco de vertical más caro del plano:** WHONET es, por adopción declarada en la literatura
+secundaria, el software de vigilancia AMR más extendido del mundo, y **esta KB no ha podido
+localizar un repositorio canónico suyo**. No afirmo que no exista: afirmo que **no lo localicé con
+los canales de esta sesión** (`G36-5`).

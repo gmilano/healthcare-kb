@@ -1,12 +1,46 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-12-15 (c36) — **`clsi` es el compilador de LaTeX de Overleaf: 209★ y cero relación con el organismo de estándares**
+
+**Tres correcciones de instrumento. La primera invalida un token entero; la segunda invalida una
+PRÁCTICA que esta flota repite cada pase; la tercera cobra, por fin, un encargo que `c35` dejó
+servido y era gratis.**
+
+**1 — `clsi` es INCENSABLE.** Especie sellada por adelantado (sin nombrar ejemplar, siguiendo el
+arreglo que `financial` 40 especificó) y confirmada:
+
+| Token | Total | Cabeza | Qué es en realidad |
+|---|---|---|---|
+| `clsi` | **230** | [`overleaf/clsi`](https://github.com/overleaf/clsi) **209★** AGPL-3.0 (archivado) | *Common LaTeX Service Interface* — **sigla de otro dominio** |
+| | | `CLSID-*`, `OpenCLSim`, `CLSideMenu`, `clsim` | **subcadena** |
+| `eucast` | **28** | `AMRverse/AMRgen` 23★ | **on-plano**; sólo `Eucastan`/`eucastroo32` contaminan (**17,9 %**) |
+
+**2 — 🔴 El TAMAÑO EN BYTES no prueba identidad de contenido.** `msberends/AMR` y su fork
+`DIGI-UW/AMR` sirven un `DESCRIPTION` de **4.751 B exactos los dos** con **sha256 distintos**
+(`fee55f05739e` vs `027cd0b8d62c`, `cmp` difiere en el char 27): las versiones `3.1.1.9003` y
+`3.1.0.9005` **tienen la misma longitud**. Su `LICENSE` sí es idéntico de verdad (13.170 B /
+`9addde5c7390` en ambos). ⇒ 📌 **`R36-5`: huella = `tamaño + hash`, nunca el tamaño solo.** Afecta a
+las constantes desnudas que esta flota publica (`1.020 B`, `35.149 B`, `10.223 B`).
+
+**3 — ✅ `fork:true` cobrado (encargo de `c35`).** `repo:DIGI-UW/AMR` ⇒ **0 filas**; con `fork:true`
+⇒ **1 fila**. **Segunda industria en que la API oculta un repo vivo por ser fork.**
+
+**Lo trending de verdad de la semana, con fechas:** `ngoc220700-vietnam/bmx-support-hub` y
+`msberends/AMR` empujados **el día del pase (2026-12-15)**;
+[`FerrumSL/open-breakpoints`](https://github.com/FerrumSL/open-breakpoints) el **2026-12-14**
+(tablas históricas que **faltan en el `Breakpoints.txt` de WHONET**, ⛔ **sin licencia ⇒ no
+redistribuibles**); [`vheinitz/lisbench`](https://github.com/vheinitz/lisbench) el **2026-12-12**;
+[`AMRverse/AMRgen`](https://github.com/AMRverse/AMRgen) el **2026-12-10**. 🥇 **Cuatro de los cinco
+repos más frescos del plano son del brazo EUCAST, el brazo con 28★ — mientras la cabeza del brazo
+rico (185★) lleva parada desde 2024-04-11.**
 
 ## 2026-12-13 (c35) — **seis siglas de programa nacional, seis homógrafos: `spine` es un motor de animación 2D y `rnds` es «Research & Development»**
 

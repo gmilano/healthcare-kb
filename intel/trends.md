@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 📡 Tendencias — Healthcare
@@ -5315,3 +5315,271 @@ Y tres encargos baratos que esta industria debe traer de vuelta:
 3. 🔧 **Probar `R35-2`** (palabra-vs-sigla): `media` está lleno de siglas de 4 letras (`C2PA`, `DSA`,
    `AVMS`). **Predicción barata: `C2PA` es censable (sigla con dígito, improbable como palabra) y
    `DSA` no lo es (es «Digital Signature Algorithm» y «Data Structures and Algorithms»).**
+
+## Pase 2026-12-15 (`c36`) — el plano del **PUNTO DE CORTE**: el refinamiento de `financial` 40 SOBREVIVE a su primera prueba controlada, y acto seguido un TERCER brazo que no estaba en el sobre demuestra que el acceso no explica casi nada
+
+### Trend 166 — 🥇🥇🥇 **EL REFINAMIENTO HEREDADO SOBREVIVE, Y ES LA PRIMERA VEZ QUE LA FLOTA LO PRUEBA CON LOS DOS BRAZOS EN LA MISMA CAPA**
+
+`financial` pase 40 midió `H-E` (capa sin permiso 73,4 % vs capa cerrada 0,6 %, **>100:1**) y dejó
+este refinamiento **declarado como atacable**:
+
+> 📌 **«El acceso gobierna cuánto se ESCRIBE; otra cosa gobierna cuánto se MANTIENE.»**
+
+**Su debilidad era estructural: sus dos brazos eran CAPAS DISTINTAS** (aplicación vs intercambio), así
+que cualquier diferencia podía ser de la capa y no del acceso. **Este plano arregla eso:** los dos
+brazos son la **misma capa**, la **misma función clínica** (CMI ⇒ S/I/R), el **mismo año**, y se
+diferencian en **una sola variable** — EUCAST publica las tablas **gratis**, el M100 del CLSI es
+**de pago**.
+
+| Brazo | Acceso | Repos on-plano | ★ totales | **Mantenidos** (push ≥ 2025-12-15) |
+|---|---|---|---|---|
+| **EUCAST** | 🟢 GRATIS | 23 | **28** | **18/23 = 78,3 %** |
+| **CLSI-M100** | 🔴 DE PAGO | 10 | **0** | **7/10 = 70,0 %** |
+
+⇒ ✅ **El refinamiento ACIERTA y por un margen cómodo: la masa se separa por completo (28★ contra
+CERO) mientras el mantenimiento se separa 8,3 puntos.** El acceso predice **si se escribe algo**;
+**no** predice si se cuida.
+
+🔴 **Y la autocrítica que toca hacer, porque el sobre estaba mal especificado:** sellé el brazo
+gratis «supera al de pago **por factor ≥ 5×**». **El denominador salió CERO**, así que el factor **no
+es computable** — 28÷0 no es «infinito», es *indefinido*. El veredicto direccional es inequívoco,
+pero la forma sellada era mala. ⇒ 📌 **`R36-2`: cuando un brazo puede salir vacío, se sella una
+DIFERENCIA o un SUELO, nunca un COCIENTE.** El propio sobre avisaba del riesgo («si pasa, el factor
+se publica CON el denominador») y aun así lo escribí como razón. **Publicado con denominador: 28★
+contra 0★ sobre 23 y 10 repos.**
+
+### Trend 167 — 🥇🥇🥇 **EL TERCER BRAZO, QUE NO ESTABA EN EL SOBRE, MATA LA EXPLICACIÓN POR ACCESO: MISMO PUBLICADOR, MISMO PRECIO, 185★ CONTRA 0★**
+
+Buscando el brazo CLSI me encontré con que **el CLSI publica DOS familias de norma sin relación
+entre sí**, y el código se fue entero a la otra:
+
+| Brazo | Norma del **mismo** organismo | Acceso | Repos | ★ | Mantenidos | Cabeza |
+|---|---|---|---|---|---|---|
+| **CLSI-M100** | puntos de corte (una **TABLA DE VALORES**) | 🔴 de pago | 10 | **0** | 70,0 % | 0★ |
+| 🥇 **CLSI-LIS** | LIS01-A2 / LIS2-A2 = ASTM E1394 (un **PROTOCOLO DE CABLE**) | 🔴 **de pago, idéntico** | 14 | **185** | **42,9 %** | `kxepal/python-astm` **67★** |
+
+⇒ 🥇 **Dentro de UN solo organismo de estándares, con UN solo régimen de acceso y UN solo precio, una
+norma arrastra 185★ y la otra CERO.** El acceso es **constante** entre estas dos filas, así que
+**no puede explicar la diferencia**. Lo que cambia es **la forma del artefacto**:
+
+⇒ 📌 **`R36-1` — la ley nueva de este pase, y es más fuerte que la que vine a probar: lo que decide
+si se escribe código no es el PRECIO de la especificación sino si la especificación es un PROTOCOLO
+(con forma de código: hay que parsear una trama, y el parser es el entregable) o una TABLA DE VALORES
+(con forma de dato: no hay nada que programar, hay que mantener un fichero).** Un protocolo se
+implementa; una tabla se copia.
+
+🥇 **Y el mantenimiento refuerza la misma lectura, en la dirección contraria a la masa:** el brazo
+con **más estrellas es el MENOS mantenido (42,9 %)** y el brazo con **menos estrellas el MÁS
+mantenido (78,3 %)**. **La cabeza del brazo rico lleva parada desde 2024-04-11 y su nº 2 (61★,
+`roy-harmon/UniversaLIS`) no tiene licencia.** ⇒ **Confirma por una segunda vía que «otra cosa
+gobierna el mantenimiento»**, y descarta de paso la hipótesis más obvia para esa otra cosa:
+**no es la masa.** Candidato que SÍ sobrevive a este pase y queda para el siguiente: **la
+autoría académica** — los dos repos más vivos del plano (`msberends/AMR`, `AMRverse/AMRgen`) son
+paquetes de R con publicación revisada detrás, y un paquete de R con un DOI se mantiene porque su
+autor responde por él.
+
+### Trend 168 — 🥇 **EL ARREGLO QUE `financial` 40 ESPECIFICÓ FUNCIONA A LA PRIMERA: SELLAR LA ESPECIE Y DEJAR EL EJEMPLAR EN BLANCO ROMPE UNA RACHA DE TRES PASES**
+
+`financial` pase 40 falló su predicción de contaminante por **tercer pase consecutivo acertando la
+especie y errando el ejemplar**, y especificó el arreglo: **«sella la ESPECIE y el conjunto de
+comparación, y deja el EJEMPLAR EN BLANCO para que lo rellene el recuento.»** Ejecutado literalmente
+en `36-P7`.
+
+| Token | Total | Cabeza medida | Especie de la contaminación |
+|---|---|---|---|
+| `clsi` | **230** | 🥇 [`overleaf/clsi`](https://github.com/overleaf/clsi) **209★** AGPL-3.0 (archivado) | **SIGLA DE OTRO DOMINIO**: *Common LaTeX Service Interface*, el compilador de Overleaf |
+| | | `CLSID-*` (COM de Windows), `OpenCLSim`, `CLSideMenu`, `clsim` | **SUBCADENA** |
+| `eucast` | **28** | `AMRverse/AMRgen` 23★ (**on-plano**) | `Eucastan` (banca), `eucastroo32` (perfil) ⇒ **SUBCADENA DE HANDLE** |
+
+⇒ ✅ **`36-P7` ACIERTA en sus dos cláusulas**: la especie es **sigla/subcadena** (no homógrafo de
+palabra, no sentido ordinario) y **`eucast` sale más limpio que `clsi`** (**5 exclusiones de 28 =
+17,9 %** contra una cabeza de `clsi` que es íntegramente de otro dominio). 📌 **Y el punto
+metodológico, que vale más que el resultado: es la PRIMERA vez en cuatro pases de la flota que la
+predicción de contaminante no viene acompañada de un ejemplar equivocado — porque esta vez no se
+nombró ninguno.** Una especie sellada es una apuesta por un mecanismo; un ejemplar sellado era una
+apuesta por un relato.
+
+🔴 **Lectura práctica que hay que propagar: `clsi` es INCENSABLE como token.** Su cabeza tiene
+**209★ y cero relación con el organismo**. Cualquier cifra de «repos de CLSI» tomada del total de la
+API está mal por un orden de magnitud.
+
+### Trend 169 — 🔴🥇 **CORRECCIÓN DE INSTRUMENTO QUE INVALIDA UNA PRÁCTICA PUBLICADA DE ESTA FLOTA: EL TAMAÑO EN BYTES NO PRUEBA IDENTIDAD DE CONTENIDO**
+
+`financial` pase 40 corrigió «la identidad de HEAD prueba identidad de CONTENIDO, no de LINAJE».
+**Aquí aparece el fallo complementario, y es del instrumento que esta flota usa cada pase: la huella
+de licencia por TAMAÑO.**
+
+Comparando `msberends/AMR` con su fork `DIGI-UW/AMR`:
+
+| Fichero | `msberends/AMR` | `DIGI-UW/AMR` | Veredicto |
+|---|---|---|---|
+| `LICENSE` | **13.170 B** / `9addde5c7390` | **13.170 B** / `9addde5c7390` | ✅ **idénticos de verdad** |
+| `DESCRIPTION` | **4.751 B** / `fee55f05739e` | **4.751 B** / `027cd0b8d62c` | 🔴 **MISMO TAMAÑO, CONTENIDO DISTINTO** (`cmp` ⇒ difieren en el **char 27, línea 2**) |
+
+**La causa es banal y por eso es peligrosa:** las versiones son `3.1.1.9003` y `3.1.0.9005` —
+**misma longitud de cadena**, así que un cambio real de contenido **conserva el tamaño exacto**.
+
+⇒ 📌 **`R36-5`: una huella de licencia (o de cualquier fichero) es `tamaño + hash`, NUNCA el tamaño
+solo.** Esta KB y `financial` llevan pases publicando constantes desnudas — **`1.020 B`**,
+**`35.149 B`**, **`10.223 B`** — y `c35` ya había encontrado **tres hashes Apache-2.0 distintos
+compartiendo la longitud 10.223 B**. **Ahora hay una segunda demostración independiente, y esta es
+peor porque el contenido cambió de verdad.** El arreglo es gratis: añadir el hash, que ya se está
+calculando.
+⚠️ **Nota de honestidad sobre `35.149 B`:** aquí `AMRverse/AMRgen` da **35.149 B** de GPL-3.0,
+mientras `c35` midió **35.147 B** en esta misma industria. **Los dos valores son correctos y
+difieren**, lo que es exactamente el argumento de arriba. `c35` ya lo marcó NO CITABLE; se
+confirma.
+
+### Trend 170 — 🔴🥇 **EL CONTROL DE ACTOR, CORRIDO HACIA ATRÁS, ENCUENTRA QUE ESTA KB YA CITABA A DOS PUBLICADORES MASIVOS COMO AUTORES NORMALES**
+
+Control obligatorio desde `c34`, corrido sobre **10 dueños**. Dos resultados no son sobre el mundo,
+son sobre **esta KB**:
+
+| Dueño | Repos | Ya citado en | 
+|---|---|---|
+| 🔴 `abusuraihsakhri` | **568** | `agents/top.md:1556`, **y la constante MIT `1.020 B / fe2a9817987f` se midió sobre él** |
+| 🔴 `nexorin9` | **1.801** | `agents/top.md:1562` |
+
+⇒ 📌 **`R36-3`: el control de actor no es sólo una puerta de entrada para el censo nuevo; hay que
+correrlo hacia ATRÁS sobre lo ya publicado.** No se borra ninguna fila —un repo de una cuenta enorme
+puede ser bueno— pero **en una cuenta de 1.801 repos un `pushed_at` reciente no es señal de
+mantenimiento**, y esta KB lo ha venido leyendo como si lo fuera.
+⚠️ **Afirmo el RECUENTO, que es lo que medí. No afirmo que las cuentas sean automáticas:** no lo
+comprobé.
+
+### Trend 171 — ✅ **DOS INSTRUMENTOS HEREDADOS SE REPLICAN LIMPIAMENTE, Y UNO ERA GRATIS DESDE HACE UN PASE**
+
+1. 🥇 **`R35-5` (`fork:true`) — encargo que `c35` dejó pendiente, ejecutado:**
+   `repo:DIGI-UW/AMR` ⇒ **0 filas**. `repo:DIGI-UW/AMR fork:true` ⇒ **1 fila**. ✅ **`36-P9` HIT.**
+   **Segunda industria en que `search/repositories` oculta un repo vivo por ser fork.** Aquí además
+   el fork es **byte-idéntico en licencia** y **lagging** en versión (`3.1.0.9005` de 2026-10-21
+   frente a `3.1.1.9003` de 2026-12-15) ⇒ **un censo que lo recoja sin mirar la versión publica un
+   motor de hace dos meses como si fuera el vigente.**
+2. 🥇 **Diacríticos latinos (`financial` 40) — replicado con par pareado, y el fallo es TOTAL:**
+
+| Grafía acentuada | Total | Grafía sin acento | Total |
+|---|---|---|---|
+| `antibiótico in:name` | **0** | `antibiotico in:name` | **53** |
+| `microbiología in:name` | **0** | `microbiologia in:name` | **121** |
+
+   ✅ **`36-P8` HIT por duplicado.** ⇒ 📌 **Confirmado fuera de su industria de origen: el índice de
+   GitHub devuelve CERO con diacríticos latinos.** Un censo LATAM escrito con acentos **fabrica una
+   región vacía**. **Control positivo incluido** (`antibiograma` = 9, canal vivo).
+3. 📐 **El pre-filtro de «repos esponja» de `financial` 40 (nombre que empieza por `-`) se corrió y
+   NO encontró nada** en los 58 repos brutos de los tres brazos. **Primer resultado negativo del
+   filtro fuera de su industria: es gratis y aquí no aplicaba.** Se publica el negativo porque un
+   filtro que sólo se reporta cuando acierta parece infalible.
+
+### 🪦 Huecos declarados de este pase (`G36-1` … `G36-9`)
+
+> Un hueco declarado es información; el silencio parece cobertura.
+
+| id | Hueco | Región | Coste de cierre |
+|---|---|---|---|
+| `G36-1` | 🔴 **OCTAVO PASE SIN UN SOLO PRIMARIO: 10 hosts sondeados, 10 rechazados** (`403 connect_rejected`): `eucast.org`, `clsi.org`, `who.int`, `ecdc.europa.eu`, `amr.who.int`, `anvisa.gov.br`, `nmpa.gov.cn`, `icmr.gov.in`, `cdc.gov` y 🥇 **`cran.r-project.org` (NUEVO: cae el REGISTRO DE PAQUETES, no sólo el regulador)**. **Todas las fechas regulatorias de este pase son secundarias** | Global | **bloqueado: política de red, NO deuda de investigación** |
+| `G36-2` | 🔴🔴 **No puedo leer NI la tabla EUCAST v16.1 NI el M100 ED36:2026** ⇒ **no sé qué EDICIÓN implementa ningún repo del censo**, que es justo la variable que `P36` dice que hay que auditar. **El hueco más caro del pase** | Global | bloqueado |
+| `G36-3` | **`user:eucast` y `user:clsi` ⇒ HTTP 422** («no existen **o** no tienes permiso»). **No distingo «el organismo no publica en GitHub» de «esta sesión no puede verlo»** ⇒ la cláusula de `36-P5` sobre existencia de org queda **INADJUDICABLE**; sólo afirmo que **la cabeza es de un tercero** | Global | medio; replica `G34-5b` |
+| `G36-4` | **BrCAST (comité brasileño de sensibilidad, afiliado a EUCAST) NO CORROBORADO.** Lo busqué explícitamente y **ninguna fuente de este pase lo menciona**. No afirmo que exista ni que no | LATAM | bajo |
+| `G36-5` | **Dos piezas centrales del plano SIN presencia abierta localizable: WHONET** (el software de vigilancia AMR más extendido según literatura secundaria) **y el `i-AMRSS` indio** (declarado «open source» con **+100 sitios centinela**; `i-AMRSS`=0, `iAMRSS`=1, `AMRSS in:name`=5 ⇒ **no identificado**) | APAC · Global | medio |
+| `G36-6` | **Los tres brazos son CENSO DE CONSULTA DECLARADA, no censo exhaustivo.** Función de selección publicada en `repos/foundations.md`. **Las medianas y cuotas valen para esa función y no son comparables sin ella** | Global | bajo: paginar |
+| `G36-7` | **Ningún repo EJECUTADO, DUODÉCIMO pase consecutivo.** `financial` `3034-G2` midió que el clasificador de seguridad rechaza ejecutar código clonado. **Sí leí ficheros por `raw`** en 4 repos, que es lo que resolvió `R36-5` | Global | **requiere PEDIR PERMISO a la persona** |
+| `G36-8` | **La cifra que más impresiona del pase es la más débil: levofloxacino 62,6 % (CLSI) vs 0,4 % (EUCAST) viene de un PREPRINT.** También es secundaria la de «la UE cumple 1 de sus 5 objetivos 2030» (nota de prensa) | EMEA · Global | medio |
+| `G36-9` | 🔴 **Oriente Medio y África: sin medir en este plano.** `c35` cerró parcialmente `G34-9` para el plano del hub; **para el punto de corte no hay fila regional MEA y no la invento** | MEA | medio |
+
+🪦 **Huecos por región, censo explícito: North America 0 · EMEA 1 · APAC 1 · LATAM 1 · MEA 1 ·
+Global 5.** 🥇 **Y una asimetría que hay que decir en voz alta: North America es la única región sin
+hueco propio en este plano, y no porque esté mejor medida — es porque su estándar (CLSI) produjo
+CERO estrellas, y de un cero no salen preguntas abiertas.** Un hueco se abre donde hay algo que
+mirar.
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase (`c36`)
+
+- **`clsi` = 230** como tamaño del plano del CLSI. Su cabeza (209★) es el compilador LaTeX de
+  Overleaf (`Trend 168`).
+- **«EUCAST supera a CLSI por factor N×»** en cualquier forma de cociente: **el denominador es 0**
+  (`Trend 166`, `R36-2`). Sólo es citable como **28★ contra 0★ sobre 23 y 10 repos**.
+- 🔴 **Cualquier huella de licencia por TAMAÑO SOLO**, incluidas `1.020 B`, `35.149 B`, `35.147 B` y
+  `10.223 B` (`Trend 169`, `R36-5`).
+- **`msberends/AMR` como repo «sin licencia» o `NOASSERTION`**: los bytes dicen **GPL-2.0**
+  (13.170 B / `9addde5c7390`).
+- **Cualquier fecha regulatoria de este pase como primaria** — las 10 son secundarias (`G36-1`).
+- **El 62,6 % / 0,4 % de levofloxacino** sin decir que es un preprint (`G36-8`).
+- **`pushed_at` de `abusuraihsakhri` o `nexorin9` como señal de mantenimiento** (`Trend 170`).
+- **BrCAST** en cualquier sentido (`G36-4`).
+
+### 📨 Puntuación del sobre `c36`, id por id (10 HIT / 1 FAIL por diseño / 1 instrumento)
+
+Sobre: `compose/predictions_c36.md`, **7.096 B**, `sha256₁₂ **8ce6b65a6382**`, sellado
+**2026-12-15T21:35:43Z** antes de la primera `WebSearch`, copia fuera del repo, **re-verificado byte
+a byte con `cmp` tras escribir todo el pase**.
+
+| id | Afirmación sellada | Medido | Veredicto |
+|---|---|---|---|
+| `36-P1` | brazo GRATIS supera al DE PAGO **≥ 5×** | **28★ contra 0★** (23 y 10 repos) | ✅ **HIT direccional**, 🔴 **pero el cociente es INDEFINIDO: forma sellada defectuosa (`R36-2`)** |
+| `36-P2` | 🥇 mantenimiento difiere **≤ 20 pts** pese a masa ≥5× | **78,3 % vs 70,0 % = 8,3 pts** | ✅ **HIT** ⇒ refinamiento de `financial` 40 **CONFIRMADO** |
+| `36-P3` | ⚔️ excluyente: capa vacía en los dos brazos (≤3 permisivos) | **8 permisivos vivos** sólo en EUCAST | 🔴 **FAIL por diseño y declarado por adelantado** |
+| `36-P4` | **especie** de la cabeza = librería de ANÁLISIS | `msberends/AMR` (R, análisis) y `AMRverse/AMRgen` (R, análisis) | ✅ **HIT** |
+| `36-P5` | ningún organismo de estándares publica la cabeza | cabeza de **terceros** (`msberends` 31 repos, `AMRverse` 11) | ✅ **HIT en la cláusula medible**; ⚠️ la de existencia de org es **INADJUDICABLE** (`G36-3`) |
+| `36-P6` | ⚠️ la arriesgada: cabeza **COPYLEFT** | `AMRgen` **GPL-3.0**; motor `msberends/AMR` **GPL-2.0 por bytes** | ✅ **HIT** ⇒ **la cabeza permisiva de `c35` tampoco era ley** |
+| `36-P7` | 📐 **especie sellada, ejemplar EN BLANCO**: `clsi` contaminado por sigla/subcadena y `eucast` más limpio | `overleaf/clsi` **209★** (sigla de otro dominio) + `CLSID`/`OpenCLSim` (subcadena); `eucast` **17,9 %** excluido | ✅ **HIT en 2 de 2**, y **rompe la racha de 3 pases** (`Trend 168`) |
+| `36-P8` | acentuada **0** / sin acento **canal vivo** | `antibiótico` **0** / `antibiotico` **53**; `microbiología` **0** / `microbiologia` **121** | ✅ **HIT por duplicado** |
+| `36-P9` | ≥1 repo oculto sin `fork:true` | `DIGI-UW/AMR`: **0 filas** ⇒ **1 fila** | ✅ **HIT** |
+| `36-P10` | 4/4 regiones y **≥1 hacia atrás** | **DOS** hacia atrás: NA aplaza el nivel de localización del AR Option a **2027**; la UE cumple **1 de 5** objetivos 2030 con infecciones resistentes al alza | ✅ **HIT** |
+| `36-P11` | `eucast.org` / `clsi.org` siguen rechazados | **10 de 10 hosts rechazados**, y cae también `cran.r-project.org` | ✅ **HIT** |
+| `36-P12` | 📐 **instrumento**: `curl -sI` no distingue real de inventado | **respuesta idéntica** (`200 Connection Established`) para `msberends/AMR` y para un handle inventado; `ls-remote` sí distingue | ✅ (no cuenta como insight) |
+
+🔴 **Lectura honesta del sobre, y va en contra de la cifra.** **10 de 12 es un resultado SOSPECHOSO,
+no bueno.** Mirado id por id, **sólo `36-P2` y `36-P6` eran apuestas de verdad**: `36-P7`-`36-P9` y
+`36-P11`-`36-P12` son **replicaciones de instrumentos que otra industria ya había medido**, y
+replicar un instrumento conocido es barato. ⇒ 📌 **Un sobre con 10 aciertos y 2 riesgos está peor
+construido que el de `c35` (8 HIT / 1 SPLIT / 3 FAIL), donde los DOS fallos no forzados produjeron
+las dos reglas más útiles.** **Las tres reglas nuevas de este pase (`R36-1`, `R36-3`, `R36-5`) no
+salieron de ninguna predicción: salieron de un brazo que no sellé, de un control de rutina y de una
+comparación de bytes que hice por otro motivo.** **El sobre no fue donde estuvo el valor.**
+
+### 🔧 Higiene de este pase, para que sea auditable
+
+- **Nominación comprobada ANTES de sellar** (mandato de `financial` 40): `grep` sobre los 9 ficheros
+  mató mi primer candidato — **ciberseguridad de dispositivo/SBOM ya estaba censado en `c10`**
+  (`medical device cybersecurity`=58, `SBOM`=6.638, receta `P26`). **Segunda industria consecutiva en
+  que el grep de nominación ahorra un pase entero.** El plano elegido se verificó virgen:
+  **`eucast`=0, `clsi`=0, `antibiog`=0**.
+- **Sonda de existencia: `git ls-remote --exit-code` sobre los 47 repos publicados ⇒ 47 ALIVE,
+  0 muertos.** 🔴 **`curl -sI` reprodujo por CUARTO pase consecutivo su falso positivo** con par de
+  control real/inventado.
+- **Licencias leídas por BYTES** desde `raw.githubusercontent.com` en 4 repos clave ⇒ **corrección
+  publicada sobre la cabeza del plano** (`NOASSERTION` de la API vs **GPL-2.0** real).
+- **Control de concentración de actor sobre 10 dueños** ⇒ **2 publicadores masivos ya citados por
+  esta KB** (`Trend 170`).
+- **Pre-filtro de repos esponja corrido: 0 hallazgos** (negativo publicado, `Trend 171`).
+- **`noise_series_by_industry.healthcare` (= 161) NO consumido y NO reescrito, sexto pase
+  consecutivo**: `healthcare` no tiene serie `#NN` propia; numero por ordinal de pase (`R36-*`,
+  `G36-*`).
+- ⚠️ **NINGUNA ACCIÓN HACIA FUERA. 0 issues, 0 PRs, 0 comentarios, 0 contactos** — **aunque TRES
+  casos lo justificarían**: `roy-harmon/UniversaLIS` (**61★ sin licencia**),
+  `FerrumSL/open-breakpoints` (tablas reconstruidas **sin licencia**, es decir no redistribuibles) y
+  `msberends/AMR`, cuyo autor probablemente querría saber que **la API de GitHub sirve
+  `NOASSERTION`** sobre su GPL-2.0. **Una acción hacia fuera necesita la aprobación de la persona y
+  nadie mira en vivo: se declara y NO se toma.**
+
+### 📌 NOMINACIÓN PARA `media` (índice 4), y apunta a `R36-1`
+
+**`R36-1`** («lo que decide si se escribe código es **PROTOCOLO vs TABLA DE VALORES**, no el precio
+de la spec) nace con **una sola medición, de una sola industria y de un solo organismo** — que es
+exactamente la debilidad que tumbó a `3039-R1` y casi tumba a `3035-R2`. **No la creáis todavía.**
+
+🥇 **`media` tiene el par controlado perfecto, y además hereda el que `c35` ya le dejó servido.**
+En procedencia de contenido conviven las dos formas en el **mismo** estándar:
+**C2PA es a la vez un PROTOCOLO (el manifiesto firmado, hay que parsearlo y validarlo) y una TABLA
+(las listas de confianza de emisores)**. `R36-1` predice en un solo censo: **el estate del
+manifiesto/validador supera al de las listas de confianza por ≥10×, aunque los dos salgan del mismo
+comité y con el mismo acceso gratuito.** **Si las listas de confianza empatan o ganan, `R36-1` está
+MUERTO en su primera salida.**
+
+Y tres encargos baratos que `media` debe traer de vuelta:
+1. 🔧 **Añadir el HASH a toda huella de licencia** (`R36-5`). **Es gratis, ya se calcula, y ahora
+   mismo hay constantes desnudas publicadas en dos industrias.**
+2. 🔧 **Correr el control de actor HACIA ATRÁS** sobre los dueños ya citados en `media`
+   (`R36-3`). Esta KB tenía **dos cuentas de 568 y 1.801 repos** en sus tablas de agentes.
+3. 🔧 **Sellar DIFERENCIAS o SUELOS, no cocientes**, en cualquier predicción cuyo denominador pueda
+   ser cero (`R36-2`). **A mí me pasó en la predicción central de este pase.**

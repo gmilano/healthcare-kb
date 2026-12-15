@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -2394,3 +2394,42 @@ ejemplo en esta tabla.
    devuelven la respuesta **idéntica** (`HTTP/1.1 200 Connection Established` + `403 Forbidden`,
    `Content-Length: 736` los dos). **Cero bits de información de existencia.** El canal válido es
    `git ls-remote --exit-code`, y aquí distingue 1 real ALIVE / 2 inventados DEAD.
+
+## Censo c36 (2026-12-15) — el plano del **PUNTO DE CORTE**: la capa agéntica es la más pobre que esta KB ha medido, y **el control de actor caza a DOS publicadores masivos que esta KB YA CITABA como autores normales**
+
+**El plano.** Convertir una CMI en S/I/R contra una tabla de puntos de corte. **Plano virgen y el
+`grep` lo prueba antes de la primera búsqueda: `eucast` = 0, `clsi` = 0, `antibiog` = 0 menciones**
+en los 9 ficheros, mientras `antimicrobial resistance stars:>=10` (24) y `antimicrobial
+stewardship` (95) **ya estaban censados** en `c11`/`c13`/`c24`.
+
+🔴 **El tier agéntico de este plano es, medido, el más pobre de los 27 planos de esta KB: el techo
+es 0★.** No hay un solo agente de interpretación de punto de corte con un usuario.
+
+| Qué hace | Repo | Licencia (verificada por bytes) | ★ | `pushed` | Lectura para la studio |
+|---|---|---|---|---|---|
+| Intérprete CMI⇄EUCAST por CLI y navegador | [`abusuraihsakhri/eucast-mic-breakpoint-interpreter`](https://github.com/abusuraihsakhri/eucast-mic-breakpoint-interpreter) | **MIT** (API) | 0 | 2026-10-13 | ⚠️ **NO embebe la tabla**: el usuario debe aportar los cortes S≤/R>. Es un comparador, no un intérprete |
+| Estudio de discordancia CLSI⇄EUCAST | [`AdilK83/AST_Discordance_Studio`](https://github.com/AdilK83/AST_Discordance_Studio) | ⛔ **SIN LICENCIA** | 0 | 2026-12-08 | **Nombra los DOS estándares** ⇒ el único artefacto del plano que mide el desacuerdo, y no es adoptable |
+| Discordancia CLSI⇄EUCAST (segundo autor) | [`nguyenthanhtruongbiotechnology/clsi-eucast-discordance`](https://github.com/nguyenthanhtruongbiotechnology/clsi-eucast-discordance) | **MIT** (API) | 0 | 2026-11-18 | Mismo problema que el anterior, licencia utilizable |
+| Interpretación AMR sobre WHONET | [`aurthurm/beak-whonet-amrie`](https://github.com/aurthurm/beak-whonet-amrie) | ⛔ **SIN LICENCIA** | 0 | 2026-11-18 | Único puente a **WHONET** del censo; `aurthurm` publica 25 repos (actor normal) |
+| Soporte de campo bioMérieux con CLSI/EUCAST | [`ngoc220700-vietnam/bmx-support-hub`](https://github.com/ngoc220700-vietnam/bmx-support-hub) | ⛔ **SIN LICENCIA** | 0 | 2026-12-15 | **APAC (Vietnam)**, empujado el día del pase. Resolución de problemas de instrumento, no interpretación |
+
+**Son CINCO filas reales y se dicen cinco.** No hay sexta: el censo de los dos brazos devolvió
+**33 repos on-plano y el máximo del tier agéntico es 0★**.
+
+### 🥇🔴 El hallazgo que corrige a esta KB, no al mundo: **DOS actores ya citados aquí son publicadores masivos**
+
+El control de concentración de actor (`user:<owner>`, **obligatorio desde `c34`**) se corrió sobre
+**10 dueños** del plano. Dos resultados obligan a releer tablas que esta KB ya publicó:
+
+| Dueño | Repos en la cuenta | Dónde lo cita ya esta KB | Consecuencia |
+|---|---|---|---|
+| 🔴 **`abusuraihsakhri`** | **568** | `agents/top.md:1556` — `antimicrobial-steward-agent`, y **la constante MIT `1.020 B / fe2a9817987f` se midió sobre ÉL** | Citado como autor normal; es un publicador a granel |
+| 🔴 **`nexorin9`** | **1.801** | `agents/top.md:1562` — `nosocomial-infection-warning`, y `antibiotic-rational-use-ledger` en este censo | Ídem, y es el mayor de los dos |
+
+⇒ 📌 **`R36-3`: el control de actor no sirve sólo de puerta para el censo NUEVO — hay que correrlo
+hacia ATRÁS sobre lo ya publicado.** Esta KB lleva ≥2 pases citando a dos cuentas de 568 y 1.801
+repos como si fueran laboratorios o investigadores individuales. **No se borra ninguna fila: un repo
+de un publicador masivo puede ser bueno. Pero su estrella no significa lo mismo, y su `pushed_at`
+tampoco** — en una cuenta de 1.801 repos un push es ruido de fondo, no señal de mantenimiento.
+⚠️ **No he comprobado si estas dos cuentas son generadas por máquina; afirmo el RECUENTO, que es lo
+que medí, y no el motivo.**

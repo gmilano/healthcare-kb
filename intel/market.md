@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -1203,6 +1203,36 @@ con IA **sigue sin finalizar**. Mercado norteamericano proyectado de **7,33 B US
 4. ⚠️ **Lo que NO se puede prometer:** reutilizar el estate de la ONC (59,4 % sin licencia) ni el de
    los QHINs (privado). **Y `CDCgov/prime-reportstream`, citado por esta KB, está MUERTO** en las tres
    variantes de casing.
+#### Censo c36 (2026-12-15) — el plano del **PUNTO DE CORTE**: 🥇 **la región del estándar DE PAGO produce CERO estrellas, y su deber de reporte es el más vinculante del mundo**
+
+**El estándar de casa es el CLSI** (Wayne, Pensilvania) y su **M100 ED36:2026** es **un documento
+comercial**. Resultado del censo: **el brazo CLSI-M100 tiene 10 repos on-plano y CERO estrellas
+sumadas.** 🥇 **Es la única región de los 27 planos de esta KB cuyo estándar nativo no ha producido
+ni una sola estrella de código abierto.**
+
+**Y sin embargo es la región con el deber de reporte MÁS DURO y MONETIZADO del plano:**
+
+| Instrumento | Estado medido (secundario, `G36-1`) |
+|---|---|
+| **NHSN AUR Module** (CDC) — módulo de uso y resistencia antimicrobiana | Vigente. **Vinculado a pago**: desde el periodo de reporte EHR **2024**, hospitales elegibles y de acceso crítico del **Medicare Promoting Interoperability Program** deben reportar AU y AR a NHSN |
+| **Separación de medidas** | Desde **2025** la medida única AUR está **partida en dos** (AU Surveillance y AR Surveillance) y **cada una se puntúa por separado** |
+| **AR Option ⇒ IG R4-D4** | **junio de 2026**: el AR Option pasa a la IG **R4-D4** (FHIR) ⇒ **el deber se vuelve FHIR-nativo** |
+| **Detección molecular rápida** | Nueva funcionalidad para especímenes recogidos **desde 2026-07-01**; **opcional**. ⚠️ Los genes reportados como *«not detected»* **no se pueden enviar** |
+| 🔴 **Nivel de localización** | **En 2026 es OPCIONAL**; pasa a ser lo esperado **en 2027** ⇒ **movimiento HACIA ATRÁS del año** (`36-P10`) |
+
+⇒ 🥇 **La asimetría vendible de esta región, y es la más limpia del pase: el obligado NA tiene que
+entregar datos AR interpretados, con puntuación por separado y dinero de Medicare detrás, y su propio
+estándar de interpretación no tiene UNA SOLA implementación abierta con usuarios.** El obligado
+compra, por fuerza, software cerrado o escribe el suyo. **Ese es el encargo**, y el encaje es
+`P36`: motor GPL-2.0 en proceso separado + registro de auditoría por edición de tabla.
+
+**Contexto de IA sanitaria de la región** (no del plano, pero enmarca el presupuesto): **81 % de los
+médicos** encuestados por la AMA declara usar herramientas de IA; adopción por segmento **27 %
+sistemas de salud, 18 % ambulatorio, 14 % pagadores**; **14 estados** aprobaron legislación de IA
+sanitaria en 2025; la **QMSR de la FDA** entró en vigor el **2026-02-02**; y la guía de la FDA sobre
+software de dispositivo con IA **sigue sin finalizar** — segundo vector hacia atrás. **Mercado
+norteamericano proyectado de 7,33 B USD (2026) a 23,07 B USD (2031)**, cifra de consultora.
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -2323,6 +2353,42 @@ encontrar en GitHub** (`G35-3`): lo más cercano es la implementación **danesa*
 4. ⚠️ **Lo que NO se puede prometer:** reutilizar el estate del NHS de Inglaterra (**53,0 % sin
    licencia** y su adaptador **archivado**), ni leer ninguna IG en primario (`build.fhir.org` y
    `hl7.org` **bloqueados**, séptimo pase).
+#### Censo c36 (2026-12-15) — el plano del **PUNTO DE CORTE**: 🥇 **la región del estándar GRATIS se lleva TODO el código del plano, y a la vez incumple 4 de sus 5 objetivos**
+
+**El estándar de casa es EUCAST** y **sus tablas son gratuitas** (v16.1, vigente desde
+**2026-06-24**). Resultado: **el brazo EUCAST se lleva los 28★ del plano, 23 de los 33 repos
+on-plano y 8 de los 10 permisivos.** **La cabeza del plano entero** —
+[`AMRverse/AMRgen`](https://github.com/AMRverse/AMRgen), GPL-3.0, 23★ — **y el motor**
+[`msberends/AMR`](https://github.com/msberends/AMR) (118★, **GPL-2.0 por bytes**, grupo de
+investigación neerlandés) **son los dos de esta región.**
+
+**El deber, medido (todo secundario, `G36-1`):**
+
+| Instrumento | Estado |
+|---|---|
+| **Reg. (UE) 2022/2371** (amenazas transfronterizas graves) | La vigilancia de AMR figura como **special health issue** ⇒ base jurídica de la red |
+| **EARS-Net** (ECDC) | **Convocatoria de datos 2026** para datos de **2025**; informe anual publicado **2026-11-18**: «los niveles de AMR siguen altos en la UE/EEE» |
+| **Recomendación del Consejo 2023/C 220/01** (13-jun-2023) | Objetivos **2030** sobre línea base 2019: **−15 % MRSA**, **−10 % *E. coli* R a cefalosporinas de 3ª gen.**, **−5 % *K. pneumoniae* R a carbapenémicos** |
+| 🔴 **Cumplimiento** | **La UE ha alcanzado sólo 1 de sus 5 objetivos** de consumo y resistencia, con **infecciones resistentes al alza** mientras baja el uso de antibióticos ⚠️ **(nota de prensa, `G36-8`)** |
+| **COM(2026) 655** (2026-12-03) | Evaluación del Reg. 2022/2371 **y del ECDC**; el ECDC monitoriza el avance hacia los objetivos |
+
+⇒ 🥇 **El contraste que define la región y es el mejor material de reunión del pase: EMEA tiene el
+estándar gratis, TODO el código abierto del plano y, a la vez, el peor expediente de cumplimiento
+(1 de 5).** ⇒ 📌 **Tener el substrato abierto NO es tener el resultado.** Es el espejo exacto del
+hallazgo de `c35` en EMEA («65 % de adopción de IA con su plataforma insignia muerta»): **aquí la
+plataforma está viva y lo que falla es la métrica sanitaria.** **Y es el segundo movimiento HACIA
+ATRÁS del pase** (`36-P10`).
+
+**Lectura comercial:** el comprador EMEA **no necesita que le construyan el intérprete** —ya existe,
+es de su región y es GPL. **Necesita cerrar la brecha entre reportar y mejorar**: series históricas
+re-interpretadas por edición de tabla para saber **cuánto de su «mejora» es deriva de punto de corte y
+no biología** ([`FerrumSL/breakpoint-drift`](https://github.com/FerrumSL/breakpoint-drift), GPL-2.0).
+**Con 4 de 5 objetivos incumplidos, distinguir artefacto de realidad es presupuesto defendible.**
+
+**Contexto de IA sanitaria** (estudio de la Comisión, marzo de 2026): **94 % de los proveedores** usa
+o planea usar IA; de **690 proveedores de salud digital** identificados, **196 con sede en la UE-27
+frente a 345 en EEUU**; diagnóstico por IA camino del **~80 % de adopción en 2029**.
+
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -3471,6 +3537,35 @@ la concesión de licencia más débil.** Cada reutilización necesita lectura ju
    `krama-core` (Apache-2.0) tiene 3★. **Hay sitio para una pieza de referencia.**
 5. ⚠️ **Lo que NO se puede prometer:** la cifra de incumplimiento indonesia (`G35-5`), ni reutilizar
    el estate australiano sin lectura jurídica (78,3 % no SPDX).
+#### Censo c36 (2026-12-15) — el plano del **PUNTO DE CORTE**: **13 redes nacionales en un solo país y CERO código propio del plano**
+
+**La región con más infraestructura de vigilancia declarada del mundo y sin estate de interpretación
+propio.**
+
+| País | Instrumento medido (secundario, `G36-1`) | Estate abierto del plano |
+|---|---|---|
+| **China** | 🥇 **13 redes nacionales de vigilancia AMR** (revisión en *Lancet Reg. Health WP*, abril de 2026, enfoque One Health). Las dos humanas principales, **CHINET y CARSS, ambas de 2005**. **Preparando su incorporación a GLASS** | 🔴 **ninguno localizado** |
+| **India** | **`i-AMRSS`**, plataforma declarada **open source** con **+100 sitios centinela**; centro colaborador de la OMS en el One Health Trust (Bangalore) | 🔴 **NO IDENTIFICADO en GitHub** (`i-AMRSS`=0, `iAMRSS`=1, `AMRSS in:name`=5) ⇒ `G36-5` |
+| **Vietnam** | — | [`ngoc220700-vietnam/bmx-support-hub`](https://github.com/ngoc220700-vietnam/bmx-support-hub) (⛔ sin licencia, **push el día del pase**): soporte de instrumento bioMérieux **con CLSI/EUCAST** |
+| **Corea del Sur** | **AI Basic Act en vigor desde enero de 2026**: deberes de gestión de riesgo sobre sistemas de alto impacto, sanidad incluida | — |
+| **Singapur** | Actualización de guía **2026**: **asigna responsabilidad** más que aprobar productos | — |
+
+🔴 **El hueco que esta región define, y es el más caro del plano en términos de oportunidad:**
+**China declara 13 redes nacionales y la literatura de su propia revisión dice que persisten brechas
+en estandarización metodológica e integración intersectorial.** ⇒ **Trece redes que no comparan igual
+no son trece fuentes: son trece dialectos.** **La armonización de interpretación entre redes es un
+encargo de integración puro**, y es exactamente lo que `msberends/AMR` resuelve técnicamente
+(CLSI **y** EUCAST **y** ECOFFs en un motor) **sin que nadie en la región lo haya empaquetado.**
+
+⚠️ **`i-AMRSS` es el caso declarado del pase:** una plataforma **descrita como abierta**, con **+100
+sitios centinela**, que **no pude localizar**. No afirmo que no exista; afirmo que **tres consultas
+no la encontraron** y que **un encargo indio no se puede presupuestar sobre esta fila** (`G36-5`).
+
+**Contexto de IA sanitaria:** HIMSS (200 respuestas, 13 mercados) ⇒ **46 %** inició programas de IA en
+los últimos 12 meses y **67 %** cita el **coste** como obstáculo principal; **sólo ~30 % de las
+pruebas de concepto llegan a producción clínica**; IDC ⇒ **75 %** de los proveedores de Asia-Pacífico
+dice que la IA agéntica rinde más que la generativa.
+
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -4642,6 +4737,43 @@ fechada es la que menos código produce.**
 4. ⚠️ **Lo que NO se puede prometer:** no hay substrato nacional abierto y mantenido (techo **51★** y
    dormido) y **el Ministerio no publica código**. **Un proyecto aquí construye su propia base, y eso
    va en la estimación.** Tampoco hay cifra oficial de cobertura: los 150 M son de fuente comercial.
+#### Censo c36 (2026-12-15) — el plano del **PUNTO DE CORTE**: la región que **adoptó el estándar gratis** y el único hallazgo de instrumento que la hace invisible
+
+**El deber, medido (secundario, `G36-1`):**
+
+| País | Instrumento | Estado |
+|---|---|---|
+| **Brasil** | **BR-GLASS** (programa nacional de vigilancia, desde **2018**) + programa de **IRAS de ANVISA** | Vigente; **nada nuevo localizado en 2026** |
+| **Brasil** | **Resolución CFM 2.454/2026** (febrero de 2026) | **En vigor desde 2026-08-10**: **supervisión humana obligatoria** y **derecho del paciente a rechazar** |
+| **México** | Ley de protección de datos | **Derecho de oposición** al tratamiento automatizado que cause perjuicio |
+| **Región** | — | **Ningún país de LATAM tiene aún un régimen de IA maduro y armonizado**; ministerios de **Argentina, Brasil, Chile y Colombia** con iniciativas |
+
+🔴 **`G36-4` — BrCAST NO CORROBORADO.** Busqué explícitamente el comité brasileño de sensibilidad
+antimicrobiana (afiliado a EUCAST) y **ninguna fuente de este pase lo menciona**. **No afirmo que
+exista ni que no exista.** Es relevante porque, de existir, **colocaría a Brasil en el brazo del
+estándar GRATIS** y cambiaría la lectura regional entera del plano.
+
+🥇 **El hallazgo de instrumento que es de esta región aunque no sea de este plano, y que replica
+fuera de su industria de origen lo que `financial` 40 midió:** **el índice de GitHub devuelve CERO
+con diacríticos latinos.** Par pareado, obligatorio:
+
+| Acentuada | Total | Sin acento | Total |
+|---|---|---|---|
+| `antibiótico in:name` | **0** | `antibiotico in:name` | **53** |
+| `microbiología in:name` | **0** | `microbiologia in:name` | **121** |
+
+**Control positivo:** `antibiograma in:name` = **9** (canal vivo). ⇒ 📌 **Un censo LATAM de este plano
+escrito con acentos habría publicado la región como desierto por razones PURAMENTE ORTOGRÁFICAS.**
+**Segunda industria en que se confirma; es el instrumento más barato y más devastador que tiene esta
+flota.**
+
+**Lectura comercial:** con **17 % de médicos** brasileños usando IA pero **sólo ~4 % de los
+establecimientos** con implantación (TIC Saúde 2024, secundaria), el cuello de botella **no es el
+clínico, es la institución**. Y la CFM 2.454/2026 añade el gancho que `c32`/`c33` ya identificaron:
+**si se automatiza la interpretación, el registro de que se automatizó —y la supervisión humana— son
+parte del entregable por ley.** ⇒ **En LATAM el `P36` se vende con el registro de auditoría por
+delante, no con el motor.**
+
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -7639,3 +7771,70 @@ escriba el suyo — y es el único de los cuatro cuyo estate está vivo.**
 por primera vez: Africa CDC (framework continental avalado en febrero de 2026, alineado con FHIR) y
 las plataformas del Golfo (Riayati, NPHIES, Malaffi, todas exigiendo FHIR). **Sigue sin medirse el
 estate de código de ninguna** (`G35-9`).
+
+## Pase 2026-12-15 (c36) — el plano del **PUNTO DE CORTE** de sensibilidad antimicrobiana: **el precio de la especificación decide si se escribe código, pero NO si se mantiene — y un tercer brazo demuestra que ni siquiera decide lo primero**
+
+**El plano.** Convertir una CMI en S/I/R contra una tabla de puntos de corte. Es el único plano que
+esta KB ha localizado donde **dos estándares compiten por la MISMA función clínica diferenciándose
+en UNA sola variable: el precio de la especificación.**
+
+**El mapa en una tabla, que es lo que se lleva a una reunión:**
+
+| Región | Estándar nativo | Acceso a la spec | Deber de reporte | Estate abierto del plano | Qué vender |
+|---|---|---|---|---|---|
+| **North America** | **CLSI M100 ED36:2026** | 🔴 **DE PAGO** | 🥇 **El más duro y MONETIZADO**: NHSN AUR ligado a Medicare Promoting Interoperability; AU/AR puntuadas por separado desde 2025; AR Option ⇒ IG **R4-D4** en jun-2026 | 🔴 **10 repos, CERO estrellas** | **El intérprete que su propio estándar no tiene**, con registro de auditoría por edición |
+| **EMEA** | **EUCAST v16.1** (desde 2026-06-24) | 🟢 **GRATIS** | EARS-Net (datos 2025, informe 2026-11-18); objetivos 2030 del Consejo | 🥇 **TODO: 23 repos, los 28★, la cabeza y el motor** | **Separar deriva de tabla de biología real** (1 de 5 objetivos cumplidos) |
+| **APAC** | mixto (China CLSI-céntrico; India CLSI) | 🔴 mayormente de pago | **13 redes nacionales sólo en China**; CHINET y CARSS desde 2005 | 🔴 **1 repo (Vietnam), sin licencia** | **Armonización entre redes** — 13 redes que no comparan igual son 13 dialectos |
+| **LATAM** | **no determinado** (`G36-4`: BrCAST sin corroborar) | — | BR-GLASS (2018) + IRAS de ANVISA; **CFM 2.454/2026 en vigor 2026-08-10** | 🔴 **ninguno de origen LATAM** | **El registro de auditoría por delante del motor** (supervisión humana obligatoria por ley) |
+| **MEA** | 🪦 **sin medir** (`G36-9`) | — | — | — | — |
+
+### El hallazgo central: la variable que creía estar midiendo no es la que manda
+
+Vine a probar el refinamiento que `financial` pase 40 dejó atacable —«el acceso gobierna cuánto se
+ESCRIBE; otra cosa gobierna cuánto se MANTIENE»— y **sobrevive**: la masa se separa por completo
+(**28★ contra 0★**) mientras el mantenimiento se separa **8,3 puntos** (78,3 % vs 70,0 %).
+
+**Pero el tercer brazo, que no estaba en el sobre, es más informativo que el experimento entero.**
+El CLSI publica **dos familias de norma** y el código se fue íntegro a la otra:
+
+| Brazo | Norma del mismo organismo | Forma del artefacto | Acceso | Repos | ★ | Mantenidos |
+|---|---|---|---|---|---|---|
+| CLSI-M100 | puntos de corte | **TABLA DE VALORES** | de pago | 10 | **0** | 70,0 % |
+| 🥇 CLSI-LIS | LIS01-A2 / LIS2-A2 (= ASTM E1394) | **PROTOCOLO DE CABLE** | **de pago, idéntico** | 14 | **185** | **42,9 %** |
+
+⇒ 📌 **`R36-1`: lo que decide si se escribe código no es el precio de la spec sino si la spec es un
+PROTOCOLO (con forma de código: hay un parser que entregar) o una TABLA (con forma de dato: no hay
+nada que programar, sólo un fichero que mantener).** **Mismo publicador, mismo precio, 185★ contra
+cero.** El acceso es constante entre esas dos filas y por tanto no explica nada de la diferencia.
+
+### Estructura de la oferta de este plano, medida
+
+- **33 repos on-plano · 213★ sumando los tres brazos · techo agéntico 0★** (el más bajo de los 27
+  planos de esta KB).
+- **La cabeza es AGNÓSTICA del estándar**: [`msberends/AMR`](https://github.com/msberends/AMR)
+  (118★) implementa **CLSI 2011-2026 y EUCAST 2011-2026 + ECOFFs** ⇒ **no pertenece a ningún brazo**,
+  y por eso la partición por estándar no podía explicar el plano por sí sola.
+- 🔴 **Corrección de licencia sobre la cabeza del plano:** la API sirve **`NOASSERTION`**; **los bytes
+  dicen GPL-2.0** (`LICENSE` 13.170 B / `9addde5c7390`). **Un filtro por `spdx_id` descarta la pieza
+  más importante del plano.**
+- **Copyleft en los dos brazos vivos** (GPL-2.0 el motor, GPL-3.0 la cabeza) ⇒ **la decisión de
+  arquitectura es de la semana uno**: proceso separado con API, no binario común (`P36`).
+- **Sin licencia: 52,2 % del brazo EUCAST y 80,0 % del brazo CLSI-M100.** En el brazo con masa
+  (CLSI-LIS) el nº 2 son **61★ sin licencia** (`roy-harmon/UniversaLIS`).
+
+### Posicionamiento Globant en este plano
+
+1. **El encargo con el comprador más claro es NORTEAMERICANO y la razón es contraintuitiva:** es la
+   región cuyo deber está atado a dinero de Medicare **y** cuyo estándar nativo tiene **cero**
+   implementaciones abiertas con usuarios. **El obligado no tiene alternativa abierta que adoptar.**
+2. **El entregable no es un intérprete, es un RE-CÁLCULO VERSIONADO**: re-interpretar la serie
+   histórica bajo cada edición de tabla y dejar registro de qué edición produjo cada categoría.
+   El núcleo estadístico ya existe con **0★ y GPL-2.0**
+   ([`FerrumSL/breakpoint-drift`](https://github.com/FerrumSL/breakpoint-drift)); **falta el
+   envoltorio de servicio y la trazabilidad** — mismo patrón que `c28` y `c30`.
+3. **El punto de corte no es un producto, es un CAMPO de otro producto** (`R36-4`): se vende como
+   **módulo versionado dentro del LIMS que el cliente ya tiene**, y la ruta de despliegue abierta
+   real en LMIC es **Bahmni⇄OpenELIS**, no un producto de AST.
+4. ⚠️ **Lo que NO se puede prometer:** que las tablas sean redistribuibles. **«Gratis» no es
+   «abierto»**, y **no pude leer ni EUCAST ni el M100 en primario** (`G36-1`, `G36-2`). **Empaquetar
+   cortes dentro de un producto es una pregunta de abogado antes que de ingeniero.**
