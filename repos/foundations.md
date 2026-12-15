@@ -2426,3 +2426,68 @@ publica CON el denominador, nunca solo.
 licencia separa los dos grupos por **4,4 puntos** (18,0 % contra 13,6 % permisivo) y el mantenimiento
 los separa por **63,6**. **El eje que esta flota lleva tres pases midiendo no es el que manda.**
 
+
+## Pase 2026-12-15 (c38) — el substrato de la **DERMATOLOGÍA**: la capa de modelo es la más rica que esta KB ha medido y **dos tercios de su masa no se pueden reutilizar**
+
+> Existencia verificada por `git ls-remote --exit-code`. Licencia verificada por bytes con la receta
+> de normalización de `financial` 40 + la regla añadida por `c37`. **Fecha de medición: 2026-12-15.**
+
+### Los repos fundacionales permisivos, verificados uno a uno
+
+| Repo | Licencia (bytes) | ★ | `pushed` | Para qué sirve de base |
+|---|---|---|---|---|
+| [wurenkai/UltraLight-VM-UNet](https://github.com/wurenkai/UltraLight-VM-UNet) | **MIT** (1.066 B → 1.020 B norm.) | 366 | 2025-07-20 | Segmentación de lesión ultraligera (Mamba/VMamba). **Cabeza del plano** y el modelo más barato de desplegar |
+| [JCruan519/EGE-UNet](https://github.com/JCruan519/EGE-UNet) | **Apache-2.0** | 341 | 2023-07-20 | Segmentación eficiente de lesión cutánea, orientada a bajo cómputo |
+| [Tirth27/Skin-Cancer-Classification-using-Deep-Learning](https://github.com/Tirth27/Skin-Cancer-Classification-using-Deep-Learning) | **MIT** (1.068 B → 1.020 B) | 171 | 2022-02-16 | Clasificación multiclase sobre ISIC + Kaggle, con documentación extensa (43 KB de README) |
+| [xmindflow/DermoSegDiff](https://github.com/xmindflow/DermoSegDiff) | **MIT** (1.074 B → 1.020 B) | 90 | 2024-06-27 | Segmentación por difusión con prior de frontera |
+| [ashishpatel26/Skin-Lesions-Detection-Deep-learning](https://github.com/ashishpatel26/Skin-Lesions-Detection-Deep-learning) | **MIT** (1.065 B → 1.020 B) | 89 | 2020-12-01 | Detección de lesión, referencia didáctica |
+| [ngessert/isic2019](https://github.com/ngessert/isic2019) | **MIT** (1.069 B → 1.020 B) | 121 | — | Solución al reto ISIC 2019, multi-resolución y ensemble |
+| [GalAvineri/ISIC-Archive-Downloader](https://github.com/GalAvineri/ISIC-Archive-Downloader) | **Apache-2.0** (11.356 B) | 203 | — | **Descarga el archivo ISIC completo.** Pieza de INFRAESTRUCTURA: sin ella el resto del plano no tiene datos |
+| [YtongXie/MB-DCNN](https://github.com/YtongXie/MB-DCNN) | **MIT** (→ 1.020 B) | 57 | 2024-09-17 | CNN acoplada mutual-bootstrapping: segmenta y clasifica a la vez |
+| [Woodman718/FixCaps](https://github.com/Woodman718/FixCaps) | **MIT** (→ 1.020 B) | 35 | 2025-12-19 | Red cápsula para HAM10000, muy bajo coste de inferencia |
+| [zylbuaa/ECL](https://github.com/zylbuaa/ECL) | **MIT** (→ 1.020 B) | 31 | 2024-04-07 | Aprendizaje contrastivo con equilibrado de clase (el plano está muy desbalanceado) |
+
+**Diez filas, diez repos reales, diez licencias verificadas por bytes.** Ninguna fila de cabecera y
+ninguna fila de ejemplo.
+
+### 🥇 El hueco de substrato, que es el hallazgo negativo del pase y es DOBLE
+
+**(a) No existe componente reutilizable de FOTOTIPO.** Sellado en `38-P7` y confirmado: con
+`fitzpatrick in:name` (381) y `phototype in:name` (51) **no hay ni un solo repo con licencia OSI, push
+≤ 12 meses y ≥ 5★** que implemente la escala Fitzpatrick como librería.
+
+🔴 **Pero una sonda FUERA de los términos sellados encontró el activo, y hay que decirlo:**
+[`ChenglongMa/SkinToneClassifier`](https://github.com/ChenglongMa/SkinToneClassifier) — **188★,
+GPL-3.0 verificada por bytes (35.148 B), push 2026-11-04**, «an easy-to-use library for skin tone
+classification». **Existe, está vivo y es el más mantenido de su categoría; es copyleft fuerte, así que
+decide arquitectura** (servicio separado, no enlazado en el producto).
+
+📌 **Instrumento, y corrige el de `c37` haciéndolo bidireccional.** `c37` descubrió que hay que
+**censar por IDENTIFICADOR DE NORMA** y no sólo por tema (así apareció `toothnotation` con ISO 3950).
+**Aquí pasa lo contrario: el identificador epónimo (`fitzpatrick`) y el término clínico (`phototype`)
+devuelven basura, y el que encuentra el activo es el término de LENGUA CORRIENTE (`skin-tone`).**
+⇒ **Censad por las tres vías —norma, término clínico y lengua corriente— porque cuál de ellas funciona
+NO es predecible.**
+
+**(b) La capa que CONVIERTE el hallazgo en acto clínico no existe en abierto.** Hay 10 repos
+permisivos que segmentan y clasifican, y **ninguno** que produzca el artefacto que un servicio de
+teledermatología necesita: informe estructurado, trazabilidad de decisión y vía de derivación.
+`DermAgent` (Apache-2.0) es lo más cercano y tiene **12★**.
+
+### 📐 La constante MIT: **15 de 15 a 1.020 B exactos — la corrida más limpia de la flota**
+
+Aplicando la receta de `financial` 40 (quitar título MIT en ambas grafías + línea de copyright,
+`NFKC`, plegar U+2018/19/1C/1D a comillas ASCII, corte de PALABRAS) **más la regla que `c37` añadió
+explícitamente para este pase** (descartar una primera línea de título que no sea ni el título MIT ni
+el copyright):
+
+- **15/15 ficheros MIT → `1.020 B` exactos**, colapsando un rango bruto de **1.065–1.074 B**.
+- **md5 `b854c0b41057` en los 15 — que es EXACTAMENTE el que publicó `c37`.**
+
+📌 **Esto REFINA la regla de `c37`.** `c37` escribió: «el recuento de bytes es invariante de la RECETA;
+el md5 es invariante de la IMPLEMENTACIÓN; dos implementaciones fieles coinciden en bytes y difieren
+en hash» — porque su hash difería del de `financial` 40. **Yo implementé desde el texto de `c37` y
+obtuve el hash de `c37`.** ⇒ **El md5 no mide la implementación: mide si la receta está escrita con
+suficiente precisión. El de `financial` 40 difería porque su redacción era incompleta; la de `c37` no
+lo era.** **El hash es un test de CALIDAD DE DOCUMENTACIÓN de esta KB sobre sí misma, y lo acaba de
+aprobar.**

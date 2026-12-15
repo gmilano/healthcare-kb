@@ -4793,3 +4793,104 @@ ISO 3950                     -> 4 resultados, 3 on-plane, 1 MIT con DOI y 293 te
 4. Cruzad con el **par de grafías latinas** (acentuada / sin acentuar) — `odontología` = 0 contra
    `odontologia` = 2.497 **en este mismo pase**.
 
+
+## Pase c38 (2026-12-15) — recetas de **DERMATOLOGÍA**, y el marcador del sobre sellado
+
+### 🔒 Marcador contra `compose/predictions_c38.md` (sellado 23:35:46Z, md5 `2b085c83d812`, ANTES de la primera `WebSearch`)
+
+| id | Veredicto | Medida |
+|---|---|---|
+| `38-P1` | 🟢 **ACIERTA** | **9/10** README casan el regex de dataset público (bar: ≥ 6). Gradiente entre industrias: `financial` 3/10 → dental 5/10 → **dermatología 9/10** |
+| `38-P2` | ◐ **AMBIGUA POR MI REGEX, resuelta por el guardia** | **crudo 51,7 % (FALSA) → corregido 91,1 % (VERDADERA)**. `extension` casaba «Future Extension». **Publico los dos.** Bajo el 95 % ⇒ **no es cumplimiento trivial** |
+| `38-P3` | 🔴 **FALLA** | **0 plugins reales** de 10 (los 3 aparentes eran falsos positivos). Par excluyente resuelto: exactamente una de P2/P3 cae, como se declaró |
+| `38-P4` | 🔴 **FALLA — y es el mejor resultado del pase** | Sellé «es la PLATAFORMA». Medido con plataforma constante: **individual 30,0 % vs institucional 64,7 %** (≥25★: 34,6 % vs 70,5 %). **El plugin individual (30,0 %) ≈ el artefacto de paper de `c37` (29,2 %)** ⇒ **`Trend 173` se reescribe** |
+| `38-P5` | ◐ **ESPECIE sí, MECANISMO no** | `isic` contaminado y cabeza no dermatológica ✅, `dermoscopy` limpia ✅, **pero el mecanismo que nombré (ISIC rev.4 de la ONU) NO aparece**: la cabeza es `ldct/isicp` (1.161★, **i+SICP**, el libro) y `pnnl/isicle` (química). 🔴 **Y mi falsador llevaba `sic` ⊂ `isic`: vacío** |
+| `38-P6` | 🟢 **ACIERTA, más extremo de lo sellado** | **0** citan dataset de piel oscura (sellé ≤ 2), **9** citan ISIC/HAM (sellé ≥ 6). Los 5 aparentes eran `ddi` ⊂ «adding». 🟢 **Sellé SUELOS y no cociente, así que `R36-2` se respetó y el denominador cero no rompió nada** |
+| `38-P7` | 🟢 **ACIERTA, con aviso material** | `fitzpatrick`+`phototype`: **0** con OSI ∧ push ≤ 12 m ∧ ≥ 5★. 🔴 **Pero fuera de los términos sellados existe `ChenglongMa/SkinToneClassifier` (188★, GPL-3.0, push 2026-11-04)** |
+| `38-P8` | ◐ **MITAD** | **4/4 regiones con instrumento** (bar: ≥ 2) ✅ · **ninguna región desierta** ❌ — **segundo pase consecutivo en que esta predicción cae** |
+| `38-P9` | 🟢 **ACIERTA** | 4/4 bloques regionales en `intel/market.md`, con hueco escrito en cada uno |
+| `38-P10` | 🟢 **ACIERTA (4ª corrida)** | `dermatología` = **0** · `dermatologia` = **123** |
+| `38-P11` | 🟢 **ACIERTA, y además CORRIGE el diagnóstico** | Décimo pase sin primario. **Causa real: `connect_rejected` HTTP 403 por política de red, NO «ENOTFOUND» del host como publicó `c37`** (`G38-6`) |
+| `38-P12` | 📐 **instrumento — ACIERTA** | `curl -sI`: **403 en 4/4, incluidos dos handles inventados**. Décimo pase sin distinguir |
+| `38-P13` | 📐 **instrumento — ACIERTA sobrepasando** | **15/15 a 1.020 B** (sellé ≥ 8/10), md5 `b854c0b41057` = el de `c37` |
+| `38-P14` | 🔴 **FALLA** | **0 esponjas de 200.** Con `c37` (0/268): **468 repos, dos industrias, cero** |
+
+**Resumen honesto: 7 aciertos · 3 fallos · 3 ambiguas/mitad · 1 especie-sin-mecanismo.**
+**Los dos fallos que más valen son `38-P4` y `38-P3`, porque son los que cambian una ley de la flota.**
+📌 **`38-P4` lo sellé «en la dirección que me obliga a más, no en la que me protege», y por eso el pase
+produjo un resultado en vez de una confirmación.**
+
+---
+
+### Receta 1 — Cribado dermatológico con EXPEDIENTE, que es lo que las cuatro regiones compran
+
+**Problema que resuelve:** las cuatro regiones piden el mismo artefacto y ninguna lo tiene en abierto
+(NA: expediente + estudio post-market; EMEA: certificación MDR/AI Act; APAC: registro NMPA; LATAM:
+«interfaces para profesionales»). **El modelo está resuelto y regalado; el expediente no existe.**
+
+**Cableado, con licencia verificada por bytes el 2026-12-15:**
+
+1. **Datos** — [`GalAvineri/ISIC-Archive-Downloader`](https://github.com/GalAvineri/ISIC-Archive-Downloader)
+   (**Apache-2.0**, 11.356 B, 203★) descarga el archivo ISIC. **Pieza de infraestructura: sin ella el
+   resto no tiene datos.**
+2. **Segmentación** — [`wurenkai/UltraLight-VM-UNet`](https://github.com/wurenkai/UltraLight-VM-UNet)
+   (**MIT**, 366★) por coste de inferencia, o
+   [`JCruan519/EGE-UNet`](https://github.com/JCruan519/EGE-UNet) (**Apache-2.0**, 341★) si se quiere
+   Apache en todo el stack.
+3. **Clasificación** — [`YtongXie/MB-DCNN`](https://github.com/YtongXie/MB-DCNN) (**MIT**) acopla
+   segmentación y clasificación; [`zylbuaa/ECL`](https://github.com/zylbuaa/ECL) (**MIT**) si el
+   desbalance de clase es el problema dominante (lo es: el plano está muy desbalanceado).
+4. **Robustez a etiqueta ruidosa** — [`Digital-Dermatology/t-loss`](https://github.com/Digital-Dermatology/t-loss)
+   (**Apache-2.0**, 61★).
+5. **Incertidumbre y verdad-terreno discutible** —
+   [`google-deepmind/uncertain_ground_truth`](https://github.com/google-deepmind/uncertain_ground_truth)
+   (**Apache-2.0**, 682★). **Es el activo permisivo más grande del plano y el único que ataca de frente
+   que dos dermatólogos no coinciden**, que es exactamente lo que un examinador pregunta.
+6. 🔴 **Cobertura de fototipo — EL PASO QUE NO SE PUEDE SALTAR.**
+   [`google-research-datasets/scin`](https://github.com/google-research-datasets/scin) (10.000+ imágenes
+   aportadas por pacientes, **`NOASSERTION` — resolver términos con el autor ANTES de usarlo**) y
+   [`ChenglongMa/SkinToneClassifier`](https://github.com/ChenglongMa/SkinToneClassifier)
+   (**GPL-3.0**, 188★) **como servicio separado, nunca enlazado**, por el copyleft.
+
+**Qué evidencia produce, que es lo facturable:** distribución de fototipo del conjunto de entrenamiento
+y del de validación; métricas desagregadas por fototipo; versión de modelo; entradas; resultado de
+guardarraíl; anulación humana. ⚠️ **Sin el paso 6 esto hereda un fallo clínico documentado**:
+**Quantus Skin falló 1 de cada 3 en el País Vasco y peor en piel oscura** (ver `intel/market.md` EMEA).
+
+### Receta 2 — El envoltorio de teledermatología, que es el entregable que NO existe en abierto
+
+**Medido:** la capa de plataforma desplegable del plano tiene su cabeza en **6★ sin licencia**, y lo
+mejor con licencia es **1★**. **No hay «Odoo» dermatológico y tampoco candidato.**
+
+**Por tanto, el patrón es horizontal + módulo, no vertical:**
+
+1. **Base** — **OpenEMR** u **OpenMRS** (ya censados en `verticals/solutions.md` en pases anteriores),
+   que aportan paciente, encuentro, autenticación y auditoría.
+2. **Captura** — módulo de imagen dermatoscópica. **Referencia de calidad de imagen:**
+   `Schoggi-Mimi/teledermatology-image-quality-assessment` (6★, **sin licencia: leer, no incorporar**).
+3. **Inferencia** — la Receta 1 como servicio, detrás de FHIR.
+4. **Informe + derivación** — `DiagnosticReport` + `ServiceRequest` FHIR. 🔴 **Esta es la pieza que hay
+   que ESCRIBIR: no existe en abierto en ninguna región.**
+5. **Agente** — [`YizeezLiu/DermAgent`](https://github.com/YizeezLiu/DermAgent) (**Apache-2.0**, 12★,
+   push 2026-07-12) es el único agente declarado del plano, con decisión trazable y razonamiento
+   multi-herramienta. **12★ significa que se adopta como referencia de diseño, no como dependencia.**
+
+📌 **Por qué esta receta y no una vertical:** es el **patrón inverso a `c25`**, donde `CanReg5` ya era el
+«Odoo» del registro de tumores y sólo hacía falta envolverlo. **Aquí el envoltorio es el entregable
+entero, y la asimetría está medida: 366★ de modelo contra 6★ de producto, razón 61 : 1.**
+
+### Receta 3 — El componente de fototipo, el entregable más barato del pase
+
+**Hueco medido (`38-P7`):** con `fitzpatrick in:name` (381) y `phototype in:name` (51) **no hay ni un
+repo con licencia OSI, push ≤ 12 m y ≥ 5★.** **Y el canal que encuentra el activo no es el epónimo ni el
+término clínico, sino la lengua corriente (`skin-tone`).**
+
+**Entregable:** librería permisiva (MIT) que (a) clasifique fototipo Fitzpatrick I–VI desde imagen,
+(b) exponga la incertidumbre de esa clasificación, (c) **emita el desglose de cobertura como artefacto
+auditable** para el expediente de la Receta 1. **Arranque: leer `SkinToneClassifier` (GPL-3.0) como
+referencia funcional sin copiar código, y `wooorm/strip-skin-tone` (MIT) para la correspondencia con
+los modificadores Fitzpatrick que Unicode ya estandarizó para emoji.**
+
+⚠️ **Y la trampa de censo que esta receta debe esquivar, ya pagada por este pase:** `fitzpatrick`
+devuelve mayoritariamente **el APELLIDO** (el dermatólogo que da nombre a la escala), y `skin` devuelve
+**temas de interfaz**. **Entrecomillad la frase y validad por la CABEZA, no por el `total_count`.**

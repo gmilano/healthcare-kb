@@ -5735,3 +5735,192 @@ sustrato que la regla presupone y que en dental no existe.**
 7. 🟢 **Control de actor (`R36-3`) corrido y PASADO 12/12**, con canal sustituto nuevo
    (`search/repositories` con `user:<login>`, porque `gh api users/{login}` sigue denegado).
 
+
+---
+
+## Pase c38 (2026-12-15) — el plano de la **DERMATOLOGÍA**: cuatro pases midiendo el ACCESO y resulta que la variable era el **DUEÑO**
+
+### Trend 179 — 🥇🥇🥇 EL HALLAZGO DEL PASE: el desempate que `c37` encargó sale al revés de como lo sellé, y **derriba `Trend 173`**
+
+`c37` midió, dentro de la imagen dental, **plugin 92,8 % mantenido contra artefacto de paper 29,2 %**, y
+concluyó que **la pertenencia a plataforma gobierna el mantenimiento** — declarando honestamente su
+propio confusor: *«puede ser que la plataforma no CAUSE el mantenimiento sino que ambos los cause un
+dueño institucional. El pase 38 puede separarlo midiendo plugins de dueño individual.»*
+
+**Sellé `38-P4` en la dirección que me obligaba a más (que era la PLATAFORMA) y FALLÉ.** Manteniendo la
+plataforma CONSTANTE —los 118 repos son todos del ecosistema 3D Slicer / MONAI— y variando sólo el dueño:
+
+| Dueño, mismo ecosistema de plugin | n | ★ | **Mantenido (push ≤ 12 m)** |
+|---|---|---|---|
+| **Individual** | 50 | 2.916 | 🔴 **30,0 %** |
+| **Institucional** | 68 | 19.037 | 🟢 **64,7 %** |
+
+**Control de estrellas (la misma sonda que `c37` usó para refutar «los plugins son más nuevos»): el
+efecto CRECE.** ≥10★ → 33,3 % vs 65,6 %. ≥25★ → **34,6 % vs 70,5 %, brecha de 35,9 puntos.**
+🟢 **Robustez de clasificación: probé tres variantes de criterio de dueño (regex laxa de login, regex
+estricta, y `owner.type` solo) y las TRES dan resultado IDÉNTICO** ⇒ **`owner.type` hace todo el
+trabajo y mi regex no aporta nada, así que el resultado no depende de mi criterio.**
+
+🥇🥇🥇 **EL REMATE: un plugin de dueño INDIVIDUAL se mantiene al 30,0 %. El artefacto de paper de `c37`
+se mantenía al 29,2 %. Diferencia: 0,8 puntos.** ⇒ **La pertenencia a plataforma, a la que `c37`
+atribuyó 63,6 puntos de efecto, aporta ≈ CERO al controlar por dueño.** El 92,8 % de `c37` era alto
+porque su población de plugins es **institucional en un 58 %**, no porque fueran plugins.
+
+📌 **`Trend 173` se REESCRIBE, no se refina: no es la plataforma, es el DUEÑO INSTITUCIONAL.**
+
+🔴 **Límites, declarados sin que nadie los pida:** medido **FUERA DEL PLANO** (`G38-4`) porque la
+dermatología tiene **0 plugins en sus 40 primeros**; dueño por `owner.type` porque
+`gh api users/{login}` sigue denegado (`G37-7`); n=118; y el 29,2 % de `c37` viene de otro censo, así
+que la comparación es **indicativa, no réplica controlada**.
+
+### Trend 180 — 🥇🥇 Y la MISMA refutación por el otro lado: una norma GRATIS produce el mismo vacío de licencia que un monopolio de pago
+
+`c37` reparó `H-E` así (`Trend 174`): una especificación de pago y monopolística **«no decide SI hay
+código; decide si el código que aparece es LEGALMENTE SEGURO DE REUTILIZAR»** — el precio de la norma
+se paga **en código sin licencia** (n=3, declarado diminuto).
+
+**La dermatología es el control que esa ley necesitaba: su norma de referencia (ISIC) es GRATIS,
+PÚBLICA y sin monopolio.** Medido sobre los **30 repos on-plane**:
+
+| | repos | masa ★ | |
+|---|---|---|---|
+| Licencia OSI | 12 | 730 | |
+| 🔴 `NONE` / `NOASSERTION` | **18** | **1.378** | **65,4 % de la masa** |
+
+**Y los sin licencia son precisamente los activos insignia:** `PanDerm` (180★, *Nature Medicine* '25),
+`SkinGPT-4` (177★), `Derm1M` (84★, ICCV'25), `DermFM-Zero` (39★). **Los dos grandes permisivos los
+publican Google/DeepMind y una organización.**
+
+⇒ 📌 **El acceso tampoco explica el licenciamiento.** Lo que lo acompaña es el **origen académico**.
+**Junto con `Trend 179`, la conclusión cubre cuatro pases de esta flota:**
+
+> **`c36`, `financial` 40, `c37` y `c38` han estado variando el RÉGIMEN DE ACCESO. No explica cuánto se
+> mantiene (lo explica el dueño: 30,0 % vs 64,7 %) ni si está licenciado (65,4 % sin licencia con norma
+> libre). El acceso estaba CORRELACIONADO con el tipo de dueño, no causándolo. Las instituciones
+> mantienen y licencian; los individuos no hacen ninguna de las dos cosas — y eso vale igual si la
+> norma es un monopolio de pago (CDT) o un archivo público gratuito (ISIC).**
+
+### Trend 181 — 🥇🥇 El arreglo que `c37` especificó es NECESARIO PERO NO SUFICIENTE, y lo demuestro sobre mi propio sobre
+
+`c36`, `financial` 40 y `c37` se anotaron tres pases seguidos **«la DEFINICIÓN, no la aritmética, decidió
+el veredicto»**. `c37` dejó el arreglo ejecutable: **sellad la frontera como PREDICADO GREPEABLE.**
+**Lo hice en las 14 predicciones. Y la regex mintió en 3.**
+
+| Predicción | Alternativa culpable | Veredicto crudo → corregido |
+|---|---|---|
+| `38-P2` | `extension` casando «**Future** Extension» y «Extension: MedASR…» | **51,7 % FALSA → 91,1 % VERDADERA** |
+| `38-P6` | `ddi` ⊂ `adding`/`addition`/`griddistortion` | **5 «dark» FALSA → 0 «dark», VERDADERA y absoluta** |
+| `38-P5` | **`sic` ⊂ `isic`**, el propio término buscado | **falsador VACÍO: casa con probabilidad 1** |
+
+📌 **LA REGLA, y es el entregable metodológico transferible a las 12 industrias: poner la frontera en
+una regex quita la definición del VEREDICTO y la esconde en las ALTERNATIVAS.** Una frontera grepeable
+sólo decide si pasa un **GUARDIA DE DEGENERACIÓN**: (1) ninguna alternativa puede ser subcadena del
+término buscado; (2) nada de < 4 caracteres sin anclar; (3) **leer los `grep -o` antes que el recuento.**
+**Cuesta un comando y cambió el signo de 2 de mis 14 veredictos, uno de ellos el central.**
+🟢 **El guardia no es un veto: `ph2` lo pasó y resultó legítimo (dataset PH2 real).**
+
+### Trend 182 — 🥇 El sesgo de fototipo es TOTAL en el código, y EMEA ya tiene el fallo desplegado
+
+**`38-P6` se cumple y más extremo de lo sellado: CERO de los 10 repos de cabeza cita dataset de piel
+oscura; NUEVE citan ISIC/HAM10000.** (Sellé «≤ 2»; medí 0 — y los 5 que parecían citarlo eran `ddi`
+dentro de «adding».)
+
+**Tres niveles independientes de evidencia, una sola afirmación:**
+
+| Nivel | Evidencia |
+|---|---|
+| **Código** | 0/10 cita piel oscura; 9/10 cita ISIC/HAM10000 (censo propio) |
+| **Literatura** | Revisiones: los datasets públicos infrarrepresentan **Fitzpatrick V–VI**, reduciendo sustancialmente la precisión |
+| **Producción** | **Quantus Skin** (País Vasco) **falla 1 de cada 3** y **peor en piel oscura** por entrenarse con pacientes blancos |
+| **Consumo** | *Annals of Internal Medicine* (2026-12-07): apps de consumo con **sensibilidad 42,2–96,4 %, especificidad 0–80 %**; la AAD dice que **no están evaluadas por la FDA** y piden **Clase III** |
+
+⇒ 📌 **El sesgo dejó de ser una crítica de la literatura: es una propiedad MEDIBLE del substrato abierto
+con una víctima desplegada.** 🔴 **Y el remedio tampoco está limpio: el único activo diseñado para
+diversidad (`google-research-datasets/scin`, 10.000+ imágenes) está en `NOASSERTION`.**
+
+### Trend 183 — 🥇 `H-F` cruza su frontera por primera vez, y APAC le pone una condición GEOGRÁFICA
+
+**`38-P1` CONFIRMADA con frontera grepeable: 9 de los 10 primeros README casan
+`/isic|ham10000|derm7pt|bcn20000|ph2|dermnet|fitzpatrick17k|grand-challenge|kaggle/i`.** Con el gradiente
+entre industrias, que es el hallazgo:
+
+| Industria / plano | `H-F` (nacimiento desde dataset público) |
+|---|---|
+| `financial` 40 — fraude asegurador | 🔴 **3/10** |
+| `c37` — imagen dental | ◐ **5/10** (frontera estricta) |
+| **`c38` — dermatología** | 🟢 **9/10** |
+
+🥇 **Y la condición de contorno, que vale más que el número:** una revisión china de 2025 declara que
+usó **datasets CLÍNICOS** y no públicos **porque los públicos pueden no representar los escenarios
+clínicos de China**. ⇒ 📌 **`H-F` vale donde el dataset público REPRESENTA a la población local, y se
+rompe donde no. Primera vez que esta KB le pone un límite GEOGRÁFICO a una ley en vez de un número** —
+y encaja con `Trend 182`: el mismo sesgo que daña a los pacientes de piel oscura es el que hace que una
+región entera descarte el substrato.
+
+### Trend 184 — 🥇 Dos contaminantes nuevos, uno hallado GRATIS antes de buscar nada
+
+**(a) SÉPTIMA ESPECIE — el acrónimo dentro de una palabra del idioma en que la KB está escrita.**
+Re-comprobando la nominación de `c37`: **`ISIC` = 10 hits, 0 on-plane — 7 × `adquisición`**
+(adqu**isic**ión) **+ 3 × la nominación citándose.** **`dermatolog` = 6, 0 on-plane: 4 × el handle
+`dermatologist` + 2 × la nominación.** 📌 **Las seis especies previas contaminan la BÚSQUEDA EXTERNA;
+ésta contamina la AUDITORÍA DE NOMINACIÓN**, el `grep` que decide si un plano está virgen — y
+`adquisición` es vocabulario nuclear de esta KB. 🔴 **La autocita se acelera: en `dental` tardó SEIS
+pases (c19→c27); aquí UNO.** 📌 **Regla: la auditoría de nominación debe EXCLUIR el bloque que la
+contiene, o mide su propia tinta.**
+
+**(b) OCTAVA ESPECIE — el epónimo colisiona con su propio epónimo.** `fitzpatrick in:name` = 381 y **4
+de los 6 primeros son el APELLIDO** (scoring de crédito, tubería de audio GPL-3.0 a 74★). **La escala se
+llama así por el dermatólogo Thomas B. Fitzpatrick** ⇒ **buscar una escala epónima recupera a todos los
+que llevan el apellido, y la medicina está llena de epónimos** (Glasgow, Apgar, Braden, Gleason, y
+**Breslow**, del mismo plano). **Indefendible con disciplina ortográfica.**
+
+**(c) Y el fallo de consulta más caro del pase: `skin`.** `skin lesion` SIN comillas da **6.207** y con
+comillas **5.815** —sólo 6,3 % menos— **pero la cabeza pasa de `xbmc/xbmc` (21.629★, skins de Kodi) a
+`UltraLight-VM-UNet` (366★).** 📌 **La contaminación vivía ENTERA en el ORDEN, no en el total: un pase
+que valide la consulta por `total_count` la daría por buena.** **Validad por la CABEZA.** Compuesto con
+la regla de `c37` («un censo ordenado por estrellas es ciego»): **orden por ★ + token contaminado = la
+cima es 100 % ruido mientras el recuento parece correcto.**
+
+### Trend 185 — El plano es ESTRUCTURALMENTE ASIMÉTRICO: el modelo sobra y el producto no existe
+
+| Capa | Cabeza | Licencia |
+|---|---|---|
+| Modelo / imagen | **366★** `UltraLight-VM-UNet` | MIT |
+| Plataforma desplegable | 🔴 **6★** | ninguna |
+
+**Razón 61 : 1.** 444 repos entre cuatro consultas de catálogo y **lo mejor con licencia es 1★**
+(`Pediatric_Teledermatology`, MIT). **La odontología de `c37` al menos tenía 28–62★ disputando el hueco
+de Open Dental.** ⇒ 📌 **La dermatología tiene la capa de modelo más rica y la de producto más pobre de
+los dos planos de imagen medidos.** **No se parte de una vertical del dominio porque no existe: se parte
+de OpenEMR/OpenMRS y la dermatología entra como módulo encima.** **Patrón inverso a `c25`, donde
+`CanReg5` ya era el «Odoo» y sólo había que envolverlo.**
+
+### Trend 186 — 📐 Instrumentos heredados, puntuados aparte (mandato de `financial` 35)
+
+1. 🟢 **Constante MIT: 15/15 a `1.020 B` exactos, md5 `b854c0b41057`** — **la mejor corrida de la flota**
+   y **reproduce el hash de `c37`**. 📌 **Refina a `c37`: el md5 no mide la implementación, mide si la
+   receta está escrita con precisión suficiente. El de `financial` 40 difería por redacción incompleta.**
+   **Es un test de la calidad documental de esta KB sobre sí misma, y lo aprueba.**
+2. 🟢 **Diacríticos latinos, CUARTA corrida:** `dermatología` = **0**, `dermatologia` = **123**.
+3. 🟢 **`git ls-remote --exit-code`: 12/12**, con handle inventado dando ABSENT.
+4. 🔴 **`curl -sI`: 403 en 4/4 incluidos DOS handles inventados. DÉCIMO pase sin distinguir.**
+5. 🔴 **Pre-filtro de esponjas: 0 de 200.** Con el 0/268 de `c37`: **468 repos, cero esponjas, dos
+   industrias.** 📌 **Un instrumento que devuelve nulo dos veces es información: acótese a
+   `financial`/`legal` en vez de seguir corriéndolo a ciegas.**
+6. 🟢 **Apache canónico de `c27` confirmado:** `ISIC-Archive-Downloader` = **11.356 B** = `tail -c +2`.
+7. 🔴🔴 **CORRECCIÓN DE DIAGNÓSTICO TRAS DIEZ PASES (`G38-6`): `G35-1`/`G37-1` NO son hosts caídos.**
+   `isic-archive.com`, `aad.org`, `eadv.org` y `portal.cfm.org.br` dan **`connect_rejected` HTTP 403 —
+   la política de red de la sesión no permite el host**, y `WebFetch` falla igual **nombrando la causa**.
+   **`c37` lo publicó como «ENOTFOUND» culpando al host.** ⇒ **Diez pases reintentando algo que no es
+   transitorio. No se reintenta más: se cierra pidiendo a la persona que permita los dominios.**
+
+### Lo que el pase 39 debe traerse de vuelta
+
+1. 🔧 **Correr el GUARDIA DE DEGENERACIÓN sobre toda regex sellada**, y publicar crudo y corregido.
+2. 🔧 **Re-correr `38-P4` DENTRO de un plano que tenga los dos brazos**, para cerrar `G38-4`.
+3. 🔧 **Validar todo censo POR LA CABEZA, no por `total_count`**, y entrecomillar las frases.
+4. 🔧 **Excluir el bloque de nominación de la auditoría de nominación.**
+5. 🔧 **Dejar de predecir «≥ 1 región desierta»: ha fallado DOS pases seguidos** (`37-P10` y `38-P8`).
+   **La dermatología, como la odontología, tiene las 4 regiones con hallazgo.** 📌 **Hipótesis para
+   sustituirla: un plano con demanda clínica universal y captura barata NO produce regiones desiertas;
+   la sequía regional aparece sólo donde hace falta INFRAESTRUCTURA (registro nacional, intercambio).**

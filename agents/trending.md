@@ -9,6 +9,62 @@ updated: 2026-12-15
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-15 (c38) — 🥇🥇 **el eje del ACCESO muere por tercera vez y ahora hay un sustituto MEDIDO: el DUEÑO**
+
+**El desempate que `c37` encargó a este pase, ejecutado — y sale al revés de como lo sellé.**
+`c37` midió plugin **92,8 %** mantenido contra artefacto de paper **29,2 %** y concluyó que **la
+pertenencia a plataforma gobierna el mantenimiento**, declarando ella misma el confusor: *«puede ser
+que la plataforma no CAUSE el mantenimiento sino que ambos los cause un dueño institucional. El pase
+38 puede separarlo midiendo plugins de dueño individual.»*
+
+**Sellé en `38-P4` que era la PLATAFORMA. Medido con la plataforma CONSTANTE (los 118 repos son todos
+del ecosistema 3D Slicer / MONAI) y variando sólo el dueño:**
+
+| Dueño, dentro del MISMO ecosistema de plugin | n | **Mantenido (push ≤ 12 m)** |
+|---|---|---|
+| **Individual** | 50 | 🔴 **30,0 %** |
+| **Institucional** (`owner.type = Organization`) | 68 | 🟢 **64,7 %** |
+
+**Y el control de estrellas, como hizo `c37`, lo REFUERZA en vez de disolverlo:**
+
+| Corte | Individual | Institucional | Brecha |
+|---|---|---|---|
+| ≥ 0★ | 30,0 % | 64,7 % | 34,7 pts |
+| ≥ 10★ | 33,3 % | 65,6 % | 32,3 pts |
+| ≥ 25★ | 34,6 % | **70,5 %** | **35,9 pts** |
+
+🥇🥇🥇 **EL REMATE: un plugin de dueño individual se mantiene al 30,0 %. El artefacto de paper de
+`c37` se mantenía al 29,2 %. La diferencia es de 0,8 puntos.** ⇒ **La pertenencia a plataforma, a la
+que `c37` atribuyó 63,6 puntos de efecto, aporta aproximadamente CERO una vez se controla el dueño.**
+El 92,8 % de `c37` era alto porque la población de plugins es **institucional en un 58 %** (68/118),
+no porque fuera de plugins.
+
+📌 **`Trend 173` hay que REESCRIBIRLA, no refinarla: no es la plataforma, es el DUEÑO INSTITUCIONAL.**
+Y se junta con lo medido en `agents/top.md` (**65,4 % de la masa del plano sin licencia usable, con
+especificación GRATIS**) en una sola conclusión que cubre cuatro pases:
+
+> **`c36`, `financial` 40, `c37` y `c38` llevan midiendo el RÉGIMEN DE ACCESO. No explica cuánto se
+> mantiene (lo explica el dueño) ni si está licenciado (65,4 % sin licencia con norma libre). El
+> acceso estaba CORRELACIONADO con el tipo de dueño, no causándolo. Las instituciones mantienen y
+> licencian; los individuos no hacen ninguna de las dos, y eso vale igual si la norma es un monopolio
+> de pago (CDT) o un archivo público gratuito (ISIC).**
+
+🔴 **Límites declarados por adelantado, y son reales:** (1) **medido FUERA DEL PLANO** — la
+dermatología tiene **0 repos de plugin en sus 40 primeros**, así que el desempate se corrió sobre
+Slicer/MONAI y **no** sobre dermatología; (2) el dueño se clasifica por `owner.type` porque
+`gh api users/{login}` sigue **DENEGADO** (`G37-7`) — **las tres variantes de regex de login que probé
+dan resultado IDÉNTICO, lo que significa que `owner.type` hace todo el trabajo y mi regex no aporta
+nada**; (3) n = 118, con 50/68 de reparto; (4) la cifra 29,2 % de `c37` viene de otro censo, así que la
+comparación con 30,0 % es **indicativa, no una réplica controlada**.
+
+### 🥇 Y un hallazgo que no estaba en el sobre: `38-P4` era INEJECUTABLE en el plano que `c37` nominó
+
+**La dermatología tiene CERO repos de plugin de plataforma en sus 40 primeros** (medido). ⇒ 📌 **`c37`
+nominó este plano por una razón buena (ISIC hace falsable la frontera grepeable) y con ello lo dejó
+estructuralmente incapaz de responder la OTRA pregunta que ella misma dejó abierta.** **Lección de
+nominación: un plano se nomina CONTRA las preguntas abiertas, y si sólo sirve para una, hay que
+decirlo en la nominación.**
+
 ## 2026-12-15 (c37) — el plano de la **ODONTOLOGÍA**: 🥇 **la licencia del activo insignia SE MOVIÓ, se movió CERRÁNDOSE, y la causa declarada es la IA**
 
 **Lo nuevo de esta semana, en una frase:** el agente dental con más estrellas del mundo

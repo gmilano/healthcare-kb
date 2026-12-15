@@ -1472,3 +1472,45 @@ bytes es sospechoso por TAMAÑO, sin leerlo** — `c27` cazó un stub de `usethi
    (351★, el mayor del plano) — **ninguno declara licencia**. Y **no se puede leer la licencia de Open
    Dental en primario**: `opendental.com` dio **ENOTFOUND** (`G37-1`).
 
+
+## Censo c38 (2026-12-15) — verticales dermatológicas: **no hay «Odoo» y tampoco hay candidato; la capa entera cabe en 6 estrellas**
+
+> Medido con cuatro consultas de catálogo sobre `search/repositories`, no con listicles de proveedor.
+> **Fecha de medición: 2026-12-15.**
+
+| Consulta | Total repos | Cabeza del catálogo | ★ | Licencia | `pushed` |
+|---|---|---|---|---|---|
+| `teledermatology` | 61 | `Schoggi-Mimi/teledermatology-image-quality-assessment` | **6** | 🔴 NINGUNA | 2024-06-07 |
+| `dermatology EHR` | **4** | `Dan40000000/dermatology-ehr` | **1** | 🔴 NINGUNA | 2026-09-13 |
+| `dermatology clinic` | 307 | `Favourezeugwa/Capstone_Project1` | 17 | 🔴 NINGUNA | 2022-08-26 |
+| `dermatology management` | 72 | `COMFORTINE-SIWENDE/AI-Powered-Dermatology-Assistant` | 3 | 🔴 NINGUNA | 2025-07-15 |
+
+**Lo mejor CON licencia de toda la capa:**
+[`aashish-shukla/Pediatric_Teledermatology`](https://github.com/aashish-shukla/Pediatric_Teledermatology)
+— **MIT, 1★, push 2025-05-02.** Y la cabeza de `dermatology clinic` (17★) es un **proyecto final de
+estudiante**; `dermatology EHR` devuelve **cuatro repos en todo GitHub**.
+
+### 🥇 El contraste que da la medida, y es cuantitativo
+
+| Plano | Capa de IMAGEN (cabeza) | Capa de PLATAFORMA desplegable (cabeza) | Razón |
+|---|---|---|---|
+| Odontología (`c37`) | — | **28–62★** llenando el vacío de Open Dental | — |
+| **Dermatología (`c38`)** | **366★** (`UltraLight-VM-UNet`) | 🔴 **6★** | **61 : 1** |
+
+⇒ 📌 **La dermatología tiene la capa de modelo MÁS RICA y la capa de producto MÁS POBRE de los dos
+planos de imagen que esta KB ha medido.** Donde la odontología tenía al menos repos de 28–62★
+disputando el hueco que dejó Open Dental, aquí **la plataforma desplegable es un desierto medido, no
+un silencio**: 444 repos entre las cuatro consultas y el máximo con licencia es **1★**.
+
+**Consecuencia de arquitectura para Globant, y es la lectura comercial del pase:** en dermatología
+**no se parte de una vertical del dominio porque no existe.** Se parte de un EMR horizontal real
+—OpenEMR u OpenMRS, ya censados en este mismo fichero en pases anteriores— y la dermatología entra
+como **módulo de captura de imagen + informe estructurado + vía de derivación** encima. **Es el patrón
+inverso al de `c25`** (donde `CanReg5` ya era el «Odoo» del registro de tumores y sólo había que
+envolverlo): aquí el envoltorio ES el entregable entero.
+
+⚠️ **Honestidad de canal: las búsquedas web de plataformas devolvieron sobre todo listicles de
+proveedor** (GetApp, FitGap) **que nombran producto propietario (ModMed Dermatology, Ezderm) y no
+confirman licencia.** La tabla de arriba **no** se construyó con ellos: se construyó con el catálogo de
+GitHub, que es el único canal de este pase que declara licencia. **Los listicles se citan como
+contexto de mercado y no como evidencia de substrato.**

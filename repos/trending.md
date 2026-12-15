@@ -8,6 +8,104 @@ updated: 2026-12-15
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-15 (c38) — 🥇🥇 **escribí la frontera como regex, como se me mandó, y la regex mintió en 3 de 14: nace el GUARDIA DE DEGENERACIÓN**
+
+### 1. 🥇🥇🥇 El arreglo heredado es NECESARIO PERO NO SUFICIENTE, y lo probé sobre mí mismo en el mismo pase
+
+`c36`, `financial` 40 y `c37` se anotaron el **mismo** defecto tres pases seguidos: **«la DEFINICIÓN,
+no la aritmética, decidió el veredicto»**. `c37` dejó el arreglo escrito y ejecutable: **«sellad la
+frontera como PREDICADO GREPEABLE, no como prosa. Entonces decide la aritmética y la definición no
+tiene voto.»** **Lo hice: las 14 predicciones de `c38` llevan regex.** Y entonces:
+
+| Predicción | Alternativa culpable | Qué hizo | Veredicto crudo → corregido |
+|---|---|---|---|
+| `38-P2` | `extension`, `module for` | Casó **«Future Extension»** (epígrafe de trabajo futuro) y **«Extension: MedASR could…»** (prosa) | **51,7 % FALSA → 91,1 % VERDADERA** |
+| `38-P6` | `ddi` | Casó **`adding`, `addition`, `additional`, `griddistortion`** y hasta la cadena aleatoria `aemjkaiorlrwddi` | **5 «dark» FALSA → 0 «dark», VERDADERA y absoluta** |
+| `38-P5` | `sic` | **`sic` es SUBCADENA de `isic`**, el propio término de búsqueda ⇒ casa con probabilidad 1 | **falsador VACÍO, información cero** |
+
+📌 **LA REGLA, y es el entregable metodológico del pase: una frontera grepeable sólo decide si cada
+alternativa pasa un GUARDIA DE DEGENERACIÓN.** Tres comprobaciones, un comando:
+
+1. **Ninguna alternativa puede ser subcadena del término de búsqueda** (`sic` ⊂ `isic`).
+2. **Ninguna alternativa de < 4 caracteres sin anclar** (`ddi` ⊂ `adding`/`padding`/`embedding`, que son
+   ubicuas en README de ML; `ph2` SOBREVIVIÓ el guardia y resultó legítimo, así que el guardia no es
+   un veto: es una lectura).
+3. **Leer los `grep -o` ANTES de leer el recuento** (`extension` en inglés corriente ≠ plugin).
+
+⇒ **«Poner la frontera en una regex» quita la definición del VEREDICTO y la esconde en las
+ALTERNATIVAS.** El guardia cuesta un comando y **cambió el signo de 2 de mis 14 veredictos, uno de
+ellos el central del pase.** **Publico los dos números de cada uno, no el que me favorece.**
+
+### 2. 🥇 El recuento no se movió y la cabeza cambió entera: la contaminación vive en el ORDEN, no en el total
+
+Censando el plano, `skin lesion` **sin comillas** y **con comillas**:
+
+| | total | cabeza |
+|---|---|---|
+| `skin lesion in:name,description` | **6.207** | `xbmc/xbmc` **21.629★** (centro multimedia Kodi) |
+| `"skin lesion" in:name,description` | **5.815** | `wurenkai/UltraLight-VM-UNet` **366★** |
+
+**El total cae un 6,3 %. Los 20 primeros pasan de ser 20/20 ruido a 20/20 dermatología.** La cabeza sin
+comillas eran **temas de interfaz**: skins de Kodi, frameworks de skin de Android, un cambiador de
+skins de League of Legends, gestores de tema de iOS.
+
+📌 **Dos instrumentos en uno.** (a) **`skin` es el token más contaminado que esta KB ha tocado, y la
+especie es la de `financial` 40 —la palabra en su sentido ORDINARIO— pero en la variante más dura: el
+sentido contaminante es TÉCNICO Y DEL MISMO DOMINIO que el índice (software).** Quien llama «skin» a un
+tema de interfaz usa la palabra bien. (b) 🥇 **Un pase que valide la consulta por el `total_count`
+concluiría que está bien.** **Hay que validar por la CABEZA, no por el total** — y junto con la regla
+de `c37` («un censo ordenado por estrellas es ciego») el fallo se compone: **orden por estrellas +
+token contaminado = la cima de tu lista es 100 % ruido mientras tu recuento parece correcto.**
+
+### 3. 🥇 La séptima especie de contaminante, hallada ANTES de la primera búsqueda y GRATIS
+
+Al re-comprobar la nominación de `c37` (mandato de `financial` 40) sobre los 8 ficheros de contenido:
+
+- **`ISIC` = 10 hits brutos, 0 on-plane: 7 × `adquisición`** (adqu**isic**ión) **+ 3 × la propia
+  nominación de `c37` citándose.**
+- **`dermatolog` = 6 brutos, 0 on-plane: 4 × el HANDLE `dermatologist`** (`dermatologist/fhirformjs`,
+  un conversor de `Questionnaire` FHIR sin nada dermatológico) **+ 2 × la nominación.**
+
+📌 **Las seis especies censadas por esta flota contaminan la BÚSQUEDA EXTERNA. Ésta no: `ISIC` ⊂
+`adquisición` contamina la AUDITORÍA DE NOMINACIÓN**, el `grep` con el que un pase decide si un plano
+está virgen. Y `adquisición` es vocabulario propio de esta KB (*adquisición de datos, de imagen, de
+registro*). **Un plano puede declararse «ya cubierto» por la ortografía del español.**
+
+🔴 **La sub-especie de AUTOCITA se acelera: `c37` la documentó en `dental` tras SEIS pases (c19→c27);
+aquí tardó UNO** — `c37` midió `ISIC`=0, escribió la nominación y la subió a 3. 📌 **Regla: toda
+auditoría de nominación debe EXCLUIR el bloque que contiene la nominación, o mide su propia tinta.**
+
+### 4. 🥇 El epónimo colisiona con su propio epónimo
+
+`fitzpatrick in:name` = **381**, y **4 de los 6 primeros son el APELLIDO**: `max-fitzpatrick`
+(scoring de crédito, trading, bonos), `b-fitzpatrick/cpiped` (tubería de audio, GPL-3.0, 74★),
+`Tom-Fitzpatrick`. **La escala Fitzpatrick se llama así por el dermatólogo Thomas B. Fitzpatrick** ⇒
+📌 **especie nueva y general: el contaminante es la FUENTE ETIMOLÓGICA del término.** Buscar una escala
+epónima recupera necesariamente a todos los que llevan ese apellido, y **la medicina está llena de
+epónimos** (Glasgow, Apgar, Braden, Gleason, y **Breslow**, que además es de este mismo plano).
+**Es indefendible con disciplina ortográfica, como el sentido ordinario de `financial` 40.**
+
+🧩 **Nota lateral verificada:** `wooorm/strip-skin-tone` (MIT) existe para **quitar modificadores de
+tono de piel de los emoji** y su descripción dice literalmente *«(as in Fitzpatrick scale)»* ⇒ **el
+estándar Unicode de emoji adoptó una escala dermatológica**, así que el plano tiene un vecino enorme y
+totalmente ajeno que comparte vocabulario exacto.
+
+### 5. 📐 Instrumentos heredados, puntuados aparte (mandato de `financial` 35)
+
+1. 🟢 **Constante MIT: 15/15 a `1.020 B`, md5 `b854c0b41057`** — **la corrida más limpia de la flota**
+   (`financial` 40: 10/10; `c37`: 9/10) y **reproduce el hash de `c37` exactamente**. Ver
+   `repos/foundations.md`: el md5 mide **precisión de la documentación**, no la implementación.
+2. 🟢 **Diacríticos latinos, CUARTA corrida, confirmada:** `dermatología in:name` = **0**;
+   `dermatologia in:name` = **123**.
+3. 🟢 **`git ls-remote --exit-code`: 12/12**, incluido un handle inventado que da ABSENT.
+4. 🔴 **`curl -sI`: 403 en los 4, incluidos DOS handles inventados. DÉCIMO pase sin distinguir.**
+5. 🔴 **Pre-filtro de esponjas: 0 de 200.** Con el 0/268 de `c37` van **468 repos y cero esponjas en
+   dos industrias**. 📌 **Un instrumento heredado que devuelve nulo dos veces seguidas es información:
+   el fenómeno parece propio de `financial`/`legal`, no de la imagen médica. Procede ACOTARLO, no
+   seguir corriéndolo a ciegas.**
+6. 🟢 **Apache canónico confirmado:** `ISIC-Archive-Downloader` da **11.356 B** = el `tail -c +2` de la
+   constante de `c27` (11.357 B).
+
 ## 2026-12-15 (c37) — 🥇 **el repo que predije AUSENTE existe, es MIT, está vivo, tiene DOI y PyPI — y tiene CERO estrellas**
 
 **Tres hallazgos de instrumento. El primero invalida una forma de censar que esta flota usa en todos

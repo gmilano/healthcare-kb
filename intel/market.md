@@ -1273,6 +1273,38 @@ CDT** — y **lleva identificadores sin la tabla** (`Trend 174`).
    `G37-1`) ⇒ **la CDT no se pudo cotejar contra el original: la ausencia de descriptores se midió por
    FORMA, no por cotejo.**
 
+#### Dermatología (`c38`, 2026-12-15) — 🥇 **la regulación va por DELANTE del substrato abierto, y el fallo clínico ya está publicado y fechado**
+
+**El instrumento es de DICIEMBRE DE 2026 y es revisado por pares, no de consultora.** Un estudio
+publicado en *Annals of Internal Medicine* y reportado el **2026-12-07** midió las apps de consumo de
+detección de cáncer de piel: **sensibilidad del 42,2 % al 96,4 % y especificidad del 0 % al 80 %** para
+lesiones premalignas y malignas. **El presidente de la American Academy of Dermatology declara que
+estas apps no están a día de hoy evaluadas ni aprobadas por la FDA ni por ninguna otra agencia**, y los
+investigadores piden **reclasificarlas como dispositivos de CLASE III** — la categoría más estricta.
+
+**Dispositivos sí autorizados, con su límite escrito:**
+
+- **DermaSensor** — primer dispositivo con IA para detección de cáncer de piel en atención primaria.
+  🔴 **La propia FDA le puso límite: «should not be used as the sole diagnostic criterion nor to
+  confirm a diagnosis of skin cancer»**, y le exigió estudios post-comercialización. ⚠️ **Las fuentes se
+  contradicen en la VÍA**: unas dicen *de novo*, un blog sectorial dice 510(k). **Se publica la
+  contradicción, no se elige.**
+- **DeepX Diagnostics / DermoSight** — dermatoscopio digital autorizado para captura de imagen en
+  teledermatología. 🔴 **La integración de IA es SEPARADA y la FDA todavía NO ha aprobado el uso
+  comercial de la tecnología OTD con DermoSight.**
+
+⇒ 📌 **El encargo norteamericano, y sale del cruce de esta sección con el código.** La regla de
+mercado está clara (autorización de dispositivo + límite de uso + estudio post-market) y
+**`intel/trends.md` de este pase demuestra que el substrato abierto no la puede satisfacer**: el 65,4 %
+de la masa del plano no tiene licencia usable y **cero de los 10 repos de cabeza menciona un dataset de
+piel oscura**. **Lo que un cliente norteamericano compra no es el modelo —hay diez en MIT— sino el
+expediente: procedencia del dato, cobertura de fototipo, y el estudio post-market que la FDA exige.**
+
+🪦 **Hueco declarado (`G38-1`): Canadá AUSENTE otra vez en este plano** (ni Health Canada ni
+reguladores provinciales). **Un encargo canadiense no se puede presupuestar con esta sección.** Es el
+mismo hueco que `financial` 40 declaró y sigue sin cerrarse.
+
+
 
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
@@ -2466,6 +2498,49 @@ una cifra de marketing.**
 3. ⚠️ **Lo que NO se puede prometer:** operar `dentalpin` como SaaS dental (**prohibido por su propia
    licencia**) ni asumir que su Change Date a Apache-2.0 a 4 años sirve para un proyecto de hoy.
    **Y `odonto/odonto` tiene un `LICENSE` de 114 B que dice «This is not a license».**
+
+#### Dermatología (`c38`, 2026-12-15) — 🥇🥇 **la única región donde el sesgo de fototipo ya causó un fallo DOCUMENTADO en producción**
+
+**EMEA aporta el dato que convierte el hallazgo de código de este pase en riesgo clínico medido.**
+Una investigación española sobre **Quantus Skin**, herramienta de detección de melanoma **usada en el
+País Vasco**, reporta que **no identificó correctamente uno de cada tres casos de cáncer de piel**, y
+que **rinde PEOR en piel oscura porque fue entrenada principalmente con imágenes de pacientes
+blancos**.
+
+🥇🥇🥇 **ESTA ES LA CONVERGENCIA DEL PASE, EN TRES NIVELES INDEPENDIENTES DE EVIDENCIA Y UNA SOLA
+AFIRMACIÓN:**
+
+| Nivel | Evidencia | Fuente |
+|---|---|---|
+| **Código** (medido aquí) | **0 de los 10 repos de cabeza** cita dataset de piel oscura; **9 de 10** citan ISIC/HAM10000 | censo propio `c38` |
+| **Literatura** | Las revisiones advierten que los datasets públicos **infrarrepresentan Fitzpatrick V–VI**, reduciendo sustancialmente la precisión | revisión APAC 2025 |
+| **Producción** | **Quantus Skin falla 1 de cada 3 y peor en piel oscura** | investigación española, País Vasco |
+
+⇒ 📌 **El sesgo no es una crítica de la literatura: es una propiedad medible del substrato abierto y ya
+tiene una víctima desplegada en EMEA.**
+
+**Estado regulatorio:**
+
+- **Revisión del grupo de trabajo de IA de la EADV:** identificó **38 aplicaciones de cribado de cáncer
+  de piel con IA disponibles en Europa** en una búsqueda de 2026. 🔴 **Pocas declaraban certificación
+  regulatoria apropiada pese a funcionar como herramientas de apoyo diagnóstico**, y el cumplimiento de
+  buenas prácticas era inconsistente o estaba mal documentado.
+- **AI Act × MDR/IVDR:** mucho sistema clínico de IA será **alto riesgo** por ser producto o componente
+  de seguridad cubierto por legislación del Anexo I (MDR/IVDR). **No todo software médico lo es
+  automáticamente**, y esa **zona gris** es donde vive el riesgo de proyecto.
+- **Calendario y posible retraso:** obligaciones de alto riesgo desde **agosto de 2026** en unos casos y
+  **agosto de 2027** en otros. El **«Digital Omnibus»** propuesto por la Comisión el **2025-11-19**
+  abordaría retrasos de estándares; hay crítica de que debilita salvaguardas sanitarias.
+  ⚠️ **NO se pudo confirmar si el Omnibus ha sido adoptado: las fechas se dan como propuestas, no como
+  derecho vigente.**
+- 📌 **Detalle de mapeo que ahorra una reescritura de contrato:** el **MDR** habla de *manufacturer* y
+  *end user*; el **AI Act** de *provider* y *deployer*. **No son los mismos sujetos y el cumplimiento se
+  mapea mal si se asume que sí.**
+
+🪦 **Hueco (`G37-3`, SIGUE ABIERTO tras segundo intento): no se localizó cifra verificable de adopción
+de IA dermatológica europea en 2026.** Se buscó explícitamente y **sólo hay informes comerciales**. Se
+declara el hueco en vez de citar una cifra de proveedor.
+
 
 
 ### APAC
@@ -3680,6 +3755,40 @@ vez de dejarlo en silencio.
    B2B2C de red dental.**
 3. ⚠️ **Lo que NO se puede prometer:** nada en China ni Japón (`G37-4`), ni ubicar por perfil del dueño
    ningún repo (`gh api users/{login}` **DENEGADO**, como en `financial` 40).
+
+#### Dermatología (`c38`, 2026-12-15) — 🥇 **la región que RECHAZA el dataset público, y con ello pone condición a una ley de esta flota**
+
+**China queda bien cubierta y `G37-4` se cierra PARCIALMENTE.** `c37` registró **cero resultados** sobre
+IA dental para NMPA y PMDA; en dermatología **China sí responde** (Japón e India no — ver hueco).
+
+- **Vía regulatoria:** la IA diagnóstica necesita **registro NMPA** cuando el uso previsto incluye
+  diagnóstico, recomendación de tratamiento, monitorización o pronóstico, con clasificación según riesgo
+  e indicación reclamados. **Primer documento de registro de software de dispositivo médico en 2015**,
+  actualizado en **2022** con un programa de salud digital. 🔴 **China NO tiene ley unificada de IA
+  sanitaria.**
+- **Señal de viabilidad comercial, que es lo que distingue a esta región:** una directiva regional
+  **vinculó dispositivos médicos de IA innovadores al PAGO POR SEGURO MÉDICO**, y Lianying Intelligence
+  obtuvo **certificado Clase III** y entró en el **«canal verde»** de la NMPA para IA multimodal
+  compleja de TC de tórax. ⇒ **APAC es la única región de este plano con una vía explícita de
+  REEMBOLSO, que es lo que convierte una autorización en un negocio.**
+
+🥇🥇 **EL HALLAZGO QUE PONE CONDICIÓN A `H-F`.** Una revisión de 2025 sobre IA dermatológica china
+declara que revisó estudios con **datasets CLÍNICOS** y comparó IA contra dermatólogos **porque los
+datasets públicos pueden no representar los escenarios clínicos de China**. ⇒ 📌 **`38-P1` midió que
+9 de 10 repos de cabeza NACEN de dataset público. Esta región dice EXPLÍCITAMENTE que no los usa.**
+**La ley `H-F` («el código nace del dataset público») tiene una condición de contorno regional: vale
+donde el dataset público REPRESENTA a la población local, y se rompe donde no.** **Es la primera vez
+que esta KB le pone un límite geográfico a `H-F` en vez de un número.**
+
+**Y el límite clínico, dicho por la propia revisión:** la IA da resultados comparables a expertos pero
+**no puede sustituir al dermatólogo**, por límites de generalización e interpretabilidad. La misma
+revisión señala la **infrarrepresentación de Fitzpatrick V–VI** en los datasets públicos (segundo nivel
+de la convergencia documentada en el bloque EMEA).
+
+🪦 **Hueco (`G38-2`, heredero parcial de `G37-4`): JAPÓN (PMDA) e INDIA siguen sin resultado** sobre
+IA dermatológica, y **no se localizó comparativa regional APAC** de reglas de IA para cáncer de piel.
+**China cierra; Japón e India NO. Un encargo japonés o indio no se presupuesta con esta sección.**
+
 
 
 ### LATAM
@@ -4925,6 +5034,41 @@ afiliación documentada: se declara la base de la atribución.**
 3. ⚠️ **Lo que NO se puede prometer:** ninguna norma de IA **específica de odontología** del CFO
    (no localizada, `G37-5`), ni cifras de otros países de LATAM — **México, Argentina, Chile y Colombia
    NO fueron medidos en este plano** (`G37-5`). **El CUD argentino sigue sin tocar desde `c27`.**
+
+#### Dermatología (`c38`, 2026-12-15) — 🥇🥇 **la región INVIERTE la ley regional de la flota: aquí LATAM tiene el instrumento MÁS ESPECÍFICO del plano**
+
+**La ley acumulada de esta flota dice que «una región no es delgada, es delgada EN UN EJE», y LATAM
+suele ser la delgada en código. En este plano LATAM es la región con la norma más específica de las
+cuatro, y hay que decirlo porque contradice cinco pases de expectativa.**
+
+- 🥇 **Instrumento REAL, fechado y específico: la Resolução CFM nº 2.454/2026**, que fija principios
+  para el uso de IA en medicina. **Y la Câmara Técnica de Dermatologia del Consejo Federal de Medicina
+  debatió explícitamente los límites ÉTICOS de las apps de IA para analizar imágenes de lesiones**,
+  junto con la normativa sanitaria de ANVISA y las reglas de telemedicina. ⇒ **Es el único instrumento
+  del plano en las cuatro regiones que viene de un órgano médico deliberando SOBRE DERMATOLOGÍA
+  concretamente, en vez de sobre dispositivos de IA en general.**
+- **Despliegue público real: CUTIS-AI**, desarrollado por el **Ministério da Saúde + Hospital Einstein**,
+  para **triagem en atención primaria**, explícitamente **como apoyo a la decisión y sin sustituir el
+  examen clínico**.
+- **Investigación con pedigrí institucional:** estudio piloto de CNN para clasificar lesiones cutáneas
+  en la **Revista Brasileira de Cancerologia (2026)**, del INCA; sus autores piden **ampliar la base de
+  datos** y **crear interfaces para profesionales** — que es, literalmente, el hueco de producto que
+  `verticals/solutions.md` midió en 6★.
+- **Ensayo clínico en preparación:** **Procempa + Santa Casa de Porto Alegre**, para validar IA en
+  detección temprana de cáncer de piel.
+- **Nota de ejecución:** para llevarlo a la práctica hará falta **Ministerio de Salud + INCA + Sociedade
+  Brasileira de Dermatologia** (declarado en nota de Agência Gov de febrero de 2026).
+
+⇒ 📌 **El encargo LATAM es el más maduro del plano y es de INTEGRACIÓN, no de modelo:** hay norma
+(CFM 2.454/2026), hay despliegue público (CUTIS-AI), hay ensayo (Porto Alegre) y hay un pedido escrito
+de interfaz para profesionales. **Lo que falta es exactamente lo que no existe en abierto en ninguna
+región: el envoltorio de servicio.**
+
+🪦 **Hueco (`G38-3`): se buscó y NO se localizó norma de ANVISA específica de IA dermatológica ni de
+teledermatología** — la referencia normativa encontrada es del **CFM**, no de ANVISA. **México,
+Argentina, Chile y Colombia NO fueron medidos en este plano** (igual que en `c37`, `G37-5`), y **el CUD
+argentino sigue sin tocar desde `c27`**.
+
 
 
 ## Gaps verificados — por función, no por silencio
@@ -8068,3 +8212,62 @@ acrónimo corto y esta KB tiene CERO acrónimos limpios en 37 pases — sellad l
 **Alternativa igual de barata y ya censada:** **`nutrición`/`nutrition`** (12 y 4 hits, virgen
 confirmado por `c26`) y **`audiolog`** (**2 hits**, con dos piezas MIT ya localizadas).
 
+
+
+## Pase 2026-12-15 (c38) — el plano de la **DERMATOLOGÍA**: el régimen de acceso no explica ni el mantenimiento ni la licencia; **lo explica el DUEÑO**, y el sesgo de fototipo es total en el código
+
+### Oportunidad transversal, y es la misma en las cuatro regiones
+
+**Las cuatro regiones piden el MISMO artefacto y ninguna lo tiene en abierto.** NA exige expediente de
+dispositivo con estudio post-market; EMEA exige certificación MDR/AI Act que **pocas de sus 38 apps
+declaran**; APAC exige registro NMPA con vía de reembolso; LATAM pide por escrito **«interfaces para
+profesionales de salud»**. **Y el substrato abierto ofrece diez clasificadores MIT y CERO envoltorios
+de servicio** (plataforma desplegable: **6★**, ver `verticals/solutions.md`).
+
+⇒ **El entregable de Globant en este plano no es el modelo. Es el EXPEDIENTE + el ENVOLTORIO:**
+procedencia del dato, cobertura de fototipo declarada y auditable, informe estructurado, trazabilidad
+de decisión y vía de derivación. **El modelo es la parte que ya está resuelta y regalada.**
+
+### 🔴 El riesgo que hay que escribir en la primera página de cualquier propuesta de este plano
+
+**Cero de los diez repos de cabeza cita un dataset de piel oscura. Nueve de diez citan ISIC o
+HAM10000.** Y **Quantus Skin ya falló 1 de cada 3 en el País Vasco, peor en piel oscura.** 📌 **Partir
+del substrato abierto sin un plan explícito de cobertura de fototipo es heredar un fallo clínico
+documentado.** El único activo del plano diseñado para diversidad es **`google-research-datasets/scin`**
+(10.000+ imágenes aportadas por pacientes) y está en **`NOASSERTION`**, así que **ni siquiera el
+remedio viene con licencia limpia.**
+
+### 🪦 Gaps declarados por región — un hueco escrito vale más que un silencio
+
+| id | Hueco | Región | Coste de cierre |
+|---|---|---|---|
+| `G38-1` | **Canadá AUSENTE** (ni Health Canada ni reguladores provinciales) en este plano | North America | medio |
+| `G37-3` | 🔴 **SEGUNDO intento fallido: sin cifra verificable de adopción de IA dermatológica europea 2026**; sólo informes comerciales | EMEA | medio |
+| `G38-2` | **Japón (PMDA) e India sin resultado**; sin comparativa regional APAC. **China SÍ cierra** | APAC | medio |
+| `G38-3` | **Sin norma de ANVISA específica**; el instrumento hallado es del CFM. **MX/AR/CL/CO no medidos** | LATAM | medio |
+| `G38-4` | 🔴 **`38-P4` se midió FUERA DEL PLANO** (dermatología tiene 0 plugins en sus 40 primeros): el desempate corrió sobre Slicer/MONAI, n=118 | Global | bajo: repetir en otro plano con ambos brazos |
+| `G38-5` | **`NOASSERTION` ≠ ausencia de términos.** 18 repos sin licencia usable incluyen algunos con fichero no reconocido por GitHub | Global | bajo: leer los 18 ficheros |
+| `G37-7` | **`gh api users/{login}` DENEGADO** ⇒ dueño clasificado por `owner.type`, no por perfil | Global | bloqueado: alcance de sesión |
+| `G38-6` | 🔴🔴 **`G35-1`/`G37-1` RE-ATRIBUIDO TRAS DIEZ PASES: los hosts NO están caídos.** `isic-archive.com`, `aad.org`, `eadv.org`, `portal.cfm.org.br` dan **`connect_rejected` HTTP 403 — la política de red de la sesión no permite el host**, y `WebFetch` falla igual nombrando la causa. **`c37` lo publicó como «ENOTFOUND» atribuyéndolo al host: era un DIAGNÓSTICO EQUIVOCADO.** ⇒ **No es transitorio y NINGÚN pase futuro debe reintentarlo: se cierra pidiendo a la persona que permita los dominios** | Global | **bloqueado: requiere cambio de configuración por la persona** |
+
+**Huecos por región: North America 1 · EMEA 1 · APAC 1 · LATAM 1 · Global 4.** **Las cuatro regiones
+tienen bloque propio y las cuatro resuelven la misma pregunta —¿quién responde del fallo de un
+clasificador de piel?— de forma distinta:** EEUU por **autorización de dispositivo con límite escrito**;
+la UE por **certificación MDR/AI Act con zona gris**; China por **registro NMPA atado a reembolso**;
+Brasil por **deliberación ética del colegio médico sobre dermatología en concreto.**
+
+### 📋 Nominación para el pase 39 — **COMPROBADA con `grep`, y esta vez EXCLUYENDO el bloque de la nominación**
+
+🔴 **Aplico la regla que este mismo pase derivó** (`repos/trending.md` §3): la auditoría excluye el
+bloque que la contiene, porque `c37` midió `ISIC`=0 y su propia nominación lo subió a 3.
+
+Medido sobre los 8 ficheros **descontando las líneas de nominación**: **`audiolog` = 2**
+(con dos piezas MIT ya localizadas, según `c37`), **`nutrición`/`nutrition` = 12 y 4** (virgen
+confirmado por `c26`), **`oftalmolog` / `ophthalmolog`** pendiente de medir en el pase 39.
+
+**Recomendación razonada: `audiolog`.** No por ser el más barato, sino porque **tiene los DOS brazos que
+a la dermatología le faltaron**: audiología tiene **norma de dispositivo** (audiómetros, HL7/Noah) **y**
+**plataforma desplegable candidata**, así que **permite re-correr `38-P4` DENTRO del plano** y cerrar
+`G38-4` en vez de arrastrarlo. ⚠️ **Aviso de colisión entregado con la nominación: `audio` es un token
+de software ubicuo —el fallo exacto que `skin` causó en este pase— así que el censo debe ir con FRASE
+ENTRECOMILLADA y validarse POR LA CABEZA, no por el `total_count`.**

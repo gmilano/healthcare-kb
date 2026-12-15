@@ -2478,3 +2478,49 @@ con `user:<login>` sí devuelve el recuento** ⇒ 🟢 **canal sustituto encontr
 1.801 repos que `c36` cazó dentro de esta KB** ⇒ **el censo de `c37` no está contaminado por
 publicadores masivos, y ahora eso se AFIRMA con medición en vez de suponerse.**
 
+
+## Censo c38 (2026-12-15) — la capa agéntica dermatológica: **los activos insignia son modelos fundacionales SIN LICENCIA, y el único agente declarado es de 12★**
+
+> **Plano:** dermatología / IA de lesión cutánea. Existencia por `git ls-remote --exit-code` (12/12,
+> incluido un handle inventado que da ABSENT). Licencia por bytes contra
+> `raw.githubusercontent.com`. ★ y `pushed` por `search/repositories`.
+> **Fecha de medición: 2026-12-15** — y esta columna existe porque `c37` demostró que una licencia
+> puede MOVERSE (Open Dental, GPL → propietaria).
+
+| Agente / modelo | Repo | Licencia (verificada) | ★ | `pushed` | Qué hace |
+|---|---|---|---|---|---|
+| DermAgent | [YizeezLiu/DermAgent](https://github.com/YizeezLiu/DermAgent) | **Apache-2.0** | 12 | 2026-07-12 | Sistema agéntico auto-reflexivo para imagen dermatológica, multi-herramienta y con decisión trazable. **El único «agente» declarado del plano** |
+| Uncertain Ground Truth | [google-deepmind/uncertain_ground_truth](https://github.com/google-deepmind/uncertain_ground_truth) | **Apache-2.0** | 682 | 2024-03-28 | Dataset de diagnóstico diferencial dermatológico + predicción conforme en Jax. **Activo permisivo más grande del plano** |
+| PanDerm | [SiyuanYan1/PanDerm](https://github.com/SiyuanYan1/PanDerm) | 🔴 **NINGUNA** | 180 | 2026-02-17 | Modelo fundacional multimodal de visión para dermatología clínica (*Nature Medicine* '25). **Sin fichero de licencia** |
+| SkinGPT-4 | [JoshuaChou2018/SkinGPT-4](https://github.com/JoshuaChou2018/SkinGPT-4) | 🔴 **NINGUNA** | 177 | 2024-07-13 | LLM multimodal preentrenado para diagnóstico dermatológico |
+| SCIN dataset | [google-research-datasets/scin](https://github.com/google-research-datasets/scin) | ⚠️ `NOASSERTION` | 173 | 2024-11-23 | 10.000+ imágenes dermatológicas aportadas por pacientes. **El único activo del plano DISEÑADO para diversidad de fototipo** |
+| t-loss | [Digital-Dermatology/t-loss](https://github.com/Digital-Dermatology/t-loss) | **Apache-2.0** | 61 | 2023-10-29 | Función de pérdida robusta a etiqueta ruidosa para segmentación médica |
+| Derm1M | [SiyuanYan1/Derm1M](https://github.com/SiyuanYan1/Derm1M) | 🔴 **NINGUNA** | 84 | 2026-08-11 | Dataset visión-lenguaje a escala de millón (ICCV'25 Highlight) |
+| DermFM-Zero | [SiyuanYan1/DermFM-Zero](https://github.com/SiyuanYan1/DermFM-Zero) | ⚠️ `NOASSERTION` | 39 | 2026-09-23 | Modelo fundacional interpretable visión-lenguaje, diagnóstico zero-shot |
+
+🥇🥇 **EL HALLAZGO DE ESTA TABLA, Y REFUTA LA LEY QUE `c37` ACABABA DE REPARAR.** `c37` concluyó
+(`Trend 174`) que **una especificación de pago y monopolística «decide si el código que aparece es
+LEGALMENTE SEGURO DE REUTILIZAR»** — el precio de la norma se paga «en código sin licencia».
+**En dermatología la especificación de referencia (ISIC) es GRATIS, PÚBLICA y sin monopolio.** Medido
+sobre los **30 repos on-plane** del censo:
+
+| | repos | masa ★ |
+|---|---|---|
+| Con licencia OSI | 12 | 730 |
+| 🔴 **`NONE` / `NOASSERTION`** | **18** | **1.378** |
+| | | **⇒ 65,4 % de la masa es jurídicamente inutilizable** |
+
+⇒ 📌 **Una especificación LIBRE produce exactamente el mismo vacío de licencia que una de pago
+monopolística. El régimen de acceso no explica el licenciamiento.** Lo que sí lo acompaña es el
+**origen académico**: PanDerm (*Nature Medicine*), SkinGPT-4, Derm1M (ICCV) y DermFM-Zero son los
+cuatro artefactos de paper de la cabeza y los cuatro están sin licencia o en `NOASSERTION`, mientras
+los dos permisivos grandes los publican **Google/DeepMind y una organización** (`Digital-Dermatology`).
+
+🔴 **Consecuencia comercial directa, y es incómoda: los modelos fundacionales dermatológicos más
+capaces del mundo abierto NO SE PUEDEN INCORPORAR A UN ENTREGABLE DE CLIENTE.** Para Globant el
+arranque permisivo del plano es `uncertain_ground_truth` (Apache-2.0, 682★) + `t-loss` (Apache-2.0) +
+los clasificadores MIT de la tabla de `repos/foundations.md`, **no** PanDerm ni SkinGPT-4.
+
+⚠️ **Honestidad de alcance: `NOASSERTION` significa que GitHub detectó un fichero de licencia que no
+reconoce, no que no haya términos.** Se publica como riesgo a resolver con el autor, no como ausencia
+probada. **La distinción importa y las dos filas se mantienen separadas.**
