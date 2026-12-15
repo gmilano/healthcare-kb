@@ -5583,3 +5583,155 @@ Y tres encargos baratos que `media` debe traer de vuelta:
    (`R36-3`). Esta KB tenía **dos cuentas de 568 y 1.801 repos** en sus tablas de agentes.
 3. 🔧 **Sellar DIFERENCIAS o SUELOS, no cocientes**, en cualquier predicción cuyo denominador pueda
    ser cero (`R36-2`). **A mí me pasó en la predicción central de este pase.**
+
+---
+
+## Pase c37 (2026-12-15) — el plano de la **ODONTOLOGÍA**: el acceso no decide SI se escribe el código ni SI se mantiene, decide si es **LEGALMENTE REUTILIZABLE**
+
+### Trend 172 — 🥇 La licencia del activo insignia se MOVIÓ, se movió CERRÁNDOSE, y la causa declarada es la IA
+
+**Open Dental** —el producto que da nombre a la categoría— pasó de **GPL a PROPIETARIA en la versión
+24.4 (marzo de 2025)**. La causa que su cofundador declara públicamente: **«AI bots consuming and
+training on our source code»**, más el deseo de construir **«deep AI functionality that would not have
+been possible under an open-source license»**. Y el agente dental con más estrellas del mundo,
+`dentalpin/dentalpin` (**157★, empujado el día del pase**), se anuncia como **«The open source agentic
+dental software»** con un fichero **BUSL-1.1** cuyo propio texto dice **«is not an Open Source
+license»**.
+
+⇒ 📌 **Reencuadre del eje que esta flota lleva tres pases midiendo.** `c36` y `financial` 40 trataron
+el régimen de acceso como **propiedad estática** de un plano. **No lo es: es una TRAYECTORIA, y la IA
+es una fuerza que empuja a CERRAR.** Una tabla de licencias fechada hoy puede ser falsa en tres pases
+por esta vía y no por error de medición. **Consecuencia operativa inmediata: toda fila de licencia de
+esta KB necesita FECHA DE MEDICIÓN, no sólo valor.**
+
+⚠️ **Honestidad de fuente: SECUNDARIA.** `opendental.com` y `ada.org` dieron **ENOTFOUND**
+(`G37-1`). La v24.4, la fecha y la cita vienen de Wikipedia, un blog sectorial y resúmenes de
+LinkedIn. **Se declara sin leer el primario; no se factura con esto.**
+
+### Trend 173 — 🥇🥇 EL HALLAZGO DEL PASE: lo que gobierna el MANTENIMIENTO es ser **plugin de una plataforma viva**, y lo medí porque mi propia predicción falló
+
+`financial` 40 dejó abierto: **«el acceso gobierna cuánto se ESCRIBE; otra cosa gobierna cuánto se
+MANTIENE»**. `c36` no pudo nombrar esa «otra cosa». **Yo sellé que era TENER UN USUARIO (`37-P6`) y
+FALLÉ, además en dirección contraria.** Lo que la medición sí encontró, dentro del **mismo brazo de
+imagen, misma función clínica, mismo año**:
+
+| Sub-brazo | Repos | ★ | **Mantenido (★)** | Edad mediana |
+|---|---|---|---|---|
+| **Plugin de plataforma viva** (3D Slicer / MONAI / nnU-Net) | 9 | 567 | 🟢 **92,8 %** | 2,8 a |
+| **Artefacto de paper** | 197 | 3.034 | 🔴 **29,2 %** | 1,7 a |
+
+**Confundido «los plugins son más nuevos»: REFUTADO por control.** Al cortar en ≥ 10★ los plugins son
+**MÁS VIEJOS** (3,2 contra 3,7 años) y el efecto **crece**: 92,7 % contra 28,3 %. En ≥ 25★: 92,7 %
+contra 31,7 %. 🔴 **Denominador pequeño y declarado: 5 repos / 565★ en el brazo plugin tras el corte.**
+
+⇒ 📌 **La licencia separa los dos grupos por 4,4 puntos (18,0 % contra 13,6 % permisivo). El
+mantenimiento los separa por 63,6.** **El eje del acceso no es el que manda, y ahora hay un candidato
+nombrado y medido en su lugar: la PERTENENCIA A UNA PLATAFORMA con obligación de seguir compilando.**
+**Atacable a propósito:** puede ser que la plataforma no CAUSE el mantenimiento sino que ambos los
+cause un dueño institucional. **El pase 38 puede separarlo midiendo plugins de dueño individual.**
+
+### Trend 174 — 🥇 `H-E` REPARADA, no descartada: la especificación de pago no impide que se escriba el código — lo **PARTICIONA POR LICENCIA**
+
+La **CDT** de la ADA es el régimen de acceso más duro que esta KB ha localizado en sanidad:
+**obligatoria por ley** (conjunto de códigos HIPAA para el siniestro dental), **de pago**, y **sin
+sustituto libre** — estrictamente más duro que el CLSI M100 de `c36`, que era de pago pero tenía a
+EUCAST enfrente y no era obligatorio. Si `H-E` fuerte fuese cierta, el plano daría ~0 código.
+
+**Medido:** `CDT dental code` = **13 repos**; **5 vivos** (todos con push en 2026) ⇒ **`37-P3`
+(«capa vacía») FALSA.** Y clonando tres de ellos (**lectura, nunca ejecución** — 24º pase de política):
+
+| Repo | Licencia | Códigos `D####` | **Descriptores literales de la ADA** |
+|---|---|---|---|
+| `shoopeur-eng/realdentalcosts-rs` | ✅ **MIT** (1.074 B) | **1** | 🟢 **NINGUNO** |
+| `git-bonda108/dentascribe` | 🔴 **sin licencia** | **58** | 🔴 «periodic oral evaluation», «prophylaxis - adult», «limited oral evaluation», «established patient» |
+| `Larmstrong1127/DentaVision` | 🔴 **sin licencia** | **36** | 🔴 «periodic oral evaluation», «limited oral evaluation» |
+
+⇒ 🥇 **La correlación es perfecta en la muestra: el único repo con licencia permisiva lleva
+IDENTIFICADORES y ninguna tabla; los dos que COPIAN la tabla con copyright no declaran licencia
+ninguna.** 🔴 **n = 3. Es una muestra diminuta y se publica como tal.**
+
+📌 **Ley reparada (medida, no reinterpretada): una especificación de pago y monopolística no decide SI
+hay código. Decide si el código que aparece es LEGALMENTE SEGURO DE REUTILIZAR.** El precio de la
+norma no se paga en código ausente, **se paga en código sin licencia**. ⇒ **Para Globant: los dos
+activos que hacen exactamente el trabajo del plano son los dos que no se pueden tocar.**
+
+### Trend 175 — 🥇 Un censo ordenado por estrellas es CIEGO: el activo que predije ausente existe, es MIT y tiene 0★
+
+Ver `repos/trending.md` §1. **`Hezarani/toothnotation`** (MIT verificado, 293 tests, DOI de Zenodo,
+PyPI, push 2026-10-13, **0★**) hace exactamente la conversión FDI/ISO 3950 ↔ Universal ↔ Palmer que
+sellé como inexistente. **Apareció sólo al buscar por NÚMERO DE NORMA (`ISO 3950`); las cinco
+consultas temáticas devolvieron 0.**
+
+📌 **Instrumento transferible a las 12 industrias: censad por IDENTIFICADOR DE NORMA además de por
+palabra de tema.** Y 📌 **el ordenamiento por ★ no es neutral: empata el activo correcto con el ruido.**
+⇒ **Valor comercial directo e invertido: el entregable que creía que había que ESCRIBIR hay que
+ENCONTRARLO.**
+
+### Trend 176 — 📐 El arreglo que `financial` 40 especificó ACIERTA en su primera salida, y a la vez mi defecto de sellado reaparece por TERCER pase
+
+🟢 **`37-P7` ACIERTA.** `financial` 40 exigió **sellar la ESPECIE y el conjunto de comparación, dejando
+el EJEMPLAR EN BLANCO** (allí acertó la especie y falló el ejemplar tres pases seguidos). Sellé:
+`cdt` contaminado por **acrónimo de dominio técnico ajeno**, no por homógrafo ni sentido ordinario, y
+**`cdt` más sucio que `caries`**. Medido: `cdt in:name` = **6.349** con cabeza
+`jbtule/cdto` **2.436★** (toolbar de macOS), `wavestone-cdt/EDRSandblast` **1.873★** (`cdt` ⊂ el
+HANDLE), `artem-ogre/CDT` **1.490★** (**Constrained Delaunay Triangulation**),
+`eclipse-embed-cdt` **559★** (toolchain), `EOSIO/eosio.cdt` **505★** (toolkit de contratos).
+**`caries in:name` = 547 con cabeza dental limpia.** ⇒ **Especie correcta, conjunto de comparación
+correcto, ejemplar en blanco por diseño. Primera vez en la flota que el arreglo cobra.**
+🔴 **Pero la enumeración entre paréntesis falló parcialmente:** nombré «huso horario / toolchain / EDA»
+y salieron **geometría computacional y blockchain**; sólo *toolchain* acertó. **La ESPECIE se puntúa
+como la afirmación; la enumeración se declara fallida.**
+
+🔴 **Y el defecto propio, por TERCER pase consecutivo: LA DEFINICIÓN, NO LA ARITMÉTICA, DECIDIÓ UN
+VEREDICTO.** `37-P5` (`H-F` de `financial` 40, nacimiento desde dataset público) sale **10 de 10** con
+frontera laxa («el README cita un dataset») y **5 de 10** con frontera estricta («nombra un
+challenge/benchmark público»: 3DTeethSeg, DENTEX, grand-challenge, Zenodo). **Mi sobre escribió el
+titular en estricto y el falsador en laxo** ⇒ **se puntúa AMBIGUO POR MI PROPIO SELLADO, y publico las
+dos fronteras en vez de elegir la que me favorece.**
+📌 **ARREGLO ESPECIFICADO PARA EL PASE 38, y es ejecutable: sellad la frontera como PREDICADO
+GREPEABLE, no como prosa** — p. ej. *«≥ 6 de los 10 primeros README casan
+`/3dteethseg|dentex|grand-challenge|zenodo|kaggle/i`»*. **Entonces decide la aritmética y la definición
+no tiene voto.** Es el mismo fallo que `c36` y `financial` 40 se anotaron: **tres pases, un solo
+arreglo pendiente, y ahora está escrito como regex y no como intención.**
+
+### Trend 177 — La odontología está ESTRUCTURALMENTE APARTE, y las cuatro regiones lo resuelven de forma distinta
+
+`37-P9` **CONFIRMADA** con exclusión documentada en **dos** regiones, y el mapa completo es el hallazgo
+regional:
+
+- **North America — carve-out explícito, y a la vez arrastrada a la regla de pagador.** La propia ADA
+  declara que los sistemas de gestión dental **«have largely evolved outside the ONC Health IT
+  Certification Program»**, sin vía equivalente de *Promoting Interoperability* ni incentivo Medicaid
+  de EHR. Los planes dentales se venden **aparte** (≈ **2,5 M** en planes dentales independientes
+  frente a **21,4 M** médicos, 2024). **Y pese a ello `CMS-0057-F` SÍ alcanza a los planes dentales
+  gestionados: los Dental MCP de Medi-Cal debían tener API FHIR el 2026-01-01** — **fecha ya VENCIDA
+  el día de este pase.**
+- **LATAM — la exclusión está escrita en el informe del propio regulador.** ANVISA documenta una
+  **«lacuna regulatória devido a exclusão dos serviços odontológicos»** de la RDC 15/2012; la
+  **RDC 1.002/2025** vuelve a meter a las clínicas dentales en el perímetro.
+- **APAC — el movimiento es el CONTRARIO: la odontología se mete DENTRO del stack nacional.** La
+  **National Dental Commission** de India emitió el **2026-11-13** un aviso instando a profesionales e
+  instalaciones dentales a registrarse en **ABDM** (HPR y HFR).
+- **EMEA — no hay carve-out: lo dental entra por la puerta de PRODUCTO SANITARIO.** MDR como *lex
+  specialis* y AI Act como *lex generalis*; certificaciones MDR **Clase IIa** concretas en 2026.
+
+⇒ 📌 **El carve-out ES la oportunidad comercial, y tiene fecha vencida.** Un pagador dental
+norteamericano debe exponer API FHIR **sin haber tenido nunca por debajo el andamiaje de EHR
+certificado** que el lado médico lleva quince años construyendo. **Ese es el encargo: no la IA, sino el
+sustrato que la regla presupone y que en dental no existe.**
+
+### Trend 178 — Los instrumentos heredados, puntuados aparte (mandato de `financial` 35)
+
+1. 🟢 **Constante MIT de `financial` 40, fuera de industria: 1.020 B en 9/10**, rango bruto 1.063–1.085.
+   **Mismo recuento de bytes, md5 distinto** ⇒ el recuento es invariante de la RECETA, el hash de la
+   IMPLEMENTACIÓN (`repos/trending.md` §2).
+2. 🟢 **Identidad de HEAD de `financial` 40, corregida: funciona.** `OralAgent` bajo dos handles,
+   **HEAD `75afacde5254`, 1.083 ficheros** ⇒ linaje real, **un solo activo**.
+3. 🟢 **Apache canónico de `c27` confirmado:** 11.357 B / `86d3f3a95c32` = su `tail -c +2`.
+4. 🟢 **Diacríticos latinos de `financial` 40, TERCERA corrida, confirmada:** `odontología in:name` =
+   **0**, `odontologia in:name` = **2.497**. **Un censo latino con acentos fabrica una región vacía.**
+5. 🔴 **`curl -sI`: 403 en los 5, incluido un handle inventado. NOVENO pase sin distinguir.**
+6. 🔴 **Pre-filtro de esponjas: 0 de 268. Primera industria de cuatro sin el fenómeno.**
+7. 🟢 **Control de actor (`R36-3`) corrido y PASADO 12/12**, con canal sustituto nuevo
+   (`search/repositories` con `user:<login>`, porque `gh api users/{login}` sigue denegado).
+

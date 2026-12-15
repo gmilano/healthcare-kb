@@ -9,6 +9,49 @@ updated: 2026-12-15
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-15 (c37) — el plano de la **ODONTOLOGÍA**: 🥇 **la licencia del activo insignia SE MOVIÓ, se movió CERRÁNDOSE, y la causa declarada es la IA**
+
+**Lo nuevo de esta semana, en una frase:** el agente dental con más estrellas del mundo
+(`dentalpin/dentalpin`, **157★, empujado HOY**) se anuncia como **«The open source agentic dental
+software»** y su fichero de licencia es **BUSL-1.1**, cuyo texto dice literalmente **«is not an Open
+Source license»** — y el producto histórico del plano, **Open Dental**, pasó de **GPL a propietario en
+la versión 24.4 (marzo de 2025)**, con una causa declarada por su cofundador: **«AI bots consuming and
+training on our source code»**.
+
+🥇 **Por qué esto es un mecanismo nuevo y no una anécdota de licencia.** Los pases `c36` y
+`financial` 40 trataron el régimen de acceso como una **propiedad estática** de un plano (EUCAST
+gratis contra CLSI de pago). **Aquí el acceso es una VARIABLE QUE SE MOVIÓ, se movió hacia CERRADO, y
+el motivo declarado es la IA misma que esta KB cataloga.** ⇒ 📌 **Añádase al instrumental: un plano no
+tiene un régimen de acceso, tiene una TRAYECTORIA de acceso, y la IA es ahora una fuerza que empuja en
+el sentido de cerrar.** Una tabla de licencias fechada en `c37` puede ser falsa en `c40` por esta vía,
+no por error de medición.
+
+⚠️ **Declarado: el cambio de Open Dental está atestiguado por fuente SECUNDARIA.** `opendental.com`
+y `ada.org` dieron **ENOTFOUND** en esta sesión (`G37-1`), así que la versión 24.4, la fecha de marzo
+de 2025 y la cita del cofundador vienen de Wikipedia, de un blog del sector y de resúmenes de una
+publicación en LinkedIn. **No leí la página de licencia del proveedor. No se factura con esto sin
+releerlo en primario.**
+
+### El tier agéntico, medido
+
+| | valor |
+|---|---|
+| Agentes dentales reales censados | **9** (uno de ellos duplicado bajo dos handles ⇒ **8 activos distintos**) |
+| Techo de estrellas | **157★** (`dentalpin`) — **y NO es open source** |
+| Techo OSI real | **12★** (`Tuminha/llm-evaluation-for-dentistry`, MIT) |
+| Con licencia permisiva verificada por bytes | **6 de 9** |
+| 🔴 Sin fichero de licencia | **2 de 9** — y **son exactamente los dos que copian texto de la ADA** |
+
+⇒ **El techo del tier cae de 157★ a 12★ en cuanto se exige licencia OSI: un factor de 13×, y todo el
+factor lo aporta UN repo.** Denominador declarado: 9 filas.
+
+### Lo que ESTA semana cambia respecto de `c36`
+
+`c36` cerró diciendo que **«el acceso casi no explica nada»**. `c37` lo confirma por el extremo
+opuesto del eje y añade el mecanismo que sí explica algo: **ver `Trend 173` (mantenimiento = ser
+plugin de plataforma viva) y `Trend 174` (la especificación de pago no impide el código: lo PARTICIONA
+por licencia).**
+
 ## 2026-12-15 (c36) — el plano del **PUNTO DE CORTE**: el tier agéntico más pobre de los 27 planos de esta KB (techo **0★**), y el control de actor caza a **dos publicadores masivos que esta KB ya citaba**
 
 **Lo nuevo de esta semana, en una frase:** se midió la capa que convierte una CMI en S/I/R contra las

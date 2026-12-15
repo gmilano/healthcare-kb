@@ -2374,3 +2374,55 @@ brazo), no agregadas.**
 tiene licencia.** El brazo pobre en masa (EUCAST) es el más vivo. **La masa y el mantenimiento
 apuntan en direcciones opuestas en este plano**, que es exactamente el hueco que `financial` pase 40
 dejó abierto.
+
+## Censo c37 (2026-12-15) — repos fundacionales de la **ODONTOLOGÍA**: la masa está en la IMAGEN (76,3 %) y **la cabeza absoluta del plano no tiene licencia**
+
+**Licencias verificadas por BYTES.** 🔴 **Tres correcciones a los metadatos de GitHub en este censo:**
+la API dice `NOASSERTION` y los bytes dicen otra cosa en **dos** casos, y dice `NONE` donde **sí hay
+ausencia real** en otros tres. **El metadato no es la licencia.**
+
+| Repo | Licencia (bytes) | ★ | Push | Qué aporta |
+|---|---|---|---|---|
+| [`limhoyeon/ToothGroupNetwork`](https://github.com/limhoyeon/ToothGroupNetwork) | 🔴 **SIN FICHERO DE LICENCIA** (probado en `main` y `master`) | **351** | 2024-07-09 | **El activo más grande de todo el plano dental, y es INUTILIZABLE en producto.** Segmentación 3D de superficie dental; nace del challenge **3DTeethSeg/MICCAI** |
+| [`Tai-Hsien/MeshSegNet`](https://github.com/Tai-Hsien/MeshSegNet) | ✅ **MIT** (1.219 B) — **la API decía `NOASSERTION`** | **335** | **2026-12-07** | 🥇 **El mayor activo PERMISIVO y VIVO del plano.** Segmentación de escaneo intraoral (malla/nube de puntos). **Es el punto de partida por defecto para cualquier encargo de escáner intraoral** |
+| [`ErdanC/Tooth-and-alveolar-bone-segmentation-from-CBCT`](https://github.com/ErdanC/Tooth-and-alveolar-bone-segmentation-from-CBCT) | 🔴 **SIN FICHERO DE LICENCIA** | **288** | 2022-09-26 | Diente + hueso alveolar en CBCT. **Muerto y sin licencia: se cita como referencia, no como base** |
+| [`gaudot/SlicerDentalSegmentator`](https://github.com/gaudot/SlicerDentalSegmentator) | ✅ **Apache-2.0** (10.762 B, `Copyright (c) 2024, Gauthier DOT`) — **la API decía `NOASSERTION`** | **212** | **2026-12-14** | 🥇 **Segmentación totalmente automática de CT/CBCT como extensión de 3D Slicer.** Permisivo, vivo y **desplegable sobre una plataforma clínica que ya existe** |
+| [`DCBIA-OrthoLab/SlicerAutomatedDentalTools`](https://github.com/DCBIA-OrthoLab/SlicerAutomatedDentalTools) | ⚠️ **3D Slicer CSLA v1.0** (10.488 B) — «BSD style **with extensions**», Brigham and Women's Hospital, 2005 | **193** | **2026-12-15** | AMASSS + ALI-CBCT + ALI-IOS. **Estilo BSD pero NO es BSD liso: tiene cláusulas de contribución** ⇒ lectura jurídica antes de empaquetar |
+| [`SerdarHelli/Segmentation-of-Teeth-in-Panoramic-X-ray-Image-Using-U-Net`](https://github.com/SerdarHelli/Segmentation-of-Teeth-in-Panoramic-X-ray-Image-Using-U-Net) | **GPL-3.0** | 169 | 2023-04-11 | U-Net sobre panorámica. **Copyleft ⇒ decide arquitectura** |
+| [`ibrahimethemhamamci/DENTEX`](https://github.com/ibrahimethemhamamci/DENTEX) | 🔴 **SIN FICHERO DE LICENCIA** | 126 | **2026-06-08** | **El challenge MICCAI 2023 de enumeración y diagnóstico en panorámicas.** Es el DATASET de referencia del plano y **no declara licencia en el repo** |
+| [`isjinghao/T-Mamba`](https://github.com/isjinghao/T-Mamba) | ✅ **MIT** (1.063 B → **1.020 B**) | 108 | 2026-04-01 | [IEEE TMM] Dependencia de largo alcance en doble dominio, 2D y 3D |
+| [`DCBIA-OrthoLab/SlicerDentalModelSeg`](https://github.com/DCBIA-OrthoLab/SlicerDentalModelSeg) | **Apache-2.0** | 92 | 2026-06-19 | GUI de segmentación dental automática en Slicer |
+| [`Hezarani/toothnotation`](https://github.com/Hezarani/toothnotation) | ✅ **MIT** (1.065 B → **1.020 B**) | **0** | 2026-10-13 | 🥇🥇 **EL HALLAZGO DEL PASE. Convierte entre FDI/ISO 3950, Universal y Palmer**, FDI como clave canónica única, **293 tests**, paquete Python sin dependencias + CLI + odontograma React, **DOI de Zenodo y publicado en PyPI** — con **CERO estrellas** |
+
+**10 repos fundacionales reales, 10 filas.** Mínimo de 5 superado con holgura.
+
+### La estructura, medida (no supuesta)
+
+| Brazo | Repos | ★ | Mantenido (push ≤ 12 m) | Permisivo |
+|---|---|---|---|---|
+| **IMAGEN / IA** | 206 | **3.601** | 44,7 % repos · 39,2 % ★ | 18,0 % |
+| **GESTIÓN DE CONSULTA** | 140 | **1.118** | 41,4 % repos · 29,1 % ★ | 13,6 % |
+
+⇒ **La imagen se lleva el 76,3 % de la masa** (3.601 de 4.719★). **Ni trivial ni marginal:** mi sobre
+declaró por adelantado que un resultado > 90 % se puntuaría como cumplimiento TRIVIAL. **Es 76,3 %, así
+que informa.**
+
+### 🥇 El corte que sí explica el mantenimiento — y NO es la licencia
+
+Dentro del MISMO brazo de imagen, misma función clínica, mismo año:
+
+| Sub-brazo | Repos | ★ | **Mantenido (★)** | Edad mediana |
+|---|---|---|---|---|
+| **Plugin de plataforma viva** (3D Slicer / MONAI / nnU-Net) | 9 | 567 | 🟢 **92,8 %** | 2,8 años |
+| **Artefacto de paper** (todo lo demás) | 197 | 3.034 | 🔴 **29,2 %** | 1,7 años |
+
+**Control del confundido «los plugins son más NUEVOS» — REFUTADO:** al cortar en ≥ 10★ los plugins
+resultan **MÁS VIEJOS** (mediana **3,2** años contra **3,7**) y el efecto **se mantiene**: 92,7 %
+contra 28,3 %. Al cortar en ≥ 25★: **92,7 % contra 31,7 %**, plugins de 3,2 años contra 4,1.
+🔴 **Denominador declarado y pequeño: 5 repos y 565★ en el brazo plugin tras el corte.** El factor se
+publica CON el denominador, nunca solo.
+
+⇒ 📌 **Para un encargo: construir sobre la extensión de Slicer, no sobre el repo del paper.** La
+licencia separa los dos grupos por **4,4 puntos** (18,0 % contra 13,6 % permisivo) y el mantenimiento
+los separa por **63,6**. **El eje que esta flota lleva tres pases midiendo no es el que manda.**
+

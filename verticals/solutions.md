@@ -1423,3 +1423,52 @@ del LIMS que el cliente ya tiene.**
 secundaria, el software de vigilancia AMR más extendido del mundo, y **esta KB no ha podido
 localizar un repositorio canónico suyo**. No afirmo que no exista: afirmo que **no lo localicé con
 los canales de esta sesión** (`G36-5`).
+
+## Censo c37 (2026-12-15) — plataformas dentales desplegables: **la que da nombre al plano dejó de ser abierta, y el hueco lo están llenando repos de 28–62★**
+
+**Licencias verificadas por BYTES.** El plano de gestión de consulta dental es **pequeño en masa
+(1.118★) y el más VIVO de esta KB en proporción**: **5 de las 9 filas se empujaron en noviembre o
+diciembre de 2026**, dos de ellas el día del pase.
+
+| Plataforma | Repo | Licencia (verificada) | ★ / push | Personalizable con IA encima |
+|---|---|---|---|---|
+| 🔴 **Open Dental** | *(fuente SVN propia; espejo parcial en [`WaltWatt/OpenDental`](https://github.com/WaltWatt/OpenDental), sin fichero de licencia)* | 🔴 **PROPIETARIA desde v24.4** (marzo 2025) · **GPL hasta v24.3** | — | **El incumbente del plano y YA NO ES ABIERTO.** Sigue sirviendo **API y acceso a base de datos**, que es por donde entra la IA: ver los dos MCP en `agents/top.md` |
+| **DinoDent** | [`thefinalcutbg/DinoDent`](https://github.com/thefinalcutbg/DinoDent) | **GPL-3.0** (35.149 B) | 36★ · **2026-12-15** | 🥇 **Gestión dental escrita para las necesidades de los dentistas de BULGARIA** — integración con el pagador nacional. **El único producto nacional-específico y vivo del plano** (EMEA) |
+| **Apexo** | [`elselawi/apexo`](https://github.com/elselawi/apexo) | **GPL-3.0** (35.151 B) | 33★ · 2026-11-27 | Gestión de clínica dental completa, offline-first |
+| **OpenDentist** | [`clawnify/OpenDentist`](https://github.com/clawnify/OpenDentist) | ✅ **MIT** (1.065 B → 1.020 B) | 28★ · 2026-12-08 | Agenda multi-sala, fichas, planes de tratamiento. **Permisivo y vivo ⇒ la base limpia para un producto cerrado** |
+| **Dental-ERP** | [`abinauv/dental-erp`](https://github.com/abinauv/dental-erp) | ✅ **MIT** (1.073 B → 1.020 B) | 62★ · **2026-12-14** | 🥇 **Gestión hospitalaria dental con facturación GST — escrita para INDIA** (APAC). Ya se declara «AI-powered» |
+| **DentNeo** | [`davidegironi/dentned`](https://github.com/davidegironi/dentned) | 🔴 **SIN FICHERO DE LICENCIA** | 91★ · 2026-11-06 | **La gestión dental con más ★ del brazo, viva, y jurídicamente inutilizable tal cual** |
+| **Odoo + dental** | [`ambientWave/Odoo-Dental-Clinic-Managment-System-With-REST-API`](https://github.com/ambientWave/Odoo-Dental-Clinic-Managment-System-With-REST-API) | 🔴 **SIN FICHERO DE LICENCIA** (el módulo; **Odoo CE es LGPL-3.0**) | 51★ · 2025-09-20 | **La ruta Odoo que esta KB busca en cada industria SÍ existe en dental**: citas, pacientes, recetas + REST. ⚠️ **El módulo no declara licencia: la de Odoo NO se hereda automáticamente** |
+| **OpenMolar** | [`rowinggolfer/openmolar1`](https://github.com/rowinggolfer/openmolar1) | **GPL** (1.103 B) · *openmolar2 sin fichero* | 56★ / 34★ · 2024-02 / 2022-10 | El proyecto dental libre histórico. **Parado: referencia, no base** |
+| **Medkey** | [`medkey-org/medkey`](https://github.com/medkey-org/medkey) | **GPL-3.0** (35.149 B) | 56★ · 2022-12-02 | HIS con módulo dental. Parado |
+| **Open Odonto** | [`odonto/odonto`](https://github.com/odonto/odonto) | 🔴 **«This is not a license»** — 114 B | 10★ · 2026-03-17 | Sobre el ecosistema `openhealthcare/opal`. Ver abajo |
+
+**10 plataformas reales, 10 filas.**
+
+### 🥇 Séptima especie de defecto de licencia, y es la más barata de cazar y la más fácil de pasar por alto
+
+`odonto/odonto` tiene un fichero `LICENSE` de **114 bytes** cuyo contenido COMPLETO es:
+
+> `This is not a license, but the GPLv3 is very good:`
+> `https://github.com/openhealthcare/opal/blob/master/LICENSE.md`
+
+⇒ **Un fichero de licencia que NIEGA ser una licencia y DELEGA por hipervínculo a otro repositorio.**
+Para GitHub es `NOASSERTION`; para un escáner que sólo mira *si existe `LICENSE`* es **un acierto**;
+para un abogado es **ausencia de concesión**. 📌 **Añádase a la batería: un `LICENSE` de menos de ~200
+bytes es sospechoso por TAMAÑO, sin leerlo** — `c27` cazó un stub de `usethis` de 43 B, éste tiene 114.
+**Dos industrias, dos stubs, mismo umbral.**
+
+### Lo que esto significa para un encargo dental
+
+1. 🟢 **Hay exactamente DOS bases permisivas, vivas y desplegables:** `clawnify/OpenDentist` (MIT, 28★)
+   y `abinauv/dental-erp` (MIT, 62★). **Ambas por debajo de 65★** ⇒ se adoptan como punto de partida,
+   **no** como producto maduro, y eso va en la estimación.
+2. ⚠️ **Las tres plataformas con más ★ del brazo son inutilizables tal cual:** `dentned` (91★) sin
+   licencia, `openmolar1` (56★) y `medkey` (56★) copyleft y parados.
+3. 🥇 **La vía realista para un incumbente es la API, no el reemplazo.** Open Dental es propietario
+   pero **expone API y base de datos**, y **ya existen dos servidores MCP MIT independientes** contra
+   él. **Integrar es viable; forkear ya no.**
+4. ⚠️ **Lo que NO se puede prometer:** reutilizar `dentned`, el módulo Odoo dental ni `ToothGroupNetwork`
+   (351★, el mayor del plano) — **ninguno declara licencia**. Y **no se puede leer la licencia de Open
+   Dental en primario**: `opendental.com` dio **ENOTFOUND** (`G37-1`).
+

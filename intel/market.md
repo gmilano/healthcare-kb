@@ -1232,6 +1232,47 @@ sistemas de salud, 18 % ambulatorio, 14 % pagadores**; **14 estados** aprobaron 
 sanitaria en 2025; la **QMSR de la FDA** entró en vigor el **2026-02-02**; y la guía de la FDA sobre
 software de dispositivo con IA **sigue sin finalizar** — segundo vector hacia atrás. **Mercado
 norteamericano proyectado de 7,33 B USD (2026) a 23,07 B USD (2031)**, cifra de consultora.
+#### Censo c37 (2026-12-15) — el plano de la **ODONTOLOGÍA**: 🥇 **la región que EXCLUYÓ a la odontología de la certificación de EHR acaba de obligarla a exponer API FHIR — y el plazo YA VENCIÓ**
+
+**El carve-out, en palabras del propio gremio.** La ADA declara que los sistemas de gestión dental
+**«have largely evolved outside the ONC Health IT Certification Program»**, sin vía equivalente de
+*Promoting Interoperability*, sin incentivo Medicaid de EHR y sin plataformas integradas de
+e-prescripción médica. El beneficio va aparte: **≈ 2,5 M de personas en planes dentales
+independientes frente a 21,4 M en planes médicos (2024)**; Nueva York **prohíbe** el dental empaquetado
+dentro del plan médico en su Marketplace.
+
+🔴 **Y sin embargo la regla de pagador SÍ los alcanza: los Dental MCP de Medi-Cal debían tener la
+infraestructura de API FHIR de `CMS-0057-F` el 2026-01-01 — fecha VENCIDA el día de este pase.**
+⇒ 🥇 **Ésta es la oportunidad más concreta y mejor fechada del plano: un pagador dental tiene que
+cumplir una regla de interoperabilidad SIN haber tenido nunca debajo el andamiaje de EHR certificado
+que el lado médico lleva quince años acumulando. El encargo no es la IA: es el sustrato que la regla
+presupone y que en dental NO EXISTE.**
+
+**Adopción, cifra del gremio y no de consultora (ADA, mediados de 2026):** **22,8 %** de los dentistas
+usa IA para **imagen y diagnóstico**; **30,6 %** planea usarla para **fichas y notas** y **24,4 %**
+para **tareas de seguro** antes de final de 2026; el uso mayoritario hoy es **agenda y eficiencia**, y
+los dentistas **trazan la raya en la decisión clínica**. En febrero de 2026 la ADA respondió a un RFI
+de HHS pidiendo **etiquetado estandarizado** y advirtiendo de que **«limited data standards and poor
+interoperability»** limitan la fiabilidad de la IA dental. **Norma en curso: `ADA 1109:2025`**
+(evaluación de sistemas de análisis de imagen dental con IA) y un estándar de **«AI model fact label»**
+en desarrollo.
+
+**Código de la región, con afiliación DOCUMENTADA dentro del repo:**
+**`DCBIA-OrthoLab/SlicerAutomatedDentalTools`** (193★, push el día del pase) bajo la **3D Slicer
+Contribution and Software License Agreement v1.0 de Brigham and Women's Hospital** — BSD-style **con
+cláusulas de contribución**, no BSD liso. Y el **único** estate que toca la CDT con licencia limpia:
+**`shoopeur-eng/realdentalcosts-*`** (MIT), precios dentales de EEUU y **Medicaid T-MSIS por código
+CDT** — y **lleva identificadores sin la tabla** (`Trend 174`).
+
+1. 🥇 **El entregable: la API FHIR del pagador dental sobre un sustrato que no existe.** Plazo vencido,
+   obligado identificado, y **ningún EHR dental certificado debajo**.
+2. **La capa de seguro es donde el propio gremio dice que irá** (24,4 % planea adoptarla) **y es la
+   única donde la CDT es inevitable** ⇒ ver el riesgo de copyright de `Trend 174` antes de prometer.
+3. ⚠️ **Lo que NO se puede prometer:** reutilizar `ToothGroupNetwork` (**351★, el mayor del plano, SIN
+   licencia**) ni `dentned` (91★, sin licencia); ni leer `ada.org` en primario (**ENOTFOUND**,
+   `G37-1`) ⇒ **la CDT no se pudo cotejar contra el original: la ausencia de descriptores se midió por
+   FORMA, no por cotejo.**
+
 
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
@@ -2388,6 +2429,44 @@ no biología** ([`FerrumSL/breakpoint-drift`](https://github.com/FerrumSL/breakp
 **Contexto de IA sanitaria** (estudio de la Comisión, marzo de 2026): **94 % de los proveedores** usa
 o planea usar IA; de **690 proveedores de salud digital** identificados, **196 con sede en la UE-27
 frente a 345 en EEUU**; diagnóstico por IA camino del **~80 % de adopción en 2029**.
+#### Censo c37 (2026-12-15) — el plano de la **ODONTOLOGÍA**: **sin carve-out — lo dental entra como PRODUCTO SANITARIO, y es la única región con un producto dental NACIONAL vivo**
+
+**Aquí la odontología no está excluida de nada: cae en la vía de dispositivo.** **MDR como *lex
+specialis* y AI Act como *lex generalis*** (artículo de marzo de 2026), con la Comisión proponiendo
+revisiones de MDR/IVDR que tocan específicamente el software y la IA de dispositivo. Certificaciones
+**Clase IIa bajo MDR** concretas y verificables en el mercado: **Pearl «Second Opinion»** (detección de
+patología dental), **DentalMonitoring** (monitorización ortodóncica remota, Francia) y **Relu**
+(Bélgica, planificación de implantes con IA, CE bajo MDR).
+
+🥇 **El único producto de gestión dental NACIONAL-ESPECÍFICO y VIVO de todo el plano es europeo:**
+**`thefinalcutbg/DinoDent`** (**36★, GPL-3.0 de 35.149 B, push el día del pase**), gestión dental
+**escrita para las necesidades de los dentistas de BULGARIA** con integración del pagador nacional.
+⇒ 📌 **Es el patrón que `c35` buscaba y no halló en su plano: producto abierto atado a UN pagador
+nacional. Aquí existe, está vivo y es copyleft** — lo que **decide la arquitectura**: encima se
+construye servicio, no un fork cerrado.
+
+🥇 **Y el hallazgo de licencia del pase también es europeo, con un giro regulatorio que esta KB no
+había visto nunca.** `dentalpin/dentalpin` (157★) es de **Dentared Odontology Services S.L.**
+(España), **BUSL-1.1**, y su fichero de licencia **asigna un ROL REGULATORIO**: bajo el
+**Real Decreto 1007/2023 (Veri*Factu)**, todo despliegue de un *Sistema Informático de Facturación*
+tiene un **«productor del SIF»** legalmente responsable, **y la licencia declara expresamente que ese
+rol NO SE TRANSFIERE con el código fuente** — es de quien despliega y opera. ⇒ 🥇 **Primera vez que
+esta KB mide una licencia que reparte responsabilidad ANTE UN REGULADOR además de derechos de copia.**
+**Para una studio que operase esto como SaaS en España, el rol de productor sería SUYO** — y el
+*Additional Use Grant* del BUSL **prohíbe justamente ese SaaS**. **Doble bloqueo, y está escrito.**
+
+**Contexto de adopción:** no se localizó cifra verificable de adopción de IA dental europea de 2026
+(`G37-3`); las cifras disponibles son de informes comerciales. **Se declara el hueco en vez de citar
+una cifra de marketing.**
+
+1. 🥇 **El arbitraje más claro de EMEA: `DinoDent` demuestra que el patrón «producto dental abierto +
+   pagador nacional» FUNCIONA. Hay 26 Estados miembros más donde ese patrón no existe.**
+2. **La vía de certificación está transitada y es Clase IIa**, con tres precedentes citables ⇒ el
+   camino regulatorio es conocido, que es lo contrario de North America en IA dental.
+3. ⚠️ **Lo que NO se puede prometer:** operar `dentalpin` como SaaS dental (**prohibido por su propia
+   licencia**) ni asumir que su Change Date a Apache-2.0 a 4 años sirve para un proyecto de hoy.
+   **Y `odonto/odonto` tiene un `LICENSE` de 114 B que dice «This is not a license».**
+
 
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
@@ -3565,6 +3644,43 @@ no la encontraron** y que **un encargo indio no se puede presupuestar sobre esta
 los últimos 12 meses y **67 %** cita el **coste** como obstáculo principal; **sólo ~30 % de las
 pruebas de concepto llegan a producción clínica**; IDC ⇒ **75 %** de los proveedores de Asia-Pacífico
 dice que la IA agéntica rinde más que la generativa.
+#### Censo c37 (2026-12-15) — el plano de la **ODONTOLOGÍA**: **la única región que mete la odontología DENTRO del stack nacional, y la que aporta la mejor base MIT desplegable**
+
+🥇 **El movimiento regulatorio es el CONTRARIO al de North America y LATAM.** La **National Dental
+Commission** de India emitió el **2026-11-13** un aviso instando a profesionales e instalaciones
+dentales a **registrarse en ABDM**, señalando el portal de ABDM como sitio designado para **HPR**
+(profesionales) y **HFR** (instalaciones). ⇒ **Donde EEUU excluyó lo dental de la certificación y
+Brasil lo excluyó de la RDC 15/2012, India lo está ARRASTRANDO HACIA DENTRO de la red
+interoperable nacional.** 📌 **Misma pregunta, cuarta respuesta distinta: ése es el hallazgo regional
+del pase.**
+
+🥇 **Y la región aporta la base permisiva más fuerte del brazo de gestión:**
+**`abinauv/dental-erp`** (**62★, MIT verificado 1.073 B → 1.020 B, push 2026-12-14**), gestión
+hospitalaria dental **escrita para India** con **facturación GST** — afiliación **documentada dentro
+del repo** (el GST es un impuesto indio; no se infiere del perfil del dueño, que `gh api users/{login}`
+no deja leer). **Ya se declara «AI-powered»** ⇒ **es el punto de partida por defecto para un encargo
+dental en APAC, y no hay equivalente MIT en ninguna otra región.**
+
+**Despliegue comercial, fechado:** **ScanO** declaraba **1.000 clínicas y centros dentales** asociados
+en **febrero de 2026**; **Laxmi Dental** (Bombay) lanzó **i Scope360**, ecosistema conectado de
+monitorización dental remota (alineadores, evaluación de salud oral, videoconsulta); la **Indian Dental
+Association** opera **TeleDent**, con flujo *imagen escaneada ⇒ informe de IA ⇒ verificación por agente
+de cuidados ⇒ videoconsulta con dentista*. **El motor del caso de uso es el acceso rural**, no la
+eficiencia de consulta: una revisión de 2026 lo nombra como la limitación central.
+
+🔴 **Hueco declarado y NO medido: China (NMPA) y Japón (PMDA/厚生労働省) no devolvieron NADA sobre
+aprobación o regulación de IA dental en este pase** (`G37-4`). **El plano de iData describe APAC como
+un mosaico de ecosistemas digitales distintos que obliga a comprobar autorizaciones mercado por
+mercado, y esta sección NO puede presupuestar un encargo chino ni japonés.** Se declara el desierto en
+vez de dejarlo en silencio.
+
+1. 🥇 **`dental-erp` + el mandato ABDM es la combinación más limpia del pase:** base MIT viva **y** una
+   obligación de registro nacional fechada hace cinco semanas.
+2. **El comprador es la cadena, no la consulta suelta** (ScanO 1.000 clínicas, Laxmi) ⇒ **el canal es
+   B2B2C de red dental.**
+3. ⚠️ **Lo que NO se puede prometer:** nada en China ni Japón (`G37-4`), ni ubicar por perfil del dueño
+   ningún repo (`gh api users/{login}` **DENEGADO**, como en `financial` 40).
+
 
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
@@ -4773,6 +4889,43 @@ clínico, es la institución**. Y la CFM 2.454/2026 añade el gancho que `c32`/`
 **si se automatiza la interpretación, el registro de que se automatizó —y la supervisión humana— son
 parte del entregable por ley.** ⇒ **En LATAM el `P36` se vende con el registro de auditoría por
 delante, no con el motor.**
+#### Censo c37 (2026-12-15) — el plano de la **ODONTOLOGÍA**: 🥇 **la región donde el regulador DOCUMENTA la exclusión en su propio informe — y donde la pieza clínica abierta se llama en español y es MIT**
+
+🥇 **La exclusión no es inferencia mía: está en el informe de ANVISA.** Los servicios odontológicos
+quedaron **fuera de la RDC 15/2012** de buenas prácticas, lo que la propia agencia describe como una
+**«lacuna regulatória devido a exclusão dos serviços odontológicos»**. La **RDC 1.002/2025** vuelve a
+traer a las clínicas odontológicas al perímetro regulatorio. La IA dental como producto cae en
+**RDC 657/2022 (SaMD)** y **RDC 751/2022** (marco general); el ejercicio profesional lo norma el
+**Conselho Federal de Odontologia (CFO)**, no ANVISA; y por encima siguen el **PL 2.338/2023** y la
+**CFM 2.454/2026** sobre IA en medicina — con un análisis de marzo de 2026 advirtiendo de un
+**«regime fragmentado de governança»**.
+
+**Escala, y es el dato que cambia la conversación:** Brasil tiene **más de 450.000 cirujanos-dentistas
+registrados, cerca del 20 % del total mundial** (fuente del sector, no censo oficial — declarado).
+⇒ **La región con el carve-out mejor documentado es también la de mayor densidad profesional del
+planeta.**
+
+🥇 **Y el hallazgo de código es lingüístico: el ODONTOGRAMA es un artefacto de software en español y
+portugués, y es PERMISIVO.** `odontograma` = **234 repos**, con cabeza **MIT verificada por bytes**:
+[`bardurt/odontograma`](https://github.com/bardurt/odontograma) (**76★**, MIT 1.072 B),
+[`Joabsonlg/odontograma`](https://github.com/Joabsonlg/odontograma) (**36★**, MIT 1.070 B, README en
+portugués), [`siarcarse/odontograma`](https://github.com/siarcarse/odontograma) (11★, MIT 1.085 B),
+más [`Xpertik/xpertik-odontograma`](https://github.com/Xpertik/xpertik-odontograma) (MIT, campo y
+widget de Django para capturar odontogramas **FDI/ISO 3950**). **Compárese con el equivalente inglés:
+`periodontal-chart`, cabeza de 36★ SIN licencia y parada desde 2013.**
+⇒ 📌 **SEXTA confirmación de la ley regional de esta flota: una región no es delgada, es delgada EN UN
+EJE. LATAM tiene 3★ en el plano asegurador de `financial` 40 y aquí tiene la ficha clínica dental
+permisiva que el inglés no tiene.** ⚠️ **Ubicación por IDIOMA del README, que es más débil que la
+afiliación documentada: se declara la base de la atribución.**
+
+1. 🥇 **El odontograma MIT es reutilizable HOY y está en el idioma del cliente.** Es la pieza de UI
+   clínica que ningún otro plano de esta KB tiene resuelta y en permisivo.
+2. **El comprador probable es la CLÍNICA bajo RDC 1.002/2025**, no el pagador: la norma que acaba de
+   moverse apunta al establecimiento.
+3. ⚠️ **Lo que NO se puede prometer:** ninguna norma de IA **específica de odontología** del CFO
+   (no localizada, `G37-5`), ni cifras de otros países de LATAM — **México, Argentina, Chile y Colombia
+   NO fueron medidos en este plano** (`G37-5`). **El CUD argentino sigue sin tocar desde `c27`.**
+
 
 ## Gaps verificados — por función, no por silencio
 
@@ -7838,3 +7991,80 @@ cero.** El acceso es constante entre esas dos filas y por tanto no explica nada 
 4. ⚠️ **Lo que NO se puede prometer:** que las tablas sean redistribuibles. **«Gratis» no es
    «abierto»**, y **no pude leer ni EUCAST ni el M100 en primario** (`G36-1`, `G36-2`). **Empaquetar
    cortes dentro de un producto es una pregunta de abogado antes que de ingeniero.**
+
+## Pase 2026-12-15 (c37) — el plano de la **ODONTOLOGÍA**: **el acceso no decide si se escribe el código ni si se mantiene — decide si es legalmente reutilizable**, y la licencia del activo insignia se movió CERRÁNDOSE por culpa de la IA
+
+### El hallazgo central: el eje que esta flota lleva tres pases midiendo no es el que manda
+
+`financial` 40 midió `H-E` (la capa sin permiso supera a la cerrada >100:1) y dejó abierto que «el
+acceso gobierna cuánto se ESCRIBE; otra cosa gobierna cuánto se MANTIENE». `c36` llevó el eje al
+contraste EUCAST/CLSI y concluyó que **«el acceso casi no explica nada»**. **`c37` lleva el eje a su
+extremo —la CDT: obligatoria por ley, de pago y sin sustituto— y el resultado cierra la cuestión:**
+
+| Pregunta | ¿La gobierna el acceso? | Qué la gobierna, medido en este pase |
+|---|---|---|
+| ¿Se escribe el código? | 🔴 **No** | El plano más cerrado posible produjo **5 repos vivos** |
+| ¿Se mantiene? | 🔴 **No** (4,4 pts por licencia) | 🥇 **Ser PLUGIN DE UNA PLATAFORMA VIVA: 63,6 pts** |
+| ¿Es reutilizable? | 🟢 **SÍ, y es lo único que gobierna** | Los 2 repos que copian la tabla de pago: **sin licencia** |
+
+### Estructura de la oferta de este plano, medida
+
+| | Repos | ★ | Mantenido | Permisivo |
+|---|---|---|---|---|
+| Imagen / IA | 206 | **3.601 (76,3 %)** | 39,2 % ★ | 18,0 % |
+| Gestión de consulta | 140 | 1.118 (23,7 %) | 29,1 % ★ | 13,6 % |
+| Codificación CDT | 13 (**5 vivos**) | **2** | — | 1 de 3 clonados |
+
+**El techo del tier agéntico cae de 157★ a 12★ en cuanto se exige licencia OSI** — factor 13×,
+aportado íntegramente por un repo que se anuncia como open source y no lo es.
+
+### Posicionamiento Globant en este plano
+
+1. 🥇 **El encargo mejor fechado de la KB ahora mismo: API FHIR para pagador dental en North America,
+   plazo `CMS-0057-F` VENCIDO el 2026-01-01, y sin EHR dental certificado debajo.**
+2. 🥇 **Base técnica por defecto, por región:** APAC **`abinauv/dental-erp`** (MIT, vivo);
+   imagen **`Tai-Hsien/MeshSegNet`** (MIT, 335★, vivo) y **`gaudot/SlicerDentalSegmentator`**
+   (Apache-2.0, 212★, vivo); LATAM el **odontograma MIT**; EMEA **`DinoDent`** (GPL ⇒ servicio encima).
+3. 🥇 **Regla de arquitectura que sale de la medición, no de la opinión: construir sobre la EXTENSIÓN
+   DE PLATAFORMA, nunca sobre el repo del paper** (92,8 % contra 29,2 % de mantenimiento).
+4. 🔴 **Riesgo de copyright que hay que poner por delante en cualquier propuesta de codificación
+   dental:** los dos únicos activos que hacen el trabajo **copian descriptores literales de la ADA y no
+   declaran licencia**. **La CDT es obligatoria y de pago: ese coste va en la estimación desde el día
+   uno, y no se resuelve con ingeniería.**
+5. ⚠️ **Lo que NO se puede prometer:** reutilizar el mayor activo del plano (`ToothGroupNetwork`,
+   351★, **sin licencia**); operar `dentalpin` como SaaS (**prohibido por su BUSL**); ni nada en China
+   o Japón (`G37-4`).
+
+### 📋 Gap register — c37 additions (2026-12-15)
+
+| id | Hueco | Región | Coste de cierre |
+|---|---|---|---|
+| `G37-1` | 🔴 **NOVENO pase sin regulador ni organismo de estándares en primario.** `ada.org` y `opendental.com` → **ENOTFOUND**. ⇒ **La CDT no se cotejó contra el original y el cambio de licencia de Open Dental es SECUNDARIO** (Wikipedia + blog + LinkedIn) | Global | **bloqueado: política de red** |
+| `G37-2` | **La partición licencia/descriptor de `Trend 174` es n = 3.** Correlación perfecta pero muestra diminuta | Global | bajo: clonar los 5 vivos |
+| `G37-3` | **No se localizó cifra verificable de adopción de IA dental europea 2026**; sólo informes comerciales | EMEA | medio |
+| `G37-4` | 🔴 **China (NMPA) y Japón (PMDA/厚生労働省): CERO resultados sobre IA dental.** Un encargo chino o japonés **no se puede presupuestar con esta sección** | APAC | medio |
+| `G37-5` | **Sin norma de IA odontológica del CFO brasileño; y México, Argentina, Chile y Colombia NO medidos** en este plano. **El CUD argentino sigue sin tocar desde `c27`** | LATAM | medio |
+| `G37-6` | **El corte plugin/paper se clasificó por PALABRA CLAVE en la descripción**, no leyendo los repos, y el brazo plugin queda en **5 repos / 565★** tras el corte de ★ | Global | bajo: clasificar a mano los 20 primeros |
+| `G37-7` | **`gh api users/{login}` DENEGADO** (como en `financial` 40) ⇒ **ningún repo se ubica por perfil del dueño**; toda región afirmada aquí se apoya en **prueba dentro del repo** (GST, pagador búlgaro, Veri*Factu, licencia de Brigham) o se declara por idioma | Global | bloqueado: alcance de sesión |
+| `G37-8` | **Ningún repo EJECUTADO, 24º pase. Sí se CLONARON y LEYERON 5** (3 de CDT + 2 de `OralAgent`). `Hezarani/toothnotation` trae **293 tests y es MIT**: candidato de prueba de aceptación **sin PHI y sin credenciales** | Global | **requiere PEDIR PERMISO a la persona** |
+
+🪦 **Huecos declarados por región — un hueco escrito vale más que un silencio:
+North America 1 · EMEA 1 · APAC 1 · LATAM 1 · Global 4.** **Las cuatro regiones tienen bloque propio y
+las cuatro resuelven la MISMA pregunta —¿está la odontología dentro o fuera del mandato sanitario
+principal?— de forma DISTINTA:** EEUU la excluyó de la certificación **y la arrastró a la regla de
+pagador**; la UE **no la excluye** y la mete por producto sanitario; India la está **metiendo dentro**
+del stack nacional; Brasil la **excluyó por escrito** y la está volviendo a incluir por otra RDC.
+
+### 📋 Nominación para el pase 38 — **COMPROBADA con `grep` antes de nominar**, como exige `financial` 40
+
+**No repito el defecto que `financial` 40 cazó.** Medido sobre los 8 ficheros ANTES de nominar:
+`dermatolog` = **1** (una cita de pasada), `teledermat` = **0**, `melanoma` = **0**, `skin lesion` =
+**0**, `ISIC` = **0**. ⇒ **La DERMATOLOGÍA está virgen y su vocabulario clínico está en cero absoluto.**
+**Por qué vale la pena:** es el plano con el dataset público más famoso de toda la medicina (**ISIC**)
+⇒ **convierte `H-F`/`37-P5` en falsable con frontera GREPEABLE**, que es justo el arreglo que
+`Trend 176` especificó. ⚠️ **Y la nominación se entrega con su propio aviso de colisión: `ISIC` es
+acrónimo corto y esta KB tiene CERO acrónimos limpios en 37 pases — sellad la especie, no el ejemplar.**
+
+**Alternativa igual de barata y ya censada:** **`nutrición`/`nutrition`** (12 y 4 hits, virgen
+confirmado por `c26`) y **`audiolog`** (**2 hits**, con dos piezas MIT ya localizadas).
+

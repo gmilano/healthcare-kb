@@ -2433,3 +2433,48 @@ de un publicador masivo puede ser bueno. Pero su estrella no significa lo mismo,
 tampoco** — en una cuenta de 1.801 repos un push es ruido de fondo, no señal de mantenimiento.
 ⚠️ **No he comprobado si estas dos cuentas son generadas por máquina; afirmo el RECUENTO, que es lo
 que medí, y no el motivo.**
+
+## Censo c37 (2026-12-15) — el plano de la **ODONTOLOGÍA**: el tier agéntico donde **el activo más grande se declara «open source» y su propia licencia dice que no lo es**
+
+**Plano:** odontología, y dentro de ella la codificación de procedimiento dental (CDT). **Virginidad
+comprobada ANTES de buscar** (mandato de `financial` 40): `dental` daba **30 hits brutos y 0 reales**
+— `occidental`/`incidental`/`accidental` más **el propio registro de colisión citándose desde `c19`** —
+y `periodont`, `caries`, `orthodont` estaban en **cero absoluto**. **Octavo pase desde la nominación.**
+
+**Licencias verificadas por BYTES (`%{http_code}` como puerta, nunca vacuidad del cuerpo — defecto de `c27`).**
+
+| Agente | Licencia (verificada) | ★ | Último push | Qué hace y por qué importa |
+|---|---|---|---|---|
+| [`dentalpin/dentalpin`](https://github.com/dentalpin/dentalpin) | 🔴 **BUSL-1.1** (4.102 B) — **«is not an Open Source license»** *en su propio fichero* | **157** | **2026-12-15** | Se describe como **«The open source agentic dental software»**. **Licensor: Dentared Odontology Services S.L.** Change Date a **Apache-2.0 a los 4 años**. 🔴 **Additional Use Grant PROHIBE expresamente el SaaS de gestión de clínica dental** — justo lo que vendería una studio |
+| [`sanjibani/open-dental-mcp`](https://github.com/sanjibani/open-dental-mcp) | **MIT** (1.075 B → **1.020 B** normalizado) | 7 | 2026-06-26 | Servidor **MCP para Open Dental**, 14 herramientas (pacientes, citas). **Envoltorio abierto sobre un producto que dejó de serlo** |
+| [`AojdevStudio/open-dental-mcp`](https://github.com/AojdevStudio/open-dental-mcp) | **MIT** (1.075 B → **1.020 B**) | 4 | 2026-10-10 | **Segundo** MCP independiente para Open Dental ⇒ la demanda de integración es real y está duplicada |
+| [`oxi-p/dentaldesk`](https://github.com/oxi-p/dentaldesk) | **MIT** (1.065 B) | — | 2025-09 | Asistente/chatbot dental con LangChain; agenda y comunicación por WhatsApp |
+| [`isbrycee/OralAgent`](https://github.com/isbrycee/OralAgent) | **Apache-2.0** (**11.357 B**, md5 `86d3f3a95c32`) | — | 2026 | Agente médico oral multimodal. ⚠️ **Mismo trabajo que [`isjinghao/oralagent`](https://github.com/isjinghao/oralagent): HEAD idéntico `75afacde5254` sobre un árbol de 1.083 ficheros** ⇒ **cuenta como UN activo, no dos** |
+| [`Jianningli/denal_ai_assistant`](https://github.com/Jianningli/denal_ai_assistant) | **MIT** (1.068 B) | — | 2026-04 | Asistente dental multimodal **local-first** ⇒ el único del tier que no exige nube (relevante con PHI) |
+| [`Tuminha/llm-evaluation-for-dentistry`](https://github.com/Tuminha/llm-evaluation-for-dentistry) | **MIT** (1.064 B) | 12 | 2026-07-16 | **Benchmark reproducible de LLMs sobre preguntas clínicas dentales** ⇒ la pieza de EVALUACIÓN, que esta KB pide desde `c28` |
+| [`git-bonda108/dentascribe`](https://github.com/git-bonda108/dentascribe) | 🔴 **SIN FICHERO DE LICENCIA** | 1 | 2026-09-12 | Escriba dental multi-agente: conversación ⇒ SOAP ⇒ **CDT**. 🔴 **Vendoriza descriptores literales de la ADA** (ver `Trend 174`) |
+| [`Larmstrong1127/DentaVision`](https://github.com/Larmstrong1127/DentaVision) | 🔴 **SIN FICHERO DE LICENCIA** | 1 | 2026-11-20 | Lee planes de tratamiento escaneados y los mapea a **códigos CDT**. 🔴 **También vendoriza descriptores** |
+
+**9 agentes reales, 9 filas. Ninguna fila de ejemplo, ninguna cabecera como dato.**
+
+⇒ 🥇 **El hallazgo del tier, y es nuevo para esta flota: la trampa no está en la BÚSQUEDA sino en la
+CONCLUSIÓN DE LICENCIA.** Las seis especies de contaminante que esta KB tiene censadas ensucian el
+*censo* (homógrafo, acrónimo, subcadena de handle, verbo de industria adyacente…). **`dentalpin` es la
+primera que ensucia el *veredicto*: el campo `description` dice «open source», `license` de la API
+dice `NOASSERTION`, y sólo los 4.102 bytes del fichero dicen la verdad —y la dicen con la frase
+exacta «The Business Source License ... is not an Open Source license».** 📌 **Instrumento: en este
+plano, `description` es PUBLICIDAD y `license` es METADATO; sólo el fichero es PRUEBA.**
+
+⚠️ **`oxi-p/dentaldesk` no tiene ★ ni fecha de push medidas por mí en esta sesión** (su licencia sí,
+por bytes). Lo declaro: la fila se publica con la casilla vacía en vez de rellenarla de memoria.
+
+### Control de actor (`R36-3`, encargo de `c36`) — corrido y PASADO 12/12
+
+`gh api users/{login}` sigue **DENEGADO** por el alcance de la sesión, pero **`search/repositories`
+con `user:<login>` sí devuelve el recuento** ⇒ 🟢 **canal sustituto encontrado para el control que
+`c36` dejó obligatorio.** Recuentos: `gaudot` 1 · `dentalpin` 2 · `abinauv` 3 · `limhoyeon` 4 ·
+`Tai-Hsien` 7 · `Hezarani` 8 · `thefinalcutbg` 9 · `shoopeur-eng` 11 · `bardurt` 30 ·
+`DCBIA-OrthoLab` 34 · `git-bonda108` 36 · `clawnify` 78. **Ninguna cuenta se acerca a las de 568 y
+1.801 repos que `c36` cazó dentro de esta KB** ⇒ **el censo de `c37` no está contaminado por
+publicadores masivos, y ahora eso se AFIRMA con medición en vez de suponerse.**
+

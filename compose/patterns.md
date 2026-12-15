@@ -4668,3 +4668,128 @@ histórica del cliente y re-interpretarla bajo cada edición de tabla, con el re
 qué edición produjo cada categoría. `breakpoint-drift` hace el núcleo estadístico con **0★ y
 GPL-2.0**; **lo que falta es el envoltorio de servicio y la trazabilidad**, igual que en `c28` y
 `c30` el hueco estaba en la capa que ACTÚA, no en la que calcula.
+
+---
+
+## c37 · Recetas del plano de la **ODONTOLOGÍA**
+
+### 🧾 Boletín de notas del sobre `c37` — sellado `116bbd331f4e` (8.721 B), 2026-12-15T22:34:39Z, antes de la primera `WebSearch`
+
+| id | Veredicto | Medición |
+|---|---|---|
+| `37-P1` | ✅ **ACIERTA, y dos veces** | Open Dental **GPL ⇒ propietaria en v24.4** (mar-2025); `dentalpin` se anuncia «open source» con **BUSL-1.1** que dice *«is not an Open Source license»* |
+| `37-P2` | ✅ **ACIERTA POR SU FALSADOR SELLADO** ⚠️ *con reserva publicada* | Ningún repo **permisivo** vendoriza descriptores (el MIT lleva 1 código y 0 descriptores). 🔴 **Pero la prosa sin acotar es FALSA: los descriptores SÍ aparecen, en los 2 repos SIN licencia.** n = 3 |
+| `37-P3` | ❌ **FALLA** *(par excluyente, resuelto como estaba declarado)* | **5 repos vivos** ≥ 4 |
+| `37-P4` | ✅ **ACIERTA, y no trivialmente** | Imagen = **76,3 %** (> 60 %, y < 90 %, que era mi propio umbral de trivialidad) |
+| `37-P5` | ⚠️ **AMBIGUO POR MI PROPIO SELLADO** | **10/10** frontera laxa · **5/10** estricta. **Tercer pase en que la DEFINICIÓN decide el veredicto** ⇒ arreglo en `Trend 176` |
+| `37-P6` | ❌ **FALLA, y en dirección CONTRARIA** | Imagen mantiene **39,2 %** contra **29,1 %** de gestión: mejor, no peor. **Sustituto medido en `Trend 173`** |
+| `37-P7` | ✅ **ACIERTA — especie y conjunto de comparación** | `cdt` = 6.349, cabeza = toolbar macOS, **subcadena de handle**, **Delaunay**, toolchain, toolkit EOSIO; `caries` limpio. 🔴 **La enumeración de dominios falló en parte** |
+| `37-P8` | ❌ **FALLA — y la refutación vale más que el acierto** | `Hezarani/toothnotation`: **MIT, vivo, DOI, PyPI, 293 tests, 0★** |
+| `37-P9` | ✅ **ACIERTA** | Exclusión documentada en **2 regiones** (ONC/ADA y RDC 15/2012 de ANVISA) |
+| `37-P10` | ◐ **MITAD** | 4/4 regiones colocadas ✅ · **ninguna región resultó desierta** ❌ (sí **China y Japón** dentro de APAC, `G37-4`) |
+| `37-P11` | ✅ **ACIERTA** | `odontología` = **0** · `odontologia` = **2.497** |
+| `37-P12` | ✅ **ACIERTA (9º pase)** | `ada.org` y `opendental.com` → **ENOTFOUND** |
+| `37-P13` | 📐 *instrumento, NO insight* | `curl -sI` = **403 en 5/5**, incluido un handle inventado; `ls-remote` acierta 5/5 |
+| `37-P14` | ❌ **FALLA** | **0 esponjas en 268 repos** |
+
+**6 aciertos · 4 fallos · 1 ambiguo por sellado propio · 1 mitad · 2 instrumentos.** 🥇 **Los dos
+hallazgos mayores del pase (`Trend 173` y `Trend 175`) salieron de predicciones FALLIDAS, no de las
+acertadas.**
+
+### `P37-1` — 🥇 Lector de panorámica/CBCT desplegable: **extensión de plataforma, nunca repo de paper**
+
+**Por qué esta forma:** medido en este pase, los plugins de plataforma mantienen el **92,8 %** de sus
+estrellas y los repos de paper el **29,2 %** (controlado por edad y por corte de ★).
+
+1. **Base 3D/CBCT:** [`gaudot/SlicerDentalSegmentator`](https://github.com/gaudot/SlicerDentalSegmentator)
+   — **Apache-2.0 verificado por bytes (10.762 B)**, 212★, push 2026-12-14. Segmentación automática de
+   CT/CBCT **como extensión de 3D Slicer**, que es software clínico ya desplegado en hospitales.
+2. **Base de escaneo intraoral:** [`Tai-Hsien/MeshSegNet`](https://github.com/Tai-Hsien/MeshSegNet) —
+   **MIT verificado (1.219 B)**, 335★, push 2026-12-07. **El mayor activo permisivo y vivo del plano.**
+3. **Numeración de dientes:** [`Hezarani/toothnotation`](https://github.com/Hezarani/toothnotation) —
+   **MIT**, FDI como clave canónica, **293 tests**. **No la reescribáis: `pip install toothnotation`.**
+4. **Pegamento agéntico:** [`isbrycee/OralAgent`](https://github.com/isbrycee/OralAgent) (Apache-2.0)
+   para la capa de razonamiento multimodal.
+5. ⛔ **NO partir de** `ToothGroupNetwork` (351★, **sin licencia**), `ErdanC/...CBCT` (288★, **sin
+   licencia**) ni `DENTEX` (126★, **sin licencia**) — se citan como referencia y punto de comparación,
+   **jamás se empaquetan**.
+
+⚠️ **Puerta de licencia de la semana uno:** `SlicerAutomatedDentalTools` es **3D Slicer CSLA v1.0**
+(«BSD style **with extensions**», Brigham 2005), **no BSD liso**. Si se empaqueta, se lee antes.
+
+### `P37-2` — 🥇 La API FHIR del pagador dental (North America) — **el encargo con plazo ya vencido**
+
+**El hueco, en una frase:** `CMS-0057-F` obliga a los **Dental MCP** a exponer API FHIR (Medi-Cal:
+**2026-01-01, fecha pasada**), pero los sistemas dentales **crecieron fuera del ONC Health IT
+Certification Program** por declaración de la propia ADA ⇒ **no hay EHR dental certificado debajo que
+sirva de sustrato.**
+
+1. **Capa de lectura:** mapear el esquema del sistema de gestión dental a los recursos FHIR del
+   requisito. **Open Dental es propietario pero expone API y base de datos** ⇒ la integración es la vía.
+2. **Punto de partida gratis y ya escrito:** los **dos** servidores MCP MIT independientes contra Open
+   Dental ([`sanjibani`](https://github.com/sanjibani/open-dental-mcp),
+   [`AojdevStudio`](https://github.com/AojdevStudio/open-dental-mcp)). **Que existan dos prueba que la
+   demanda de integración es real.**
+3. 🔴 **Codificación: usar NÚMEROS de CDT, nunca la tabla.** Ver `P37-3`.
+4. **Entregable facturable:** el **pipeline de evidencia por decisión** (versión de modelo, entradas,
+   resultado de guardarraíl, anulación humana) que `financial` 40 identificó como hueco en seguros —
+   **aquí el obligado ya está en incumplimiento de plazo, que es mejor argumento de venta que una norma
+   futura.**
+
+### `P37-3` — ⛔ **Antirreceta de codificación dental: cómo NO heredar un problema de copyright**
+
+**Medido en este pase (`Trend 174`), sobre 3 repos clonados y leídos:**
+
+| | Licencia | Códigos | Descriptores ADA |
+|---|---|---|---|
+| `shoopeur-eng/realdentalcosts-rs` | **MIT** | 1 | 🟢 ninguno |
+| `git-bonda108/dentascribe` | 🔴 ninguna | 58 | 🔴 literales |
+| `Larmstrong1127/DentaVision` | 🔴 ninguna | 36 | 🔴 literales |
+
+**La regla, y es de abogado antes que de ingeniero:** la **CDT es obligatoria por ley (conjunto de
+códigos HIPAA), de pago y sin sustituto libre**. El **identificador** (`D1110`) es un hecho corto; **el
+descriptor** («prophylaxis - adult») es el texto que la ADA licencia.
+⇒ ✅ **Almacenad y transmitid el código. Obtened el descriptor de la licencia CDT del CLIENTE, en
+tiempo de ejecución, desde una tabla que el cliente posee.** ⛔ **Nunca vendoricéis la tabla en el
+repositorio, ni la pidáis a un LLM: un modelo recita los descriptores de memoria y el resultado es el
+mismo texto sin licencia, con una capa más de deniability.**
+⚠️ **No pude cotejar la CDT contra el original (`ada.org` ENOTFOUND, `G37-1`): la ausencia de
+descriptores se midió por FORMA (número sin texto adyacente), no por cotejo.**
+
+### `P37-4` — El odontograma permisivo en el idioma del cliente (LATAM)
+
+1. **UI de ficha clínica:** [`bardurt/odontograma`](https://github.com/bardurt/odontograma) (**MIT
+   verificado 1.072 B, 76★**) o [`Joabsonlg/odontograma`](https://github.com/Joabsonlg/odontograma)
+   (**MIT 1.070 B**, README en portugués).
+2. **Captura en backend Django:** [`Xpertik/xpertik-odontograma`](https://github.com/Xpertik/xpertik-odontograma)
+   (**MIT**), campo y widget que ya hablan **FDI/ISO 3950**.
+3. **Conversión de notación:** `toothnotation` (MIT) entre FDI, Universal y Palmer — **necesaria en
+   cuanto el cliente tenga un pagador o un equipo en EEUU, que numera 1–32.**
+4. **Base de gestión:** [`clawnify/OpenDentist`](https://github.com/clawnify/OpenDentist) (MIT, vivo).
+5. **Encuadre regulatorio:** vender a la **clínica** bajo **RDC 1.002/2025**, con la trazabilidad de
+   `CFM 2.454/2026` por delante — **no al pagador.**
+
+⇒ **Las cinco piezas son MIT y cuatro de las cinco hablan español o portugués nativamente.** Es la
+combinación permisiva más limpia que esta KB ha publicado para LATAM en 37 pases.
+
+### `P37-5` — 📐 Receta de INSTRUMENTO: censar por **identificador de norma**, no sólo por palabra de tema
+
+**Nace de un fallo mío (`37-P8`) y es la más barata de aplicar de todo el pase.**
+
+```
+# MAL: cinco consultas temáticas sobre un plano donde el activo EXISTE
+tooth numbering conversion   -> 0
+dental notation converter    -> 0
+quadrant tooth number library-> 0
+
+# BIEN: una consulta por el NÚMERO DE LA NORMA
+ISO 3950                     -> 4 resultados, 3 on-plane, 1 MIT con DOI y 293 tests
+```
+
+**Procedimiento para cualquier plano de cualquier industria:**
+1. Listad las **normas** del plano por su identificador (`ISO 3950`, `ICD-10`, `IRF-PAI`, `CDT`…).
+2. Lanzad **una consulta por identificador**, además de las temáticas.
+3. 🔴 **No ordenéis sólo por ★:** un activo correcto puede tener **0★** y queda empatado con el ruido.
+4. Cruzad con el **par de grafías latinas** (acentuada / sin acentuar) — `odontología` = 0 contra
+   `odontologia` = 2.497 **en este mismo pase**.
+
