@@ -2670,3 +2670,53 @@ cuántas consultas de formato se lancen.** Fueron **6 de formato contra 10 clín
 formato rindieron 215★ frente a 387★ de las 10 clínicas ⇒ **el rendimiento por consulta es MAYOR en
 la capa de infraestructura.** Es una propiedad medida del plano, pero el denominador es dependiente
 del método y **se dice en vez de presentarse como un hecho del mundo.**
+
+## Pase `c43` (2026-12-16) — plano de la **FUNCIÓN RESPIRATORIA / ESPIROMETRÍA**: el suelo de estrellas resulta ser un FILTRO DE MUERTE
+
+**32 repos on-plane ≥ 2★, 438★.** Régimen de licencia de la masa: **sin licencia 363★ (82,9 %)**,
+permisiva 33★ (7,5 %), copyleft 24★ (5,5 %), **no comercial 18★ (4,1 %)**.
+
+### 🥇🥇🥇 El hallazgo estructural: **las estrellas están en los repos MUERTOS y la vida está por DEBAJO del suelo**
+
+**3 de los 32 repos (10,0 % de la masa) tienen push ≤ 12 meses. Ninguno de los tres es permisivo.**
+
+| repo vivo ≥ 2★ | ★ | licencia verificada | push |
+|---|---|---|---|
+| [thlytras/rspiro](https://github.com/thlytras/rspiro) | 24 | 🔴 **GPL (>= 2)** — la API decía `NONE` | 2026-04-11 |
+| [yudaleng/SpiroLLM](https://github.com/yudaleng/SpiroLLM) | 18 | 🔴 **CC BY-NC-SA 4.0** — no comercial | 2026-04-21 |
+| [prabhattripathi9351/COPD_PREDICTION_MODEL](https://github.com/prabhattripathi9351/COPD_PREDICTION_MODEL) | 2 | 🔴 sin licencia | 2026-12-13 |
+
+⇒ **CERO activos on-plane permisivos, vivos y con ≥ 2★. El conjunto está vacío.** Mientras tanto, el
+trabajo vivo y permisivo del plano existe **íntegramente por debajo del suelo de 2★**:
+
+| activo vivo y permisivo (sub-suelo) | ★ | licencia | push | qué es |
+|---|---|---|---|---|
+| [Vanne11/FisioAccess](https://github.com/Vanne11/FisioAccess) | 1 | ✅ MIT | **2026-12-01** | Escritorio Tauri v2 (Rust) + React 19 para adquisición y análisis de señales biomédicas, **espirometría incluida** |
+| [specifica1/copd-cardiometabolic-genetics](https://github.com/specifica1/copd-cardiometabolic-genetics) | 0 | ✅ MIT | **2026-12-14** | genética cardiometabólica en EPOC |
+| [siddharth-32bit/smart-asthma-kit](https://github.com/siddharth-32bit/smart-asthma-kit) | 0 | ✅ MIT | 2026-07-09 | kit de asma instrumentado |
+| [unharshly-harsh/copd_project](https://github.com/unharshly-harsh/copd_project) | 0 | ✅ MIT | 2026-06-26 | proyecto EPOC |
+| [strug-hub/UKBB_spirometry_on_COPD](https://github.com/strug-hub/UKBB_spirometry_on_COPD) | 0 | ✅ MIT | 2025-09-18 | espirometría de UK Biobank sobre EPOC |
+| [RebornTrack970/DLCO-Spirometry](https://github.com/RebornTrack970/DLCO-Spirometry) | 1 | ✅ MIT | 2026-05-20 | 🔴 **árbol de 2 ficheros: `LICENSE` + `index.html`, sin README** |
+
+📌 **LEY DE INSTRUMENTO, y contradice una práctica que esta flota lleva 43 pases aplicando: el suelo
+de estrellas se hereda como PUERTA DE CALIDAD, y en este plano es una PUERTA DE MUERTE.** Las ★ miden
+atención ACUMULADA, que es un stock; el push mide actividad, que es un flujo. **En un plano cuya
+actividad se desplomó hace una década, ordenar por stock selecciona sistemáticamente lo muerto.**
+⇒ **Receta: en planos con cabeza < 100★, el censo se ordena por `pushed_at` ADEMÁS de por ★, o la
+tabla describe un cementerio y lo presenta como catálogo.**
+
+### Los repos fundacionales reales del plano — **las ecuaciones de referencia, y están todas abandonadas**
+
+| repo | ★ | licencia verificada en fuente | push | papel |
+|---|---|---|---|---|
+| [thlytras/rspiro](https://github.com/thlytras/rspiro) | **24** | **GPL (>= 2)** (campo `License:` de `DESCRIPTION`) | 2026-04-11 | **El activo insignia del plano.** Paquete R: ecuaciones GLI-2012, GLI Global y NHANES III |
+| [CPHCRD/gli-2012](https://github.com/CPHCRD/gli-2012) | 5 | 🔴 sin fichero | 2022-12-06 | implementación GLI-2012 |
+| [Automate-Medical/gli2012](https://github.com/Automate-Medical/gli2012) | 3 | ✅ **MIT** (en rama `master`) | 2020-11-30 | **la única implementación GLI PERMISIVA que existe** |
+| [Automate-Medical/gli2017](https://github.com/Automate-Medical/gli2017) | 2 | ✅ **MIT** | 2020-11-26 | GLI-2017 (transferencia de CO) |
+| [Automate-Medical/pft-ig](https://github.com/Automate-Medical/pft-ig) | 3 | 🔴 **sin fichero de licencia** | 2025-03-08 | **Guía de implementación HL7 FHIR para pruebas de función pulmonar** |
+| [snousias/avatree](https://github.com/snousias/avatree) | 20 | 🔴 sin fichero | 2020-04-06 | AVATREE: modelado computacional de árbol de vía aérea anatómicamente válido (PLoS ONE 2020) |
+| [pefura/lung-function](https://github.com/pefura/lung-function) | 1 | GPL-3.0 | 2026-08-05 | 🥇 índices espirométricos previstos, LLN y z-score **para cameruneses y otros africanos negros** |
+
+🔴 **La única implementación GLI permisiva del mundo lleva SIN TOCAR DESDE NOVIEMBRE DE 2020**, y el
+cuerpo que publica la norma (ATS/ERS/GLI) **no publica código: `global lung function initiative`
+devuelve 2 repos y los dos son de la MISMA empresa privada.** Ésa es la base de `43-P5`.

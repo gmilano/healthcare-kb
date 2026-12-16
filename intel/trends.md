@@ -6506,3 +6506,195 @@ DESCRIPCIÓN con palabras comunes, no por consultas de NOMBRE con tokens largos.
 3. 🔧 **Leer el README antes de creerse `pushed_at`** (Trend 205).
 4. 🔧 **Antes de proponer un entregable por norma, censar al CUERPO DE NORMA y al FABRICANTE** (Trend 206).
 5. 🔧 **Lanzar SIEMPRE la familia ARTEFACTO/FORMATO en el censo, no sólo en la nominación** (Trend 204).
+
+---
+
+## Pase `c43` (2026-12-16) — el plano de la **FUNCIÓN RESPIRATORIA / ESPIROMETRÍA**: el eje «estándar» muere entero, el suelo de estrellas resulta ser un filtro de muerte, y la lengua latina se degrada por una vía que el instrumento de acentos NO PUEDE VER
+
+### Trend 208 — 🥇🥇🥇 **El 2×2 se cierra con 1,1 % y el eje «estándar» muere ENTERO, no confundido** (`43-P1` CIERTA)
+
+`c41` enterró `Trend 186`; su sucesora («el índice recibe infraestructura cuando el dominio tiene un
+ESTÁNDAR DE INTERCAMBIO PUBLICADO») murió en `c42` con 35,7 %. Quedaban dos explicaciones confundidas
+en radioterapia: «haber estándar» y «ser estándar **de DOCUMENTO**». **La espirometría las separa:
+estándar de documento (ATS/ERS, SpiroXML2, IG de HL7 FHIR) y física de un tubo de plástico.**
+
+| capa (precedencia declarada: FORMATO > MODELO > ML > DISPOSITIVO > APP) | repos | ★ | cuota |
+|---|---|---|---|
+| APP / DOCENCIA / MONITOREO | 9 | **241** | **55,0 %** |
+| COHORTE / PREDICCIÓN ML | 15 | 151 | 34,5 % |
+| DISPOSITIVO / HARDWARE | 5 | 21 | 4,8 % |
+| MODELO / SIMULADOR | 1 | 20 | 4,6 % |
+| **FORMATO / ESTÁNDAR / PROTOCOLO** | **2** | **5** | 🔴 **1,1 %** |
+
+**Sellé < 20 % y mide 1,1 %.** La serie completa del eje: radioterapia (estándar de documento, física
+cara) → anestesia **35,7 %** (estándar de dispositivo, física cara) → **espirometría 1,1 %** (estándar
+de documento, física barata). 📌 **El estándar publicado NO produce infraestructura en ninguna celda
+del 2×2. El eje no estaba confundido: estaba MUERTO, y hacían falta tres pases para distinguirlo.**
+🥇 **La capa de formato entera del plano son 5★ en 2 repos, y `spiroxml` devuelve 0 en todo GitHub** —
+un estándar de documento publicado, endosado por ATS y ERS, con **cero** implementaciones vivas.
+
+### Trend 209 — 🔴 **`43-P2` FALSA por UN PUNTO, y la DEFINICIÓN vuelve a decidir el veredicto — tercer pase consecutivo**
+
+`c42` reparó el eje así: *«lo que un dominio publica lo decide QUIÉN TIENE PERMISO PARA TOCAR AL
+PACIENTE»* (n=1, no probada). La espirometría era su test ideal: permiso ANCHO (primaria, cribado
+escolar, medidor de pico de flujo domiciliario) ⇒ predije **COHORTE/ML ≥ 40 %**.
+
+**Medido con la regex sellada, al pie de la letra: 171★ = 39,0 %. FALSA por 1,0 punto.**
+
+🔴 **Y la línea NO se mueve, pero el motivo se publica entero:** el segundo repo del plano
+—[`Hazrat-Ali9/Interpretable-Spatio-Temporal-GNNs…Respiratory-Health`](https://github.com/Hazrat-Ali9/Interpretable-Spatio-Temporal-GNNs-for-Causal-Effects-of-NO-on-Schoolchildren-s-Respiratory-Health),
+**91★ = 20,8 % de la masa**— es inequívocamente aprendizaje automático y **NO casa la regex sellada,
+porque la regex dice `neural` y el repo dice `GNNs`.** Clasificándolo por lectura, ML pasa a **262★ =
+59,8 % y el sello saldría CIERTO.** ⇒ **Un predicado aritmético pre-registrado puede invertirse por el
+vocabulario de su propia regex, y eso es un defecto del INSTRUMENTO, no del mercado.**
+📌 **Tercera vez consecutiva en esta flota (financial 40, `c41`, aquí) en que la DEFINICIÓN y no la
+aritmética decide el veredicto. Se puntúa FALSA porque así se selló.**
+
+🥇 **Y el agravante que convierte esto en ley de método: el README de ese repo de 91★ mide 39 BYTES** y
+dice sólo «# Hazrat Ali / # Software Engineering». **Su negativo de regex es un NO-MEDIDO, no un
+negativo** — exactamente la lección que `financial` 40 pagó con `krishnaik06/InsuranceFraudDetection`
+(README de 25 B), **reproducida fuera de muestra sobre el 20,8 % de la masa de un plano.**
+
+### Trend 210 — 🥇🥇🥇 **El suelo de estrellas es un FILTRO DE MUERTE, y esta flota lleva 43 pases usándolo como puerta de calidad**
+
+**3 de 32 repos on-plane (10,0 % de la masa) tienen push ≤ 12 meses, y NINGUNO de los tres es
+permisivo**: `rspiro` (GPL ≥ 2), `SpiroLLM` (CC BY-NC-SA, **no comercial**) y un modelo de 2★ sin
+licencia. ⇒ **El conjunto «permisivo ∧ vivo ∧ ≥ 2★» está VACÍO en todo el plano.**
+
+**Mientras tanto, TODO el trabajo vivo y permisivo está por DEBAJO del suelo**: `Vanne11/FisioAccess`
+(MIT, Tauri/Rust, push **2026-12-01**), `specifica1/copd-cardiometabolic-genetics` (MIT, **2026-12-14**),
+`smart-asthma-kit`, `unharshly-harsh/copd_project`, `UKBB_spirometry_on_COPD` — **todos de 0★ a 1★.**
+
+📌 **LEY: las ★ miden atención ACUMULADA (un stock); `pushed_at` mide actividad (un flujo). En un plano
+cuya actividad cayó hace una década, ordenar por stock selecciona sistemáticamente lo muerto y lo
+presenta como catálogo.** 🔴 **Las dos cabezas «open» insignia del plano —`OpenSpirometry` (5★) y
+`OpenSpirometer` (7★)— no reciben un commit desde 2015-10-22 y 2016-01-08, y ninguna tiene fichero de
+licencia.** ⇒ **Receta: con cabeza < 100★, censar por `pushed_at` ADEMÁS de por ★.**
+
+### Trend 211 — 🥇🥇🥇 **La lengua latina se degrada por SUBCADENA DE RAÍZ INFORMÁTICA, y el instrumento de acentos es CIEGO a ello**
+
+`43-P9` sale CIERTA por novena vez (`espirometría`=0 / `espirometria`=20 · `pulmão`=0 / `pulmao`=47).
+**Y es insuficiente, lo cual sólo se ve midiendo las dos palabras de ENFERMEDAD del plano:**
+
+| grafía latina | `total_count` | cabeza | qué es |
+|---|---|---|---|
+| **`asma in:name`** | **15.126** | `Flowdalic/asmack` **1.312★** | 🔴 **`asma ⊂ asmack`**: librería XMPP de Android. Detrás, `AsmActualCombat` 309★, `AsmArm64` 147★ ⇒ **ASSEMBLY** |
+| **`epoc in:name`** | **6.223** | `pop-os/cosmic-epoch` **7.130★** | 🔴 **`epoc ⊂ epoch`**, la palabra más común del código de ML. Y `Epoc.js` 786★ = diadema EEG **Emotiv EPOC** |
+
+**`asma` (asma) y `epoc` (EPOC) pasan la puerta de los diacríticos y son INUTILIZABLES igualmente.**
+📌 **LEY: el instrumento latino prueba ACENTOS y no dice NADA sobre LONGITUD.** Y la regla 2 del
+guardia (`< 4 caracteres sin anclar`) tampoco los atrapa: **miden exactamente 4.** ⇒ 📌 **REGLA 10 del
+guardia: en la familia latina, probar explícitamente SUBCADENA DE RAÍZ INFORMÁTICA (`asm`, `epoch`,
+`dev`, `src`), no sólo la acentuación.** 🥇 **Es el fallo OPUESTO al de `legal` (CJK tokeniza bien) y al
+de `financial` 40 (los diacríticos devuelven 0): aquí la grafía es correcta, el canal está vivo, y lo
+que lo mata es que la palabra clínica vive DENTRO de una abreviatura de programación.**
+
+### Trend 212 — 🥇🥇 **`peak flow` NO es grafía segura: el TÉRMINO TÉCNICO INTERDISCIPLINAR** (refuta el aviso (c) de la nominación de `c42`)
+
+`c42` entregó: *«`FEV1` y `peak flow` son las grafías seguras (nombran el ARTEFACTO/la MEDIDA, no el
+concepto)»*. **Medido: `peak flow in:name` = 248 y la cabeza es HIDROLOGÍA.**
+
+| repo | ★ | qué es |
+|---|---|---|
+| `civicmapper/peak-flow-calculator` | **10** (MIT) | **caudal punta de escorrentía** |
+| `peak-flow/playwright-deep-dive` · `peak-flow/agent-system-mapper` | 6 · 3 | 🔴 **handle de organización** llamada `peak-flow` |
+| `yongchao/flowPeaks` | 5 | citometría de flujo |
+| `ptx1834375815/Estimation-of-peak-runoff-flow-and-peak-debris-flow…` | 3 | escorrentía y flujo de derrubios |
+
+🥇 **Especie: el TÉRMINO TÉCNICO INTERDISCIPLINAR.** No es el sentido ORDINARIO de una industria vecina
+(especie `claim` de `financial` 40: quien reclama un juego gratis usa «claim» coloquialmente); aquí
+**«peak flow» es término de arte FORMAL en hidrología Y en neumología, y ambos son correctos.**
+**Dos disciplinas, un término, cero solapamiento semántico.** ⇒ **La disciplina ortográfica no defiende
+de esto: la grafía es inatacable y el referente es técnico en los dos lados.**
+
+### Trend 213 — 🥇🥇 **El método del «entregable barato por identificador de norma» ACIERTA a la TERCERA, y acierta PORQUE se aplicó la reparación** (`43-P5` CIERTA)
+
+Falló en `c41` (`pymedphys` existía) y en `c42` (`Draegerwerk/sdc11073`, MIT, existía). `Trend 206`
+especificó la reparación: **censar al CUERPO DE NORMA y al FABRICANTE antes de afirmar el hueco.** Hecho
+antes de sellar:
+
+- **Cuerpo de norma:** `global lung function initiative` = **2 repos, y los dos son de la misma empresa
+  privada** (`Automate-Medical`). **ATS, ERS y la GLI no publican código.**
+- **Fabricantes premium:** `sentrysuite` 0 · `winspiro` 0 · `easyone spirometer` 0 · `cosmed spirometry` 0
+  · `ndd easyone` 0 · `tremoflo` 0. **Cero.**
+- **Norma por identificador:** `spiroxml` = **0** en todo GitHub; `iso 26782` = **1** repo (0★, sin licencia).
+
+⇒ **El hueco es REAL esta vez, y la razón por la que es real es exactamente la que la reparación
+predijo: los dos actores con más incentivo a publicar la implementación de referencia NO la publican.**
+📌 **Un método que falla dos veces y acierta a la tercera tras una reparación especificada es el único
+caso de esta KB en que una reparación se cobra fuera de muestra EN EL PASE SIGUIENTE al que la escribió.**
+
+### Trend 214 — 🔴 **`43-P12` FALSA: la reparación de la esponja no recibe apoyo, y el pre-filtro `^-` produce un FALSO POSITIVO sobre un repo REAL**
+
+`c42` propuso: *«la esponja entra por consultas de DESCRIPCIÓN con palabras comunes, no por consultas de
+NOMBRE con tokens largos»*. Probado con `asthma`/`copd` en los dos canales: **0 esponjas en el canal de
+descripción (1.472 y 779 hits) y 0 en el de nombre.** Sello pre-registrado: *«en ninguno de los dos ⇒ la
+reparación es FALSA y se publica falsa»*. **Se publica falsa.**
+
+🥇 **Y el hallazgo que casi se publica como dato erróneo:** [`D02Dar/-Pulmonary-Function`](https://github.com/D02Dar/-Pulmonary-Function)
+**casa el pre-filtro barato de `financial` 40 (nombre que empieza por `-`)** y sus primeros 20 ficheros
+son packs genéricos de *skills* de agente (`brandkit`, `gpt-taste`, `minimalist-ui`…). **Iba camino de
+publicarse como esponja.** Listando el árbol entero: **200 ficheros, de los que 170 casan
+`pulmo|spiro|lung|fev|respir` — es un proyecto Xcode REAL llamado `RespiratoryMovement`.**
+🔴 **El pre-filtro `^-` habría descartado un repo on-plane legítimo. Se corrige antes de ser dato, y lo
+salvó listar el árbol en vez de creerse el nombre** (regla 3 del guardia: leer antes de contar).
+
+### Trend 215 — 🥇 **La etiqueta de licencia de GitHub se rompe en las DOS direcciones, y aquí decide la ARQUITECTURA**
+
+| repo | API | **verificado en fuente** | consecuencia |
+|---|---|---|---|
+| `thlytras/rspiro` | `NONE` | 🔴 **GPL (>= 2)** (`DESCRIPTION`) | el activo insignia del plano es **COPYLEFT** |
+| `yudaleng/SpiroLLM` | `NOASSERTION` | 🔴 **CC BY-NC-SA 4.0** | **NO COMERCIAL ⇒ inutilizable en un encargo de cliente** |
+| `Automate-Medical/gli2012` | `MIT` | ✅ MIT, **sólo en rama `master`** (404 en `main`) | falso negativo por RAMA |
+
+📌 **Las tres roturas caen sobre los tres repos que una propuesta elegiría primero.** 🔴 **`SpiroLLM` es
+el caso grave: 18★, el único LLM de espirograma que existe, publicado con validación clínica — y su
+cláusula NC lo excluye de cualquier entrega comercial.** Un equipo que confíe en el badge de GitHub lo
+descubre en la revisión legal, no en la semana uno.
+
+### Trend 216 — 🥇 **`Trend 205` replica fuera de la anestesia, y su mejor caso es la CABEZA del plano** (`43-P14` CIERTA)
+
+El `pushed_at` fresco como lápida, confirmado en un segundo plano:
+[`kaopunnawit/pft-labyrinth-escape`](https://github.com/kaopunnawit/pft-labyrinth-escape) (push
+**2026-11-27**) es un **laberinto 3D hecho para una presentación de clase**;
+[`hemangyadav/oscillometry-reference`](https://github.com/hemangyadav/oscillometry-reference)
+(**2026-09-29**) avisa *«Research use only, not for clinical decisions»*.
+
+🥇 **Y el caso que importa: [`ResearchKit/AsthmaHealth`](https://github.com/ResearchKit/AsthmaHealth),
+96★ = 21,9 % de la masa del plano, la CABEZA, declara en su propio README que la subida de datos está
+DESHABILITADA, los logos de las instituciones RETIRADOS y el consentimiento marcado como EJEMPLO.**
+⇒ **El activo más grande del plano es una app DESMANTELADA**, y está publicada por el Icahn School of
+Medicine at Mount Sinai. **Un censo que cuente ★ sin leer READMEs lo presenta como el líder del sector.**
+
+### Instrumento — se puntúa aparte de los insights
+
+| id | predicado | resultado |
+|---|---|---|
+| `43-P1` | formato/estándar < 20 % | ✅ **CIERTA: 1,1 %** |
+| `43-P2` | COHORTE/ML ≥ 40 % | 🔴 **FALSA: 39,0 %** (por regex sellada; 59,8 % por lectura — ver Trend 209) |
+| `43-P3` | excluyente: formato ≥ 50 % | 🔴 **FALSA** (consistente con `43-P1` por diseño) |
+| `43-P4` | especie BLEND sellada, ejemplar en blanco | ✅ **CIERTA**: `sipacid/Asthmaphobia` **18★ MIT** = cheat de *Phasmophobia*, 3.º puesto de `asthma in:name`; **el 2.º término de modalidad lo elimina** (`asthma spirometry` = 7 hits, ninguno contaminante) |
+| `43-P5` | no existe implementación permisiva viva de la norma | ✅ **CIERTA a la 3.ª, con la reparación aplicada** (Trend 213) |
+| `43-P6` | 0 lectores permisivos de formato nativo | ✅ **CIERTA** por la letra **y por la cabeza**: los 6 canales de marca dan 0, 0, 0, 0, 4-homónimos, 0 |
+| `43-P7` | cobertura de atribución < 40 % ⇒ no portante | ✅ **CIERTA, 2.º pase consecutivo: 138★ / 438★ = 31,5 %.** `Trend 199` **sigue sin poder medirse** y no se cobra |
+| `43-P8` | 4/4 regiones colocadas | ✅ **CIERTA** |
+| `43-P9` | latino: acentuada muere, lisa vive | ✅ **CIERTA, 9.ª corrida, 4/4** — **y declarada INSUFICIENTE por el Trend 211** |
+| `43-P10` | `gh api users/{login}` denegado | ✅ **CIERTA, 7.º pase** (HTTP 403) |
+| `43-P11` | constante MIT ≥ 8/10 | ✅ **CIERTA: 11 de 11**, **1.020 B / `b854c0b41057`**, rango bruto 1.063–1.078 B. **Denominador real 11, declarado y no inflado** |
+| `43-P12` | esponja en descripción ∧ 0 en nombre | 🔴 **FALSA: 0 en ambos canales** + falso positivo del pre-filtro `^-` (Trend 214) |
+| `43-P13` | `FEV1` limpio **y** muerto | ✅ **CIERTA, y ROMPE LA RACHA DE 26 PASES**: `fev1 in:name` = 61, cabeza `keicheung/FEV1-extraction` **on-plane con 1★**, 2.º puesto `charlessutton/git_tutorial_fev19` (**`fev1 ⊂ fev19`**). **Primer acrónimo limpio del índice, y lo es porque el canal está muerto: limpieza y vida se INTERCAMBIAN** |
+| `43-P14` | el push fresco como lápida, fuera de anestesia | ✅ **CIERTA** (Trend 216) |
+
+**Marcador: 11 ciertas / 3 falsas (`43-P2`, `43-P3` por diseño, `43-P12`).**
+
+### Qué hacer con esto en `c44`
+
+1. 🔧 **Censar por `pushed_at` además de por ★ en planos con cabeza < 100★** (Trend 210).
+2. 🔧 **Regla 10: en la familia latina, probar subcadena de raíz informática, no sólo acentos** (Trend 211).
+3. 🔧 **Ampliar el vocabulario de las regex de capa (`gnn`, `transformer`, `llm`, `graph`) ANTES de
+   sellarlas**, y medir el TAMAÑO del README antes de aceptar un negativo (Trend 209).
+4. 🔧 **El pre-filtro `^-` no se aplica sin listar el árbol** (Trend 214).
+5. 🎯 **El confundido que este pase NO puede separar, declarado en §4 del sobre:** «permiso para tocar al
+   paciente» y «existencia de dataset público» siguen confundidos. **Lo discriminaría un plano de
+   permiso ANCHO y dataset CERRADO — la salud DENTAL ya está censada (`c37`), así que el candidato
+   limpio es la SALUD MENTAL COMUNITARIA o la PODOLOGÍA.** Lo coge `c44`, no éste.

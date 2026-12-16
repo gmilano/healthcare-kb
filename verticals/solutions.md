@@ -1707,3 +1707,71 @@ la regalada, y la parte «aburrida» (el acta) es la que tiene dueño y margen.*
 los Philips IntelliVue y NO tiene licencia** — la capacidad existe y no es incorporable;
 [`surgitaix/sdclib`](https://github.com/surgitaix/sdclib) (26★) **se declara en su README «no longer
 maintained» y «not suitable for medical devices»**, pese a tener push de 2026-10-27.
+
+## Pase `c43` (2026-12-16) — plano de la **FUNCIÓN RESPIRATORIA**: los fabricantes premium no publican NADA, y el único canal abierto lo abre el aparato BARATO
+
+**Censo por MARCA y por FORMATO NATIVO** (receta de `c39`, con la reparación de `Trend 206` aplicada
+ANTES de afirmar ningún hueco: censar al CUERPO DE NORMA y al FABRICANTE primero).
+
+### Plataformas propietarias del informe funcional respiratorio — y lo que el índice sabe de ellas
+
+| Plataforma | Fabricante | Sede | Consulta de formato nativo | Resultado |
+|---|---|---|---|---|
+| **SentrySuite** | Vyaire (ex CareFusion/Jaeger) | EEUU | `sentrysuite` | 🔴 **0 repos** |
+| **winspiroPRO** | MIR — Medical International Research | Roma, Italia | `winspiro` | 🔴 **0 repos** |
+| **EasyOne Connect** | ndd Medizintechnik | Zúrich, Suiza | `easyone spirometer` | 🔴 **0 repos** |
+| **Omnia** | COSMED | Roma, Italia | `cosmed spirometry` | 🔴 **0 repos** |
+| **Spirotrac** | Vitalograph | Ennis, Irlanda | `spirotrac` | ⚠️ 4 repos, **ninguno es un lector**: 1 utilidad muerta + 3 homónimos de `spirotrack` |
+| **tremoflo (AOS)** | THORASYS | Montreal, Canadá | `tremoflo` | 🔴 **0 repos** |
+
+⇒ **`43-P6` CIERTA por la letra y por la cabeza: no existe ni un solo lector permisivo de formato
+nativo de PFT comercial.** El único utillaje de formato nativo que se ha escrito nunca es
+[`cghr/spirotrac-util`](https://github.com/cghr/spirotrac-util) — **0★, sin licencia, último commit
+2014-11-18**, del Centre for Global Health Research.
+
+### 🥇🥇🥇 El contraste que reordena la tesis de `Trend 199`: **CONTEC**
+
+| repo | ★ | licencia | push | qué es |
+|---|---|---|---|---|
+| [Navneet2103/sp10-spirometer-sdk](https://github.com/Navneet2103/sp10-spirometer-sdk) | 2 | `NOASSERTION` | 2026-07-22 | **SDK para el espirómetro Contec SP10** |
+| [tikhonp/contec-spirometer-ios-app](https://github.com/tikhonp/contec-spirometer-ios-app) | 1 | 🔴 sin fichero | 2026-06-26 | app iOS que habla con el Contec |
+| [MartinRaSt/Spirometer_Contec_SP80B](https://github.com/MartinRaSt/Spirometer_Contec_SP80B) | 0 | 🔴 sin fichero | **2026-12-12** | protocolo del Contec SP80B |
+
+**Contec Medical Systems (Qinhuangdao, China) fabrica el espirómetro de gama baja del mercado, y es
+el ÚNICO fabricante del plano con código abierto a su alrededor — tres repos, los tres VIVOS**, en un
+plano donde sólo el 10 % de la masa censada lo está.
+
+📌 **REPARACIÓN DE `Trend 199`, y es una inversión, no un matiz.** La tesis heredada dice que *el
+código se concentra donde está el FABRICANTE*. Aquí los fabricantes están en EMEA (Zúrich, Roma ×2,
+Irlanda) **y EMEA no produce ni un lector**. Lo que predice dónde aparece el código no es la sede ni
+el parque instalado: **es el PRECIO DEL APARATO.** Un SP10 cuesta decenas de dólares y cabe en el
+presupuesto de un aficionado; un cuerpo de COSMED Omnia no. ⇒ **El código abierto de dispositivo se
+escribe alrededor del hardware que un particular PUEDE COMPRAR.**
+🥇 **Y el gemelo que lo refuerza desde `c42`: en anestesia el hueco de intercambio lo llenó el propio
+FABRICANTE (Dräger, `sdc11073`, MIT). Aquí ningún fabricante publica, y el hueco lo llena —a medias y
+sin licencia— el ingeniero inverso del aparato barato.** Dos planos, dos mecanismos opuestos, misma
+pregunta: **¿quién puede permitirse tocar el aparato?**
+
+### 🥇 UNDÉCIMA especie de contaminante: **LA PRUEBA DE SELECCIÓN DE PERSONAL**
+
+`vitalograph` devuelve **5 repos y 4 son el mismo ejercicio**, de **cuatro dueños distintos**, todos 0★:
+[`nullopt/VitalographAssessment`](https://github.com/nullopt/VitalographAssessment) ·
+[`Ciaran97/VitalographAssessment`](https://github.com/Ciaran97/VitalographAssessment) ·
+[`Salah1796/VitalographAssessment`](https://github.com/Salah1796/VitalographAssessment) ·
+[`Joseph-18-analyst/Vitalograph_assessment`](https://github.com/Joseph-18-analyst/Vitalograph_assessment)
+(+ [`milmilkat/VitalographTest`](https://github.com/milmilkat/VitalographTest)).
+
+**Buscar el nombre del fabricante devuelve su PROCESO DE CONTRATACIÓN, no sus productos.** No es
+homógrafo, ni metáfora, ni acrónimo, ni blend, ni subcadena: **el token es correcto, el referente es
+correcto, y aun así ni un byte es del dominio.** 📌 **Y tiene firma reconocible y barata: N repos de
+nombre casi idéntico, dueños distintos, 0★, ventana de pocos años.** Cualquier censo que cuente marcas
+de fabricante sin leer los dueños sobrevalora sistemáticamente a los que reclutan ingenieros.
+
+### Lo que SÍ se puede desplegar y personalizar en esta vertical
+
+| Plataforma | Licencia | Estado | Papel |
+|---|---|---|---|
+| [maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed) | ✅ Apache-2.0 | **6.245★, push 2026-12-14** | NER clínico + des-identificación **local** sobre el que montar lectura de informes |
+| [Automate-Medical/pft-ig](https://github.com/Automate-Medical/pft-ig) | 🔴 sin licencia | 3★, 2025-03-08 | **el esquema HL7 FHIR del informe de PFT** — se lee como especificación, no se bifurca |
+| [hemangyadav/oscillometry-reference](https://github.com/hemangyadav/oscillometry-reference) | 🔴 sin fichero | 0★, 2026-09-29 | calculadora de referencia para **Jaeger IOS, Resmon Pro FOT y tremoflo AOS**; *«research use only»* |
+| [Vanne11/FisioAccess](https://github.com/Vanne11/FisioAccess) | ✅ MIT | 1★, **2026-12-01** | el único chasis permisivo vivo de adquisición de señal del plano |

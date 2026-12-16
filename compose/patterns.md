@@ -5337,3 +5337,109 @@ invisibles.
 🔴 **Y la regla 8, que nace aquí: antes de declarar un plano virgen, `grep -n` y clasificar cada hit por
 ROL.** En este pase **las 22 apariciones de los tokens de anestesia eran metatexto de la propia KB**
 (`Trend 202`) — el plano estaba virgen y el recuento decía que no.
+
+## Pase `c43` (2026-12-16) — recetas del plano de la **FUNCIÓN RESPIRATORIA**
+
+### `P43-1` — 🥇 **Lector de informe de función pulmonar: `openmed` + esquema `pft-ig` + ecuaciones GLI**
+
+**Por qué entra:** el censo demostró que **no hay agente de espirometría reutilizable** (4 activos
+on-plane, 1 incorporable) **pero sí hay una capa de NLP clínico permisiva, viva y grande.** La
+arquitectura no bifurca un agente de dominio: lo construye sobre sustrato genérico.
+
+```
+[PDF/imagen del informe de PFT del laboratorio]
+   └─> OCR + extracción
+        · drci-foch/OCR_EFR            MIT  (1.020 B verificados)  — OCR de informes de EFR, probado en francés
+   └─> des-identificación + NER clínico
+        · maziyarpanahi/openmed        Apache-2.0  6.245*  push 2026-12-14  — corre en hardware propio
+   └─> normalización a esquema
+        · Automate-Medical/pft-ig      SIN LICENCIA — se LEE como especificacion HL7 FHIR, NO se bifurca
+   └─> z-score / LLN / % predicho
+        · reimplementar GLI-2012 + GLI Global  (ver P43-2: NO se enlaza rspiro)
+   └─> interpretacion ATS/ERS
+        · tjp7rr/dPFT                  Apache-2.0  — patron de arbol de decision, sin push en 34 meses
+```
+
+🔴 **Las dos trampas de licencia de esta receta, medidas y no supuestas:**
+1. **`rspiro` es GPL (>= 2)**, no `NONE` como dice la API ⇒ **no se enlaza en un entregable cerrado.**
+2. **`SpiroLLM` es CC BY-NC-SA 4.0** ⇒ **no entra en un encargo comercial, por buena que sea su
+   validación clínica.** Es el único LLM de espirograma que existe y hay que escribir el sustituto.
+
+### `P43-2` — 🥇🥇 **El entregable barato, y es el único hueco de norma que esta KB ha confirmado a la tercera**
+
+**Qué falta en el mundo:** una librería **permisiva, viva y mantenida** de **ecuaciones de referencia
+espirométricas (GLI-2012 / GLI Global / NHANES III)**.
+
+**Prueba de que el hueco existe** (`43-P5`, con la reparación de `Trend 206` aplicada ANTES):
+
+| actor con incentivo a publicar | qué publica |
+|---|---|
+| **ATS / ERS / GLI** (cuerpo de norma) | 🔴 **nada**: `global lung function initiative` = 2 repos, ambos de una empresa privada |
+| **Vyaire · ndd · COSMED · MIR · Vitalograph · THORASYS** | 🔴 **nada**: 0 repos en los 6 canales de marca |
+| único permisivo existente | `Automate-Medical/gli2012` + `gli2017`, **MIT, abandonados en noviembre de 2020** |
+| único GPL vivo | `thlytras/rspiro` — **copyleft, no enlazable en cerrado** |
+| `spiroxml` / `iso 26782` | **0 repos** / **1 repo de 0★ sin licencia** |
+
+**Alcance de semana uno:** portar GLI-2012 + GLI Global (los coeficientes están publicados en la
+literatura ATS/ERS) a un paquete Apache-2.0 con tests contra `rspiro` **como ORÁCULO EXTERNO, sin
+enlazarlo ni copiar su código** (es GPL: se compara la salida, no se reutiliza la fuente).
+🥇 **El argumento clínico que lo vende, y es de 2026:** el paso a ecuaciones **neutras en raza**
+reclasifica hasta un **19 %** de fumadores negros a clases GOLD peores (COPDGene) e identifica de **2 a
+4 veces** más niños negros con función pulmonar reducida. **Cada laboratorio que migra necesita
+RECALCULAR su histórico, y no hay librería permisiva con la que hacerlo.**
+
+### `P43-3` — 🔧 **Receta de censo: ordenar por `pushed_at`, no sólo por ★**
+
+**Por qué entra:** en este plano **3 de 32 repos ≥ 2★ están vivos (10,0 % de la masa) y los 6 activos
+permisivos vivos tienen entre 0★ y 1★** ⇒ el suelo de estrellas, heredado como puerta de calidad,
+seleccionó lo muerto (`Trend 210`).
+
+```bash
+# Censo por FLUJO, no por STOCK. Dos pasadas, no una.
+gh api -X GET search/repositories -f q="<token> in:name" -f sort=stars  -f order=desc -f per_page=20
+gh api -X GET search/repositories -f q="<token> in:name" -f sort=updated -f order=desc -f per_page=20
+# La segunda pasada es la que encuentra el sustrato PERMISIVO y VIVO en planos con cabeza < 100*.
+```
+
+🔴 **Control obligatorio antes de aceptar un negativo de regex: el TAMAÑO del README.**
+
+```bash
+# Un README de 39 B da el mismo cero que uno que dice que no. NO-MEDIDO != NEGATIVO.
+b=$(curl -fsS "https://raw.githubusercontent.com/$repo/$br/README.md" | wc -c)
+[ "$b" -lt 200 ] && echo "NO-MEDIDO ($b B): clasificar por NOMBRE y declararlo"
+```
+
+### `P43-4` — 🔧 **Guardia de degeneración, regla 10: la familia latina se prueba contra RAÍCES INFORMÁTICAS**
+
+**Por qué entra:** `asma` y `epoc` **pasan la puerta de los diacríticos** (`43-P9`, 9/9) **y son
+inutilizables igualmente** (`Trend 211`): `asma ⊂ asmack`/`AsmArm64` (**assembly**) y `epoc ⊂ epoch`
+(**la palabra más común del código de ML**) + la diadema EEG **Emotiv EPOC**.
+
+```bash
+# Controles PAREADOS para cualquier token clinico latino de 4-6 caracteres.
+for t in asma epoc; do
+  for stem in "" asm epoch dev src lib; do :; done   # 1) acentuada vs lisa  (instrumento c42)
+done
+# 2) NUEVO: es el token subcadena de una raiz de programacion?
+#    asma -> asm | epoc -> epoch | dato -> data | red -> redis/reduce | cura -> curl/cura(slicer)
+# Si lo es, el canal NO se usa sin segundo termino de modalidad, por limpia que sea la grafia.
+```
+
+📌 **Y la regla 9 (`c42`: el nombre de fármaco/órgano/enfermedad no es grafía segura) se CONFIRMA en un
+segundo plano por dos vías**: el blend `Asthmaphobia` (18★ MIT, cheat de *Phasmophobia*) y el término
+técnico interdisciplinar `peak flow` (cabeza = **hidrología**). **Ambos se eliminan con un segundo
+término de modalidad** (`asthma spirometry`, `peak expiratory flow`), que es el arreglo barato.
+
+### `P43-5` — 🔧 **Censo de fabricante: leer los DUEÑOS antes de contar la marca**
+
+**Por qué entra:** `vitalograph` devuelve 5 repos y **4 son el mismo ejercicio de selección de personal,
+de 4 dueños distintos, todos 0★** (undécima especie de contaminante).
+
+**Firma de la especie, barata de comprobar:** *N repos de nombre casi idéntico · dueños distintos ·
+0★ · ventana de pocos años.* ⇒ **Un censo que cuenta marcas sin mirar los dueños sobrevalora
+sistemáticamente al fabricante que RECLUTA INGENIEROS.**
+
+🥇 **Y el corolario que sí es de mercado: el código de dispositivo aparece alrededor del aparato que un
+particular PUEDE COMPRAR.** Contec (Qinhuangdao, gama baja) tiene **3 repos vivos** —`sp10-spirometer-sdk`,
+`contec-spirometer-ios-app`, `Spirometer_Contec_SP80B` (push 2026-12-12)— y los seis fabricantes premium
+tienen **cero**. **Para un piloto de captura de señal, el banco de pruebas es un Contec, no un COSMED.**

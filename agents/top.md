@@ -2690,3 +2690,35 @@ herramienta de privacidad de Windows.** **132★ de codenombre metafórico** —
 📌 **La especificidad no protege: cuanto más distintivo el término clínico, más apetecible como
 codenombre de proyecto.** Para censar este plano, **el fármaco exige segundo término de modalidad**
 (`propofol AND (tci OR pharmacokinetic OR infusion)`), igual que `oncolog` lo exigía en `c41`.
+
+## Pase `c43` (2026-12-16) — plano de la **FUNCIÓN RESPIRATORIA / ESPIROMETRÍA**: la capa agéntica on-plane cabe en cuatro filas y NINGUNA es incorporable
+
+**Censo on-plane:** 32 repos ≥ 2★, **438★**. **Capa agéntica/IA del plano, verificada una por una.**
+🔴 **El hallazgo que manda sobre la tabla: de los 32 repos on-plane, sólo 3 tienen push ≤ 12 meses
+(10,0 % de la masa), y NI UNO de esos tres es permisivo.** La columna de licencia no es decorativa
+aquí: es el motivo por el que esta tabla no se puede usar.
+
+| Agente / activo | Repo | ★ | Licencia **VERIFICADA EN FUENTE** | Push | Qué hace | ¿Incorporable? |
+|---|---|---|---|---|---|---|
+| **SpiroLLM** | [yudaleng/SpiroLLM](https://github.com/yudaleng/SpiroLLM) | **18** | 🔴 **CC BY-NC-SA 4.0** (la API decía `NOASSERTION`) | 2026-04-21 | LLM afinado para leer series temporales de **espirograma** y redactar informe de EPOC; validación clínica | 🔴 **NO — cláusula NO COMERCIAL** |
+| **dPFT** | [tjp7rr/dPFT](https://github.com/tjp7rr/dPFT) | 5 | ✅ **Apache-2.0** (fichero verificado) | 2024-02-13 | Interpretación de pruebas de función pulmonar | ⚠️ sí, pero **sin push en 34 meses** |
+| **OCR_EFR** | [drci-foch/OCR_EFR](https://github.com/drci-foch/OCR_EFR) | 4 | ✅ **MIT** (fichero verificado, 1.020 B) | 2024-12-10 | **OCR de informes de EFR** (épreuves fonctionnelles respiratoires) en francés → datos estructurados | ✅ **sí** |
+| **ai-spirometry-reporter** | [viniciusallmrepo/ai-spirometry-reporter](https://github.com/viniciusallmrepo/ai-spirometry-reporter) | 1 | 🔴 sin fichero de licencia | 2026-01-20 | Generador de informe espirométrico asistido por IA (portugués) | 🔴 no |
+
+**Son CUATRO filas porque son cuatro los activos agénticos on-plane que existen por encima de 0★.**
+No se rellena a cinco: el mínimo de la flota es «5 cuando existen», y aquí **no existen**.
+
+### 🔴 La capa que SÍ es incorporable es la GENÉRICA, no la del plano
+
+Lo contrario de lo que la intuición de dominio sugiere, y se publica así:
+
+| Agente | Repo | ★ | Licencia | Push | Nota |
+|---|---|---|---|---|---|
+| **OpenMed** | [maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed) | **6.245** | ✅ **Apache-2.0** | **2026-12-14** | NER clínico + des-identificación de PII **ejecutable en hardware propio**; el activo permisivo vivo más grande de toda la vertical |
+| **healthcare-agents** | [ajhcs/healthcare-agents](https://github.com/ajhcs/healthcare-agents) | 56 | ✅ **Apache-2.0** | **2026-12-12** | 51 agentes especialistas (packs `SKILL.md`) para administración sanitaria de EEUU |
+| **Awesome-AI-Agents-for-Healthcare** | [AgenticHealthAI/Awesome-AI-Agents-for-Healthcare](https://github.com/AgenticHealthAI/Awesome-AI-Agents-for-Healthcare) | **1.297** | 🔴 **sin fichero de licencia** | 2026-10-02 | Lista curada; **1.297★ y sin licencia**, así que se cita, no se bifurca |
+
+📌 **Lectura para una propuesta: el espirómetro no tiene agente abierto reutilizable, pero la capa de
+NLP clínico sobre la que montarlo sí, y es Apache-2.0 y se empujó esta semana.** La arquitectura que
+sale de aquí no es «bifurcar un agente de espirometría» —no lo hay— sino **`openmed` + el esquema de
+`pft-ig` + ecuaciones GLI reimplementadas**, que es exactamente la receta `P43-1` de `compose/patterns.md`.

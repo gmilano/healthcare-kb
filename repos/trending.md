@@ -8,6 +8,61 @@ updated: 2026-12-16
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-16 (c43) — 🥇🥇🥇 **el suelo de estrellas resulta ser un FILTRO DE MUERTE: las ★ están en los repos abandonados y todo lo vivo y permisivo vive por debajo de 1★**
+
+### 1. 🥇🥇🥇 3 de 32 repos vivos, y ninguno permisivo
+
+Censo on-plane: **32 repos ≥ 2★, 438★.** Con push ≤ 12 meses: **3 (10,0 % de la masa)** —
+[`thlytras/rspiro`](https://github.com/thlytras/rspiro) (24★, **GPL ≥ 2**, la API decía `NONE`),
+[`yudaleng/SpiroLLM`](https://github.com/yudaleng/SpiroLLM) (18★, **CC BY-NC-SA, no comercial**) y un
+modelo de 2★ sin licencia. ⇒ **El conjunto «permisivo ∧ vivo ∧ ≥ 2★» está VACÍO.**
+
+Las dos cabezas «open» insignia del plano llevan **más de diez años** sin un commit:
+[`SMU-Ubicomp-Lab/OpenSpirometry`](https://github.com/SMU-Ubicomp-Lab/OpenSpirometry) (5★, **2015-10-22**)
+y [`suyashkumar/OpenSpirometer`](https://github.com/suyashkumar/OpenSpirometer) (7★, **2016-01-08**),
+**ninguna con fichero de licencia.**
+
+📌 **LEY: las ★ son un STOCK (atención acumulada) y `pushed_at` un FLUJO. En un plano cuya actividad
+cayó hace una década, ordenar por stock selecciona lo muerto y lo presenta como catálogo.** ⇒ Receta
+`P43-3`: con cabeza < 100★, censar **por `sort=updated` ADEMÁS de por `sort=stars`**.
+
+### 2. 🥇🥇 El sustrato vivo y permisivo existe — enteramente por debajo del suelo
+
+[`Vanne11/FisioAccess`](https://github.com/Vanne11/FisioAccess) **1★ MIT, push 2026-12-01** (Tauri v2 +
+Rust + React 19 para adquisición de señal biomédica, espirometría incluida) ·
+[`specifica1/copd-cardiometabolic-genetics`](https://github.com/specifica1/copd-cardiometabolic-genetics)
+0★ MIT **2026-12-14** · [`siddharth-32bit/smart-asthma-kit`](https://github.com/siddharth-32bit/smart-asthma-kit)
+0★ MIT · [`strug-hub/UKBB_spirometry_on_COPD`](https://github.com/strug-hub/UKBB_spirometry_on_COPD) 0★ MIT.
+🔴 [`RebornTrack970/DLCO-Spirometry`](https://github.com/RebornTrack970/DLCO-Spirometry) (1★ MIT,
+2026-05-20) tiene un **árbol de 2 ficheros: `LICENSE` + `index.html`.**
+
+### 3. 🥇🥇 La capa de FORMATO del plano son 5★ en 2 repos, y `spiroxml` devuelve 0 en todo GitHub
+
+**1,1 % de la masa** (`43-P1` CIERTA, sellada < 20 %). Las ecuaciones de referencia —lo más parecido a
+infraestructura que tiene el plano— están **todas abandonadas**:
+[`Automate-Medical/gli2012`](https://github.com/Automate-Medical/gli2012) (3★, **MIT, sólo en rama
+`master`**, push 2020-11-30), [`gli2017`](https://github.com/Automate-Medical/gli2017) (2★ MIT, 2020-11-26),
+[`CPHCRD/gli-2012`](https://github.com/CPHCRD/gli-2012) (5★, sin licencia, 2022) y
+[`Automate-Medical/pft-ig`](https://github.com/Automate-Medical/pft-ig) (3★, **la guía HL7 FHIR del
+informe de PFT, sin fichero de licencia**).
+
+### 4. 🥇 El único fabricante con código abierto alrededor es el BARATO
+
+**Contec** (Qinhuangdao, China) tiene tres repos **vivos** —
+[`Navneet2103/sp10-spirometer-sdk`](https://github.com/Navneet2103/sp10-spirometer-sdk) (2★),
+[`tikhonp/contec-spirometer-ios-app`](https://github.com/tikhonp/contec-spirometer-ios-app) (1★),
+[`MartinRaSt/Spirometer_Contec_SP80B`](https://github.com/MartinRaSt/Spirometer_Contec_SP80B) (push
+**2026-12-12**)— mientras Vyaire, ndd, COSMED, MIR, Vitalograph y THORASYS suman **cero**.
+📌 **El código de dispositivo se escribe alrededor del aparato que un particular puede COMPRAR**, no del
+que tiene más parque instalado — reparación medida de `Trend 199`.
+
+### 5. 🔴 El pre-filtro `^-` produjo un FALSO POSITIVO, corregido antes de ser dato
+
+[`D02Dar/-Pulmonary-Function`](https://github.com/D02Dar/-Pulmonary-Function) casa el pre-filtro de
+esponjas de `financial` 40 y sus primeros ficheros son packs genéricos de *skills*. **El árbol entero
+tiene 200 ficheros y 170 casan `pulmo|spiro|lung|fev|respir`: es un proyecto Xcode real
+(`RespiratoryMovement`).** ⇒ **El filtro barato habría descartado un repo on-plane legítimo.**
+
 ## 2026-12-16 (c42) — 🥇🥇🥇 **la regla 7 se valida SOLA en el censo de este pase: 10 de 11 repos de infraestructura son INVISIBLES a diez consultas clínicas**
 
 ### 1. 🥇🥇🥇 La prueba que `c41` no podía diseñarse, y la regla 7 la pasa dos veces

@@ -1439,6 +1439,37 @@ instrumento de Health Canada para IA en radioterapia en este pase.** Es el mismo
 en diálisis: **segundo plano consecutivo en que Canadá tiene código y no tiene instrumento citable.**
 Un encargo canadiense NO se puede presupuestar con esta celda.
 
+#### 🆕 `c43-M-NA` — el plano de la **FUNCIÓN RESPIRATORIA**: la región se lleva la cabeza del plano y está DESMANTELADA, y el encargo lo crea un cambio de ECUACIÓN
+
+| dato | cifra | fuente |
+|---|---|---|
+| médicos que declaran usar IA profesionalmente | **81 %** (más del doble que en la primera medición de la serie) | encuesta AMA 2026 |
+| adopción por segmento | sistemas de salud **27 %** · ambulatorio **18 %** · pagadores **14 %** | Menlo Ventures, citado en panorámica 2026 |
+| cuota del mercado mundial de IA sanitaria | **44,5 %** del total en 2025 | informe de mercado |
+| guía de la FDA sobre ciclo de vida de software de dispositivo con IA | borrador de enero de 2025 **AÚN SIN FINALIZAR** | análisis jurídico 2026 |
+| orden ejecutiva de diciembre de 2025 | enfoque nacional **«mínimamente gravoso»**, con preempción de normas estatales | análisis jurídico |
+| proyectos de ley de IA clínica | **~2 docenas de estados** legislando en 2026 | rastreo de bufete |
+
+**Código on-plane de la región, con afiliación DOCUMENTADA dentro del repo:**
+[`ResearchKit/AsthmaHealth`](https://github.com/ResearchKit/AsthmaHealth) — **96★ = 21,9 % de la masa
+del plano**, copyright **Icahn School of Medicine at Mount Sinai**.
+🔴 **Y es la cabeza del plano y está DESMANTELADA por declaración propia: su README dice que la subida
+de datos está deshabilitada, los logos de las instituciones retirados y el consentimiento marcado como
+EJEMPLO.** ⇒ **Un censo que cuente ★ sin leer READMEs presenta como líder del sector una app apagada.**
+
+🥇 **Opportunities — el encargo NO lo crea la regulación, lo crea un cambio de ECUACIÓN DE REFERENCIA.**
+ATS y ERS endosan las ecuaciones **GLI Global** (neutras en raza). El efecto medido del cambio:
+**hasta un 19 % de fumadores negros se reclasifica a clases GOLD peores** (cohorte COPDGene) y se
+identifica de **2 a 4 veces más niños negros** con función pulmonar reducida. **Todo laboratorio que
+migra tiene que RECALCULAR su histórico** — y la única implementación GLI permisiva del mundo
+(`Automate-Medical/gli2012`, MIT) **está abandonada desde noviembre de 2020**, mientras la única viva
+(`rspiro`) es **GPL ≥ 2 y no se enlaza en un entregable cerrado.** ⇒ **Ése es el expediente: motor de
+recálculo permisivo + informe de impacto por paciente.** Ver `P43-2`.
+
+🔴 **Hueco declarado: CANADÁ.** No se recuperó instrumento canadiense de este plano (ni Health Canada ni
+provincial), pese a que **THORASYS (tremoflo) es de Montreal** y su canal de formato nativo devuelve
+**0 repos**. Un encargo canadiense NO se puede presupuestar con esta celda.
+
 #### Pase `c42` (2026-12-16) — plano de la **ANESTESIA / CUIDADO PERIOPERATORIO**
 
 **La región se lleva la REGULACIÓN y el ENSAYO, y casi nada de código.**
@@ -2848,6 +2879,44 @@ pasó en UN plano. Aquí se rompe.**
 [`dlinrt.eu/products`](https://dlinrt.eu/products) cataloga productos de IA para radioterapia.** Es
 exactamente el «registro centralizado» que pide la revisión de 2026 en *Radiotherapy and Oncology*
 (ver `intel/trends.md`), y **existe ya para el lado COMERCIAL mientras el lado abierto no lo tiene.**
+
+#### 🆕 `c43-M-EMEA` — el plano de la **FUNCIÓN RESPIRATORIA**: la región concentra a TODOS los fabricantes y no produce ni un lector
+
+| dato | cifra | fuente |
+|---|---|---|
+| proveedores sanitarios que usan IA o planean adoptarla | **94 %** | estudio de la Comisión Europea, marzo de 2026 |
+| mapa de proveedores de salud digital | **690 identificados: 196 con sede en la UE-27 frente a 345 en EEUU** | Comisión Europea |
+| mercado de salud digital de la UE | **11.000 M€ (2023) → 61.200 M€ (2035)** | Comisión Europea |
+| países de la UE que declaran diagnóstico asistido por IA | **cerca de tres cuartas partes** | informe de preparación de la OMS Europa, 2026 |
+| marco vinculante | deberes de transparencia, documentación, gestión de riesgo y supervisión humana para alto riesgo | Reglamento de IA de la UE |
+
+🥇🥇 **El hecho estructural de la región, y es una paradoja medida: EMEA es donde viven CASI TODOS los
+fabricantes de espirometría del mundo —ndd (Zúrich), MIR (Roma), COSMED (Roma), Vitalograph (Ennis,
+Irlanda), Schiller (Suiza)— y la región NO PRODUCE NI UN LECTOR DE FORMATO NATIVO.** Los seis canales de
+marca (`sentrysuite`, `winspiro`, `easyone spirometer`, `cosmed spirometry`, `spirotrac`, `tremoflo`)
+suman **cero** repos útiles. ⇒ **`Trend 199` («el código se concentra donde está el fabricante») no se
+sostiene aquí: los fabricantes están, el código no.**
+
+🥇 **Y lo que la región SÍ produce, verificado en fuente:**
+[`drci-foch/OCR_EFR`](https://github.com/drci-foch/OCR_EFR) — **4★, MIT (1.020 B verificados)**, OCR de
+informes de **EFR** (*épreuves fonctionnelles respiratoires*), del **DRCI del Hôpital Foch** (Francia);
+[`snousias/avatree`](https://github.com/snousias/avatree) — 20★, modelado de árbol de vía aérea
+anatómicamente válido, **Universidad de Patras** (Grecia) según la cita de *PLoS ONE* 2020, **sin
+fichero de licencia**; y [`pefura/lung-function`](https://github.com/pefura/lung-function) — GPL-3.0,
+push 2026-08-05, **índices espirométricos previstos, LLN y z-score para CAMERUNESES y otros africanos
+negros**, que es la única pieza de todo el plano que ataca de frente el problema de la ecuación de
+referencia fuera de las poblaciones de la GLI.
+
+🥇 **Opportunities — el AI Act juega A FAVOR en este plano concreto, y conviene decirlo:** la
+interpretación de una prueba funcional es **apoyo a la decisión diagnóstica**, con deberes de
+documentación y supervisión humana, **pero el cuello de botella medido por la Comisión no es la norma:
+es que el 50 % de los proveedores de salud digital del mapa son estadounidenses.** ⇒ El argumento de
+venta europeo es **soberanía del dato y despliegue local** — y para eso
+[`maziyarpanahi/openmed`](https://github.com/maziyarpanahi/openmed) (Apache-2.0, 6.245★, corre en
+hardware propio) es el chasis, no un servicio gestionado fuera de la UE.
+🔴 **El utillaje de formato nativo que existió, existió aquí y está muerto:**
+[`cghr/spirotrac-util`](https://github.com/cghr/spirotrac-util) (Vitalograph Spirotrac) — **0★, sin
+licencia, último commit 2014-11-18.**
 
 #### Pase `c42` (2026-12-16) — plano de la **ANESTESIA / CUIDADO PERIOPERATORIO**
 
@@ -4267,6 +4336,46 @@ región — son presupuestos distintos, y confundirlos es el error de encuadre m
 README NO declara afiliación y `gh api users/{login}` sigue denegado ⇒ NO se le asigna región.**
 Esta celda **decide el veredicto de `41-P7`** (72,0 % con la regla de documentación, 68,3 % sin ella)
 y por eso se escribe en vez de callarse.
+
+#### 🆕 `c43-M-APAC` — el plano de la **FUNCIÓN RESPIRATORIA**: la región gana el plano EN CÓDIGO y lo gana con una licencia que no se puede usar
+
+| dato | cifra | fuente |
+|---|---|---|
+| Corea del Sur | **Ley Marco de IA en vigor desde enero de 2026**: deberes de gestión de riesgo sobre sistemas de alto impacto, sanidad incluida | análisis jurídico 2026 |
+| Singapur | actualización 2026 de las **Guías de IA en Sanidad**, centrada en **asignar responsabilidad** más que en aprobar productos | síntesis Roche |
+| China | codificación en curso de IA médica, privacidad de datos y responsabilidad de plataforma | Hogan Lovells, *LSHC Horizons 2026* |
+| adopción | **46 %** de las organizaciones arrancaron su programa **en los últimos 12 meses**; coste como barrera principal (**67 %**) | HIMSS APAC 2026, 200 respuestas en 13 mercados |
+| expectativa agéntica | **75 %** de los proveedores esperan más productividad de la IA agéntica que de la generativa sola | IDC, febrero de 2026 |
+| 🔴 realidad del despliegue | **sólo ~30 %** de las pruebas de concepto de IA sanitaria en APAC llegan a producción clínica | síntesis Roche |
+
+🥇🥇 **APAC gana el plano en código y no está cerca.** El activo agéntico más avanzado que existe es
+[`yudaleng/SpiroLLM`](https://github.com/yudaleng/SpiroLLM) — **18★, push 2026-04-21**, un LLM afinado
+para leer series temporales de **espirograma** y redactar informe de EPOC, con validación clínica y
+afiliación **DOCUMENTADA EN EL PROPIO README**: *Xidian University*, *Tianjin University of Technology*,
+*Second Hospital of Tianjin Medical University* y *Chinese PLA General Hospital*. A su lado,
+[`wangzlab/COPD_multiomics`](https://github.com/wangzlab/COPD_multiomics) (35★) es el mayor repo de
+cohorte del plano (afiliación **no documentada** en el repo ⇒ no se afirma región para él).
+
+🔴 **Y la región gana con una licencia que no se puede usar: `SpiroLLM` es CC BY-NC-SA 4.0** —la API de
+GitHub dice `NOASSERTION`— **y la cláusula NO COMERCIAL lo excluye de cualquier entrega de cliente.**
+⇒ **El mejor activo del plano existe, está vivo, está validado y es legalmente inincorporable.**
+
+🥇 **El segundo hecho de la región, y reordena una tesis de la flota: el ÚNICO fabricante del mundo con
+código abierto a su alrededor es CONTEC (Qinhuangdao, China)**, el de gama baja —
+[`Navneet2103/sp10-spirometer-sdk`](https://github.com/Navneet2103/sp10-spirometer-sdk) (2★),
+[`tikhonp/contec-spirometer-ios-app`](https://github.com/tikhonp/contec-spirometer-ios-app) (1★),
+[`MartinRaSt/Spirometer_Contec_SP80B`](https://github.com/MartinRaSt/Spirometer_Contec_SP80B) (push
+**2026-12-12**), **los tres vivos** en un plano donde sólo el 10 % de la masa lo está.
+📌 **Lo que predice dónde aparece código de dispositivo no es la sede del fabricante ni su parque
+instalado: es el PRECIO DEL APARATO.** Un SP10 cabe en el presupuesto de un aficionado; un COSMED Omnia
+no. ⇒ **Para un piloto de captura de señal, el banco de pruebas es un Contec.**
+
+🥇 **Opportunities — el hueco de la región es el PASO A PRODUCCIÓN, no el modelo.** Con el 46 % de los
+programas arrancados en 12 meses, el 67 % citando coste y **sólo el 30 % de las PoC llegando a
+producción**, lo que falta no es un modelo mejor: es el andamiaje de validación, trazabilidad y coste
+por estudio que convierte una PoC en servicio. **Y la pieza que lo bloquea está identificada: el único
+LLM del dominio es NC**, así que el encargo incluye escribir el sustituto permisivo, y por eso se
+escribe en vez de callarse.
 
 #### Pase `c42` (2026-12-16) — plano de la **ANESTESIA / CUIDADO PERIOPERATORIO**
 
@@ -5719,6 +5828,48 @@ más que una máquina nueva que no está presupuestada**, y ese es el argumento 
 **ninguna viene de un informe IAEA actual recuperado en fuente primaria** — son prensa, asociaciones
 profesionales y un análisis de Lancet citado de segunda mano. **No es razón para descartarlas; es
 razón para decirlo en la propuesta.**
+
+#### 🆕 `c43-M-LATAM` — el plano de la **FUNCIÓN RESPIRATORIA**: la región tiene el código en ESPAÑOL y no se le puede atribuir, y el instrumento del idioma se ROMPE aquí
+
+| dato | cifra / hecho | fuente |
+|---|---|---|
+| Brasil | **Resolución CFM n.º 2.454/2026** sobre uso de IA por médicos; **sin ley de IA unificada**; ANVISA y ANPD reparten la supervisión del sistema como tecnología | análisis jurídico brasileño |
+| México | **IMSS crea una comisión interna** para gobernar el uso ético y seguro de IA en sus operaciones | prensa sectorial |
+| adopción | uso creciente en la práctica clínica **individual**, adopción **institucional** aún limitada (Brasil) | análisis jurídico |
+| mercado | IA sanitaria LATAM **≈ 0,59 mil M USD (2025)** | IMARC |
+| actores citados | **Dasa** (laboratorio de IA en radiología, Brasil) · Telepatía (apoyo a la decisión) · proveedores locales de HCE incrustando IA | prensa sectorial |
+
+🔴 **EL HUECO DE ATRIBUCIÓN, DECLARADO Y NO MAQUILLADO.** Este plano SÍ tiene código en español y
+portugués —[`FabricaAppU9/Espirometria`](https://github.com/FabricaAppU9/Espirometria) (7★),
+[`Vanne11/FisioAccess`](https://github.com/Vanne11/FisioAccess) (**1★ MIT, push 2026-12-01**, el único
+chasis permisivo VIVO de todo el plano), [`viniciusallmrepo/ai-spirometry-reporter`](https://github.com/viniciusallmrepo/ai-spirometry-reporter)
+(1★, portugués), [`yarrib76/EspirometriaIA`](https://github.com/yarrib76/EspirometriaIA)—
+**pero NINGUNO documenta afiliación dentro del repo, y `gh api users/{login}` está DENEGADO en esta
+sesión por séptimo pase consecutivo (HTTP 403).** ⇒ **No se afirma región para ellos.** La celda LATAM
+de este plano se apoya en evidencia de mercado y regulatoria, **no en código atribuido**, y eso se dice
+en vez de inventar una atribución por el idioma del README.
+
+🥇🥇🥇 **Y el hallazgo de instrumento que nace EN esta región: el canal en español se rompe por una vía
+que el instrumento de acentos NO PUEDE VER.** El instrumento heredado (acentuada muere / lisa vive) sale
+**9/9** otra vez: `espirometría`=0 / `espirometria`=20 · `pulmão`=0 / `pulmao`=47. **Y las dos palabras
+de ENFERMEDAD del plano son inutilizables de todas formas:**
+
+| grafía | hits | cabeza | por qué muere |
+|---|---|---|---|
+| **`asma in:name`** | **15.126** | `Flowdalic/asmack` **1.312★** | **`asma ⊂ asmack`** · detrás `AsmActualCombat` 309★, `AsmArm64` 147★ ⇒ **ASSEMBLY** |
+| **`epoc in:name`** | **6.223** | `pop-os/cosmic-epoch` **7.130★** | **`epoc ⊂ epoch`**, la palabra más común del código de ML · y `Epoc.js` 786★ = diadema EEG **Emotiv EPOC** |
+
+📌 **Las dos miden exactamente 4 caracteres, así que la regla 2 del guardia (`< 4 sin anclar`) tampoco
+las atrapa.** ⇒ **Un censo de este plano en español que no lo compruebe publica 21.349 hits de assembly
+y de bucles de entrenamiento como si fueran neumología.** Regla 10 del guardia, escrita en `P43-4`.
+
+🥇 **Opportunities — y aquí el argumento NO es cumplimiento.** Con la adopción institucional rezagada
+frente a la individual y sin ley de IA unificada en Brasil, el expediente que la región entiende es el
+que baja coste por estudio en atención primaria: **la espirometría de primaria tiene calidad técnica
+pobre de forma reconocida**, y el control de calidad automático contra los criterios de aceptabilidad
+ATS/ERS 2019 **es la pieza más barata de construir de todo este plano** (modelos publicados desde 2022,
+revisión sistemática de 2025 con 6 estudios). 🔴 **Hueco declarado: no se localizó instrumento
+regulatorio específico de espirometría ni de función pulmonar en ningún país de la región.**
 
 #### Pase `c42` (2026-12-16) — plano de la **ANESTESIA / CUIDADO PERIOPERATORIO**
 
@@ -9358,3 +9509,70 @@ que **el tamaño del plano NO gobierna la aparición de esponjas** (`^-`). La re
 esponja entra por consultas de DESCRIPCIÓN con palabras comunes, no por consultas de NOMBRE con tokens
 largos**— **la tiene que probar el pase siguiente, no el que la inventó** (`Trend 200`). **El plano
 ancho de respiratorio es el test ideal: `asthma` y `COPD` son cortos y comunes.**
+
+## Pase `c43` (2026-12-16) — cierre del plano de la **FUNCIÓN RESPIRATORIA / ESPIROMETRÍA**: lo medido, los huecos y la nominación
+
+**Censo:** 32 repos on-plane ≥ 2★, **438★**. Capa de FORMATO **1,1 %** · ML **34,5 %** (39,0 % por la
+regex sellada, 59,8 % por lectura) · APP/DOCENCIA **55,0 %** · DISPOSITIVO 4,8 % · MODELO 4,6 %.
+**Licencia de la masa:** sin licencia **82,9 %** · permisiva **7,5 %** · copyleft 5,5 % · **no comercial 4,1 %**.
+**Vivos (push ≤ 12 m): 3 de 32 = 10,0 % de la masa, y CERO permisivos.**
+
+### Lo que este pase deja probado
+
+1. **El eje «estándar» muere entero** (`43-P1`, 1,1 % contra un sello de 20 %): el estándar de DOCUMENTO
+   tampoco produce infraestructura, y con eso se cierra el 2×2 que `c41` y `c42` dejaron confundido.
+2. **El suelo de estrellas es un filtro de muerte** en planos con cabeza < 100★ (`Trend 210`).
+3. **La regla 10 del guardia**: la familia latina se degrada por subcadena de raíz informática, y el
+   instrumento de acentos es ciego a ello (`Trend 211`).
+4. **El método del entregable por norma acierta a la tercera**, y acierta porque se aplicó la reparación
+   de `Trend 206` (censar cuerpo de norma y fabricante ANTES) — `43-P5`.
+5. **Dos especies nuevas de contaminante**: la **prueba de selección de personal** (`vitalograph`) y el
+   **término técnico interdisciplinar** (`peak flow` = hidrología).
+
+### Huecos declarados, que es lo contrario de silencio
+
+- 🔴 **Canadá ausente** del eje NA pese a que THORASYS (tremoflo) es de Montreal.
+- 🔴 **Sin instrumento regulatorio específico de espirometría en ningún país de LATAM.**
+- 🔴 **Atribución regional imposible para el código en español/portugués** (`gh api users/` 403, 7.º pase).
+- 🔴 **Cobertura de atribución documentada: 31,5 % de la masa** ⇒ `Trend 199` **sigue sin poder medirse**
+  por segundo pase consecutivo, y no se cobra ni a favor ni en contra.
+- 🔴 **Monocultivo de evidencia, cuarta industria consecutiva:** de las cuatro celdas regionales, **sólo
+  EMEA y APAC se apoyan en instrumento primario con marco muestral declarado** (estudio de la Comisión
+  Europea de marzo de 2026; HIMSS APAC con 200 respuestas en 13 mercados). NA se apoya en encuesta de
+  asociación y análisis de bufete; LATAM en prensa sectorial y un informe de mercado. **No es razón para
+  descartarlas; es razón para decirlo en la propuesta.**
+- ⚠️ **Dos READMEs no recuperados** (`FabricaAppU9/Espirometria`, `cdanielaam/spirometry_calculator`):
+  clasificados **por nombre** y declarados **NO-MEDIDO**, no como negativos.
+
+### 📋 Nominación para el pase 44 — **con las reglas 7 (familias), 8 (rol) y 10 (raíz informática) aplicadas, y corpus + índice en pareja**
+
+🔴 **PRIMERO, LA ADVERTENCIA QUE ESTE PASE SE GANÓ EN §0:** los recuentos de abajo **caducan en el
+instante en que se publican** (`Trend 202`). `c42` nominó este plano con «0 de 8 tokens y sin un solo
+hit que clasificar»; **hoy esos mismos tokens dan 29 hits y los 29 son metatexto de la propia KB.**
+⇒ **Quien lea esta tabla en `c44` DEBE re-medir y clasificar por ROL, no fiarse de estas cifras.**
+
+| candidato | especialidad | órgano | procedimiento | ARTEFACTO/FORMATO | veredicto |
+|---|---|---|---|---|---|
+| **Salud mental comunitaria** | `psychiatr` · `mental health` | — | `PHQ-9` · `GAD-7` | `FHIR questionnaire` | ✅ **candidato limpio: permiso ANCHO y dataset CERRADO** |
+| Podología / pie diabético | `podiatr` · `diabetic foot` | `foot` | `ulcer grading` | `SINBAD` · `WIfI` | ⚠️ `foot` y `ulcer` exigen anclaje; **`gait` YA censado en `c42`** |
+| Nutrición clínica | `nutrition` | — | `MUST` · `NRS-2002` | `LOINC` | 🔴 `nutrition` es vocabulario nuclear de fitness |
+| **Función respiratoria** (este pase) | `spiromet` = 0 → **29 tras publicar** | — | — | `spiroxml` = 0 | 🔴 **ERA virgen: 29 de 29 hits, ni una fila de censo** |
+
+**Recomendación razonada: SALUD MENTAL COMUNITARIA.** 🥇 **No por estar vacía, sino porque es la celda
+que DISCRIMINA el confundido que este pase declaró y no pudo separar** (§4 del sobre `c43`): «permiso
+para tocar al paciente» frente a «existencia de dataset público». **La salud mental comunitaria tiene
+permiso ANCHO (cribado por cuestionario, sin aparato, administrable por no clínicos) y dataset
+CERRADO (el dato de salud mental es la categoría más protegida de todas las legislaciones medidas por
+esta KB).** La espirometría tenía los dos anchos y por eso no separó nada.
+
+⚠️ **Avisos entregados CON la nominación, medidos por adelantado:**
+
+(a) 🔴 **`PHQ-9` y `GAD-7` llevan dígito y guion: pasan la regla 2 por longitud, pero `fev1 ⊂ fev19` de
+este pase demuestra que el dígito NO protege de la subcadena.** Lanzar con control de cabeza.
+(b) 🔴 **Regla 10 obligatoria en la pareja latina**: `salud mental`, `depresión`/`depresion`,
+`ansiedad` — y comprobar `ansi ⊂ ANSI` (norma) y `dep ⊂ dependency` **antes** de censar.
+(c) 🔴 **La especie 203 (codenombre metafórico) es de esperar con fuerza aquí**: «mental», «mood»,
+«anxiety» y «therapy» son nombres apetecibles para software. **Sellar la ESPECIE y dejar el EJEMPLAR en
+blanco** — este pase acertó así con el blend (`Asthmaphobia`) por sexta vez consecutiva.
+(d) 🔧 **Censar por `sort=updated` ADEMÁS de `sort=stars`** (`P43-3`), o se repite el cementerio de este
+pase.

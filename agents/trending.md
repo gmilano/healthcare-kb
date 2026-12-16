@@ -9,6 +9,46 @@ updated: 2026-12-16
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-16 (c43) — 🥇🥇🥇 **el único LLM de espirograma del mundo es NO COMERCIAL, la capa agéntica on-plane cabe en 4 filas, y lo incorporable resulta ser lo GENÉRICO**
+
+### 1. 🥇🥇🥇 `SpiroLLM`: 18★, validación clínica, y una cláusula NC que lo saca de cualquier encargo
+
+[`yudaleng/SpiroLLM`](https://github.com/yudaleng/SpiroLLM) (18★, push 2026-04-21) afina un LLM para
+leer **series temporales de espirograma** y redactar informe de EPOC, con validación clínica y firma de
+**Xidian University, Tianjin University of Technology, Second Hospital of Tianjin Medical University y
+Chinese PLA General Hospital**. **La API de GitHub dice `NOASSERTION`. El fichero dice CC BY-NC-SA 4.0.**
+
+🔴 **No comercial ⇒ no entra en una entrega de cliente.** Es el activo agéntico más avanzado del plano
+y hay que escribir el sustituto, no bifurcarlo. **Un equipo que confíe en el badge lo descubre en la
+revisión legal, no en la semana uno.**
+
+### 2. 🥇🥇 La capa agéntica on-plane son CUATRO filas y no se rellena a cinco
+
+`SpiroLLM` (CC BY-NC-SA) · [`tjp7rr/dPFT`](https://github.com/tjp7rr/dPFT) (Apache-2.0, 5★, sin push en
+34 meses) · [`drci-foch/OCR_EFR`](https://github.com/drci-foch/OCR_EFR) (**MIT verificado, 4★** — OCR de
+informes de EFR franceses) · [`viniciusallmrepo/ai-spirometry-reporter`](https://github.com/viniciusallmrepo/ai-spirometry-reporter)
+(1★, sin licencia). **El mínimo de la flota es «5 cuando existen»; aquí no existen, y se dice.**
+⇒ **De los cuatro, UNO es incorporable: `OCR_EFR`.**
+
+### 3. 🥇🥇 Lo que sí se puede usar es la capa GENÉRICA, y está más viva que todo el plano junto
+
+[`maziyarpanahi/openmed`](https://github.com/maziyarpanahi/openmed) — **6.245★, Apache-2.0, push
+2026-12-14**: NER clínico y des-identificación de PII **en hardware propio**.
+[`ajhcs/healthcare-agents`](https://github.com/ajhcs/healthcare-agents) — 56★, Apache-2.0, push
+2026-12-12: 51 agentes especialistas en packs `SKILL.md`.
+🔴 [`AgenticHealthAI/Awesome-AI-Agents-for-Healthcare`](https://github.com/AgenticHealthAI/Awesome-AI-Agents-for-Healthcare)
+— **1.297★ y SIN fichero de licencia**: se cita, no se bifurca.
+
+📌 **La inversión que deja este pase: el agente de dominio no existe y el chasis genérico sí.** La
+arquitectura que sale del censo es `openmed` + esquema `pft-ig` + ecuaciones GLI reimplementadas
+(`P43-1`), no «buscar un agente de espirometría».
+
+### 4. 🔴 El plano entero no tiene un solo activo permisivo, vivo y con ≥ 2★
+
+**3 de 32 repos on-plane tienen push ≤ 12 meses (10,0 % de la masa) y ninguno es permisivo.** Todo el
+trabajo vivo y permisivo está **por debajo de 1★** — `Vanne11/FisioAccess` (MIT, Tauri/Rust,
+2026-12-01) es el chasis de señal más nuevo del plano y tiene **una estrella**.
+
 ## 2026-12-16 (c42) — 🥇🥇🥇 **la KB se fabrica su propio contaminante, el nombre de fármaco resulta ser el token MÁS sucio del plano, y la hipótesis sucesora muere 35,7 % contra 50 %**
 
 ### 1. 🥇🥇🥇 La hipótesis sucesora de `Trend 186` MUERE en su primera salida, y la mató el pase que no la inventó (`42-P1` CIERTA)
