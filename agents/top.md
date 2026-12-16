@@ -2566,3 +2566,29 @@ plano consecutivo.**
 `agents/top.md` §`c38`) y [shuklabhay/tessera](https://github.com/shuklabhay/tessera) (**MIT**, 4★,
 push 2025-08-09, *agente de voz LLM conversacional para rehabilitación auditiva*). **Con ellos el plano
 suma 11 activos y sigue sin llegar al 4 % de su propia masa.**
+
+## Pase 2026-12-16 (c40) — la capa agéntica del plano de la **DIÁLISIS**
+
+**El plano entero suma 150★ y la capa agéntica suma 14★.** Se publican **5 filas reales, verificadas en
+el índice vivo de este pase**, y **ninguna fila de ejemplo**: donde no hay activo, hay hueco escrito.
+
+| Agente / activo | Repo | Licencia (etiqueta API) | ★ | Último push | Qué hace, según su propio README/descripción |
+|---|---|---|---|---|---|
+| DIKWP NephroCarePath | [YucongDuan/DIKWP-NephroCarePath-OS](https://github.com/YucongDuan/DIKWP-NephroCarePath-OS) | **Apache-2.0** | 7★ | 2026-09-08 | Triaje hospitalario de enfermedad renal, preparación de tratamiento y de **diálisis/trasplante**, rehabilitación. **Es el activo agéntico más grande del plano** |
+| Benchmarking LLMs Nephrology | [SeanWu25/Benchmarking-LLMs-Nephrology](https://github.com/SeanWu25/Benchmarking-LLMs-Nephrology) | **ninguna** | 6★ | 2023-12-12 | Banco de pruebas de LLM en nefrología. ⚠️ **Sin licencia ⇒ NO incorporable**; se cita como referencia de evaluación, no como substrato |
+| Agente de adecuación de DP | [abusuraihsakhri/peritoneal-dialysis-adequacy-agent](https://github.com/abusuraihsakhri/peritoneal-dialysis-adequacy-agent) | **MIT** (1.020 B verbatim) | 0★ | 2026-10-13 | **El único repo del plano que se llama «agent» y además toca la ADECUACIÓN** (el identificador de norma de `40-P5`) |
+| Skill de diálisis | [oscar-wang-xin/xin-dialysis-skill](https://github.com/oscar-wang-xin/xin-dialysis-skill) | **MIT** | 1★ | 2026-11-08 | Empaquetado como *skill* de agente. Mismo dueño que `oscar-wang-xin/dialysis` (MIT, 1★) |
+| RAG sobre guía KDIGO | [bromaghinaiden/kdigo_rag_app](https://github.com/bromaghinaiden/kdigo_rag_app) | **MIT** | 0★ | 2026-03-09 | Recuperación aumentada sobre la guía **KDIGO**. Acompañado de [techleadershub/hybrid-cdss-kdigo-2025](https://github.com/techleadershub/hybrid-cdss-kdigo-2025) (MIT, 0★, push 2026-09-08), CDSS híbrido sobre la misma guía |
+
+🔴 **Lectura honesta de la tabla: 4 de los 5 activos están entre 0★ y 1★, y el único que pasa de 5★ no
+tiene licencia.** La masa agéntica incorporable del plano es **8★** (los tres MIT/Apache con licencia
+usable). **No se rellena la tabla hasta un mínimo cosmético: cinco filas reales es lo que hay.**
+
+🥇 **Y el patrón de guía es el hallazgo de la capa: de los 5 activos, TRES se organizan alrededor de
+KDIGO** (`kdigo_rag_app`, `hybrid-cdss-kdigo-2025`, y en el censo ancho `jadonwagstaff/kdigo`,
+`wudengke2010/kdigo-aki-mimic-iv`, `IYdK/RESCUE-KDIGO-SCr-scanner`, `Elucenia/tool-estadiamento-kdigo`,
+`REYJUA12235/DAI-KDIGO-analysis`, `abusuraihsakhri/kdigo-ckd-heatmap-classifier`). ⇒ **Cuando un plano
+clínico tiene UNA guía internacional con nombre corto y estable, la guía —no la enfermedad ni el
+aparato— se convierte en el espacio de nombres del código abierto.** 📌 **Encargo de arquitectura
+derivado: el entregable se ancla a la VERSIÓN de la guía (KDIGO 2024/2025/2026 aparecen las tres en los
+nombres), porque el versionado de la guía es el que rompe el artefacto, no el del framework.**

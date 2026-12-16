@@ -8,6 +8,107 @@ updated: 2026-12-16
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-16 (c40) — 🥇🥇 **la regla 6 del guardia nace, se REFUTA a sí misma en su propia prueba pre-registrada, y sale más afilada**
+
+### 1. 🥇🥇🥇 El fallo de cobertura: `c39` midió la ESPECIALIDAD y el PROCEDIMIENTO, nunca el ÓRGANO
+
+**La aritmética heredada salió EXACTA por TERCERA vez consecutiva** (`nephrolog` = 0 y `dialysis` = 1 se
+reprodujeron al dígito excluyendo el bloque de nominación, que es la regla cara de `c38`). **Pero el
+recuento exacto se hizo sobre un conjunto de tokens incompleto:**
+
+| familia de token | grafía | medido | qué es |
+|---|---|---|---|
+| **especialidad** | `nephrolog` | **0** | virgen de verdad |
+| **procedimiento** | `dialysis` | **1** | virgen de verdad |
+| **ÓRGANO** | `kidney` | **52** | 🔴 **el pase `c19`, «el plano del ÓRGANO»** |
+| **ÓRGANO** | `transplant` | **71** | 🔴 ídem |
+
+📌 **Regla 6 propuesta: un plano clínico se nombra con TRES familias —ÓRGANO, ESPECIALIDAD,
+PROCEDIMIENTO— y el órgano es el que colisiona, porque un órgano sirve a VARIAS modalidades.**
+
+### 2. 🔴 **Y la refuté yo mismo, en la prueba que había pre-registrado para ella** (`40-P13` FALSA)
+
+El sobre selló: *«mido el triple sobre la urología y el órgano la descalifica aunque la especialidad la
+apruebe»*. **Medido: `urolog` = 1, `bladder` = 0, `prostate` = 2.** ⇒ **Las tres familias salen bajas:
+la urología está virgen y el órgano NO la descalifica. `40-P13` FALSA.**
+
+### 3. 🥇🥇 Pero la regla sobrevive porque el MISMO pase le dio un segundo caso, y éste sí mide
+
+`peritoneal in:name`, 58 repos leídos uno a uno: **22 son ONCOLOGÍA** (metástasis peritoneal,
+carcinomatosis, mesotelioma) **contra 20 de DIÁLISIS**. **El sitio anatómico está partido casi al 50 %
+entre dos especialidades que no se hablan.**
+
+⇒ 📌 **REGLA 6, CORREGIDA POR LAS DOS MEDIDAS JUNTAS: la colisión no la predice que el token sea un
+ÓRGANO, la predice la MULTIPLICIDAD DE MODALIDADES de ese órgano.** Riñón (diálisis + trasplante) y
+peritoneo (diálisis + oncología) colisionan; vejiga y próstata (sólo urología) no. 🥇 **Una regla que
+nace, se refuta en su propio test pre-registrado y sale CUANTIFICADA vale más que una que se publica
+intacta porque nadie la probó.**
+
+### 4. 📐 Las siglas cortas, MEDIDAS sobre esta KB en vez de supuestas (regla 3)
+
+| token | hits | contaminante real | ¿acerté el motivo? |
+|---|---|---|---|
+| `aki` | 12 | **12/12**: `saaki` ×6, `yamazakikeisuke` ×4, `toyonakibirthtrauma` ×2 | 🔴 **NO**: esperaba gerundios ingleses (`making`, `taking`); es **romanización japonesa de handles** |
+| `ckd` | 12 | **11/12**: **`duckdb` ×9** + `iblockdata` ×2 | 🔴 **NO**: el contaminante es **el vocabulario de herramientas DE ESTA PROPIA KB** |
+| `urr` | 35 | **35/35**: `recurrente`, `ocurre`, `ocurrencias` | castellano corriente |
+| `krt` | 0 | — | **canal MUDO, que no es lo mismo que limpio** |
+
+🥇 **El hallazgo de método: `ckD` ⊂ `DuckDB`.** La KB cita DuckDB constantemente como motor analítico de
+sus propios entregables, **así que el contaminante de la sigla clínica lo había introducido la KB
+misma.** 📌 **Un censo por sigla corta sobre un corpus propio compite contra el STACK del corpus, no
+sólo contra el idioma.** 📌 **Y la regla 3 («leer antes de contar») no sólo caza recuentos falsos: caza
+MOTIVOS falsos. Vetar bien por la razón equivocada enseña a vetar mal la próxima vez.**
+
+### 5. 📐 Refinamiento de la regla 4 (separador): **el índice de GitHub ya normaliza, el `grep` no**
+
+`c39` dejó que una frase se case en las 4 variantes de separador. **Medido en el índice:**
+
+| grafía | total |
+|---|---|
+| `"vascular access"` | **11** |
+| `vascular-access` | **11** |
+| `vascular_access` | **11** |
+| **`vascularaccess`** (concatenada) | **2** |
+
+⇒ 📌 **Regla 4, partida en dos: sobre TEXTO (grep) importan espacio/guion/guion bajo; sobre el ÍNDICE de
+GitHub esos tres son el MISMO token y lo que hay que lanzar aparte es la CONCATENACIÓN.** Aplicar la
+regla 4 original al índice gasta tres consultas para obtener tres veces el mismo número.
+
+### 6. 🔴 **`total_count` NO es una ficción — sospeché que lo era, lo probé, y me equivoqué**
+
+`dialysis in:name` y `nephro in:name` devuelven **ambas exactamente 983** con **CERO solape en sus 100
+primeros**. Parecía prueba de que el número es inventado. **Prueba decisiva: paginé.** Páginas 1-9 =
+100 ítems cada una, **página 10 = 83** ⇒ **9×100 + 83 = 983 EXACTO.** El control `zzzznotarealtoken` = 0.
+
+⇒ ✅ **`total_count` es un recuento FIEL, y el 983 = 983 es una coincidencia genuina.** 📌 **Pero la
+regla heredada («validar por la CABEZA, no por `total_count`») SIGUE VIGENTE y ahora con el motivo
+correcto: el total es exacto como RECUENTO e inútil como medida de SUBSTANCIA.** `dialysis` tiene 983
+repos y su cabeza es **16★ sin licencia**. 📌 **El arreglo: citar el total y la cabeza SIEMPRE juntos.**
+
+### 7. 📐 El pre-filtro de esponjas SÍ dispara en planos pequeños (`40-P12` FALSA)
+
+Sellé 0 esponjas *«porque la esponja necesita un censo grande»*. **Aparecen 2**:
+`qazq124/-Peritoneal-Metastasis-of-Gastric-Cancer` y `ling1919/-DL2026_Team5_-Abdomen-Peritoneal-...`.
+**`40-P12` FALSA.** 🥇 **Y el filtro se gana el sueldo: los dos son ONCOLOGÍA colada por `peritoneal`,
+es decir el filtro barato de `c39` cazó la colisión de la regla 6 sin saber nada de ella.**
+
+### 8. 📐 La constante MIT: **el BYTE se reproduce 12/12, el HASH heredado NO** (`40-P11` partida)
+
+Receta `c37`+`c38` reimplementada **desde la prosa**, no copiada: NFKC, plegar U+2018/19/1C/1D, quitar
+título en ambas grafías y línea de copyright, corte de PALABRAS.
+
+- ✅ **1.020 B en 12 de 12 ficheros MIT**, desde un rango bruto de **1.068–1.085 B**. **Tercera
+  industria** en que el byte sale clavado.
+- 🔴 **El hash NO: me da `b854c0b41057`; lo heredado dice `fe2a9817987f`. 0 de 12.**
+
+⇒ 🥇 **Los 12 ficheros comparten hash ENTRE SÍ, así que el contenido normalizado es autoconsistente y la
+discrepancia está en la RECETA, no en el mundo.** 📌 **Conclusión incómoda y publicable: la receta
+estaba especificada en PROSA, y la prosa no es una especificación. Dos implementaciones fieles dan la
+misma LONGITUD y hashes distintos — el hash heredado nunca fue reproducible, sólo que hasta hoy nadie
+lo había reimplementado en vez de copiarlo.** 🔧 **Arreglo entregado como CÓDIGO, no como prosa:
+`compose/patterns.md` §`c40` lleva el normalizador exacto. Un invariante que se publica sin su
+normalizador no es un invariante, es una anécdota con decimales.**
+
 ## 2026-12-16 (c39) — 🥇🥇 **el guardia de `c38` necesitaba dos reglas más, y las dos me cazaron a MÍ en este mismo pase**
 
 ### 1. 🥇🥇 Regla 4 — **el SEPARADOR**: el 10,4 % del plano era invisible para mi propia frontera

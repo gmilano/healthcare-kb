@@ -6033,3 +6033,108 @@ par que `financial` 40 publicó*, **desde un rango bruto de 1.058–1.087 B (29 
 5. 🔧 **Probar `39-P7` donde PUEDE morir**: la hipótesis «la sequía regional sólo aparece donde hace
    falta INFRAESTRUCTURA» se confirmó por el lado fácil. **La diálisis es el plano más intensivo en
    infraestructura de la medicina: si la hipótesis es cierta, DEBE producir regiones desiertas.**
+
+
+## Pase 2026-12-16 (c40) — plano de la **DIÁLISIS / terapia de reemplazo renal**
+
+### Trend 185 — 🥇🥇🥇 **Cuarto «gobernador del régimen de licencia» propuesto, cuarta muerte — y esta vez con financiador Y disciplina constantes**
+
+| pase | gobernador propuesto | cómo murió |
+|---|---|---|
+| `c36`, `c37` | **ACCESO** | murió tres veces |
+| `c37` | **PLATAFORMA** | `c38` lo desmontó separando por dueño |
+| `c38` | **DUEÑO** | `c39` lo invirtió dentro del plano (22,4 % vs 36,2 %, n=298) |
+| `c39` | **FINANCIADOR PÚBLICO** | **`c40` lo mata con un par controlado DENTRO de una enfermedad** |
+
+**El par**: diálisis y trasplante son las dos modalidades de la **misma** enfermedad (ERC terminal), con
+los mismos pacientes, el mismo registro y **el financiador público más explícito de la medicina** (la
+prestación de Medicare por ERC, EE. UU., 1972). `c19` midió trasplante = **copyleft** (GPL-2.0 en la
+cabeza). `c40` mide diálisis = **permisivo** (16★ vs 6★; **34 repos vs 9**, 3,8:1).
+
+⇒ 🔴 **`40-P1` FALSA, `Trend 178` MUERTA.** 🥇 **Y vale más de lo que parece porque el confundido iba
+DECLARADO EN EL SOBRE: los dos brazos comparten financiador *y* especialidad, así que su DISCREPANCIA
+descarta las dos variables de golpe.** 📌 **Recomendación consolidada por cuarta vía independiente: no
+se nomina gobernador; se publica la fracción con su n como RASGO DESCRIPTIVO del plano.**
+
+### Trend 186 — 🥇🥇🥇 **La intensidad de infraestructura del MUNDO no produce código de infraestructura en el ÍNDICE** (`40-P2` falsa / `40-P3` cierta)
+
+La diálisis es el plano más intensivo en capital físico de la medicina: centro, agua tratada
+(ISO 23500), máquina propietaria, sesión 3×/semana, reembolso dedicado. **Sellé ≥ 50 % de masa en
+hardware. Medido 12,7 % como COTA SUPERIOR generosa** (la regex incluye `machine`, que casa «machine
+learning»; el hardware real es menor). **El brazo cohorte/predicción: 48 repos, 34★.**
+
+⇒ 📌 **Ley candidata, la más exportable del pase: el índice recibe la capa BARATA DE ESCRIBIR, con
+independencia del capital físico del dominio.** Es el complemento del eje H-E que esta flota arrastra
+desde `financial`: **el acceso explica lo que es legalmente reutilizable; el COSTE DE ESCRITURA explica
+lo que llega a existir.**
+
+### Trend 187 — 🥇🥇 **La sequía regional por infraestructura muere en la prueba diseñada para matarla** (`40-P7` FALSA)
+
+`c39` mandó correr la hipótesis donde puede morir. **4/4 regiones con instrumento regulatorio o registro;
+3/4 con código de afiliación DOCUMENTADA** (`HPIMS`+`UBCECON567` NA, `renalreg/radar` EMEA,
+`virtual-labs/...-coep` APAC). **Sellé ≥ 2 desiertos; hay como mucho 1 (LATAM, y sólo bajo el criterio
+estricto de organización documentada).** 🔴 **Muerta y publicada muerta.** 🥇 **Y de paso cierra `G39-1`:
+Canadá, ausente tres planos seguidos, aparece con `UBCECON567/Dialysis` (MPL-2.0).**
+
+### Trend 188 — 🥇🥇 **El plano más caro del mundo físico es el más pobre del índice: 85,3 % de la masa SIN LICENCIA, récord de esta KB**
+
+**320 repos on-plane, 150★ totales.** La cabeza de `dialysis in:name` (983 repos) es
+`Earthquake_Stabilised_Dialysis_System`, **16★ y sin licencia**; la segunda posición tiene **4★**.
+**270/320 repos (84,4 %) y 128★/150★ (85,3 %) no tienen licencia** — supera el 61,1 % que `c39` publicó
+como récord. ⇒ **El substrato legalmente incorporable del plano son 22★ en 43 repos.**
+
+📌 **Para propuesta: la frase «hay 983 repos de diálisis en GitHub» es verdadera y completamente
+engañosa.** Hay 983 nombres y 22★ de código incorporable.
+
+### Trend 189 — 🥇 **Cuando un plano tiene UNA guía internacional de nombre corto, la guía se come el espacio de nombres**
+
+De los 5 activos agénticos del plano, **3 se organizan alrededor de KDIGO**, y en el censo ancho KDIGO
+aparece en 8 repos (`kdigo_rag_app`, `hybrid-cdss-kdigo-2025`, `jadonwagstaff/kdigo`,
+`wudengke2010/kdigo-aki-mimic-iv`, `IYdK/RESCUE-KDIGO-SCr-scanner`, `Elucenia/tool-estadiamento-kdigo`,
+`REYJUA12235/DAI-KDIGO-analysis`, `abusuraihsakhri/kdigo-ckd-heatmap-classifier`). ⇒ 📌 **La guía —no la
+enfermedad ni el aparato— es el espacio de nombres del código abierto del plano, y los nombres llevan
+AÑO (KDIGO 2024/2025/2026), así que el artefacto lo rompe la versión de la GUÍA, no la del framework.**
+
+### Trend 190 — 📐 **La especie del contaminante, sellada y cumplida: el término clínico ES vocabulario nuclear del software** (`40-P4` CONFIRMADA)
+
+`access in:name`, cabeza completa: `web-access` (9.561★), **`java-native-access/jna`** (8.950★),
+`KeychainAccess` (8.266★), `symfony/property-access`, `LLaMA2-Accessory`, `accesscontrol`,
+`accessibility-developer-tools`, `accessibilityjs`. **8 de 8 son autenticación, acceso a datos o
+accesibilidad. Cero clínicos.** Mientras tanto `"vascular access"` = **11 y limpio**.
+
+📌 **Por qué es especie distinta del `audiogram` de `c39`:** allí el desalojo venía de una acuñación de
+MARKETING más joven. **Aquí el desalojo lo hace el DOMINIO DEL PROPIO ÍNDICE**: GitHub es software, y
+«access» es una palabra nuclear del software. ⇒ **Es la especie más predecible de todas y por eso la más
+barata de defender: si el término clínico es también término de informática, censar SIEMPRE por la frase
+de dos palabras.**
+
+### Trend 191 — 📐 **El epónimo devuelve la PERSONA, no la fórmula — segunda confirmación**
+
+`daugirdas in:name` = 6, y **los 6 son el apellido lituano**: `Daugirdas/directus`, `Daugirdas/sandbox`,
+`Daugirdas/photograward`, un curso de React y **la página de un restaurante**. **Cero implementaciones de
+la ecuación de Daugirdas para Kt/V**, que es *el* cálculo de adecuación de la hemodiálisis mundial.
+⇒ **Reproduce la especie que `c39` vio en dermatología.** 📌 **Un epónimo clínico NO es una consulta: es
+un apellido. Censar por la MAGNITUD (`Kt/V`, `adequacy`, `URR`), nunca por el autor.**
+
+### Trend 192 — 🔴 **`40-P5` se cumple, pero VACUAMENTE, y se publica como cumplimiento débil**
+
+Sellé: 0 repos **permisivos**, ≥ 5★, push ≤ 12 m, que calculen adecuación (Kt/V, URR, Daugirdas,
+ISO 23500). **Cumplido: 0.** 🔴 **Pero el predicado se satisface porque NINGÚN repo on-plane de NINGUNA
+licencia llega a 5★ salvo dos sin licencia** (16★ y 6★). **El umbral de ★ nunca llegó a morder.**
+⇒ 📌 **Una predicción que se cumple porque el universo es más pequeño que su propio umbral no es
+evidencia del hueco que afirma. Se apunta como acierto formal y se descuenta como insight.** 🔧 **Arreglo
+para `c41`: calibrar el umbral de ★ al TAMAÑO DEL PLANO antes de sellarlo, no después de verlo.**
+(`iso23500 in:name` = **0**, eso sí es un hueco limpio de identificador de norma.)
+
+### Trend 193 — 📐 **Lo que el pase 41 debe traerse de vuelta**
+
+1. 🔧 **Publicar el normalizador de la constante MIT como CÓDIGO** (`compose/patterns.md` §`c40` ya lo
+   lleva). El byte 1.020 B va 12/12 en tres industrias; **el hash heredado `fe2a9817987f` es
+   irreproducible desde la prosa y hay que retirarlo o re-derivarlo.**
+2. 🔧 **Calibrar los umbrales de ★ al tamaño del plano ANTES de sellar** (`Trend 192`).
+3. 🔧 **Aplicar la regla 6 CORREGIDA**: medir el órgano sólo cuando tenga MULTIPLICIDAD DE MODALIDADES;
+   en órganos de una sola especialidad no discrimina (`40-P13` lo demostró).
+4. 🔧 **Dejar de buscar el gobernador del régimen de licencia** (cuarta muerte, `Trend 185`). Probar en
+   su lugar el eje de `Trend 186`: **coste de escritura**, que sí predijo este plano.
+5. 🔧 **Citar `total_count` y la CABEZA siempre juntos** (`repos/trending.md` §6): el total es fiel y no
+   mide substancia.

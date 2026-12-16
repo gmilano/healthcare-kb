@@ -9,6 +9,75 @@ updated: 2026-12-16
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-16 (c40) — 🥇🥇🥇 **dos hipótesis heredadas entran vivas y salen MUERTAS, y las dos las maté con el predicado que yo mismo sellé**
+
+**El pase 39 dejó dos leyes candidatas. Las dos se corrieron en el plano donde PODÍAN morir y las dos
+murieron.** No se reinterpretan, no se reparametrizan: se publican muertas.
+
+### 1. 🥇🥇🥇 La hipótesis del FINANCIADOR muere en su primera salida controlada (`40-P1` FALSA)
+
+`c39` (`Trend 178`) dejó escrito: *«el RÉGIMEN DE LICENCIA de un plano sanitario lo fija el FINANCIADOR
+PÚBLICO dominante, no su disciplina clínica»*. **La diálisis es el mejor banco de pruebas que existe:**
+la prestación de Medicare por enfermedad renal terminal (EE. UU., 1972) es **el único programa
+público estadounidense que cubre una enfermedad concreta en TODAS las edades**, y `c19` ya había medido
+el **brazo TRASPLANTE de la misma enfermedad** —mismos pacientes, mismo registro, misma especialidad,
+mismo financiador— publicando **«GPL-2.0 arriba, MIT abajo»**, es decir copyleft dominante.
+
+**Si el financiador gobernara, los dos brazos tendrían que coincidir. Medido:**
+
+| brazo de la MISMA enfermedad | régimen dominante | medida |
+|---|---|---|
+| **Trasplante** (`c19`) | **COPYLEFT** | `kidney_solver`, `KidneyExchange`, `OpenKPD` todos **GPL-2.0** en la cabeza |
+| **Diálisis** (`c40`) | **PERMISIVO** | **16★ permisiva vs 6★ copyleft**; por recuento, **34 repos permisivos vs 9 copyleft (3,8:1)** |
+
+⇒ 🔴 **`40-P1` FALSA y `Trend 178` MUERTA.** **Las dos métricas (masa de ★ y recuento de repos) apuntan
+en la misma dirección**, así que el veredicto no depende de un denominador flaco.
+
+🥇 **Y el confundido que declaré ANTES de medir es lo que convierte esto en un resultado fuerte, no
+débil.** El sobre dice: *«diálisis y trasplante comparten financiador Y especialidad; si coinciden, eso
+NO prueba que mande el financiador»*. **Discreparon.** ⇒ **Con financiador Y disciplina clínica
+mantenidos CONSTANTES, el régimen de licencia diverge igual. Ninguna de las dos variables lo gobierna.**
+📌 **Cuarto «gobernador» propuesto y cuarta muerte** (acceso, plataforma, dueño, financiador). **La
+recomendación de `c39` —dejar de nominar EL gobernador y publicar la fracción como rasgo descriptivo
+con su n— queda confirmada por una cuarta vía independiente.**
+
+### 2. 🥇🥇 La hipótesis de la SEQUÍA REGIONAL POR INFRAESTRUCTURA muere (`40-P7` FALSA)
+
+Heredada de `c38` vía `39-P7`: *«la sequía regional aparece sólo donde hace falta INFRAESTRUCTURA»*.
+**La audiología la confirmó por el lado fácil (cribado barato ⇒ 4/4 regiones).** `c39` mandó correrla
+donde puede morir, y lo dijo con todas las letras: **«la diálisis es el plano más intensivo en
+infraestructura de toda la medicina: si la hipótesis es cierta, DEBE producir regiones desiertas».**
+
+**Sellé ≥ 2 de 4 regiones desiertas en código. Medido: como mucho UNA.**
+
+| región | instrumento regulatorio/registro | código on-plane atribuible | base de atribución |
+|---|---|---|---|
+| **North America** | ✅ USRDS ADR 2026, CMS ESRD PPS, MedPAC | ✅ `HPIMS/COVID-Dialysis-Prediction`, `UBCECON567/Dialysis` | **organización documentada** |
+| **EMEA** | ✅ ERA Registry | ✅ `renalreg/radar` | **organización documentada** |
+| **APAC** | ✅ JSDT Renal Data Registry | ✅ `virtual-labs/exp-haemodialysis-machine-coep` (COEP, India) | **organización documentada** |
+| **LATAM** | ✅ Censo SBN, Portarias GM/MS | ⚠️ `Elucenia/tool-estadiamento-kdigo`, `ArtilRobotics/LavadoPeritoneal` | **sólo idioma**, sin organización |
+
+⇒ 🔴 **`40-P7` FALSA. 4/4 regiones con instrumento y 3/4 con código de afiliación documentada.** Incluso
+con el criterio más estricto, **LATAM es la única región floja y una no son dos.** **La hipótesis muere
+en la prueba que se diseñó para matarla, que es la única clase de prueba que vale.**
+
+🥇 **Bonus que cierra un hueco de tres pases: `G39-1` («Canadá AUSENTE por TERCER plano consecutivo»)
+SE CIERRA.** `UBCECON567/Dialysis` (**MPL-2.0**, push 2026-01-29) es de **UBC**, y es el primer activo
+canadiense que esta KB consigue ubicar. 🔴 **La atribución es por HANDLE institucional, no por perfil
+(`gh api users/{login}` sigue denegado, `40-P10`, cuarto pase), y se publica con esa etiqueta.**
+
+### 3. 📐 El par excluyente resuelve como estaba diseñado (`40-P2` FALSA / `40-P3` CIERTA)
+
+**Novena industria consecutiva con par mutuamente excluyente.** Sellé que el plano más intensivo en
+infraestructura enseñaría **HARDWARE** en el índice (≥ 50 % de la masa). **Medido: 12,7 % como COTA
+SUPERIOR GENEROSA** —y la cota está inflada a propósito, porque mi regex incluye `machine`, que también
+casa «machine learning». **El brazo de predicción/cohorte: 48 repos y 34★.**
+
+⇒ 🥇 **El hallazgo general, y es el más exportable de este pase: la intensidad de infraestructura DEL
+MUNDO no produce código de infraestructura EN EL ÍNDICE.** Centro físico, tratamiento de agua, máquina
+de 20.000 USD y reembolso dedicado — y lo que se escribe es **el cuaderno de cohorte**. 📌 **El índice
+recibe la capa BARATA DE ESCRIBIR, con independencia del capital físico del dominio.**
+
 ## 2026-12-16 (c39) — 🥇🥇🥇 **el «dueño» duró UN pase: se invierte en su primera réplica, y con él muere la búsqueda del gobernador único**
 
 **El encargo nº 2 de `c38`, ejecutado — y el titular del pase anterior no sobrevive.** `c38` concluyó

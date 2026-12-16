@@ -1353,6 +1353,50 @@ notoria en el sector pero NO se verificó en fuente primaria en este pase, así 
 
 
 
+#### Pase 2026-12-16 (c40) — diálisis: **la región donde el pagador define el entregable**
+
+**El instrumento, y es el más explícito de la medicina:** la prestación de Medicare por **enfermedad
+renal terminal (ESRD)**, vigente desde **1972**, es el único programa federal estadounidense que cubre
+una enfermedad concreta **en todas las edades**. De ahí salen los tres números que importan:
+
+| instrumento | dato medido | fecha |
+|---|---|---|
+| **ESRD PPS** (tarifa prospectiva por sesión) | **base CY2027 = 297,52 USD** frente a **CY2026 = 281,71 USD** | regla CY2026 final, nov. 2025; propuesta CY2027 en curso |
+| **MedPAC** | margen Medicare FFS de diálisis proyectado **~4 % para 2026** | informe de marzo de 2026 |
+| **USRDS** | **Annual Data Report 2026: capítulos completos publicados 2026-12-11** (entrega parcial previa a ASN Kidney Week) | 2026-12-11 |
+
+🥇 **Y hay DATO ABIERTO de verdad, que en este plano es excepcional:** el **ESRD Quarterly Update** del
+USRDS publica estadística descriptiva del *Medical Evidence Report* (**CMS 2728**) **descargable en CSV
+y Excel**, con datos hasta **2026 Q1**; los *Standard Analysis Files* 2025 están disponibles bajo
+solicitud (anuncio de **2026-03-27**). ⇒ **Es el único denominador externo y gratuito del plano en
+cualquier región.** ⚠️ **Los recuentos trimestrales son preliminares; el ADR es la fuente cerrada.**
+
+**La capa de IA llega con freno, y el freno es estatal, no federal:**
+- **43 estados** introdujeron **más de 240 proyectos de ley** sobre IA en 2026; **14 estados** aprobaron
+  legislación de IA sanitaria en 2025 (recuento de la AMA).
+- **Washington SB 5395** prohíbe a aseguradoras y gestores de prestaciones **denegar, retrasar o limitar
+  asistencia basándose ÚNICAMENTE en IA** en autorización previa.
+- **Orden ejecutiva de diciembre de 2025** que restringe fondos federales a estados con leyes de IA
+  divergentes y pide recomendaciones de preempción. **La actividad estatal no se frenó**: más de 50
+  legisladores republicanos de 24 estados pidieron a la administración que deje de bloquear leyes
+  estatales. **La ley de Colorado es el caso de prueba constitucional.**
+- **FDA**: la *Quality Management System Regulation* entró en vigor el **2026-02-02**.
+
+⇒ 📌 **El encargo de NA no es un modelo: es el EXPEDIENTE DE EVIDENCIA por sesión** (versión de fórmula,
+entradas, resultado, **anulación humana**), porque con ~4 % de margen la documentación de calidad es
+ingreso y porque SB 5395 obliga a demostrar que la decisión no fue sólo de la IA. Ver `P127`.
+
+🥇 **`G39-1` SE CIERRA: Canadá aparece.** [`UBCECON567/Dialysis`](https://github.com/UBCECON567/Dialysis)
+(**MPL-2.0**, 1★, push 2026-01-29), análisis econométrico de la industria de diálisis, atribuido a
+**UBC** por handle institucional. **Es el primer activo canadiense que esta KB ubica en tres planos.**
+🔴 **La atribución es por HANDLE, no por perfil (`gh api users/{login}` denegado, cuarto pase), y
+tampoco se localizó instrumento de OSFI ni de Health Canada para diálisis: el hueco canadiense se
+estrecha, no se cierra del todo.**
+
+**Código on-plane atribuible a NA por organización documentada:**
+[`HPIMS/COVID-Dialysis-Prediction`](https://github.com/HPIMS/COVID-Dialysis-Prediction) (GPL-3.0, 1★,
+Hasso Plattner Institute for Digital Health at Mount Sinai) y `UBCECON567/Dialysis` (MPL-2.0).
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -2644,6 +2688,41 @@ ningún país EMEA**, pese a ser la región con los mayores fabricantes del mund
 Audiology). **Es el hueco más llamativo de la región y se escribe en vez de callarse.**
 
 
+
+#### Pase 2026-12-16 (c40) — diálisis: **la región con el mejor registro y el reloj regulatorio APLAZADO**
+
+**El instrumento es el ERA Registry**, y da la estructura de modalidad de toda Europa:
+
+| dato | valor | fuente/fecha |
+|---|---|---|
+| Inicio de TRR por modalidad | **83 % hemodiálisis (hospitalaria), 11 % diálisis peritoneal (domiciliaria), 6 % trasplante preventivo** | ERA Registry, informe anual 2023 |
+| Diálisis domiciliaria sobre el total de TRR | **5,8 %** | estudio ERA Registry 2012-2021 (publicado 2026) |
+| Tendencia de la década | **la hemodiálisis domiciliaria SUBE en algunos países mientras la DP BAJA**; ambas con prevalencia baja y pocas transiciones hacia el domicilio | ídem |
+
+🥇 **Y el estudio socioeconómico da la palanca comercial:** el uso de diálisis domiciliaria temprana y
+de trasplante **es más bajo en países con menor PIB y menor gasto sanitario**, y los nefrólogos europeos
+encuestados citan **falta de personal, de espacio y de suministros** además de menos decisión
+compartida. ⇒ **La barrera declarada por los propios clínicos es OPERATIVA, no algorítmica.**
+
+🔴 **El reloj del AI Act se ha APLAZADO y esto cambia la conversación comercial de 2026-2027:** bajo el
+*Digital Omnibus*, las obligaciones de alto riesgo del **Anexo III** pasan de agosto de 2026 a
+**2027-12-02**, y las del **Anexo I —que es donde caen los productos sanitarios y los IVD con IA—** de
+agosto de 2027 a **2028-08-02**. La propuesta de simplificación de diciembre de 2025 dejaría el
+**MDR/IVDR como marco primario**, aplicándose el AI Act a los dispositivos sólo de forma limitada; una
+revisión académica de abril de 2026 sostiene que **se mantendría la clasificación de alto riesgo
+retirando la mayoría de las obligaciones del AI Act**. ⚠️ **No se confirmó el estado de adopción final a
+diciembre de 2026: se declara como en curso, no como hecho consumado.**
+
+⇒ 📌 **Lectura para propuesta: el software de diálisis que NO sea producto sanitario tiene una ventana
+de ~2 años más de la que el cliente cree.** Un planificador de sala, un registro o un expediente de
+adecuación **no son dispositivo**; un lazo que ajuste la prescripción, sí. **Separar las dos cosas en
+el presupuesto es la decisión de arquitectura de la región.** 🔴 **EHDS buscado y NO cubierto por las
+fuentes recuperadas: hueco declarado, no se resume lo que no se leyó.**
+
+**Código on-plane atribuible a EMEA por organización documentada:**
+[`renalreg/radar`](https://github.com/renalreg/radar) — **AGPL-3.0**, 7★, push **2026-12-14**, registro
+renal **en producción** del **UK Renal Registry**. **Es el único registro real del plano en el mundo** y
+es copyleft fuerte: **se puede desplegar y extender, pero el servicio en red obliga a publicar.**
 
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
@@ -3938,6 +4017,52 @@ estudio de adopción, NO por norma.** **Un encargo japonés no se puede presupue
 se dice: es el TERCER plano consecutivo en que Japón sale vacío.**
 
 
+
+#### Pase 2026-12-16 (c40) — diálisis: **la región con MÁS diálisis del mundo y el registro más profundo**
+
+🥇 **`G39-4` se corrige en su parte japonesa: JAPÓN, vacío en tres planos consecutivos, entra con el
+instrumento más sólido de este pase.** El **JSDT Renal Data Registry** (Japanese Society for Dialysis
+Therapy) publica censo anual:
+
+| dato | valor | año |
+|---|---|---|
+| Pacientes en diálisis | **343.508** | cierre de 2023 |
+| Prevalencia | **2.762,4 por millón de habitantes** | cierre de 2023 |
+| Tendencia | **primer DESCENSO de la serie histórica** (el informe de 2022 registró la primera caída; 2021 estaba en 2.786 pmp) | 2022-2023 |
+| Enfermedad primaria dominante | **nefropatía diabética, 39,5 %** | prevalentes |
+| Hemodiafiltración | **191.492 pacientes = 55,1 % del total** | cierre de 2022 |
+
+⇒ 🥇 **Japón es el único sitio del mundo donde la HDF es ya la modalidad MAYORITARIA (55,1 %)**, frente
+al 7,1 % de Brasil y al 11 % de DP europea. 📌 **Un producto de diálisis diseñado contra el supuesto
+«hemodiálisis convencional» no encaja en el mayor mercado por prevalencia de APAC.** 🔴 **No se
+localizaron cifras JSDT de 2024-2026: el dato más reciente es de cierre de 2023 y se cita con su año.**
+
+**Regulación: un mosaico, y así lo llaman las propias fuentes del sector.**
+- **China:** la IA sanitaria cae bajo una pila de leyes —**PIPL, Ley de Ciberseguridad, Ley de Seguridad
+  de Datos**— más reglas específicas de IA generativa, síntesis profunda y producto sanitario, con
+  **localización de datos, responsabilidad algorítmica y registro de sistemas de alto riesgo**.
+- **India:** la **DPDP Act** entró en vigor en 2025 con despliegue por fases; **Ayushman Bharat Digital
+  Mission** e **IndiaAI** son la base, y un informe sectorial identifica **tres huecos: datos sanitarios
+  listos para IA, regulación por ciclo de vida, y mecanismos de compra y reembolso**. La penetración de
+  EMR sigue por detrás de EE. UU. y Reino Unido.
+- **Corea del Sur:** estrategia nacional para escalar IA en todo el sistema sanitario.
+- **Región:** la demanda de pacientes y clínicos es alta pero **la infraestructura de seguridad y
+  rendición de cuentas no está completa**, y en jurisdicciones ambiguas **el miedo a la
+  responsabilidad** es la barrera principal (Roche, septiembre de 2026).
+
+🔴 **Monocultivo de evidencia, declarado: salvo el JSDT y las leyes nombradas, el resto de esta sección
+es consultoría y despacho (KPMG, Hogan Lovells, Bain, Roche). No es razón para descartarlo; es razón
+para decirlo en la propuesta.** 🔴 **Y no se localizó NINGÚN instrumento APAC específico de IA en
+diálisis: ni NMPA ni CDSCO con norma dedicada. Hueco declarado.**
+
+**Código on-plane atribuible a APAC por organización documentada:**
+[`virtual-labs/exp-haemodialysis-machine-coep`](https://github.com/virtual-labs/exp-haemodialysis-machine-coep)
+— **AGPL-3.0**, 0★, **laboratorio virtual de máquina de hemodiálisis** del **College of Engineering
+Pune** dentro de *Virtual Labs* (iniciativa del Ministerio de Educación de India). ⚠️ **Push 2022-05-04:
+existe y está atribuido, pero no está vivo.** Por idioma (no por organización) el plano suma además
+`jjoehimself/Dialysis-Scheduler` (MIT, 4★, chino simplificado), `rtangy/Hemodialysis` (4★, interfaz de
+*upper computer* de máquina de hemodiálisis), `liangRXdev/kdigo-aki-stage` (2★, chino tradicional) y
+`tommy880422/dialysis-fluid-monitor` (1★, push **2026-12-15**).
 
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
@@ -5260,6 +5385,53 @@ dispositivo auditivo con IA, ni instrumento alguno de MÉXICO, ARGENTINA, CHILE 
 cribado auditivo o cobertura de audífono. **Todo el peso de la región recae en Brasil.**
 
 
+
+#### Pase 2026-12-16 (c40) — diálisis: **la única región donde el cuello de botella está CUANTIFICADO y es la PLAZA**
+
+**El instrumento es el censo de la SBN** (Sociedade Brasileira de Nefrologia), y Brasil vuelve a ser el
+país que sostiene la región entera:
+
+| dato | valor | año |
+|---|---|---|
+| Reparto por modalidad | **87,3 % hemodiálisis · 5,6 % diálisis peritoneal · 7,1 % hemodiafiltración** | censo SBN 2025 (datos de 2024) |
+| Prevalencia / incidencia | **771 y 251 por millón de habitantes** | censo 2023 |
+| Hemodiálisis sobre prevalentes | **88,2 %** | censo 2023 |
+| Crecimiento | **+57,6 % de brasileños dependientes de hemodiálisis en diez años**; **>155.000 personas en diálisis** | 2023 |
+
+**Y la presión de financiación es de este mes:**
+- **2026-12-09**: las clínicas que prestan diálisis por el **SUS en Bahía** advierten de dificultades
+  financieras que pueden **limitar la capacidad de atención y dejar sin plazas**. ABCDT, FENAPAR y SBN
+  piden conjuntamente revisar la **Portaria nº 849/2026** para restaurar el cofinanciamiento estatal.
+- **Portaria GM/MS nº 11.179 (2026-05-12)** y **nº 11.357 (2026-05-22)**: ajuste de **+4,4 %** en el pago
+  de procedimientos de hemodiálisis y cambios en el Anexo XV de la Portaria de Consolidación.
+- **La DP domiciliaria está infrautilizada**, y las causas declaradas son **preferencia histórica por la
+  hemodiálisis, pago inadecuado a las clínicas del SUS y escasez de especialistas**.
+- **2026-04**: la SBN abre **consulta pública para estandarizar la NOMENCLATURA de diálisis de
+  mantenimiento**. 🥇 **Es el instrumento más accionable de la región: una ontología en movimiento es
+  exactamente el momento en que un entregable de normalización tiene cliente.**
+
+**Regulación de IA, medida:**
+- **Brasil:** **Resolución CFM nº 2.454/2026** del Conselho Federal de Medicina regula el uso de IA en
+  medicina. El marco general sigue siendo **fragmentado**.
+- **Chile:** **Norma General Técnica N° 237** del Ministerio de Salud exige estándares de
+  **interoperabilidad y ciberseguridad** a las plataformas de telemedicina, con **certificación del
+  CENS**. ⚠️ **La fuente no muestra fecha: se cita como vigente sin confirmar, no como novedad de 2026.**
+- **México:** 🔴 **no se localizó instrumento de IA sanitaria ni de telesalud. Hueco declarado.**
+
+⇒ 📌 **El caso de negocio de LATAM NO es el cumplimiento ni el clasificador: es la PLAZA.** Con 87,3 % en
+hemodiálisis de centro, DP domiciliaria infrautilizada por pago y personal, y clínicas avisando de falta
+de vacantes en diciembre de 2026, **el entregable que mueve dinero es el turnado con restricción dura de
+capacidad y lista de espera publicada** (`P128`). **Y el segundo es la normalización de nomenclatura,
+porque la SBN la está escribiendo ahora mismo.**
+
+🔴 **Atribución de código: LATAM es la ÚNICA de las cuatro regiones sin repo on-plane de organización
+documentada.** Hay activos atribuibles **sólo por idioma**:
+[`Elucenia/tool-estadiamento-kdigo`](https://github.com/Elucenia/tool-estadiamento-kdigo) (Apache-2.0,
+0★, push 2026-10-06, «estadiamento» en portugués),
+[`ArtilRobotics/LavadoPeritoneal`](https://github.com/ArtilRobotics/LavadoPeritoneal) (MIT, 0★) y
+`pdecampossouza/peritoneal-dialysis-mesothelial-clustering` (MIT, 1★, push 2025-12-06). 📌 **Se publica
+la base de atribución en la propia celda: idioma NO es afiliación, y mezclarlos fabricaría una región
+que no se ha medido.**
 
 ## Gaps verificados — por función, no por silencio
 
@@ -8557,3 +8729,79 @@ reproducida; (b) **`CKD` = 3 caracteres ⇒ VETADO sin anclar**, y `ESRD`/`KDIGO
 (c) **la grafía latina `diálisis`/`diálise` DEBE lanzarse acentuada y sin acentuar en pareja**
 (`39-P9`, quinta corrida confirmada); (d) **`hemodialysis` y `dialysis` deben probarse como frase
 entrecomillada y validarse POR LA CABEZA, no por `total_count`.**
+
+
+## Pase 2026-12-16 (c40) — cierre del plano de la **DIÁLISIS**: lo medido, los huecos y la nominación
+
+### Resumen del censo, con denominador siempre visible
+
+| magnitud | valor |
+|---|---|
+| Repos on-plane | **320** |
+| Masa de ★ on-plane | **150★** |
+| **Sin licencia** | **270 repos (84,4 %) · 128★ (85,3 %)** 🔴 **récord de esta KB** |
+| Permisiva (MIT/Apache/BSD/Unlicense) | **34 repos · 16★** |
+| Copyleft (GPL/LGPL/AGPL/MPL) | **9 repos · 6★** |
+| Brazo hardware (cota SUPERIOR generosa) | **17 repos · 19★ = 12,7 %** |
+| Brazo cohorte/predicción | **48 repos · 34★** |
+| Cabeza de `dialysis in:name` (983 repos) | **16★, sin licencia, proyecto de estudiante** |
+
+### 🪦 Gaps declarados por región — un hueco escrito vale más que un silencio
+
+| id | hueco | región | coste de cierre |
+|---|---|---|---|
+| `G40-1` | **Canadá se ESTRECHA pero no se cierra**: aparece código (`UBCECON567/Dialysis`, MPL-2.0) pero **sin instrumento de OSFI ni de Health Canada** para diálisis | North America | bajo |
+| `G40-2` | **EHDS buscado y NO cubierto** por las fuentes recuperadas; se declara sin leer en vez de resumirse | EMEA | bajo |
+| `G40-3` | **Estado de adopción FINAL del Digital Omnibus / AI Act a diciembre de 2026 no confirmado** — se publica como «en curso» | EMEA | medio |
+| `G40-4` | **Sin cifras JSDT de 2024-2026** (el dato más reciente es cierre de 2023) y **sin norma NMPA ni CDSCO específica de IA en diálisis** | APAC | medio |
+| `G40-5` | **México sin instrumento localizado** de IA sanitaria ni telesalud; **Chile con Norma 237 SIN FECHA verificable** | LATAM | medio |
+| `G40-6` | 🔴 **LATAM es la ÚNICA región sin repo on-plane de organización documentada**: sus tres activos se atribuyen **sólo por idioma**, y la celda lo dice | LATAM | **bloqueado: alcance de sesión** |
+| `G40-7` | **`gh api users/{login}` DENEGADO, cuarto pase** (`40-P10`) ⇒ ninguna ubicación por perfil de dueño | Global | **bloqueado: alcance de sesión** |
+| `G40-8` | 🔴 **El hash heredado de la constante MIT (`fe2a9817987f`) es IRREPRODUCIBLE desde su descripción en prosa**; esta reimplementación independiente da `b854c0b41057` con el **mismo byte (1.020 B, 12/12)**. **Hay que retirarlo o re-derivarlo publicando el normalizador** (entregado en `compose/patterns.md` §`c40`) | Global | **cerrado al declararse** |
+| `G40-9` | **`40-P5` se cumplió VACUAMENTE**: el umbral de 5★ nunca mordió porque el plano entero no lo alcanza. **Los umbrales de ★ deben calibrarse al tamaño del plano ANTES de sellar** | Global | **cerrado al declararse** |
+
+### 📋 Nominación para el pase 41 — **con la regla 6 CORREGIDA y midiendo las TRES familias**
+
+Aplico las tres reglas heredadas (`financial` 40: comprobar la nominación; `c38`: excluir el bloque que
+la contiene; `c40`: **órgano + especialidad + procedimiento**). **Medido sobre los 8 ficheros ANTES de
+escribir esta sección:**
+
+| candidato | especialidad | órgano/estructura | procedimiento | veredicto |
+|---|---|---|---|---|
+| **Radioterapia** | `radiotherap` = **0** | `radiation oncology` = **0** | `brachytherap` = **0** | ✅ **virgen en las TRES** |
+| Anestesia | `anesthe` = 0 | `anaesthe` = 0 | `intubat` = 0 | ✅ virgen en las tres |
+| Prótesis / ortesis | `prosthe` = 0 | `amputat` = 0 | `orthotic` = 0 | ✅ virgen en las tres |
+| Urología | `urolog` = 1 | `bladder` = 0 | `cystoscop` = 0 | ✅ virgen (y `40-P13` demostró que el órgano NO la descalifica) |
+| Reumatología | `rheumatolog` = 1 | `arthritis` = 0 | `synovial` = 0 | ✅ virgen |
+| **Medicina transfusional** | `transfusion` = 4 | `blood bank` = **15** | **`isbt` = 50** | 🔴 **DESCALIFICADA: ya censada a fondo** |
+
+🥇 **Y la descalificación es el hallazgo de la nominación, porque transfusión era MI candidata
+preferida.** Entré queriendo nominarla —inventario con cadena de custodia obligatoria bajo **ISBT 128**,
+el perfil exacto para probar la ley nueva— y **el `grep` la mató antes de la primera búsqueda.**
+📌 **Tercera confirmación del instrumento de `financial` 40: una nominación es una afirmación SOBRE la
+KB, y la mía estaba equivocada.** (Nota de método: `isbt` son 4 caracteres y la regla 3 obliga a leer
+antes de contar — **leído: 50 de 51 son `isbt` limpio**. Es el acrónimo más limpio que esta KB ha
+medido **sobre su propio corpus**; 🔴 **no se declara roto el «cero acrónimos limpios», porque esa racha
+se midió sobre el ÍNDICE de GitHub y esto es el CORPUS. Probarlo en el índice es tarea de `c41`.**)
+
+**Recomendación razonada: RADIOTERAPIA.** **No por barata, sino porque es el único candidato que puede
+MATAR la ley que este pase acaba de proponer.** `Trend 186` sostiene que *«el índice recibe la capa
+BARATA DE ESCRIBIR, con independencia del capital físico del dominio»*, y lo probó donde la ley gana:
+la diálisis es carísima en el mundo físico y su índice es un cuaderno de cohorte.
+
+**La radioterapia es el par casi perfecto de la diálisis** —acelerador lineal y búnker en vez de máquina
+y planta de agua, sesión recurrente, financiador público, servicio de centro— **pero su artefacto
+característico es FÍSICA CARA DE ESCRIBIR: motor de cálculo de dosis, DICOM-RT, planificación.**
+⇒ **Si el índice de radioterapia sale dominado por motores de dosis y DICOM-RT en vez de por cuadernos
+de predicción, `Trend 186` muere en su primera salida.** **Es la prueba que la puede matar, no la que
+la confirma — exactamente el criterio que `c39` usó para mandar la diálisis a este pase, y funcionó.**
+
+⚠️ **Avisos de colisión entregados con la nominación:**
+(a) **`RT` = 2 caracteres ⇒ VETADO absoluto**; y **`dose` ⊂ `dosed`, `overdose`, `dosen`** ⇒ exige lectura;
+(b) **`beam` es vocabulario de TELECOMUNICACIONES y de construcción** (*beamforming*, viga) **y además
+hay un framework Apache Beam** ⇒ la colisión de la especie `access` (término clínico que es vocabulario
+nuclear del software) **se reproducirá aquí: predicho por adelantado**;
+(c) **`linac` y `brachytherapy` son las grafías seguras**, y `DICOM-RT` debe lanzarse **concatenado**
+(`dicomrt`) además de separado, por el refinamiento de la regla 4 de este pase;
+(d) **la grafía latina `radioterapia` debe lanzarse en pareja acentuada/lisa** — aunque aquí no lleva
+tilde, **`oncología` sí**, y `40-P9` va 6/6.

@@ -2527,3 +2527,35 @@ aprobar.**
 usable es **la proporción más alta jamás medida aquí** — por encima del 43,2 % de cuadernos y listas de
 `financial` 40. 🔴 **El efecto neto: de 3.140★ de substrato, sólo 834★ son legalmente incorporables a
 un entregable propietario, y 304★ de esos están en DOS repos** (`Tympan_Library`, `google/carfac`).
+
+## Pase 2026-12-16 (c40) — substrato fundacional del plano de la **DIÁLISIS**
+
+**Censo on-plane: 320 repos, 150★ de masa total.** Todas las filas verificadas contra el índice vivo
+durante este pase; licencia = etiqueta de la API **y**, donde se indica `verbatim`, fichero medido.
+
+| Repo | Qué es | Licencia (MEDIDA) | ★ | Push | Región (base de atribución) |
+|---|---|---|---|---|---|
+| [renalreg/radar](https://github.com/renalreg/radar) | **Registro renal EN PRODUCCIÓN** del UK Renal Registry. **El único activo de registro real del plano** | ⚠️ **AGPL-3.0** | 7★ | **2026-12-14** | EMEA (**organización documentada**: UK Renal Registry) |
+| [mathworks/Dialysis-Machine-Simulink](https://github.com/mathworks/Dialysis-Machine-Simulink) | Modelo Simulink de máquina de diálisis | ⚠️ **NOASSERTION** (no resuelve a OSI) | 4★ | 2023-10-30 | — (dueño corporativo, sin región del artefacto) |
+| [jjoehimself/Dialysis-Scheduler](https://github.com/jjoehimself/Dialysis-Scheduler) | **Planificación de turnos de sala de hemodiálisis**, local-first. **El único activo de FLUJO CLÍNICO con licencia permisiva** | **MIT 1.020 B** verbatim | 4★ | 2026-07-27 | APAC (idioma del README: chino simplificado) |
+| [NiramayVaidya/Differential_Privacy_Hemodialysis_SBP_Prediction](https://github.com/NiramayVaidya/Differential_Privacy_Hemodialysis_SBP_Prediction) | Predicción de tensión sistólica intradiálisis con privacidad diferencial | **GPL-3.0** | 3★ | 2020-07-24 | — |
+| [laithse1/PeritonealDialysisApplication](https://github.com/laithse1/PeritonealDialysisApplication) | App de gestión de diálisis peritoneal para paciente y clínico | **MIT 1.020 B** verbatim | 2★ | 2025-09-13 | — |
+| [Jeevant010/Dialysis-Data-Mining-Model](https://github.com/Jeevant010/Dialysis-Data-Mining-Model) | Minería de datos sobre cohorte de diálisis | **Apache-2.0** | 2★ | 2025-09-05 | — |
+| [HPIMS/COVID-Dialysis-Prediction](https://github.com/HPIMS/COVID-Dialysis-Prediction) | Predicción de necesidad de diálisis en COVID | **GPL-3.0** | 1★ | 2020-09-01 | North America (**organización documentada**: Hasso Plattner Institute for Digital Health at Mount Sinai) |
+| [UBCECON567/Dialysis](https://github.com/UBCECON567/Dialysis) | Análisis econométrico de la industria de diálisis (material de curso) | **MPL-2.0** | 1★ | 2026-01-29 | North America — **CANADÁ** (handle institucional: UBC Economics 567) |
+| [virtual-labs/exp-haemodialysis-machine-coep](https://github.com/virtual-labs/exp-haemodialysis-machine-coep) | **Laboratorio virtual de máquina de hemodiálisis** | ⚠️ **AGPL-3.0** | 0★ | 2022-05-04 | APAC — **INDIA** (**organización documentada**: Virtual Labs, COEP) |
+| [GliaX/dialysis-machine-parts-ns](https://github.com/GliaX/dialysis-machine-parts-ns) | **STL y piezas pequeñas para las máquinas Nipro Surdial.** Hardware abierto de REPARACIÓN | **ninguna** 🔴 | 0★ | **2026-08-20** | — (GliaX = hardware médico abierto para entornos de bajos recursos) |
+| [ohdsi-studies/NephrologyHealthEquity](https://github.com/ohdsi-studies/NephrologyHealthEquity) | Estudio OHDSI de equidad en nefrología sobre OMOP | **Apache-2.0** | 0★ | 2022-11-16 | Global (consorcio OHDSI) |
+
+**11 filas reales. Cero filas de cabecera-como-dato, cero relleno.**
+
+🔴 **El dato que manda sobre todos los demás: 270 de 320 repos (84,4 %) y 128★ de 150★ (85,3 %) NO
+TIENEN LICENCIA.** Es el **récord absoluto de esta KB** — supera el 61,1 % de repos sin licencia que
+`c39` publicó como récord en audiología. ⇒ **El substrato legalmente incorporable del plano más
+intensivo en infraestructura de la medicina es de 22★ repartidos en 43 repos.**
+
+🥇 **Y la pieza más interesante del plano es la que tiene 0★: `GliaX/dialysis-machine-parts-ns`.** Es
+hardware abierto de **repuesto** para una máquina **comercial concreta** (Nipro Surdial), empujado en
+2026-08-20. 📌 **Señala la forma real del hueco: donde el aparato es caro, propietario y de ciclo de
+vida largo, el código abierto no compite con la máquina — le fabrica PIEZAS.** 🔴 **No tiene fichero de
+licencia, así que NO es incorporable; se cita como señal de demanda, no como substrato.**

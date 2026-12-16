@@ -4988,3 +4988,95 @@ nov. 2025) y **PL 3189/24** en trámite; en EEUU, el *benchmark* 1-3-6 y los obj
 🔴 **Lo que esta receta NO puede prometer: reembolso.** No se localizó instrumento de cobertura de
 audífono en **ninguna** de las cuatro regiones (`G39-2`, `G39-3`). **El cribado se puede presupuestar;
 la provisión del dispositivo, no — y conviene decirlo antes de que lo pregunte el cliente.**
+
+## Pase 2026-12-16 (c40) — recetas del plano de la **DIÁLISIS** (P126-P129)
+
+**Contexto que condiciona las cuatro recetas:** el plano tiene **150★ totales, 22★ legalmente
+incorporables y CERO plataforma vertical**. No hay un «OpenMRS de la diálisis» que extender. Las recetas
+parten de eso, no lo disimulan.
+
+### P126 — El **módulo de unidad de diálisis** que no existe, montado sobre el EMR que sí existe (todas las regiones)
+
+**El hueco, verificado en este pase:** ni Bahmni, ni OpenMRS, ni OpenEMR tienen módulo de diálisis.
+
+**Cableado concreto:**
+1. **Base:** **OpenEMR 8.2.0** (GPL-3.0) o **Bahmni** sobre OpenMRS ≤ 2.8 (AGPL-3.0). ⚠️ **Las dos son
+   copyleft: el módulo se publica, y eso se decide en la semana uno, no en el mes seis.**
+2. **Forma del flujo, copiada del único precedente abierto:**
+   [`jjoehimself/Dialysis-Scheduler`](https://github.com/jjoehimself/Dialysis-Scheduler) (**MIT**, 4★,
+   *local-first*) para el turnado de sala — sesión recurrente 3×/semana, puesto, turno, máquina.
+3. **Prescripción por sesión + adecuación:** no hay librería permisiva viva (`40-P5`); el cálculo de
+   **Kt/V (Daugirdas)** y **URR** se escribe de cero. Es **media jornada de trabajo** y es el núcleo
+   clínico del módulo.
+4. **Estadificación:** [`Elucenia/tool-estadiamento-kdigo`](https://github.com/Elucenia/tool-estadiamento-kdigo)
+   (Apache-2.0) y [`abusuraihsakhri/kdigo-ckd-heatmap-classifier`](https://github.com/abusuraihsakhri/kdigo-ckd-heatmap-classifier)
+   (MIT) como referencia de la rejilla CGA de KDIGO.
+5. **Anclar a la VERSIÓN de la guía** (`Trend 189`), no a la del framework.
+
+🔴 **Lo que NO se promete:** integración con la máquina. **`40-P6` confirma cero implementaciones
+abiertas** de datos de Fresenius/Baxter/B. Braun/Nipro. La entrada es **manual o por fichero exportado**,
+y se dice en la propuesta.
+
+### P127 — El **expediente de adecuación auditable**, que es el entregable que la regulación sí paga (North America)
+
+**Por qué aquí:** la prestación de Medicare por ERC es el programa público más explícito de la medicina,
+el **ESRD PPS** fija tarifa por sesión (**base CY2027 297,52 USD** frente a **281,71 USD en CY2026**) y
+**MedPAC proyecta ~4 % de margen Medicare FFS para 2026** — margen fino, así que la documentación de
+calidad es dinero, no papeleo.
+
+**Cableado:** `jjoehimself/Dialysis-Scheduler` (MIT) como armazón de sesión → cálculo propio de Kt/V/URR
+→ serie por paciente → **expediente firmado por sesión** (versión de la fórmula, entradas, resultado,
+anulación humana). Contra el **USRDS ADR 2026** (capítulos completos publicados **2026-12-11**) y el
+**ESRD Quarterly Update**, que se **descarga en CSV/Excel** y sirve de denominador externo.
+
+🥇 **El encargo real es el PIPELINE DE EVIDENCIA, no el clasificador** — misma forma que `financial` 40
+encontró en seguros. ⚠️ **Y la capa de IA entra con freno: en 2026, 43 estados introdujeron más de 240
+proyectos de ley y la **Washington SB 5395** prohíbe denegar o retrasar prestaciones **basándose sólo en
+IA**. El expediente debe demostrar la ANULACIÓN HUMANA, no sólo la predicción.
+
+### P128 — El **turnado de sala con restricción de capacidad**, calibrado al cuello de botella real (LATAM + APAC)
+
+**Por qué:** en Brasil el **censo SBN 2025 (datos 2024)** da **87,3 % hemodiálisis, 5,6 % diálisis
+peritoneal, 7,1 % hemodiafiltración**, y la **DP domiciliaria está infrautilizada** por pago inadecuado
+a las clínicas del SUS y falta de especialistas; en diciembre de 2026 las clínicas de **Bahía** avisan
+de riesgo de falta de plazas. **El cuello es la PLAZA y el PROFESIONAL, no el diagnóstico.**
+
+**Cableado:** `jjoehimself/Dialysis-Scheduler` (MIT) → añadir restricción dura de puestos/turnos/personal
+→ resolver con **HiGHS** o **OR-Tools** (ambos permisivos) → publicar **lista de espera y tiempo hasta
+plaza** como salida de primera clase. **Precedente de ILP en la propia KB:** `kpd-mexico-optimizer` del
+plano `c19` ya calibró un ILP con HiGHS a distribuciones epidemiológicas mexicanas.
+
+📌 **El entregable que mueve la aguja es el que convierte «no hay plaza» en «hay plaza el jueves a las
+14:00 en el centro B», y eso es optimización, no aprendizaje automático.**
+
+### P129 — 🔧 **La receta de instrumento: el normalizador de la constante de licencia, en CÓDIGO** (todas las regiones)
+
+**Por qué entra como receta:** `40-P11` demostró que **la constante publicada en prosa no es
+reproducible**. El byte (**1.020 B**) sale 12/12 en tres industrias; **el hash heredado `fe2a9817987f`
+no se reproduce desde la descripción** (esta reimplementación independiente da `b854c0b41057`).
+**Un invariante sin su normalizador no es un invariante.**
+
+```python
+# normalizador canonico de fichero de licencia  (receta c37+c38, formalizada en c40)
+# uso: python3 -I norm.py <directorio_con_ficheros_LICENSE>
+import sys, os, re, unicodedata, hashlib
+d = sys.argv[1]; res = {}
+for fn in sorted(os.listdir(d)):
+    t = open(os.path.join(d, fn), encoding='utf-8', errors='replace').read()
+    t = unicodedata.normalize('NFKC', t)
+    for a, b in [('‘', "'"), ('’', "'"), ('“', '"'), ('”', '"')]:
+        t = t.replace(a, b)
+    t = re.sub(r'(?im)^\s*(the\s+)?mit\s+license(\s*\(mit\))?\s*$', '', t)  # titulo, ambas grafias
+    t = re.sub(r'(?im)^\s*copyright\b.*$', '', t)                           # linea de copyright
+    norm = ' '.join(t.split())                                              # corte de PALABRAS
+    b = norm.encode('utf-8')
+    res.setdefault((len(b), hashlib.md5(b).hexdigest()[:12]), []).append(fn)
+for k, v in sorted(res.items(), key=lambda x: -len(x[1])):
+    print(f"{k[0]} B / {k[1]} -> {len(v)} fichero(s)")
+```
+
+**Resultado medido en este plano:** `1020 B / b854c0b41057` en **12 de 12**, desde un rango bruto de
+**1.068–1.085 B**. 📌 **Lo que esta receta compra en una propuesta: decidir en minutos si 40 repos
+declaran la MISMA licencia o cuarenta variantes con el mismo nombre** — y la diferencia decide si el
+equipo legal revisa un fichero o cuarenta. 🔴 **Quien la ejecute debe publicar SU hash junto a SU
+código: el byte es la constante transportable; el hash sólo vale con el normalizador al lado.**

@@ -1551,3 +1551,56 @@ abierta era **openIDL** (1★, Apache-2.0, muerta en 2023, con patrocinio de la 
 la pieza de intercambio la escribió un individuo, tiene 10★, es MIT y está viva.** **Segunda
 confirmación de que el patrocinio institucional no produce substrato de intercambio — y primera
 prueba de que un individuo sí.**
+
+## Pase 2026-12-16 (c40) — plataformas verticales del plano de la **DIÁLISIS**
+
+### El hueco de plataforma, verificado en las TRES plataformas de referencia del sector
+
+**Buscado explícitamente un módulo de diálisis en las plataformas que esta KB ya tiene censadas como
+substrato sanitario desplegable. No existe en ninguna de las tres.**
+
+| Plataforma | Estado 2026 | ¿Módulo de diálisis / TRR? | Licencia |
+|---|---|---|---|
+| **Bahmni** (distribución de OpenMRS) | Hoja de ruta 2026: **subir todos los módulos a OpenMRS estable hasta 2.8**. Bien registrada como *Digital Public Good* | 🔴 **NO.** Su lista de módulos cubre registro, clínico, programas, citas e ingreso; **la diálisis no aparece** | AGPL-3.0 |
+| **OpenMRS** | Base de Bahmni; `EMR4All` activo | 🔴 **NO localizado** | MPL-2.0 + HD |
+| **OpenEMR** | Estable **8.2.0**. ⚠️ Las entregas de 2026 corrigieron **inyección de comandos, fallos de autorización, inyección SQL y XSS almacenado** | 🔴 **NO localizado** | GPL-3.0 |
+
+⇒ 🥇 **El plano de la diálisis no tiene plataforma vertical abierta, ni propia ni como módulo de una
+ajena.** Lo único que existe en producción es **un REGISTRO** (`renalreg/radar`, AGPL-3.0, 7★, push
+**2026-12-14** — más fresco que el 2026-12-07 que esta KB tenía anotado), que registra enfermedad renal
+rara, **no gestiona una unidad de diálisis.**
+
+🔴 **Aviso de seguridad que debe viajar con cualquier propuesta sobre OpenEMR:** las correcciones de
+2026 incluyen **inyección de comandos y XSS almacenado**. **No es razón para descartarlo** —es el EMR
+general más desplegado del mundo abierto— **pero sí para presupuestar el endurecimiento y la cadencia
+de parcheo como línea propia**, en vez de asumir que una instalación de referencia viene segura.
+
+### La consecuencia de arquitectura, y es la contraria a la de `c38`
+
+`c39` dejó escrito que en dermatología *«el substrato de plataforma es el genérico de OpenEMR/OpenMRS y
+la especialidad entra como módulo encima»*. **En diálisis ese camino NO está disponible**: no hay módulo
+y la unidad de diálisis tiene un flujo propio (sesión recurrente 3×/semana, prescripción por sesión,
+adecuación, acceso vascular, agua tratada) que **ningún módulo genérico de citas modela.**
+
+⇒ 📌 **El entregable de plataforma del plano es, literalmente, el módulo que falta** — y el único activo
+abierto de flujo clínico que existe para copiar la forma es `jjoehimself/Dialysis-Scheduler` (**MIT**,
+4★, planificación de turnos de sala, *local-first*). **4★ es toda la técnica previa que hay.**
+
+### El formato de intercambio: el hueco tiene DUEÑO y ningún postor abierto (`40-P6` CONFIRMADA)
+
+Censado por **marca** y, cuando la marca salió vacía, **por formato** (lección de `c39`):
+
+| marca / consulta | total | qué devuelve en realidad |
+|---|---|---|
+| `fresenius` | 92 | *«my first github repository»*, un test de función renal hecho con Fresenius, y becarios a 0★ |
+| `baxter` | 2.399 | **apellido corriente** + el robot Baxter de Rethink Robotics |
+| `gambro` | 17 | `gambrole` (**marcador de Big Two y mahjong**, MIT), `GambronVPN`, apellidos |
+| `nikkiso` | 10 | ficheros de configuración de perfil y handles |
+| `dialysis machine` | 9 | el Simulink de MathWorks, un prototipo Arduino, **los STL de GliaX** |
+| `dialysis protocol` | **0** | — |
+
+⇒ ✅ **`40-P6` CONFIRMADA: CERO implementaciones abiertas de datos de máquina de diálisis.** Los datos de
+Fresenius, Baxter, B. Braun y Nipro son propietarios y **no hay ni un solo postor abierto en ninguna
+región.** 📌 **Gambro es además una marca EXTINTA (absorbida por Baxter en 2013) y el índice ya la ha
+reciclado para un marcador de mahjong: cuando una marca de dispositivo muere, su espacio de nombres se
+reasigna, así que censar por marca histórica mide el mercado de hace una década.**
