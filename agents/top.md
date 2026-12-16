@@ -2592,3 +2592,56 @@ clínico tiene UNA guía internacional con nombre corto y estable, la guía —n
 aparato— se convierte en el espacio de nombres del código abierto.** 📌 **Encargo de arquitectura
 derivado: el entregable se ancla a la VERSIÓN de la guía (KDIGO 2024/2025/2026 aparecen las tres en los
 nombres), porque el versionado de la guía es el que rompe el artefacto, no el del framework.**
+
+
+## Pase 2026-12-16 (c41) — activos agénticos y de automatización del plano de la **RADIOTERAPIA**
+
+> Censo fresco de este pase. **Existencia verificada 24/24 por `git ls-remote --exit-code`**; licencia
+> **verificada por BYTES** contra `raw.githubusercontent.com/<slug>/HEAD/<fichero>`, nunca por la
+> etiqueta de la API — este pase demostró que esa etiqueta falla **en las dos direcciones** (ver
+> `intel/market.md`). Estrellas y `pushed` vía `search/repositories`.
+
+| Agente / herramienta | Licencia (bytes verificados) | ★ | push | Qué automatiza |
+|---|---|---|---|---|
+| [pymedphys/pymedphys](https://github.com/pymedphys/pymedphys) | **Apache-2.0** (`LICENSE`, 11.357 B) | **374★** | 2026-12-15 | **La librería de referencia de física médica.** Análisis **gamma**, DICOM-RT, Winston-Lutz. `README.rst` nombra `gamma` **9 veces** |
+| [e0404/matRad](https://github.com/e0404/matRad) | **BSD-3-Clause** (`LICENSE.md`, 1.891 B) | **298★** | **2026-12-16** | Sistema de planificación multimodalidad (fotones, protones, iones de carbono) con **motor de cálculo de dosis** |
+| [PortPy-Project/PortPy](https://github.com/PortPy-Project/PortPy) | 🔴 **Apache-2.0 + Commons Clause** (`LICENSE.txt`, 1.181 B) | 205★ | 2026-12-01 | Planificación y optimización. 🔴 **PROHIBIDO VENDER, incl. servicios de consultoría — NO incorporable en entregable facturable** |
+| [SlicerRt/SlicerRT](https://github.com/SlicerRt/SlicerRT) | **MIT** (`LICENSE.txt`, 1.065 B → norm. 1.020 B / `fe2a9817987f`) | 159★ | 2026-12-11 | Extensión de 3D Slicer para radioterapia: RT-Dose, DVH, registro deformable |
+| [pyplati/platipy](https://github.com/pyplati/platipy) | ⚠️ **declarada `Apache-2.0` en `pyproject.toml`; NO EXISTE FICHERO DE LICENCIA** (7 nombres → 404) | 151★ | 2026-10-23 | Auto-segmentación y análisis de imagen médica. **Sin texto de licencia que revisar** |
+| [brianmanderson/Dicom_RT_and_Images_to_Mask](https://github.com/brianmanderson/Dicom_RT_and_Images_to_Mask) | GPL-3.0 | 111★ | 2026-09-08 | Conversión DICOM/RTSTRUCT ↔ máscara numpy. El puente al stack de ML |
+| [VarianAPIs/PyESAPI](https://github.com/VarianAPIs/PyESAPI) | **MIT** (`LICENSE`, 1.085 B → norm. 1.020 B) | 101★ | 2025-07-26 | 🥇 **Interfaz Python al Eclipse Scripting API publicada POR EL FABRICANTE** («Varian Medical Systems, Inc.» en la licencia). ⚠️ **Exige plaza de Eclipse licenciada** |
+| [hdclark/DICOMautomaton](https://github.com/hdclark/DICOMautomaton) | GPL-3.0 | 91★ | 2026-09-24 | Herramienta multipropósito de física médica: operaciones por lotes sobre DICOM-RT |
+| [cutright/DVH-Analytics](https://github.com/cutright/DVH-Analytics) | BSD (`LICENSE.txt`, 44.050 B — incluye licencias de terceros empaquetadas) | 85★ | 2022-02-01 | Base de datos DICOM para oncología radioterápica: agrega DVH de toda la clínica |
+| [didymo/OnkoDICOM](https://github.com/didymo/OnkoDICOM) | LGPL-2.1 | 74★ | 2026-12-14 | Entorno de oncología radioterápica sobre DICOM. **Copyleft débil: enlazado limpio, fork publicable** |
+| [dicom/raystation-scripts](https://github.com/dicom/raystation-scripts) | GPL-3.0 | 71★ | 2026-12-10 | Automatización de flujo clínico dentro de RayStation (**Norway** en README) |
+| [rexcardan/ESAPIX](https://github.com/rexcardan/ESAPIX) | **MIT** (`LICENSE`, 1.077 B → norm. 1.020 B) | 63★ | 2022-12-08 | Librería de extensión sobre el Eclipse Scripting API |
+| [e0404/pyRadPlan](https://github.com/e0404/pyRadPlan) | **BSD-3-Clause** (`LICENSE`, 1.496 B, «Copyright (c) 2024-2026, DKFZ») | 60★ | 2026-12-15 | Port a Python del stack de planificación de matRad |
+| [LDClark/PlanCheck](https://github.com/LDClark/PlanCheck) | **MIT** (`LICENSE`, 1.069 B → norm. 1.020 B) | 59★ | 2023-01-13 | **Chequeo automático de plan**: métricas DVH y errores potenciales |
+| [alanphys/LinaQA](https://github.com/alanphys/LinaQA) | 🔴 **SIN FICHERO DE LICENCIA** (`LICENSE`, `COPYING`, `LICENSE.txt` → 404) | 45★ | 2026-12-02 | Toolkit de QA de linac. **No incorporable: se cita como señal, no como substrato** |
+| [mghro/rad-collision](https://github.com/mghro/rad-collision) | GPL-3.0 | 38★ | 2026-12-11 | **Detección de colisiones** gantry/paciente durante la planificación (MGH + Harvard) |
+| [victorgabr/ApertureComplexity](https://github.com/victorgabr/ApertureComplexity) | GPL-3.0 | 29★ | 2026-10-24 | Métricas de complejidad de apertura del MLC — predictor de fallo de QA |
+| [Mayo-Clinic-RadOnc-Foundation-Models/Radiation-Oncology-NLP-Database](https://github.com/Mayo-Clinic-RadOnc-Foundation-Models/Radiation-Oncology-NLP-Database) | **Apache-2.0** (11.357 B) | 28★ | 2024-10-09 | **El único dataset NLP del plano.** Mayo Clinic |
+| [PortPy-Project/ECHO-VMAT](https://github.com/PortPy-Project/ECHO-VMAT) | ✅ **Apache-2.0 PURO** (11.357 B, idéntico byte a byte al de `pymedphys`) | 26★ | 2025-12-31 | Planificación VMAT automatizada. 🥇 **Hermano de PortPy SIN Commons Clause ⇒ este SÍ es incorporable** |
+| [brjdenis/VarianESAPI-EQD2Converter](https://github.com/brjdenis/VarianESAPI-EQD2Converter) | **MIT** (norm. 1.020 B) | 23★ | 2022-01-31 | Conversión de dosis nominal a **EQD2** (radiobiología) |
+| [kels271828/RayBay](https://github.com/kels271828/RayBay) | **MIT** (norm. 1.020 B) | 18★ | 2022-02-15 | Ajuste bayesiano automático de parámetros de planificación en RayStation |
+| [cutright/IMRT-QA-Data-Miner](https://github.com/cutright/IMRT-QA-Data-Miner) | **MIT** (norm. 1.020 B) | 13★ | 2020-11-29 | Minería de resultados de QA de IMRT en un directorio |
+| [microsoft/InnerEye-DICOM-RT](https://github.com/microsoft/InnerEye-DICOM-RT) | **MIT** (`LICENSE`, 1.141 B → norm. **1.019 B**, ver nota) | 12★ | 2024-03-21 | Paquete DICOM-RT ↔ máscara del stack InnerEye |
+| [jfcabana/omg_dosimetry](https://github.com/jfcabana/omg_dosimetry) | **MIT** (norm. 1.020 B) | 10★ | 2025-11-11 | Dosimetría Gafchromic multicanal optimizada (película radiocrómica) |
+| [Radiotherapy-Optimization/RadOptLIB](https://github.com/Radiotherapy-Optimization/RadOptLIB) | **MIT** | 9★ | **2026-11-17** | Librería de **problemas de optimización** de planificación |
+| [PhysicsResearch/AMIGOpy](https://github.com/PhysicsResearch/AMIGOpy) | GPL-3.0 | 9★ | 2026-11-17 | Software de investigación y docencia en física médica |
+| [dobrienphd/ParticleZoo](https://github.com/dobrienphd/ParticleZoo) | **MIT** (`LICENSE`, 1.071 B → norm. 1.020 B) | 6★ | 2026-11-24 | Lectura/escritura de **ficheros de espacio de fases** de Monte Carlo (C++ con bindings Python) |
+| [ongchi/DoseComparison](https://github.com/ongchi/DoseComparison) | **BSD-3-Clause** | 5★ | 2017-03-20 | **Comparación de distribuciones de dosis por índice gamma.** ⚠️ Sin push desde 2017 |
+| [IHE/RO.SMRT](https://github.com/IHE/RO.SMRT) | CC-BY-4.0 | 5★ | **2026-12-14** | 🥇 **El PERFIL DE INTEROPERABILIDAD (IHE-RO «Shared Management of Radiation Treatments»), no código.** Define el flujo entre sistemas |
+
+🥇🥇🥇 **LO QUE ESTA TABLA DICE Y NINGUNA OTRA DE ESTA KB HA PODIDO DECIR: la capa agéntica NO está
+vacía en este plano, y la razón es que el plano tiene un ESTÁNDAR y un MOTOR.** En diálisis (`c40`) la
+capa de aplicación eran cuadernos de cohorte sin licencia; aquí hay **chequeo de plan
+(`PlanCheck`, 59★ MIT), detección de colisiones (`rad-collision`, 38★), predicción de fallo de QA por
+complejidad de apertura (`ApertureComplexity`, 29★) y ajuste bayesiano de parámetros (`RayBay`, 18★
+MIT)** — **cuatro automatizaciones de decisión clínica, no cuatro notebooks.**
+
+📌 **Nota de licencia que decide arquitectura, verificada por bytes y no por etiqueta:** el motor
+permisivo del plano son **`pymedphys` (Apache-2.0)**, **`matRad` y `pyRadPlan` (BSD-3)** y
+**`ECHO-VMAT` (Apache-2.0 puro)**. **`PortPy` está FUERA por la Commons Clause** y **`platipy` y
+`LinaQA` están fuera por no tener texto de licencia que revisar.** 🔴 **Los tres son hallazgos de
+bytes, y los tres son invisibles en el campo `license` de la API.**

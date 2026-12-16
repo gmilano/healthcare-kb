@@ -6138,3 +6138,176 @@ para `c41`: calibrar el umbral de ★ al TAMAÑO DEL PLANO antes de sellarlo, no
    su lugar el eje de `Trend 186`: **coste de escritura**, que sí predijo este plano.
 5. 🔧 **Citar `total_count` y la CABEZA siempre juntos** (`repos/trending.md` §6): el total es fiel y no
    mide substancia.
+
+
+## Pase 2026-12-16 (c41) — el plano de la **RADIOTERAPIA**: una ley heredada muere con el margen más amplio de esta KB, y la regla nueva se salva por un plano que no era el suyo
+
+### Trend 194 — 🥇🥇🥇 **`Trend 186` MUERE 92,3 % contra 50 %, en la prueba que `c40` diseñó para matarla** (`41-P1` CIERTA, `41-P2` CIERTA / `41-P3` FALSA)
+
+`Trend 186` sostenía que *«la intensidad de infraestructura del MUNDO no produce código de
+infraestructura en el ÍNDICE: el índice recibe la capa BARATA DE ESCRIBIR»*. Nació en `c40` midiendo
+la diálisis, donde el brazo hardware salió **12,7 %** y el de cohorte ganó.
+
+**La radioterapia se nominó precisamente porque podía matarla** —mismo perfil de capital físico,
+artefacto característico CARO DE ESCRIBIR— y la mató:
+
+| brazo | repos | masa de ★ | cuota |
+|---|---|---|---|
+| **MOTOR / FÍSICA / FORMATO** | **37** | **2.646★** | **92,3 %** |
+| cohorte / predicción (**techo generoso**) | 6 | 221★ | 7,7 % |
+
+⇒ 🔴 **`Trend 186` MUERTA.** **Y el margen importa: 92,3 % no es un resultado de frontera que dependa
+de cómo se defina el brazo.** 🥇 **Esto rompe la racha de DOS pases consecutivos en que «la
+DEFINICIÓN, no la aritmética, decidía el veredicto» (`financial` 40 y `c40`). Aquí la aritmética
+decide sola: le regalé `platipy` (151★) al brazo rival y aun así la frontera no se mueve de sitio.**
+
+🔴 **EL CONFUNDIDO, DECLARADO EN EL SOBRE Y NO DESPUÉS.** La radioterapia tiene física cara **Y** un
+estándar de intercambio publicado (DICOM-RT); la diálisis no tiene **ninguna** de las dos
+(`40-P6`: cero formatos abiertos de máquina). **Este pase FALSA `Trend 186`; NO identifica a su
+sustituta.** Las dos candidatas —«física cara» y «estándar publicado»— están perfectamente
+confundidas en este plano, y **decirlo vale más que elegir la que me guste.** La nominación de `c42`
+está construida para desempatarlas.
+
+### Trend 195 — 🥇🥇🥇 **El campo `license` de la API de GitHub está descorrelacionado de la licencia REAL en las DOS direcciones, demostrado sobre 356★ en el mismo plano**
+
+| repo | ★ | API | **bytes** |
+|---|---|---|---|
+| `PortPy-Project/PortPy` | 205★ | `NOASSERTION` | **Apache-2.0 + Commons Clause**: texto íntegro, 1.181 B |
+| `pyplati/platipy` | 151★ | **`Apache-2.0`** | **NO EXISTE fichero de licencia** (7 nombres → 404); la etiqueta sale de `pyproject.toml` |
+
+📌 **Un filtro automático de licencias publicaría los dos AL REVÉS.** Esta KB adopta desde este pase:
+**la etiqueta de la API no es evidencia en ninguna de las dos direcciones; sólo los bytes lo son, y la
+AUSENCIA de fichero es un dato tan publicable como su contenido.**
+
+🔴 **Y la Commons Clause nombra a Globant explícitamente**: retira *«the right to Sell»* definiéndolo
+con **«fees for hosting or consulting/support services»**. **205★ de substrato que no puede sustentar
+un entregable facturable.** 🥇 Su hermano `ECHO-VMAT` (26★) es Apache-2.0 puro, byte a byte idéntico
+al de `pymedphys` ⇒ **la cláusula está en el buque insignia, no en la organización.**
+
+### Trend 196 — 🥇🥇 **La limpieza de un token en el CORPUS no predice su limpieza en el ÍNDICE, y este pase lo demuestra DOS VECES sobre dos tokens distintos**
+
+| token | **corpus de esta KB** | **índice de GitHub** | veredicto |
+|---|---|---|---|
+| `isbt` | **50 de 51 limpios** — el acrónimo más limpio que esta KB ha medido (`c40`) | **0 de 6**: `openISBT` = *Intelligent Service Benchmark Tool*, `ISBtoSheets`, **ISBT Backstage = club de bádminton estudiantil**, ISB Technical Group on Computer Simulation | 🔴 **`41-P13` CIERTA: la racha «cero acrónimos limpios en el índice» SOBREVIVE, 24 pases** |
+| `beam` | 5 hits, **4 son `beamforming` de ultrasonido** (otra modalidad médica) | **`apache/beam` 8.742★**, MikuMikuBeam, theBeamBook (VM de Erlang), BeamNG (juego de conducción), beam-community (Elixir) — **CINCO sentidos vivos y NINGUNO es beamforming** | 🔴 el contaminante del corpus y el del índice **no coinciden** |
+
+🥇 **Y esto me cazó a MÍ en mi propio sobre: sellé que `imrt` y `vmat` «PASAN — canal virgen Y
+limpio» porque dieron 0 en el corpus.** El índice dice: **`vmat` → `anatolikalysch/VMAttack` 891★
+(`vmat ⊂ VMAttack`)** y `vmath` (vector math) 117★; **`linac` → `LinaCodec` 276★**, un códec de audio
+neuronal. 🔴 **La nominación de `c40` llegó a escribir que «`linac` y `brachytherapy` son las grafías
+seguras»: `brachytherapy` sí lo es; `linac` NO.** 📌 **Regla operativa: la virginidad en el CORPUS y
+la limpieza en el ÍNDICE son dos medidas independientes y hay que lanzar las dos. Una nominación
+validada sólo contra el corpus es media nominación.**
+
+### Trend 197 — 🥇 **El plano con la FÍSICA cara tiene el substrato LICENCIADO; el plano con la MÁQUINA cara lo tiene SIN LICENCIAR — factor 5, dos pases consecutivos, mismo instrumento**
+
+| | diálisis (`c40`) | **radioterapia (`c41`)** |
+|---|---|---|
+| sin licencia | **84,4 % repos · 85,3 % de ★** (récord de esta KB) | **15,8 % de ★** |
+| permisiva | 34 repos · **16★** | **22 repos · 1.542★ = 53,8 %** |
+| cabeza | 16★, sin licencia, proyecto de estudiante | **374★ Apache-2.0, push el día anterior** |
+
+📌 **Refinamiento atacable que esta KB deja para el próximo que lo quiera matar: lo que gobierna el
+RÉGIMEN DE LICENCIA no es el coste físico del dominio sino si existe una COMUNIDAD PROFESIONAL
+ORGANIZADA que publique normas** — el plano de radioterapia tiene AAPM, ESTRO e IHE-RO; la diálisis
+tiene KDIGO para la GUÍA CLÍNICA pero ningún cuerpo de norma de SOFTWARE. 🔴 **Se publica como
+hipótesis explícitamente NO PROBADA en este pase: es una observación con n=2.**
+
+### Trend 198 — 🔴 **`41-P5` FALLÓ, y el fallo es la mejor noticia del pase para un cliente**
+
+Sellé que **no existía librería permisiva viva de QA de dosis por norma AAPM**. **Existe:**
+**`pymedphys` (374★, Apache-2.0, push 2026-12-15) y su `README.rst` nombra `gamma` NUEVE veces** más
+Winston-Lutz. ⇒ **El hueco NO existe y el entregable barato que yo iba a proponer YA ESTÁ ESCRITO.**
+
+🥇🥇 **Y la razón por la que casi lo publico mal es un hallazgo de método de pleno derecho: el
+`README.md` de `pymedphys` NO EXISTE (404) y el real es `README.rst` (13.821 B).** **La regla 5 del
+guardia —probar el README en `{README,Readme,readme} × {.md,.MD,.rst,.txt,.markdown}`— se gana el
+sueldo por primera vez EN UNA DECISIÓN DE PUNTUACIÓN, no en un recuento.**
+
+🔴🔴 **Y debajo había un segundo fallo, MÍO Y DEL INSTRUMENTO, no del repo: `curl -s` SIN `-f`
+escribe el cuerpo `404: Not Found` (14 bytes) en el fichero de salida.** Un `grep` sobre esos 14 bytes
+devuelve **el mismo cero que un documento que dice que no.** Me fabricó **dos** negativos falsos en
+este pase (el README de `pymedphys` y un `LICENSE`). 📌 **Es la reproducción a nivel HTTP de la
+lección de `c40` («un grep sobre un documento inexistente devuelve el mismo cero que uno que dice
+no»), pero con una vuelta de tuerca peor: allí el documento existía y era corto; aquí lo fabricó mi
+propia herramienta. Arreglo: `curl -fsS` SIEMPRE, y tratar un cuerpo de exactamente `404: Not Found`
+como NO-MEDIDO.**
+
+### Trend 199 — 📐 **La hipótesis del FABRICANTE sobrevive por 2,1 puntos, y UNA celda sin documentar decide el veredicto** (`41-P7` CIERTA)
+
+`Trend 187` (sequía regional por infraestructura) murió en `c40`. La sucesora sellada aquí: *«el código
+on-plane se concentra donde está el FABRICANTE del aparato, no donde está el paciente»*.
+
+| región | masa de ★ con afiliación **DOCUMENTADA** | cuota |
+|---|---|---|
+| North America | **543★** (MSKCC, Canadá/SlicerRT, **Varian**, MGH, Mayo, Microsoft) | 40,2 % |
+| EMEA | **429★** (DKFZ ×2, Noruega) | 31,8 % |
+| APAC | **374★** (`pymedphys`: Riverina Cancer Care Centre + University of New…) | 27,7 % |
+| LATAM | **4★** (atribuidos **sólo por idioma**) | 0,3 % |
+
+**NA ∪ EMEA = 72,0 % ≥ 70 % ⇒ `41-P7` CIERTA.** 🔴 **PERO LA SENSIBILIDAD SE PUBLICA EN VEZ DE
+ESCONDERSE: si se admite `didymo/OnkoDICOM` (74★, australiano por conocimiento común pero SIN
+afiliación declarada en el repo) la cuota cae a 68,3 % y la hipótesis MUERE.** 📌 **El veredicto
+depende de la REGLA DE DOCUMENTACIÓN, no del mundo** — y la regla de documentación existe porque
+`gh api users/{login}` lleva **cinco pases denegado** (`41-P10` CIERTA). ⇒ **Se declara CIERTA con
+margen frágil, no se celebra.**
+
+🥇 **Y la ironía regional es el dato vendible: APAC tiene el 44 % del déficit mundial de máquinas y
+publica el repo más grande del plano (374★). El déficit de HARDWARE y la abundancia de SOFTWARE
+coexisten en la misma región.** Confundirlos es el error de encuadre más caro de este plano.
+
+### Trend 200 — 🔴 **La regla 7 del guardia se salva, pero NO por la prueba que yo le puse** (`41-P14` FALSA)
+
+La regla 7 (añadir **ARTEFACTO/FORMATO + LENGUA** a las tres familias clínicas de la regla 6) **nació
+en §0 del sobre de este pase**, al descubrir que `c28` ya había censado la radioterapia **por su
+artefacto** mientras las tres familias clínicas daban 0/0/0.
+
+Sellé como prueba que **el artefacto descalificaría a la anestesia**. Medido: `anesthe`=1,
+`intubat`=1, **`capnograph`=0, `ventilator`=0, `infusion pump`=0** ⇒ **las cuatro familias bajas ⇒
+`41-P14` FALSA.** 🔴 **Segundo pase consecutivo en que mi propia prueba pre-registrada refuta mi
+propia regla nueva** (`40-P13` hizo lo mismo con la regla 6).
+
+🥇 **Pero la regla NO muere, y la prueba de que vive estaba en la misma tabla: las PRÓTESIS tienen
+`prosthe`=1, `amputat`=1, `orthotic`=1 —virgen en las tres familias clínicas— y `gait`=**30**, que son
+repos de análisis de marcha YA CENSADOS (`PathoOpenGait`, `GAIT-AI`, `gaitmap-datasets`, los tres
+MIT).** ⇒ 📌 **La regla 7 discrimina; mi test apuntó al plano equivocado. Y el patrón que esto expone
+es el que importa: un pase que INVENTA una regla tiende a elegir, para probarla, el caso donde ya
+funcionó. Dos pases seguidos cometiendo el mismo error es un sesgo de diseño, no mala suerte. Arreglo
+para `c42`: la prueba de una regla nueva la elige el pase SIGUIENTE, no el que la inventa.**
+
+### Instrumento — se puntúa aparte de los insights
+
+| id | predicado | resultado |
+|---|---|---|
+| `41-P9` | latino: acentuada muere, lisa vive | ✅ **CIERTA, 7ª corrida**: `radioterapia`=47, **`oncología`=0**, `oncologia`=119 |
+| `41-P10` | `gh api users/{login}` denegado | ✅ **CIERTA, 5º pase** |
+| `41-P11` | constante MIT ≥ 8/10 | ✅ **CIERTA: 11 de 12 en 1.020 B / `fe2a9817987f`**, desde un rango bruto de 1.065–1.085 B |
+| `41-P12` | pre-filtro de esponjas `^-` no dispara | ✅ **CIERTA**: 0 en el plano (plano grande, como sellé) |
+| `41-P13` | `isbt` sale sucio en el índice | ✅ **CIERTA** (ver Trend 196) |
+| `41-P14` | el artefacto descalifica la anestesia | 🔴 **FALSA** (ver Trend 200) |
+| `41-P4` | especie sellada, ejemplar en blanco | ✅ **CIERTA**: `plan in:name`=868.121, cabeza **`makeplane/plane` 64.287★** (`plan ⊂ plane`), luego planning-with-files, plannotator, plandex, **`plantuml`**; `"treatment planning"`=1.528 con **`matRad` 298★ en cabeza** ⇒ frase limpia, grafía abierta inutilizable |
+| `41-P5` | no existe QA permisivo vivo | 🔴 **FALSA** (ver Trend 198) |
+| `41-P6` | cero lectores permisivos de formato NATIVO de TPS | ✅ **CIERTA**, con el matiz de que el fabricante abrió una INTERFAZ MIT (ver `verticals/solutions.md`) |
+| `41-P8` | 4/4 regiones colocadas | ✅ **CIERTA** |
+
+🥇 **`G40-8` QUEDA RETIRADO.** `c40` declaró el hash `fe2a9817987f` **irreproducible desde su
+descripción en prosa** tras obtener `b854c0b41057`. **Esta reimplementación independiente, hecha desde
+la MISMA prosa, lo recupera en 11 de 12 ficheros.** ⇒ **El hash SÍ es reproducible; lo que falló fue
+una implementación, no la especificación.** 📌 **Y se cierra el bucle de verdad publicando el
+normalizador como CÓDIGO en `compose/patterns.md`, no como prosa.**
+
+🥇 **La única divergencia del lote es de UN BYTE y tiene nombre: `microsoft/InnerEye-DICOM-RT` da
+1.019 B.** El diff es exactamente **`SOFTWARE.` → `SOFTWARE`**: **Microsoft quita el punto final.**
+⇒ **La «misma licencia MIT» de dos repos difiere en el carácter 1.020, y sólo un corte por bytes lo
+ve.** 🔴 **Y el 12.º fichero del lote NO era un fichero: era mi propio `404: Not Found` de 14 B
+(Trend 198). La muestra real es 12, no 13, y se dice en vez de inflar el denominador — tercera vez que
+esta flota corrige un denominador hacia abajo.**
+
+### Qué hacer con esto en `c42`
+
+1. 🔧 **No buscar la sustituta de `Trend 186` en este plano**: física cara y estándar publicado están
+   confundidos. La anestesia los desempata (ver nominación).
+2. 🔧 **Dejar de confiar en `license.spdx_id` para cualquier cosa** (Trend 195). Bytes o nada.
+3. 🔧 **Lanzar SIEMPRE corpus e índice en pareja** al validar una nominación (Trend 196).
+4. 🔧 **`curl -fsS`, nunca `curl -s`** para una puerta de existencia (Trend 198).
+5. 🔧 **La prueba de una regla nueva la diseña el pase SIGUIENTE** (Trend 200).

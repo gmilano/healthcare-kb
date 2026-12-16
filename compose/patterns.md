@@ -5080,3 +5080,122 @@ for k, v in sorted(res.items(), key=lambda x: -len(x[1])):
 declaran la MISMA licencia o cuarenta variantes con el mismo nombre** — y la diferencia decide si el
 equipo legal revisa un fichero o cuarenta. 🔴 **Quien la ejecute debe publicar SU hash junto a SU
 código: el byte es la constante transportable; el hash sólo vale con el normalizador al lado.**
+
+
+## Pase 2026-12-16 (c41) — recetas del plano de la **RADIOTERAPIA**
+
+> Todas las licencias de esta sección están **verificadas por bytes**, no por la etiqueta de la API.
+> Este pase demostró que esa etiqueta falla en las dos direcciones (`intel/trends.md`, Trend 195).
+
+### Receta 1 — **Chequeo automático de plan dentro del TPS que el cliente ya tiene licenciado**
+
+**El encargo**: una clínica Varian quiere reducir el tiempo de revisión física de cada plan sin
+cambiar de TPS y sin un expediente regulatorio nuevo.
+
+**Cableado concreto:**
+1. **`VarianAPIs/PyESAPI`** (101★, **MIT**, `LICENSE` 1.085 B) — lee el plan desde Eclipse por la API
+   del fabricante. ⚠️ **Exige plaza de Eclipse licenciada: el código es MIT, el entorno no.**
+2. **`LDClark/PlanCheck`** (59★, **MIT**, 1.069 B) — plantilla de reglas de chequeo (métricas DVH,
+   errores potenciales). Es el punto de partida, no el producto.
+3. **`victorgabr/ApertureComplexity`** (29★, **GPL-3.0**) — métricas de complejidad de apertura del
+   MLC. 🔴 **Copyleft fuerte: inclúyase SÓLO si el entregable puede publicarse, o aíslese como proceso
+   separado invocado por CLI.** La decisión se toma en la semana uno, no en el mes seis.
+4. **`pymedphys`** (374★, **Apache-2.0**) — análisis **gamma** para contrastar dosis planificada contra
+   medida. Sustituye al componente que yo había presupuestado escribir (`41-P5` falló: ya existe).
+
+**Qué evidencia produce**: un registro por plan con versión de regla, métricas evaluadas, umbral
+aplicado y anulación humana. 📌 **En North America eso encaja directamente con la lógica del PCCP del
+510(k) de GE (2026-06-04): el PCCP pre-aprueba el PROCEDIMIENTO de actualización del modelo, así que
+el artefacto que vale es el registro de cambios, no el modelo.**
+🔴 **Lo que NO se promete:** facturación separada. **A 2026 no existe código CPT ni HCPCS para
+auto-contorneo con IA** ⇒ el caso de negocio es **hora de físico liberada**, no ingreso nuevo.
+
+### Receta 2 — **Stack 100 % del cliente, sin atadura de proveedor** (investigación, docencia, país sin parque Varian)
+
+**`e0404/matRad`** (298★, **BSD-3**, push 2026-12-16) como motor de dosis multimodalidad
+→ **`e0404/pyRadPlan`** (60★, **BSD-3**, DKFZ) para orquestar en Python
+→ **`dicompyler/dicompyler-core`** (162★, **BSD**, 1.506 B) para DVH/RTSTRUCT/RTDOSE
+→ **`dobrienphd/ParticleZoo`** (6★, **MIT**) si hace falta espacio de fases Monte Carlo.
+
+🥇 **Los cuatro son permisivos y tres de los cuatro tuvieron push en las dos últimas semanas.** Es el
+único camino del plano en el que **el cliente es dueño del stack entero**.
+🔴 **NO uses `PortPy`** (205★) por mucho que lo cite la literatura de optimización: **Apache-2.0 +
+Commons Clause**, que retira el derecho a vender **incluyendo servicios de consultoría**. ✅ **Usa su
+hermano `PortPy-Project/ECHO-VMAT`** (26★, **Apache-2.0 puro**, 11.357 B) para planificación VMAT
+automatizada: mismo grupo, misma línea de investigación, licencia incorporable.
+
+### Receta 3 — **Recuperar horas de acelerador en un parque con déficit** (encuadre LATAM / APAC)
+
+**El encargo real de las regiones con déficit no es un modelo mejor: es capacidad por turno.** Brasil
+tiene ~250 aceleradores con un déficit del 20–30 %; México 1,19 equipos/millón frente a 3,5 (OCDE).
+**Cada hora de linac recuperada vale más que una máquina que no está presupuestada.**
+
+1. **`cutright/IMRT-QA-Data-Miner`** (13★, **MIT**) — extrae resultados de QA de IMRT de un directorio.
+2. **`cutright/DVH-Analytics`** (85★, **BSD**) — agrega DVH de toda la clínica en una base de datos.
+3. **`alanphys/LinaQA`** (45★) y **`jfcabana/omg_dosimetry`** (10★, **MIT**) — QA de máquina y
+   dosimetría de película. 🔴 **`LinaQA` NO tiene fichero de licencia: cítese como prueba de demanda,
+   NO se incorpore.**
+4. **`mghro/rad-collision`** (38★, GPL-3.0) — detección de colisiones antes de llevar al paciente a la
+   sala: cada colisión detectada en planificación es una sesión que no se pierde.
+
+📌 **Lo que esta receta compra en una propuesta LATAM: el argumento no es cumplimiento —`G41-4` dice
+que no hay norma de IA que cumplir en la región— es throughput medible sobre el parque instalado.**
+
+### Receta 4 — **El normalizador de licencia, PUBLICADO COMO CÓDIGO** (cierra `G40-8`)
+
+`c40` declaró el hash `fe2a9817987f` irreproducible desde su descripción en prosa. **Lo es desde la
+prosa; no lo es desde el código.** Aquí está el código, y recupera el hash heredado en **11 de 12**
+ficheros MIT de este plano, colapsando un rango bruto de **1.065–1.085 B** a **1.020 B exactos**:
+
+```python
+import unicodedata, hashlib, re
+
+def mit_constant(raw: bytes):
+    """Devuelve (bytes_normalizados, sha256[:12]) de un fichero de licencia MIT."""
+    t = raw.decode('utf-8', 'replace')
+    t = unicodedata.normalize('NFKC', t)
+    for a, b in (('‘', "'"), ('’', "'"),
+                 ('“', '"'), ('”', '"'), ('﻿', '')):
+        t = t.replace(a, b)
+    out = []
+    for ln in t.splitlines():
+        s = ln.strip()
+        if re.fullmatch(r'(?i)(the\s+)?mit\s+license(\s*\(mit\))?\.?', s):
+            continue                       # título, AMBAS grafías
+        if re.match(r'(?i)^copyright\s*(\(c\)|©)', s):
+            continue                       # línea de copyright
+        out.append(s)
+    words = ' '.join(' '.join(out).split())   # corte por PALABRAS, no por líneas
+    b = words.encode('utf-8')
+    return len(b), hashlib.sha256(b).hexdigest()[:12]
+```
+
+**Resultado sobre este plano:** `SlicerRT`, `PyESAPI`, `ESAPIX`, `PlanCheck`, `ParticleZoo`,
+`DICOM_TPS_Harmonizer`, `IMRT-QA-Data-Miner`, `RayBay`, `omg_dosimetry`, `VarianESAPI-EQD2Converter`
+y `3Dpix2pix-for-prostate-brachytherapy` → **1.020 B / `fe2a9817987f`, los once.**
+🥇 **La única divergencia tiene nombre y es de UN byte: `microsoft/InnerEye-DICOM-RT` → 1.019 B /
+`380f9badaaa5`, y el diff es `SOFTWARE.` → `SOFTWARE`. Microsoft quita el punto final.**
+
+🔴 **Quien ejecute esto debe publicar SU hash junto a SU código**: el BYTE (1.020) es la constante
+transportable; **el hash sólo vale con el normalizador al lado** — que es exactamente la lección que
+`G40-8` intentó enseñar y que sólo se puede cumplir publicando el código.
+
+### Receta 5 — **La puerta de existencia que NO fabrica negativos falsos** (arreglo de `G41-9`)
+
+🔴 **`curl -s URL -o fichero` escribe el cuerpo `404: Not Found` (14 bytes) en el fichero** y un `grep`
+sobre él devuelve el mismo cero que un documento que dice que no. **Me fabricó dos negativos falsos en
+este pase.** La forma correcta, con la regla 5 del guardia incorporada:
+
+```bash
+# existencia del repo: git ls-remote, NUNCA curl -sI (prohibido como puerta en esta flota)
+git ls-remote --exit-code "https://github.com/$SLUG" HEAD >/dev/null 2>&1 || echo "NO EXISTE"
+
+# README: probar TODAS las grafías; -f hace que 404 sea un FALLO, no un fichero de 14 B
+for f in README.md README.MD README.rst README.txt README.markdown Readme.md readme.md; do
+  curl -fsS -o /tmp/readme "https://raw.githubusercontent.com/$SLUG/HEAD/$f" 2>/dev/null && break
+done
+```
+
+📌 **`pymedphys` es el caso que lo prueba: `README.md` → 404, `README.rst` → 13.821 B con `gamma`
+nueve veces.** Sin estas dos líneas, `41-P5` se habría publicado CIERTA sobre un stub inexistente, y
+la KB habría prometido construir algo que ya existe con 374★ y licencia Apache-2.0.

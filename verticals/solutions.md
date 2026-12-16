@@ -1604,3 +1604,47 @@ Fresenius, Baxter, B. Braun y Nipro son propietarios y **no hay ni un solo posto
 región.** 📌 **Gambro es además una marca EXTINTA (absorbida por Baxter en 2013) y el índice ya la ha
 reciclado para un marcador de mahjong: cuando una marca de dispositivo muere, su espacio de nombres se
 reasigna, así que censar por marca histórica mide el mercado de hace una década.**
+
+
+## Pase 2026-12-16 (c41) — verticales del plano de la **RADIOTERAPIA**: el TPS es propietario, pero el fabricante abrió la interfaz
+
+### El mapa de propiedad, medido por marca Y por formato (lección de `c39`)
+
+| Sistema (TPS / OIS) | Fabricante | Región del fabricante | ¿Substrato abierto? | Qué existe realmente en abierto |
+|---|---|---|---|---|
+| **Eclipse** (TPS) + **ARIA** (OIS) | Varian / Siemens Healthineers | North America (Palo Alto) | 🔴 **Propietario** | 🥇 **`VarianAPIs/PyESAPI` 101★ MIT, publicado POR EL FABRICANTE** (copyright en la licencia). También `rexcardan/ESAPIX` 63★ MIT, `LDClark/PlanCheck` 59★ MIT, `brjdenis/VarianESAPI-EQD2Converter` 23★ MIT |
+| **RayStation** (TPS) | RaySearch Laboratories | EMEA (Estocolmo) | 🔴 **Propietario** | `dicom/raystation-scripts` 71★ GPL-3.0 (Noruega), `wrssc/ray_scripts` 42★ GPL-3.0, `kels271828/RayBay` 18★ MIT |
+| **Monaco** (TPS) | Elekta | EMEA (Estocolmo) | 🔴 **Propietario** | `joelsangster/MonacoScripting-batchexport` 6★ GPL-3.0, `matshilario/monaco-dvh-templates` 1★ MIT (LATAM por idioma) |
+| **CyberKnife / Precision** | Accuray | North America (Sunnyvale) | 🔴 **Propietario** | `zenghaibin-cmd/RTDoseFixer` 0★ (transfiere RT Dose de CyberKnife a Varian) |
+| **TPS abierto de investigación** | — | EMEA (DKFZ) | ✅ **BSD-3-Clause** | **`e0404/matRad` 298★** + **`e0404/pyRadPlan` 60★** — **el único TPS realmente abierto, mantenido y permisivo que existe** |
+| **TPS abierto de protones** | — | no atribuible | ⚠️ fragmentado | `OpenTPS/examples` 4★ sin licencia; el resto del ecosistema son forks de 0–1★ |
+
+### El veredicto sobre `41-P6`, y es un MATIZ, no un sí o un no
+
+**La predicción sellada decía: 0 repos permisivos que lean/escriban el formato NATIVO de un TPS, con
+DICOM-RT explícitamente excluido por ser el formato de INTERCAMBIO.** **Se confirma: cero.** Ni uno de
+los activos de la tabla lee un `.dcm` nativo de Eclipse o un proyecto de Monaco: **todos ellos o bien
+corren DENTRO del producto (scripts de RayStation, ESAPI) o bien hablan DICOM-RT por fuera.**
+
+🥇🥇 **PERO EL HALLAZGO QUE NO ESTABA EN EL SOBRE ES MEJOR QUE LA PREDICCIÓN: el fabricante publica
+MIT.** `VarianAPIs/PyESAPI` (101★) está bajo la organización del propio Varian y su fichero de
+licencia dice **«Copyright (c) 2018 Varian Medical Systems, Inc.»**. 🔴 **Compárese con `40-P6` en
+diálisis: Fresenius, Baxter, B. Braun y Nipro daban CERO repos abiertos en TODAS las regiones, y esta
+KB llegó a escribir que no había «ni un solo postor abierto en ninguna región».**
+
+📌 **La distinción que decide el presupuesto, y hay que decirla en la primera reunión: el fabricante
+abrió una INTERFAZ, no un FORMATO.** ESAPI necesita una **plaza de Eclipse licenciada** para
+ejecutarse. ⇒ **El código es MIT; el entorno de ejecución no lo es.** Un entregable construido sobre
+PyESAPI es **portable entre clientes de Varian y con NINGÚN otro**, y eso hay que presupuestarlo como
+dependencia de proveedor, no como libertad.
+
+### Lo que esto convierte en vertical de partida
+
+**Para una clínica Varian:** `PyESAPI` (MIT) + `PlanCheck` (MIT) + `ApertureComplexity` (GPL-3.0, sólo
+si el entregable puede ser copyleft) ⇒ **chequeo de plan automatizado dentro del producto que la
+clínica ya tiene licenciado.** Cero migración.
+**Para una clínica RayStation:** `raystation-scripts` + `RayBay` (MIT) ⇒ ajuste de parámetros.
+**Para investigación o docencia, sin atadura de proveedor:** `matRad` + `pyRadPlan` (BSD-3) ⇒
+**el único camino en el que el cliente es dueño del stack entero.**
+🔴 **Y para los tres: `PortPy` queda FUERA por la Commons Clause**, pese a ser el más citado en
+literatura de optimización. **Su hermano `ECHO-VMAT` (Apache-2.0 puro) es la vía legal al mismo grupo.**

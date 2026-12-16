@@ -8,6 +8,78 @@ updated: 2026-12-16
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-16 (c41) — 🥇🥇 **la regla 7 del guardia nace de un hallazgo de cobertura, y su propia prueba pre-registrada la refuta — por segundo pase consecutivo**
+
+### 1. 🥇🥇🥇 El fallo de cobertura: las TRES familias de `c40` son todas CLÍNICAS, y este plano se nombra por su ARTEFACTO
+
+`c40` nominó la radioterapia declarándola «virgen en las TRES» familias (especialidad `radiotherap`=0,
+órgano `radiation oncology`=0, procedimiento `brachytherap`=0). **La aritmética es EXACTA — cuarta
+reproducción consecutiva — y la conclusión es FALSA.**
+
+**El pase `c28` (2026-12-09) ya había medido la cabeza de este índice**, como contaminante del plano de
+protección radiológica, y la publicó en cuatro ficheros: `SlicerRt/SlicerRT` 159★ MIT,
+`brianmanderson/Dicom_RT_and_Images_to_Mask` 110★ GPL-3.0, `hdclark/DICOMautomaton` 91★.
+**`c28` llegó a escribir la frase «"dose" en abierto significa RADIOTERAPIA».**
+
+🥇 **La razón de que las tres familias den cero sobre un plano ya censado: los repos se llaman
+`SlicerRT`, `Dicom_RT_and_Images_to_Mask`, `DICOMautomaton`, `OpenXRayMC` — ni uno contiene un término
+clínico.** 📌 **Regla 7: ARTEFACTO/FORMATO + LENGUA son una cuarta y quinta familia, y la de artefacto
+es la única que atrapa los planos intensivos en física.**
+🥇🥇 **Y el filo que lo hace ley: `c28` PUBLICÓ la regla que explica su propio hallazgo —«el token que
+nombra el ARTEFACTO es limpio; el que nombra el CONCEPTO es ruido»— trece pases antes de que `c40`
+construyera un guardia hecho sólo de tokens de concepto. Una regla nueva debe comprobarse contra las
+reglas YA PUBLICADAS, igual que una nominación se comprueba contra el corpus.**
+
+### 2. 🔴 Y la refuté yo mismo, en la prueba que había pre-registrado para ella (`41-P14` FALSA)
+
+Sellé que el artefacto descalificaría a la **anestesia**. Medido: `anesthe`=1, `intubat`=1,
+**`capnograph`=0, `ventilator`=0, `infusion pump`=0** ⇒ las cuatro familias bajas ⇒ **FALSA.**
+🔴 **Segundo pase consecutivo en que mi prueba pre-registrada refuta mi regla nueva** (`40-P13` igual).
+
+🥇 **La regla vive, y la prueba estaba en la misma tabla: las PRÓTESIS salen vírgenes en las tres
+familias clínicas (`prosthe`=1, `amputat`=1, `orthotic`=1) y `gait`=**30**, repos de marcha ya
+censados (`PathoOpenGait`, `GAIT-AI`, `gaitmap-datasets`, los tres MIT).**
+📌 **Arreglo para `c42`: un pase que INVENTA una regla elige para probarla el caso donde ya funcionó.
+La prueba de una regla nueva la diseña el pase SIGUIENTE.**
+
+### 3. 🥇🥇 Corpus limpio ≠ índice limpio, demostrado DOS VECES en el mismo pase
+
+| token | corpus de esta KB | **índice de GitHub** |
+|---|---|---|
+| `isbt` | **50/51 limpios** (el mejor acrónimo que esta KB ha medido) | **0/6**: `openISBT`=*Intelligent Service Benchmark Tool*, **ISBT Backstage = club de bádminton**, ISB Technical Group on Computer Simulation ⇒ `41-P13` CIERTA, **la racha «cero acrónimos limpios en el índice» sobrevive 24 pases** |
+| `beam` | 5 hits, **4 = `beamforming` de ultrasonido** | **`apache/beam` 8.742★**, MikuMikuBeam, theBeamBook (VM Erlang), BeamNG (juego), beam-community (Elixir) — **cinco sentidos vivos, NINGUNO beamforming** |
+
+🔴 **Me cazó en mi propio sobre: sellé `imrt` y `vmat` como «canal virgen Y limpio» por dar 0 en el
+corpus.** El índice: **`vmat` → `VMAttack` 891★ (`vmat ⊂ VMAttack`)** y `vmath` 117★; **`linac` →
+`LinaCodec` 276★** (códec de audio neuronal); **`dvh` → `dvhcvn` 340★ = unidades administrativas de
+VIETNAM** y `DVHMA` 273★ = *Damn Vulnerable Hybrid Mobile App*. 🔴 **`c40` escribió que «`linac` y
+`brachytherapy` son las grafías seguras»: `brachytherapy` sí; `linac` NO.**
+
+### 4. 📐 La especie `access` se reproduce como estaba predicha (`41-P4` CIERTA, ejemplar en blanco rellenado por el recuento)
+
+Especie sellada: **el término clínico ES palabra nuclear del vocabulario del propio software.**
+`plan in:name` = **868.121**, cabeza **`makeplane/plane` 64.287★** (`plan ⊂ plane`), seguida de
+planning-with-files, plannotator, plandex y **`plantuml`** — gestión de proyectos y agentes de IA.
+La frase entrecomillada **`"treatment planning"` = 1.528 con `matRad` 298★ EN CABEZA ⇒ limpia.**
+
+🥇 **Instrumento nuevo medido de paso, sobre las variantes de separador de la regla 4:**
+espacio **1.528** · guion **1.551** · guion bajo **741** · punto **741** · **concatenada 4**.
+📌 **(a) `_` y `.` dan EXACTAMENTE el mismo total ⇒ el índice los tokeniza igual, así que lanzar las
+dos es gastar una consulta. (b) La grafía CONCATENADA que `c40` añadió como refinamiento da 4: aquí no
+es un canal limpio, es un canal MUERTO.**
+
+### 5. 📐 Esponjas y constante de licencia
+
+**`41-P12` CIERTA**: ningún repo on-plane con nombre `^-` (plano grande, como sellé; `40-P12` había
+demostrado que el filtro SÍ dispara en planos pequeños).
+**`41-P11` CIERTA: 11 de 12 ficheros MIT en 1.020 B / `fe2a9817987f`**, desde un rango bruto de
+1.065–1.085 B. 🥇 **`G40-8` RETIRADO: el hash SÍ es reproducible desde la prosa; falló una
+implementación, no la especificación — y se publica el normalizador COMO CÓDIGO en
+`compose/patterns.md` para que no vuelva a pasar.** 🥇 **Única divergencia: `microsoft/InnerEye-DICOM-RT`
+= 1.019 B, y el diff es exactamente `SOFTWARE.` → `SOFTWARE`. Microsoft quita el punto final.**
+🔴 **El 12.º fichero del lote no era un fichero: era mi propio `404: Not Found` de 14 B. Denominador
+corregido a la baja en vez de inflado.**
+
 ## 2026-12-16 (c40) — 🥇🥇 **la regla 6 del guardia nace, se REFUTA a sí misma en su propia prueba pre-registrada, y sale más afilada**
 
 ### 1. 🥇🥇🥇 El fallo de cobertura: `c39` midió la ESPECIALIDAD y el PROCEDIMIENTO, nunca el ÓRGANO

@@ -1397,6 +1397,47 @@ estrecha, no se cierra del todo.**
 [`HPIMS/COVID-Dialysis-Prediction`](https://github.com/HPIMS/COVID-Dialysis-Prediction) (GPL-3.0, 1★,
 Hasso Plattner Institute for Digital Health at Mount Sinai) y `UBCECON567/Dialysis` (MPL-2.0).
 
+
+#### Pase 2026-12-16 (c41) — plano de la **RADIOTERAPIA**: la región que tiene al FABRICANTE y, por primera vez en esta KB, su código MIT
+
+**Regulación medida.** La FDA concedió un **510(k) a GE HealthCare para `MIM Contour ProtégéAI+ 2.0`**
+(auto-contorneo con IA para planificación de radioterapia) el **2026-06-04**, con **PCCP
+(Predetermined Change Control Plan)** incorporado: el PCCP permite actualizar el modelo —y añadir
+regiones anatómicas y modalidades de imagen— **sin un 510(k) nuevo por cada cambio**.
+📌 **El PCCP es el instrumento vendible de la región, y no es una nota al pie: convierte el
+versionado del modelo en un procedimiento pre-aprobado en vez de un expediente.** La autorización
+**exige revisión y edición del resultado por el clínico**.
+
+🔴 **Y el hueco de reembolso es explícito: a 2026 NO existe código CPT ni HCPCS que describa el
+auto-contorneo con IA**, y el coste queda absorbido en los códigos de planificación que la clínica ya
+factura. ⚠️ **Fuente de baja autoridad (blog de un proveedor de facturación), se declara como tal y
+NO se eleva a dato oficial** — pero concuerda con el hueco de código CPT que esta KB ya midió en el
+ciclo 6 por otra vía.
+
+**Código con afiliación DOCUMENTADA dentro del repo — 543★, la región líder:**
+
+| repo | ★ | licencia (verificada por bytes) | afiliación DOCUMENTADA |
+|---|---|---|---|
+| [PortPy-Project/PortPy](https://github.com/PortPy-Project/PortPy) | 205★ | 🔴 **Apache-2.0 + Commons Clause** (`LICENSE.txt`, 1.181 B) | `mskcc` ×7 en README — **Memorial Sloan Kettering** (+ University of Edinburgh) |
+| [SlicerRt/SlicerRT](https://github.com/SlicerRt/SlicerRT) | 159★ | **MIT** (`LICENSE.txt`, 1.065 B) | **Canadá** citado en README (+ España) |
+| [VarianAPIs/PyESAPI](https://github.com/VarianAPIs/PyESAPI) | 101★ | **MIT** (`LICENSE`, 1.085 B) | 🥇 **«Copyright (c) 2018 Varian Medical Systems, Inc.» DENTRO DEL FICHERO DE LICENCIA** |
+| [mghro/rad-collision](https://github.com/mghro/rad-collision) | 38★ | GPL-3.0 | **Massachusetts General Hospital** + Harvard en README |
+| [Mayo-Clinic-RadOnc-Foundation-Models/Radiation-Oncology-NLP-Database](https://github.com/Mayo-Clinic-RadOnc-Foundation-Models/Radiation-Oncology-NLP-Database) | 28★ | **Apache-2.0** (11.357 B) | **Mayo Clinic** en el nombre de la organización |
+| [microsoft/InnerEye-DICOM-RT](https://github.com/microsoft/InnerEye-DICOM-RT) | 12★ | **MIT** (`LICENSE`, 1.141 B) | «Microsoft Corporation» en la licencia |
+
+🥇🥇🥇 **EL HALLAZGO REGIONAL DEL PASE, Y ES UN PRIMERO ABSOLUTO PARA ESTA KB: el FABRICANTE DEL
+APARATO publica código MIT.** `VarianAPIs/PyESAPI` (101★) está bajo la organización del propio Varian
+Medical Systems y su licencia lo dice en la línea de copyright. **Compárese con la diálisis
+(`40-P6`): allí Fresenius, Baxter, B. Braun y Nipro daban CERO repos abiertos en todas las
+regiones.** 📌 **Pero léase la letra pequeña arquitectónica: ESAPI es una API a software con
+licencia de pago, no un lector del formato nativo. El fabricante abrió una INTERFAZ, no un FORMATO
+— y usarla exige una plaza de Eclipse licenciada.** Ese matiz es la diferencia entre «hay substrato
+abierto» y «hay un envoltorio abierto sobre substrato cerrado», y decide el presupuesto.
+
+🔴 **G41-1 — Canadá aparece en CÓDIGO (SlicerRT lo nombra en su README) pero NO se localizó
+instrumento de Health Canada para IA en radioterapia en este pase.** Es el mismo patrón que `G40-1`
+en diálisis: **segundo plano consecutivo en que Canadá tiene código y no tiene instrumento citable.**
+Un encargo canadiense NO se puede presupuestar con esta celda.
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -2724,6 +2765,49 @@ fuentes recuperadas: hueco declarado, no se resume lo que no se leyó.**
 renal **en producción** del **UK Renal Registry**. **Es el único registro real del plano en el mundo** y
 es copyleft fuerte: **se puede desplegar y extender, pero el servicio en red obliga a publicar.**
 
+
+#### Pase 2026-12-16 (c41) — plano de la **RADIOTERAPIA**: la región que tiene la PLATAFORMA viva, y por una vez no está congelada
+
+**Regulación medida — y los instrumentos se CONTRADICEN, así que se dice.** **ESTRO firmó el
+comunicado conjunto con MedTech Europe** sobre la revisión en curso de **MDR/IVDR**, defendiendo
+**una vía regulatoria ÚNICA que absorba los requisitos del AI Act dentro de MDR/IVDR** para evitar la
+doble regulación. El paquete de la Comisión de **diciembre de 2025** movería MDR e IVDR **de la
+Sección A a la Sección B del Anexo I del AI Act**; una vía rival los mantiene en la Sección A
+permitiendo a la Comisión limitar ciertos requisitos.
+
+⚠️ **CONTRADICCIÓN DECLARADA, NO PROMEDIADA:** una fuente afirma que la segunda vía ya fue adoptada
+por el Parlamento y el Consejo citando el **Reglamento (UE) 2026/1744**; otras dicen que **sigue sin
+estar claro cómo, cuándo o siquiera si** todos los requisitos del AI Act se incorporarán a la MDR.
+Sobre plazos: el AI Act **se aplica en general desde el 2026-08-02**, pero una fuente informa de una
+**prórroga del plazo de cumplimiento para fabricantes hasta el 2028-08-02**. 🔴 **G41-2: el estado
+legislativo EXACTO a diciembre de 2026 NO está confirmado en fuente primaria; se publica como "en
+curso" con las dos lecturas sobre la mesa, igual que `G40-3` hizo en diálisis.** Verificar en el
+Diario Oficial antes de usarlo en una propuesta.
+
+⚠️ **Capacidad de organismos notificados citada como cuello de botella** por los comentaristas:
+integrar obligaciones de IA añade complejidad **en un momento de alta demanda sobre los notified
+bodies**. Es un riesgo de calendario para cualquier entregable que aspire a marcado CE.
+
+**Código con afiliación DOCUMENTADA dentro del repo — 429★:**
+
+| repo | ★ | licencia (verificada por bytes) | afiliación DOCUMENTADA |
+|---|---|---|---|
+| [e0404/matRad](https://github.com/e0404/matRad) | **298★** | **BSD-3-Clause** (`LICENSE.md`, 1.891 B, con sección DISCLAIMER y excepciones de terceros) | **DKFZ / German Cancer Research Center / Heidelberg** en README |
+| [dicom/raystation-scripts](https://github.com/dicom/raystation-scripts) | 71★ | GPL-3.0 | **Norway** en README |
+| [e0404/pyRadPlan](https://github.com/e0404/pyRadPlan) | 60★ | **BSD-3-Clause** (`LICENSE`, 1.496 B) | 🥇 **«Copyright (c) 2024-2026, DKFZ» DENTRO DE LA LICENCIA** |
+
+🥇 **EMEA se lleva la capa de PLATAFORMA otra vez —como en seguros con APOSIN— PERO ESTA VEZ ESTÁ
+VIVA, y es la primera vez que esta KB puede decirlo.** `matRad` tuvo push **el día mismo del pase
+(2026-12-16)** y `pyRadPlan` el **2026-12-15**. 📌 **Contraste publicado explícitamente contra el
+precedente de `financial`: allí `aposin/openinsuranceplatform` (94★, Viena) llevaba muerto desde
+2019 mientras la región declaraba 65 % de adopción de IA generativa. Aquí la plataforma insignia de
+la región se toca a diario.** ⇒ **«EMEA hace plataformas y las abandona» NO es una ley: es lo que
+pasó en UN plano. Aquí se rompe.**
+
+🥇 **Y hay un segundo activo específicamente europeo que no es código sino REGISTRO:
+[`dlinrt.eu/products`](https://dlinrt.eu/products) cataloga productos de IA para radioterapia.** Es
+exactamente el «registro centralizado» que pide la revisión de 2026 en *Radiotherapy and Oncology*
+(ver `intel/trends.md`), y **existe ya para el lado COMERCIAL mientras el lado abierto no lo tiene.**
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -4064,6 +4148,46 @@ existe y está atribuido, pero no está vivo.** Por idioma (no por organización
 *upper computer* de máquina de hemodiálisis), `liangRXdev/kdigo-aki-stage` (2★, chino tradicional) y
 `tommy880422/dialysis-fluid-monitor` (1★, push **2026-12-15**).
 
+
+#### Pase 2026-12-16 (c41) — plano de la **RADIOTERAPIA**: la región que tiene el DÉFICIT de máquina Y el repo líder del mundo
+
+**El déficit, con denominador visible.** Un análisis de *The Lancet Oncology* (2023) estima que
+Asia-Pacífico tiene **sólo el 43,9 % de las máquinas de megavoltaje que necesita**, con un rango de
+**9,9–40,5 % en países de renta media-baja frente al 67,9 % en los de renta alta**. Un preprint que
+usa una exportación **IAEA DIRAC de octubre de 2026** sitúa a **Asia Oriental y el Pacífico en el
+44 % del déficit mundial** y al **Sur de Asia en el 18 %**, con **China e India solas en el 45 %**
+(1,1 y 0,6 millones de pacientes/año), y clasifica a **Reino Unido, China y Japón como
+"capacity-constrained"**: centros bien distribuidos pero sin capacidad suficiente.
+⚠️ **El preprint es arXiv sin revisión por pares y se declara como tal.** Proyección IAEA a 2035 para
+países de renta baja y media: **12.600 máquinas de megavoltaje**, más **30.000 oncólogos
+radioterápicos, 22.000+ físicos médicos y casi 80.000 técnicos**.
+
+**Regulación medida — y APAC gana el instrumento MÁS CONCRETO del pase:**
+
+| país | instrumento | fecha | qué dice |
+|---|---|---|---|
+| **Japón** | **Aprobación Clase III (PMDA + aprobación ministerial) a `RatoAI` de AiRato**, software de soporte a la **planificación de tratamiento** de radioterapia | **2026-06-24** | 🥇 **La propia empresa se declara la PRIMERA startup japonesa con Clase III para un SaMD.** `dlinrt.eu` registra con la MISMA fecha una aprobación Clase III de auto-contorneo basado en RM |
+| **China** | **GB/T 47941.1-2026**, primera **norma nacional** de dispositivos médicos con IA | 2026 | La NMPA aprobó más dispositivos Clase III con IA este año, **pero los ejemplos citados son patología, endoscopia y navegación quirúrgica — NO contorneo** |
+| **China** | Reglas NMPA que **distinguen el software de contorneo CON IA del que no la usa** | — | distinción regulatoria explícita del artefacto de este plano |
+| **India** | **CDSCO, Guidance Document on Medical Device Software (final)**, cubre software con IA | **2026-07-21** | 🔴 **NO se localizó ninguna autorización específica de auto-contorneo** |
+
+**Código con afiliación DOCUMENTADA — 374★ en UN SOLO repo, y es el mayor del plano entero:**
+
+| repo | ★ | licencia (verificada por bytes) | afiliación DOCUMENTADA |
+|---|---|---|---|
+| [pymedphys/pymedphys](https://github.com/pymedphys/pymedphys) | **374★** | **Apache-2.0** (`LICENSE`, 11.357 B) · push **2026-12-15** | **Riverina Cancer Care Centre** ×3 y **University of New** (South Wales/Newcastle) ×2 en `README.rst` |
+
+🥇🥇 **APAC posee el repo más grande del plano y es el que mata la hipótesis de este pase por sí
+solo** (ver `41-P7` en `intel/trends.md`): **un 27,7 % de toda la masa de ★ con afiliación
+documentada está en una región que NO fabrica el acelerador.** 📌 **Y la ironía es medible y
+vendible: la región con el 44 % del déficit mundial de máquinas publica la librería de física médica
+de referencia del mundo. El déficit de HARDWARE y la abundancia de SOFTWARE coexisten en la misma
+región — son presupuestos distintos, y confundirlos es el error de encuadre más caro de este plano.**
+
+🔴 **G41-3 — `didymo/OnkoDICOM` (74★, LGPL-2.1, push 2026-12-14) es notoriamente australiano, pero su
+README NO declara afiliación y `gh api users/{login}` sigue denegado ⇒ NO se le asigna región.**
+Esta celda **decide el veredicto de `41-P7`** (72,0 % con la regla de documentación, 68,3 % sin ella)
+y por eso se escribe en vez de callarse.
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -5433,6 +5557,53 @@ documentada.** Hay activos atribuibles **sólo por idioma**:
 la base de atribución en la propia celda: idioma NO es afiliación, y mezclarlos fabricaría una región
 que no se ha medido.**
 
+
+#### Pase 2026-12-16 (c41) — plano de la **RADIOTERAPIA**: la región donde el caso de negocio es el ACCESO, no el cumplimiento
+
+**El déficit, por país y con las contradicciones a la vista.**
+
+| país | cifra | fuente declarada |
+|---|---|---|
+| **México** | **1,19 equipos por millón de habitantes** frente a los **3,5 por millón recomendados por la OCDE** | Academia Nacional de Medicina de México, vía Amexi |
+| **México** | **Sólo Ciudad de México** alcanza el umbral mínimo IAEA de **4 equipos por millón**; **once estados tienen un único centro** y **Tlaxcala ninguno** | primer censo nacional de radioterapia |
+| **México** | ⚠️ **CIFRAS EN CONFLICTO:** otra fuente calcula **326 aceleradores necesarios frente a 207 existentes**, con base de cálculo distinta. **Se publican las dos; no se promedian** | — |
+| **Brasil** | **algo más de 250 aceleradores** en funcionamiento frente a **350–400 necesarios** ⇒ **déficit del 20–30 %**, concentrados en el **Sudeste y las capitales** | Sociedade Brasileira de Radioterapia + Ministério da Saúde |
+| **Región** | **déficit de al menos 668 unidades de megavoltaje** en América Latina y el Caribe | *The Lancet Oncology* con datos IAEA, vía prensa |
+| **Región** | ⚠️ **El propio estándar IAEA se cita de dos maneras**: un acelerador por cada **250.000** habitantes en una fuente y por cada **180.000** en otra | — |
+
+**IAEA «Rayos de Esperanza» opera en LATAM** con centros ancla: **INCan (México)** e **InRad / Icesp
+(Brasil)**, y la iniciativa trabaja en **República Dominicana, Honduras, México y Paraguay**.
+🥇 **Ese programa es la puerta de entrada institucional de la región y es la ÚNICA de las cuatro
+regiones donde el interlocutor es un organismo de acceso (IAEA) y no un regulador de producto.**
+
+🔴 **G41-4 — No se localizó NINGÚN instrumento regulatorio de IA en radioterapia de ANVISA, COFEPRIS,
+CML/CMF ni ningún otro regulador de la región en este pase.** Cuarta región, cuarto perfil distinto:
+NA tiene autorización de producto, EMEA tiene batalla legislativa, APAC tiene norma nacional y
+aprobación Clase III, **LATAM tiene un programa de ACCESO y ningún instrumento de producto.**
+
+**Código on-plane — 4★ en total, y la región es la única sin UNA SOLA afiliación documentada:**
+
+| repo | ★ | licencia | nota |
+|---|---|---|---|
+| [Flacozyabra/DICOM_TPS_Harmonizer](https://github.com/Flacozyabra/DICOM_TPS_Harmonizer) | 2★ | **MIT** (norm. 1.020 B / `fe2a9817987f`) · push **2026-12-03** | divide DICOM multiframe en cortes para TPS. **Atribución regional: NINGUNA. Se lista por el plano, no por la región** |
+| [matshilario/monaco-dvh-templates](https://github.com/matshilario/monaco-dvh-templates) | 1★ | **MIT** · push 2026-10-27 | **descripción EN PORTUGUÉS**: genera templates de DVH Criteria de Elekta Monaco |
+| [annynbadaracco/Automatizacion-de-controles-de-calidad-en-python](https://github.com/annynbadaracco/Automatizacion-de-controles-de-calidad-en-python) | 1★ | **MIT** · push 2025-10-17 | **descripción EN CASTELLANO**: automatiza controles de calidad **de un acelerador lineal** |
+
+🔴 **G41-5 — LATAM es, por SEGUNDO plano consecutivo, la única región cuyos activos se atribuyen SÓLO
+POR IDIOMA** (`G40-6` dijo lo mismo en diálisis). **Y la celda lo dice en vez de inventar la región.**
+
+🥇 **SEXTA confirmación de la ley regional de la flota: una región no es delgada, es delgada EN UN
+EJE.** LATAM tiene **4★ de código** y a la vez **el programa IAEA con dos centros ancla y un déficit
+cuantificado país por país**: es la región **mejor documentada del pase en NECESIDAD** y la peor en
+CÓDIGO. 📌 **Encuadre comercial que se deriva: en LATAM no se vende cumplimiento —no hay norma que
+cumplir— se vende CAPACIDAD POR TURNO sobre el parque instalado.** Con 250 aceleradores en Brasil y
+un déficit del 20–30 %, **cada hora de linac recuperada por automatización de QA o de contorneo vale
+más que una máquina nueva que no está presupuestada**, y ese es el argumento que la región entiende.
+
+⚠️ **MONOCULTIVO DE EVIDENCIA, reproducido por tercer plano:** de las seis cifras de esta tabla,
+**ninguna viene de un informe IAEA actual recuperado en fuente primaria** — son prensa, asociaciones
+profesionales y un análisis de Lancet citado de segunda mano. **No es razón para descartarlas; es
+razón para decirlo en la propuesta.**
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -8805,3 +8976,104 @@ nuclear del software) **se reproducirá aquí: predicho por adelantado**;
 (`dicomrt`) además de separado, por el refinamiento de la regla 4 de este pase;
 (d) **la grafía latina `radioterapia` debe lanzarse en pareja acentuada/lisa** — aunque aquí no lleva
 tilde, **`oncología` sí**, y `40-P9` va 6/6.
+
+
+## Pase 2026-12-16 (c41) — cierre del plano de la **RADIOTERAPIA**: lo medido, los huecos y la nominación
+
+### Resumen del censo, con denominador siempre visible
+
+| magnitud | valor |
+|---|---|
+| Repos on-plane verificados (≥ 5★, existencia por `git ls-remote`) | **43** |
+| Masa de ★ on-plane | **2.867★** |
+| **Brazo MOTOR / FÍSICA / FORMATO** | **37 repos · 2.646★ = 92,3 %** |
+| Brazo cohorte/predicción (techo GENEROSO: incluye `platipy`) | **6 repos · 221★ = 7,7 %** |
+| **Permisiva** (MIT/Apache/BSD) | **22 repos · 1.542★ = 53,8 %** |
+| Copyleft (GPL/LGPL/AGPL) | 12 repos · 512★ = 17,9 % |
+| Sin licencia | **6 repos · 452★ = 15,8 %** |
+| 🔴 **Licencia AMBIGUA** (ver abajo) | **2 repos · 356★ = 12,4 %** |
+| Cabeza del plano | `pymedphys/pymedphys` **374★ Apache-2.0**, push 2026-12-15 |
+
+🔴🔴 **CONTRASTE DIRECTO CON EL PASE ANTERIOR, Y ES EL DATO MÁS DURO DE LOS DOS PASES JUNTOS:**
+la diálisis dio **84,4 % de repos SIN LICENCIA (85,3 % de la masa), récord de esta KB**; la
+radioterapia da **15,8 %**, y la permisiva **gana con el 53,8 %**. ⇒ 📌 **El plano con la FÍSICA cara
+tiene el substrato LICENCIADO; el plano con la MÁQUINA cara lo tiene sin licenciar. Dos planos
+médicos consecutivos, mismo instrumento, resultado opuesto por un factor de 5.**
+
+### 🔴 Las dos trampas de licencia de este plano son EXACTAMENTE OPUESTAS, y las dos están aquí
+
+| repo | ★ | lo que dice la API de GitHub | **lo que dicen los BYTES** | consecuencia |
+|---|---|---|---|---|
+| [PortPy-Project/PortPy](https://github.com/PortPy-Project/PortPy) | **205★** | `NOASSERTION` (en blanco) | **Apache-2.0 + Commons Clause v1.0**, texto íntegro en `LICENSE.txt` (1.181 B) | 🔴🔴 **NO ES CÓDIGO ABIERTO Y GLOBANT ES EL CASO QUE LA CLÁUSULA NOMBRA** |
+| [pyplati/platipy](https://github.com/pyplati/platipy) | **151★** | **`Apache-2.0`** (con confianza) | 🔴 **NO EXISTE FICHERO DE LICENCIA**: `LICENSE`, `LICENSE.md`, `LICENSE.rst`, `LICENCE`, `COPYING`, `license`, `LICENSE-APACHE` → **404 los siete**. La etiqueta sale de `license = "Apache-2.0"` en `pyproject.toml` | el revisor legal no tiene texto que revisar |
+
+🥇🥇🥇 **EL HALLAZGO DE LICENCIA DEL PASE: el campo `license.spdx_id` de GitHub está DESCORRELACIONADO
+de la presencia de un fichero de licencia EN LAS DOS DIRECCIONES, y las dos direcciones se demuestran
+en el MISMO plano, en el MISMO pase, sobre 356★.** Un filtro automático publicaría **PortPy como
+«sin licencia pero inspeccionable»** y **platipy como «Apache-2.0, adelante»** — **los dos al revés.**
+📌 **Regla operativa que esta KB adopta desde este pase: la etiqueta de la API no es evidencia de
+licencia en NINGUNA de las dos direcciones. Sólo los bytes del fichero lo son, y su AUSENCIA es un
+dato tan publicable como su contenido.**
+
+🔴🔴 **Y la Commons Clause merece su propio párrafo porque es el único hallazgo de esta KB que afecta
+al MODELO DE NEGOCIO de quien la lee.** El texto retira literalmente *«the right to Sell»*, y define
+Sell incluyendo **«fees for hosting or consulting/support services related to the Software»**.
+⇒ **Globant es una consultora: la cláusula nombra el caso de Globant de forma explícita.** 205★ de
+substrato que parece Apache **no pueden sustentar un entregable facturable.**
+🥇 **Matiz accionable y verificado por bytes: su hermano de organización
+[`PortPy-Project/ECHO-VMAT`](https://github.com/PortPy-Project/ECHO-VMAT) (26★) SÍ es Apache-2.0 puro
+(11.357 B, idéntico byte a byte al de `pymedphys`).** La cláusula está en el buque insignia, no en la
+organización ⇒ **se puede construir sobre ECHO-VMAT y no sobre PortPy, y esa frase vale una semana de
+revisión legal.**
+
+### 🪦 Gaps declarados por región — un hueco escrito vale más que un silencio
+
+| id | hueco | región | coste de cierre |
+|---|---|---|---|
+| `G41-1` | **Canadá tiene CÓDIGO (SlicerRT) y NINGÚN instrumento de Health Canada** para IA en radioterapia. Segundo plano consecutivo con el mismo perfil (`G40-1`) | North America | bajo |
+| `G41-2` | **Estado legislativo EXACTO del AI Act/MDR a diciembre de 2026 NO confirmado en fuente primaria**; dos lecturas contradictorias publicadas sin promediar | EMEA | medio |
+| `G41-3` | 🔴 **`didymo/OnkoDICOM` (74★) sin afiliación declarada en el repo — y esa única celda DECIDE el veredicto de `41-P7`** (72,0 % vs 68,3 %) | APAC | **bloqueado: alcance de sesión** |
+| `G41-4` | **Ningún instrumento de IA en radioterapia de ANVISA, COFEPRIS ni ningún regulador de la región** | LATAM | medio |
+| `G41-5` | 🔴 **LATAM sin UNA SOLA afiliación documentada; sus 3 activos se atribuyen por IDIOMA.** Reproduce `G40-6` | LATAM | **bloqueado: alcance de sesión** |
+| `G41-6` | **`gh api users/{login}` DENEGADO, QUINTO pase** (`41-P10`) ⇒ ninguna ubicación por perfil de dueño | Global | **bloqueado: alcance de sesión** |
+| `G41-7` | 🥇 **`G40-8` QUEDA RETIRADO: el hash `fe2a9817987f` SÍ es reproducible.** `c40` lo declaró irreproducible tras obtener `b854c0b41057`; esta reimplementación independiente desde la MISMA prosa lo recupera en **11 de 12 ficheros**. **El normalizador se publica en `compose/patterns.md`, no sólo se describe** | Global | **cerrado al declararse** |
+| `G41-8` | 🔴 **`41-P5` FALLÓ y el fallo es un ACIERTO para el cliente**: predije que no existía librería permisiva viva de QA de dosis; **`pymedphys` (374★ Apache-2.0, push 2026-12-15) lo implementa y su `README.rst` nombra `gamma` NUEVE veces.** El hueco NO existe | Global | **cerrado: no había hueco** |
+| `G41-9` | 🔴 **MI PROPIO INSTRUMENTO FABRICÓ DOS NEGATIVOS FALSOS:** `curl -s` SIN `-f` escribe el cuerpo `404: Not Found` (14 B) en el fichero de salida, y un `grep` sobre él devuelve el MISMO cero que un documento que dice que no. **Afectó a `pymedphys/README.md` y a un `LICENSE`.** Arreglado con `curl -fsS` y re-medido | Global | **cerrado al declararse** |
+
+### 📋 Nominación para el pase 42 — **con la regla 7 (ARTEFACTO + LENGUA) aplicada a sí misma**
+
+**Medido sobre los 8 ficheros ANTES de escribir esta sección, y ahora en CUATRO familias, que es
+justo lo que le faltó a la nominación de `c40`:**
+
+| candidato | especialidad | órgano | procedimiento | **ARTEFACTO/FORMATO** | veredicto |
+|---|---|---|---|---|---|
+| **Anestesia / cuidado perioperatorio** | `anesthe` = 1 · `anaesthe` = 1 | `airway` = **0** | `intubat` = 1 | **`capnograph` = 0 · `ventilator` = 0 · `infusion pump` = 0** | ✅ **virgen en las CUATRO** |
+| Prótesis / ortesis | `prosthe` = 1 | `amputat` = 1 | `orthotic` = 1 | 🔴 **`gait` = 30** | 🔴 **la familia ARTEFACTO la ensucia: la regla 7 SÍ discrimina aquí** |
+| Urología | `urolog` = 7 | `bladder` = 2 | `cystoscop` = 1 | `urodynam` = **0** | ⚠️ ya no virgen: `40-P13` y su propio bloque de nominación la censaron |
+| Reumatología | `rheumatolog` = 2 | `arthritis` = 1 | `synovial` = 1 | `DAS28` = **0** | ✅ virgen |
+| **Radioterapia** | `radiotherap` = 0 | `radiation oncology` = 0 | `brachytherap` = 0 | 🔴 **`dose` = 99 · `dvh` = 2** | 🔴 **ERA ESTE PLANO: la familia ARTEFACTO lo delató y las tres clínicas no** |
+
+**Recomendación razonada: ANESTESIA / CUIDADO PERIOPERATORIO.** `41-P14` ya la midió en las cuatro
+familias y **sello que la regla 7 NO la descalifica** — es decir, nomino un plano **habiendo corrido
+por adelantado la prueba que podría haberlo descalificado**, que es exactamente lo que `c40` no hizo.
+**Por qué importa más allá de estar vacía:** `Trend 186` acaba de morir aquí y su sustituta candidata
+—*«el índice recibe código de infraestructura cuando el dominio tiene un ESTÁNDAR DE INTERCAMBIO
+PUBLICADO»*— **está confundida en la radioterapia**, que tiene física cara **y** DICOM-RT. **La
+anestesia desempata: tiene dispositivos caros y un estándar de interchange real y publicado
+(ISO/IEEE 11073 + HL7 para dispositivos de cabecera) pero su artefacto de software es BARATO (curvas
+y alarmas, no motores de dosis).** ⇒ **Si el índice de anestesia sale dominado por formato/estándar
+pese a no tener física cara, la sustituta vive; si sale en cuadernos, muere y hay que buscar un
+tercer término.** Es la prueba que las DISCRIMINA, no la que las confirma.
+
+⚠️ **Avisos de colisión entregados con la nominación, derivados del guardia de ESTE pase:**
+(a) **`gas` y `vent` son ≤ 4 caracteres y `vent` ⊂ `event`, `prevent`, `inventory`, `adventure`
+⇒ VETADOS sin anclar**, y `vent` es además palabra corriente del inglés;
+(b) 🥇 **`propofol` y `sevoflurane` son las grafías seguras** (nombre de fármaco: **misma clase de
+token que `dose structured report` en `c28` — nombra el ARTEFACTO, no el concepto**);
+(c) **`ASA` (ASA Physical Status) tiene 3 caracteres Y es un acrónimo de al menos cuatro industrias
+⇒ VETADO ABSOLUTO**; `anestesia` se lanza en pareja acentuada/lisa aunque no lleve tilde, porque
+**`anestesiología` SÍ la lleva** (`41-P9` va 7/7);
+(d) 🔴 **AVISO NUEVO, derivado de `41-P13` y del `beam` de este pase: el candidato DEBE medirse en el
+ÍNDICE además del CORPUS. Este pase demostró DOS VECES que las dos limpiezas no se predicen entre sí**
+(`isbt`: 50/51 limpio en corpus, 0/6 en índice; `beam`: beamforming en corpus, Apache Beam en índice).
+**Una nominación validada sólo contra el corpus es media nominación.**

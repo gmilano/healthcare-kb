@@ -9,6 +9,66 @@ updated: 2026-12-16
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-16 (c41) — 🥇🥇🥇 **una ley heredada muere 92,3 % contra 50 %, y la etiqueta de licencia de GitHub se rompe en las DOS direcciones en el mismo plano**
+
+### 1. 🥇🥇🥇 `Trend 186` muere en la prueba que el pase anterior diseñó para matarla (`41-P1` CIERTA)
+
+La ley decía: *«el índice recibe la capa BARATA DE ESCRIBIR, con independencia del capital físico del
+dominio»*. La radioterapia se nominó **porque podía matarla**: mismo perfil de capital físico que la
+diálisis, pero artefacto característico **caro de escribir**.
+
+| brazo | repos | ★ | cuota |
+|---|---|---|---|
+| **MOTOR / FÍSICA / FORMATO** | **37** | **2.646★** | **92,3 %** |
+| cohorte / predicción (techo GENEROSO) | 6 | 221★ | 7,7 % |
+
+⇒ 🔴 **MUERTA.** 🥇 **Y rompe la racha de dos pases en que «la DEFINICIÓN, no la aritmética, decidía
+el veredicto»: aquí le regalé `platipy` (151★) al brazo rival y la frontera no se movió.**
+🔴 **Confundido declarado EN EL SOBRE: este plano tiene física cara Y estándar publicado (DICOM-RT).
+Falsa la ley; no nombra a su sustituta.**
+
+### 2. 🥇🥇🥇 El campo `license` de la API está descorrelacionado de la licencia real, en AMBOS sentidos, sobre 356★
+
+| repo | ★ | API de GitHub | **bytes del fichero** |
+|---|---|---|---|
+| [PortPy-Project/PortPy](https://github.com/PortPy-Project/PortPy) | 205★ | `NOASSERTION` | **Apache-2.0 + Commons Clause** (1.181 B, texto íntegro) |
+| [pyplati/platipy](https://github.com/pyplati/platipy) | 151★ | **`Apache-2.0`** | **NO EXISTE fichero** (7 nombres → 404); etiqueta tomada de `pyproject.toml` |
+
+🔴🔴 **Y la Commons Clause nombra el caso de Globant literalmente**: retira *«the right to Sell»*
+definiéndolo con **«fees for hosting or consulting/support services related to the Software»**.
+✅ **Vía legal al mismo grupo: `PortPy-Project/ECHO-VMAT` (26★) es Apache-2.0 PURO, byte a byte
+idéntico al de `pymedphys`.** La cláusula está en el buque insignia, no en la organización.
+
+### 3. 🥇🥇 El fabricante del aparato publica MIT — primero absoluto de esta KB
+
+[`VarianAPIs/PyESAPI`](https://github.com/VarianAPIs/PyESAPI) **101★ MIT**, y la afiliación está
+**dentro del fichero de licencia**: «Copyright (c) 2018 **Varian Medical Systems, Inc.**».
+🔴 **Compárese con `40-P6`: Fresenius, Baxter, B. Braun y Nipro daban CERO en todas las regiones.**
+📌 **Letra pequeña que decide presupuesto: el fabricante abrió una INTERFAZ, no un FORMATO. ESAPI
+exige una plaza de Eclipse licenciada ⇒ el código es MIT, el entorno de ejecución no.**
+
+### 4. 🥇 La capa agéntica de este plano NO está vacía, y es la primera vez que esta KB lo dice
+
+Cuatro automatizaciones de **decisión clínica**, no cuatro cuadernos: `PlanCheck` (59★ MIT, chequeo de
+plan), `rad-collision` (38★, colisiones gantry/paciente), `ApertureComplexity` (29★, predicción de
+fallo de QA por complejidad de MLC) y `RayBay` (18★ MIT, ajuste bayesiano de parámetros).
+
+### 5. 🔴 `41-P5` FALLÓ, y casi lo publico mal por un README que no existe
+
+Sellé que no había librería permisiva viva de QA de dosis por norma AAPM. **La hay: `pymedphys`
+374★ Apache-2.0, push 2026-12-15, `gamma` nueve veces en su README.** 🥇 **El `README.md` de
+`pymedphys` da 404 y el real es `README.rst` (13.821 B): la regla 5 del guardia se gana el sueldo por
+primera vez en una DECISIÓN DE PUNTUACIÓN.** 🔴 **Y debajo estaba mi propio instrumento: `curl -s` sin
+`-f` escribe el cuerpo `404: Not Found` (14 B) y el `grep` devuelve el mismo cero que un «no». Dos
+negativos falsos fabricados por mi herramienta en un solo pase. Arreglo: `curl -fsS` siempre.**
+
+### Repos del censo — verificación
+
+**43 repos on-plane · 2.867★ · existencia 24/24 por `git ls-remote` sobre los publicados en tabla ·
+licencia por BYTES en los 20 con fichero.** Permisiva **53,8 %**, copyleft 17,9 %, sin licencia
+**15,8 %**, ambigua 12,4 %. 🔴 **Contraste con diálisis (`c40`): allí «sin licencia» era el 85,3 % de
+la masa. Factor 5 entre dos planos médicos consecutivos con el mismo instrumento.**
+
 ## 2026-12-16 (c40) — 🥇🥇🥇 **dos hipótesis heredadas entran vivas y salen MUERTAS, y las dos las maté con el predicado que yo mismo sellé**
 
 **El pase 39 dejó dos leyes candidatas. Las dos se corrieron en el plano donde PODÍAN morir y las dos

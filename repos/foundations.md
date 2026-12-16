@@ -2559,3 +2559,59 @@ hardware abierto de **repuesto** para una máquina **comercial concreta** (Nipro
 2026-08-20. 📌 **Señala la forma real del hueco: donde el aparato es caro, propietario y de ciclo de
 vida largo, el código abierto no compite con la máquina — le fabrica PIEZAS.** 🔴 **No tiene fichero de
 licencia, así que NO es incorporable; se cita como señal de demanda, no como substrato.**
+
+
+## Pase 2026-12-16 (c41) — el substrato de la **RADIOTERAPIA**: el primer plano médico de esta KB cuya base es PERMISIVA y está VIVA
+
+> **El hallazgo estructural del pase está en el reverso del de `c28`.** `c28` (2026-12-09) midió este
+> mismo índice **sin saberlo**, como contaminante del plano de protección radiológica, y publicó
+> «"dose" en abierto significa RADIOTERAPIA» con 159★/110★/91★. **Este pase lo censa de frente y el
+> resultado es que la cabeza es más grande todavía: 374★.**
+
+### La base de interoperabilidad: DICOM-RT es el estándar que el plano SÍ tiene
+
+| Repo | Licencia (verificada por bytes) | ★ / forks | push | Papel |
+|---|---|---|---|---|
+| [bastula/dicompyler](https://github.com/bastula/dicompyler) | 🔴 **SIN FICHERO DE LICENCIA** | 288★ / 104f | 2023-08-30 | **El visor/plataforma histórico de DICOM-RT.** 288★ y 104 forks ⇒ demanda probada; **no incorporable** |
+| [dicompyler/dicompyler-core](https://github.com/dicompyler/dicompyler-core) | **BSD** (`LICENSE`, 1.506 B, «Copyright (c) 2009-2023 Aditya Panchal») | 162★ | 2025-01-10 | 🥇 **El núcleo SÍ está licenciado aunque la app no: DVH, RTSTRUCT, RTDOSE.** Es la pieza incorporable del par |
+| [brianmanderson/Dicom_RT_and_Images_to_Mask](https://github.com/brianmanderson/Dicom_RT_and_Images_to_Mask) | GPL-3.0 | 111★ | 2026-09-08 | Puente DICOM-RT ↔ numpy. **Copyleft fuerte: condiciona el entregable** |
+| [Abe404/mask_to_dicom_rtstruct](https://github.com/Abe404/mask_to_dicom_rtstruct) | GPL-3.0 | 13★ | 2023-02-28 | La dirección inversa: máscara → RTSTRUCT |
+| [bwheelz36/DVH_from_dicomRT](https://github.com/bwheelz36/DVH_from_dicomRT) | GPL-3.0 | 13★ | 2021-08-05 | DVH por lotes desde ficheros RTDOSE |
+| [IHE/RO.SMRT](https://github.com/IHE/RO.SMRT) | CC-BY-4.0 | 5★ / 9f | **2026-12-14** | **El perfil IHE-RO.** Documento normativo vivo, no código |
+
+🥇 **EL PAR `dicompyler` / `dicompyler-core` ES EL HALLAZGO DE ARQUITECTURA MÁS BARATO DEL PASE: la
+APLICACIÓN (288★) no tiene licencia y el NÚCLEO (162★) es BSD.** 📌 **La lectura operativa es
+inmediata: no se forkea la app, se construye sobre el core.** ⇒ **Y es un patrón que esta KB puede
+buscar en otros planos: cuando una app popular no tiene licencia, pregúntese si su core sí la tiene,
+porque el autor que separa el core suele licenciarlo.**
+
+### El motor: la física que `Trend 186` decía que no debía estar aquí
+
+| Repo | Licencia (verificada por bytes) | ★ | push | Papel |
+|---|---|---|---|---|
+| [pymedphys/pymedphys](https://github.com/pymedphys/pymedphys) | **Apache-2.0** (11.357 B) | **374★** | 2026-12-15 | Análisis gamma, Winston-Lutz, MU density. **La cabeza del plano** |
+| [e0404/matRad](https://github.com/e0404/matRad) | **BSD-3-Clause** (1.891 B) | 298★ | **2026-12-16** | Motor de dosis multimodalidad (fotón/protón/carbono) |
+| [hdclark/DICOMautomaton](https://github.com/hdclark/DICOMautomaton) | GPL-3.0 | 91★ | 2026-09-24 | Operaciones por lotes y análisis de dosis |
+| [nadeemlab/Physics-ArX](https://github.com/nadeemlab/Physics-ArX) | 🔴 **SIN LICENCIA** | 79★ | 2023-05-10 | Aumento de datos **basado en física** para CT/CBCT |
+| [e0404/pyRadPlan](https://github.com/e0404/pyRadPlan) | **BSD-3-Clause** (1.496 B, DKFZ) | 60★ | 2026-12-15 | El stack de matRad en Python |
+| [dobrienphd/ParticleZoo](https://github.com/dobrienphd/ParticleZoo) | **MIT** (norm. 1.020 B) | 6★ | 2026-11-24 | Espacio de fases de Monte Carlo (IAEA phsp y otros) |
+| [medicalphysics/OpenXRayMC](https://github.com/medicalphysics/OpenXRayMC) | GPL-3.0 | 31★ | 2026-10-14 | ⚠️ **Heredado de `c28`: Monte Carlo de rayos X DIAGNÓSTICOS, NO radioterapia.** Se cita para marcar la frontera, no como on-plane |
+
+### Lo que el censo mide, con el denominador delante
+
+**43 repos on-plane verificados · 2.867★.** **Brazo MOTOR/FÍSICA/FORMATO: 37 repos · 2.646★ = 92,3 %.**
+Brazo cohorte/predicción, con **techo generoso** (le regalo `platipy`, 151★, al brazo rival):
+**6 repos · 221★ = 7,7 %.**
+
+🥇🥇🥇 **`Trend 186` MUERE, Y NO POR POCO: 92,3 % contra un umbral de 50 %.** La ley heredada decía que
+*«el índice recibe la capa BARATA DE ESCRIBIR, con independencia del capital físico del dominio»*, y
+se probó en la diálisis, donde ganó. **La radioterapia es el par casi perfecto de la diálisis en
+capital físico —búnker y acelerador en vez de planta de agua y máquina— y su índice es FÍSICA, no
+cuadernos.** 🔴 **Y el confundido se declaró EN EL SOBRE antes de medir: la radioterapia tiene física
+cara Y un estándar de intercambio publicado (DICOM-RT), y la diálisis no tiene ninguna de las dos.
+Este pase FALSA `Trend 186`; NO puede nombrar a su sustituta.** Eso le toca a `c42` (ver la nominación
+en `intel/market.md`).
+
+🔴 **Nota de muestra, declarada en el sobre y cobrada aquí:** el sobre fijó que por debajo de **15
+repos verificados** las fronteras se declararían no medibles. **Salieron 43.** El riesgo se declaró
+BAJO por adelantado apoyándose en la cabeza heredada de `c28`, y la predicción de tamaño acertó.
