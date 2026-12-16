@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -2524,3 +2524,45 @@ los clasificadores MIT de la tabla de `repos/foundations.md`, **no** PanDerm ni 
 ⚠️ **Honestidad de alcance: `NOASSERTION` significa que GitHub detectó un fichero de licencia que no
 reconoce, no que no haya términos.** Se publica como riesgo a resolver con el autor, no como ausencia
 probada. **La distinción importa y las dos filas se mantienen separadas.**
+
+
+## Pase 2026-12-16 (c39) — plano de la **AUDIOLOGÍA**: nueve activos agénticos/IA verificados, y la capa agéntica del plano pesa **menos del 4 % de su masa**
+
+**Censo on-plane: 298 repos / 3.140★** (unión de `"hearing aid"`, `"hearing loss"`, `audiometry`,
+`audiology`, `cochlear`, `tinnitus`, `"hearing screening"`, `audiogram`, deduplicada, con los
+contaminantes medidos de este pase excluidos). **Todo lo de abajo: existencia por
+`git ls-remote --exit-code`, licencia POR BYTES contra `raw.githubusercontent.com`, ★ y `pushed` por
+`search/repositories`.**
+
+| Nombre | Licencia (verificada por bytes) | ★ | Push | Qué hace |
+|---|---|---|---|---|
+| [thivyan-studios/hark-app](https://github.com/thivyan-studios/hark-app) | **BSD-3-Clause** (`LICENSE`, 1.528 B) | 42 | 2026-12-15 | App Android de *streaming* y transcripción para audífono. **El activo permisivo más fresco del plano** (push el día anterior al pase). |
+| [gaureshpai/Hearease](https://github.com/gaureshpai/Hearease) | `NONE` (sin fichero de licencia) | 24 | 2025-12-13 | App web de terapia para tinnitus. **Sin licencia ⇒ NO reutilizable pese al tamaño.** |
+| [r4ai/tinnitus-reducer-acrn](https://github.com/r4ai/tinnitus-reducer-acrn) | **MIT** (`LICENSE`, 1.058 B → **1.020 B** normalizado) | 23 | 2026-12-11 | Implementa el protocolo **ACRN** (*Acoustic Coordinated Reset Neuromodulation*) para tinnitus. **Único ACRN permisivo Y vivo**: los otros tres del plano son GPL y están muertos desde 2017–2021. |
+| [dyahayumgw/HAAQI-Net](https://github.com/dyahayumgw/HAAQI-Net) | `NONE` (sin fichero de licencia) | 18 | 2025-09-26 | Método **DNN no intrusivo** para estimar calidad de audio percibida por usuario de audífono (HAAQI). **Es la métrica de evaluación que falta en el resto del plano, y no se puede usar.** |
+| [selmon1/VA-Audiology-App](https://github.com/selmon1/VA-Audiology-App) | **MIT** (`LICENSE`) | 3 | 2023-01-12 | App de audiología del **NCRAR del Departamento de Asuntos de Veteranos (EEUU)**. Muerta, pero es **el único activo del plano con procedencia de sistema sanitario público** verificable por nombre. |
+| [cal-poly-dxhub/audiology-classification](https://github.com/cal-poly-dxhub/audiology-classification) | **MIT** (`LICENSE`, 1.070 B → **1.020 B**) | 2 | 2025-05-06 | Clasificación en **audiología pediátrica** (Cal Poly Digital Transformation Hub). **El único activo del plano que toca la cohorte que el programa EHDI de NA mide.** |
+| [kasrabghr/clinical-audiology-dashboard](https://github.com/kasrabghr/clinical-audiology-dashboard) | `NONE` (sin fichero de licencia) | 2 | 2026-11-11 | **AudioReport AI**: generador **agéntico** de informe clínico a partir de audiograma y logoaudiometría. **Es el ÚNICO repo del plano que se describe a sí mismo como agéntico.** |
+| [2k25adityasharma/SONIQX_Ai](https://github.com/2k25adityasharma/SONIQX_Ai) | `NONE` (sin fichero de licencia) | 2 | 2026-09-20 | Plataforma que combina cribado tonal digital con IA. **Pista textual de India sin afiliación declarada ⇒ NO atribuido a región** (`G39-7`). |
+| [divyabharathimanikonda/ehdi-hearing-screening-dashboard](https://github.com/divyabharathimanikonda/ehdi-hearing-screening-dashboard) | **MIT** | 0 | 2026-12-14 | Cuadro de mando para **EHDI**, el programa de cribado auditivo neonatal de EEUU. **Cero estrellas y dos días de antigüedad: se publica como SEÑAL DE DEMANDA, no como activo utilizable.** |
+
+🔴 **Honestidad de recuento: son NUEVE filas reales, no diez.** Un décimo candidato —
+`divyabharathimanikonda/ehdi-hearing-screening-system` — **apareció en los resultados de búsqueda
+TRUNCADO y mi reconstrucción del *slug* dio 404 en `git ls-remote`.** El nombre correcto
+(`...-dashboard`) se recuperó con `search/repositories` y es el que figura arriba. 📌 **Instrumento
+confirmado por undécima vez: un *slug* RECONSTRUIDO a partir de un resultado truncado es una
+invención hasta que `git ls-remote` lo confirma.** Se añade a la tabla el verificado y se descarta el
+inventado, **en vez de publicar los dos y dejar que el compilador cree una entidad fantasma.**
+
+🥇 **La medición que ordena esta tabla: la capa agéntica de la audiología pesa 116★ de 3.140★ = 3,7 %
+de la masa del plano**, y **4 de sus 9 activos no tienen licencia usable** (incluido el único que se
+declara agéntico y el único que trae métrica de calidad). ⇒ **Para Globant no hay nada que «componer»
+aquí: hay que ESCRIBIR la capa agéntica, sobre motores de señal ajenos.** Compárese con `c38`
+(dermatología: diez clasificadores MIT y cero envoltorios de servicio): **misma forma de hueco, segundo
+plano consecutivo.**
+
+⚠️ **Dos activos de audiología ya censados por pases anteriores siguen vigentes y NO se repiten aquí:**
+[Hemaraja9994/audiology-compass](https://github.com/Hemaraja9994/audiology-compass) (**MIT**, ver
+`agents/top.md` §`c38`) y [shuklabhay/tessera](https://github.com/shuklabhay/tessera) (**MIT**, 4★,
+push 2025-08-09, *agente de voz LLM conversacional para rehabilitación auditiva*). **Con ellos el plano
+suma 11 activos y sigue sin llegar al 4 % de su propia masa.**

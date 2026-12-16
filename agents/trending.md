@@ -1,13 +1,59 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-12-16 (c39) — 🥇🥇🥇 **el «dueño» duró UN pase: se invierte en su primera réplica, y con él muere la búsqueda del gobernador único**
+
+**El encargo nº 2 de `c38`, ejecutado — y el titular del pase anterior no sobrevive.** `c38` concluyó
+que **el DUEÑO** gobierna el mantenimiento, pero lo midió **fuera del plano** (`G38-4`: la dermatología
+tenía 0 plugins, así que el desempate corrió sobre Slicer/MONAI, n=118). **La audiología es el primer
+plano con los dos brazos, así que `39-P1` lo re-corrió DENTRO, n=298:**
+
+| bucket | n | mantenidos (push ≤ 12 m) | % |
+|---|---|---|---|
+| dueño **INSTITUCIONAL** | 58 | 13 | **22,4 %** |
+| dueño **INDIVIDUAL** | 240 | 87 | **36,2 %** |
+| `type=User` **pero login institucional** | 10 | 1 | **10,0 %** |
+
+**En dermatología el dueño institucional mantenía MEJOR. Aquí mantiene 1,6× PEOR.** 📌 **Un predictor
+cuyo SIGNO cambia de plano a plano no es una ley: es una propiedad del plano.** **ACCESO, PLATAFORMA y
+DUEÑO han sido nominados gobernadores del mantenimiento en tres pases consecutivos y los tres han
+muerto en el plano siguiente. Lo que varía no es el eje: es el plano.** 🔴 **Sellé esta inversión a mi
+favor, lo que la hace sospechosa de ser lo que quería ver: por eso publico la descomposición entera y
+señalo que el bucket decisivo tiene n = 10, demasiado pequeño para sostener nada solo.**
+
+### La capa agéntica del plano: nueve activos, 116★, **3,7 % de su propia masa**
+
+| activo | licencia | ★ | push |
+|---|---|---|---|
+| [thivyan-studios/hark-app](https://github.com/thivyan-studios/hark-app) | **BSD-3-Clause** | 42 | 2026-12-15 |
+| [gaureshpai/Hearease](https://github.com/gaureshpai/Hearease) | `NONE` | 24 | 2025-12-13 |
+| [r4ai/tinnitus-reducer-acrn](https://github.com/r4ai/tinnitus-reducer-acrn) | **MIT** | 23 | 2026-12-11 |
+| [dyahayumgw/HAAQI-Net](https://github.com/dyahayumgw/HAAQI-Net) | `NONE` | 18 | 2025-09-26 |
+| [selmon1/VA-Audiology-App](https://github.com/selmon1/VA-Audiology-App) | **MIT** | 3 | 2023-01-12 |
+| [cal-poly-dxhub/audiology-classification](https://github.com/cal-poly-dxhub/audiology-classification) | **MIT** | 2 | 2025-05-06 |
+| [kasrabghr/clinical-audiology-dashboard](https://github.com/kasrabghr/clinical-audiology-dashboard) | `NONE` | 2 | 2026-11-11 |
+| [2k25adityasharma/SONIQX_Ai](https://github.com/2k25adityasharma/SONIQX_Ai) | `NONE` | 2 | 2026-09-20 |
+| [divyabharathimanikonda/ehdi-hearing-screening-dashboard](https://github.com/divyabharathimanikonda/ehdi-hearing-screening-dashboard) | **MIT** | 0 | 2026-12-14 |
+
+🔴 **Son NUEVE filas reales, no diez, y lo digo en vez de rellenar.** **4 de los 9 no tienen licencia
+usable**, incluidos **el único que se declara agéntico** (`clinical-audiology-dashboard`) y **el único
+que aporta métrica de calidad percibida** (`HAAQI-Net`). ⇒ **No hay capa agéntica que componer en este
+plano: hay que escribirla, sobre motores de señal ajenos** — **misma forma de hueco que `c38` halló en
+dermatología (diez clasificadores, cero envoltorios), segundo plano consecutivo.**
+
+🔴 **Un décimo candidato se cayó por verificación:** el *slug* `...ehdi-hearing-screening-system`,
+reconstruido de un resultado de búsqueda TRUNCADO, dio **404 en `git ls-remote`**; el nombre real
+(`...-dashboard`) se recuperó con `search/repositories`. 📌 **Un slug reconstruido es una invención
+hasta que `git ls-remote` lo confirma — y publicar los dos habría creado una entidad fantasma en el
+compilador.**
 
 ## 2026-12-15 (c38) — 🥇🥇 **el eje del ACCESO muere por tercera vez y ahora hay un sustituto MEDIDO: el DUEÑO**
 

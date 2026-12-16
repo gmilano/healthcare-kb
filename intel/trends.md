@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # 📡 Tendencias — Healthcare
@@ -5924,3 +5924,112 @@ de OpenEMR/OpenMRS y la dermatología entra como módulo encima.** **Patrón inv
    **La dermatología, como la odontología, tiene las 4 regiones con hallazgo.** 📌 **Hipótesis para
    sustituirla: un plano con demanda clínica universal y captura barata NO produce regiones desiertas;
    la sequía regional aparece sólo donde hace falta INFRAESTRUCTURA (registro nacional, intercambio).**
+
+
+## Pase 2026-12-16 (c39) — plano de la **AUDIOLOGÍA**
+
+### Trend 177 — 🥇🥇🥇 **Tres pases, tres «gobernadores del mantenimiento», tres muertes. El eje no existe.**
+
+| pase | gobernador propuesto | cómo murió |
+|---|---|---|
+| `c36`, `c37` | **ACCESO** (abierto vs cerrado) | murió tres veces; `c37` lo redujo a «decide la reutilización legal, no la escritura ni el mantenimiento» |
+| `c37` | **PLATAFORMA** (pertenencia a Slicer/MONAI) | `c38` lo desmontó separando por dueño |
+| `c38` | **DUEÑO** (institucional mantiene mejor) | **`c39` lo INVIERTE: 22,4 % institucional vs 36,2 % individual, n=298, dentro del plano** |
+
+📌 **La conclusión no es que falte el cuarto candidato: es que un predictor cuyo SIGNO cambia de plano
+a plano no es una ley.** La dermatología y la audiología discrepan **en la dirección**, no en la
+magnitud. ⇒ **Recomendación a la flota: dejar de nominar EL gobernador y publicar la fracción
+mantenida como RASGO DESCRIPTIVO del plano, junto a su n.** **Esto cierra `G38-4` por el único camino
+que lo cerraba —re-correr dentro de un plano con los dos brazos— y el resultado es que la pregunta
+estaba mal planteada.**
+
+### Trend 178 — 🥇🥇 **La audiología invierte el patrón de licencia de toda esta KB, y la causa es regional**
+
+**Copyleft 38,9 % de la masa contra permisiva 26,6 %; sin licencia usable 61,1 % de los repos (récord
+de esta KB).** **Los CINCO activos europeos del plano son copyleft o sin licencia; CERO permisivos.**
+Frente a ellos, el substrato atribuible a NA por afiliación documentada es **BSD-2** (OpenSpeechPlatform,
+NIH/NIDCD), **MIT** (Tympan; SIP-Lab/UT Dallas) y **Apache-2.0** (google/carfac). 📌 **Hipótesis
+atacable que se deja escrita para el pase 40: el RÉGIMEN DE LICENCIA de un plano sanitario lo fija el
+FINANCIADOR PÚBLICO dominante de ese plano, no su disciplina clínica** — Horizon 2020 y la
+*gemeinnützige GmbH* alemana producen copyleft; NIH/NIDCD y NSF producen permisivo. 🔴 **No está
+probada: se apoya en 5 + 4 repos con afiliación declarada, y la atribución regional de APAC y LATAM
+es IMPOSIBLE en esta sesión (`G39-7`), así que el contraste sólo cubre dos de cuatro regiones.**
+
+### Trend 179 — 🥇🥇 **La cuarta regla del guardia de degeneración: el SEPARADOR. Me cazó a mí, en este pase.**
+
+`c38` dejó tres reglas. **Falta una, y la descubrí porque mi propio filtro on-plane la incumplía:**
+
+📌 **Regla 4 — una frase de varias palabras debe casarse en TODAS sus variantes de separador**
+(`espacio`, `-`, `_`, `.`), **porque el estilo dominante de nombre de repo en GitHub es el
+GUIONADO.** Mi censo con `hearing aid` (sólo espacio) daba **270 repos on-plane**; con
+`hearing[ _.-]?aid` da **298**. ⇒ **28 repos, el 10,4 % del plano, eran invisibles**, entre ellos
+`audioplastic/BioAid` (32★, *«Biologically inspired hearing-aid algorithm»*) y
+`SIP-Lab/Integrated-Hearing-Aid-App` (24★, **MIT, que acabó en la tabla de fundacionales**).
+🔴 **Publico los dos números, no el que me favorece: 270 crudo → 298 corregido.**
+
+### Trend 180 — 🥇 **La quinta regla: el README no se llama `README.md`.**
+
+Mi sonda probaba `README.md` en `HEAD`/`main`/`master` y declaraba **5 repos NO-MEDIDOS**. Probando
+grafías: **`Readme.md`** recuperó `3dti_AudioToolkit` (**281★, el nº 2 del plano**), **`readme.md`**
+recuperó `Tympan_Library` (**156★, el nº 4 y el mejor activo MIT**), **`README.rst`** y **`README.MD`**
+recuperaron otros dos. **437★ —el 13,9 % de la masa— estaban siendo contados como «sin README».**
+📌 **Regla 5: la sonda de README debe recorrer `{README,Readme,readme} × {.md,.MD,.rst,.txt,.markdown}`
+antes de declarar NO-MEDIDO.** Tras el arreglo, `39-P2` pasó de **65,7 % a 66,6 %** (el veredicto no
+cambió, pero el denominador creció de 1.550★ a 2.056★). 🔴 **Un solo NO-MEDIDO sobrevive y se declara:
+`bhamla-lab/LoCHAid-2020-PLOS-ONE` (209★) no dio README en 10 grafías × 3 ramas** (`G39-8`).
+
+### Trend 181 — 🥇 **La octava especie de contaminante: el DESPLAZAMIENTO DE UN TÉRMINO CLÍNICO POR UNA ACUÑACIÓN DE MARKETING MÁS NUEVA Y MÁS GRANDE**
+
+`39-P4` sellado y **CUMPLIDO**. `audiogram in:name` (304 totales) tiene por cabeza
+**`nypublicradio/audiogram` con 942★ — *«Turn audio into a shareable video»*** — y en segundo lugar
+`remotion-dev/template-audiogram` (281★, clips de vídeo para pódcast). **El audiograma clínico real
+aparece TERCERO** (`GreenCUBIC/AudiogramDigitization`, 21★). **Razón 942:21 = 45:1 a favor del sentido
+de marketing.** Mientras tanto **`audiometry in:name` sale LIMPIO: 6 de 6 on-plane.**
+
+📌 **Por qué es especie nueva y no el `skin` de `c38`:** en `skin` el sentido contaminante (tema de
+interfaz) es **coetáneo** del clínico y de otro dominio. Aquí **la palabra es clínica desde el siglo XX
+y la acuñación de pódcast es de la década pasada, pero ya pesa 45 veces más dentro del índice.**
+⇒ **El término clínico ha sido DESALOJADO de su propio espacio de nombres por un homónimo más joven.**
+🥇 **Y trae su propia defensa, que es barata y general: cuando un término clínico tiene sinónimo
+TÉCNICO-PROCEDIMENTAL (`audiometry` por `audiogram`, es decir el NOMBRE DE LA PRUEBA en vez del NOMBRE
+DEL RESULTADO), censar por el procedimiento. El resultado se nombra en el habla corriente; el
+procedimiento, no.**
+
+### Trend 182 — **La sigla corta vetada escondía el único verdadero positivo. El guardia es una lectura.**
+
+Ver `verticals/solutions.md` §`c39`: el censo del formato de intercambio por marca (`noah`, `himsa`)
+sale vacío o basura, y la única implementación abierta —**`HeadTriXz/hpsdecode`, MIT, viva**— vive bajo
+**`HPS`, tres caracteres, vetado por mi propio guardia.** 📌 **El guardia debe degradar la sigla corta
+a LECTURA OBLIGATORIA, nunca a descarte**, y **cuando el censo por marca sale vacío hay que censar por
+FORMATO DE FICHERO.**
+
+### Trend 183 — **La escasez de PROFESIONAL es el hecho más reproducido del plano, y LATAM lo prueba en serie**
+
+Tres regiones documentan el mismo cuello de botella (NA vía **GAO-25-106978**; APAC vía ratio de
+audiólogos en India y Brasil; LATAM vía SUS) y **Brasil lo demuestra: la cobertura de cribado pasó de
+24,1 % a 67,6 % (2012–2018) siguiendo la INSERCIÓN DE FONOAUDIÓLOGOS, con el mandato legal más
+explícito de las cuatro regiones y aun así por debajo del 70 %.** ⇒ **El entregable no es un
+clasificador mejor: es el que multiplica al profesional.** **Y el substrato abierto va al revés —
+66,6 % de la masa es señal y sólo 8 de 298 repos tocan flujo clínico.**
+
+### Trend 184 — 📐 **La constante MIT se reproduce FUERA de su industria de origen: 9 de 9**
+
+Receta `c37`+`c38` (quitar título en ambas grafías y línea de copyright, `NFKC`, plegar comillas,
+corte de palabras): **los 9 ficheros MIT del plano colapsan a `1.020 B` / `fe2a9817987f`**, *el mismo
+par que `financial` 40 publicó*, **desde un rango bruto de 1.058–1.087 B (29 bytes de dispersión).**
+⇒ **Primera confirmación CRUZADA ENTRE INDUSTRIAS de este instrumento: ya no es una regularidad de
+`financial`, es una constante de la flota.** 9/9 contra el ≥ 8/10 sellado.
+
+### Lo que el pase 40 debe traerse de vuelta
+
+1. 🔧 **Correr el guardia de degeneración con las CINCO reglas** (las 3 de `c38` + separador + grafía
+   de README), y publicar crudo y corregido.
+2. 🔧 **Escribir el predicado y la afirmación con el MISMO término de licencia** (`G39-6`: escribí
+   «OSI» donde decía «permisiva» y la predicción se autorrefutó por vocabulario, no por el mundo).
+3. 🔧 **Atacar `Trend 178`**: ¿fija el financiador público el régimen de licencia? La diálisis tiene
+   financiador público dominante y explícito en las cuatro regiones ⇒ **es medible ahí.**
+4. 🔧 **Dejar de nominar «el gobernador del mantenimiento»** (`Trend 177`): publicar la fracción
+   mantenida con su n como rasgo del plano.
+5. 🔧 **Probar `39-P7` donde PUEDE morir**: la hipótesis «la sequía regional sólo aparece donde hace
+   falta INFRAESTRUCTURA» se confirmó por el lado fácil. **La diálisis es el plano más intensivo en
+   infraestructura de la medicina: si la hipótesis es cierta, DEBE producir regiones desiertas.**

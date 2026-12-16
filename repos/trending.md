@@ -1,12 +1,111 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-12-16 (c39) — 🥇🥇 **el guardia de `c38` necesitaba dos reglas más, y las dos me cazaron a MÍ en este mismo pase**
+
+### 1. 🥇🥇 Regla 4 — **el SEPARADOR**: el 10,4 % del plano era invisible para mi propia frontera
+
+`c38` dejó tres reglas de guardia. **Faltaba la que más repos mueve, y la encontré porque mi filtro
+on-plane la incumplía.** Censando con `hearing aid` (sólo espacio) frente a `hearing[ _.-]?aid`:
+
+| frontera | repos on-plane |
+|---|---|
+| `hearing aid` (sólo espacio) | **270** |
+| `hearing[ _.-]?aid` (tolerante al separador) | **298** |
+
+**28 repos recuperados = 10,4 % del plano**, y no eran marginales:
+`audioplastic/BioAid` (32★, *«Biologically inspired hearing-aid algorithm»*),
+`SIP-Lab/Integrated-Hearing-Aid-App` (24★, **MIT, que acabó en `repos/foundations.md`**),
+`hhkkoo11/phone-hearing-aid`, `RArbore/Deep-Learning-Hearing-Aid`.
+
+📌 **Regla 4: una frase de varias palabras debe casarse en TODAS sus variantes de separador
+(espacio, `-`, `_`, `.`), porque el estilo dominante de nombre de repo en GitHub es el GUIONADO.**
+**Crudo 270 → corregido 298: publico los dos.**
+
+### 2. 🥇 Regla 5 — **el README no se llama `README.md`**, y eso borró 437★ del denominador
+
+Mi sonda probaba `README.md` × {`HEAD`,`main`,`master`} y declaraba **5 NO-MEDIDOS**. Con otras
+grafías: **`Readme.md`** → `3dti_AudioToolkit` (**281★, nº 2 del plano**); **`readme.md`** →
+`Tympan_Library` (**156★, nº 4 y el mejor MIT del plano**); **`README.rst`** → `HearingLossSimulator`;
+**`README.MD`** → `DNN-HA`. **437★, el 13,9 % de la masa, contados como «sin README».**
+
+📌 **Regla 5: recorrer `{README,Readme,readme} × {.md,.MD,.rst,.txt,.markdown}` antes de declarar
+NO-MEDIDO.** Tras el arreglo `39-P2` pasó de **65,7 % → 66,6 %** (veredicto igual, denominador de
+1.550★ → 2.056★). 🔴 **Sobrevive UN no-medido y se declara: `bhamla-lab/LoCHAid-2020-PLOS-ONE` (209★)
+no dio README en 10 grafías × 3 ramas** (`G39-8`). **Es un NO-MEDIDO, no un negativo.**
+
+### 3. 🥇🥇 **La sigla corta que mi guardia VETÓ escondía el único verdadero positivo del pase**
+
+**`39-P6` selló que no existe implementación abierta del formato Noah/HIMSA. ES FALSA.**
+Censando por **marca**: `noah in:name hearing` = **1 repo** (0★, sin licencia);
+`himsa in:name,description` = **88 con cabeza de basura** (`HimsaProject`, `Himsax/Himsax`,
+`himsArt-project`). **Parecía un desierto.** Censando por **FORMATO DE FICHERO**:
+**[HeadTriXz/hpsdecode](https://github.com/HeadTriXz/hpsdecode) — MIT, 10★, push 2026-05-28,
+*«A library for decoding HIMSA packed standard (HPS) files»*.**
+
+🔴 **Y `hps` tiene 3 caracteres: MI PROPIO GUARDIA lo habría VETADO por la regla 2.** ⇒ **Confirmación
+dura de lo que `c38` dejó escrito —*«el guardia no es un veto: es una lectura»*—: aquí un token vetado
+por longitud contenía la única pieza de capa de intercambio abierta de todo el plano.**
+📌 **Dos reglas derivadas: (a) la sigla corta se degrada a LECTURA OBLIGATORIA, nunca a descarte;
+(b) cuando el censo por MARCA sale vacío, censar por FORMATO DE FICHERO — y los nombres de formato son
+casi siempre siglas de 3–4 letras.** ⇒ **Contraste con `financial` 40: allí la única pieza de
+intercambio abierta era openIDL (1★, muerta, patrocinada por la Linux Foundation). Aquí la escribió un
+individuo, es MIT y está viva. El patrocinio institucional sigue sin producir capa de intercambio.**
+
+### 4. 🥇 **Octava especie de contaminante: el término clínico DESALOJADO por una acuñación de marketing más joven**
+
+`39-P4` sellado con **especie nombrada y ejemplar en blanco** (arreglo de `financial` 40, tercera
+cobranza) y **CUMPLIDO en especie y en conjunto de comparación:**
+
+| consulta | total | cabeza | ¿on-plane? |
+|---|---|---|---|
+| `audiogram in:name` | 304 | **`nypublicradio/audiogram` 942★** — *«Turn audio into a shareable video»* | ❌ |
+| | | `remotion-dev/template-audiogram` 281★ — clips de pódcast | ❌ |
+| | | `GreenCUBIC/AudiogramDigitization` 21★ | ✅ (3º) |
+| `audiometry in:name` | 103 | `woheller69/audiometry` 86★ | ✅ **6 de 6 limpios** |
+
+**Razón 942:21 = 45:1 a favor del sentido de marketing.** 📌 **Especie nueva frente al `skin` de `c38`:
+allí el sentido contaminante era coetáneo y de otro dominio; aquí la palabra es clínica desde el siglo
+XX y el homónimo de pódcast es de la década pasada, pero ya pesa 45 veces más.** 🥇 **Defensa general y
+barata: cuando un término clínico tiene sinónimo TÉCNICO-PROCEDIMENTAL, censar por el PROCEDIMIENTO
+(`audiometry`) y no por el RESULTADO (`audiogram`) — el resultado se nombra en el habla corriente, el
+procedimiento no.**
+
+### 5. 📐 Instrumentos, puntuados aparte y NO contados como insight
+
+- **`39-P9` CONFIRMADO, quinta corrida, con par nuevo y más extremo:** `audiología in:name` = **0** /
+  `audiologia` = **23**; **`audífono` = 0 / `audifono` = 370.** La ley latina de `financial` 40 aguanta.
+- **`39-P11` CONFIRMADO 9/9:** los nueve ficheros MIT del plano colapsan a **`1.020 B` /
+  `fe2a9817987f`** desde un rango bruto de **1.058–1.087 B**. 🥇 **Es el MISMO par que publicó
+  `financial` 40 ⇒ primera confirmación CRUZADA ENTRE INDUSTRIAS: ya no es regularidad de `financial`,
+  es constante de la flota.**
+- **`39-P10` CONFIRMADO y `G38-6` GENERALIZADO:** `c38` concluyó que los hosts de organismos no están
+  caídos sino **bloqueados por la política de red**, y prohibió reintentarlos. **No reintenté ninguno.**
+  Probé **dos hosts nunca tocados por esta KB** — `who.int` y `asha.org` — y **ambos dan
+  `connect_rejected` HTTP 403.** ⇒ **La política es una ALLOWLIST GENERAL, no una lista negra por host.
+  Ningún pase futuro debe probar NINGÚN host de regulador o de sociedad científica: se cierra pidiendo
+  a la persona que permita los dominios.**
+- **`39-P12` CONFIRMADO:** 0 repos con nombre `^-` en 298 ⇒ **el pre-filtro de esponjas no aporta en
+  planos pequeños** (0 de 268 en `c37`, 0 de 298 aquí).
+- 🔴 **FALLO DE INSTRUMENTO PROPIO, cazado por la auditoría de deleciones y publicado en vez de
+  callado:** empalmé `intel/market.md` por ancla de texto, pero **una de las cuatro anclas era un
+  PREFIJO de su línea, no la línea entera** ⇒ `str.replace` insertó mi bloque **en mitad de la frase**
+  y dejó el `.**` de cierre de `c38` colgando detrás de mi sección. **La auditoría `git diff | grep '^-'`
+  lo detectó porque la deleción apareció donde sólo debía haber 8 cambios de fecha.** 📌 **Regla:
+  un ancla de empalme debe casar la LÍNEA COMPLETA (`l == ancla`), nunca `startswith` ni `in`, y la
+  prueba de que funcionó no es «empalmes = aciertos» sino **DELECIONES = 0**.* Reparado: 9 empalmes,
+  0 deleciones de contenido.
+- **`39-P13` CONFIRMADO, tercer pase:** `gh api users/{login}` **DENEGADO** («sessions are bound to
+  their configured repositories»), y `gh api repos/{owner}/{repo}` también ⇒ **toda atribución regional
+  se apoya en afiliación DOCUMENTADA dentro del repo; APAC y LATAM quedan con 0 repos atribuibles**
+  (`G39-7`). **`search/repositories` con `repo:owner/name` es el canal que SÍ funciona.**
 
 ## 2026-12-15 (c38) — 🥇🥇 **escribí la frontera como regex, como se me mandó, y la regex mintió en 3 de 14: nace el GUARDIA DE DEGENERACIÓN**
 

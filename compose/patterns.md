@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -4894,3 +4894,97 @@ los modificadores Fitzpatrick que Unicode ya estandarizó para emoji.**
 ⚠️ **Y la trampa de censo que esta receta debe esquivar, ya pagada por este pase:** `fitzpatrick`
 devuelve mayoritariamente **el APELLIDO** (el dermatólogo que da nombre a la escala), y `skin` devuelve
 **temas de interfaz**. **Entrecomillad la frase y validad por la CABEZA, no por el `total_count`.**
+
+
+## Pase 2026-12-16 (c39) — recetas del plano de la **AUDIOLOGÍA**
+
+> **Regla de licencia que gobierna las cuatro recetas:** el mejor motor del plano (`openMHA`) es
+> **AGPL-3.0**. Las recetas marcadas ✅ no lo tocan. La marcada 🔴 lo usa y por eso lleva frontera de
+> proceso explícita. **Ninguna receta mezcla código AGPL con el entregable del cliente.**
+
+### Receta 1 ✅ — **El multiplicador de audiólogo pediátrico** (el encargo que las 4 regiones piden)
+
+**Problema medido:** GAO-25-106978 nombra la escasez de audiólogos pediátricos como el cuello de
+botella del programa EHDI de EEUU; Brasil prueba en serie que la cobertura sigue al profesional
+(`intel/market.md` §`c39`). **El cuello está en el tramo 3-6 del *benchmark* 1-3-6, no en el cribado.**
+
+**Cableado concreto:**
+
+1. **Ingesta del archivo existente** — [HeadTriXz/hpsdecode](https://github.com/HeadTriXz/hpsdecode)
+   (**MIT**) para leer los ficheros **HPS/Noah** que ya tiene la consulta, **sin licenciar el SDK de
+   HIMSA**, + [GreenCUBIC/AudiogramDigitization](https://github.com/GreenCUBIC/AudiogramDigitization)
+   (**MIT**, ⚠️ verificar fichero de licencia con el autor) para los audiogramas **en papel**.
+2. **Normalización clínica** — umbrales por frecuencia a FHIR `Observation`. **Reutilizar el
+   conversor de `Questionnaire` ya censado por esta KB**
+   ([dermatologist/fhirformjs](https://github.com/dermatologist/fhirformjs), que `c38` descubrió que
+   **no tiene nada dermatológico pese a su handle**).
+3. **Triaje de reteste y cohorte** — agente que prioriza el *backlog* 1-3-6 contra los objetivos de
+   desempeño que HRSA ahora exige. **Escribir: no hay nada que componer** (la capa agéntica del plano
+   pesa 3,7 % y 4 de sus 9 activos no tienen licencia).
+4. **Informe clínico** — patrón de
+   [kasrabghr/clinical-audiology-dashboard](https://github.com/kasrabghr/clinical-audiology-dashboard)
+   como **referencia de forma, NO como dependencia** (`NONE`: sin licencia).
+
+**Entregable vendible:** el expediente de desempeño que HRSA exige desde el año fiscal 2024, incluida
+la medición de **adquisición del lenguaje**. 📌 **Es software de PROCESO, y por eso no compite con el
+66,6 % del substrato abierto, que es SEÑAL.**
+
+### Receta 2 ✅ — **El audífono auto-ajustable con expediente 510(k), íntegramente permisivo**
+
+**Por qué ahora:** la FDA abrió la categoría por `de novo` (Apple HAF, sept. 2024) **y dejó
+`special controls`**, así que **el siguiente entra por 510(k)** acreditando validación clínica del
+auto-ajuste y operabilidad por el usuario previsto. **El listón está escrito; esto es presupuestable.**
+
+**Pila 100 % incorporable (sin una línea de AGPL):**
+
+| capa | pieza | licencia |
+|---|---|---|
+| hardware + DSP embebido | [Tympan/Tympan_Library](https://github.com/Tympan/Tympan_Library) | **MIT** |
+| modelo de periferia auditiva | [google/carfac](https://github.com/google/carfac) (push 2026-12-16) | **Apache-2.0** |
+| referencia de arquitectura de laboratorio | [nihospr01/OpenSpeechPlatform](https://github.com/nihospr01/OpenSpeechPlatform) | **BSD-2-Clause** |
+| simulación de pérdida para banco de pruebas | [samuelgarcia/HearingLossSimulator](https://github.com/samuelgarcia/HearingLossSimulator) | **MIT** |
+| captura/telemetría en el oído | [OpenEarable/app](https://github.com/OpenEarable/app) + [open_earable_flutter](https://github.com/OpenEarable/open_earable_flutter) (ambos push 2026-12-15) | **MIT** |
+
+⚠️ **Dos trampas, las dos medidas en este pase:** (a) **`open-earable-2` (196★, la versión viva) es
+`NOASSERTION`** ⇒ usar v1/app/flutter, que sí son MIT, o resolver con el autor; (b) **las reglas de
+prescripción comerciales no están en ningún repo abierto** — `openMHA` lo dice explícitamente y
+distribuye sólo *wrappers* «por razones legales». **Presupuestar la licencia de prescripción como
+partida aparte desde el día uno, no descubrirla en el mes seis.**
+
+### Receta 3 🔴 — **Banco de evaluación con `openMHA`, con frontera de proceso**
+
+`openMHA` (AGPL-3.0) + [tascar](https://github.com/HoerTech-gGmbH/tascar) (GPL-2.0) +
+[SRMRToolbox](https://github.com/MuSAELab/SRMRToolbox) (`NOASSERTION`) +
+[torch_msbg_mbstoi](https://github.com/BUTSpeechFIT/torch_msbg_mbstoi) (`NONE`) forman **el mejor banco
+de evaluación audiológica del mundo abierto.**
+
+🔴 **Frontera obligatoria:** se usa **INTERNAMENTE, como instrumento de medida, y su salida (números,
+informes) es lo único que cruza al cliente.** **Nada de este bloque se enlaza, se incrusta ni se
+despliega en el producto.** ⚠️ **`SRMRToolbox` y `torch_msbg_mbstoi` no tienen licencia usable: ni
+siquiera uso interno está autorizado sin hablar con el autor.** 📌 **Esta receta es la razón por la que
+la pregunta de licencia va en la semana uno: el banco de pruebas y el producto de este plano NO pueden
+compartir repositorio.**
+
+### Receta 4 ✅ — **Cribado neonatal para un sistema público (perfil Brasil / EHDI)**
+
+**Comprador identificado y mandato en movimiento:** Guía Nacional de TAN (Ministério da Saúde,
+nov. 2025) y **PL 3189/24** en trámite; en EEUU, el *benchmark* 1-3-6 y los objetivos HRSA.
+
+1. **Captura en el punto de parto** — `Tympan_Library` (**MIT**) sobre hardware propio, o integración
+   con el equipo de OEA/PEATC ya instalado.
+2. **Cuadro de mando de cohorte** — forma de referencia:
+   [divyabharathimanikonda/ehdi-hearing-screening-dashboard](https://github.com/divyabharathimanikonda/ehdi-hearing-screening-dashboard)
+   (**MIT**, 0★, push 2026-12-14) y
+   [Rumeshandcoke/sohum-dashboard-v1](https://github.com/Rumeshandcoke/sohum-dashboard-v1). **Los dos
+   son señal de demanda, no activos maduros: 0★ los dos.**
+3. **Clasificación pediátrica** —
+   [cal-poly-dxhub/audiology-classification](https://github.com/cal-poly-dxhub/audiology-classification)
+   (**MIT**), **el único activo del plano sobre la cohorte pediátrica**.
+4. **Localización, y es donde se gana el encargo** — **en LATAM el término es FONOAUDIOLOGÍA, no
+   audiología** (`fonoaudiolog` = 161 repos frente a `audiologia` = 35), y **la grafía de censo y de
+   interfaz debe ir SIN acento en los identificadores** (`audiología` = 0 resultados frente a
+   `audiologia` = 23; `audífono` = 0 frente a `audifono` = 370).
+
+🔴 **Lo que esta receta NO puede prometer: reembolso.** No se localizó instrumento de cobertura de
+audífono en **ninguna** de las cuatro regiones (`G39-2`, `G39-3`). **El cribado se puede presupuestar;
+la provisión del dispositivo, no — y conviene decirlo antes de que lo pregunte el cliente.**

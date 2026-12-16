@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -1514,3 +1514,40 @@ proveedor** (GetApp, FitGap) **que nombran producto propietario (ModMed Dermatol
 confirman licencia.** La tabla de arriba **no** se construyó con ellos: se construyó con el catálogo de
 GitHub, que es el único canal de este pase que declara licencia. **Los listicles se citan como
 contexto de mercado y no como evidencia de substrato.**
+
+
+## Pase 2026-12-16 (c39) — plano de la **AUDIOLOGÍA**: hay plataforma desplegable REAL, y es la primera vez en seis planos que la hay
+
+**`c38` cerró la dermatología con «plataforma desplegable: 6★» — es decir, nada. La audiología SÍ
+tiene plataformas de verdad, con hardware, releases y comunidad. El problema no es que no existan: es
+su licencia.**
+
+| Plataforma | Licencia | ★ | Push | Qué se puede construir encima | Veredicto para entregable de cliente |
+|---|---|---|---|---|---|
+| [HoerTech-gGmbH/openMHA](https://github.com/HoerTech-gGmbH/openMHA) | **AGPL-3.0** | 351 | 2026-08-05 | **La plataforma de referencia mundial.** Framework de plugins de procesado en tiempo real (< 10 ms), independiente del hardware, Linux/macOS/Windows y ARM 32/64. Trae *beamformers*, reducción de ruido y cancelación de realimentación. | 🔴 **NO incorporable.** AGPL-3.0 es copyleft de red. **Sólo como servicio separado y claramente delimitado.** ⚠️ **Las reglas de prescripción comerciales NO vienen incluidas**: el propio proyecto distribuye *wrappers* y advierte que las librerías de prescripción hay que obtenerlas de sus autores «por razones legales». **Es la trampa de integración del plano.** |
+| [Tympan/Tympan_Library](https://github.com/Tympan/Tympan_Library) | **MIT** | 156 | 2026-11-16 | 🥇 **La plataforma que SÍ se puede usar.** Audífono abierto con placa Arduino/Teensy real: librería de DSP, hardware comprable, viva. | ✅ **Incorporable sin condiciones.** **Es el arranque por defecto de cualquier encargo de este plano.** |
+| [nihospr01/OpenSpeechPlatform](https://github.com/nihospr01/OpenSpeechPlatform) | **BSD-2-Clause** | 16 | 2022-09-01 | *Real-time, Open, Portable, Extensible Speech Lab* — plataforma de laboratorio auditivo. Linaje **UCSD con beca NIH/NIDCD** declarada. También [nihospr01/OpenSpeechPlatform-2020B](https://github.com/nihospr01/OpenSpeechPlatform-2020B) (**BSD-2-Clause**, 37★). | ✅ **Incorporable** (BSD-2). 🔴 **Pero congelada desde 2021-2022.** Sirve como referencia de arquitectura y como prueba de que el dinero público estadounidense produce substrato PERMISIVO donde el europeo produce copyleft. |
+| [OpenEarable/open-earable](https://github.com/OpenEarable/open-earable) | **MIT** | 344 | 2024-10-18 | Plataforma abierta de *earable*: firmware Arduino para sensado en el oído. El ecosistema sigue vivo aunque el firmware v1 no: [OpenEarable/app](https://github.com/OpenEarable/app) (**MIT**, 33★, **push 2026-12-15**) y [OpenEarable/open_earable_flutter](https://github.com/OpenEarable/open_earable_flutter) (**MIT**, 14★, **push 2026-12-15**). | ✅ **Incorporable (MIT).** ⚠️ [open-earable-2](https://github.com/OpenEarable/open-earable-2) (196★, push 2026-12-01) es **`NOASSERTION`** ⇒ **la v2, que es la viva, NO tiene licencia clara. Resolver con el autor antes de construir.** |
+| [HoerTech-gGmbH/tascar](https://github.com/HoerTech-gGmbH/tascar) | **GPL-2.0** | 39 | 2026-07-18 | Entorno de escenas acústicas virtuales para experimentos audiológicos. | 🔴 **No incorporable.** Viva y útil para investigación interna. |
+| [HeadTriXz/hpsdecode](https://github.com/HeadTriXz/hpsdecode) | **MIT** (`LICENSE`, 1.065 B → **1.020 B**) | 10 | 2026-05-28 | 🥇🥇 **La pieza de INTERCAMBIO.** Decodifica ficheros **HPS (HIMSA Packed Standard)** — el formato del ecosistema **Noah**, que es el estándar de facto de la práctica audiológica mundial y es **propietario**. | ✅ **Incorporable (MIT) y VIVA.** **Es la llave para leer el archivo clínico existente de una consulta sin licenciar el SDK de HIMSA.** |
+
+### 🥇🥇 El hallazgo de capa de intercambio, y REFUTA mi propio sobre
+
+**`39-P6` selló que NO existe implementación abierta del formato Noah/HIMSA. FALSA.** `hpsdecode`
+existe, es **MIT**, está **viva** (push 2026-05-28) y hace exactamente eso.
+
+📌 **Y cómo se encontró es el instrumento:** `noah in:name hearing` devuelve **1 repo** (0★, sin
+licencia) y `himsa in:name,description` devuelve **88 totales con cabeza de basura**
+(`HimsaProject`, `Himsax/Himsax`, `himsArt`). **Censando por el NOMBRE DEL PROVEEDOR el plano parece
+vacío. Lo que tiene implementación es el ACRÓNIMO DEL FORMATO: `HPS`.** 🔴 **Y `hps` tiene 3
+caracteres, así que MI PROPIO GUARDIA DE DEGENERACIÓN lo habría VETADO.** ⇒ **Confirmación dura de lo
+que `c38` dejó escrito —«el guardia no es un veto: es una lectura»—: aquí un token vetado por longitud
+escondía el único verdadero positivo de la capa de intercambio del plano.** 📌 **Regla derivada: cuando
+el censo por marca sale vacío, hay que censar por FORMATO DE FICHERO, y los nombres de formato son
+casi siempre siglas cortas ⇒ el guardia debe degradarlas a LECTURA OBLIGATORIA, nunca a descarte.**
+
+⇒ **Contraste con `financial` 40, que es el que da valor a esto:** allí la única pieza de intercambio
+abierta era **openIDL** (1★, Apache-2.0, muerta en 2023, con patrocinio de la Linux Foundation). **Aquí
+la pieza de intercambio la escribió un individuo, tiene 10★, es MIT y está viva.** **Segunda
+confirmación de que el patrocinio institucional no produce substrato de intercambio — y primera
+prueba de que un individuo sí.**

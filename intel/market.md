@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -1304,6 +1304,53 @@ expediente: procedencia del dato, cobertura de fototipo, y el estudio post-marke
 reguladores provinciales). **Un encargo canadiense no se puede presupuestar con esta sección.** Es el
 mismo hueco que `financial` 40 declaró y sigue sin cerrarse.
 
+#### `c39` — plano de la **AUDIOLOGÍA**: la única región del plano con **la puerta regulatoria YA CRUZADA y el listón de prueba PUBLICADO**
+
+🥇🥇 **Éste es el hallazgo comercial más accionable que este plano produce en cualquier región, y es
+NA.** La FDA **autorizó en septiembre de 2024 la primera «hearing aid software» de venta libre** (la
+*Hearing Aid Feature* de Apple sobre AirPods Pro) **por la vía `de novo`, no por 510(k)** — adultos
+≥ 18 años con pérdida percibida leve a moderada, **estrategia de auto-ajuste (*self-fitting*) sin
+profesional**, sobre un **estudio clínico de 118 sujetos** en el que el auto-ajuste **igualó el
+beneficio percibido del ajuste profesional**, sin eventos adversos.
+
+📌 **Y lo que importa para vender no es la autorización: es lo que la FDA dejó detrás.** Al abrir la
+categoría por `de novo`, **la FDA creó `special controls`**, de modo que **quien venga después entra
+por 510(k)** si acredita: (a) **validación clínica de la estrategia de auto-ajuste**, (b) prueba de que
+**el usuario previsto sabe operar el dispositivo**, y (c) el resto de controles especiales. ⇒ **El
+listón de evidencia de este plano está ESCRITO y es REPETIBLE.** Compárese con la dermatología de
+`c38`, donde la puerta existía pero el expediente había que inventarlo: **aquí el encargo es un
+paquete de evidencia con forma conocida, que es exactamente lo que una consultora sabe presupuestar.**
+
+**El brazo de CRIBADO, con documento primario.** El programa **EHDI** (*Early Hearing Detection and
+Intervention*) opera bajo HHS con **HRSA fijando requisitos y CDC aportando datos**, contra el
+*benchmark* nacional **1-3-6** (cribado al mes 1, diagnóstico al 3, intervención al 6). El informe
+**GAO-25-106978** (enero de 2025, pedido por el Congreso bajo la *EHDI Act* de 2022) concluye que
+**HRSA no podía determinar si los programas estatales reducían desigualdades de acceso porque no se
+exigía a los estados fijar objetivos de desempeño** — y que **desde entonces sí se les exige**; en el
+año fiscal 2024 HRSA añadió **medir resultados de adquisición del lenguaje**. **Casi universal al mes
+1; el cuello de botella está en el diagnóstico a los 3 meses y la inscripción a los 6.**
+
+🔴 **Y el cuello de botella que GAO nombra NO es tecnológico: es de PLANTILLA** — *«shortages in
+experienced pediatric audiologists»*. ⇒ **El entregable que la región pide no es otro clasificador:
+es el que convierte un audiólogo pediátrico en tres.** Triaje de reteste, seguimiento de la cohorte
+1-3-6 y preparación del expediente de desempeño que HRSA ahora exige **son software de proceso, no de
+señal — y el substrato abierto del plano es casi todo de señal** (`39-P2`: **66,6 %** de la masa).
+
+**Substrato abierto atribuible a NA por afiliación DOCUMENTADA dentro del repo** (no por perfil de
+dueño, que sigue denegado): **`nihospr01/OpenSpeechPlatform`** (BSD-2-Clause, 16★, *Real-time, Open,
+Portable, Extensible Speech Lab*, **beca NIH/NIDCD** declarada en el linaje UCSD),
+**`Tympan/Tympan_Library`** (**MIT**, 156★, push 2026-11-16, Arduino/Teensy para el audífono abierto
+Tympan), **`SIP-Lab/Integrated-Hearing-Aid-App`** (**MIT**, 24★, **University of Texas at Dallas**
+declarado en README) y **`google/carfac`** (Apache-2.0, 148★, **push 2026-12-16 — el día del pase**).
+
+🪦 **Hueco declarado (`G39-1`): Canadá AUSENTE por TERCER plano consecutivo** (`G38-1`, `G37-4`).
+No se localizó instrumento de Health Canada ni provincial sobre audiología o cribado auditivo.
+**Un encargo canadiense no se puede presupuestar con esta sección.**
+
+🪦 **Hueco declarado (`G39-2`): no se localizó instrumento de REEMBOLSO de audífono en NA** (ni
+Medicare/Medicaid ni cobertura privada). **La exclusión histórica de Medicare para audífonos es
+notoria en el sector pero NO se verificó en fuente primaria en este pase, así que NO se cita.**
+
 
 
 ### EMEA
@@ -2540,6 +2587,61 @@ tiene una víctima desplegada en EMEA.**
 🪦 **Hueco (`G37-3`, SIGUE ABIERTO tras segundo intento): no se localizó cifra verificable de adopción
 de IA dermatológica europea en 2026.** Se buscó explícitamente y **sólo hay informes comerciales**. Se
 declara el hueco en vez de citar una cifra de proveedor.
+
+#### `c39` — plano de la **AUDIOLOGÍA**: EMEA **escribe el mejor código del plano y lo publica donde un entregable propietario no lo puede tocar**
+
+🥇🥇🥇 **El hallazgo que decide la arquitectura de cualquier propuesta de este plano, y es regional.**
+EMEA posee el substrato audiológico más capaz del mundo abierto **y lo publica íntegramente en
+COPYLEFT**, con afiliación **documentada dentro del repo** (no por perfil de dueño, que sigue denegado):
+
+| activo | licencia | ★ | afiliación DOCUMENTADA en el repo |
+|---|---|---|---|
+| [HoerTech-gGmbH/openMHA](https://github.com/HoerTech-gGmbH/openMHA) | **AGPL-3.0** | 351 | `HoerTech` (Oldenburg, DE) |
+| [3DTune-In/3dti_AudioToolkit](https://github.com/3DTune-In/3dti_AudioToolkit) | **LGPL-3.0** | 281 | **EU Horizon 2020**; Univ. Cambridge, Málaga, Manchester, KIT |
+| [m-r-s/hearingaid-prototype](https://github.com/m-r-s/hearingaid-prototype) | **GPL-3.0** | 137 | `HoerTech`, `Oldenburg` |
+| [HoerTech-gGmbH/tascar](https://github.com/HoerTech-gGmbH/tascar) | **GPL-2.0** | 39 | misma organización |
+| [HearingTechnology/CoNNear_periphery](https://github.com/HearingTechnology/CoNNear_periphery) | `NOASSERTION` | 26 | **Horizon 2020**, *grant agreement* (linaje Ghent) |
+
+⇒ 📌 **Los CINCO activos europeos del plano son copyleft o sin licencia usable. CERO permisivos.**
+**`openMHA` es AGPL-3.0 — copyleft FUERTE y de red, el régimen más restrictivo que esta KB ha
+encontrado en un activo insignia de ningún plano**, por encima del LGPL de OpenL Tablets (`financial`)
+y del cierre de PanDerm (`c38`). **Enlazar dinámicamente y no tocar el motor es posible; incorporarlo a
+un entregable propietario, no.** La pregunta de semana uno es la misma que `financial` 40 dejó escrita
+—*¿modificaremos el motor o sólo escribiremos encima?*— y aquí **la respuesta correcta es «ninguna de
+las dos»: el motor europeo no entra en el entregable, entra como servicio separado o no entra.**
+
+**Regulación: el AI Act se está RETIRANDO del dispositivo médico, y eso es nuevo respecto de lo que
+esta KB tenía escrito.** La Comisión propuso en **diciembre de 2025** sacar a los dispositivos médicos
+con IA de la mayor parte del ámbito del AI Act, **dejando el MDR como marco principal**; los sistemas
+cubiertos por MDR/IVDR tendrían hasta el **2 de agosto de 2028** para las obligaciones de alto riesgo.
+**El `carve-out` NO se consiguió del todo** y la doble conformidad sigue aplicando según otra fuente, con
+los requisitos de IA posiblemente trasladados a actos de ejecución del MDR. 🔴 **Las fuentes son
+despachos de abogados (Morgan Lewis, Hogan Lovells), NO el texto oficial, y se citan como tales.**
+⚠️ **Contraste honesto con `c38`: la dermatología se publicó aquí con el AI Act como puerta de ALTO
+RIESGO. Para el dispositivo auditivo la dirección del viento es la CONTRARIA. No se reescribe la
+sección de `c38`; se anota que el régimen se movió y que una propuesta de 2027 no puede heredar la
+frase de 2026.**
+
+**Cuello de botella operativo con fecha y número:** el **Reglamento de Ejecución 2026/977** (adoptado
+el **4 de mayo de 2026**) fija plazos máximos a los organismos notificados bajo MDR/IVDR — **30 días**
+revisión de solicitud, **120** auditoría del SGC, **90** verificación de producto, **20**
+certificación — y **los propios organismos notificados han advertido que pueden no cumplirlos.**
+🥇 **Voz de la industria del plano, no genérica: el CEO de Demant —uno de los grandes fabricantes de
+audífonos— ha advertido que las nuevas reglas de IA añaden burocracia y restan competitividad.**
+🔴 **Procede de un agregador de noticias del sector; se marca como fuente única y débil.**
+
+**Brazo de CRIBADO, colocado (cierra el brazo que `39-P7` necesitaba):** el inventario **EUSCREEN** de
+programas pediátricos de visión y audición halló, sobre **39 países, 33 con programa nacional** de
+cribado auditivo neonatal, con cobertura **10–50 % en Rumanía, 50–95 % en nueve países y > 95 % en
+otros 23**; **Polonia promedia 96 % en 20 años** y **Francia lo tiene obligatorio y universal**.
+🔴 **El inventario es de 2015 ⇒ se cita como ESTRUCTURA (casi todos los países lo tienen, con diseños
+muy dispares), NO como cifra vigente.** Una revisión reciente de Europa sudoriental y central da
+**> 99 % en la mayoría de países**, pero **mide cribado neonatal en general, no auditivo en concreto, y
+así se declara.**
+
+🪦 **Hueco declarado (`G39-3`): no se localizó instrumento de REEMBOLSO ni de cobertura de audífono en
+ningún país EMEA**, pese a ser la región con los mayores fabricantes del mundo (Demant, Sonova, WS
+Audiology). **Es el hueco más llamativo de la región y se escribe en vez de callarse.**
 
 
 
@@ -3788,6 +3890,52 @@ de la convergencia documentada en el bloque EMEA).
 🪦 **Hueco (`G38-2`, heredero parcial de `G37-4`): JAPÓN (PMDA) e INDIA siguen sin resultado** sobre
 IA dermatológica, y **no se localizó comparativa regional APAC** de reglas de IA para cáncer de piel.
 **China cierra; Japón e India NO. Un encargo japonés o indio no se presupuesta con esta sección.**
+
+#### `c39` — plano de la **AUDIOLOGÍA**: APAC es **el mercado**, y es la única región donde la adopción de IA se describe como **dirigida por política, no por autonomía clínica**
+
+**China.** Un estudio cualitativo (Springer, **abril de 2026**) sobre la percepción de los audiólogos
+chinos ante la IA sostiene que **la transformación digital impulsada por política puede llevar la
+adopción de IA por una trayectoria distinta a la occidental, donde el audiólogo goza de mayor
+autonomía.** 📌 **Es el único dato de este plano, en cualquier región, que habla del MECANISMO de
+adopción y no de su volumen** — y tiene consecuencia comercial directa: **en China el comprador del
+agente no es el clínico, es el programa.** El **China Hearing Health Congress de 2026** se centró en
+innovación dirigida por IA **y estándares de industria**, con programa sobre **cribado, diagnóstico y
+rehabilitación auditiva**; la siguiente edición está anunciada para **abril de 2027 en Shanghái**.
+
+**India.** Una revisión narrativa de 2026 en el *Indian Journal of Otolaryngology* describe
+herramientas de cribado y diagnóstico potenciadas por IA **y nombra las barreras: calidad del dato,
+interpretabilidad del modelo, obstáculos regulatorios y sesgo/privacidad.** La restricción estructural
+es de **plantilla**: un informe de mercado señala que **en países como India y Brasil la ratio de
+audiólogos por habitante está por debajo del estándar global recomendado.** 🥇 **Y eso hace de la
+audiología el PRIMER plano de esta KB en el que el mismo cuello de botella —falta de profesional— se
+documenta en TRES regiones a la vez (NA vía GAO, APAC e India/Brasil vía mercado, LATAM vía SUS):
+la escasez de audiólogo es el hecho más reproducido del plano y es el caso de negocio.**
+
+**Mercado — la dirección, no el punto.** Previsiones del sector sitúan **APAC como la región de mayor
+crecimiento** en audífonos, con **China e India como probables líderes** y un **CAGR citado del 8,5 %**,
+dentro de un mercado global proyectado a **15,3 mil millones USD para 2031** con *«AI-enabled devices,
+OTC access and Asia-Pacific growth»* como motores declarados. 🔴 **Todas estas cifras son de
+proveedores de informes de mercado (Fortune Business Insights, Grand View, GlobeNewswire). NINGUNA
+viene de un supervisor declarando marco muestral — el MONOCULTIVO DE EVIDENCIA que `financial` 40
+documentó se reproduce aquí y se declara en la propuesta.** Lanzamientos de 2026 citados: **Starkey
+Omega AI+** y **Sonova Phonak Audéo EON**; **Hearzap** completó la adquisición del negocio indio de
+audífonos de **Amplifon**.
+
+**Substrato abierto atribuible a APAC:** no se pudo atribuir **ningún** repo del censo a APAC por
+afiliación documentada dentro del repo. 🔴 **Y la causa es instrumental, no de ausencia:
+`gh api users/{login}` está DENEGADO (`39-P13`, tercer pase) ⇒ la atribución regional sólo puede
+apoyarse en lo que el repo declara de sí mismo, y los repos pequeños no declaran afiliación.**
+Candidatos on-plane con pista textual pero **SIN prueba**, publicados como NO ATRIBUIDOS:
+[Rumeshandcoke/sohum-dashboard-v1](https://github.com/Rumeshandcoke/sohum-dashboard-v1) (*Sohum
+hearing screening dashboard* — **SOHUM es un dispositivo indio de cribado auditivo neonatal, pero el
+repo no lo declara**) y
+[2k25adityasharma/SONIQX_Ai](https://github.com/2k25adityasharma/SONIQX_Ai) (cribado tonal digital).
+
+🪦 **Hueco declarado (`G39-4`, heredero de `G38-2`): NO se localizó norma de la NMPA china ni de la
+CDSCO/India específica de dispositivo auditivo con IA, ni programa nacional de cribado neonatal
+auditivo de ninguno de los dos países, ni nada de JAPÓN (PMDA).** **China cierra por congreso y
+estudio de adopción, NO por norma.** **Un encargo japonés no se puede presupuestar con esta sección y
+se dice: es el TERCER plano consecutivo en que Japón sale vacío.**
 
 
 
@@ -5068,6 +5216,48 @@ región: el envoltorio de servicio.**
 teledermatología** — la referencia normativa encontrada es del **CFM**, no de ANVISA. **México,
 Argentina, Chile y Colombia NO fueron medidos en este plano** (igual que en `c37`, `G37-5`), y **el CUD
 argentino sigue sin tocar desde `c27`**.
+
+#### `c39` — plano de la **AUDIOLOGÍA**: la única región con **mandato legal en movimiento** — y la que demuestra que el cuello de botella es la PLANTILLA, no la norma
+
+🥇🥇 **Brasil es el único país del plano, en cualquier región, donde el instrumento es LEGISLACIÓN EN
+TRÁMITE y la serie de cobertura está PUBLICADA.** El **Ministério da Saúde lanzó en noviembre de 2025
+un nuevo Guía Nacional de Triagem Auditiva Neonatal (TAN)**, con indicadores de riesgo revisados para
+orientar el cribado según el tipo de pérdida más probable en cada niño (fuente **primaria oficial**:
+`gov.br/saude`). En paralelo, el **PL 3189/24** busca **obligar a todos los hospitales y maternidades
+del país a realizar la TAN de forma gratuita**; tramita **en carácter conclusivo** en la Cámara de
+Diputados y **aún debe pasar por el Senado** ⇒ **no es ley todavía y no se vende como tal.**
+
+🥇🥇🥇 **El dato que convierte este plano en una venta, y es LATAM quien lo aporta:** un estudio
+académico sobre **2012–2018** midió que la cobertura de TAN en Brasil pasó de **24,1 % a 67,6 %** y
+concluyó que **sigue por debajo de lo recomendado y que se correlaciona con la INSERCIÓN DE
+FONOAUDIÓLOGOS EN EL SUS.** 📌 **No es la ley lo que mueve la cobertura: es el profesional
+disponible.** Brasil tiene el mandato más explícito de las cuatro regiones **y aun así no llega al
+70 %** ⇒ **la restricción vinculante del plano está PROBADA, en serie temporal, por la única región que
+publica la serie.** ⇒ **Para Globant esto reordena la propuesta entera: el entregable que mueve la
+aguja es el que MULTIPLICA AL FONOAUDIÓLOGO (triaje de reteste, seguimiento de cohorte, captura en el
+punto de parto), no el que mejora el clasificador.**
+
+🔴 **Disciplina de cifras, porque aquí hay tres y no son comparables:** el estudio académico
+(24,1 % → 67,6 %, 2012–2018) **es el único con método citable**. Un blog divulgativo reporta **42 % en
+2023-2024 y 46 % en 2025 contra una meta oficial del 70 %**, y otra fuente secundaria atribuye al Guía
+de 2025 una **meta de ≥ 95 % de nacidos vivos con reteste hasta el día 15 de vida.** ⚠️ **Las dos
+últimas son secundarias; se publican como NO CITABLES en propuesta hasta verificarlas en el texto
+oficial, y NO se promedian con la serie académica.**
+
+🥇 **VOCABULARIO: esta región no llama al plano por su nombre, y un censo en «audiología» la pierde
+entera.** En Brasil y buena parte de Hispanoamérica la profesión es **FONOAUDIOLOGÍA**, no audiología:
+**`fonoaudiolog in:name,description` = 161 repos** (canal vivo), frente a **`audiologia` = 35**.
+📌 **Instrumento nuevo y barato: en LATAM el término de censo correcto es el NOMBRE DE LA PROFESIÓN,
+no el de la especialidad médica anglosajona** — una variante de la ley latina de `financial` 40 que no
+es ortográfica sino **ocupacional**. 🔴 **Pero el substrato real es delgadísimo: la cabeza de
+`fonoaudiolog` es `oerlandsen/FonoaudiologIA` con 0★ y NO hay un solo repo on-plane atribuible a LATAM
+por afiliación documentada.** **Sexta confirmación de la ley regional de la flota: una región no es
+delgada, es delgada EN UN EJE — la misma LATAM que aporta el ÚNICO dato causal del plano aporta 0★ de
+código.**
+
+🪦 **Hueco declarado (`G39-5`, heredero de `G38-3`): NO se localizó norma de ANVISA específica de
+dispositivo auditivo con IA, ni instrumento alguno de MÉXICO, ARGENTINA, CHILE ni COLOMBIA** sobre
+cribado auditivo o cobertura de audífono. **Todo el peso de la región recae en Brasil.**
 
 
 
@@ -8271,3 +8461,99 @@ a la dermatología le faltaron**: audiología tiene **norma de dispositivo** (au
 `G38-4` en vez de arrastrarlo. ⚠️ **Aviso de colisión entregado con la nominación: `audio` es un token
 de software ubicuo —el fallo exacto que `skin` causó en este pase— así que el censo debe ir con FRASE
 ENTRECOMILLADA y validarse POR LA CABEZA, no por el `total_count`.**
+
+
+## Pase 2026-12-16 (c39) — el plano de la **AUDIOLOGÍA**: el eje del DUEÑO **se invierte** en su primera réplica, y es el primer plano de esta KB donde **el COPYLEFT gana la masa**
+
+### El hallazgo central, y mata una ley que tenía UN día de vida
+
+`c38` tituló que **el DUEÑO** gobierna el mantenimiento (sustituyendo al ACCESO, que ya había muerto
+tres veces) pero lo midió **fuera del plano** (`G38-4`: la dermatología tenía 0 plugins, así que el
+desempate corrió sobre Slicer/MONAI). **La audiología es el primer plano con los dos brazos, así que
+`39-P1` lo re-corrió DENTRO**, sobre **n = 298 repos on-plane**:
+
+| bucket | n | mantenidos (push ≤ 12 m) | % |
+|---|---|---|---|
+| dueño **INSTITUCIONAL** (`type=Organization` ∨ login casando `/lab\|univ\|institut\|hospital\|clinic\|center\|centre\|group\|team\|health\|med/i`) | 58 | 13 | **22,4 %** |
+| dueño **INDIVIDUAL** | 240 | 87 | **36,2 %** |
+| *descomposición*: `type=Organization` sólo | 48 | 12 | 25,0 % |
+| *descomposición*: `type=User` sólo | 250 | 88 | 35,2 % |
+| *descomposición*: `type=User` **pero login institucional** | 10 | 1 | **10,0 %** |
+
+⇒ 🥇🥇🥇 **El efecto DUEÑO no se reproduce: SE INVIERTE.** En dermatología el dueño institucional
+mantenía mejor; en audiología mantiene **1,6× PEOR**. 📌 **Y un predictor cuyo SIGNO cambia de plano a
+plano no es una ley, es una propiedad del plano.** **Tres pases consecutivos han nominado tres
+gobernadores únicos del mantenimiento —ACCESO (`c36`/`c37`), PLATAFORMA (`c37`), DUEÑO (`c38`)— y los
+tres han muerto en el plano siguiente. Lo que varía no es el eje: es el plano.** ⇒ **Recomendación
+metodológica a la flota: dejar de buscar EL gobernador del mantenimiento y empezar a publicar la
+fracción mantenida COMO RASGO DESCRIPTIVO de cada plano.** 🔴 **Yo sellé esta inversión a mi favor, lo
+cual la hace sospechosa de ser lo que yo quería ver: por eso publico la descomposición entera y señalo
+que el bucket decisivo (`type=User` + login institucional) tiene n = 10, demasiado pequeño para
+sostener nada por sí solo.**
+
+### 🥇🥇 El hallazgo COMERCIAL del pase: primer plano de esta KB donde el copyleft gana
+
+| clase de licencia | repos | % repos | ★ | **% de la masa** |
+|---|---|---|---|---|
+| **Permisiva** (MIT/Apache-2.0/BSD/ISC/CC0) | 83 | 27,9 % | 834 | **26,6 %** |
+| **Copyleft** (AGPL/GPL/LGPL/MPL) | 33 | 11,1 % | 1.223 | **38,9 %** |
+| **Sin licencia usable** (`NONE`/`NOASSERTION`) | 182 | 61,1 % | 1.083 | **34,5 %** |
+
+**De los 10 mayores repos del plano, sólo DOS son permisivos** (`Tympan_Library` MIT 156★ y
+`google/carfac` Apache-2.0 148★ = **304★, el 9,7 % de la masa**). **Cinco son copyleft y tres no tienen
+licencia usable.** ⇒ 📌 **En todos los planos anteriores de esta KB la capa permisiva dominaba la
+aplicación; aquí NO. La audiología invierte el patrón, y la causa es regional y está documentada: los
+cinco activos europeos del plano son copyleft o sin licencia, CERO permisivos** (ver bloque EMEA).
+🔴 **Consecuencia que va en la primera página de la propuesta: el mejor código de este plano NO PUEDE
+ENTRAR en un entregable propietario. El arranque permisivo es `Tympan_Library` (MIT) +
+`google/carfac` (Apache-2.0) + `hpsdecode` (MIT) + los audiómetros MIT de `repos/foundations.md` — y
+NO `openMHA`, por capaz que sea.**
+
+### Oportunidad transversal, y es la MISMA en las cuatro regiones
+
+**Las cuatro regiones nombran el mismo cuello de botella y ninguna lo resuelve con código abierto: NO
+HAY SUFICIENTE PROFESIONAL.** NA lo dice por **GAO** (*shortages in experienced pediatric
+audiologists*); APAC por ratio de audiólogos **por debajo del estándar global en India y Brasil**;
+LATAM lo **prueba en serie temporal** (la cobertura brasileña sigue a la inserción de fonoaudiólogos en
+el SUS); EMEA lo tiene implícito en los plazos de organismo notificado. **Y el substrato abierto
+responde con SEÑAL: el 66,6 % de la masa es procesado y ML, no proceso clínico** (`39-P2`), con
+**sólo 8 repos de flujo clínico en 298** (`39-P3`). ⇒ **El hueco es el ENVOLTORIO DE SERVICIO sobre un
+buen motor de señal: triaje de reteste, seguimiento de cohorte 1-3-6 y expediente de desempeño. Es
+exactamente la misma forma de hueco que `c38` encontró en dermatología (diez clasificadores, cero
+envoltorios), y es la SEGUNDA confirmación consecutiva de esa forma.**
+
+### 🪦 Gaps declarados por región — un hueco escrito vale más que un silencio
+
+| id | hueco | región | coste de cierre |
+|---|---|---|---|
+| `G39-1` | **Canadá AUSENTE** por TERCER plano consecutivo (ni Health Canada ni provincial) | North America | medio |
+| `G39-2` | **Sin instrumento de REEMBOLSO de audífono localizado** (la exclusión de Medicare es notoria pero NO verificada en primaria, así que no se cita) | North America | bajo |
+| `G39-3` | **Sin reembolso ni cobertura en NINGÚN país EMEA**, pese a albergar a los mayores fabricantes del mundo | EMEA | bajo |
+| `G39-4` | **Sin NMPA, sin CDSCO, sin programa nacional de cribado de China ni India, y JAPÓN vacío por tercer plano** | APAC | medio |
+| `G39-5` | **Sin ANVISA específica; MX/AR/CL/CO sin medir.** Todo el peso regional recae en Brasil | LATAM | medio |
+| `G39-6` | 🔴 **`39-P5` FALSA POR MI PROPIO PREDICADO, y la causa es que escribí «OSI» donde la afirmación decía «permisiva».** `woheller69/audiometry` (**GPL-3.0**, 86★, push 2026-09-29, README nombra `dB HL` ×2 y `frequenc` ×5) cumple el predicado y refuta la predicción; **la afirmación comercial (no hay librería PERMISIVA viva de audiograma) SOBREVIVE.** ⇒ **Cuarto pase consecutivo en que la DEFINICIÓN decide el veredicto — pero el PRIMERO en que el sobre escribió las dos y por eso se detecta.** 📌 **Arreglo para el 40: predicado y afirmación deben usar el MISMO término de licencia, o el sobre se contradice a sí mismo** | Global | **cerrado al declararse** |
+| `G39-7` | **Atribución regional imposible para APAC y LATAM**: 0 repos atribuibles por afiliación documentada; `gh api users/{login}` DENEGADO por tercer pase (`39-P13`) | Global | **bloqueado: alcance de sesión** |
+| `G39-8` | **`bhamla-lab/LoCHAid-2020-PLOS-ONE` (209★, 6,7 % de la masa) queda NO-MEDIDO**: no se recuperó README en ninguna de 10 grafías × 3 ramas. **Es un NO-MEDIDO, no un negativo** (regla de `financial` 40) | Global | bajo: leer el repo |
+
+### 📋 Nominación para el pase 40 — **COMPROBADA con `grep`, excluyendo el bloque de nominación**
+
+Aplico las dos reglas heredadas (`financial` 40: comprobar la nominación; `c38`: excluir el bloque que
+la contiene). Medido sobre los 8 ficheros **antes de escribir esta sección**: **`nephrolog` = 0,
+`rheumatolog` = 0, `kinesiolog` = 0, `wound care` = 0, `speech therapy` = 0, `dialysis` = 1,
+`nutricion` = 1**; descartados por estar ya tocados: `rehabilitation` = 27, `palliative` = 16,
+`psiquiatr` = 9, `physiotherap` = 7, `mental health` = 7, `nutrition` = 6.
+
+**Recomendación razonada: NEFROLOGÍA / DIÁLISIS** (`nephrolog` = 0, `dialysis` = 1). **No por ser la
+más barata, sino porque es el ÚNICO plano candidato que FALSA la hipótesis que este pase deja viva.**
+`39-P7` heredó de `c38` que *«la sequía regional aparece sólo donde hace falta INFRAESTRUCTURA»* y la
+audiología la confirmó por el lado fácil (cribado barato ⇒ 4/4 regiones). **La diálisis es el plano
+más intensivo en infraestructura de toda la medicina** —centro físico, tratamiento de agua (ISO 23500),
+registro nacional (USRDS y equivalentes), reembolso dedicado— **así que si la hipótesis es verdadera,
+la diálisis DEBE producir regiones desiertas. Es la prueba que puede matarla, no la que la confirma.**
+
+⚠️ **Avisos de colisión entregados con la nominación, derivados del guardia de este pase:**
+(a) **`renal` ⊂ `adrenal`** — subcadena de palabra corriente del dominio, la séptima especie de `c38`
+reproducida; (b) **`CKD` = 3 caracteres ⇒ VETADO sin anclar**, y `ESRD`/`KDIGO` exigen lectura;
+(c) **la grafía latina `diálisis`/`diálise` DEBE lanzarse acentuada y sin acentuar en pareja**
+(`39-P9`, quinta corrida confirmada); (d) **`hemodialysis` y `dialysis` deben probarse como frase
+entrecomillada y validarse POR LA CABEZA, no por `total_count`.**

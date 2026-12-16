@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -2491,3 +2491,39 @@ obtuve el hash de `c37`.** ⇒ **El md5 no mide la implementación: mide si la r
 suficiente precisión. El de `financial` 40 difería porque su redacción era incompleta; la de `c37` no
 lo era.** **El hash es un test de CALIDAD DE DOCUMENTACIÓN de esta KB sobre sí misma, y lo acaba de
 aprobar.**
+
+
+## Pase 2026-12-16 (c39) — plano de la **AUDIOLOGÍA**: catorce repos fundacionales, y el insignia es **AGPL-3.0**
+
+**Todos verificados: existencia por `git ls-remote --exit-code`, licencia por BYTES contra
+`raw.githubusercontent.com/<slug>/HEAD/<fichero>`, ★ y `pushed` por `search/repositories`.**
+
+| Repo | Licencia (verificada por bytes) | ★ | Push | Función en el plano |
+|---|---|---|---|---|
+| [HoerTech-gGmbH/openMHA](https://github.com/HoerTech-gGmbH/openMHA) | **AGPL-3.0** (`COPYING`, 34.519 B) | 351 | 2026-08-05 | **El insignia.** Plataforma de investigación de audífono en tiempo real (< 10 ms), *beamformer* delay-and-sum y MVDR, reducción de ruido monocanal, cancelación adaptativa de realimentación, localización de fuente. 🔴 **Copyleft FUERTE Y DE RED.** |
+| [3DTune-In/3dti_AudioToolkit](https://github.com/3DTune-In/3dti_AudioToolkit) | **LGPL-3.0** (`LICENSE`, 7.651 B) | 281 | 2026-09-25 | Librería C++ de audio 3D con **simulación de pérdida auditiva y de audífono**. **EU Horizon 2020** declarado. |
+| [Tympan/Tympan_Library](https://github.com/Tympan/Tympan_Library) | **MIT** (`LICENSE`, 1.062 B → **1.020 B**) | 156 | 2026-11-16 | 🥇 **El mejor arranque PERMISIVO del plano.** Librería Arduino/Teensy del audífono abierto **Tympan**: hardware real, API de DSP, y MIT. |
+| [google/carfac](https://github.com/google/carfac) | **Apache-2.0** (`LICENSE`, 11.357 B) | 148 | **2026-12-16** | 🥇 Modelo coclear **CARFAC** (*Cascade of Asymmetric Resonators with Fast-Acting Compression*). **Push el día del pase.** El modelo de periferia auditiva permisivo de referencia. |
+| [m-r-s/hearingaid-prototype](https://github.com/m-r-s/hearingaid-prototype) | **GPL-3.0** | 137 | 2021-10-20 | Instrucciones para construir un prototipo de audífono con hardware casi de consumo. `HoerTech`/`Oldenburg` declarados. Muerto. |
+| [woheller69/audiometry](https://github.com/woheller69/audiometry) | **GPL-3.0** (`LICENSE.txt`, 35.170 B) | 86 | 2026-09-29 | **El audiómetro vivo del plano.** App Android de prueba auditiva; README nombra `dB HL` y frecuencias. **Refuta `39-P5` por predicado y la sostiene por licencia** (`G39-6`). |
+| [MuSAELab/SRMRToolbox](https://github.com/MuSAELab/SRMRToolbox) | `NOASSERTION` (sin fichero reconocible) | 76 | 2023-05-23 | Métrica objetiva **no intrusiva** de calidad e inteligibilidad para oyentes normales y con implante coclear. **Sin licencia usable** (`G38-5` reproducido). |
+| [samuelgarcia/HearingLossSimulator](https://github.com/samuelgarcia/HearingLossSimulator) | **MIT** (`LICENSE`, 1.069 B → **1.020 B**) | 43 | 2020-05-29 | Simulador de pérdida auditiva casi en tiempo real en Python (*Compressive Gammachirp*). Muerto pero permisivo. |
+| [CBMM/cochleagram](https://github.com/CBMM/cochleagram) | **BSD-3-Clause** (`LICENSE`, 1.515 B) | 37 | 2020-02-29 | Espectro coclear (*cochleagram*). Permisivo. |
+| [vschaik/CARFAC](https://github.com/vschaik/CARFAC) | `NONE` | 36 | 2024-02-02 | Cuadernos Jupyter de modelado coclear. **Sin licencia ⇒ docencia, no producto.** |
+| [HearingTechnology/CoNNear_periphery](https://github.com/HearingTechnology/CoNNear_periphery) | `NOASSERTION` (`LICENSE.txt`, 7.000 B no reconocido) | 26 | 2024-02-21 | Modelo **CoNNear** de periferia auditiva humana (coclear + células ciliadas internas). **Horizon 2020** declarado. |
+| [SIP-Lab/Integrated-Hearing-Aid-App](https://github.com/SIP-Lab/Integrated-Hearing-Aid-App) | **MIT** (`LICENSE`, 1.087 B → **1.020 B**) | 24 | 2019-04-30 | App de audífono con CNN en *smartphone*. **University of Texas at Dallas** declarado en README. |
+| [BUTSpeechFIT/torch_msbg_mbstoi](https://github.com/BUTSpeechFIT/torch_msbg_mbstoi) | `NONE` | 22 | 2021-11-19 | Implementación **diferenciable** del modelo de pérdida auditiva MSBG y de la métrica de inteligibilidad MBSTOI. **Sin licencia** pese a ser la pieza que permitiría entrenar extremo-a-extremo. |
+| [GreenCUBIC/AudiogramDigitization](https://github.com/GreenCUBIC/AudiogramDigitization) | **MIT** (según API; **sin fichero `LICENSE` en HEAD**) | 21 | 2024-08-30 | 🥇 **Digitalización de audiogramas en papel.** Es el puente entre el archivo clínico existente y cualquier modelo. ⚠️ **Discrepancia declarada: GitHub reporta MIT pero no se recuperó el fichero ⇒ resolver con el autor antes de usar.** |
+
+### 🥇 La medición que esta tabla existe para soportar
+
+| clase | repos | % repos | ★ | **% masa** |
+|---|---|---|---|---|
+| Permisiva | 83 | 27,9 % | 834 | **26,6 %** |
+| **Copyleft** | 33 | 11,1 % | 1.223 | **38,9 %** |
+| Sin licencia usable | 182 | 61,1 % | 1.083 | **34,5 %** |
+
+📌 **Primer plano de esta KB en que el COPYLEFT gana la masa.** Y el 61,1 % de los repos sin licencia
+usable es **la proporción más alta jamás medida aquí** — por encima del 43,2 % de cuadernos y listas de
+`financial` 40. 🔴 **El efecto neto: de 3.140★ de substrato, sólo 834★ son legalmente incorporables a
+un entregable propietario, y 304★ de esos están en DOS repos** (`Tympan_Library`, `google/carfac`).
