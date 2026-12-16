@@ -8,6 +8,78 @@ updated: 2026-12-16
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-16 (c42) — 🥇🥇🥇 **la regla 7 se valida SOLA en el censo de este pase: 10 de 11 repos de infraestructura son INVISIBLES a diez consultas clínicas**
+
+### 1. 🥇🥇🥇 La prueba que `c41` no podía diseñarse, y la regla 7 la pasa dos veces
+
+`Trend 200` dejó dicho que **la prueba de una regla nueva la diseña el pase SIGUIENTE**. Es la primera
+vez que se ejerce, y la regla 7 (añadir **ARTEFACTO/FORMATO** a las familias clínicas) sale viva por
+dos caminos independientes:
+
+**(a) `42-P14` CIERTA — auditoría de su única evidencia viva.** `c41` sostuvo la regla 7 sobre las
+prótesis: `gait` = 30 serían «repos de marcha YA CENSADOS». **§0 de este pase demostró que un recuento
+no nulo puede ser 100 % metatexto, así que audité esa evidencia con la regla 8 recién nacida.**
+Medidos **22 hits** (no 30 — el denominador se corrige a la baja, **cuarta vez en esta flota**):
+**≈16 son filas de censo reales con repo + ★ + licencia** (`PathoOpenGait` 7★ MIT, `GAIT-AI` 4★ MIT,
+`gaitmap-datasets` 12★ MIT, `opengait` 2★ GPL-3.0, más prosa que los cita con licencia y bytes) y
+**5 son metatexto.** **≥ 15 ⇒ la evidencia AGUANTA.** 🥇 **Lo digo igual de fuerte que si hubiera
+caído, que es lo que prometí en el sobre.**
+
+**(b) El hallazgo que no pedí: la regla 7 se valida en MI PROPIO censo, en vivo.** Lancé **10 consultas
+clínicas y de fármaco** (`anesthesia`, `anaesthesia`, `propofol`, `capnograph`, `intubation`,
+`perioperative`, `anestesia`, `bispectral`, `sevoflurane`) y **6 consultas de ARTEFACTO/FORMATO**
+(`11073`, `SDC`, `point-of-care interoperability`, …).
+
+🔴 **De los 11 repos de la capa de formato —215★, el 35,7 % de la masa del plano— las diez consultas
+clínicas encontraron UNO** (`HL7/intraproc-anesthesia`, y sólo porque lleva «anesthesia» en el
+nombre). **Los otros diez son invisibles: `sdc11073`, `antidote`, `einstein`, `sdclib`, `SDCcc`,
+`microSDC`, `DEV.SDPi`, `sdpi-fhir`, `CEN-ISO-IEEE-11073`.** ⇒ **Sin la familia ARTEFACTO habría
+publicado un censo al que le falta toda la capa de infraestructura del plano, incluido el único activo
+permisivo, mantenido y grande que tiene.**
+
+### 2. Repos fundacionales verificados este pase — capa de FORMATO (la que el censo clínico no ve)
+
+| repo | ★ | licencia | push | papel |
+|---|---|---|---|---|
+| [Draegerwerk/sdc11073](https://github.com/Draegerwerk/sdc11073) | 58 | **MIT** (`LICENSE`, 1.064 B raw → **1.020 B** canónicos) | 2026-12-11 | Implementación ISO/IEEE 11073 SDC del **fabricante** |
+| [signove/antidote](https://github.com/signove/antidote) | 51 | NOASSERTION | 2021-05-14 | Pila IEEE 11073-20601 — **muerta**, 5 años sin push |
+| [somno/einstein](https://github.com/somno/einstein) | 27 | NONE | 2024-05-21 | Lector del **protocolo nativo propietario** de Philips IntelliVue → HTTP/JSON |
+| [surgitaix/sdclib](https://github.com/surgitaix/sdclib) | 26 | GPL-3.0 | 2026-10-27 | SDC en C++ — **el push es el aviso de defunción** (ver §3) |
+| [IHE/DEV.SDPi](https://github.com/IHE/DEV.SDPi) | 17 | NONE | 2026-12-14 | Perfil IHE de interoperabilidad de dispositivo en punto de atención |
+| [Draegerwerk/SDCcc](https://github.com/Draegerwerk/SDCcc) | 14 | NOASSERTION | 2025-06-18 | Verificador de conformidad SDC |
+| [Draegerwerk/microSDC](https://github.com/Draegerwerk/microSDC) | 8 | **BSD-3-Clause** | 2026-09-18 | SDC para microarquitecturas |
+| [IHE/sdpi-fhir](https://github.com/IHE/sdpi-fhir) | 7 | NONE | 2026-04-08 | **DISCONTINUADO** por su propio README; migrado a `DEV.SDPi` |
+| [sandeshghimire/CEN-ISO-IEEE-11073-Health-Informatics-SourceCode](https://github.com/sandeshghimire/CEN-ISO-IEEE-11073-Health-Informatics-SourceCode) | 3 | **MIT** (1.072 B raw → 1.020 B) | — | Código de comunicación de dispositivo médico |
+| [HL7/intraproc-anesthesia](https://github.com/HL7/intraproc-anesthesia) | 2 | NOASSERTION | 2025-12-11 | **IG FHIR del registro anestésico intraprocedimiento**, del propio HL7 |
+| [DavidLindsayV/AnaesthesiaOCR](https://github.com/DavidLindsayV/AnaesthesiaOCR) | 2 | NONE | 2025-03-18 | OCR sobre pantalla de monitor — **la vía cuando no hay protocolo** |
+
+### 3. 🔴 Trampa de instrumento nueva y TRANSVERSAL: el `pushed_at` fresco que es un ENTIERRO
+
+`surgitaix/sdclib` marca push **2026-10-27**. Su README, leído: **«No longer maintained»**, **«Not
+intended for medical devices»**, **«Not suitable for: commercial products, medical devices, or any
+production environment»**. 📌 **Esta flota usa `pushed_at ≤ 12 m` como puerta de vida en TODOS los
+pases. Un commit reciente puede ser la lápida.** ⇒ **La fecha sólo vale leída junto al README.**
+
+### 4. 🥇 La constante de licencia: 12/13 — **y el 13.º destapa un FALLO EN EL NORMALIZADOR DE ESTA KB**
+
+`42-P11` **CIERTA**: **1.020 B en 12 de 13** ficheros MIT del plano, desde un rango bruto de
+**1.064–1.119 B (55 bytes)**. Hash con el código publicado en `compose/patterns.md`: **`b854c0b41057`**.
+🔴 **Corrección publicada: `c41` afirmó recuperar `fe2a9817987f` desde esa misma prosa. El CÓDIGO que
+esta KB tiene commiteado da `b854c0b41057`.** ⇒ **El BYTE (1.020) es la constante transportable en
+cuatro industrias; el HASH depende de la función elegida y el de `c41` no es el que produce el código
+del repo.**
+
+🥇🥇 **Y el outlier no era el repo, era el instrumento.** [`timd/Propofol`](https://github.com/timd/Propofol)
+daba **941 B**. Diagnosticado: el regex `^\s*copyright\b.*$` del normalizador publicado es
+**insensible a mayúsculas y anclado a línea**, así que **borra la línea de la cláusula de garantía
+cuando el ajuste de texto pone `COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM…` al principio de una
+línea.** Anclando a una NOTA de copyright real (`^copyright\s*(\(c\)|©)?\s*\d{4}`), `timd/Propofol`
+vuelve a **1.020 B / `b854c0b41057` ⇒ el lote es 13/13, PERFECTO.**
+📌 **El normalizador existe para que el AJUSTE DE LÍNEA sea irrelevante, y su regla de copyright
+reintroducía sensibilidad al ajuste por la puerta de atrás. Un falso negativo de licencia, fabricado
+por la herramienta, retirado antes de publicarse.**
+
+---
 ## 2026-12-16 (c41) — 🥇🥇 **la regla 7 del guardia nace de un hallazgo de cobertura, y su propia prueba pre-registrada la refuta — por segundo pase consecutivo**
 
 ### 1. 🥇🥇🥇 El fallo de cobertura: las TRES familias de `c40` son todas CLÍNICAS, y este plano se nombra por su ARTEFACTO

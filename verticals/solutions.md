@@ -1648,3 +1648,62 @@ clínica ya tiene licenciado.** Cero migración.
 **el único camino en el que el cliente es dueño del stack entero.**
 🔴 **Y para los tres: `PortPy` queda FUERA por la Commons Clause**, pese a ser el más citado en
 literatura de optimización. **Su hermano `ECHO-VMAT` (Apache-2.0 puro) es la vía legal al mismo grupo.**
+
+---
+
+## Pase `c42` (2026-12-16) — verticales de partida para **ANESTESIA / CUIDADO PERIOPERATORIO**
+
+**El plano no tiene una plataforma vertical propia de anestesia en abierto.** Lo que existe son dos
+piezas que encajan: una **plataforma clínica genérica** donde vive el paciente, y una **capa de
+interoperabilidad de dispositivo** donde viven el monitor y la máquina. **La anestesia es justo el
+hueco entre las dos**, y eso es el encargo.
+
+### Capa 1 — plataforma clínica sobre la que construir (todas verificadas este pase)
+
+| plataforma | licencia | ★ | push | papel en un encargo perioperatorio |
+|---|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | NOASSERTION (LGPL-3 en Community) | 56.515 | 2026-12-16 | **ERP** — aprovisionamiento de quirófano, inventario de fármaco y facturación del acto anestésico |
+| [openemr/openemr](https://github.com/openemr/openemr) | **GPL-3.0** | 5.700 | 2026-12-16 | EHR completo; copyleft fuerte ⇒ **extender por módulo/servicio, no por fork** |
+| [medplum/medplum](https://github.com/medplum/medplum) | **Apache-2.0** | 2.870 | 2026-12-16 | **La opción permisiva**: backend FHIR-nativo para construir apps clínicas conformes |
+| [hapifhir/hapi-fhir](https://github.com/hapifhir/hapi-fhir) | **Apache-2.0** | 2.468 | 2026-12-16 | Servidor y cliente FHIR en Java — **donde se aterriza la IG de HL7 del registro anestésico** |
+| [openmrs/openmrs-core](https://github.com/openmrs/openmrs-core) | NOASSERTION (MPL-2.0 + HD) | 2.024 | 2026-12-15 | EMR de referencia en mercados emergentes |
+| [ehrbase/ehrbase](https://github.com/ehrbase/ehrbase) | **Apache-2.0** | 394 | 2026-12-15 | Servidor **openEHR** — arquetipos clínicos versionados |
+| [Bahmni/openmrs-module-bahmniapps](https://github.com/Bahmni/openmrs-module-bahmniapps) | NOASSERTION | 161 | — | Frontend del stack **Bahmni** (OpenMRS clínico + Odoo ERP + DCM4CHEE imagen) |
+
+### Capa 2 — interoperabilidad de dispositivo de quirófano, que **ya está resuelta y es del fabricante**
+
+| pieza | licencia | ★ | push | papel |
+|---|---|---|---|---|
+| [Draegerwerk/sdc11073](https://github.com/Draegerwerk/sdc11073) | **MIT** | 58 | 2026-12-11 | ISO/IEEE 11073 **SDC** — publicado por Dräger, fabricante de la máquina |
+| [Draegerwerk/microSDC](https://github.com/Draegerwerk/microSDC) | **BSD-3-Clause** | 8 | 2026-09-18 | SDC embebido |
+| [Draegerwerk/SDCcc](https://github.com/Draegerwerk/SDCcc) | NOASSERTION | 14 | 2025-06-18 | **Verificación de conformidad** del dispositivo contra la norma |
+| [IHE/DEV.SDPi](https://github.com/IHE/DEV.SDPi) | NONE | 17 | 2026-12-14 | El perfil **IHE SDPi** que dice cómo se usa SDC de verdad |
+| [HL7/intraproc-anesthesia](https://github.com/HL7/intraproc-anesthesia) | NOASSERTION | 2 | 2025-12-11 | **IG FHIR del registro anestésico intraprocedimiento** — el esquema del entregable |
+
+### 🥇🥇 La asimetría que define la economía de este plano
+
+**Dräger abre bajo MIT la capa de INTERCAMBIO y mantiene cerrado el REGISTRO** (Innovian). Epic
+Anesthesia, Oracle/Cerner SurgiNet, Philips IntelliSpace y GE Centricity hacen lo mismo. ⇒
+**La integración de dispositivo NO se construye: se adopta** (`sdc11073`, MIT, mantenido, del propio
+fabricante). **Lo que se construye es el registro anestésico encima, y su esquema ya está publicado
+por HL7.** 🔴 **Es la inversión del encuadre habitual: la parte «difícil» (hablar con el aparato) es
+la regalada, y la parte «aburrida» (el acta) es la que tiene dueño y margen.**
+
+### Los tres caminos, con su precio legal dicho por delante
+
+1. **Permisivo de punta a punta (el cliente es dueño del stack):** `medplum` (Apache-2.0) +
+   `hapi-fhir` (Apache-2.0) + `sdc11073` (MIT) + `microSDC` (BSD-3) + la IG de `HL7/intraproc-anesthesia`.
+   **Es el único camino sin copyleft en ninguna pieza.**
+2. **EHR completo ya hecho:** `openemr` (**GPL-3.0**) + `sdc11073`. **El copyleft decide la
+   arquitectura:** enlazado y extensión por módulo sí; **modificar el núcleo obliga a publicar el fork.**
+   La pregunta de semana uno es «¿tocaremos el núcleo o sólo escribiremos módulos encima?» —
+   descubrirlo en el mes seis es una re-arquitectura.
+3. **Simulación y formación (el caso de entrada barato y real):** `fedebarra/open-vent-sim` (MIT) +
+   `Capno-Labs/capno-core` (Apache-2.0) + `stuthedew/open-anesthesia-sim` (Apache-2.0) — **los tres con
+   push de diciembre de 2026 y los tres permisivos.**
+
+🔴 **Y lo que NO se puede usar, dicho para que nadie lo descubra tarde:**
+[`somno/einstein`](https://github.com/somno/einstein) (27★) **habla el protocolo nativo propietario de
+los Philips IntelliVue y NO tiene licencia** — la capacidad existe y no es incorporable;
+[`surgitaix/sdclib`](https://github.com/surgitaix/sdclib) (26★) **se declara en su README «no longer
+maintained» y «not suitable for medical devices»**, pese a tener push de 2026-10-27.

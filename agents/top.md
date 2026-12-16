@@ -2645,3 +2645,48 @@ permisivo del plano son **`pymedphys` (Apache-2.0)**, **`matRad` y `pyRadPlan` (
 **`ECHO-VMAT` (Apache-2.0 puro)**. **`PortPy` está FUERA por la Commons Clause** y **`platipy` y
 `LinaQA` están fuera por no tener texto de licencia que revisar.** 🔴 **Los tres son hallazgos de
 bytes, y los tres son invisibles en el campo `license` de la API.**
+
+---
+
+## Pase `c42` (2026-12-16) — el plano de la **ANESTESIA / CUIDADO PERIOPERATORIO**
+
+**Censo levantado FRESCO** con 10 consultas clínicas y de fármaco + 6 de artefacto/formato.
+**Suelo 2★, calibrado ANTES de sellar** contra una cabeza de 29★ (la radioterapia de `c41` tenía 374★:
+este plano es **un orden de magnitud menor**, y por eso el suelo de 5★ de `c41` aquí vaciaría el censo).
+**80 repos on-plane, 602★.**
+
+### La capa agéntica de este plano, medida: **70★ = 11,6 % de la masa**
+
+| agente / activo | licencia | ★ | push | qué hace realmente |
+|---|---|---|---|---|
+| [galadriana/openibis](https://github.com/galadriana/openibis) | NONE | 19 | 2026-04-07 | Implementación abierta (Python + MATLAB) de **monitorización de profundidad anestésica** — el sustituto abierto del índice BIS propietario |
+| [heeeyk/Transformer-DOA-Prediction](https://github.com/heeeyk/Transformer-DOA-Prediction) | NONE | 16 | 2025-02-17 | Predicción de **profundidad anestésica con Transformer** durante infusión controlada por objetivo (TCI) |
+| [cja5553/LLMs_in_perioperative_care](https://github.com/cja5553/LLMs_in_perioperative_care) | NONE | 6 | 2025-02-12 | Evaluación de **capacidades fundacionales de LLM en cuidado perioperatorio** (código del artículo de Alba, Xue, Abraham et al.) |
+| [chanwendy/Domain-adaptation-DOA-prediction](https://github.com/chanwendy/Domain-adaptation-DOA-prediction) | **MIT** (1.066 B → **1.020 B**) | 5 | 2023-06-30 | Profundidad anestésica a partir del **historial de infusión de fármaco**, con adaptación de dominio |
+| [sanjana658/Anesthesia-Risk-predictor-and-Decision-support-system-](https://github.com/sanjana658/Anesthesia-Risk-predictor-and-Decision-support-system-) | NONE | 4 | 2026-04-02 | Predicción de **riesgo anestésico** + soporte a la decisión sobre datos de paciente |
+| [HyeonhoonLee/AIVE](https://github.com/HyeonhoonLee/AIVE) | NONE | 4 | 2023-11-15 | Modelo de **aprendizaje por refuerzo para ventilación**, con artículo publicado y validación |
+| [YOUDIANxiaoshai/shuwen_cmekg](https://github.com/YOUDIANxiaoshai/shuwen_cmekg) | NONE | 3 | 2026-05-04 | Asistente que **recoge la información del paciente antes de la anestesia** para el anestesiólogo |
+| [ljwa2323/Perioperative_benchmark](https://github.com/ljwa2323/Perioperative_benchmark) | NONE | 3 | 2026-09-16 | **Banco de pruebas** perioperatorio |
+| [GonzaloM786/SVM-based-closed-loop-anesthesia-control-system](https://github.com/GonzaloM786/SVM-based-closed-loop-anesthesia-control-system) | **Apache-2.0** | 2 | 2025-07-07 | **Control en lazo cerrado** de anestesia con SVM |
+| [maxkayser/NarcoRisks](https://github.com/maxkayser/NarcoRisks) | NOASSERTION | 2 | 2026-11-06 | Visualización de **riesgo anestésico orientada al paciente** |
+| [HQR2000/ICU_Intubation_Prediction](https://github.com/HQR2000/ICU_Intubation_Prediction) | **MIT** (1.065 B → **1.020 B**) | 2 | 2023-03-02 | Predicción de **intubación** en UCI sobre MIMIC-IV |
+| [jihyeheo/ML-PredGA-Hypoxemia](https://github.com/jihyeheo/ML-PredGA-Hypoxemia) | NONE | 2 | 2024-12-16 | Predicción de **hipoxemia** bajo anestesia general |
+| [varsha157/DoA-PREDICTION-AND-CLASSIFICATION-USING-ANN](https://github.com/varsha157/DoA-PREDICTION-AND-CLASSIFICATION-USING-ANN) | NONE | 2 | 2022-08-23 | Profundidad anestésica por **razón beta del EEG** con red neuronal |
+
+**Son 13 filas y hay 13 activos reales. No hay relleno y no hay fila de cabecera como dato.**
+
+🔴 **La lectura honesta de esa tabla: de 13 activos agénticos, sólo TRES son permisivos** (`MIT`×2 +
+`Apache-2.0`×1, **9★ entre los tres**) **y NINGUNO llega a 20★.** La capa agéntica de la
+anestesia abierta es **académica, individual y sin licencia** — es prueba de demanda, no sustrato.
+
+### 🥇🥇🥇 Aviso que invalida una recomendación heredada: **el nombre de fármaco NO es grafía segura**
+
+`c41` entregó con la nominación: *«`propofol` y `sevoflurane` son las grafías seguras (nombre de
+fármaco: nombra el ARTEFACTO, no el concepto)»*. **La cabeza del censo lo refuta:**
+[`kageroumado/sevoflurane`](https://github.com/kageroumado/sevoflurane) es **96★ MIT de un cliente de
+Steam para macOS**, y el mismo dueño publica `dormison` y `propofol` (Wine y SwiftUI).
+[`celestayelen-tech/anestesia`](https://github.com/celestayelen-tech/anestesia) son **29★ de una
+herramienta de privacidad de Windows.** **132★ de codenombre metafórico** — todos DUERMEN algo.
+📌 **La especificidad no protege: cuanto más distintivo el término clínico, más apetecible como
+codenombre de proyecto.** Para censar este plano, **el fármaco exige segundo término de modalidad**
+(`propofol AND (tci OR pharmacokinetic OR infusion)`), igual que `oncolog` lo exigía en `c41`.

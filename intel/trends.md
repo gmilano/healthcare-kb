@@ -6311,3 +6311,198 @@ esta flota corrige un denominador hacia abajo.**
 3. 🔧 **Lanzar SIEMPRE corpus e índice en pareja** al validar una nominación (Trend 196).
 4. 🔧 **`curl -fsS`, nunca `curl -s`** para una puerta de existencia (Trend 198).
 5. 🔧 **La prueba de una regla nueva la diseña el pase SIGUIENTE** (Trend 200).
+
+---
+
+## Pase `c42` (2026-12-16) — el plano de la **ANESTESIA**: la KB descubre que se fabrica su propio contaminante, y la hipótesis sucesora muere en su primera salida
+
+### Trend 201 — 🥇🥇🥇 **La sucesora de `Trend 186` MUERE, y la mató el pase que NO la inventó** (`42-P1` CIERTA)
+
+`c41` enterró `Trend 186` y selló una sucesora: *«el índice recibe código de INFRAESTRUCTURA cuando el
+dominio tiene un ESTÁNDAR DE INTERCAMBIO PUBLICADO»*. Nominó la anestesia **porque la desempata**:
+estándar real y publicado (ISO/IEEE 11073, SDC, perfiles IHE SDPi) **y** dispositivos caros, pero
+artefacto de software **barato**.
+
+| brazo | repos | ★ | cuota |
+|---|---|---|---|
+| FORMATO / ESTÁNDAR / PROTOCOLO | 11 | **215** | **35,7 %** |
+| MODELO / SIMULADOR / PK-PD | 31 | 166 | 27,6 % |
+| DISPOSITIVO / HARDWARE | 8 | 114 | 18,9 % |
+| DOCENCIA / REFERENCIA | 14 | 56 | 9,3 % |
+| COHORTE / PREDICCIÓN ML | 16 | 51 | 8,5 % |
+
+**35,7 % < 50 % ⇒ la sucesora MUERE.** 🥇 **El estándar es real, tiene implementación de referencia
+permisiva del propio fabricante, y aun así no llena el índice de infraestructura.**
+
+🥇 **Y el confundido que declaré en §4 del sobre NO llega a morder: dije que si el formato GANABA no
+podría separar «haber estándar» de «ser estándar de DOCUMENTO». Perdió** ⇒ la objeción no aplica, y
+se dice en vez de dejar al lector preguntándose si la olvidé.
+
+🔴 **`42-P2` FALSA (27,6 % < 40 %): el tercer término que propuse —MODELO/SIMULADOR— tampoco manda.**
+⇒ **Primer plano de esta KB en que NINGÚN brazo llega al 40 %.** La anestesia abierta **no tiene
+centro de masa**: cinco capas, ninguna dueña. 📌 **El eje formato/modelo se REPARA, no se descarta
+(pre-declarado). Reparación propuesta para quien la quiera matar: lo que un dominio publica no lo
+decide el estándar ni la física, sino QUIÉN tiene permiso para tocar al paciente — y en anestesia
+nadie fuera del quirófano lo tiene, así que lo que queda publicable es el simulador, el apunte y el
+juguete de microcontrolador. Se publica como hipótesis NO PROBADA, n=1.**
+
+### Trend 202 — 🥇🥇🥇 **OCTAVA especie de contaminante: EL METATEXTO DE LA PROPIA KB — la primera que esta KB se inflige a sí misma**
+
+La nominación de `c41` midió `capnograph`=0, `ventilator`=0, `infusion pump`=0. **Hoy dan 2, 2 y 2.**
+Localicé las **22** apariciones una a una en vez de contarlas: **NI UNA es una fila de censo.**
+
+| sede | qué es |
+|---|---|
+| `intel/market.md:8943` | tabla de nominación de `c40` |
+| `intel/market.md:9050-9075` | tabla de nominación de `c41` (el bloque que la receta de `c38` YA excluye) |
+| `intel/trends.md:6265-6266` | `Trend 200`, donde `c41` puntúa `41-P14` |
+| `intel/trends.md:6287,6309` | tabla de instrumento + «qué hacer en `c42`» |
+| `repos/trending.md:35-36` | copia del titular de `c41` |
+
+⇒ **El plano estaba virgen EN SUSTANCIA.** Los recuentos de `c41` **eran correctos cuando se midieron**
+—antes de que `c41` escribiera su propio post-mortem— **y los invalidó el propio `c41` al publicar el
+resultado.**
+
+📌 **LEY: la medición de una nominación CADUCA en el mismo pase que la publica.** Un pase que puntúa
+una predicción sobre un token **escribe** ese token ⇒ **la contaminación aparente de un plano virgen
+CRECE MONÓTONAMENTE con cada pase que lo discute, sin que entre un solo repo.**
+📌 **Regla 8 del guardia: clasificar cada hit por ROL (fila de censo vs. metatexto) antes de creerse un
+recuento de VIRGINIDAD.** La receta de `c38` («excluir el bloque de la nominación») presupone que la
+autorreferencia vive en UN bloque; hoy vive en **cuatro sedes de tres ficheros.** ⇒ **La exclusión
+debe ser POR ROL, no POR RANGO DE LÍNEAS.**
+
+### Trend 203 — 🥇🥇🥇 **NOVENA especie: el CODENOMBRE METAFÓRICO — y revienta la creencia de que la especificidad protege**
+
+`c41` entregó: *«`propofol` y `sevoflurane` son las grafías seguras (nombre de fármaco: nombra el
+ARTEFACTO, no el concepto)»*. **Falso, y el contraejemplo encabeza el censo entero.**
+
+| repo | ★ | qué es |
+|---|---|---|
+| `kageroumado/sevoflurane` | **96** (MIT) | cliente de **Steam para macOS** sobre Wine |
+| `celestayelen-tech/anestesia` | **29** | **herramienta de privacidad de Windows** (Recall mitigation) |
+| `kageroumado/dormison` | 5 | complemento de Wine (`Dormison` ⟵ otro sedante) |
+| `kageroumado/propofol` | 2 | componentes SwiftUI de macOS |
+| `mattmc3/antidote` | **1.849** (MIT) | gestor de plugins de zsh, *«the cure to slow zsh plugin management»* |
+
+**132★ on-token del plano son software de sistemas con nombre de anestésico**, tres de ellos del mismo
+dueño. **La metáfora es coherente: todos DUERMEN algo.**
+
+🥇 **Especie nueva y limpia: no es homógrafo** (`sevoflurane` tiene UN referente en la lengua), **no es
+acrónimo, no es subcadena, no es el sentido ordinario de una industria vecina** (`claim` de
+`financial` 40) **ni es vocabulario nuclear del software** (`access`, `plan`, `monitor`). **Es una
+palabra tomada DEL dominio HACIA el software como METÁFORA.**
+
+📌 **Y el filo que lo hace ley: cuanto MÁS distintivo y clínico es el término, MÁS apetecible resulta
+como codenombre.** ⇒ **La especificidad NO es monótonamente protectora.** `sevoflurane` tiene 11
+caracteres y un solo sentido natural, y **es el token más sucio de este plano medido en masa de ★.**
+**Toda la disciplina ortográfica de esta KB —vetar lo corto, premiar lo largo— asume lo contrario.**
+Arreglo operativo: **el nombre de fármaco exige segundo término de modalidad**
+(`propofol AND (tci OR pharmacokinetic OR infusion)`).
+
+### Trend 204 — 🥇🥇 **La regla 7 se valida SOLA, en vivo, dentro de mi propio censo** (`42-P14` CIERTA)
+
+**(a) Auditoría de su única evidencia viva.** `c41` sostuvo la regla 7 sobre las prótesis (`gait`=30).
+Auditado con la regla 8: **22 hits medidos (no 30 — denominador corregido a la baja, cuarta vez en esta
+flota)**, de los que **≈16 son filas de censo reales** (`PathoOpenGait` 7★ MIT, `GAIT-AI` 4★ MIT,
+`gaitmap-datasets` 12★ MIT, `opengait` 2★ GPL-3.0 + prosa que los cita con licencia y bytes) y **5 son
+metatexto.** **≥15 ⇒ la evidencia AGUANTA**, y se dice igual de fuerte que si hubiera caído.
+
+**(b) El hallazgo que no pedí.** Lancé **10 consultas clínicas/de fármaco** y **6 de ARTEFACTO/FORMATO**.
+🔴 **De los 11 repos de la capa de formato (215★ = 35,7 % de la masa), las diez consultas clínicas
+encontraron UNO** — `HL7/intraproc-anesthesia`, y sólo porque lleva «anesthesia» en el nombre.
+**`sdc11073`, `antidote`, `einstein`, `sdclib`, `SDCcc`, `microSDC`, `DEV.SDPi`, `sdpi-fhir` y
+`CEN-ISO-IEEE-11073` son INVISIBLES al censo clínico.** ⇒ **Sin la familia ARTEFACTO habría publicado
+un censo sin la capa de infraestructura del plano, incluido su único activo permisivo, mantenido y
+grande.** 📌 **La regla 7 pasa de «validada retrospectivamente contra `c28`» a «necesaria en un censo
+prospectivo», que es un grado de evidencia superior.**
+
+### Trend 205 — 🥇🥇 **El `pushed_at` fresco que significa lo CONTRARIO: una trampa transversal a toda la flota**
+
+[`surgitaix/sdclib`](https://github.com/surgitaix/sdclib) (26★, GPL-3.0) marca **push 2026-10-27**.
+Su README dice **«No longer maintained»**, **«Not interoperable with other SDC implementations»**,
+**«Not intended for medical devices»**, **«Not suitable for: commercial products, medical devices, or
+any production environment»**. **El push FUE el aviso de defunción.**
+
+📌 **Cada pase de esta flota usa `pushed_at ≤ 12 m` como puerta de vida. Un commit reciente puede ser
+la lápida.** ⇒ **La fecha de push sólo vale leída JUNTO AL README; sola es un falso positivo de
+liveness.** 🥇 **Es el gemelo exacto de la lección de `Trend 198`** (`curl -s` fabricando un negativo
+falso): **allí la herramienta fabricó un NO; aquí fabrica un SÍ.**
+
+### Trend 206 — 🥇🥇 **`42-P5` FALSA por SEGUNDA VEZ CONSECUTIVA, y el hueco lo llena el FABRICANTE bajo MIT**
+
+Sellé que no existía librería permisiva viva de ISO/IEEE 11073 / SDC. **Existe: [`Draegerwerk/sdc11073`](https://github.com/Draegerwerk/sdc11073),
+58★, MIT, push 2026-12-11**, más `microSDC` (8★, BSD-3-Clause) y `SDCcc` (14★). 📌 **El método «entregable
+barato por identificador de norma» (`c37`) lleva DOS pases fallando, y las dos veces porque el hueco YA
+ESTABA LLENO** (`pymedphys` en `c41`, Dräger aquí). **Reparación: antes de proponer un entregable por
+norma, censar al CUERPO DE NORMA y al FABRICANTE, que son los dos que más incentivo tienen a publicar
+la implementación de referencia.**
+
+🥇 **El hecho comercial: Dräger abre la capa de INTERCAMBIO bajo MIT y mantiene CERRADO el REGISTRO
+(Innovian).** ⇒ **La integración de dispositivo no se construye, se adopta; lo que se construye es el
+acta anestésica, y su esquema ya lo publica HL7.** 🔴 **Inversión del encuadre habitual: lo «difícil»
+(hablar con el aparato) es lo regalado; lo «aburrido» (el acta) es lo que tiene dueño y margen.**
+
+### Trend 207 — 🔴 **`Trend 197` queda REPARADA, no confirmada — y es un hallazgo NO PRE-REGISTRADO, etiquetado como tal**
+
+`Trend 197` sostenía que el régimen de licencia lo gobierna **la existencia de una comunidad
+profesional organizada que publique normas.** La anestesia tiene ASA, ESAIC, APSF, IEEE 11073 e IHE.
+
+| | diálisis (`c40`) | radioterapia (`c41`) | **anestesia (`c42`)** |
+|---|---|---|---|
+| sin licencia | 85,3 % de ★ | 15,8 % | **62,5 %** |
+| permisiva | 16★ | 53,8 % | **23,4 % (141★)** |
+| copyleft | — | — | 14,1 % (85★) |
+
+**La predicción de `Trend 197` era «permisiva domina». Mide 23,4 %.** 📌 **Reparación medida: la
+comunidad organizada licencia permisivamente SU PROPIA CAPA (Dräger, HL7, IHE) y NO arrastra al resto
+del plano.** El efecto es real pero **local a la capa de norma**, no global al dominio. **Se etiqueta
+como no pre-registrado: salió al computar el régimen, no de una predicción sellada.**
+
+### Instrumento — se puntúa aparte de los insights
+
+| id | predicado | resultado |
+|---|---|---|
+| `42-P1` | la sucesora muere (formato < 50 %) | ✅ **CIERTA: 35,7 %** |
+| `42-P2` | tercer término = modelo/simulador ≥ 40 % | 🔴 **FALSA: 27,6 %** |
+| `42-P3` | excluyente: formato ≥ 50 % | 🔴 **FALSA** (consistente con `42-P1` por diseño) |
+| `42-P4` | especie sellada, ejemplar en blanco | ✅ **CIERTA**: `monitor in:name` = **491.743**, cabeza `TrafficMonitor` 47.365★, `MonitorControl` 35.034★, `Claude-Code-Usage-Monitor` 8.835★ — **8 de 8 de la cabeza son monitorización de sistemas**; `"patient monitor"` = 3.568 y encabeza on-plane (`somno/einstein`, lector de IntelliVue). **Las 4 variantes de separador dan el MISMO `total_count` ⇒ GitHub las normaliza dentro de frase entrecomillada**; concatenado `patientmonitor` = 184, distinto |
+| `42-P5` | no existe 11073/SDC permisivo vivo | 🔴 **FALSA** (ver Trend 206) |
+| `42-P6` | cero lectores **permisivos** de formato nativo | ✅ **CIERTA por la letra**, 🔴 **herida por el fondo**: `somno/einstein` (27★) lee el protocolo nativo propietario de Philips IntelliVue **pero SIN licencia** ⇒ la capacidad existe y no es incorporable |
+| `42-P7` | `Trend 199` (fabricante) NA ∪ EMEA ≥ 70 % | ⚠️ **NO PORTANTE, y se declara en vez de cobrarse.** Con atribución documentada estricta: **NA ∪ EMEA = 92 de 94★ = 97,9 %**; con atribución laxa (idioma/nombre de autor): **151 de 172★ = 87,8 %**. **Pero la cobertura de atribución es sólo 15,6 %–28,6 % de los 602★** ⇒ el predicado pasa sobre una base demasiado fina para sostener nada |
+| `42-P8` | 4/4 regiones colocadas | ✅ **CIERTA** |
+| `42-P9` | latino: acentuada muere, lisa vive (**pareja NUEVA**) | ✅ **CIERTA, 8ª corrida, 4/4**: `cirugía`=**0** / `cirugia`=250 · `oxígeno`=**0** / `oxigeno`=132 |
+| `42-P10` | `gh api users/{login}` denegado | ✅ **CIERTA, 6º pase** (HTTP 403, «sessions are bound to their configured repositories») |
+| `42-P11` | constante MIT ≥ 8/10 | ✅ **CIERTA: 12 de 13 en 1.020 B**, rango bruto 1.064–1.119 B. **Con el fallo del normalizador corregido, 13/13** (ver abajo) |
+| `42-P12` | el pre-filtro `^-` SÍ dispara en plano pequeño | 🔴 **FALSA: 0 repos `^-` en 80.** La regla «el tamaño del plano gobierna las esponjas» **queda REFUTADA** |
+| `42-P13` | `tiva` sale sucio en el índice | ✅ **CIERTA**: 2.971 hits, cabeza `yuvadm/tiva-c` **188★ = placa Texas Instruments Tiva C**. 🔴 **Motivo FALLADO otra vez** (predije subcadena de palabra latina: `activa/nativa`; sale una LÍNEA DE PRODUCTO de TI). **Cuarto pase consecutivo acertando la especie y fallando el motivo** |
+| `42-P14` | la evidencia de la regla 7 aguanta | ✅ **CIERTA** (ver Trend 204) |
+
+🥇🥇 **EL HALLAZGO DE INSTRUMENTO DEL PASE: el normalizador de licencia de esta KB tiene un FALLO
+dependiente del AJUSTE DE LÍNEA.** [`timd/Propofol`](https://github.com/timd/Propofol) daba **941 B** en
+vez de 1.020. Diagnóstico: el regex `^\s*copyright\b.*$` es **insensible a mayúsculas y anclado a
+línea**, así que **borra una línea de la cláusula de garantía cuando el ajuste de texto pone
+`COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM…` al principio de línea.** Anclando a una nota de copyright
+real (`^copyright\s*(\(c\)|©)?\s*\d{4}`), vuelve a **1.020 B / `b854c0b41057` ⇒ 13/13, lote perfecto.**
+📌 **El normalizador existe precisamente para que el ajuste de línea sea irrelevante, y su regla de
+copyright reintroducía sensibilidad al ajuste por la puerta de atrás.** 🔴 **Falso negativo de licencia
+fabricado por la herramienta, detectado y RETIRADO antes de publicarse como anomalía del repo.**
+
+🔴 **Corrección de hash publicada:** `c41` afirmó recuperar `fe2a9817987f` desde la prosa. **El código
+que esta KB tiene commiteado en `compose/patterns.md` da `b854c0b41057`**, igual que dio en `c40`.
+⇒ **El BYTE (1.020) es la constante transportable —cuatro industrias—; el HASH depende de la función
+elegida, y el de `c41` no es el que produce el código del repo.**
+
+🔴 **`42-P12` falsa obliga a reparar una regla, no a olvidarla.** El tamaño del plano NO gobierna la
+aparición de esponjas. **Reparación propuesta (no probada): la esponja entra por consultas de
+DESCRIPCIÓN con palabras comunes, no por consultas de NOMBRE con tokens largos.** Este censo fue
+`in:name` con tokens de 7–13 caracteres; un repo basura llamado `-L-` **no puede casar
+`anesthesia in:name`.** **Lo prueba el pase que quiera, no éste.**
+
+### Qué hacer con esto en `c43`
+
+1. 🔧 **Clasificar los hits por ROL antes de declarar un plano virgen** (regla 8, Trend 202).
+2. 🔧 **El nombre de fármaco, de órgano o de síndrome NO es grafía segura**: exige segundo término de
+   modalidad (Trend 203).
+3. 🔧 **Leer el README antes de creerse `pushed_at`** (Trend 205).
+4. 🔧 **Antes de proponer un entregable por norma, censar al CUERPO DE NORMA y al FABRICANTE** (Trend 206).
+5. 🔧 **Lanzar SIEMPRE la familia ARTEFACTO/FORMATO en el censo, no sólo en la nominación** (Trend 204).

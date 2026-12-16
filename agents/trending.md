@@ -9,6 +9,134 @@ updated: 2026-12-16
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-16 (c42) — 🥇🥇🥇 **la KB se fabrica su propio contaminante, el nombre de fármaco resulta ser el token MÁS sucio del plano, y la hipótesis sucesora muere 35,7 % contra 50 %**
+
+### 1. 🥇🥇🥇 La hipótesis sucesora de `Trend 186` MUERE en su primera salida, y la mató el pase que no la inventó (`42-P1` CIERTA)
+
+`c41` enterró `Trend 186` y dejó sellada una sucesora: *«el índice recibe código de INFRAESTRUCTURA
+cuando el dominio tiene un ESTÁNDAR DE INTERCAMBIO PUBLICADO»*. Nominó la anestesia **porque la
+desempata**: estándar real y publicado (ISO/IEEE 11073 + SDC + perfiles IHE SDPi) **y** dispositivos
+caros, pero artefacto de software barato.
+
+| brazo | repos | ★ | cuota |
+|---|---|---|---|
+| **FORMATO / ESTÁNDAR / PROTOCOLO** | 11 | **215** | **35,7 %** |
+| MODELO / SIMULADOR / PK-PD | 31 | 166 | 27,6 % |
+| DISPOSITIVO / HARDWARE | 8 | 114 | 18,9 % |
+| DOCENCIA / REFERENCIA | 14 | 56 | 9,3 % |
+| COHORTE / PREDICCIÓN ML | 16 | 51 | 8,5 % |
+| **TOTAL on-plane (suelo 2★)** | **80** | **602** | **100 %** |
+
+**35,7 % < 50 % ⇒ la sucesora MUERE.** El estándar publicado existe, es real, tiene implementación de
+referencia **y aun así no hace que el índice se llene de infraestructura.**
+
+🥇 **Y el confundido que declaré en el sobre NO llega a morder: dije que si el formato GANABA no podría
+distinguir «haber estándar» de «ser estándar de DOCUMENTO». Perdió, así que la objeción no aplica** —
+se declara explícitamente en vez de dejar que el lector se pregunte si la olvidé.
+
+🔴 **`42-P2` FALSA: el tercer término que sellé (MODELO/SIMULADOR) sale 27,6 %, por debajo del 40 %.**
+⇒ **Primer plano de esta KB donde NINGÚN brazo llega al 40 %.** La anestesia abierta no tiene centro:
+está repartida en cinco capas sin dueño. **El eje se repara, no se descarta** (lo pre-declaré en §4).
+
+### 2. 🥇🥇🥇 OCTAVA ESPECIE DE CONTAMINANTE — **el metatexto de la propia KB, y es la primera que la KB se inflige a sí misma**
+
+Disponible **antes de la primera búsqueda**. La nominación de `c41` midió `capnograph`=0,
+`ventilator`=0, `infusion pump`=0. **Hoy dan 2, 2 y 2.** Localicé las **22** apariciones una por una:
+
+**NI UNA es una fila de censo. Las 22 son la KB hablando de su propia medición** — la tabla de
+nominación de `c40` (`intel/market.md:8943`), la de `c41` (`:9050-9075`), `Trend 200`
+(`intel/trends.md:6265`) y la copia del titular en `repos/trending.md:35`.
+
+⇒ **El plano estaba VIRGEN EN SUSTANCIA y los recuentos de `c41` eran correctos cuando se midieron.**
+**Los invalidó el propio `c41` al escribir el resultado.**
+
+📌 **LEY NUEVA: la medición de una nominación CADUCA en el mismo pase que la publica.** Un pase que
+puntúa una predicción sobre un token **escribe** ese token ⇒ **la contaminación aparente de un plano
+virgen CRECE MONÓTONAMENTE con cada pase que lo discute, sin que entre un solo repo.**
+📌 **Arreglo: la exclusión debe ser POR ROL (¿es esta línea una medición?), no POR RANGO DE LÍNEAS
+— `grep -n` y clasificar a mano antes de creerse un recuento de virginidad. Es la regla 3 del guardia
+(«leer antes de contar») aplicada a la VIRGINIDAD en vez de a la LIMPIEZA. Queda como regla 8.**
+
+### 3. 🥇🥇🥇 NOVENA ESPECIE — **el CODENOMBRE METAFÓRICO, y revienta la creencia de que la especificidad protege**
+
+`c41` entregó con la nominación este aviso: *«`propofol` y `sevoflurane` son las grafías seguras
+(nombre de fármaco: nombra el ARTEFACTO, no el concepto)»*. **Es FALSO, y el contraejemplo es la
+cabeza del censo entero.**
+
+| repo | ★ | licencia | qué es REALMENTE |
+|---|---|---|---|
+| [kageroumado/sevoflurane](https://github.com/kageroumado/sevoflurane) | **96** | MIT | **Cliente de Steam para macOS** que corre juegos de Windows dentro de una botella de Wine |
+| [celestayelen-tech/anestesia](https://github.com/celestayelen-tech/anestesia) | **29** | NOASSERTION | **Herramienta de privacidad de Windows** («Windows Sovereignty Tool & Recall Mitigation Agent») |
+| [kageroumado/dormison](https://github.com/kageroumado/dormison) | 5 | NOASSERTION | Complemento de Wine para macOS (`Dormison` ⟵ otro sedante) |
+| [kageroumado/propofol](https://github.com/kageroumado/propofol) | 2 | NONE | Componentes SwiftUI para menú de macOS |
+| [mattmc3/antidote](https://github.com/mattmc3/antidote) | **1.849** | MIT | Gestor de plugins de zsh — *«the cure to slow zsh plugin management»* |
+
+**132★ de la cabeza de este plano son software de sistemas con nombre de anestésico**, y un solo dueño
+publica tres de ellos. **La metáfora es coherente: todos DUERMEN algo** (una capa de compatibilidad,
+la telemetría de Windows). 🥇 **No es homógrafo** (`sevoflurane` tiene UN referente en la lengua),
+**no es acrónimo, no es subcadena, no es el sentido ordinario de una industria vecina, y no es
+vocabulario nuclear del software.** Es una palabra tomada **DEL dominio HACIA el software como
+metáfora**.
+
+📌 **Y el filo: cuanto MÁS distintivo y clínico es el término, MÁS atractivo es como codenombre.**
+⇒ **La especificidad NO es monótonamente protectora.** `sevoflurane` tiene 11 caracteres y un solo
+sentido natural, y es **el token más sucio del plano medido en masa de ★**. Toda la disciplina
+ortográfica de esta KB —vetar lo corto, premiar lo largo— **asume lo contrario.**
+
+### 4. 🥇🥇 `42-P5` FALSA — y el hueco que iba a vender **lo llena el FABRICANTE del aparato, bajo MIT**
+
+Sellé que no existía librería permisiva viva de ISO/IEEE 11073 / SDC. **Existe, y la publica Dräger:**
+
+| repo | ★ | licencia | push | qué es |
+|---|---|---|---|---|
+| [Draegerwerk/sdc11073](https://github.com/Draegerwerk/sdc11073) | **58** | **MIT** | 2026-12-11 | Implementación ISO/IEEE 11073 SDC |
+| [Draegerwerk/SDCcc](https://github.com/Draegerwerk/SDCcc) | 14 | NOASSERTION | 2025-06-18 | Test de conformidad SDC de dispositivos |
+| [Draegerwerk/microSDC](https://github.com/Draegerwerk/microSDC) | 8 | **BSD-3-Clause** | 2026-09-18 | SDC para microcontroladores |
+| [IHE/DEV.SDPi](https://github.com/IHE/DEV.SDPi) | 17 | NONE | 2026-12-14 | Perfil IHE *Service-oriented Device Point-of-care Interoperability* |
+| [signove/antidote](https://github.com/signove/antidote) | 51 | NOASSERTION | **2021-05-14** | Pila IEEE 11073-20601 — **MUERTA hace 5 años** |
+| [sandeshghimire/CEN-ISO-IEEE-11073-Health-Informatics-SourceCode](https://github.com/sandeshghimire/CEN-ISO-IEEE-11073-Health-Informatics-SourceCode) | 3 | **MIT** | — | Código de comunicación de dispositivo CEN ISO/IEEE 11073 |
+| [HL7/intraproc-anesthesia](https://github.com/HL7/intraproc-anesthesia) | 2 | NOASSERTION | 2025-12-11 | **Guía de implementación FHIR del registro anestésico intraprocedimiento**, del propio HL7 |
+
+🥇 **El hecho comercial del pase: Dräger —uno de los dos fabricantes dominantes de máquina de
+anestesia— abre la capa de INTERCAMBIO bajo MIT y mantiene CERRADO el registro (Innovian).**
+⇒ **La integración de dispositivo no hay que construirla: hay que adoptarla. Lo que se construye
+encima es el registro.** **SEGUNDO pase consecutivo en que el método «entregable barato por
+identificador de norma» (`c37`) falla, y las dos veces porque el hueco YA ESTABA LLENO.**
+
+### 5. 🥇🥇 El `pushed_at` fresco que significa **lo contrario** de lo que esta KB cree
+
+[`surgitaix/sdclib`](https://github.com/surgitaix/sdclib) (26★, GPL-3.0) marca **push 2026-10-27** —
+fresquísimo. **Su README dice literalmente «No longer maintained», «Not interoperable with other SDC
+implementations», «Incomplete feature set», «Not intended for medical devices», «Not suitable for:
+commercial products, medical devices, or any production environment».** **El push FUE el aviso de
+defunción.**
+
+📌 **Trampa de instrumento NUEVA y transversal a toda la flota: `pushed_at` se usa en cada pase como
+puerta de vida. Un commit reciente puede ser el ENTIERRO.** ⇒ **La fecha de push sólo vale leída
+JUNTO AL README; sola, es un falso positivo de liveness.**
+
+### 6. 🥇 `42-P6` CIERTA por la letra, herida por el fondo — **el lector del protocolo nativo EXISTE, pero sin licencia**
+
+Sellé 0 lectores **permisivos** de formato nativo de monitor/AIMS. **Permisivos sigue siendo 0** ⇒
+CIERTA. 🔴 **Pero [`somno/einstein`](https://github.com/somno/einstein) (27★, SIN licencia) hace
+exactamente eso**: habla el **«proprietary API»** nativo de los **Philips IntelliVue** y lo expone
+como HTTP/JSON. ⇒ **La capacidad existe y NO es legalmente incorporable. Para una propuesta eso es
+peor que un hueco: es una tentación.**
+
+### 7. Lo que queda EN PIE del plano, y es poco
+
+**Permisivo Y mantenido en 2026: 7 repos, 88★ — y Dräger es 66★ de esos 88 (75 %).**
+Régimen de licencia del plano: **62,5 % de la masa SIN licencia** (376★), 23,4 % permisiva (141★),
+14,1 % copyleft (85★).
+
+🔴 **Hallazgo NO PRE-REGISTRADO, y se etiqueta como tal: `Trend 197` queda REPARADA, no confirmada.**
+Decía que gobierna el régimen de licencia la existencia de una **comunidad profesional organizada que
+publique normas**. La anestesia tiene ASA, ESAIC, APSF, IEEE 11073 e IHE **y aun así el 62,5 % de su
+masa está sin licenciar.** 📌 **Reparación medida: la comunidad organizada licencia PERMISIVAMENTE SU
+PROPIA CAPA (Dräger, HL7, IHE) y no arrastra al resto del plano.** El efecto es real pero **local a la
+capa de norma**, no global al dominio.
+
+
 ## 2026-12-16 (c41) — 🥇🥇🥇 **una ley heredada muere 92,3 % contra 50 %, y la etiqueta de licencia de GitHub se rompe en las DOS direcciones en el mismo plano**
 
 ### 1. 🥇🥇🥇 `Trend 186` muere en la prueba que el pase anterior diseñó para matarla (`41-P1` CIERTA)

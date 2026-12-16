@@ -1438,6 +1438,46 @@ abierto» y «hay un envoltorio abierto sobre substrato cerrado», y decide el p
 instrumento de Health Canada para IA en radioterapia en este pase.** Es el mismo patrón que `G40-1`
 en diálisis: **segundo plano consecutivo en que Canadá tiene código y no tiene instrumento citable.**
 Un encargo canadiense NO se puede presupuestar con esta celda.
+
+#### Pase `c42` (2026-12-16) — plano de la **ANESTESIA / CUIDADO PERIOPERATORIO**
+
+**La región se lleva la REGULACIÓN y el ENSAYO, y casi nada de código.**
+
+- **La FDA dice haber autorizado más de 1.600 dispositivos habilitados con IA a septiembre de 2026**,
+  y en enero de 2026 publicó guía final sobre software de **soporte a la decisión clínica**: un producto
+  que influya directamente en el juicio clínico o el manejo del paciente **requiere revisión o
+  autorización**. La **QMSR sustituyó a la QSR el 2 de febrero de 2026**.
+- 🔴 **Y aun así, la anestesia específicamente está casi vacía de autorizaciones.** Una revisión
+  narrativa de 2026 constata que **los dispositivos de IA autorizados se concentran en imagen y
+  monitorización, y los específicos de anestesia son escasos**. **Añade el dato que decide la venta:
+  el anestesiólogo que usa una herramienta autorizada por la FDA sigue respondiendo por mala praxis
+  ante un resultado adverso.** ⇒ **La autorización NO transfiere el riesgo, y por eso el comprador
+  quiere trazabilidad, no autonomía.**
+- **CMS:** el modelo **WISeR** aplica autorización previa asistida por IA en Medicare tradicional,
+  **arrancando en seis estados el 1 de enero de 2026**. Ha recibido oposición: **resoluciones de
+  desaprobación presentadas el 19–20 de mayo de 2026** y una medida de apropiaciones que prohibiría
+  financiarlo.
+- **Estados contra federación:** a cierre de 2025, **21 estados habían promulgado 33 leyes de IA
+  sanitaria**; **California AB 3030** obliga a avisar en comunicaciones generadas por IA y **Texas tiene
+  deber de divulgación sanitaria en vigor desde el 1 de enero de 2026**, mientras una orden ejecutiva de
+  diciembre de 2025 empuja la **preempción** federal. ⇒ **El cumplimiento aquí es por estado, y el
+  entregable es el aviso y el registro, no el modelo.**
+- **Ensayo clínico real y fechado:** **NCT07223853** (Washington University), ensayo aleatorizado por
+  conglomerados de **soporte a la decisión para gestión de sangre preoperatoria**, reclutando, con
+  finalización primaria estimada en **diciembre de 2026**.
+
+**Código on-plane de la región, con afiliación DOCUMENTADA dentro del repo:**
+[`tgh-apil/TGH-PTE-Protocols`](https://github.com/tgh-apil/TGH-PTE-Protocols) (3★, protocolos de
+**ecocardiografía transesofágica perioperatoria del Toronto General Hospital**) y
+[`tgh-apil/LumbarSpinePhantom`](https://github.com/tgh-apil/LumbarSpinePhantom) (3★, GPL-3.0, fantoma
+imprimible para **anestesia neuroaxial**); [`cja5553/LLMs_in_perioperative_care`](https://github.com/cja5553/LLMs_in_perioperative_care)
+(6★) y [`BIAPT/Criticality_PCI_Anesthesia`](https://github.com/BIAPT/Criticality_PCI_Anesthesia) (4★).
+
+🥇 **Canadá SÍ aparece en este plano, y es noticia: `c41` declaró a Canadá AUSENTE del plano de
+radioterapia (ni OSFI ni reguladores provinciales, celda vacía).** Aquí **el Toronto General Hospital
+publica dos activos y McGill (BIAPT) uno** ⇒ **un encargo canadiense SÍ se puede presupuestar con esta
+celda**, al menos del lado del código. 🔴 **Del lado regulatorio sigue sin medirse: no se localizó
+instrumento de Health Canada en este pase. Hueco declarado.**
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -2808,6 +2848,45 @@ pasó en UN plano. Aquí se rompe.**
 [`dlinrt.eu/products`](https://dlinrt.eu/products) cataloga productos de IA para radioterapia.** Es
 exactamente el «registro centralizado» que pide la revisión de 2026 en *Radiotherapy and Oncology*
 (ver `intel/trends.md`), y **existe ya para el lado COMERCIAL mientras el lado abierto no lo tiene.**
+
+#### Pase `c42` (2026-12-16) — plano de la **ANESTESIA / CUIDADO PERIOPERATORIO**
+
+**EMEA GANA ESTE PLANO EN CÓDIGO, Y NO ESTÁ CERCA — y por primera vez en esta KB quien lo gana es el FABRICANTE.**
+
+[`Draegerwerk/sdc11073`](https://github.com/Draegerwerk/sdc11073) (**58★, MIT, push 2026-12-11**),
+[`Draegerwerk/SDCcc`](https://github.com/Draegerwerk/SDCcc) (14★) y
+[`Draegerwerk/microSDC`](https://github.com/Draegerwerk/microSDC) (8★, **BSD-3-Clause**, push
+2026-09-18) suman **80★ con afiliación documentada en el propio fichero de licencia**
+(`Copyright (c) 2026 Draeger`; Drägerwerk AG, Lübeck). **Es el 85 % de toda la masa regional
+documentada del plano y el 75 % de todo lo permisivo-y-mantenido que tiene la anestesia abierta
+entera.**
+
+🥇 **El hallazgo comercial: Dräger abre bajo MIT la capa de INTERCAMBIO (ISO/IEEE 11073 SDC) y mantiene
+CERRADO el REGISTRO (Innovian).** ⇒ **La integración de dispositivo no se construye: se adopta. Lo que
+se construye es el acta anestésica encima.** 🔴 **Y la plataforma de referencia de la competencia está
+MUERTA o lisiada:** [`signove/antidote`](https://github.com/signove/antidote) (51★, pila
+IEEE 11073-20601) **lleva sin push desde 2021-05-14**, y [`surgitaix/sdclib`](https://github.com/surgitaix/sdclib)
+(26★, GPL-3.0, **SurgiTAIX, Herzogenrath**) **se declara en su propio README «no longer maintained» y
+«not suitable for commercial products, medical devices, or any production environment»** pese a marcar
+push 2026-10-27 (`Trend 205`).
+
+**Regulación — el estado medido, y el calendario se movió a favor:**
+
+- **Doble cumplimiento confirmado:** la guía conjunta del MDCG y el Consejo Europeo de IA
+  (**MDCG 2025-6**, junio de 2025) estableció que un sistema de IA que sea producto sanitario cumple
+  **MDR/IVDR y AI Act a la vez**.
+- 🥇 **El plazo se retrasó un año: el *Digital Omnibus* sobre IA, Reglamento (UE) 2026/1744, aplazó las
+  obligaciones de alto riesgo para productos sanitarios del 2 de agosto de 2027 al 2 de agosto de
+  2028.** ⇒ **Un encargo que arranque hoy tiene una ventana real.**
+- 🔴 **Pero la exención NO ocurrió.** La Comisión propuso en diciembre de 2025 sacar los productos
+  sanitarios del régimen pleno de alto riesgo; el acuerdo político del **7 de mayo de 2026** y el texto
+  del **8 de julio de 2026** los **mantienen en la Sección A del Anexo I**. **MedTech Europe respondió
+  que «this is not the outcome MedTech Europe sought».**
+- 🥇🥇 **El cuello de botella REAL no es la norma, es la capacidad de certificar: la 18.ª Encuesta de
+  Organismos Notificados de la Comisión (publicada en marzo de 2026, datos a 31 de octubre de 2025)
+  registra 33.175 solicitudes de producto sanitario frente a 17.549 certificados emitidos.** ⇒ **Vender
+  en EMEA lo que NO es dispositivo —simulación, formación, el acta, la analítica retrospectiva— es la
+  jugada de baja fricción, y conviene separarla en otro presupuesto de lo que sí requiere certificado.**
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -4188,6 +4267,42 @@ región — son presupuestos distintos, y confundirlos es el error de encuadre m
 README NO declara afiliación y `gh api users/{login}` sigue denegado ⇒ NO se le asigna región.**
 Esta celda **decide el veredicto de `41-P7`** (72,0 % con la regla de documentación, 68,3 % sin ella)
 y por eso se escribe en vez de callarse.
+
+#### Pase `c42` (2026-12-16) — plano de la **ANESTESIA / CUIDADO PERIOPERATORIO**
+
+**La región se lleva la NORMA DE DISPOSITIVO con IA, y es la única que ya la tiene escrita como norma técnica nacional.**
+
+- 🥇 **China publicó el 30 de julio la `GB/T 47941.1-2026`, su primera norma nacional de productos
+  sanitarios con IA**, y la **NMPA** sacó borrador de puntos de inspección para esos productos; el
+  **TC260** abrió el 7 de julio de 2026 convocatoria de guía de seguridad de IA sectorial que cubre
+  sanidad. ⇒ **Es el único sitio del mundo donde un encargo puede apuntar a un número de norma
+  nacional de IA sanitaria, no a una guía.**
+- **Japón** sigue tratando la IA clínica como **software como producto sanitario bajo la Ley PMD**;
+  en 2026 la **PMDA** publicó borrador sobre productos sanitarios de **IA generativa** y el Gabinete
+  adoptó un nuevo **Plan Básico de IA**, con la Ley de Promoción de IA de 2025 como marco de
+  principios.
+- **India:** la **CDSCO** publica en julio de 2026 la guía final de **software como producto sanitario
+  bajo MDR-2017**, que **formaliza un protocolo de cambio de algoritmo** para IA/ML — la pieza que más
+  falta en el resto del mundo. El **MoHFW** lanzó **SAHI** (marco de gobernanza y hoja de ruta
+  nacional) y **BODH** (plataforma de *benchmarking* para probar soluciones de IA antes de desplegarlas).
+- **Singapur** va por derecho blando: **MOH y HSA publicaron AIHGle 2.0 el 10 de marzo de 2026**,
+  repartiendo deberes entre desarrollador, institución y clínico a lo largo del ciclo de vida.
+  **Corea del Sur y Vietnam son las excepciones de la región con ley específica de IA en 2026.**
+
+**Código on-plane de la región:** [`vitaldb/tivatci`](https://github.com/vitaldb/tivatci) (2★, **MIT**,
+PK/PD y TCI con **modelo de Schnider para propofol**, `pip install tivatci`),
+[`HyeonhoonLee/AIVE`](https://github.com/HyeonhoonLee/AIVE) (4★, aprendizaje por refuerzo para
+ventilación, con artículo publicado), [`YOUDIANxiaoshai/shuwen_cmekg`](https://github.com/YOUDIANxiaoshai/shuwen_cmekg)
+(3★, asistente de recogida preanestésica) y
+[`pbcn2/2023-HW-SYSU_ISE-PID-control-in-blood-pressure-control-in-anesthesia-process`](https://github.com/pbcn2/2023-HW-SYSU_ISE-PID-control-in-blood-pressure-control-in-anesthesia-process)
+(2★, GPL-3.0, **la única afiliación documentada de la región: `SYSU` = Universidad Sun Yat-sen, en el
+propio nombre del repo**).
+
+🔴 **Y aquí la regla de documentación cuesta una celda real, y se dice en vez de maquillarse:
+`vitaldb` es públicamente el proyecto de datos perioperatorios del Hospital Universitario Nacional de
+Seúl, pero su repositorio NO declara afiliación y `gh api users/{login}` lleva SEIS pases denegado**
+(`42-P10`). ⇒ **Queda SIN UBICAR en la aritmética regional, pese a ser el activo PK/PD más limpio del
+plano.** **Es el coste de la regla, pagado a la vista.**
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -5604,6 +5719,49 @@ más que una máquina nueva que no está presupuestada**, y ese es el argumento 
 **ninguna viene de un informe IAEA actual recuperado en fuente primaria** — son prensa, asociaciones
 profesionales y un análisis de Lancet citado de segunda mano. **No es razón para descartarlas; es
 razón para decirlo en la propuesta.**
+
+#### Pase `c42` (2026-12-16) — plano de la **ANESTESIA / CUIDADO PERIOPERATORIO**
+
+🥇🥇 **LA REGIÓN DONDE LA REGULACIÓN PROHÍBE EXACTAMENTE LO QUE EL CÓDIGO ABIERTO DE ESTE PLANO
+IMPLEMENTA — y es el choque más nítido que esta KB ha medido entre norma y sustrato.**
+
+- **Brasil:** el Consejo Federal de Medicina publicó la **Resolución 2.454/2026** en el Diario Oficial
+  el **27 de febrero de 2026** (firmada el 11 de febrero), **en vigor el 10 de agosto de 2026**, 180
+  días después. 🔴 **Exige supervisión médica DIRECTA**, y un análisis del IBA señala el punto exacto:
+  **un sistema de IA aprobado por ANVISA puede seguir restringido por la norma profesional del CFM
+  cuando su nivel de AUTONOMÍA choca con ese requisito.**
+- 🥇🥇 **Por qué eso importa justo en este plano y no en otro: la capa abierta de anestesia está llena
+  de CONTROL EN LAZO CERRADO.** [`GonzaloM786/SVM-based-closed-loop-anesthesia-control-system`](https://github.com/GonzaloM786/SVM-based-closed-loop-anesthesia-control-system)
+  (2★, Apache-2.0), [`souvik0306/Automated-Anaesthesia-Control-System`](https://github.com/souvik0306/Automated-Anaesthesia-Control-System)
+  (2★, GPL-3.0), [`BobAubouin/TIVA_Drug_Control`](https://github.com/BobAubouin/TIVA_Drug_Control)
+  (2★, GPL-3.0) y los tres inyectores de microcontrolador (**66★ entre los tres**) **son todos
+  automatismo de administración de fármaco.** ⇒ **En Brasil, el producto que este sustrato invita a
+  construir es precisamente el que la norma profesional frena.** 📌 **El encargo vendible aquí NO es
+  el lazo cerrado: es el COPILOTO con registro de anulación humana** — y eso coincide con lo que la
+  revisión narrativa de 2026 dice para EE. UU. (la autorización no transfiere el riesgo al fabricante).
+- **ANVISA** regula la IA como **software como producto sanitario**, con reescritura de SaMD señalada
+  en su planificación para **2026–2027** (no se localizó texto publicado que confirme el calendario:
+  **se declara sin confirmar**).
+- **México:** las reglas específicas de IA sanitaria siguen **en desarrollo**; **COFEPRIS no tiene guía
+  dedicada de dispositivo con IA** en lo localizado, y sus vías se apoyan en reglas generales y en
+  reconocimiento de aprobación extranjera.
+- **Resto de la región:** **Colombia, Resolución 1644**; **Perú, Decreto Supremo 115-2025-PCM**, que
+  trata como **alto riesgo** la IA que guía cribado, diagnóstico o pronóstico. 🔴 **Ningún regulador
+  grande de la región ha escrito aún regla específica de IA para farmacovigilancia.**
+
+**Código on-plane de la región — atribuido SÓLO POR IDIOMA, y se dice:**
+[`victorbezerra-dev/simethesia-app`](https://github.com/victorbezerra-dev/simethesia-app) (3★, app móvil
+de formación con **modelos PK/PD, control en tiempo real y Bluetooth**) y
+[`victorbezerra-dev/simethesia-lab`](https://github.com/victorbezerra-dev/simethesia-lab) (3★,
+plataforma modular de simulación de control anestésico);
+[`HelenoPaiva/AnesthesiaTOC`](https://github.com/HelenoPaiva/AnesthesiaTOC) (4★, **MIT**, push
+**2026-12-15**, índice curado de revistas de anestesiología).
+
+🔴 **Son 10★ en 3 repos, y ninguno declara afiliación institucional: la atribución es por nombre de
+autor y lengua, que es el grado de evidencia MÁS DÉBIL que esta KB acepta.** 📌 **SEXTA confirmación
+de la ley regional de la flota: una región no es delgada, es delgada EN UN EJE.** La misma LATAM que
+aquí tiene 10★ **es la que acaba de producir la norma de autonomía más explícita del mundo para IA
+clínica** — es delgada en código y GRUESA en regla.
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -9077,3 +9235,126 @@ token que `dose structured report` en `c28` — nombra el ARTEFACTO, no el conce
 ÍNDICE además del CORPUS. Este pase demostró DOS VECES que las dos limpiezas no se predicen entre sí**
 (`isbt`: 50/51 limpio en corpus, 0/6 en índice; `beam`: beamforming en corpus, Apache Beam en índice).
 **Una nominación validada sólo contra el corpus es media nominación.**
+
+---
+
+## Pase `c42` (2026-12-16) — el plano de la **ANESTESIA**: la KB descubre que se fabrica su propio contaminante
+
+### Resumen del censo, con denominador siempre visible
+
+**80 repos on-plane, 602★, suelo 2★** (calibrado ANTES de sellar contra una cabeza de 29★; la
+radioterapia de `c41` tenía 374★ ⇒ **este plano es un orden de magnitud menor**).
+
+| brazo | repos | ★ | cuota |
+|---|---|---|---|
+| FORMATO / ESTÁNDAR / PROTOCOLO | 11 | **215** | **35,7 %** |
+| MODELO / SIMULADOR / PK-PD | 31 | 166 | 27,6 % |
+| DISPOSITIVO / HARDWARE | 8 | 114 | 18,9 % |
+| DOCENCIA / REFERENCIA | 14 | 56 | 9,3 % |
+| COHORTE / PREDICCIÓN ML | 16 | 51 | 8,5 % |
+
+🔴 **Primer plano de esta KB donde NINGÚN brazo llega al 40 %.** La anestesia abierta no tiene centro
+de masa. **Permisivo Y mantenido en 2026: 7 repos, 88★ — y Dräger aporta 66★ de esos 88 (75 %).**
+
+### 🔴 Las dos trampas de este plano, y las dos son de CENSO, no de licencia
+
+1. **El codenombre metafórico** (`Trend 203`): `kageroumado/sevoflurane` son **96★ de un cliente de
+   Steam para macOS**; `celestayelen-tech/anestesia`, **29★ de una herramienta de privacidad de
+   Windows**. **132★ de contaminante con nombre de anestésico**, y `c41` había declarado el nombre de
+   fármaco como *«grafía segura»*. **La especificidad no protege.**
+2. **El metatexto de la propia KB** (`Trend 202`): las **22** apariciones de los tokens de anestesia en
+   esta KB **eran todas la KB hablando de su propia medición**. El plano estaba virgen y el recuento
+   decía que no.
+
+### Posicionamiento Globant en este plano
+
+🥇 **La asimetría que define el encargo: Dräger abre la capa de INTERCAMBIO bajo MIT
+(`sdc11073`, 58★, push 2026-12-11) y mantiene CERRADO el REGISTRO (Innovian).** Epic Anesthesia,
+Oracle/Cerner SurgiNet, Philips IntelliSpace y GE Centricity hacen lo mismo.
+
+⇒ **La integración de dispositivo NO se construye: se adopta. Lo que se construye es el acta
+anestésica, y su esquema ya lo publica HL7** (`HL7/intraproc-anesthesia`, IG FHIR del registro
+intraprocedimiento). 🔴 **Es la inversión del encuadre habitual: lo «difícil» —hablar con el aparato—
+es lo regalado; lo «aburrido» —el acta— es lo que tiene dueño y margen.** Receta cableada en
+`compose/patterns.md` (`P130`).
+
+🥇 **Y el argumento que vale en las cuatro regiones a la vez: NADIE quiere autonomía, todos quieren
+trazabilidad.** En EE. UU. la revisión narrativa de 2026 constata que **el anestesiólogo responde por
+mala praxis aunque la herramienta esté autorizada por la FDA**; en Brasil la **Resolución CFM
+2.454/2026** (vigor **10 de agosto de 2026**) **exige supervisión médica DIRECTA**. ⇒ **El entregable
+es el COPILOTO CON REGISTRO DE ANULACIÓN HUMANA, no el lazo cerrado** — y justo el lazo cerrado es lo
+que el sustrato abierto de este plano invita a construir (tres repos de control automático + 66★ en
+inyectores de microcontrolador).
+
+### 🪦 Gaps declarados por región — un hueco escrito vale más que un silencio
+
+- **North America:** 🔴 **no se localizó instrumento de Health Canada** en este pase, pese a que Canadá
+  SÍ aporta código (Toronto General Hospital ×2, McGill ×1). **Un encargo canadiense se puede
+  presupuestar del lado del código y NO del lado regulatorio.**
+- **EMEA:** 🔴 **cero evidencia de adopción medida en quirófano**. Se midió la norma (MDCG 2025-6,
+  Reglamento (UE) 2026/1744, Anexo I Sección A) y la capacidad de certificar (33.175 solicitudes contra
+  17.549 certificados), **pero ninguna cifra de despliegue real de IA perioperatoria en hospital
+  europeo.** La región gana en código y no se pudo medir en uso.
+- **APAC:** 🔴 **`vitaldb` queda SIN UBICAR** pese a ser el activo PK/PD más limpio del plano, porque el
+  repo no declara afiliación y `gh api users/{login}` lleva **seis pases denegado**. **Es el coste de
+  la regla de documentación, pagado a la vista.** Tampoco se localizó norma japonesa específica de
+  anestesia, sólo el marco general de la Ley PMD.
+- **LATAM:** 🔴 **10★ en 3 repos, los tres atribuidos SÓLO POR IDIOMA** — el grado de evidencia más
+  débil que esta KB acepta. **No se localizó texto publicado que confirme el calendario de reescritura
+  de SaMD de ANVISA (2026–2027): se declara sin confirmar.** **México sin guía dedicada de dispositivo
+  con IA.**
+- 🔴 **Monocultivo de evidencia, reproducido por tercera industria consecutiva:** de las cuatro celdas
+  regionales, **sólo EMEA y APAC se apoyan en instrumento primario con marco muestral declarado** (la
+  18.ª Encuesta de Organismos Notificados de la Comisión; la `GB/T 47941.1-2026`). NA y LATAM se apoyan
+  en revisiones narrativas, rastreadores de bufete y análisis de asociación. **No es razón para
+  descartarlas; es razón para decirlo en la propuesta.**
+
+### 📋 Nominación para el pase 43 — **con la regla 7 (CUATRO familias) y la regla 8 (ROL) aplicadas, y corpus + índice en pareja**
+
+| candidato | especialidad | órgano | procedimiento | **ARTEFACTO/FORMATO** | veredicto |
+|---|---|---|---|---|---|
+| **Función respiratoria / espirometría** | `spirometr` = **0** · `espirometr` = **0** | `lung function` = **0** · `pulmonary function` = **0** | `peak flow` = **0** | **`FEV1` = 0 · `asthma` = 0 · `COPD` = 0** | ✅ **VIRGEN EN LAS CUATRO, 0 de 8 tokens, y sin un solo hit que clasificar por rol** |
+| Reumatología | `rheumatolog` = 3 | `arthritis` = 2 | `synovial` = 2 | `DAS28` = 1 | ⚠️ ya no virgen: su propio bloque de nominación en `c41` la censó |
+| Oftalmología | `ophthalmolog` = **14** | — | `cataract` = 0 | — | 🔴 **descartada: ya censada** |
+| **Anestesia** (este pase) | `anesthe` = 3 | `airway` = 0 | `intubat` = 3 | `capnograph` = 2 | 🔴 **ERA metatexto: 22 de 22 hits, ni una fila de censo** |
+
+**Recomendación razonada: FUNCIÓN RESPIRATORIA / ESPIROMETRÍA.** 🥇🥇 **No la nomino por estar vacía:
+la nomino porque es la CELDA QUE FALTA del 2×2 que esta KB lleva tres pases construyendo, y la
+nombraron por adelantado tanto `c41` como el §4 de este sobre — antes de saber que haría falta.**
+
+| | artefacto de software CARO | artefacto de software BARATO |
+|---|---|---|
+| **estándar de DOCUMENTO** | radioterapia (`c41`): DICOM-RT + motores de dosis | **← ESPIROMETRÍA: estándar ATS/ERS publicado, física barata** |
+| **estándar de DISPOSITIVO** | — | anestesia (`c42`): ISO/IEEE 11073 + curvas y alarmas |
+
+**`Trend 186` murió en `c41` y su sucesora murió en `c42`.** Las dos candidatas restantes —«haber
+estándar» y «ser estándar de DOCUMENTO»— **están confundidas en radioterapia y la anestesia no las
+separa** (su estándar es de dispositivo). **La espirometría las separa: documento + barato.**
+
+⚠️ **Avisos entregados CON la nominación, medidos por adelantado, que es lo que `c40` no hizo:**
+
+(a) 🔴 **RIESGO DE TAMAÑO, ALTO Y CUANTIFICADO ANTES DE SELLAR** (`G40-9`): `spirometry in:name` = **110
+con cabeza de 5★**; `spirometer in:name` = **144 con cabeza de 7★**. **Con el suelo de 2★ de este pase
+el censo estricto NO llegará a 12 repos y habrá que declararlo no medible.** ⇒ **El plano se censa
+ANCHO (función respiratoria) o no se censa: `asthma in:name` = 2.162 con cabeza de 96★
+(`ResearchKit/AsthmaHealth`, Mount Sinai) y `COPD in:name` = 1.386.** **El umbral se calibra sobre el
+plano ANCHO, no sobre `spirometry`.**
+
+(b) 🔴 **La especie 203 reaparece en el tercer puesto del canal ancho, y se avisa antes de que muerda:
+[`sipacid/Asthmaphobia`](https://github.com/sipacid/Asthmaphobia) son 18★ MIT de un CHEAT PARA EL
+JUEGO *Phasmophobia*** — acrónimo-maleta de `asthma` + `Phasmophobia`. **El codenombre metafórico no
+fue cosa de la anestesia: es una propiedad del índice.**
+
+(c) **`COPD` tiene 4 caracteres y es acrónimo ⇒ VETADO sin anclar**; `FEV1` y `peak flow` son las
+grafías seguras (**nombran el ARTEFACTO/la MEDIDA, no el concepto**). 🔴 **Pero tras `Trend 203`, esa
+frase ya no es garantía: `FEV1` se lanza con control de cabeza, no se supone limpio.**
+
+(d) **La pareja latina se lanza acentuada y lisa** (`espirometría`/`espirometria`), que va **8/8**
+(`42-P9`), y **el candidato se mide en el ÍNDICE además del CORPUS** (aviso (d) de `c41`): aquí se han
+hecho las dos y **convergen**, igual que convergieron en la anestesia.
+
+(e) 🥇 **Y la deuda que este pase deja pre-registrada para que la cobre `c43`, no yo:** `42-P12` demostró
+que **el tamaño del plano NO gobierna la aparición de esponjas** (`^-`). La reparación propuesta —**la
+esponja entra por consultas de DESCRIPCIÓN con palabras comunes, no por consultas de NOMBRE con tokens
+largos**— **la tiene que probar el pase siguiente, no el que la inventó** (`Trend 200`). **El plano
+ancho de respiratorio es el test ideal: `asthma` y `COPD` son cortos y comunes.**

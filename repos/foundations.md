@@ -2615,3 +2615,58 @@ en `intel/market.md`).
 🔴 **Nota de muestra, declarada en el sobre y cobrada aquí:** el sobre fijó que por debajo de **15
 repos verificados** las fronteras se declararían no medibles. **Salieron 43.** El riesgo se declaró
 BAJO por adelantado apoyándose en la cabeza heredada de `c28`, y la predicción de tamaño acertó.
+
+---
+
+## Pase `c42` (2026-12-16) — fundacionales del plano de la **ANESTESIA / CUIDADO PERIOPERATORIO**
+
+**80 repos on-plane, 602★, suelo 2★.** El plano se reparte en cinco capas y **ninguna llega al 40 %**
+— primer plano de esta KB sin centro de masa.
+
+| capa | repos | ★ | cuota |
+|---|---|---|---|
+| FORMATO / ESTÁNDAR / PROTOCOLO | 11 | **215** | **35,7 %** |
+| MODELO / SIMULADOR / PK-PD | 31 | 166 | 27,6 % |
+| DISPOSITIVO / HARDWARE | 8 | 114 | 18,9 % |
+| DOCENCIA / REFERENCIA | 14 | 56 | 9,3 % |
+| COHORTE / PREDICCIÓN ML | 16 | 51 | 8,5 % |
+
+### Los fundacionales que un encargo puede usar de verdad — **permisivos Y mantenidos en 2026**
+
+**Son SIETE, suman 88★, y Dräger aporta 66★ de los 88 (75 %).**
+
+| repo | licencia | ★ | push | por qué es fundacional |
+|---|---|---|---|---|
+| [Draegerwerk/sdc11073](https://github.com/Draegerwerk/sdc11073) | **MIT** (1.064 B → **1.020 B**) | 58 | 2026-12-11 | **La pieza del plano.** ISO/IEEE 11073 SDC publicado por **el fabricante de la máquina de anestesia**. Es la capa de integración de dispositivo que NO hay que escribir |
+| [fedebarra/open-vent-sim](https://github.com/fedebarra/open-vent-sim) | **MIT** (1.119 B → **1.020 B**) | 10 | 2026-12-11 | Simulador de **ventilación mecánica y máquina de anestesia** para formación — TypeScript, desplegable en navegador |
+| [Draegerwerk/microSDC](https://github.com/Draegerwerk/microSDC) | **BSD-3-Clause** | 8 | 2026-09-18 | SDC para **microcontroladores**: la vía cuando el dispositivo es pequeño |
+| [HelenoPaiva/AnesthesiaTOC](https://github.com/HelenoPaiva/AnesthesiaTOC) | **MIT** (1.082 B → **1.020 B**) | 4 | 2026-12-15 | Índice curado de revistas de anestesiología — **capa de evidencia**, barata y viva |
+| [stuthedew/open-anesthesia-sim](https://github.com/stuthedew/open-anesthesia-sim) | **Apache-2.0** | 3 | 2026-12-15 | Simulador **determinista** de captación y distribución de anestésico inhalado (PRE-RELEASE) |
+| [Capno-Labs/capno-core](https://github.com/Capno-Labs/capno-core) | **Apache-2.0** | 3 | 2026-12-14 | Laboratorio de simulación: **monitor de paciente controlado por el docente** + motor de escenarios |
+| [jplomas/paeds-anaesthesia](https://github.com/jplomas/paeds-anaesthesia) | **MIT** (1.064 B → **1.020 B**) | 2 | 2026-01-31 | Cálculo de dosis **pediátrica** |
+
+🔴 **Fuera de esos siete, lo grande del plano no es incorporable:** `signove/antidote` (51★, pila
+11073-20601) **lleva 5 años sin push**; `somno/einstein` (27★, lector del protocolo **nativo
+propietario** de Philips IntelliVue) **no tiene licencia**; `surgitaix/sdclib` (26★, GPL-3.0) **se
+declara muerto y «not suitable for medical devices» en su propio README**; y los tres inyectores de
+microcontrolador que suman **66★** (`Sasirekha-1` 29★, `PUVITHA2611` 19★, `927621BEC157pruthiga` 18★)
+son **proyectos de curso sin licencia, y los tres comparten la misma descripción palabra por palabra.**
+
+### Régimen de licencia del plano, medido
+
+| régimen | repos | ★ | cuota |
+|---|---|---|---|
+| **SIN licencia / NOASSERTION** | 51 | **376** | **62,5 %** |
+| Permisiva (MIT / Apache-2.0 / BSD-3) | 17 | 141 | 23,4 % |
+| Copyleft (GPL-3.0 / AGPL-3.0) | 12 | 85 | 14,1 % |
+
+🔴 **Nota de muestra, declarada en el sobre y cobrada aquí:** fijé que por debajo de **12 repos
+verificados** las fronteras se declararían no medibles, y declaré el riesgo **ALTO** por no haber
+cabeza heredada (nadie había censado este plano nunca). **Salieron 80.** El riesgo era real y se
+declaró antes de ver el número, no después.
+
+🔴 **Y el sesgo de método que NO se esconde: la cuota del 35,7 % de la capa de formato depende de
+cuántas consultas de formato se lancen.** Fueron **6 de formato contra 10 clínicas**, y las 6 de
+formato rindieron 215★ frente a 387★ de las 10 clínicas ⇒ **el rendimiento por consulta es MAYOR en
+la capa de infraestructura.** Es una propiedad medida del plano, pero el denominador es dependiente
+del método y **se dice en vez de presentarse como un hecho del mundo.**

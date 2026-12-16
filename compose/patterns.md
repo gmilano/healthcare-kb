@@ -5199,3 +5199,141 @@ done
 📌 **`pymedphys` es el caso que lo prueba: `README.md` → 404, `README.rst` → 13.821 B con `gamma`
 nueve veces.** Sin estas dos líneas, `41-P5` se habría publicado CIERTA sobre un stub inexistente, y
 la KB habría prometido construir algo que ya existe con 374★ y licencia Apache-2.0.
+
+---
+
+## Pase `c42` (2026-12-16) — recetas del plano **ANESTESIA / CUIDADO PERIOPERATORIO**
+
+### P130 — 🥇🥇🥇 **El acta anestésica abierta: adoptar el dispositivo, construir el registro** (todas las regiones)
+
+**Por qué entra como receta:** es el único punto del plano donde el sustrato permisivo, mantenido y
+grande existe **y** el hueco de arriba está desocupado. `42-P5` falló porque Dräger ya publicó la capa
+de dispositivo; `42-P6` aguantó porque nadie publicó el acta.
+
+**Piezas, todas verificadas en este pase:**
+
+| capa | pieza | licencia | ★ | push |
+|---|---|---|---|---|
+| dispositivo (hablar con la máquina) | [`Draegerwerk/sdc11073`](https://github.com/Draegerwerk/sdc11073) | **MIT** | 58 | 2026-12-11 |
+| dispositivo embebido | [`Draegerwerk/microSDC`](https://github.com/Draegerwerk/microSDC) | **BSD-3-Clause** | 8 | 2026-09-18 |
+| conformidad del dispositivo | [`Draegerwerk/SDCcc`](https://github.com/Draegerwerk/SDCcc) | NOASSERTION | 14 | 2025-06-18 |
+| perfil de uso real | [`IHE/DEV.SDPi`](https://github.com/IHE/DEV.SDPi) | NONE | 17 | 2026-12-14 |
+| **esquema del acta** | [`HL7/intraproc-anesthesia`](https://github.com/HL7/intraproc-anesthesia) | NOASSERTION | 2 | 2025-12-11 |
+| persistencia FHIR | [`medplum/medplum`](https://github.com/medplum/medplum) | **Apache-2.0** | 2.870 | 2026-12-16 |
+| servidor/cliente FHIR | [`hapifhir/hapi-fhir`](https://github.com/hapifhir/hapi-fhir) | **Apache-2.0** | 2.468 | 2026-12-16 |
+
+**Cableado:**
+
+1. `sdc11073` como **consumidor SDC** se suscribe a las métricas del monitor y de la máquina
+   (etCO₂, gases, presiones, alarmas). **No se escribe driver: la norma la implementa el fabricante.**
+2. `SDCcc` se usa **una sola vez, al principio**, para certificar que el dispositivo del cliente
+   responde como dice la norma. **Es el paso que evita el mes seis de depuración**, y es el que casi
+   nadie ejecuta.
+3. El perfil [`IHE/DEV.SDPi`](https://github.com/IHE/DEV.SDPi) decide **qué subconjunto** de SDC se usa
+   de verdad; la norma sola es demasiado grande para un encargo.
+4. La IG `HL7/intraproc-anesthesia` da el **esquema del acta intraprocedimiento**. Se materializa como
+   perfiles FHIR en `medplum` (Apache-2.0) o `hapi-fhir` (Apache-2.0).
+5. El entregable es el **acta firmada y auditable**, no el flujo de datos.
+
+🔴 **Las dos advertencias que van en la primera página, no en el anexo:**
+(a) **`sdc11073` es «for testing purposes and demonstration» según su propia descripción** — es sustrato
+legítimo y mantenido, **pero no es un producto certificado**: el QMS de dispositivo médico lo pone el
+cliente, no el repo. (b) **El `pushed_at` no basta**: `surgitaix/sdclib` marca push 2026-10-27 y su
+README dice «no longer maintained» y «not suitable for medical devices» (`Trend 205`).
+**Toda pieza de esta receta se re-verifica leyendo el README, no la fecha.**
+
+### P131 — 🥇🥇 **El simulador perioperatorio como caso de entrada: tres piezas permisivas, todas con push de diciembre de 2026**
+
+**Por qué entra como receta:** `42-P2` midió que el brazo MODELO/SIMULADOR es el 27,6 % de la masa del
+plano, **y es donde está casi todo lo permisivo y vivo que no es de Dräger.** Es un encargo de
+formación —sin paciente, sin dispositivo clase II, sin QMS— que entrega valor en semanas.
+
+**Piezas:**
+
+| pieza | licencia | ★ | push | qué aporta |
+|---|---|---|---|---|
+| [`fedebarra/open-vent-sim`](https://github.com/fedebarra/open-vent-sim) | **MIT** (1.119 B → 1.020 B) | 10 | 2026-12-11 | Simulador de **ventilación mecánica y máquina de anestesia** en TypeScript, corre en navegador |
+| [`Capno-Labs/capno-core`](https://github.com/Capno-Labs/capno-core) | **Apache-2.0** | 3 | 2026-12-14 | **Monitor de paciente controlado por el docente** + motor de escenarios |
+| [`stuthedew/open-anesthesia-sim`](https://github.com/stuthedew/open-anesthesia-sim) | **Apache-2.0** | 3 | 2026-12-15 | Captación y distribución de **anestésico inhalado**, determinista |
+| [`vitaldb/tivatci`](https://github.com/vitaldb/tivatci) | **MIT** (1.071 B → 1.020 B) | 2 | 2025-04-24 | **PK/PD y TCI** — modelo de Schnider para propofol, `pip install tivatci` |
+
+**Cableado:**
+
+1. `tivatci` calcula la **farmacocinética** (Schnider para propofol, masa magra corporal) y produce la
+   curva de concentración objetivo.
+2. `stuthedew/open-anesthesia-sim` cubre el **inhalado**, que `tivatci` no cubre — los dos juntos dan
+   el eje intravenoso y el inhalatorio, que es lo que un caso real mezcla.
+3. `capno-core` pinta el **monitor** y deja al docente inyectar el escenario (desaturación, fuga de
+   circuito, despertar intraoperatorio).
+4. `open-vent-sim` aporta la **máquina** y corre en navegador ⇒ **cero instalación en el aula**, que es
+   lo que decide si una escuela lo adopta.
+
+🔴 **Lo que esta receta NO es: no es un dispositivo, no toca paciente y no necesita marcado CE ni
+510(k).** Decirlo por delante es lo que la hace vendible en EMEA, donde el cuello de botella son los
+organismos notificados (33.175 solicitudes contra 17.549 certificados, 18.ª Encuesta de la Comisión,
+marzo de 2026).
+
+### P132 — 🔧 **Receta de instrumento: el normalizador de licencia, CORREGIDO** (todas las regiones)
+
+**Por qué entra:** `P129` publicó el normalizador como código, y este pase encontró que **tiene un
+fallo dependiente del AJUSTE DE LÍNEA** — justo lo que el normalizador existe para neutralizar.
+
+```python
+# normalizador canonico de fichero de licencia  (receta c37+c38+c40, CORREGIDA en c42)
+# uso: python3 -I norm.py <directorio_con_ficheros_LICENSE>
+import sys, os, re, unicodedata, hashlib
+d = sys.argv[1]; res = {}
+for fn in sorted(os.listdir(d)):
+    t = open(os.path.join(d, fn), encoding='utf-8', errors='replace').read()
+    t = unicodedata.normalize('NFKC', t)
+    for a, b in [('‘', "'"), ('’', "'"), ('“', '"'), ('”', '"')]:
+        t = t.replace(a, b)
+    t = re.sub(r'(?im)^\s*(the\s+)?mit\s+license(\s*\(mit\))?\s*$', '', t)   # titulo, ambas grafias
+    # CORRECCION c42: anclar a una NOTA de copyright real (con año), no a cualquier linea
+    # que empiece por "copyright". El regex viejo  ^\s*copyright\b.*$  BORRA la linea
+    # "COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES..." cuando el ajuste de texto
+    # la deja al principio de linea  =>  941 B en vez de 1020 B, un falso negativo.
+    t = re.sub(r'(?im)^\s*copyright\s*(\(c\)|©)?\s*\d{4}.*$', '', t)
+    norm = ' '.join(t.split())                                               # corte de PALABRAS
+    b = norm.encode('utf-8')
+    res.setdefault((len(b), hashlib.md5(b).hexdigest()[:12]), []).append(fn)
+for k, v in sorted(res.items(), key=lambda x: -len(x[1])):
+    print(f"{k[0]} B / {k[1]} -> {len(v)} fichero(s)")
+```
+
+**Resultado medido en este plano:** con el regex viejo **1.020 B / `b854c0b41057` en 12 de 13**
+(`timd/Propofol` → 941 B). **Con la corrección: 13 de 13**, desde un rango bruto de **1.064–1.119 B**.
+
+📌 **Lo que compra en una propuesta:** decidir en minutos si N repos declaran la MISMA licencia o N
+variantes con el mismo nombre. 🔴 **Y lo que este pase añade: una discrepancia del normalizador NO es
+una anomalía del repo hasta que se diagnostica.** El caso `timd/Propofol` iba camino de publicarse como
+«fichero MIT con la cláusula de responsabilidad truncada» —un hallazgo legal grave y FALSO— y lo salvó
+imprimir **qué líneas borraba el regex** en vez de confiar en el total.
+🔴 **Quien la ejecute debe publicar SU hash junto a SU código: el byte es la constante transportable
+(1.020 B en cuatro industrias); el hash sólo vale con el normalizador al lado.**
+
+### P133 — 🔧 **Receta de censo: la familia ARTEFACTO/FORMATO no es opcional**
+
+**Por qué entra:** en este pase, **diez consultas clínicas encontraron 1 de los 11 repos de
+infraestructura del plano** (`Trend 204`). Los otros diez —**215★, el 35,7 % de la masa**— eran
+invisibles.
+
+**Receta, cuatro familias por plano, siempre las cuatro:**
+
+1. **ESPECIALIDAD** — `anesthesiology`, `radiotherapy`, `nephrology`…
+2. **ÓRGANO / ESTRUCTURA** — `airway`, `kidney`…
+3. **PROCEDIMIENTO** — `intubation`, `brachytherapy`, `dialysis`…
+4. **ARTEFACTO / FORMATO / NORMA** — `11073`, `SDC`, `DICOM-RT`, `HL7`, `FHIR`, `etCO2`, `DVH`.
+   **Aquí vive la infraestructura, y no casa NINGUNA de las tres primeras.**
+
+**Más dos controles que esta KB ya pagó por aprender:**
+
+- **Pareja latina acentuada/lisa** (`42-P9`, 8/8): `cirugía`=0 / `cirugia`=250, `oxígeno`=0 /
+  `oxigeno`=132. **Sin la grafía lisa se fabrica una región vacía.**
+- **Corpus e índice en pareja** (`c41` aviso (d)): la virginidad en el corpus y la limpieza en el índice
+  son medidas independientes. En este plano **convergieron las dos por primera vez**, y por eso se pudo
+  censar sin desambiguador.
+
+🔴 **Y la regla 8, que nace aquí: antes de declarar un plano virgen, `grep -n` y clasificar cada hit por
+ROL.** En este pase **las 22 apariciones de los tokens de anestesia eran metatexto de la propia KB**
+(`Trend 202`) — el plano estaba virgen y el recuento decía que no.
