@@ -6698,3 +6698,68 @@ Medicine at Mount Sinai. **Un censo que cuente ★ sin leer READMEs lo presenta 
    paciente» y «existencia de dataset público» siguen confundidos. **Lo discriminaría un plano de
    permiso ANCHO y dataset CERRADO — la salud DENTAL ya está censada (`c37`), así que el candidato
    limpio es la SALUD MENTAL COMUNITARIA o la PODOLOGÍA.** Lo coge `c44`, no éste.
+
+---
+
+## Pase 2026-12-16 (c44) — tendencias de industria y del plano de la **DEGLUCIÓN**
+
+### A. Industria (las 8 búsquedas que el prompt exige, lanzadas ANTES del sello — ver `compose/predictions_c44.md`)
+
+| hallazgo | fuente y su naturaleza | lo que cambia en una propuesta |
+|---|---|---|
+| **El gasto en IA sanitaria se declara en 3,7 B USD, ×2,5 interanual, y la sanidad se describe como el mayor mercado vertical de la IA**; **42 % de las organizaciones sanitarias con herramientas de IA de dominio, frente al 22 % en 2025** | **Menlo Ventures** (*2026: The State of AI in Healthcare*) — **capital riesgo, no supervisor** | El salto 22 %→42 % es el argumento de urgencia; **pero la fuente vende el mercado que mide y hay que decirlo** |
+| **De piloto a infraestructura embebida**: la IA deja de ser complemento y se integra nativamente en el EHR | varias consultoras y blogs de proveedor, coincidentes | Confirma la lectura de arquitectura de `verticals/solutions.md` §c44: **el encargo es un MÓDULO sobre un EHR existente**, no una plataforma nueva |
+| **Los agentes que llegan a escala de producción lo hacen en lo ADMINISTRATIVO** (agenda, facturación), no en lo clínico | mismo bloque de fuentes | **Es el contraargumento directo a vender cribado clínico automático** — y encaja con el 33 % de infraclasificación de `iddsi-open` |
+| **Los sistemas de salud empiezan a COMPRAR software de gobernanza de IA**, mientras la gobernanza del mercado amplio sigue inmadura | análisis de experto (Wolters Kluwer) | La gobernanza es **línea de presupuesto propia ya en 2026**, no un anexo |
+| **FDA: el *Predetermined Change Control Plan* permite que un dispositivo de IA/ML se actualice tras comercializar, dentro de límites declarados** | marco FDA, citado por varias fuentes secundarias | Es **la pieza que hace viable el reentrenamiento** de un clasificador clínico en NA |
+
+### B. El plano de la deglución
+
+**`Trend 217` — 🥇🥇🥇 LA NEGATIVA PUBLICADA COMO ENTREGABLE.** `rayc0/iddsi-open` pre-registra puertas de
+seguridad, las falla y **publica el fallo reteniendo los pesos**: **33 % de infraclasificación peligrosa**
+(predecir una textura MÁS SEGURA que la real) y **κ = 0,1062 / 0,2766 entre los dos jueces VLM que
+fabricaron sus propias etiquetas, con acuerdo del 31,0 % sobre n = 575** — apenas por encima del ~20 % del
+azar con 5 clases. ⇒ **Primera vez en 44 pases que el activo más valioso de un plano es la prueba de que
+el atajo no funciona.** 📌 **En una propuesta esto sustituye a un piloto de 3 meses: el cliente pide
+«nivel IDDSI desde una foto del plato» y existe la medición publicada de que hoy no se puede, con n y κ.**
+
+**`Trend 218` — 🥇🥇 EL ESTADO «SIN LICENCIA» NO ES EL SUELO: HAY UNO PEOR, Y ES PROSA.**
+`cerr/CT_SwallowingAndChewing_DeepLabV3` no tiene fichero de licencia y su README declara «GNU-GPL» más
+**«No Clinical Use», «No Commercial Use» y «Dual Licensing»**. **Un censo de ficheros lo lee como
+permisivo de hecho; un censo de nombres lo lee como GPL; las dos lecturas son falsas.** ⇒ **Cuando no hay
+fichero hay que leer el README antes de escribir «sin licencia».**
+
+**`Trend 219` — 🥇🥇🥇 `in:name` NUNCA ACOTÓ AL NOMBRE DEL REPO: ACOTA A `owner/repo`.**
+Control positivo y negativo en `compose/predictions_c44.md` §0. **Suelo de contaminación por handle
+medido: 40,7 % de la masa de ★ en `swallow`, 0,0 % en `dysphagia`, `hearing`, `audiogram` y `dental`.**
+📌 **Y la regla que lo gobierna NO es la longitud del token —la regla heredada— sino si la palabra es una
+que una PERSONA o una ORGANIZACIÓN adoptaría como NOMBRE.** Replicado fuera de muestra el mismo pase:
+`aspiration` (palabra corriente) **4/30 y 1,6 %** de la masa; `deglutition` (clínica) **0/3 y 0 %**.
+⚠️ **El suelo predice PRESENCIA, no MAGNITUD: 40,7 % y 1,6 % son el mismo veredicto con dos órdenes de
+diferencia.** 🔴 **Y la confirmación más limpia llegó por accidente: existe una organización de GitHub
+llamada literalmente `Swallowing` (`Swallowing/AHI`, BSD-3-Clause, detector de índice apnea-hipopnea),
+que entró en el censo por el nombre del DUEÑO y no es del plano** — es decir, **hasta un término clínico
+puede ser adoptado como nombre de organización, así que la regla nueva acota el riesgo, no lo elimina.**
+
+**`Trend 220` — 🥇🥇 «DATASET ABIERTO/CERRADO» NO ES PROPIEDAD DE UN PLANO, SINO DE UNA MODALIDAD DENTRO
+DE ÉL.** El plano se eligió por tener dataset CERRADO (VFSS y FEES son vídeo clínico con PHI, y **no hay
+challenge MICCAI de deglución**, al contrario que en dental, donde los dos mayores activos nacen de
+`3DTeethSeg` y `DENTEX`). **Pero tres repos del censo están construidos sobre los ficheros públicos
+*Sample Adult* del NHIS 2022 y 2025 (CDC/NCHS).** ⇒ **La imagen está cerrada y la ENCUESTA está abierta,
+en el mismo plano y el mismo año.** 📌 **El eje heredado está mal especificado: hay que preguntarlo por
+modalidad (imagen / señal / encuesta / registro), no por plano.**
+
+**`Trend 221` — 📐 LOS RECUENTOS DE `search/repositories` NO SON MONÓTONOS.** `c39` midió
+`audiogram in:name` = **304**; hoy el mismo token da **303**. **Un canal puede ENCOGER entre pases**
+(borrados, renombrados, repos privatizados). ⇒ **Comparar recuentos de dos pases sin declarar la fecha es
+comparar dos universos distintos**; la diferencia es pequeña aquí, pero el supuesto de monotonía queda
+refutado y no hay que volver a usarlo.
+
+**`Trend 222` — 🔴 LA ESPECIE CONTAMINANTE TAMBIÉN VIVE DENTRO DE LOS REGEX DE ESTA KB, NO SÓLO EN EL
+ÍNDICE DE GITHUB.** El predicado de `44-P2` buscaba benchmark público con
+`/physionet|miccai|kaggle|challenge|open.?dataset|nhanes/i` y **sus dos únicos aciertos fueron falsos
+positivos de la palabra corriente**: un encabezado `## Challenges & Optimizations` y un premio
+(*«Hong Kong Social Enterprise **Challenge** Champion (2020)»*). **Mientras tanto se le escapó el dataset
+público de verdad (NHIS), porque sellé `nhanes` y no su hermano de la misma familia del NCHS.** ⇒ 📌 **La
+disciplina ortográfica que esta KB aplica a las consultas de GitHub desde hace 27 pases NO se estaba
+aplicando a sus PROPIOS predicados. Es un sitio nuevo donde buscar el mismo error.**

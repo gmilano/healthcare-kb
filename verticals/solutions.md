@@ -1775,3 +1775,30 @@ de fabricante sin leer los dueños sobrevalora sistemáticamente a los que reclu
 | [Automate-Medical/pft-ig](https://github.com/Automate-Medical/pft-ig) | 🔴 sin licencia | 3★, 2025-03-08 | **el esquema HL7 FHIR del informe de PFT** — se lee como especificación, no se bifurca |
 | [hemangyadav/oscillometry-reference](https://github.com/hemangyadav/oscillometry-reference) | 🔴 sin fichero | 0★, 2026-09-29 | calculadora de referencia para **Jaeger IOS, Resmon Pro FOT y tremoflo AOS**; *«research use only»* |
 | [Vanne11/FisioAccess](https://github.com/Vanne11/FisioAccess) | ✅ MIT | 1★, **2026-12-01** | el único chasis permisivo vivo de adquisición de señal del plano |
+
+---
+
+## Pase 2026-12-16 (c44) — plataformas donde la disfagia **se trata de verdad**: la residencia de mayores, no el hospital
+
+El plano agéntico de la disfagia no tiene plataforma propia (ver `agents/top.md` §c44: 123 repos, 22★).
+**Pero el cuidado deglutorio ocurre dentro de un sistema que SÍ existe y SÍ es desplegable:** el EHR/ERP
+de larga estancia, el expediente hospitalario y la base de datos de alimento. **Licencias por BYTES.**
+
+| Plataforma | Licencia (bytes) | ★ · push | Por qué es la base correcta para un encargo de disfagia |
+|---|---|---|---|
+| [`claudiumio/geronticare`](https://github.com/claudiumio/geronticare) | ✅ **MIT** (1.070 B, `Copyright (c) 2026 Claudio Rocha`) | 4★ · **2026-11-19** | 🥇🥇 **LA PIEZA LATAM DEL PASE, Y ESTÁ DOCUMENTADA DENTRO DEL REPO.** *«Open-source geriatric care platform for **ILPIs** — EHR today, ERP for long-term care tomorrow»*, con **`README.pt-BR.md` y portada bilingüe 🇧🇷**. **ILPI = *Instituição de Longa Permanência para Idosos*, el término REGULATORIO brasileño** ⇒ ubicación regional probada por vocabulario normativo, no por el apellido del dueño. **Es MIT, está vivo, y es exactamente donde se registra una dieta de textura modificada** |
+| [`IanHead/CareLibre`](https://github.com/IanHead/CareLibre) | ⚠️ **AGPL-3.0** (34.523 B) | 0★ · **2026-11-27** | Gestión de cuidado para proveedores **australianos de discapacidad (NDIS) y aged care**, documentado en la primera línea del README ⇒ **APAC probado en repo**. Backend REST + PostgreSQL con cliente de escritorio aparte. 🔴 **AGPL: si se ofrece como servicio hay que publicar el fork. Decide la arquitectura en la semana uno, no en el mes seis** |
+| [`openemr/openemr`](https://github.com/openemr/openemr) | ⚠️ **GPL-3.0** (35.147 B) | **5.700★** · **2026-12-16** | El EHR abierto más desplegado. **Push el día del pase.** Copyleft ⇒ enlazado limpio sí, fork publicable obligatorio |
+| [`openmrs/openmrs-core`](https://github.com/openmrs/openmrs-core) | ✅ **Mozilla Public License 2.0 POR BYTES** (18.199 B) — 🔴 **la API decía `NOASSERTION`** | **2.024★** · **2026-12-15** | **Corrección de metadato nº 2 del pase.** MPL-2.0 es copyleft **por fichero**, no por obra ⇒ **mucho más compatible con módulo propietario que GPL**, y esa distinción cambia el presupuesto |
+| [`openfoodfacts/openfoodfacts-server`](https://github.com/openfoodfacts/openfoodfacts-server) | ⚠️ **AGPL-3.0** | **1.228★** · **2026-12-15** | 🥇 **La capa de DATO DE ALIMENTO, que es la mitad del problema IDDSI que nadie del plano clínico toca.** Un nivel IDDSI es una propiedad del PLATO, no del paciente |
+| [`openfoodfacts/smooth-app`](https://github.com/openfoodfacts/smooth-app) | ✅ **Apache-2.0** | **1.479★** · **2026-12-15** | Cliente móvil permisivo sobre esa misma base ⇒ **la vía incorporable del lado del alimento** |
+| [`teggles3/AtlasCare-EHR-eMAR`](https://github.com/teggles3/AtlasCare-EHR-eMAR) | 🔴 **SIN FICHERO DE LICENCIA** | 0★ · 2026-04-01 | EHR/eMAR *«built by caregivers»*. Citado por completitud del censo: **sin licencia ⇒ no reutilizable** |
+
+**7 plataformas reales, 7 filas.**
+
+⇒ 🥇 **LA LECTURA DE ARQUITECTURA: el plano clínico de la disfagia es permisivo-pero-vacío (2 Apache, 22★
+en total) y la capa de PLATAFORMA donde se usaría es viva-pero-copyleft (GPL, AGPL, MPL).** La única
+combinación viva + permisiva + desplegable del conjunto es **`geronticare` (MIT, 4★, LATAM)** y
+**`smooth-app` (Apache-2.0, 1.479★)**. 📌 **Para una studio esto define el encargo: no se construye una
+plataforma de disfagia, se construye un MÓDULO de textura/IDDSI encima de un EHR de larga estancia que ya
+existe — y la licencia de ESE EHR, no la del módulo, decide si el resultado se puede vender.**

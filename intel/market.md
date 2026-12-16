@@ -1509,6 +1509,43 @@ radioterapia (ni OSFI ni reguladores provinciales, celda vacía).** Aquí **el T
 publica dos activos y McGill (BIAPT) uno** ⇒ **un encargo canadiense SÍ se puede presupuestar con esta
 celda**, al menos del lado del código. 🔴 **Del lado regulatorio sigue sin medirse: no se localizó
 instrumento de Health Canada en este pase. Hueco declarado.**
+
+#### Pase 2026-12-16 (c44) — plano de la **DEGLUCIÓN**: NA se lleva el **DATO** y la **REGLA**, y no tiene código
+
+🥇 **NA es la única región que aporta DATOS PÚBLICOS a este plano, y lo hace por la vía de la ENCUESTA, no
+de la imagen.** Los ficheros públicos *Sample Adult* del **NHIS (National Health Interview Survey,
+CDC/NCHS) de 2022 y 2025** incluyen dificultad deglutoria autodeclarada, y **tres repos del censo están
+construidos sobre ellos**: [`benlabeit/nhis-swallowing-2022-2025`](https://github.com/benlabeit/nhis-swallowing-2022-2025),
+[`benlabeit/nhis2025-swallowing-loneliness`](https://github.com/benlabeit/nhis2025-swallowing-loneliness)
+(push **2026-12-10**, el más fresco del plano) y
+[`geroscience-ship-it/nhis-swallowing-care-use`](https://github.com/geroscience-ship-it/nhis-swallowing-care-use)
+(**MIT**, 1.068 B → 1.020 B). **Ninguno declara afiliación institucional** ⇒ **la región se ubica por la
+FUENTE DEL DATO, no por el autor, y se dice así.**
+
+**Regulación medida este pase** (todo de rastreadores jurídicos y marcos publicados, no de prensa):
+- **FDA:** el *Predetermined Change Control Plan* permite que un dispositivo de IA/ML **se actualice tras
+  comercializar dentro de límites declarados** ⇒ es la pieza que hace presupuestable el reentrenamiento.
+- **Los estados son la capa activa, no el federal:** **más de 240 proyectos de ley sobre IA sanitaria en 43
+  estados hasta mediados de 2026** según el rastreador de Manatt (⚠️ **otro recuento del mismo despacho da
+  46 proyectos en 27 estados con siete promulgados: la discrepancia se publica, no se promedia**).
+  **Alabama, Colorado, Georgia y Minnesota** prohíben al pagador **denegar una autorización previa sólo con
+  IA sin revisión humana**; **Maine** limita la IA en terapia; **Luisiana y Rhode Island** exigen avisar al
+  paciente cuando la IA graba la consulta; **Texas (TRAIGA)** y **California (AB 489)** en vigor desde el
+  **1 de enero de 2026**.
+- **Acreditación:** la guía *Responsible Use of AI in Healthcare* de **The Joint Commission con CHAI** es
+  **el primer marco formal de IA responsable de un organismo acreditador estadounidense**, con
+  certificación voluntaria prevista.
+
+🥇 **LA OPORTUNIDAD, Y ENCAJA CON LA ARQUITECTURA QUE EL PLANO OBLIGA:** el cribado deglutorio vive en la
+**residencia asistida y el *skilled nursing facility***, donde la acreditación de The Joint Commission
+muerde. **La arquitectura «el sistema propone y se ABSTIENE, el profesional firma»** —obligada por el 33 %
+de infraclasificación peligrosa medido en `rayc0/iddsi-open`— **es exactamente lo que pide un marco de uso
+responsable con revisión humana.** El entregable es el **expediente de evidencia por decisión** (versión de
+modelo, entradas, resultado de abstención, firma del profesional) como artefacto auditable.
+
+🔴 **HUECO DECLARADO — CANADÁ:** no se localizó instrumento de **Health Canada** ni de regulador provincial
+específico de IA en disfagia, logopedia o cuidado de larga estancia en este pase. **Un encargo canadiense
+NO se puede presupuestar con esta celda.**
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -2956,6 +2993,41 @@ push 2026-10-27 (`Trend 205`).
   registra 33.175 solicitudes de producto sanitario frente a 17.549 certificados emitidos.** ⇒ **Vender
   en EMEA lo que NO es dispositivo —simulación, formación, el acta, la analítica retrospectiva— es la
   jugada de baja fricción, y conviene separarla en otro presupuesto de lo que sí requiere certificado.**
+
+#### Pase 2026-12-16 (c44) — plano de la **DEGLUCIÓN**: EMEA aporta **un** activo, es de estudiantes, y la regulación acaba de regalar un año
+
+🔴 **Todo el código EMEA on-plane de este plano es UN repositorio:**
+[`IEEE-EMBS-E-JUST-SBC/DysphagiaGuard`](https://github.com/IEEE-EMBS-E-JUST-SBC/DysphagiaGuard)
+— **Apache-2.0** (11.357 B canónico), **1★**, push **2026-08-28**. **Afiliación DOCUMENTADA dentro del
+README: *Mechatronics Engineering, Egypt-Japan University of Science and Technology (E-JUST)*** ⇒ es la
+única ubicación EMEA del plano probada en repo, y es **un capítulo estudiantil de la IEEE EMBS**, no una
+empresa ni un organismo de norma. **EMEA es, en este plano, un trabajo de universidad.**
+
+**Regulación medida — y la medición cambió respecto a lo que esta KB tenía:**
+- 🥇 **El *Digital Omnibus on AI* (Reglamento (UE) 2026/1744) entró en vigor el 27 de julio de 2026 y
+  RETRASÓ las obligaciones de alto riesgo.** Para la IA **embebida en productos regulados — los productos
+  sanitarios con IA entre ellos — la fecha pasa del 2 de agosto de 2027 al 2 de agosto de 2028.** Los
+  sistemas autónomos de alto riesgo del Anexo III pasan del **2 de agosto de 2026 al 2 de diciembre de
+  2027**. ⚠️ **Parte de las fuentes recuperadas describe la PROPUESTA previa a la adopción; las fechas hay
+  que contrastarlas contra el Diario Oficial antes de escribirlas en un contrato.**
+- **Lo que YA aplica:** deberes de transparencia del **artículo 50 desde el 2 de agosto de 2026**,
+  obligaciones de proveedor de IA de propósito general desde agosto de 2025, prohibiciones del artículo 5
+  desde febrero de 2025.
+- **Alcance:** la IA que **es** producto sanitario o va embebida en uno bajo **MDR/IVDR es automáticamente
+  de alto riesgo** (MDR clase IIa, IIb y III, y clase I estéril o con función de medición). **Solapamiento
+  MDR/AI Act: lo ya evaluado bajo MDR no debería exigir una evaluación de conformidad específica de IA si
+  los requisitos equivalentes ya se valoraron.**
+
+🥇 **LA JUGADA, Y ES DE ENCUADRE:** un sistema que **propone y se abstiene**, con el nivel IDDSI **firmado
+por un profesional** y el *flow test* físico como autoridad, **se defiende mejor como herramienta de apoyo
+que como dispositivo de diagnóstico**; un clasificador que emite el nivel por sí solo cae de lleno en el
+alto riesgo. **Y el aplazamiento a 2028 es la ventana comercial: hay un año más de margen del que esta KB
+tenía apuntado.** 📌 **Separar en el presupuesto lo que es apoyo de lo que requiere certificado, como ya se
+concluyó para radioterapia en EMEA.**
+
+🔴 **HUECO DECLARADO:** no se localizó ningún instrumento europeo específico de **disfagia, logopedia o
+textura de dieta** (ni norma, ni guía de agencia, ni registro). La **ESSD** (sociedad europea del tema)
+**no aparece con activo abierto alguno en GitHub** en el censo de cuerpo de norma de `44-P3`.
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -4412,6 +4484,45 @@ propio nombre del repo**).
 Seúl, pero su repositorio NO declara afiliación y `gh api users/{login}` lleva SEIS pases denegado**
 (`42-P10`). ⇒ **Queda SIN UBICAR en la aritmética regional, pese a ser el activo PK/PD más limpio del
 plano.** **Es el coste de la regla, pagado a la vista.**
+
+#### Pase 2026-12-16 (c44) — plano de la **DEGLUCIÓN**: 🥇🥇🥇 **APAC gana el plano en sustancia, y lo gana un PROVEEDOR DE COMIDA, no una universidad ni un organismo de norma**
+
+**Los DOS activos más importantes del plano son del mismo actor de Hong Kong, y la afiliación está
+DOCUMENTADA dentro del repo** (no inferida del handle, que `gh api users/{login}` sigue sin permitir
+comprobar — `44-P11`, octavo pase):
+
+| activo | licencia (bytes) | qué es |
+|---|---|---|
+| [`rayc0/iddsi-open`](https://github.com/rayc0/iddsi-open) | **Apache-2.0** (10.374 B; la API decía `NOASSERTION`) | Clasificación de nivel IDDSI desde foto, **con los pesos y el dataset RETENIDOS a propósito** y el fracaso publicado: **33 % de infraclasificación peligrosa, κ = 0,1062, acuerdo entre jueces 31,0 % sobre n = 575** |
+| [`rayc0/dysphagia-knowledge-hub`](https://github.com/rayc0/dysphagia-knowledge-hub) | **CC-BY-4.0** (18.657 B) | Guía multilingüe de disfagia e IDDSI **más el 護食標準 de Hong Kong**. Afiliación: **CareEZ / Editorial Team Limited (華瓏有限公司), proveedor de comidas de textura modificada con sede en Hong Kong** |
+
+📌 **Lectura que esta KB no había podido hacer antes: en este plano el sustrato abierto no lo produce ni la
+academia ni el regulador, sino la EMPRESA QUE SIRVE LA COMIDA.** Es coherente con el plano —el nivel IDDSI
+es una propiedad del PLATO— y es la contraparte exacta de `openIDL` en seguros (patrocinio institucional
+sin sustrato vivo).
+
+**Y la capa de plataforma también es APAC, documentada:**
+[`IanHead/CareLibre`](https://github.com/IanHead/CareLibre) — **AGPL-3.0** (34.523 B), push **2026-11-27**,
+*«open-source care management platform for **Australian disability (NDIS) and aged care** providers»* en la
+primera línea del README.
+
+**Regulación medida:**
+- **Singapur:** el **MOH y la HSA publicaron la versión 2.0 de las *AI in Healthcare Guidelines* en marzo
+  de 2026**, actualizando las de 2021. **Reparte responsabilidad entre desarrollador, organización que
+  despliega y profesional sanitario, y cubre todo el ciclo de vida** — un análisis lo resume como
+  «menos aprobar productos y más asignar responsabilidad».
+- **Corea del Sur:** descrita como **la primera ley autónoma del mundo para productos médicos digitales**.
+- **Japón:** la *Next-Generation Medical Infrastructure Act* (2023) facilita el uso de datos de salud para
+  IA diagnóstica, y en **agosto de 2026 el Ministerio de Salud seleccionó seis consorcios** para acelerar la
+  comercialización de productos sanitarios con IA (enfermedad cerebral, cáncer, cardiovascular).
+- **Adopción:** una encuesta de 2026 en nueve mercados reporta que **cerca del 70 % de los consumidores usó
+  IA generativa para entender mejor un diagnóstico o un plan de tratamiento**.
+
+🔴 **HUECO DECLARADO, Y ES EL MÁS CARO DEL PASE:** **Japón es la sociedad más envejecida del mundo y el
+嚥下 (deglución) es materia clínica mayor allí**, pero **los cuatro repos de segmentación deglutoria más
+completos del censo (`tsukagoshi56/*`, empujados los cuatro en 48 h de marzo de 2026) NO declaran
+afiliación en el repo**, y con `gh api users/{login}` denegado **NO se les asigna región**. ⇒ **El activo
+de investigación más completo del plano queda SIN UBICAR, y es el coste de la regla, pagado a la vista.**
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -5913,6 +6024,43 @@ autor y lengua, que es el grado de evidencia MÁS DÉBIL que esta KB acepta.** �
 de la ley regional de la flota: una región no es delgada, es delgada EN UN EJE.** La misma LATAM que
 aquí tiene 10★ **es la que acaba de producir la norma de autonomía más explícita del mundo para IA
 clínica** — es delgada en código y GRUESA en regla.
+
+#### Pase 2026-12-16 (c44) — plano de la **DEGLUCIÓN**: 🥇🥇 **LATAM aporta la ÚNICA plataforma viva, permisiva y desplegable del conjunto — y la ubica un término REGULATORIO, no un apellido**
+
+🥇🥇 [`claudiumio/geronticare`](https://github.com/claudiumio/geronticare) — **MIT** (1.070 B, byte-verificado,
+`Copyright (c) 2026 Claudio Rocha`), **4★**, push **2026-11-19**: *«Open-source geriatric care platform for
+**ILPIs** — EHR today, ERP for long-term care tomorrow»*, con **`README.pt-BR.md`** y portada bilingüe.
+**ILPI = *Instituição de Longa Permanência para Idosos*, el término REGULATORIO brasileño para residencia
+de mayores** ⇒ 📌 **la ubicación regional se prueba por VOCABULARIO NORMATIVO dentro del repo, que es una
+vía de atribución nueva en esta KB y más fuerte que el idioma del README: un término de ley nombra una
+jurisdicción, un idioma no.**
+
+**Y es la pieza que importa para el encargo:** la disfagia no se trata en el hospital, se gestiona en la
+residencia — **`geronticare` es el único EHR de larga estancia del censo que es a la vez MIT, vivo y
+desplegable** (frente a `CareLibre` AGPL, `openemr` GPL-3.0 y `openmrs-core` MPL-2.0).
+
+**Regulación medida — y LATAM es, en este plano, la región con la regla MÁS ESPECÍFICA para la
+arquitectura que el plano obliga:**
+- 🥇 **Brasil, Resolución CFM 2.454/2026: clasifica la IA médica por riesgo y exige REGISTRAR su uso en el
+  expediente y COMUNICÁRSELO AL PACIENTE.** ⇒ **Es literalmente el expediente de evidencia por decisión que
+  `P44-2` propone como entregable; en Brasil no es un extra de propuesta, es un requisito.** Un proyecto del
+  Senado para extender la regulación de IA a la salud **sigue pendiente de voto en la Comisión de Asuntos
+  Sociales (CAS)**. **ANVISA** ya cubre el software diagnóstico con IA como producto sanitario.
+- **Colombia, Resolución 1644:** la IA **apoya** el juicio clínico y **no lo sustituye**. La pagadora
+  **ADRES** habría puesto en marcha en julio de 2026 una plataforma de análisis de reclamaciones con IA,
+  supervisada por auditores.
+- **Perú, Decreto Supremo 115-2025-PCM:** **alto riesgo para la IA que orienta cribado, diagnóstico o
+  pronóstico** — ⇒ **un cribado deglutorio automático es alto riesgo en Perú, y por eso la abstención no es
+  cosmética allí.** El MINSA además adoptó una resolución ministerial sobre cómo compra, construye, opera y
+  retira sistemas de IA.
+- **México:** **COFEPRIS** avanzando en software médico y dispositivos con IA; **Colombia y México todavía
+  sin marco comparable al brasileño.**
+
+🔴 **CALIDAD DE LA EVIDENCIA, DECLARADA:** **los números de resolución y las fechas de esta celda provienen
+de blogs sectoriales y rastreadores secundarios, no de gacetas oficiales recuperadas en fuente primaria.**
+Se publican porque son accionables y se marcan porque **hay que contrastarlos contra el diario oficial
+antes de citarlos en una propuesta.** **La barrera estructural que todas las fuentes coinciden en señalar
+es el DATO: expediente en papel o en silos**, que es exactamente lo que `geronticare` ataca.
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -9576,3 +9724,38 @@ este pase demuestra que el dígito NO protege de la subcadena.** Lanzar con cont
 blanco** — este pase acertó así con el blend (`Asthmaphobia`) por sexta vez consecutiva.
 (d) 🔧 **Censar por `sort=updated` ADEMÁS de `sort=stars`** (`P43-3`), o se repite el cementerio de este
 pase.
+
+
+---
+
+## Pase 2026-12-16 (c44) — lectura CRUZADA del plano de la **DEGLUCIÓN**: ninguna región tiene a la vez código, dato y regla
+
+**La aritmética regional de este plano, puesta junta, dice algo que ninguna celda dice sola:**
+
+| región | **código** | **dato público** | **regla específica** |
+|---|---|---|---|
+| **North America** | 🔴 ninguno propio | 🥇 **NHIS 2022/2025 (CDC/NCHS)**, 3 repos | 🥇 estados + Joint Commission/CHAI + PCCP de la FDA |
+| **EMEA** | ⚠️ **uno**, y es un capítulo estudiantil de IEEE EMBS (E-JUST, Egipto) | 🔴 ninguno | 🥇 AI Act + MDR, **con la fecha de alto riesgo aplazada a 2028** |
+| **APAC** | 🥇🥇 **los dos mejores activos del plano** (Hong Kong) + plataforma (Australia) | 🔴 ninguno | ⚠️ Singapur v2.0, Corea, Japón — **sin norma unificada** |
+| **LATAM** | 🥇 **la única plataforma MIT viva y desplegable** (Brasil, ILPI) | 🔴 ninguno | 🥇🥇 **CFM 2.454/2026 exige registrar y comunicar — encaja con la arquitectura obligada** |
+
+⇒ 🥇🥇🥇 **SEXTA CONFIRMACIÓN DE LA LEY REGIONAL DE LA FLOTA, y la más nítida hasta ahora: una región no es
+delgada, es delgada EN UN EJE.** Aquí los tres ejes están **repartidos en tres continentes distintos** y
+**ninguna región los reúne**. 📌 **Consecuencia operativa directa: un encargo de disfagia es NECESARIAMENTE
+multirregional — el dato de prevalencia se saca de NA, el sustrato de código de APAC, la plataforma de
+LATAM, y el encuadre regulatorio de donde esté el cliente.** Esto no es un adorno de propuesta: es la
+razón por la que una studio global puede cotizarlo y un proveedor local no.
+
+🔴 **MONOCULTIVO DE EVIDENCIA, reproducido por tercera industria consecutiva:** de las cuatro celdas
+regionales, **sólo NA y EMEA se apoyan en instrumentos publicados por el propio regulador o acreditador**
+(FDA, Joint Commission/CHAI, Reglamento (UE) 2026/1744, MDR). **APAC y LATAM se apoyan en rastreadores y
+blogs sectoriales**, y las cifras de mercado globales (3,7 B USD, ×2,5; 22 %→42 % de adopción) vienen de
+**capital riesgo que vende el mercado que mide.** **No es razón para descartarlas; es razón para decirlo en
+la propuesta.**
+
+🔴 **Y el hueco transversal del plano, declarado entero: no existe NINGÚN organismo de norma con activo
+abierto.** El censo de cuerpo de norma de `44-P3` (IDDSI.org, ASHA, ESSD) y de proveedor (Nestlé Health
+Science/ThickenUp, Nutricia, Fresenius Kabi, Flavour Creations) **no devolvió un solo repositorio
+permisivo, mantenido y con tracción de ninguno de ellos.** **El marco IDDSI es global y su implementación
+abierta no existe en ninguna región** — lo más cercano es `rayc0/iddsi-open`, que **tiene 0★ y publica que
+su propio clasificador no es seguro.**

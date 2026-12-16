@@ -2720,3 +2720,55 @@ tabla describe un cementerio y lo presenta como catálogo.**
 🔴 **La única implementación GLI permisiva del mundo lleva SIN TOCAR DESDE NOVIEMBRE DE 2020**, y el
 cuerpo que publica la norma (ATS/ERS/GLI) **no publica código: `global lung function initiative`
 devuelve 2 repos y los dos son de la MISMA empresa privada.** Ésa es la base de `43-P5`.
+
+---
+
+## Pase 2026-12-16 (c44) — plano de la **DEGLUCIÓN / DISFAGIA**: el plano donde la licencia modal es la **AUSENCIA**, y donde aparece un **TERCER estado de licencia** que esta KB no tenía catalogado
+
+**Licencias verificadas por BYTES.** 🔴 **Dos correcciones a los metadatos de GitHub en este censo**
+(`openmrs-core` y `rayc0/iddsi-open`, ver abajo y en `verticals/solutions.md`). **El metadato no es la
+licencia** — por cuarta industria consecutiva.
+
+| Repo | Licencia (bytes) | ★ | Push | Qué aporta |
+|---|---|---|---|---|
+| [`DysphagiaAnalysis/Dysphagia-Video-Classification`](https://github.com/DysphagiaAnalysis/Dysphagia-Video-Classification) | 🔴 **SIN FICHERO DE LICENCIA** | **4** | 2021-12-18 | **El activo con más ★ de todo el plano — y son 4.** Clasificación de disfagia sobre vídeo de **ecografía**. Muerto y sin licencia: referencia, no base |
+| [`cerr/CT_SwallowingAndChewing_DeepLabV3`](https://github.com/cerr/CT_SwallowingAndChewing_DeepLabV3) | 🔴🔴 **SIN FICHERO, Y LICENCIA DECLARADA SÓLO EN PROSA DEL README: «GNU-GPL» + «(i) No Clinical Use, (ii) No Commercial Use, (iii) Dual Licensing»** ⇒ **NO es una licencia OSI, diga lo que diga el nombre** | 3 | **2025-10-17** | 🥇 **El activo clínicamente más serio del plano:** autosegmentación DeepLabV3 de **maseteros (izq./der.), pterigoideos mediales, laringe y músculo constrictor faríngeo** en CT. Nace del entorno **CERR** de investigación radiológica. 🔴 **Inutilizable en producto: prohíbe uso clínico Y comercial a la vez** |
+| [`MinghaoSam/SwallowingFunctionAnalysis`](https://github.com/MinghaoSam/SwallowingFunctionAnalysis) | ✅ **MIT** (1.067 B → **1.020 B** normalizado) | 0 | 2024-05-29 | Código oficial de un método de segmentación de **dorso lingual en Cine-MRI** postoperatorio ⇒ la modalidad que nadie más del plano toca |
+| [`ppalineee/SwallowingAppFlutter`](https://github.com/ppalineee/SwallowingAppFlutter) | ✅ **MIT** (1.070 B → **1.020 B**) | 2 | 2021-05-25 | App Flutter de ejercicios deglutorios. **Permisiva, multiplataforma y parada** |
+| [`muhlep/swallowing-meg-connectivity`](https://github.com/muhlep/swallowing-meg-connectivity) | ✅ **MIT** (1.067 B → **1.020 B**) | 0 | **2026-01-07** | Pipeline MATLAB/FieldTrip de conectividad **MEG a nivel de fuente** durante la deglución |
+| [`muhlep/swallowing-burst-analysis`](https://github.com/muhlep/swallowing-burst-analysis) | ✅ **MIT** (1.063 B → **1.020 B**) | 0 | **2026-11-25** | Análisis por eventos de ráfagas oscilatorias corticales. **Mismo autor ⇒ cuenta como un programa de investigación, no dos activos** |
+| [`nestorcalvo/Swallowing_detection`](https://github.com/nestorcalvo/Swallowing_detection) | ✅ **MIT** (1.069 B → **1.020 B**) | 0 | 2024-08-14 | Detección de deglución |
+| [`geroscience-ship-it/nhis-swallowing-care-use`](https://github.com/geroscience-ship-it/nhis-swallowing-care-use) | ✅ **MIT** (1.068 B → **1.020 B**) | 0 | **2026-12-01** | Análisis agrupado de **NHIS** sobre uso de atención en dificultad deglutoria |
+| [`benlabeit/nhis-swallowing-2022-2025`](https://github.com/benlabeit/nhis-swallowing-2022-2025) | 🔴 **SIN FICHERO DE LICENCIA** | 0 | **2026-11-13** | Análisis reproducible de **NHIS 2022 y 2025, Sample Adult**. Su README **respeta explícitamente los términos de uso de NHIS y no redistribuye los ficheros** |
+| [`benlabeit/nhis2025-swallowing-loneliness`](https://github.com/benlabeit/nhis2025-swallowing-loneliness) | 🔴 **SIN FICHERO DE LICENCIA** | 0 | **2026-12-10** | Deglución autodeclarada × soledad, NHIS 2025. **El push más fresco del plano** |
+| [`tsukagoshi56/liquid_swallowing_segmentation`](https://github.com/tsukagoshi56/liquid_swallowing_segmentation) · [`…_meanteacher`](https://github.com/tsukagoshi56/swallowing_segmentation_meanteacher) · [`…_with_ssl_gru`](https://github.com/tsukagoshi56/swallowing_segmentation_with_ssl_gru) · [`…_in_daily_eating_settion`](https://github.com/tsukagoshi56/swallowing_detection_in_daily_eating_settion) | 🔴 **SIN FICHERO DE LICENCIA** (los 4) | 1 c/u | **2026-03-10/11** | **Cuatro repos del mismo dueño empujados en 48 h**: segmentación con *mean-teacher*, con *SSL-GRU*, de líquido, y detección en comida cotidiana. **El programa de investigación más completo del plano. 🔴 Sin afiliación declarada en repo y `gh api users/{login}` denegado ⇒ NO se le asigna región** |
+| [`rayc0/dysphagia-knowledge-hub`](https://github.com/rayc0/dysphagia-knowledge-hub) | ✅ **CC-BY-4.0** (18.657 B) — licencia de **CONTENIDO**, no de código | 1 | **2026-11-15** | 🥇 **La capa de CONOCIMIENTO del plano, y la única con licencia reutilizable:** guía multilingüe de disfagia + IDDSI + **護食標準 de Hong Kong**. Afiliación DOCUMENTADA: **CareEZ / Editorial Team Limited (華瓏有限公司), proveedor de comidas de textura modificada con sede en Hong Kong** ⇒ **APAC probado dentro del repo** |
+| [`Soolmaz-Abbasi/Detection-of-Swallowing-Abnormalities`](https://github.com/Soolmaz-Abbasi/Detection-of-Swallowing-Abnormalities) | 🔴 **SIN FICHERO DE LICENCIA** | 0 | 2025-10-14 | Detección automatizada de anormalidades deglutorias en **FEES pediátrica** |
+
+**13 entradas reales (16 repos contando los cuatro de `tsukagoshi56`), 13 filas.** Mínimo de 5 superado.
+
+### La estructura, medida (no supuesta)
+
+| magnitud | medido |
+|---|---|
+| repos on-plane (clasificados por ROL, no por cadena) | **123** |
+| masa total de ★ del plano | **22** |
+| **sin fichero de licencia** | **100 / 123 = 81,3 %** · **14 de 14 confirmados POR BYTES** en la submuestra |
+| masa ★ permisiva (MIT/Apache/BSD) | **≈ 3 / 22 = 13,6 %** |
+| ficheros MIT recuperados y normalizados | **7 / 7 → 1.020 B / `b854c0b41057`** (rango bruto 1.063–1.077 B) |
+
+🥇🥇🥇 **EL HALLAZGO ESTRUCTURAL: EL PLANO DONDE LA LICENCIA MODAL NO ES PERMISIVA NI COPYLEFT, SINO
+NINGUNA.** 81,3 % sin fichero, con 14/14 confirmados por bytes en dos ramas y seis nombres. **En dental
+(`c37`/`c38`) la ausencia era el hallazgo de tres filas; aquí es la REGLA.** 📌 **Consecuencia directa de
+presupuesto: en este plano la primera semana de cualquier encargo no es técnica, es de SANEAMIENTO
+JURÍDICO — y como casi nada es incorporable, lo barato es escribirlo de cero sobre los dos Apache.**
+
+🥇🥇 **TERCER ESTADO DE LICENCIA, NUEVO EN ESTA KB: LA LICENCIA SÓLO-EN-PROSA CON CLÁUSULAS NO-OSI.**
+Hasta hoy la taxonomía tenía dos estados —**fichero presente** (y se mide por bytes) y **fichero
+ausente**. `cerr/CT_SwallowingAndChewing_DeepLabV3` es un tercero: **no hay fichero, el README declara
+«GNU-GPL copyleft», y acto seguido añade «No Clinical Use», «No Commercial Use» y «Dual Licensing».**
+⇒ **Un censo que sólo mire ficheros lo marca «sin licencia» (permisivo de hecho, en la lectura ingenua) y
+un censo que sólo lea el nombre lo marca «GPL». Las dos lecturas son falsas y la verdadera es la peor de
+las dos: prohíbe exactamente los dos usos que un encargo necesita.** 📌 **Regla añadida al censo: cuando
+no hay fichero, hay que LEER EL README antes de escribir «sin licencia», porque la ausencia de fichero no
+es ausencia de condiciones.**

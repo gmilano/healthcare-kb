@@ -5443,3 +5443,136 @@ sistemáticamente al fabricante que RECLUTA INGENIEROS.**
 particular PUEDE COMPRAR.** Contec (Qinhuangdao, gama baja) tiene **3 repos vivos** —`sp10-spirometer-sdk`,
 `contec-spirometer-ios-app`, `Spirometer_Contec_SP80B` (push 2026-12-12)— y los seis fabricantes premium
 tienen **cero**. **Para un piloto de captura de señal, el banco de pruebas es un Contec, no un COSMED.**
+
+---
+
+## Pase 2026-12-16 (c44) — recetas del plano de la **DEGLUCIÓN**, y el marcador del sobre `c44`
+
+### `P44-1` — 🥇🥇 El módulo IDDSI sobre un EHR de larga estancia (LATAM primero, y por una razón, no por cuota)
+
+**Por qué entra:** es la única combinación **viva + permisiva + desplegable** que el censo encontró, y la
+pieza base está **documentada como brasileña dentro del repo**, no inferida.
+
+**Piezas, todas verificadas por bytes en este pase:**
+1. **Base:** [`claudiumio/geronticare`](https://github.com/claudiumio/geronticare) — **MIT** (1.070 B), 4★,
+   push 2026-11-19. EHR geriátrico para **ILPIs**, con `README.pt-BR.md`.
+2. **Vocabulario de textura:** los **niveles 0–7 de IDDSI** como tabla de referencia propia (la norma es
+   del *IDDSI framework*; **no se vendoriza texto normativo** — ver `P44-3`).
+3. **Dato de alimento:** [`openfoodfacts/smooth-app`](https://github.com/openfoodfacts/smooth-app)
+   (**Apache-2.0**, 1.479★) como cliente, o la API de
+   [`openfoodfacts-server`](https://github.com/openfoodfacts/openfoodfacts-server) (**AGPL-3.0**) **consumida
+   por red, nunca enlazada**, para resolver el producto del plato.
+4. **Cribado a pie de cama:** cuestionario **EAT-10** como formulario, con la puntuación guardada como
+   observación — es el etiquetado que ya usa [`JNRLEE/MicForDysphagia`](https://github.com/JNRLEE/MicForDysphagia).
+5. **Explicación al paciente/cuidador:**
+   [`JNRLEE/swallowing-anatomy-viewer`](https://github.com/JNRLEE/swallowing-anatomy-viewer) (Three.js)
+   — 🔴 **sin licencia: se usa como REFERENCIA DE DISEÑO, no se copia código.**
+
+**Cableado:** `geronticare` guarda el nivel IDDSI prescrito como atributo del plan de cuidado del
+residente → el pedido de cocina se valida contra ese nivel → el producto se resuelve por API de Open Food
+Facts → el EAT-10 periódico dispara reevaluación. **La IA entra sólo en la reevaluación, nunca en la
+prescripción del nivel** (motivo en `P44-2`).
+
+🔴 **Comprobación jurídica de la semana uno, no del mes seis:** `geronticare` MIT y `smooth-app` Apache se
+incorporan; **`openfoodfacts-server` es AGPL y `CareLibre` también** ⇒ si el despliegue es SaaS, esos dos
+se consumen por red o se publica el fork. **`openemr` es GPL-3.0 y `openmrs-core` es MPL-2.0 por bytes**
+(la API decía `NOASSERTION`), **y MPL es copyleft POR FICHERO** ⇒ si el cliente ya tiene OpenMRS, el
+módulo propietario es viable; si tiene OpenEMR, no de la misma manera.
+
+### `P44-2` — 🥇🥇🥇 Vender el HALLAZGO NEGATIVO: la abstención calibrada como producto
+
+**Por qué entra:** todo cliente de este plano pide lo mismo —*«sácame el nivel IDDSI de una foto del
+plato»*— y **existe la medición publicada de que hoy no se puede**, con n y κ.
+
+**Pieza:** [`rayc0/iddsi-open`](https://github.com/rayc0/iddsi-open) — **Apache-2.0** (10.374 B).
+**Lo que SÍ se incorpora:** la **abstención calibrada** (devuelve *«unclear — perform physical test»* y
+nunca un veredicto) y el **grader de flow-test**.
+**Lo que NO existe y no se puede pedir:** los pesos y el dataset, **retenidos a propósito por el autor**.
+
+**Los tres números que se llevan a la reunión:**
+- **33 %** de infraclasificación peligrosa (predecir textura MÁS SEGURA que la real) ⇒ el modo de fallo
+  es el que mata, literalmente: aspiración.
+- **κ = 0,1062** sin ponderar / **0,2766** ponderada cuadrática, acuerdo **31,0 %** sobre **n = 575**
+  entre los dos jueces VLM que generaron las etiquetas ⇒ **el patrón de medida es ruido**.
+- **2 de 587** eventos del dataset serían redistribuibles limpiamente ⇒ **el cuello de botella es de
+  LICENCIA DE IMAGEN, no de modelo.**
+
+**La arquitectura que esto dicta:** el sistema **propone** y **se abstiene**; el nivel IDDSI lo **firma un
+profesional**; el *flow test* físico sigue siendo la autoridad. **Eso es vendible hoy. Un clasificador
+autónomo no lo es, y ahora hay cifra para decirlo sin discutir.**
+
+### `P44-3` — ⛔ Antirreceta: las dos formas de heredar un problema jurídico en este plano
+
+1. **No empaquetar [`cerr/CT_SwallowingAndChewing_DeepLabV3`](https://github.com/cerr/CT_SwallowingAndChewing_DeepLabV3).**
+   Es el modelo clínicamente más serio del censo (maseteros, pterigoideos, laringe, constrictor faríngeo
+   en CT) y **no tiene fichero de licencia**; su README declara «GNU-GPL» **más «No Clinical Use», «No
+   Commercial Use» y «Dual Licensing»**. **Prohíbe exactamente los dos usos del encargo.** Se cita en la
+   bibliografía; no entra en el repositorio.
+2. **No vendorizar el texto del marco IDDSI ni los descriptores de nivel.** Es el mismo error que `c37`
+   documentó con los descriptores de la ADA en dental (`Trend 174`): **el framework es de su organismo**.
+   Se implementa la LÓGICA de niveles y se referencia la norma; **no se copia la tabla**.
+3. **No leer «sin fichero de licencia» como «sin condiciones».** Regla nueva de este pase (`Trend 218`).
+
+### `P44-4` — 🔧 Receta de censo, con dos correcciones a instrumentos que esta KB llevaba 27 pases usando
+
+```bash
+# 1) in:name NO acota al nombre del repo: acota a owner/repo. Control obligatorio:
+gh api -X GET search/repositories -f q="repo:OWNER/REPO TOKEN in:name" --jq '.total_count'
+#    si da 1 y el nombre del repo no contiene TOKEN, el match es POR HANDLE.
+# 2) Cuantificar el suelo de handle antes de fiarse de cualquier total_count:
+#    bajar los 30 primeros y contar los que NO llevan el token en la mitad derecha de full_name.
+# 3) Antes de escribir "sin licencia", LEER el README: la licencia puede estar en prosa, con riders.
+```
+
+**🔴 TERCERA APARICIÓN DEL MISMO ERROR DENTRO DEL PROPIO INSTRUMENTO, en el auditor de higiene.** El
+auditor de tablas de este pase marcó 2 filas vacías y 1 cabecera-como-dato. **Las tres eran FALSOS
+POSITIVOS SUYOS:** las «filas vacías» eran las barras verticales de un **diagrama ASCII dentro de un
+bloque de código cercado**, y la «cabecera-como-dato» era una **tabla TRANSPUESTA** cuya primera columna
+lleva etiquetas de fila (`| Licencia | … |`), que es correcto. **Se corrigió el AUDITOR, no el contenido:**
+(a) saltar bloques cercados por ```` ``` ````, (b) marcar cabecera-como-dato **sólo si TODAS las celdas son
+etiquetas genéricas**, no sólo la primera. **Resultado limpio sobre la KB entera: 4.246 filas de datos,
+712 separadores, 0 filas vacías, 0 cabeceras-como-dato.** 📌 **Junto con `Trend 222` (el regex del
+predicado) y `44-P7` (26 pases midiendo acrónimos sobre cadenas), son TRES instrumentos propios que
+cometían en 2026-12-16 el mismo error que esta KB lleva 44 pases cazando en el índice de GitHub. El sitio
+menos auditado de esta KB no es el dato: es el medidor.**
+
+**Medido hoy:** suelo de handle **40,7 %** de la masa de ★ en `swallow`, **1,6 %** en `aspiration`,
+**0,0 %** en `dysphagia`, `hearing`, `audiogram` y `dental`. **Lo que predice el suelo no es la LONGITUD
+del token sino si la palabra es adoptable como NOMBRE de persona u organización** — y `Swallowing/AHI`
+prueba que hasta un término clínico puede serlo.
+
+### Marcador del sobre `c44` — **se publica entero, aciertos y fallos**
+
+| id | veredicto | medición |
+|---|---|---|
+| `44-P1` | ✅ **ACIERTA** | **81,3 %** sin fichero de licencia (100/123), **14 de 14 confirmados POR BYTES** en dos ramas y seis nombres; masa ★ permisiva **13,6 % < 25 %**. Umbral sellado: ≥ 60 % y < 25 % |
+| `44-P2` | 🔴 **FALLA, y falla DOS VECES** | **(a) Por la letra:** el regex sellado dio 2 aciertos, **los dos falsos positivos de la palabra corriente «Challenge»**. **(b) Por el fondo:** el dataset **NO está cerrado** — 3 repos sobre ficheros públicos **NHIS 2022/2025**, que el regex no vio porque sellé `nhanes` y no `nhis`. ⇒ **El encargo de desconfundido que dejó `c43` queda SIN CUMPLIR, y se dice** (`Trend 220`, `Trend 222`) |
+| `44-P3` | ⚠️ **ACIERTA POR LA LETRA, Y LA LETRA ES EL PROBLEMA** | 0 repos cumplen permisivo ∧ push ≤ 12 m ∧ **≥ 2★**. Pero `rayc0/iddsi-open` **cumple los dos primeros y tiene 0★** ⇒ **el suelo de ★ escondió el activo más importante del plano. SEGUNDO pase consecutivo en que el suelo de estrellas es un FILTRO DE MUERTE** (`c43` lo tituló; aquí se replica fuera de muestra) |
+| `44-P4` | 🔴 **FALLA** | La especie sellada (sustantivo abstracto de superación) **está presente** —3 de 10: capa moral de ACE, preparación de entrevistas, cartas de presentación— **pero NO domina**: el 91 % de la masa de ★ de la cabeza es **`prom3theu5/aspirational-manifests` (909★), que es .NET *Aspire*, especie MARCA, ya censada.** Y había **1 on-plane** (`cduvallet/aspiration-analysis-public`, microbioma aerodigestivo), así que el conjunto «0 on-plane» falla también. 📌 **Lección que corrige el arreglo de `financial` 40: sellar la especie y dejar el ejemplar en blanco NO resuelve nada, porque el fallo nunca fue nombrar el ejemplar — fue predecir la DOMINANCIA. Hay que sellar la especie como PRESENTE (≥ 1 en los 10 primeros), no como dominante: quién domina un canal contaminado lo decide el mayor producto de software ajeno que comparta la cadena, y eso no es predecible desde el lado clínico.** |
+| `44-P5` | ✅ **ACIERTA** (como NO-MEDIDO, que era el sello) | `deglutição` = 0 **y** `degluticao` = 0 ⇒ **sin control positivo**; `disfagia` (9 hits) **no tiene variante acentuada**. **El instrumento de diacríticos no es medible en este plano y se publica así, en vez de cobrarse el 0 como confirmación** |
+| `44-P6` | ✅ **ACIERTA fuera de muestra** | `aspiration` **4/30, 1,6 %** de ★ (> 0) · `deglutition` **0/3, 0 %**. ⚠️ **Refinamiento honesto: predice presencia, no magnitud** |
+| `44-P7` | 🔴 **FALLA, y es el fallo más instructivo del pase** | Sellé que la racha del acrónimo se rompía porque la cabeza de `iddsi in:name` es **6/6 on-plane por nombre y descripción**. **Leí los README después: la cabeza, `JoTsav/IDDSI` (MIT, 1★), es un «IDDSI **Authentication Microservice**» de Spring Boot — registro de usuario, verificación por email y login.** No implementa IDDSI en absoluto. ⇒ **La racha NO se rompe: el pase 27 cae como los 26 anteriores.** 📌 **Y el instrumento más viejo de esta KB queda corregido: la limpieza de un acrónimo se juzga por el CONTENIDO del README, no por nombre+descripción. 26 pases de «contaminación de acrónimo» se puntuaron sobre cadenas.** |
+| `44-P8` | ⚠️ **ACIERTA, DÉBIL, y la debilidad se declara** | 3 de los 6 primeros de `iddsi in:name` comparten cohorte documentado (`Njabulo111/IDDSI` descrito «TeamI», `Njabulo111/IDDSI-APP`, org `TeamI2025/IDDSI-APP`), **todos a 0★**, y el README dice *«IDDSI APP FOR THIRD YEAR 2025 BENG ELECTRICAL AND ELECTRONIC ENGINEERING»* sobre plantilla Flutter por defecto. 🔴 **Pero son sólo DOS dueños distintos, no tres: el predicado contaba repos y debió contar dueños** |
+| `44-P9` | ✅ **ACIERTA** | 4 bloques regionales escritos en `intel/market.md`, con hueco DECLARADO donde no hubo hallazgo |
+| `44-P10` | ✅ **ACIERTA, 7/7** | Los **7** ficheros MIT recuperados del plano colapsan a **1.020 B / `b854c0b41057`** con el normalizador commiteado, desde un rango bruto de **1.063–1.077 B**. **Denominador declarado: 7 recuperados, no inflado a 10.** Quinta industria en que el byte 1.020 aguanta |
+| `44-P11` | ✅ **ACIERTA** | `gh api users/JoTsav` ⇒ **HTTP 403**, *«sessions are bound to their configured repositories»*. **Octavo pase.** Toda ubicación regional de este pase se apoya en afiliación documentada DENTRO del repo |
+| `44-P12` | ✅ **ACIERTA** | `ali-fadoo/DysphagiaSense`, push **2026-03-23**: *«screening tool only… it is not a medical device, does not constitute a diagnosis, and has not been clinically validated»*. Tercera réplica de `Trend 205` |
+| `44-P13` | ✅ **ACIERTA** | `audiogram in:name` = **303** hoy frente a **304** medido por `c39`. **Los recuentos no son monótonos** (`Trend 221`) |
+
+**Marcador: 8 aciertos (2 con reserva declarada), 3 fallos publicados, 1 no-medido declarado como tal, 1 acierto-por-la-letra que se publica como problema del predicado.**
+🔴 **Los tres fallos (`44-P2`, `44-P4`, `44-P7`) valen más que los ocho aciertos, porque los tres corrigen
+instrumentos HEREDADOS en vez de añadir datos: el regex propio contaminado, el arreglo de la especie que
+arreglaba la mitad equivocada, y 26 pases de limpieza de acrónimos medida sobre cadenas en vez de sobre
+contenido.**
+
+### Deuda pre-registrada para `c45`
+
+- 🔴 **El desconfundido sigue pendiente.** Hace falta un plano de **permiso ANCHO + dataset CERRADO + MASA
+  GRANDE**. Candidatos del escáner con virginidad comprobada hoy: `wound care`(1 hit), `podiatr`(1),
+  `prosthet`(0), `histopath`(1). **`c45` debe GREPEARLO ANTES DE CREÉRSELO** — este pase pagó esa factura
+  dos veces (dental y audiología, las dos ya censadas).
+- 🔧 **Sellar la especie como PRESENTE, no como DOMINANTE** (`44-P4`).
+- 🔧 **Juzgar limpieza de acrónimo por README, no por nombre+descripción** (`44-P7`).
+- 🔧 **Aplicar la disciplina ortográfica a los PREDICADOS propios, no sólo a las consultas** (`44-P2`).
+- 🔧 **Censar por `sort=updated` además de `sort=stars`** — deuda que `c43` dejó y que este pase cobró a
+  medias: el activo del plano tiene **0★** y no habría aparecido nunca por estrellas.

@@ -8,6 +8,60 @@ updated: 2026-12-16
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-16 (c44) — 🥇🥇🥇 **el plano donde la licencia modal es NINGUNA (81,3 %), y donde `in:name` resulta no acotar al nombre del repo**
+
+### 1. 🥇🥇🥇 123 repos on-plane, **22★ en total**, y 100 sin fichero de licencia
+
+Plano de la **deglución / disfagia**, elegido por ESCÁNER después de que **dos nominaciones por
+razonamiento clínico resultaran ya censadas** (dental por `c37`/`c38`, audiología por `c39`).
+
+| magnitud | medido |
+|---|---|
+| repos on-plane (clasificados por ROL) | **123** |
+| masa total de ★ | **22** |
+| sin fichero de licencia | **100 / 123 = 81,3 %**, con **14/14 confirmados por bytes** |
+| masa ★ permisiva | **≈ 3 / 22 = 13,6 %** |
+| ficheros MIT normalizados | **7 / 7 → 1.020 B / `b854c0b41057`** (bruto 1.063–1.077 B) |
+
+Comparación de cabezas (30 primeros por ★): deglución **22★** · audiograma **1.368★** · oído **1.242★** ·
+dental **1.936★**. **Es el plano más delgado que esta KB ha medido.**
+
+### 2. 🥇🥇🥇 `in:name` acota a `owner/repo`, no al nombre del repo — premisa de 27+ pases, refutada
+
+Control positivo: `repo:lmt-swallow/puppy-browser swallow in:name` ⇒ **1** (el repo se llama
+*puppy-browser*, sin «swallow» en ninguna parte). Control negativo con `dysphagia` ⇒ **0**.
+
+| canal | casan SÓLO por owner | ★ afectadas |
+|---|---|---|
+| `swallow` | 5/30 | **713/1.753 = 40,7 %** |
+| `aspiration` | 4/30 | 16/1.001 = 1,6 % |
+| `dysphagia` · `hearing` · `audiogram` · `dental` | 0/30 | **0,0 %** en los cuatro |
+
+📌 **Lo que predice el suelo no es la LONGITUD del token (la regla heredada) sino si la palabra es
+adoptable como NOMBRE de persona u organización.** 🔴 **Y existe la organización `Swallowing`
+(`Swallowing/AHI`, BSD-3-Clause, detector de índice apnea-hipopnea), que entró al censo por el nombre del
+DUEÑO: hasta un término clínico puede adoptarse como nombre, así que la regla acota el riesgo, no lo
+elimina.**
+
+### 3. 🥇🥇 Un tercer estado de licencia: la declarada SÓLO EN PROSA, con cláusulas no-OSI
+
+[`cerr/CT_SwallowingAndChewing_DeepLabV3`](https://github.com/cerr/CT_SwallowingAndChewing_DeepLabV3)
+(3★, push 2025-10-17) autosegmenta maseteros, pterigoideos mediales, laringe y constrictor faríngeo en CT
+— **lo más serio del plano clínicamente**. **No tiene fichero de licencia**; su README declara «GNU-GPL»
+y acto seguido **«(i) No Clinical Use, (ii) No Commercial Use, (iii) Dual Licensing»**. ⇒ **Prohíbe los
+dos usos del encargo. Cuando no hay fichero, hay que leer el README antes de escribir «sin licencia».**
+
+### 4. 📐 Los recuentos de GitHub no son monótonos
+
+`audiogram in:name` = **304** en `c39`; **303** hoy. **Un canal puede ENCOGER entre pases.** Comparar
+recuentos sin declarar la fecha compara dos universos distintos.
+
+### 5. 🔴 Corrección de metadato nº 2 del pase
+
+[`openmrs/openmrs-core`](https://github.com/openmrs/openmrs-core) (2.024★): la API dice `NOASSERTION`,
+**los bytes dicen Mozilla Public License 2.0 (18.199 B)**. **MPL es copyleft POR FICHERO, no por obra** —
+distinción que cambia si un módulo propietario encima es viable.
+
 ## 2026-12-16 (c43) — 🥇🥇🥇 **el suelo de estrellas resulta ser un FILTRO DE MUERTE: las ★ están en los repos abandonados y todo lo vivo y permisivo vive por debajo de 1★**
 
 ### 1. 🥇🥇🥇 3 de 32 repos vivos, y ninguno permisivo

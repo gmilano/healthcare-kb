@@ -2722,3 +2722,39 @@ Lo contrario de lo que la intuición de dominio sugiere, y se publica así:
 NLP clínico sobre la que montarlo sí, y es Apache-2.0 y se empujó esta semana.** La arquitectura que
 sale de aquí no es «bifurcar un agente de espirometría» —no lo hay— sino **`openmed` + el esquema de
 `pft-ig` + ecuaciones GLI reimplementadas**, que es exactamente la receta `P43-1` de `compose/patterns.md`.
+
+---
+
+## Pase 2026-12-16 (c44) — plano de la **DEGLUCIÓN / DISFAGIA**: nueve activos agénticos reales, y el mejor del plano es uno que **PUBLICA SU PROPIO FRACASO Y RETIENE LOS PESOS**
+
+**Plano elegido por ESCÁNER, no por razonamiento** — las dos nominaciones anteriores (dental, de `c43`;
+audiología, mía) resultaron **ya censadas**; ver `compose/predictions_c44.md` §0.
+**Licencias verificadas por BYTES** (`%{http_code}` como puerta, `main` **y** `master`, 6 nombres de
+fichero). **Censo: 123 repos on-plane que suman 22★ en total.**
+
+| Agente | Licencia (verificada por bytes) | ★ | Último push | Qué hace y por qué importa |
+|---|---|---|---|---|
+| [`rayc0/iddsi-open`](https://github.com/rayc0/iddsi-open) | ✅ **Apache-2.0** (**10.374 B**, md5 `bdec58a1039d`) — **la API decía `NOASSERTION`**; 983 B menos que el canónico = **apéndice «How to apply» ausente, términos intactos** | **0** | **2026-10-12** | 🥇🥇🥇 **EL ACTIVO DEL PLANO.** Clasifica nivel de textura IDDSI **desde una foto** (SigLIP-2 + cabeza CORAL + abstención calibrada que devuelve *«unclear — perform physical test»* y nunca un veredicto). **Pesos y dataset RETENIDOS a propósito, y lo dice en la portada:** la cabeza falla sus propias puertas de seguridad **pre-registradas** — **infraclasificación peligrosa (predecir textura MÁS SEGURA que la real) = 33 %** — y el dataset es **impublicable por licencia: de 587 eventos únicos exactamente 2 saldrían limpios** (592 filas con licencias open-images/openverse sin verificar, 109 sin resolver). **Hallazgo negativo de cabecera: los dos jueces VLM coinciden en el 31,0 % de las imágenes (n=575), apenas por encima del ~20 % del azar con 5 clases; κ = 0,1062 sin ponderar / 0,2766 ponderada cuadrática** ⇒ *«toda métrica derivada de etiquetas se mide contra ruido de etiqueta»* |
+| [`IEEE-EMBS-E-JUST-SBC/DysphagiaGuard`](https://github.com/IEEE-EMBS-E-JUST-SBC/DysphagiaGuard) | ✅ **Apache-2.0** (**11.357 B** canónico, md5 `86d3f3a95c32`) | 1 | **2026-08-28** | Cribado agéntico + asistente clínico. **Afiliación DOCUMENTADA en el README: *Mechatronics Engineering, Egypt-Japan University of Science and Technology (E-JUST)*** ⇒ **única ubicación EMEA del tier probada dentro del repo** |
+| [`Ashwinkumar-k10/Dysphagia_Guard`](https://github.com/Ashwinkumar-k10/Dysphagia_Guard) | 🔴 **SIN FICHERO DE LICENCIA** (probado en `main` y `master`) | **2** | **2026-05-15** | Wearable ESP32 + app Android en tiempo real. **Tres clases clínicamente separadas: Safe / Unsafe / Cough.** Es el único del tier que no exige equipo hospitalario |
+| [`ali-fadoo/DysphagiaSense`](https://github.com/ali-fadoo/DysphagiaSense) | 🔴 **SIN FICHERO DE LICENCIA** | 1 | **2026-03-23** | Cribado de riesgo por audio. 🥇 **LÁPIDA EXPLÍCITA (`Trend 205`, tercera réplica):** su README dice *«screening tool only… **it is not a medical device**, does not constitute a diagnosis, and **has not been clinically validated**»* **con push de hace 9 meses** |
+| [`JNRLEE/MicForDysphagia`](https://github.com/JNRLEE/MicForDysphagia) | 🔴 **SIN FICHERO DE LICENCIA** | 1 | **2026-03-25** | Cribado por acústica de micrófono. **166+ pacientes con disfagia confirmada por evaluación clínica más controles normales**, etiquetas con **puntuación EAT-10** |
+| [`zhengfj1994/dysphagia-viscosity-classifier`](https://github.com/zhengfj1994/dysphagia-viscosity-classifier) | 🔴 **SIN FICHERO DE LICENCIA** | 1 | 2025-10-28 | Deep learning que clasifica **viscosidad de fluido dietético** ⇒ es la mitad de «producto» del problema IDDSI, frente a la mitad de «paciente» |
+| [`Purav-Kanda/Dysphagia-Sense`](https://github.com/Purav-Kanda/Dysphagia-Sense) | 🔴 **SIN FICHERO DE LICENCIA** | 1 | **2026-06-10** | Segundo *Sense* independiente ⇒ la idea del cribado acústico está **duplicada**, igual que los dos MCP dentales de `c37` |
+| [`arivv22/ai-swallowing-sound-classification`](https://github.com/arivv22/ai-swallowing-sound-classification) | 🔴 **SIN FICHERO DE LICENCIA** | 0 | 2025-10-12 | Clasificación de sonidos de deglución para detección precoz |
+| [`JNRLEE/swallowing-anatomy-viewer`](https://github.com/JNRLEE/swallowing-anatomy-viewer) | 🔴 **SIN FICHERO DE LICENCIA** | 0 | **2026-08-07** | Visor Three.js de anatomía deglutoria y **viscosidad del bolo** ⇒ la pieza de EXPLICACIÓN al paciente, que esta KB pide desde `c28` |
+
+**9 agentes reales, 9 filas. Ninguna fila de ejemplo, ninguna cabecera como dato.**
+
+⇒ 🥇🥇🥇 **EL HALLAZGO DEL TIER, Y ES EL PRIMERO DE SU CLASE EN 44 PASES: el mejor activo del plano es el
+que MIDE QUE NO FUNCIONA Y NO LO ENTREGA.** `iddsi-open` pre-registra puertas de seguridad, las falla,
+publica el número que lo mata (**33 % de infraclasificación peligrosa**) y **retiene los pesos como
+mitigación**, razonando que *«un clasificador descargable se usaría para dar veredictos diga lo que diga
+su tarjeta, y un descargo no cura una afirmación»*. 📌 **Para una propuesta esto vale más que un modelo
+que funcione: es la prueba publicada, con κ y n, de que el atajo que TODO cliente pide —«sácame el nivel
+IDDSI de una foto del plato»— no está resuelto.** Lo que sí es entregable es su **abstención calibrada**
+y su **grader de flow-test**, no su cabeza de clasificación.
+
+⇒ 🔴 **Y la contrapartida jurídica del tier: 7 de los 9 agentes NO TIENEN FICHERO DE LICENCIA** (probado
+por bytes, dos ramas, seis nombres). **Los dos únicos incorporables son los dos Apache.** El plano
+agéntico de la disfagia es, jurídicamente, casi inexistente.

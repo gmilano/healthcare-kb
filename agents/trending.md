@@ -9,6 +9,48 @@ updated: 2026-12-16
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-16 (c44) — 🥇🥇🥇 **el mejor agente del plano PUBLICA QUE NO FUNCIONA Y RETIENE LOS PESOS; y 7 de 9 no tienen fichero de licencia**
+
+### 1. 🥇🥇🥇 `rayc0/iddsi-open` — Apache-2.0, **0★**, push 2026-10-12
+
+El activo del plano de la **deglución**, y entra por `sort=updated`: **con suelo de estrellas no aparece
+nunca.** Clasifica nivel de textura **IDDSI desde una foto** (SigLIP-2 + cabeza CORAL + abstención
+calibrada). **Pre-registra puertas de seguridad, LAS FALLA, y lo publica en portada:**
+
+| magnitud | valor |
+|---|---|
+| infraclasificación **peligrosa** (predice textura MÁS SEGURA que la real) | **33 %** |
+| acuerdo entre los dos jueces VLM que fabricaron las etiquetas | **31,0 %** sobre n = 575 (azar ≈ 20 % con 5 clases) |
+| κ sin ponderar / ponderada cuadrática | **0,1062 / 0,2766** |
+| filas del dataset redistribuibles limpiamente | **2 de 587** |
+
+**Pesos y dataset RETENIDOS a propósito**, con el razonamiento escrito: *«un clasificador descargable se
+usaría para dar veredictos diga lo que diga su tarjeta, y un descargo no cura una afirmación»*.
+📌 **Incorporable: la abstención calibrada y el grader de flow-test. No incorporable: la cabeza.**
+
+### 2. 🔴 El tier agéntico es jurídicamente casi inexistente
+
+**7 de los 9 agentes on-plane NO TIENEN FICHERO DE LICENCIA**, probado por bytes en `main` y `master` con
+seis nombres de fichero. **Los únicos dos incorporables son los dos Apache-2.0:** `iddsi-open` y
+[`IEEE-EMBS-E-JUST-SBC/DysphagiaGuard`](https://github.com/IEEE-EMBS-E-JUST-SBC/DysphagiaGuard) (11.357 B
+canónico, 1★, push 2026-08-28), **el único con afiliación documentada en el README: Egypt-Japan University
+of Science and Technology (E-JUST) ⇒ EMEA probado dentro del repo.**
+
+### 3. 🥇 Una lápida con pulso, tercera réplica de `Trend 205`
+
+[`ali-fadoo/DysphagiaSense`](https://github.com/ali-fadoo/DysphagiaSense) (1★, push **2026-03-23**):
+*«screening tool only… **it is not a medical device**, does not constitute a diagnosis, and **has not been
+clinically validated**»*. **Push fresco, README que se declara no apto. El `pushed_at` no es señal de
+aptitud clínica.**
+
+### 4. 🔴 Y la cabeza del canal de la norma no implementa la norma
+
+`JoTsav/IDDSI` (MIT 1.077 B, 1★) encabeza `iddsi in:name` y su descripción dice *«designed specifically for
+speech therapists from Chris Hani Baragwanath Hospital»*. **Su README dice otra cosa: «IDDSI
+Authentication Microservice», Spring Boot, registro de usuario, verificación por email y login.** ⇒ **La
+limpieza de un acrónimo se juzga por el CONTENIDO, no por nombre+descripción** (`44-P7` FALLA; ver
+`compose/patterns.md`).
+
 ## 2026-12-16 (c43) — 🥇🥇🥇 **el único LLM de espirograma del mundo es NO COMERCIAL, la capa agéntica on-plane cabe en 4 filas, y lo incorporable resulta ser lo GENÉRICO**
 
 ### 1. 🥇🥇🥇 `SpiroLLM`: 18★, validación clínica, y una cláusula NC que lo saca de cualquier encargo
