@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-16
+updated: 2026-12-18
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -5576,3 +5576,71 @@ contenido.**
 - 🔧 **Aplicar la disciplina ortográfica a los PREDICADOS propios, no sólo a las consultas** (`44-P2`).
 - 🔧 **Censar por `sort=updated` además de `sort=stars`** — deuda que `c43` dejó y que este pase cobró a
   medias: el activo del plano tiene **0★** y no habría aparecido nunca por estrellas.
+
+## Pase 2026-12-18 (`c45`) — recetas del plano de la **HERIDA CRÓNICA**
+
+Convención de esta KB: `P<pase>-<n>`. Todas las piezas citadas están **verificadas hoy** (licencia,
+`default_branch` y `pushed_at` por `gh api search/repositories`; existencia por `curl` sobre `raw`).
+
+### `P45-1` — **El estadificador que falta, escrito en el campo que ya existe** (el patrón vendible del pase)
+
+**Hueco que cubre:** hay modelos que segmentan y miden, y **ninguno que asigne estadio NPIAP I-IV /
+*unstageable* / DTI** — que es el acto que la norma regula y del que depende el reembolso. **Y el campo
+normalizado ya está definido.**
+
+**Cableado, pieza por pieza:**
+1. **Segmentación** — [`subbareddy248/WSNET`](https://github.com/subbareddy248/WSNET) (**MIT**, push
+   2025-11-26) o [`seihyoung/dfuc2024`](https://github.com/seihyoung/dfuc2024) (**Apache-2.0**) si el caso
+   es pie diabético. **Las dos permisivas: son las únicas dos opciones adoptables del plano.**
+2. **Incertidumbre calibrada** — envolver la salida con
+   [`anumfatima427/cp-under-imbalance`](https://github.com/anumfatima427/cp-under-imbalance) (**predicción
+   conforme bajo desbalanceo**, sobre DFUC2021). ⚠️ **Sin licencia ⇒ se usa como MÉTODO (el paper), no se
+   forkea el código.** Da conjuntos de predicción con cobertura garantizada, que es lo que permite decir
+   *«estadio 3 o 4»* en vez de un número falso.
+3. **Capa de juicio** — **ESTO HAY QUE ESCRIBIRLO**: reglas NPIAP sobre la máscara + profundidad declarada.
+   Es el entregable propietario del estudio y **el único trozo que no existe open source.**
+4. **Escritura normalizada** — emitir a **`HighestPressureUlcerStage`** de
+   [`HL7/CDA-ccda`](https://github.com/HL7/CDA-ccda) (`fsh-tank/input/fsh/Entry/HighestPressureUlcerStage.fsh`).
+   **Sin esto el resultado no entra en el expediente y el proyecto no se cobra.**
+5. **UI** — [`Nirmitee-tech/health-components`](https://github.com/Nirmitee-tech/health-components)
+   (**MIT**), componente `WoundCareDoc`.
+
+**Por qué funciona:** las cuatro piezas de alrededor son permisivas o son norma abierta; **lo único que el
+cliente paga es el paso 3**, y el paso 4 garantiza que el EMR lo acepte sin integración a medida.
+⛔ **NO usar `akabircs/WoundTissue` para entrenar: es CC BY-NC-SA (no comercial), aunque el metadato de
+GitHub diga `NOASSERTION`.**
+
+### `P45-2` — **Prevención a pie de cama sin cámara: pose + presión**
+
+**Para:** residencia de mayores y planta, donde fotografiar la herida es invasivo y el permiso de cámara es
+el obstáculo real.
+1. Base: [`JH-Kxx/Ulcer-Prevention-AI-System`](https://github.com/JH-Kxx/Ulcer-Prevention-AI-System)
+   (**MIT**, push 2026-06-11) — YOLO para pose + GCN para corregir keypoints + mapa de presión interpolado
+   + alineación pose↔presión.
+2. Riesgo basal: **escala de Braden** como *prior* (el canal abierto está muerto —
+   `victorfgasparin/bradenScale*`, seis repos, 0★, 2013-2014 — así que **la escala se implementa de la
+   norma, no se forkea**).
+3. Alerta de reposicionamiento por tiempo en postura; **sin imagen de la lesión, luego sin PHI de imagen.**
+4. Registro en el EMR por el mismo campo C-CDA de `P45-1`.
+
+**Por qué este patrón y no uno de visión:** es el único que **evita el dataset cerrado por completo** —
+mide postura, no tejido — y por tanto el único desplegable donde el comité de ética bloquea la foto.
+
+### `P45-3` — **Plataforma LATAM: no construir, adoptar REDISUS**
+
+**Para:** engagement en Brasil o Hispanoamérica con vínculo al sistema público.
+1. Base: [`pedrotescaro/redisus`](https://github.com/pedrotescaro/redisus) (**Apache-2.0**, push
+   2026-07-17) — **la única plataforma vertical completa y permisiva del plano**: backend clínico Python,
+   front Next.js, pipeline de IA de imagen, **model card de clasificador de estadio**, y CI Python + CI Web
+   + CodeQL + Secret Scanning ya montados.
+2. Añadir `P45-1` como capa de juicio encima.
+3. Para lepra y enfermedad desatendida:
+   [`simatec-uis/CO2Wounds-V2`](https://github.com/simatec-uis/CO2Wounds-V2) (Univ. Industrial de Santander,
+   ICIP 2024) — **el único dataset del plano de una enfermedad de la pobreza, y es de la región.**
+   ⚠️ **Sin fichero de licencia: pedir permiso por escrito antes de usarlo en producto.**
+
+📌 **Lo que `c45` NO puede recetar y se escribe:** no hay receta de **apósito inteligente** ni de
+**teleconsulta de herida**, porque el fabricante de consumible (Smith+Nephew, Mölnlycke, Coloplast,
+Convatec — los cuatro censados) **no publica SDK, formato ni integración abierta.** Segunda réplica del
+patrón de `c44` con las espesantes de la disfagia: **quien vende el consumible nunca publica el software
+que lo prescribiría.**

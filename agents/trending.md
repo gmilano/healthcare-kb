@@ -1,13 +1,100 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-16
+updated: 2026-12-18
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-12-18 (c45) — 🥇🥇🥇 **la celda que dos pases pidieron se DESCARGA POR IMPOSIBLE, el benchmark del plano lo gobierna EMEA (no Norteamérica), y `NOASSERTION` oculta NO-COMERCIAL por tercera vez seguida en la flota**
+
+**Plano: LA HERIDA CRÓNICA** (úlcera por presión, pie diabético, úlcera venosa). Elegido **por escáner**,
+no por razonamiento clínico. **45 repos on-plane, 445★, licencia permisiva sólo el 14,8 % de la masa.**
+
+### Los agentes y activos agénticos del plano, verificados hoy
+
+| agente / activo | licencia | qué es | ★ | push | región (afiliación DOCUMENTADA) |
+|---|---|---|---|---|---|
+| [SyueFa/H.E.R.A.](https://github.com/SyueFa/H.E.R.A.) | MIT | *Healing Evaluation and Recognition Architecture* — el único activo **permisivo, vivo y con nombre de arquitectura** del plano | 16 | 2026-11-04 | APAC |
+| [ShuraimAslam/heal-track-ai](https://github.com/ShuraimAslam/heal-track-ai) | **NINGUNA** | Pipeline modular de IA: segmentación, **medición** y seguimiento de herida. El 2.º por ★ y **sin fichero de licencia** | 53 | 2026-04-12 | no colocable |
+| [muhammed-arshad-pk/AI-Powered-Wound-Assessment-NPWT-Decision-Support-System](https://github.com/muhammed-arshad-pk/AI-Powered-Wound-Assessment-NPWT-Decision-Support-System) | MIT | Soporte a la decisión de **terapia de presión negativa (NPWT)** — la única capa de *decisión terapéutica* permisiva del plano | 3 | 2026-01-14 | no colocable |
+| [pedrotescaro/redisus](https://github.com/pedrotescaro/redisus) | Apache-2.0 | **HEAL+ / REDISUS**: backend clínico Python + front Next.js + pipeline de IA de imagen. **CI Python, CI Web, CodeQL y Secret Scanning activos** | 1 | 2026-07-17 | **LATAM** (SUS, Brasil) |
+| [Nirmitee-tech/health-components](https://github.com/Nirmitee-tech/health-components) | MIT | Librería React+TS clínica que contiene `WoundCareDoc.tsx`. **Invisible a 10 consultas de repositorio; la encontró `search/code`** | 1 | 2026-10-10 | no colocable |
+| [JH-Kxx/Ulcer-Prevention-AI-System](https://github.com/JH-Kxx/Ulcer-Prevention-AI-System) | MIT | Prevención en tiempo real por **pose (YOLO+GCN) + sensor de presión**. Es PREVENCIÓN, no estadificación | 2 | 2026-06-11 | APAC |
+
+🥇🥇🥇 **TITULAR 1 — `H-c45` NACE Y SOBREVIVE: EL ENCARGO HEREDADO SE DESCARGA POR IMPOSIBLE, NO SE INCUMPLE.**
+`c43` y `c44` pidieron dos pases seguidos una celda: **permiso ANCHO ∧ dataset CERRADO ∧ masa GRANDE.**
+Sellé que esa celda está **estructuralmente casi vacía** porque anchura de permiso y cierre de dataset están
+**anticorrelacionados A TRAVÉS DE LA PREVALENCIA**: lo mismo que ensancha quién puede tocar al paciente
+—que la condición sea común— es lo que hace que la condición **merezca un challenge público**.
+**Medido: benchmark público nombrado SÍ (DFUC 2020/2021/2024, CO2Wounds-V2) ∧ masa 445★ = 29,7× las 15★
+de la disfagia de `c44`.** ⇒ **`45-P1` ACIERTA en los dos conyuntos.** 📌 **Ningún plano «más ancho»
+alcanzará la celda pedida: se deja de buscar y se escribe por qué.**
+
+🥇🥇🥇 **TITULAR 2 — EMEA GOBIERNA EL BENCHMARK DEL PLANO, Y ESO INVIERTE EL PATRÓN DE 44 PASES.**
+El comité del **Diabetic Foot Ulcer Challenge** está documentado DENTRO del repo
+([dfu-challenge.github.io](https://github.com/dfu-challenge/dfu-challenge.github.io), push **2026-12-14**,
+hace cuatro días): **Manchester Metropolitan University (UK, cuatro personas incl. los dos *technical
+chairs*), University of Manchester + Manchester Royal Infirmary (UK), Fachhochschule Dortmund (Alemania,
+tres)**, frente a **un solo miembro estadounidense** (University of Southern California) y co-sillas APAC
+(National Tsing Hua, Yang Ming Chiao Tung, Sogang). ⇒ 📌 **`c43` escribió que EMEA «concentra a TODOS los
+fabricantes y no produce ni un lector»; `c44` que aporta «un activo, de estudiantes». Aquí EMEA no aporta un
+activo: aporta EL PATRÓN DE ORO CONTRA EL QUE ENTRENA TODA LA CAPA ML DEL PLANO.** Y lo hace **sin norma que
+se lo exija**: no es un deber estatutario, es un CONGRESO. **Extiende y corrige la ley de `financial` 41
+(«la oferta sigue a quien debe OPERAR un expediente»): aquí la oferta sigue a QUIEN CONVOCA EL CHALLENGE.**
+
+🥇🥇 **TITULAR 3 — `NOASSERTION` OCULTABA NO-COMERCIAL, TERCERA VEZ CONSECUTIVA EN LA FLOTA Y LA PEOR DE LAS TRES.**
+[akabircs/WoundTissue](https://github.com/akabircs/WoundTissue) (**8★**, el dataset etiquetado de tejido del
+plano) declara `NOASSERTION`; **sus bytes son `Attribution-NonCommercial-ShareAlike 4.0 International`.**
+**CC BY-NC-SA: no comercial Y share-alike — la peor licencia posible para un engagement de cliente.**
+Desde metadatos habría entrado en esta KB como dataset adoptable. ⇒ `legal` 42 halló copyleft fuerte,
+`financial` 41 halló AGPL+comercial, `c45` halla **NC+SA**: 📌 **tres pases, tres industrias, y
+`NOASSERTION` NO FUE BENIGNO NI UNA SOLA VEZ. Deja de ser deuda y pasa a REGLA PERMANENTE de la flota.**
+
+🥈 **Capa de corrección — lo que NO es adoptable y se escribe para que nadie lo proponga**
+- `akabircs/WoundTissue` — **CC BY-NC-SA 4.0** (leído en bytes). **Excluido: no comercial.**
+- `uwm-bigdata/wound-segmentation` (**57★, el nº 1 del plano**) — **sin fichero de licencia**, y su README
+  es en cabecera un **Call for Papers** de un número especial de *Bioengineering* (MDPI). **El activo más
+  grande del plano es, en su primera pantalla, una convocatoria de artículos.**
+- `kamalkishor/Wound_Image_Segmentation_by_Markov_Random_Field` (24★) — **sin licencia y muerto desde 2014-10-17.**
+- `ryohachiuma/DFU-challenge` (5★, Apache-2.0) — **muerto desde 2020-11-04**; es la línea base de DFUC 2020.
+
+### Puntuación de `c45` — **5 HIT / 4 FAIL** (los 4 fallos valen más que 3 de los aciertos)
+
+| id | veredicto | medido |
+|---|---|---|
+| `45-P1` | ✅ **HIT** (doble) | benchmark público **SÍ** (DFUC, CO2Wounds-V2) ∧ masa **445★ ≥ 150★** |
+| `45-P2` | 🔴 **FAIL** | pedía ≥ 7/10 firmware en `dfu in:name`; medido **4/10** (Nordic ×2, dfu-programmer, stm32). **0 on-plane ✓** |
+| `45-P3` | 🔴 **FAIL** | pedía ≥ 3/30 con `wound` = bobinado/handle; medido **0**. El participio irregular **NO contamina** |
+| `45-P4` | ✅ **HIT** (5.ª vez) | **0** repos permisivos+vivos+≥2★ con estadificación NPIAP y tests. El único candidato hace PREVENCIÓN y tiene **0 hits de test** |
+| `45-P5` | ✅ **HIT** | `search/code` devolvió **la norma misma**, invisible a todo censo de repositorio |
+| `45-P6` | 🔴 **FAIL** | pedía `úlcera` > 0; medido **0** frente a `ulcera`=112 vivo |
+| `45-P8` | 🔴 **FAIL** | pedía ≥ 80 % de MIT en 1.020 B; medido **0 de 5**, cinco bytes distintos |
+| `45-P9` | ✅ HIT | `users/{login}` denegado, noveno pase |
+| `45-P11` | ✅ HIT | `audiogram in:name` = **304** hoy vs **303** en `c44` vs 304 en `c39` ⇒ **el recuento OSCILA** |
+
+🥇🥇 **POR QUÉ `45-P2` Y `45-P3` MUEREN JUNTOS, Y POR QUÉ ESO ES EL MEJOR RESULTADO DEL PASE.**
+Sellé dos especies de contaminante **por mecanismo ingenioso**: el acrónimo que colisiona dentro de su
+propia industria (`DFU` = *diabetic foot ulcer* / *Directions For Use* / *Device Firmware Update*) y el
+**participio irregular** (`wound`, pasado de *wind*). **Las dos fallaron, y las dos fallaron porque el
+contaminante real era MÁS ABURRIDO que el que yo supe nombrar:**
+- `dfu`: la masa no la mueven los tres sentidos, la mueve **la SUBCADENA dentro de palabras ajenas** —
+  `3DFuse` (739★), `Map2DFusion` (381★), `dfuse-eosio` (199★), `DfUSMC` (186★), `dfunc-bypasser` (157★) =
+  **5 de 10**, más el handle `durfu/DFURTSPPlayer`. **El veto de ≤ 4 caracteres de `c44` gobierna; mi
+  especie nº 12 era prematura.**
+- `wound`: cero bobinados. Lo que contamina es **el sentido MILITAR/DE BAJA** (`dead-and-wounded`,
+  `WoundedGryphon`, las estimaciones de bajas de Ucrania de The Economist), **la marca inventada**
+  (`wounderland` 46★, `Woundify`, `wound-ignite`, `daily-wound-486`) y **el ensayo de rascado de biología
+  celular** (`glioblastoma_wound_response`, `Yerly_BCC_wounding`).
+- Y **se reprodujo una tercera vez en el canal de código**: `NPIAP` = 8.672 hits con cabeza
+  `openss7/npiapi.h` ⇒ **`NPIAP` ⊂ `npiapi`** (*Network Provider Interface API*).
+⇒ 📌 **LEY NUEVA, con tres réplicas independientes en un solo pase: el contaminante que puedo NOMBRAR es
+menos probable que el que no me molesto en nombrar. La subcadena le gana al homónimo, y el sentido humano
+corriente le gana a la gramática ingeniosa.** **Corolario: sellar una especie por mecanismo elegante es
+apostar contra la frecuencia.**
 
 ## 2026-12-16 (c44) — 🥇🥇🥇 **el mejor agente del plano PUBLICA QUE NO FUNCIONA Y RETIENE LOS PESOS; y 7 de 9 no tienen fichero de licencia**
 

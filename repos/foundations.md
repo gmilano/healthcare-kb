@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-16
+updated: 2026-12-18
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -2772,3 +2772,32 @@ un censo que sólo lea el nombre lo marca «GPL». Las dos lecturas son falsas y
 las dos: prohíbe exactamente los dos usos que un encargo necesita.** 📌 **Regla añadida al censo: cuando
 no hay fichero, hay que LEER EL README antes de escribir «sin licencia», porque la ausencia de fichero no
 es ausencia de condiciones.**
+
+## Pase 2026-12-18 (`c45`) — plano de la **HERIDA CRÓNICA**: repos fundacionales
+
+**Seis repos fundacionales reales** (los que un engagement usaría como punto de partida, no como demo).
+La licencia **modal del plano es NINGUNA**, así que la columna de licencia manda sobre la de ★.
+
+| Repo | Licencia | Por qué es fundacional | ★ | Push | Región |
+|---|---|---|---|---|---|
+| [HL7/CDA-ccda](https://github.com/HL7/CDA-ccda) | NINGUNA (spec abierta) | **Define `HighestPressureUlcerStage` en FHIR Shorthand.** Es el CAMPO normalizado del estadio: cualquier agente que estadifique debe escribir aquí | 15 | 2026-08-13 | North America (HL7 Intl.) |
+| [seihyoung/dfuc2024](https://github.com/seihyoung/dfuc2024) | **Apache-2.0** | Segmentación de instancias **auto-supervisada** del DFUC 2024. Permisivo y es la línea base viva más reciente del challenge | 7 | 2024-08-26 | APAC (Corea) |
+| [subbareddy248/WSNET](https://github.com/subbareddy248/WSNET) | **MIT** | *Wound Image Segmentation* — red de segmentación permisiva y mantenida en 2025 | 7 | 2025-11-26 | APAC |
+| [VHAINNOVATIONS/GE-Pressure-Ulcer](https://github.com/VHAINNOVATIONS/GE-Pressure-Ulcer) | **Apache-2.0** | Herramientas de prevención y evaluación del **US Dept. of Veterans Affairs**. **El único código publicado por una institución que OPERA el problema** | 4 | 2022-03-13 | North America (VA) |
+| [pedrotescaro/redisus](https://github.com/pedrotescaro/redisus) | **Apache-2.0** | La **única plataforma completa y permisiva** del plano: backend + front + ML + model card + CI/CodeQL | 1 | 2026-07-17 | **LATAM** (Brasil) |
+| [anumfatima427/cp-under-imbalance](https://github.com/anumfatima427/cp-under-imbalance) | NINGUNA | **Predicción conforme bajo desbalanceo** sobre DFUC2021: la única pieza del plano que entrega **incertidumbre calibrada**, que es lo que un uso clínico exige | 2 | 2026-10-08 | no colocable |
+
+### Datasets del plano — **la capa que SÍ existe, y su trampa de licencia**
+
+| Dataset | Licencia | Nota |
+|---|---|---|
+| **DFUC 2020 / 2021 / 2024** ([sitio](https://github.com/dfu-challenge/dfu-challenge.github.io)) | por registro del challenge | **El patrón de oro del plano.** Sitio vivo: push **2026-12-14** |
+| [simatec-uis/CO2Wounds-V2](https://github.com/simatec-uis/CO2Wounds-V2) | NINGUNA | **Herida crónica en pacientes de LEPRA** (ICIP 2024, Univ. Industrial de Santander, Colombia). **El único dataset del plano de una enfermedad de la pobreza, y es de LATAM** | 
+| [akabircs/WoundTissue](https://github.com/akabircs/WoundTissue) | ⛔ **CC BY-NC-SA 4.0** | Tejido etiquetado. **NO COMERCIAL.** El metadato decía `NOASSERTION` |
+
+📌 **La asimetría que define el plano: el DATO abundante y el JUICIO ausente.** Hay al menos tres datasets
+nombrados y un challenge con comité internacional, y **cero implementaciones permisivas, vivas y con tests
+de la estadificación NPIAP** (`45-P4`, quinto intento consecutivo con el mismo resultado). **Censados antes
+de afirmarlo** (reparación de `Trend 206`): cuerpos de norma `npiap`=9, `epuap`=22, `pppia`=5,
+`braden scale`=16, `wagner ulcer grade`=5; proveedores `smith-nephew`=45, `molnlycke`=14, `coloplast`=16,
+`convatec`=12. **Ninguno devuelve un repo permisivo, mantenido y con tracción.**

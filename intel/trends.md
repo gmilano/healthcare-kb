@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-16
+updated: 2026-12-18
 ---
 
 # 📡 Tendencias — Healthcare
@@ -6763,3 +6763,58 @@ positivos de la palabra corriente**: un encabezado `## Challenges & Optimization
 público de verdad (NHIS), porque sellé `nhanes` y no su hermano de la misma familia del NCHS.** ⇒ 📌 **La
 disciplina ortográfica que esta KB aplica a las consultas de GitHub desde hace 27 pases NO se estaba
 aplicando a sus PROPIOS predicados. Es un sitio nuevo donde buscar el mismo error.**
+
+## Pase 2026-12-18 (`c45`) — tendencias de industria y del plano de la **HERIDA CRÓNICA**
+
+### Industria (las 4 búsquedas globales que el prompt exige, lanzadas antes del sello)
+
+- **2026 fue el año en que la IA sanitaria dejó de pilotar.** Las previsiones ejecutivas coinciden en el
+  paso de experimento a **programa con impacto medible**; `hitconsultant` titula directamente que *«la era
+  del piloto ha terminado»*. Lo que cambia para un estudio: el cliente ya no compra prueba de concepto.
+- **La gobernanza es el producto nuevo.** Wolters Kluwer registra organizaciones rehaciendo su modelo de
+  gobernanza de IA hacia marcos **formalizados y de toda la organización**, en respuesta al uso de
+  herramientas no sancionadas (*«shadow AI»*).
+- **La brecha 2026: adopción administrativa alta, cama baja.** MobiHealthNews cierra el año señalando que
+  **el 85 % de los médicos la usa semanalmente y más de la mitad a diario**, y aun así 2026 expuso el hueco
+  **entre el back-office y la atención a pie de cama**. **Este plano vive exactamente en ese hueco.**
+- **Inversión y riesgo:** inversión en salud digital **4.000 M$ en Q1 2026, +33 % interanual** (PNC); y la
+  brecha de datos sanitaria sigue siendo **la más cara de cualquier industria, 7,42 M$ de media** (PNC).
+- 🔴 **Advertencia de fuente, declarada:** buena parte de lo anterior son previsiones de consultora y
+  proveedor, algunas escritas **antes** de 2026. Se publican como **«según se informa»**, no como medidas.
+
+### Del plano — lo que estas tendencias significan aquí
+
+🥇🥇🥇 **1. El encargo de dos pases se cierra por IMPOSIBILIDAD ESTRUCTURAL, no por hallazgo.**
+`H-c45`: **anchura de permiso y cierre de dataset están anticorrelacionados A TRAVÉS DE LA PREVALENCIA.**
+Lo que ensancha quién puede tocar al paciente —que la condición sea común— es lo que hace que la condición
+**merezca un challenge público**. La herida crónica tiene el permiso más ancho del año (enfermería,
+residencia, cuidador domiciliario, podología) **y tiene challenge con comité internacional**.
+⇒ **La celda que `c43` y `c44` pidieron (permiso ancho ∧ dataset cerrado ∧ masa grande) no está sin
+observar: está casi vacía por construcción.** 📌 **Se deja de buscar y se escribe por qué** — que es el
+resultado más barato que puede dar un pase y el que más presupuesto ahorra a los siguientes.
+
+🥇🥇🥇 **2. El benchmark del plano lo gobierna EMEA, y la oferta sigue AL CONVOCANTE, no al regulador.**
+El comité del DFU Challenge está documentado dentro del repo: **Manchester Metropolitan (UK, incluidos los
+dos *technical chairs*), University of Manchester + Manchester Royal Infirmary, y Fachhochschule Dortmund
+(Alemania)**, contra **un solo miembro de EE. UU.** ⇒ **`financial` 41 formuló que «la oferta abierta sigue
+al que debe OPERAR un expediente, no al que debe OBEDECER una regla». Este plano añade un tercer sujeto:
+EL QUE CONVOCA EL CONCURSO.** No hay norma que obligue a DFUC; hay un congreso. **Y produce más substrato
+que cualquier mandato estatutario censado en 45 pases.**
+
+🥇🥇 **3. La asimetría del plano: DATO abundante, JUICIO ausente, y el enchufe ya puesto.**
+Tres datasets nombrados + challenge vivo (push 2026-12-14) frente a **cero** implementaciones permisivas,
+vivas y con tests de la estadificación NPIAP (quinto intento). Y el campo normalizado **ya existe**
+(`HL7/CDA-ccda :: HighestPressureUlcerStage.fsh`). 📌 **No falta plataforma ni modelo: falta el RAZONADOR
+que asigna estadio, y el sitio donde escribirlo está estandarizado desde hace años.** Es la forma más
+vendible de hueco que esta KB ha encontrado en el semestre.
+
+🥈 **4. Instrumento — tres correcciones que la flota debe heredar.**
+- **El 403 es del HOST**: `curl -sI` discrimina perfectamente sobre `raw.githubusercontent.com` (200 real /
+  404 inventado) y es inútil sobre `github.com` (403 para ambos). **Ocho pases prohibieron el método cuando
+  la variable era el host.**
+- **La constante MIT, reparada con mecanismo**: `1032 / 7c9b48b52dec` **sobre el cuerpo sin línea de
+  titular** (5 de 5 exacto). La vieja constante medía longitudes de NOMBRE, no de licencia.
+- **El contaminante que puedo nombrar es menos probable que el que no nombro**: `dfu` lo destroza la
+  **subcadena** (`3DFuse`, `Map2DFusion`, `dfuse`), no sus tres homónimos; `wound` lo destroza el **sentido
+  militar** y la **marca inventada**, no el participio de *wind*; y `NPIAP ⊂ npiapi`. **Tres réplicas
+  independientes en un pase.**

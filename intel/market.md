@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-16
+updated: 2026-12-18
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -1546,6 +1546,45 @@ modelo, entradas, resultado de abstención, firma del profesional) como artefact
 🔴 **HUECO DECLARADO — CANADÁ:** no se localizó instrumento de **Health Canada** ni de regulador provincial
 específico de IA en disfagia, logopedia o cuidado de larga estancia en este pase. **Un encargo canadiense
 NO se puede presupuestar con esta celda.**
+
+#### Pase 2026-12-18 (`c45`) — plano de la **HERIDA CRÓNICA**: la región tiene **al único OPERADOR institucional** del plano, y el vocabulario de estadio ya es una medida de calidad federal
+
+**Substrato colocado por afiliación DOCUMENTADA** (`gh api users/{login}` sigue denegado, noveno pase):
+- [`VHAINNOVATIONS/GE-Pressure-Ulcer`](https://github.com/VHAINNOVATIONS/GE-Pressure-Ulcer) (**Apache-2.0**,
+  4★) y [`VHAINNOVATIONS/VA-PUR`](https://github.com/VHAINNOVATIONS/VA-PUR) (**Apache-2.0**, 3★, muerto
+  2018-12-29) — **US Dept. of Veterans Affairs. El único actor del plano que PUBLICA CÓDIGO Y ADEMÁS OPERA
+  EL PROBLEMA** (la VA gestiona residencias y lesión medular, donde la úlcera por presión es endémica).
+- [`uwm-bigdata/*`](https://github.com/uwm-bigdata/wound-segmentation) — **Univ. of Wisconsin-Milwaukee**:
+  **cuatro repos**, el nº 1 del plano por ★ (57). ⛔ **ninguno con fichero de licencia.**
+- [`HL7/CDA-ccda`](https://github.com/HL7/CDA-ccda) — HL7 International: **el campo `HighestPressureUlcerStage`**.
+
+**Regulación (todo «según se informa»; no se leyó texto primario):** la política federal se inclina a la
+**desregulación** — al *AI Action Plan* de julio de 2025 le siguió una **orden ejecutiva de diciembre de
+2025** que busca un estándar nacional *«mínimamente gravoso»* y un grupo del DOJ para impugnar leyes
+estatales de IA. **Los estados rellenan el hueco:** según el recuento de la AMA, **14 estados aprobaron
+legislación de IA sanitaria en 2025** y en 2026 se presentaron decenas de proyectos de IA clínica. La guía
+borrador de la FDA (enero 2025) sobre software de dispositivo con IA **sigue sin finalizar**, mientras su
+**QMSR entró en vigor el 2026-02-02**. **Adopción: el 81 % de los médicos encuestados por la AMA en 2026
+usa herramientas de IA**, y la región fue el **44,5 % del mercado mundial en 2025** (7.330 M$ en 2026 →
+23.070 M$ en 2031, proyección Mordor).
+
+🥇🥇 **LA PALANCA DE LA REGIÓN ES DE PAGO Y DE MEDIDA, NO DE SEGURIDAD — y la parte que no pude verificar se escribe como hueco.**
+- **VERIFICADO:** existe una **eCQM de CMS para 2026** (`cms0826v3`, `ecqi.healthit.gov`) que cuenta
+  hospitalizaciones de adultos que **desarrollan una úlcera por presión NUEVA de estadio 2, 3, 4, de tejido
+  profundo (DTI) o *unstageable***. ⇒ 📌 **El vocabulario de salida de `P45-1` ES, literalmente, el
+  vocabulario de una medida de calidad federal. Un estadificador correcto no produce un informe: produce un
+  numerador reportable.**
+- **VERIFICADO:** el **HAC Reduction Program** penaliza con **-1 % sobre TODAS las altas de Medicare FFS** a
+  los hospitales por encima del **percentil 75** del *Total HAC Score*; **sin cambios sustantivos para FY 2026**.
+- 🔴 **NO VERIFICADO Y DECLARADO COMO TAL:** **no pude confirmar que la úlcera por presión de estadio 3/4
+  entre en el PSI 90 que alimenta el score del HACRP.** La eCQM es **medida de REPORTE, no la fórmula de
+  pago**, y confundirlas sería exactamente el error que esta KB lleva 45 pases persiguiendo. **Queda como
+  la primera comprobación de `c46` si retoma este plano** (fuentes: página HACRP de CMS y el PDF de
+  metodología FY 2026).
+
+**Oportunidad:** vender `P45-1` por **medida de calidad reportable**, que está verificado, y **no** por
+ahorro de penalización, que no lo está.
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -3028,6 +3067,49 @@ concluyó para radioterapia en EMEA.**
 🔴 **HUECO DECLARADO:** no se localizó ningún instrumento europeo específico de **disfagia, logopedia o
 textura de dieta** (ni norma, ni guía de agencia, ni registro). La **ESSD** (sociedad europea del tema)
 **no aparece con activo abierto alguno en GitHub** en el censo de cuerpo de norma de `44-P3`.
+
+#### Pase 2026-12-18 (`c45`) — plano de la **HERIDA CRÓNICA**: 🥇🥇🥇 **EMEA GOBIERNA EL PATRÓN DE ORO DEL PLANO, Y LO HACE SIN QUE NINGUNA NORMA SE LO EXIJA**
+
+**El hallazgo regional del pase, y corrige dos pases previos de esta misma KB.** `c43` escribió que EMEA
+*«concentra a TODOS los fabricantes y no produce ni un lector»*; `c44`, que aporta *«un activo, y es de
+estudiantes»*. **Aquí EMEA no aporta un activo: aporta el BENCHMARK CONTRA EL QUE ENTRENA TODA LA CAPA ML
+DEL PLANO.**
+
+**Comité del Diabetic Foot Ulcer Challenge, leído DENTRO del repo**
+([`dfu-challenge/dfu-challenge.github.io`](https://github.com/dfu-challenge/dfu-challenge.github.io),
+push **2026-12-14**):
+
+| afiliación documentada | región | peso |
+|---|---|---|
+| **Manchester Metropolitan University (UK)** | EMEA | 4 personas, **incluidos los dos *technical chairs*** (Connah Kendrick, Bill Cassidy) |
+| **University of Manchester + Manchester Royal Infirmary (UK)** | EMEA | cátedra de Medicina |
+| **Fachhochschule Dortmund (Alemania)** | EMEA | 3 personas |
+| National Tsing Hua · Yang Ming Chiao Tung (Taiwán) · Sogang (Corea) | APAC | 3 |
+| University of Southern California (EE. UU.) | North America | **1** |
+
+⇒ 📌 **LEY EXTENDIDA.** `financial` 41 formuló: *«la oferta abierta sigue al que debe OPERAR un expediente,
+no al que debe OBEDECER una regla.»* **Este plano añade un tercer sujeto, y es el más productivo de los
+tres: EL QUE CONVOCA EL CONCURSO.** No hay mandato que obligue a DFUC — **hay un congreso** — y produce más
+substrato on-plane que cualquier deber estatutario censado en 45 pases.
+
+**Regulación (según se informa):** las disposiciones principales del Reglamento de IA se aplican desde el
+**2026-08-02**, y **los requisitos específicos para productos sanitarios con IA desde el 2027-08-02**
+(Deloitte). 2026 es la **fase de integración** con MDR/IVDR, con el objetivo declarado de **evitar el doble
+ensayo** en la evaluación de conformidad (Taylor Wessing), aunque la industria **está dividida** sobre si
+encajará: el MDR habla de *fabricante* y *usuario final* y el Reglamento de IA de *proveedor* y
+*responsable del despliegue* (RAPS), y hay voces pidiendo **mover los requisitos de alto riesgo al propio
+MDR/IVDR**. **Italia aprobó la primera ley nacional de IA integral de la UE (Ley 132/2025)**, con potestad
+sancionadora prevista para **octubre de 2026** (HealthAI). Austria regula por MDR + *Medizinproduktegesetz*.
+
+**Adopción:** en DACH y Nórdicos el foco pasó de experimentar a **implantación gobernada y escalable**, con
+**formación estructurada aún escasa** y uso de herramientas **no aprobadas ni validadas** (Wolters Kluwer).
+
+**Oportunidad:** la región **convoca el benchmark y regula el despliegue, pero no tiene producto**. Un
+estudio que llegue con `P45-1` **ya alineado al vocabulario DFUC y a la cadena MDR+AI Act** vende
+**conformidad y patrón de oro a la vez** — y es el único sitio del plano donde esas dos cosas coinciden.
+🔴 **Hueco declarado:** no encontré **cifras de adopción 2026 para EMEA en conjunto**, sólo DACH/Nórdicos.
+🔴 `eur-lex` **rechazado por política de red (25.º pase consecutivo)**: las fechas son de fuente secundaria.
+
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -4523,6 +4605,46 @@ primera línea del README.
 completos del censo (`tsukagoshi56/*`, empujados los cuatro en 48 h de marzo de 2026) NO declaran
 afiliación en el repo**, y con `gh api users/{login}` denegado **NO se les asigna región**. ⇒ **El activo
 de investigación más completo del plano queda SIN UBICAR, y es el coste de la regla, pagado a la vista.**
+
+#### Pase 2026-12-18 (`c45`) — plano de la **HERIDA CRÓNICA**: la región pone **los dos únicos activos permisivos y vivos** del plano, y es la única con ley de IA ya en vigor
+
+**Substrato colocado por afiliación DOCUMENTADA** (`users/{login}` denegado, noveno pase):
+- [`seihyoung/dfuc2024`](https://github.com/seihyoung/dfuc2024) (**Apache-2.0**, 7★) — **DFUC 2024**,
+  segmentación de instancias auto-supervisada. Autoría coreana.
+- [`subbareddy248/WSNET`](https://github.com/subbareddy248/WSNET) (**MIT**, 7★, push 2025-11-26) —
+  *Wound Image Segmentation*.
+- [`SyueFa/H.E.R.A.`](https://github.com/SyueFa/H.E.R.A.) (**MIT**, 16★, push 2026-11-04) — el activo
+  permisivo **más grande y más vivo** del plano entero.
+- [`JH-Kxx/Ulcer-Prevention-AI-System`](https://github.com/JH-Kxx/Ulcer-Prevention-AI-System) (**MIT**, 2★).
+- [`Lil-Jie/Wound-Detection-App-NUSRI`](https://github.com/Lil-Jie/Wound-Detection-App-NUSRI) (6★) —
+  **NUS Research Institute** (Singapur/Suzhou), muerto 2021-06-10.
+- Co-sillas del DFU Challenge: **National Tsing Hua, Yang Ming Chiao Tung (Taiwán), Sogang (Corea)**.
+
+📌 **APAC aporta `P45-1` entero en su capa de modelo: las DOS piezas de segmentación permisivas del patrón
+(`WSNET` y `dfuc2024`) son de esta región, y la arquitectura permisiva de mayor tracción también.**
+**Norteamérica aporta el campo normalizado y el operador; EMEA el patrón de oro; APAC el CÓDIGO.**
+
+**Regulación — la región que ya tiene ley, no borrador (según se informa):**
+- **Corea del Sur: la *AI Basic Act* entró en vigor en enero de 2026**, con obligaciones de gestión de
+  riesgo para sistemas de **alto impacto, la sanidad incluida**. **Es la norma de IA sanitaria más
+  avanzada en vigor de las cuatro regiones de esta KB.**
+- **Singapur** actualizó sus guías de IA sanitaria con foco en **quién responde**, no en aprobar producto
+  por producto — y tiene **cribado nacional de radiografía de tórax con IA** y **HealthHub AI**.
+- **China** endurece reglas de IA médica, privacidad y responsabilidad de plataforma.
+- Hogan Lovells describe el conjunto como un **mosaico de reglas en evolución rápida**.
+
+**Adopción:** **46 %** de 200 clínicos y directivos de 13 mercados dicen que su organización **arrancó
+programas de adopción en los últimos 12 meses** (HIMSS), y **el 67 % señala el COSTE como barrera
+principal**. **El 75 % de los proveedores de Asia/Pacífico espera más productividad de la IA agéntica que
+de la generativa sola** (IDC), pero **sólo ~30 % de las PoC llegan a producción clínica**.
+
+**Oportunidad:** es la región donde `P45-1` se monta **sin escribir modelo**, porque el modelo ya es local y
+permisivo; el entregable es **la capa de juicio + el enchufe al expediente**. Y el **régimen coreano de
+alto impacto** convierte la **incertidumbre calibrada** del paso 2 del patrón (predicción conforme) de
+adorno técnico en **argumento de gestión de riesgo exigible**.
+🔴 **Hueco declarado:** no hay en este plano ni un activo colocable de **India, Japón, Australia ni
+Indonesia**, pese a ser los mayores estates de salud digital de la región en pases previos de esta KB.
+
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -6061,6 +6183,60 @@ de blogs sectoriales y rastreadores secundarios, no de gacetas oficiales recuper
 Se publican porque son accionables y se marcan porque **hay que contrastarlos contra el diario oficial
 antes de citarlos en una propuesta.** **La barrera estructural que todas las fuentes coinciden en señalar
 es el DATO: expediente en papel o en silos**, que es exactamente lo que `geronticare` ataca.
+
+#### Pase 2026-12-18 (`c45`) — plano de la **HERIDA CRÓNICA**: 🥇🥇 **LA REGIÓN NO ESTÁ VACÍA POR PRIMERA VEZ EN MUCHOS PASES, Y LO QUE APORTA ES LO QUE NADIE MÁS APORTA**
+
+**Esta KB lleva pases registrando LATAM como hueco en plano tras plano. En este plano NO lo es**, y
+conviene ser preciso sobre qué aporta: **no masa, sino las dos cosas que ninguna otra región produjo.**
+
+**Substrato colocado por afiliación DOCUMENTADA:**
+- [`pedrotescaro/redisus`](https://github.com/pedrotescaro/redisus) (**Apache-2.0**, push 2026-07-17) —
+  **HEAL+ / REDISUS**, Brasil. **La ÚNICA plataforma vertical completa y permisiva del plano**: backend
+  clínico Python + front Next.js + pipeline de IA de imagen + **model card de clasificador de estadio** +
+  CI Python, CI Web, **CodeQL** y **Secret Scanning**. **Tiene 1★ y más higiene de ingeniería que el nº 1
+  del plano con 57★.**
+- [`simatec-uis/CO2Wounds-V2`](https://github.com/simatec-uis/CO2Wounds-V2) (8★, ICIP 2024) —
+  **Universidad Industrial de Santander, Colombia**: *Extended Chronic Wounds Dataset From **Leprosy**
+  Patients*. ⚠️ **sin fichero de licencia.**
+- [`BrunoMarcato/MiceWoundSegmentation`](https://github.com/BrunoMarcato/MiceWoundSegmentation)
+  (**MIT**, 7★) — preclínico, Brasil.
+- **Cohorte muerta:** `victorfgasparin/bradenScale{Server,Kinect,KinectCollector,PortalServer,ServerPortal}`
+  — **seis repos de la escala de Braden de un mismo titular brasileño, 0★, todos muertos entre 2013 y 2014.**
+
+🥇🥇 **DOS TITULARES REGIONALES, Y LOS DOS SON ESTRUCTURALES**
+1. **El único dataset de ENFERMEDAD DE LA POBREZA del plano es de LATAM.** Ni EMEA (que convoca el
+   benchmark) ni Norteamérica (que tiene el operador) produjeron un dataset de **lepra**. 📌 **La región no
+   compite en volumen: cubre la enfermedad que el resto no fotografía.** Para un engagement de salud
+   pública es el activo más diferencial del plano entero.
+2. **LATAM aparece en este plano DOCE AÑOS SEPARADA DE SÍ MISMA:** una cohorte de 2013-2014 (Braden sobre
+   Kinect, muerta y sin tracción) y un activo de 2026 con CI y CodeQL. **No hay nada en medio.** 📌 **No es
+   una curva de adopción: son dos intentos sin continuidad, y eso es exactamente el riesgo que un estudio
+   debe cubrir — el mantenimiento, no el modelo.**
+
+**Regulación (todo de fuente secundaria; `planalto`/`gov.br` siguen rechazados por política de red):**
+- **Brasil, CFM Resolución 2.454/2026 (27-02-2026):** fija estándares de IA en medicina — **supervisión
+  humana, transparencia y protección de datos**; obliga al médico a **declarar el uso de IA**, y **prohíbe
+  delegar en la tecnología las comunicaciones sensibles (diagnóstico y pronóstico)**. ⇒ 📌 **Un
+  estadificador automático de úlcera NO puede entregar el estadio al paciente por sí solo en Brasil: la
+  norma exige médico en el lazo justo en el punto de salida de `P45-1`.** Es la restricción regulatoria
+  más concreta y más directamente aplicable al patrón de las cuatro regiones.
+- **ANVISA** regula la IA como producto sanitario bajo su marco **SaMD**, con vía rápida declarada para
+  software de IA/ML y **guía de SaMD de finales de marzo de 2026** que, según el comentario del sector,
+  **añadió barreras notables a fabricantes extranjeros** y puede exigir **infraestructura de datos local**.
+- **Telemedicina:** CFM 2.314/2022; y la **Ley 15.357/2026** habilita a farmacias a contratar plataformas
+  de medicina digital.
+- **Adopción (TIC Saúde 2024):** **~17 % de los médicos** en Brasil ya usa IA, frente a **sólo ~4 % de los
+  establecimientos** sanitarios. 📌 **La brecha médico/institución es de más de 4×: en esta región el
+  comprador NO es el hospital, es el clínico.**
+
+**Oportunidad:** `P45-3` — **no construir plataforma, adoptar REDISUS** (Apache-2.0) y aportar la capa de
+juicio + mantenimiento. Y para salud pública, el eje **lepra/úlcera crónica** con CO2Wounds-V2, **pidiendo
+licencia por escrito** antes de meterlo en producto.
+🔴 **Huecos declarados:** **cero** hallazgos regulatorios o de substrato de **México, Argentina, Chile,
+Colombia (más allá del dataset) y Perú**: las 4 búsquedas regionales devolvieron **casi sólo Brasil**.
+**México y Argentina llevan ausentes de este plano y de varios anteriores**, y eso es una ausencia de
+MEDICIÓN, no una ausencia comprobada de actividad.
+
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano

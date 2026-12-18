@@ -1,12 +1,88 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-16
+updated: 2026-12-18
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-12-18 (c45) — 🥇🥇🥇 **`curl -sI` NO ERA EL PROBLEMA: EL 403 ES DEL HOST, y ocho pases de la flota prohibieron el método equivocado. Además: la constante MIT se refuta y se REPARA en el mismo pase**
+
+**Plano: LA HERIDA CRÓNICA.** **49 repos on-plane, 445★.** Licencia **modal = NINGUNA** (confirma `c44`).
+
+### Repos del plano, verificados hoy (`gh api search/repositories`, `license` + `default_branch` + `pushed_at`)
+
+| repo | ★ | licencia | rama | push | nota |
+|---|---|---|---|---|---|
+| [uwm-bigdata/wound-segmentation](https://github.com/uwm-bigdata/wound-segmentation) | 57 | **NINGUNA** | `master` | 2026-11-10 | Univ. of Wisconsin-Milwaukee. **Nº 1 del plano y su README abre con un Call for Papers de MDPI** |
+| [ShuraimAslam/heal-track-ai](https://github.com/ShuraimAslam/heal-track-ai) | 53 | **NINGUNA** | `main` | 2026-04-12 | segmentación + medición + seguimiento |
+| [mlaradji/deep-learning-for-wound-care](https://github.com/mlaradji/deep-learning-for-wound-care) | 25 | **NINGUNA** | `main` | — | exploración DL para cuidado de heridas |
+| [uwm-bigdata/wound-classification-using-images-and-locations](https://github.com/uwm-bigdata/wound-classification-using-images-and-locations) | 22 | **NINGUNA** | `master` | — | **la localización como feature**, no sólo el píxel |
+| [AlejandraArnedo/Wound-healing-size-tool](https://github.com/AlejandraArnedo/Wound-healing-size-tool) | 21 | **NINGUNA** | `main` | — | medición de tamaño de cicatrización |
+| [SuperDev313/WoundChart](https://github.com/SuperDev313/WoundChart) | 17 | **NINGUNA** | `main` | — | **EMR web específico de herida** — la capa de registro, no de visión |
+| [SyueFa/H.E.R.A.](https://github.com/SyueFa/H.E.R.A.) | 16 | **MIT** | `main` | 2026-11-04 | *Healing Evaluation and Recognition Architecture* |
+| [HL7/CDA-ccda](https://github.com/HL7/CDA-ccda) | 15 | **NINGUNA** | `master` | 2026-08-13 | **contiene `HighestPressureUlcerStage.fsh`** — ver titular 2 |
+| [Swetha-2202/Smartsense-FootGuard](https://github.com/Swetha-2202/Smartsense-FootGuard) | 15 | **NINGUNA** | `main` | 2026-06-14 | pie diabético, cabeza del canal DFU |
+| [akabircs/WoundTissue](https://github.com/akabircs/WoundTissue) | 8 | ⛔ **CC BY-NC-SA 4.0** (bytes) | `main` | 2025-05-20 | metadato decía `NOASSERTION`. **NO COMERCIAL** |
+| [simatec-uis/CO2Wounds-V2](https://github.com/simatec-uis/CO2Wounds-V2) | 8 | **NINGUNA** | `main` | — | **dataset de herida crónica en pacientes de LEPRA**, ICIP 2024, Univ. Industrial de Santander (Colombia) |
+| [subbareddy248/WSNET](https://github.com/subbareddy248/WSNET) | 7 | **MIT** | `main` | 2025-11-26 | *Wound Image Segmentation* |
+| [seihyoung/dfuc2024](https://github.com/seihyoung/dfuc2024) | 7 | **Apache-2.0** | `main` | 2024-08-26 | **DFUC 2024**: segmentación de instancias auto-supervisada |
+| [BrunoMarcato/MiceWoundSegmentation](https://github.com/BrunoMarcato/MiceWoundSegmentation) | 7 | **MIT** | `main` | 2024-08-28 | preclínico (ratón), no clínico |
+| [VHAINNOVATIONS/GE-Pressure-Ulcer](https://github.com/VHAINNOVATIONS/GE-Pressure-Ulcer) | 4 | **Apache-2.0** | `master` | 2022-03-13 | **US Dept. of Veterans Affairs** — el único OPERADOR institucional del plano |
+| [VHAINNOVATIONS/VA-PUR](https://github.com/VHAINNOVATIONS/VA-PUR) | 3 | **Apache-2.0** | `master` | 2018-12-29 | *VA Pressure Ulcer Registry*. Muerto |
+| [anumfatima427/cp-under-imbalance](https://github.com/anumfatima427/cp-under-imbalance) | 2 | **NINGUNA** | `main` | 2026-10-08 | **predicción conforme sobre DFUC2021** — incertidumbre calibrada |
+| [dfu-challenge/dfu-challenge.github.io](https://github.com/dfu-challenge/dfu-challenge.github.io) | 0 | **NINGUNA** | `master` | **2026-12-14** | **el sitio del challenge, vivo hace 4 días.** Comité en el titular 3 |
+
+🥇🥇🥇 **TITULAR 1 — EL 403 ERA DEL HOST, NO DEL MÉTODO, Y LA FLOTA LLEVA OCHO PASES PROHIBIENDO LO QUE NO ERA.**
+`financial` 41 y cuatro industrias más declaran: *«`curl -sI` como puerta de existencia: **403 de manta**, 7 pases»*.
+**Medido hoy, con control positivo Y negativo en los dos hosts:**
+
+| host | repo/fichero REAL | inventado | ¿discrimina? |
+|---|---|---|---|
+| `raw.githubusercontent.com` | **200** | **404** | ✅ **PERFECTAMENTE** |
+| `github.com` | **403** | **403** | 🔴 **NO: 403 para lo que existe y para lo que no** |
+
+⇒ 📌 **`curl -sI` es una puerta de existencia VÁLIDA sobre `raw`, y una puerta INÚTIL sobre `github.com`.
+La flota generalizó sobre el eje equivocado (el MÉTODO) cuando la variable era el HOST.** Mismo error de
+forma que la constante Apache que `financial` 41 retiró por generalizar de n=1. **Coste concreto: ocho pases
+pidiendo el cuerpo entero con `-fsS` donde bastaba una cabecera.** **`45-P10` FALLA y la corrección vale
+más que el acierto habría valido.**
+
+🥇🥇🥇 **TITULAR 2 — `search/code` PAGA LA MAYOR DEUDA DE LA FLOTA EN SU PRIMERA SALIDA Y DEVUELVE *LA NORMA MISMA*.**
+`financial` 41 la declaró *«la mayor deuda abierta»* y no la pagó. Corrida aquí, devuelve lo que **ningún
+censo de repositorio de 45 pases podía ver**, porque el repo no se llama como el plano:
+
+| hallazgo | por qué era invisible |
+|---|---|
+| `HL7/CDA-ccda :: fsh-tank/input/fsh/Entry/**HighestPressureUlcerStage.fsh**` | **la plantilla C-CDA de estadio de úlcera por presión, en FHIR Shorthand.** El repo se llama `CDA-ccda`: ninguna consulta de «wound» lo alcanza |
+| `Nirmitee-tech/health-components :: src/components/**WoundCareDoc**/WoundCareDoc.tsx` | componente de herida dentro de una librería clínica genérica (MIT) |
+| `pedrotescaro/redisus :: ml/model_cards/**pressure_injury_stage_classifier.md**` | **model card** de clasificador de estadio — la pieza de gobernanza, en un repo brasileño |
+| `CaseMark/skills :: skills/med/tracking-hospital-acquired-conditions/SKILL.md` | la úlcera por presión como **condición adquirida en el hospital (HAC)**, empaquetada como *skill* de agente |
+| `anumfatima427/cp-under-imbalance :: DFUC2021/*` | código de entrenamiento del challenge, en repo con nombre de método |
+
+⇒ 📌 **El interoperable y el gobernado viven en repos que NO se llaman como la enfermedad. `search/code` no
+es un canal más: es el único que ve la CAPA DE NORMA.** **`45-P5` ACIERTA.**
+
+🥇🥇 **TITULAR 3 — LA CONSTANTE MIT SE REFUTA Y SE REPARA EN EL MISMO PASE, Y AHORA TIENE MECANISMO.**
+Sellé la constante heredada (`c42`/`financial` 41): **1.020 B / `b854c0b41057`**, ≥ 80 % de los MIT recuperados.
+**Medido sobre 5 ficheros MIT del plano: 1069, 1072, 1067, 1067, 1068 B — CINCO longitudes, CINCO hashes,
+NINGUNO en 1.020 B. Acierto 0 %, no 80 % ⇒ `45-P8` FALLA.**
+**Pero dos ficheros comparten longitud (1067) con hashes DISTINTOS**, lo que localiza la variable: **no es el
+cuerpo, es la LÍNEA DE COPYRIGHT** (nombre del titular + año viven DENTRO del texto de la licencia).
+**Probado, no afirmado: quitando la línea `Copyright`, los 5 colapsan a `1032 / 7c9b48b52dec` — 5 de 5, exacto.**
+⇒ 📌 **NUEVA CONSTANTE MIT PARA LA FLOTA, con mecanismo: `1032 / 7c9b48b52dec` SOBRE EL CUERPO SIN LÍNEA DE
+TITULAR.** Y la síntesis con `financial` 41: **MIT y Apache fallan la constancia por razones DISTINTAS** —
+MIT varía **sólo en el titular** (y por tanto es reparable), Apache varía **en el cuerpo** (`" the"` dentro
+de «submitted to the Licensor»), **y sólo el fallo de Apache es una variante real de texto.**
+
+🥈 **El canal latino: medible, y la medida dice que el acento NO ESTÁ EN LOS NOMBRES DE REPO.**
+`ulcera`=**112** · `herida`=**146** · `heridas`=**99** · `cicatrizacion`=**1** · **`úlcera`=0**.
+`c44` declaró el instrumento de acentos **no medible** (tenía 0 y 0, sin control). **Aquí hay 112 vivos
+frente a 0 acentuados**, que sí es información: 📌 **el canal acentuado no está sin medir, está MEDIDAMENTE
+VACÍO — GitHub no lleva acentos en los nombres de repositorio.** `45-P6` falla en su conyunto sellado y
+entrega el hallazgo que `c44` no pudo obtener.
 
 ## 2026-12-16 (c44) — 🥇🥇🥇 **el plano donde la licencia modal es NINGUNA (81,3 %), y donde `in:name` resulta no acotar al nombre del repo**
 

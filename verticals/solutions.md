@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-16
+updated: 2026-12-18
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -1802,3 +1802,31 @@ combinación viva + permisiva + desplegable del conjunto es **`geronticare` (MIT
 **`smooth-app` (Apache-2.0, 1.479★)**. 📌 **Para una studio esto define el encargo: no se construye una
 plataforma de disfagia, se construye un MÓDULO de textura/IDDSI encima de un EHR de larga estancia que ya
 existe — y la licencia de ESE EHR, no la del módulo, decide si el resultado se puede vender.**
+
+## Pase 2026-12-18 (`c45`) — plano de la **HERIDA CRÓNICA**: plataformas verticales reales
+
+**La herida crónica NO tiene plataforma vertical propia.** Se dice así, con el censo delante, en vez de
+proponer un Odoo que no existe. Lo que hay es **una capa de registro dentro de plataformas generales** y
+**un único intento de plataforma completa**, que es brasileño.
+
+| Plataforma | Licencia | Qué es realmente | Cómo se le pone IA encima |
+|---|---|---|---|
+| [pedrotescaro/redisus](https://github.com/pedrotescaro/redisus) (**HEAL+ / REDISUS**) | **Apache-2.0** | **La única plataforma vertical de herida del plano**: backend clínico Python + front Next.js + pipeline de IA de imagen médica. Trae CI Python, CI Web, **CodeQL** y **Secret Scanning** activos — higiene de ingeniería real, no un cuaderno | Ya trae el pipeline. El trabajo del estudio es **la capa de juicio** (estadio NPIAP) y la conexión al expediente, no el modelo |
+| [SuperDev313/WoundChart](https://github.com/SuperDev313/WoundChart) | NINGUNA | **EMR web específico de herida** (*wound charts*). Es la capa de REGISTRO, que ninguna herramienta de visión cubre | ⛔ **Sin licencia: no forkeable.** Sirve como **especificación de dominio**, no como base de código |
+| [Nirmitee-tech/health-components](https://github.com/Nirmitee-tech/health-components) | **MIT** | Librería React+TS clínica con `WoundCareDoc`. **No es una plataforma: es la pieza de UI que le falta a una** | Se monta sobre un EMR ya instalado; el agente escribe en el componente |
+| **OpenMRS / OpenEMR / Bahmni** (ya censados en esta KB) | MPL-2.0 / GPL-3.0 | No tienen módulo de herida crónica, pero **sí el modelo de observación** donde cuelga el estadio | Módulo de observación + plantilla C-CDA `HighestPressureUlcerStage` |
+
+### La vía de integración que SÍ existe, y es de norma, no de producto
+
+`HL7/CDA-ccda` define **`HighestPressureUlcerStage`** (FHIR Shorthand). ⇒ **Un estudio no necesita construir
+plataforma: necesita escribir el estadio en un campo que ya está estandarizado**, dentro del EMR que el
+cliente ya tiene. 📌 **Es la inversión del patrón «Odoo» que esta KB lleva 45 pases documentando: aquí no
+falta la plataforma, falta el RAZONADOR, y el enchufe ya está puesto.**
+
+### Proveedores de apósito — censados ANTES de afirmar hueco, y el hueco es real
+
+`smith-nephew`=45 · `molnlycke`=14 · `coloplast`=16 · `convatec`=12 hits. **Ninguno publica SDK, formato ni
+integración abierta.** La industria del apósito (Smith+Nephew, Mölnlycke, Coloplast, 3M/KCI, Convatec)
+**no tiene presencia abierta en este plano**, igual que Nestlé/Nutricia/Fresenius no la tenían en el plano
+de la deglución de `c44`. 📌 **Segunda réplica: el fabricante del consumible clínico nunca publica la capa
+de software que lo prescribiría.**

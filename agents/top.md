@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-16
+updated: 2026-12-18
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -2758,3 +2758,48 @@ y su **grader de flow-test**, no su cabeza de clasificación.
 ⇒ 🔴 **Y la contrapartida jurídica del tier: 7 de los 9 agentes NO TIENEN FICHERO DE LICENCIA** (probado
 por bytes, dos ramas, seis nombres). **Los dos únicos incorporables son los dos Apache.** El plano
 agéntico de la disfagia es, jurídicamente, casi inexistente.
+
+## Pase 2026-12-18 (`c45`) — plano de la **HERIDA CRÓNICA**: los agentes verificados
+
+**Plano elegido por ESCÁNER** (`wound`=4 hits, los 4 metatexto; `DFU`/`DFUC`/`bedsore`/`decubitus`/
+`tissue viability` = **0** en toda la KB antes de este pase). **49 repos on-plane, 445★.**
+
+**SEIS filas reales. No hay una séptima y se dice en vez de rellenar.** Las seis cumplen: on-plane
+(herida crónica, no herida quirúrgica ni traumatismo), capa agéntica o de decisión, y URL verificada hoy.
+
+| Agente | Repo | Licencia | Descripción | ★ | Último push | Región |
+|---|---|---|---|---|---|---|
+| H.E.R.A. | [SyueFa/H.E.R.A.](https://github.com/SyueFa/H.E.R.A.) | **MIT** | *Healing Evaluation and Recognition Architecture*: evaluación y reconocimiento de cicatrización. **El único activo permisivo, vivo y con arquitectura declarada del plano** | 16 | 2026-11-04 | APAC |
+| heal-track-ai | [ShuraimAslam/heal-track-ai](https://github.com/ShuraimAslam/heal-track-ai) | ⛔ **NINGUNA** | Pipeline modular: segmentación → **medición** → seguimiento longitudinal. 2.º por ★ del plano | 53 | 2026-04-12 | no colocable |
+| NPWT Decision Support | [muhammed-arshad-pk/AI-Powered-Wound-Assessment-NPWT-Decision-Support-System](https://github.com/muhammed-arshad-pk/AI-Powered-Wound-Assessment-NPWT-Decision-Support-System) | **MIT** | Soporte a la decisión de **terapia de presión negativa**. La única capa de decisión TERAPÉUTICA permisiva | 3 | 2026-01-14 | no colocable |
+| HEAL+ / REDISUS | [pedrotescaro/redisus](https://github.com/pedrotescaro/redisus) | **Apache-2.0** | Plataforma completa: backend clínico Python, front Next.js, pipeline de IA de imagen, **model card de clasificador de estadio**, CI + CodeQL + Secret Scanning | 1 | 2026-07-17 | **LATAM** (Brasil) |
+| WoundCareDoc | [Nirmitee-tech/health-components](https://github.com/Nirmitee-tech/health-components) | **MIT** | Librería React+TypeScript clínica con componente de documentación de herida. **Hallada sólo por `search/code`** | 1 | 2026-10-10 | no colocable |
+| Ulcer-Prevention-AI | [JH-Kxx/Ulcer-Prevention-AI-System](https://github.com/JH-Kxx/Ulcer-Prevention-AI-System) | **MIT** | Prevención en tiempo real: pose (YOLO + GCN) + sensor de presión + alineación pose-presión. **PREVENCIÓN, no estadificación** | 2 | 2026-06-11 | APAC |
+
+### ⛔ Medido y EXCLUIDO — escrito para que el próximo pase no lo re-busque ni lo proponga
+
+- **[akabircs/WoundTissue](https://github.com/akabircs/WoundTissue)** (8★) — metadato `NOASSERTION`;
+  **bytes = `Attribution-NonCommercial-ShareAlike 4.0 International`.** ⛔ **NO COMERCIAL + SHARE-ALIKE:
+  inadoptable en cualquier engagement.** Tercer `NOASSERTION` no-benigno consecutivo de la flota.
+- **[uwm-bigdata/wound-segmentation](https://github.com/uwm-bigdata/wound-segmentation)** (**57★, nº 1 del
+  plano**) — **sin fichero de licencia**, y su README abre con un *Call for Papers* de *Bioengineering* (MDPI).
+- **[kamalkishor/Wound_Image_Segmentation_by_Markov_Random_Field](https://github.com/kamalkishor/Wound_Image_Segmentation_by_Markov_Random_Field)**
+  (24★) — sin licencia, **muerto desde 2014-10-17**.
+- **[ryohachiuma/DFU-challenge](https://github.com/ryohachiuma/DFU-challenge)** (5★, Apache-2.0) — línea base
+  de DFUC 2020, **muerta desde 2020-11-04**.
+- **`victorfgasparin/bradenScale{Server,Kinect,KinectCollector,PortalServer,ServerPortal}`** — **cohorte de
+  SEIS repos de un mismo titular sobre la escala de Braden, todos 0★ y todos muertos entre 2013 y 2014.**
+  Es la mayor cohorte de un solo propietario del plano y **está entera muerta**.
+- **`dfu in:name` NO se usa como canal** (2.684 hits): la cabeza es *Device Firmware Update* y **subcadena**
+  (`3DFuse` 739★, `Map2DFusion` 381★, `dfuse-eosio` 199★). **0 de 10 on-plane.** Cae bajo el veto de ≤ 4
+  caracteres de `c44`. **Medido y escrito para no repetirlo.**
+- **`NPIAP` NO se usa como canal** (8.672 hits): **`NPIAP` ⊂ `npiapi`** (*Network Provider Interface API*,
+  `openss7`). El acrónimo del cuerpo de norma está comido por una API de telecomunicaciones.
+
+### El hueco agéntico del plano, medido y nombrado
+
+**NADIE ha publicado un agente que ESTADIFIQUE.** Las seis filas miden, segmentan, previenen o documentan;
+**ninguna asigna estadio NPIAP I-IV / *unstageable* / DTI**, que es el acto clínico que la norma regula y el
+que determina el reembolso. El único asset que toca el estadio es **una plantilla de interoperabilidad**
+(`HL7/CDA-ccda :: HighestPressureUlcerStage.fsh`), es decir **el CAMPO donde escribir el estadio, no el
+razonador que lo decide**. 📌 **El hueco no es de modelo: es de JUICIO, y el campo donde ponerlo ya existe.**
