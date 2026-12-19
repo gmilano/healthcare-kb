@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -5644,3 +5644,155 @@ mide postura, no tejido — y por tanto el único desplegable donde el comité d
 Convatec — los cuatro censados) **no publica SDK, formato ni integración abierta.** Segunda réplica del
 patrón de `c44` con las espesantes de la disfagia: **quien vende el consumible nunca publica el software
 que lo prescribiría.**
+
+---
+
+## Pase 2026-12-19 (`c46`) — recetas del plano de la **INCONTINENCIA**
+
+> **Advertencia de plano, antes de la primera receta:** aquí **no hay capa agéntica que componer**
+> (`incontinence agent`, `continence agent`, `incontinence LLM`, `continence mcp`, `bladder mcp server`
+> = **0, 0, 0, 0, 0**, con control positivo y negativo puestos). Las cuatro recetas **construyen** la capa
+> que falta sobre substrato verificado; ninguna «integra un agente existente», porque no existe.
+
+### `P46-1` — 🥇 **El agente que rellena la DTR del suministro de continencia** (North America)
+
+**El problema que resuelve:** el suministro absorbente y el dispositivo de continencia se autorizan por
+pre-autorización del pagador. Hoy eso lo rellena una persona leyendo un PDF. **Las reglas ya están
+publicadas en CQL y nadie las ha cableado a un agente.**
+
+```
+[OpenEMR (GPL-3.0, NO forkear) | Medplum (Apache-2.0)]
+        ↓ FHIR R4  (Observation + Questionnaire, nunca SQL directo)
+[Puntuación del instrumento: mufflyt/urogynScorer  (MIT por bytes, 9 instrumentos, 11 tests, R)]
+        ↓ score ICIQ-UI SF / Sandvik como Observation
+[Reglas del pagador, LEÍDAS no inventadas:
+   HL7-DaVinci/CDS-Library :: CRD-DTR/UrologicalSupplies/R4/files/UrologicalSuppliesPrepopulation-0.1.0.cql
+   CMSgov/ECTA             :: Pressure_Reducing_Support/templates/cqls/SupportSurfaceGroup.cql
+   mettlesolutions/coverage_determinations (Apache-2.0) :: NCD de nervio sacro y biofeedback]
+        ↓ pre-población de la DTR
+[Agente: revisa huecos, pide SÓLO lo que falta, deja event log por campo]
+        ↓
+[Evidencia de auditoría: qué regla, qué versión, qué dato, qué humano aprobó]
+```
+
+- **Licencias, por capa:** `urogynScorer` **MIT** (verificado por bytes: 1.020 B / `b854c0b41057`);
+  `coverage_determinations` **Apache-2.0**; ⚠️ **`CDS-Library` y `ECTA` NO tienen fichero de licencia** —
+  se leen como **especificación** (lo que el pagador pregunta) y se **reimplementa**, no se vendoriza.
+- **Lo que produce:** una DTR pre-poblada y trazable. **Eso es lo facturable**; el score clínico, por sí
+  solo, no lo es.
+- 🔴 **Lo que NO resuelve:** no sustituye la decisión de cobertura. Y `coverage_determinations` **está
+  muerto desde 2019**: sus NCD hay que re-verificar contra la fuente vigente antes de usarlas.
+
+### `P46-2` — **El diario miccional que vale como evidencia, sin forkear el EMR**
+
+**El problema:** hay **24 repos** de `bladder diary` y **8** de `voiding diary`; **todos 0-2★, casi todos
+sin licencia, ninguno con instrumento normalizado.** Es el artefacto más reinventado del plano.
+
+```
+[Captura: PWA offline-first  (patrón de ardea-apps/continence-tracker y amarquet/diario-miccional)]
+        ↓
+[FHIR Observation recurrente  (frecuencia, volumen, urgencia, escapes, absorbente usado)]
+        ↓  agregación por ventana
+[Instrumento: ICIQ-UI SF  — ESTRUCTURA del arquetipo openEHR  `openEHR-EHR-OBSERVATION.iciq_ui_short.v0.adl`
+                            re-expresada como FHIR Questionnaire   ⛔ CC BY-SA: se copia el MODELO, no el fichero]
+        ↓  puntuación
+[mufflyt/urogynScorer (MIT)  →  score + severidad de Sandvik]
+        ↓
+[Agente: detecta patrón nocturno vs. de esfuerzo y redacta el resumen para la consulta]
+```
+
+- **Por qué no se forkea OpenEMR:** su única presencia de continencia es **una casilla del formulario de
+  revisión por sistemas** (`interface/forms/ros/`). Añadir un diario ahí es modificar el núcleo de un
+  **GPL-3.0**. El diario vive fuera y entra por FHIR.
+- **Evidencia que produce:** serie temporal + score validado = lo que un ensayo o un pagador aceptan.
+  Un diario sin instrumento es un cuaderno.
+
+### `P46-3` — **LATAM: el dinamómetro de bajo coste y la cadena que le falta** (LATAM)
+
+**Lo medido:** LATAM aporta **dos** artefactos reales, los dos de **LAPIS / UniLeão (Ceará, Brasil)** y los
+dos a **0★ y sin fichero de licencia**: [`velp`](https://github.com/lapis-unileao/velp) (biofeedback
+gamificado de suelo pélvico) y [`dynapelve`](https://github.com/lapis-unileao/dynapelve)
+(**dinamómetro perineal de bajo coste, «para democratizar la evaluación de la fuerza»**).
+
+```
+[dynapelve  (hardware de bajo coste)]  →  [velp  (biofeedback gamificado)]
+        ↓  medida de fuerza perineal, serie por sesión
+[FHIR R4 brasileño:  Precisa-Saude/fhir-brasil (Apache-2.0, sandbox local) | Voa-Health/rnds (Apache-2.0, servidor MCP)]
+        ↓
+[RNDS  (acreditación DATASUS + certificado ICP-Brasil: responsabilidad del integrador)]
+        ↓
+[Agente de adherencia: el abandono es el modo de fallo del suelo pélvico, no la técnica]
+```
+
+- 🔴 **Primer paso real de esta receta, y es administrativo: pedirles que pongan licencia.** Sin fichero de
+  licencia, `velp` y `dynapelve` **no son adoptables** por mucho que estén publicados.
+  **Acción hacia terceros ⇒ requiere aprobación humana ⇒ declarada y NO tomada en este pase.**
+- **Por qué importa igual:** es el **único** punto del plano donde LATAM tiene hardware propio en vez de
+  consumir NHANES.
+
+### `P46-4` — **La residencia de mayores: del CAMPO al PROCESO** (APAC / Global)
+
+**Lo medido:** sólo dos plataformas abiertas nombran la continencia, y **ninguna la gestiona**:
+`CARE` (MIT) tiene **`bladder_drainage` como campo de la RONDA DIARIA**; OpenEMR tiene la casilla de
+anamnesis. El proceso completo sólo existió en `Tobey372/Inkomate` (GPL-3.0, **muerto desde 2022**).
+
+```
+[CARE (MIT, Digital Public Good)  →  campo bladder_drainage de la ronda diaria]
+        ↓  + lo que falta, añadido COMO MÓDULO (CARE es MIT: se puede)
+[Plan de continencia:  horario de micción pautado, producto asignado, talla, coste/día]
+        ↓
+[Inventario:  rubyforgood/human-essentials (MIT, 602★)  — el almacén YA resuelto]
+        ↓
+[Agente de turno:  cruza ronda × plan × stock y avisa ANTES del desabastecimiento]
+        ↓
+[Indicador de calidad:  episodios por residente/semana  →  el dato que ninguna residencia tiene]
+```
+
+- **Por qué CARE y no OpenMRS/Bahmni:** son los únicos **0** del censo (`incontinence`/`continence` = 0 en
+  OpenMRS core, bahmnicore, Medplum, OpenELIS, Frappe Health, openIMIS). CARE además es **MIT**: el módulo
+  no contamina el entregable.
+- **Lo que compra:** el **−1 %** del HACRP se juega en `PSI 03` (úlcera por presión estadio III/IV), y la
+  incontinencia es su factor de riesgo más directo. **Esta receta es la cara preventiva de `P45-1`.**
+
+### `P46-5` — 🔧 **Receta de instrumento: el normalizador de licencia, TERCERA reparación** (todas las regiones)
+
+**Por qué entra:** `P129` lo publicó como código, `P132` lo corrigió por ajuste de línea, y este pase
+encontró **un tercer defecto de formato** — y además **refutó la «reparación» que `c45` publicó para la
+flota entera**.
+
+```python
+# el defecto, en una linea:
+TITLE_C42 = r'(?im)^\s*(the\s+)?mit\s+license(\s*\(mit\))?\s*$'      # no casa "# MIT License"
+TITLE_C46 = r'(?im)^\s*#{0,6}\s*(the\s+)?mit\s+license(\s*\(mit\))?\s*$'   # <- reparacion c46
+```
+
+**Medido sobre 7 ficheros MIT recuperados por bytes (bruto 1.065-1.105 B):** `c42` ⇒ **6 de 7**;
+`c42`+reparación ⇒ **7 de 7 a 1.020 B / `b854c0b41057`**. El único fallo se localizó con `difflib`:
+**exactamente `'# MIT License'`, 14 B, porque el fichero era `LICENSE.md`.**
+🔴 **Y la refutación que viaja con la receta: `1.032 / 7c9b48b52dec`, publicado por `c45` como constante
+nueva de la flota, NO SE REPRODUCE; su «modo sin línea Copyright» es un NO-OP byte a byte frente al `c42`.**
+
+**El código completo, con 13 gates y el modo refutado CONSERVADO al lado para que siga siendo demostrable,
+vive en [`compose/code/p46-continence/continence.py`](code/p46-continence/continence.py)**
+(`python3 -I continence.py --autotest` ⇒ **13 aserciones, 0 fallos**). Todos los gates están detrás de
+`if __name__ == "__main__"` (**`3046-R7`**, de `3043-R6` de `financial`): el módulo se importa sin ejecutar
+su autotest, que es la tensión que `financial` 43 dejó sin resolver.
+
+### Marcador del sobre `c46` — resumen (el detalle, en `compose/predictions_c46.md` §5)
+
+**6 ACIERTOS / 1 PARTIDA CON DESEMPATE SELLADO / 4 REFUTADAS.** Las cuatro refutaciones valen más:
+`46-P2` (no nace especie ⇒ **nació la nº 12**), `46-P3` (el hueco ⇒ **mi suelo de ★ lo fabricó**),
+`46-P5` (el absorbedor no publica ⇒ **publica, en CQL**) y `46-P6` (la constante de `c45` ⇒ **regresión**).
+
+### Deuda pre-registrada para `c47`
+
+1. 🥇 **Grepear la nominación EMPEZANDO POR EL PRIMER CANDIDATO** (quinto pase pagando lo mismo).
+   **Candidato PRIMERO: adherencia a la medicación** — sin imagen, prevalencia altísima **y SIN estigma**,
+   que es lo que separa «falta la imagen» de «el dato es íntimo» (el confundido que `46-P1` declaró).
+   **Candidato segundo: deshidratación en mayores.** **Medido hoy: NADA — se nombran sin medir y se dice.**
+2. **Nunca un suelo de ★ sin medir antes la MEDIANA del plano** (`3046-R4`).
+3. **Clasificar por ROL antes de citar masa**, y buscar al absorbedor **en `search/code`, en CQL**.
+4. **Un arreglo no es un arreglo hasta que un gate FALLA sin él** — y si no se distingue de lo que arregla
+   sobre su propio corpus, es una regresión que otra industria heredará (`3046-R5`).
+5. **`NOASSERTION`: leer los bytes y ENUMERAR el fichero** — cuatro mecanismos, el cuarto benigno
+   (`3046-R6`).

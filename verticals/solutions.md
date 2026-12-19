@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -1830,3 +1830,50 @@ integración abierta.** La industria del apósito (Smith+Nephew, Mölnlycke, Col
 **no tiene presencia abierta en este plano**, igual que Nestlé/Nutricia/Fresenius no la tenían en el plano
 de la deglución de `c44`. 📌 **Segunda réplica: el fabricante del consumible clínico nunca publica la capa
 de software que lo prescribiría.**
+
+---
+
+## Pase 2026-12-19 (`c46`) — plano de la **INCONTINENCIA**: las ocho plataformas verticales abiertas, medidas por dentro — la continencia es una **CASILLA**, nunca un **PROCESO**
+
+**Medición directa con `search/code` sobre el código de cada plataforma** (`<token> repo:<slug>`), no sobre
+su documentación comercial. Dos tokens: `incontinence` y `continence`.
+
+| Plataforma | `incontinence` | `continence` | Dónde vive, exactamente |
+|---|---|---|---|
+| **OpenEMR** | **8** | **9** | `interface/forms/ros/` — **el formulario de REVISIÓN POR SISTEMAS** (`FormROS.class.php`, `table.sql`, `templates/ros/general_new.html`) + `src/Billing/BillingUtilities.php`. Es **una casilla de síntoma** y una referencia de facturación |
+| **CARE** (ohcnetwork, MIT, *Digital Public Good*) | **1** | **1** | `care/facility/migrations/0456_dailyround_appetite_dailyround_bladder_drainage_and_more.py` — 🥇 **`bladder_drainage` como CAMPO DE LA RONDA DIARIA de enfermería** |
+| OpenMRS (core) | 0 | 0 | — |
+| Bahmni (bahmnicore) | 0 | 0 | — |
+| Medplum | 0 | 0 | — |
+| OpenELIS Global 2 | 0 | 0 | — |
+| Frappe / Marley Health | 0 | 0 | — |
+| openIMIS | 0 | 0 | — |
+
+🥇🥇 **EL HALLAZGO DE LA SECCIÓN: LAS DOS ÚNICAS PLATAFORMAS QUE NOMBRAN LA CONTINENCIA LA MODELAN EN DOS
+SITIOS DISTINTOS, Y NINGUNO ES EL CUIDADO.** OpenEMR la pone en la **ANAMNESIS** (lo que el paciente
+refiere una vez, al entrar); CARE la pone en la **RONDA DIARIA** (lo que la enfermera observa cada turno).
+**Ninguna de las ocho tiene diario miccional, escala de la ICS, gestión del producto absorbente ni coste.**
+📌 **Para una propuesta esto es una frase vendible y verificable: la continencia, en el open source
+vertical, es un SÍNTOMA QUE SE REPORTA o una OBSERVACIÓN QUE SE ANOTA — nunca un PROCESO QUE SE GESTIONA.
+El proceso completo sólo existe en dos sitios: `Inkomate` (GPL-3.0, 2★, residencia, muerto desde 2022) y
+`human-essentials` (MIT, 602★, pero gestiona el ALMACÉN, no al residente).**
+
+### La capa que sí está viva, y que no es clínica
+
+| Plataforma | Licencia | Stack | Caso de uso | Región |
+|---|---|---|---|---|
+| [rubyforgood/human-essentials](https://github.com/rubyforgood/human-essentials) | **MIT** (1.020 B / `b854c0b41057`) | Ruby on Rails | **Bancos de pañal / incontinencia / productos menstruales**: inventario, solicitudes de socios, distribuciones. **602★, push diario, el único artefacto del plano con comunidad real** | North America |
+| [Tobey372/Inkomate](https://github.com/Tobey372/Inkomate) | GPL-3.0 | C# WPF .NET | **Gestión de las ayudas de incontinencia de los residentes de una residencia de mayores** — el único software del plano que vive donde se presta el cuidado. **Muerto desde 2022-12** | no colocable |
+| [086635/CareLink-AI](https://github.com/086635/CareLink-AI) | **MIT** | Huawei Cloud + IoT | Cuidado de incontinencia en mayores con **pañal inteligente**: la integración producto↔plataforma que falta en Occidente | APAC |
+
+### Cómo se customiza esto con AI, en concreto
+
+1. **No forkear OpenEMR para añadir un diario miccional.** El campo ROS existe y es una casilla; el diario
+   es un `Observation` FHIR recurrente. **Agente al lado, escritura por FHIR** (patrón base de esta KB).
+2. **Tomar `urogynScorer` como motor de puntuación** (MIT por bytes, 9 instrumentos, 11 tests) en vez de
+   reimplementar el ICIQ-UI SF: es el único código del plano con tests y CI.
+3. **Tomar el arquetipo `iciq_ui_short.v0.adl` de openEHR como MODELO** —no como código— y re-expresarlo en
+   FHIR `Questionnaire`: ⛔ **es CC BY-SA, así que se copia la ESTRUCTURA, no el fichero.**
+4. **Para EEUU, leer `UrologicalSuppliesPrepopulation-0.1.0.cql` antes de diseñar nada**: ahí está, en CQL,
+   lo que el pagador pregunta para autorizar el suministro. Diseñar el formulario clínico **contra esa
+   consulta** es lo que convierte una app en algo facturable.

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # 📡 Tendencias — Healthcare
@@ -6818,3 +6818,87 @@ vendible de hueco que esta KB ha encontrado en el semestre.
   **subcadena** (`3DFuse`, `Map2DFusion`, `dfuse`), no sus tres homónimos; `wound` lo destroza el **sentido
   militar** y la **marca inventada**, no el participio de *wind*; y `NPIAP ⊂ npiapi`. **Tres réplicas
   independientes en un pase.**
+
+---
+
+## Pase 2026-12-19 (`c46`) — tendencias de industria y del plano de la **INCONTINENCIA**
+
+### A. Industria — las 8 búsquedas que el prompt exige, lanzadas ANTES del sello (ver `compose/predictions_c46.md` §0)
+
+🔴 **Declaración de rendimiento, no de hallazgo: las 4 búsquedas globales no produjeron NI UN artefacto
+nuevo para esta KB.** Devolvieron `AgenticHealthAI/Awesome-AI-Agents-for-Healthcare`,
+`maziyarpanahi/OpenMed`, `ajhcs/healthcare-agents` y `Penn-RAIL/MARC-v1`; greppeados contra la KB dan
+**12, 55, 16 y 4 hits** ⇒ los cuatro ya estaban censados y verificados. 📌 **El canal de industria está
+SATURADO a los 46 pases; el rendimiento marginal vive en el plano. Se declara en vez de re-presentar lo
+conocido como novedad.** Lo único nuevo son cifras de adopción, y van con su fuente:
+
+| dato | fuente (secundaria, declarada) |
+|---|---|
+| **69 %** de las organizaciones sanitarias usan IA generativa pero sólo **22 %** usan AGENTES | encuesta NVIDIA, vía prensa sectorial |
+| **+51 %** declara estar haciendo pruebas de concepto agénticas | McKinsey, *GenAI in healthcare* |
+| **81 %** de los médicos de EEUU declara usar IA profesionalmente (encuesta AMA 2026) | vía análisis regulatorio de bufete |
+| **~25 %** de penetración de scribes ambientales entre médicos de EEUU | estimación CMS, vía secundaria |
+| **46 %** de las organizaciones APAC arrancaron su programa de IA en los últimos 12 meses (13 mercados) | HIMSS APAC 2026 |
+| **~30 %** de las PoC de IA sanitaria en APAC llegan a producción clínica | Roche, *Healthcare Transformers* |
+| **51** organismos notificados designados bajo MDR; la designación bajo AI Act exige competencias adicionales | HealthAI, *Translating the EU AI Act into Action* (oct-2025) |
+
+⚠️ **Las 4 regionales y las 4 globales se lanzaron ANTES del sello por ser de INDUSTRIA y no de plano.
+Ninguna búsqueda on-plane precedió al sobre.**
+
+### B. El plano — lo que estas tendencias significan aquí
+
+**`H-c46` nació para matar la forma fuerte de `H-c45` y lo consiguió por el desempate sellado.**
+
+🥇🥇🥇 **`3046-R3` — LA PREVALENCIA PRODUCE ENCUESTA; LA IMAGEN PRODUCE LEADERBOARD.**
+`H-c45` dijo: prevalencia alta + permiso ancho ⇒ challenge público ⇒ dataset abierto ⇒ masa.
+La incontinencia tiene **más** prevalencia y el **mismo** permiso, y **no tiene challenge**:
+**0 de 35 repos on-plane cita DFUC, FUSeg, MICCAI, ISBI, Kaggle, PhysioNet ni grand-challenge.**
+Pero **sí tiene dato público abierto**: **NHANES 2021-2023**, sobre el que entrenan a la vez un proyecto
+académico de EEUU (`subha-subbiah/OveractiveBladder_DeepLearningModels`, 3 arquitecturas + SHAP) y un
+bootcamp español (`isrodam/FemHealth-UI-ML-Classifier`, Factoría F5).
+⇒ **La variable que `H-c45` confundía no era «hay dato» sino «hay métrica compartida».** Una encuesta
+nacional reparte FILAS; un challenge reparte **una métrica, un split y una tabla de clasificación**, y eso
+es lo que ordena una comunidad. 📌 **Corolario operativo: en un plano sin imagen no se busca el benchmark
+—no existe—; se busca la ENCUESTA NACIONAL y se compite en la métrica propia, declarándola.**
+
+🥇🥇 **TENDENCIA: EL PAGADOR YA ESCRIBE CÓDIGO, Y LO ESCRIBE EN CQL.** Lo que en 2026 se discute como
+«agentic prior authorization» ya tiene substrato abierto y **nadie de esta KB lo había visto**, porque no
+es un repo: es `CRD-DTR/UrologicalSupplies/.../UrologicalSuppliesPrepopulation-0.1.0.cql` (HL7 Da Vinci),
+`Pressure_Reducing_Support/templates/cqls/SupportSurfaceGroup.cql` (**CMSgov, push de ayer**) y las NCD de
+nervio sacro y biofeedback (Apache-2.0, muertas desde 2019).
+📌 **Dónde construir, con una frase: el agente que rellena la DTR del suministro de continencia tiene hoy
+las reglas publicadas y CERO implementación agéntica (`incontinence agent` = 0 en todo GitHub).**
+
+🥇 **TENDENCIA: EL ESTIGMA SE MIDE EN EL ÍNDICE.** El token clínico del plano (`incontinence in:name` = 42)
+es **el más pequeño de su familia**, mientras los de consumo son 12× y 13× mayores (`kegel` 505,
+`diaper` 564) y los que nombran el producto físico son **inusables** por colisión con el vocabulario de la
+programación (`void` 40.634, `pad` 137.025). En `c45` el token clínico era el GRANDE (`wound` 2.488).
+⇒ 📌 **Hipótesis que se deja NOMBRADA y SIN MEDIR: un plano con estigma desplaza su vocabulario público
+hacia el EJERCICIO y el PRODUCTO, y su vocabulario clínico se queda en la literatura.** La evidencia
+colateral: el canal `incontinencia` en español/portugués tiene por cabeza **dos repos de marketing de
+afiliados de un suplemento** — el rol ANUNCIANTE ocupando la cabeza del canal del mercado.
+
+### C. Regulación — lo nuevo o más preciso que en `c45`
+
+- 🥇🥇 **North America, el eslabón de pago CERRADO** (deuda nº 1 de `c45`, pagada antes de sellar):
+  **`PSI 03` = *Pressure Ulcer Rate* es uno de los 10 componentes de `PSI 90` y el de MAYOR peso de
+  numerador (0,3080 en v2024); `PSI 90` + los SIR de infecciones forman el *Total HAC Score*, y el peor
+  cuartil pierde el −1 % de TODO su pago Medicare.** `c45` publicó la cautela «medida de reporte, no
+  fórmula de pago»: **la cautela era innecesaria.** 🔴 Fuente **AHRQ** (primaria del indicador) + Leapfrog
+  (secundaria); **el *FY2026 IPPS final rule* NO se leyó** — `cms.gov` sigue bloqueado por red.
+- **EEUU, el marco general:** desregulación federal con acción estatal acelerada («regulatory whiplash»);
+  **ninguna ley federal significativa** sobre IA clínica; **14 estados** legislaron salud-IA en 2025; la
+  guía de dispositivos de IA de la FDA **sigue en borrador**, en la lista «B» de prioridades FY2026.
+- **EMEA:** 2026 es el año de **integración AI Act ↔ MDR/IVDR ↔ EHDS** (evitar doble evaluación de
+  conformidad); el **Digital Omnibus** podría alterar el tramo de alto riesgo para producto sanitario y su
+  negociación llega a finales de 2026; **sólo Alemania y, en menor medida, Francia tienen vía estructurada
+  de reembolso**. Consistente con el hallazgo del plano: **los dos únicos fiscalizadores que publican son
+  ANS (Francia) y HL7-BE (Bélgica)**.
+- **APAC:** patchwork en evolución rápida; **Corea: AI Basic Act** con obligaciones de gestión de riesgo
+  para sistemas de alto impacto incl. sanidad; **Singapur** actualiza guía en 2026 **asignando
+  responsabilidad** más que aprobando producto.
+- **LATAM:** **Colombia** — Ley 2015/2020 (historia clínica electrónica interoperable), Res. 866/2021 y
+  1888/2025, y **Res. 1644 de 2026** actualizando telesalud con lineamientos para plataformas de IA de
+  apoyo clínico (⚠️ **fuente secundaria incompleta: verificar contra el texto oficial antes de citarla a un
+  cliente**). **Perú** se integró en 2026 a la red global de regulación de IA en salud de HealthAI.
+  **CLIAS** publicó en junio-2026 una hoja de ruta regional. Todas, **«según se informa»**.

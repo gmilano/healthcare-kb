@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -1585,6 +1585,59 @@ usa herramientas de IA**, y la región fue el **44,5 % del mercado mundial en 20
 **Oportunidad:** vender `P45-1` por **medida de calidad reportable**, que está verificado, y **no** por
 ahorro de penalización, que no lo está.
 
+
+#### Pase 2026-12-19 (`c46`) — plano de la **INCONTINENCIA**: 🥇🥇🥇 **el eslabón de pago queda CERRADO (deuda nº 1 de `c45`), y el ABSORBEDOR resulta publicar código — en CQL**
+
+**Masa regional:** la región tiene **el 86 % de la masa estricta del plano** (`human-essentials` 602★ MIT +
+`CDS-Library` 12★ + `pdx_diaper` 6★ + `PheKB` 6★ + `beantown-baby-diaper-bank` 4★ + `ECTA` 2★ +
+`urogynScorer` 0★ + `coverage_determinations` 0★ + los modelos sobre NHANES). **Y el 85 % de esa masa es
+TERCER SECTOR, no sanidad.**
+
+🥇🥇🥇 **EL ESLABÓN DE PAGO, CERRADO Y CITABLE.** `c45` dejó sin confirmar si el estadio 3/4 entra en la
+fórmula de pago. **Medido (AHRQ, especificaciones del compuesto PSI, v2024/v2025; Leapfrog Spring 2026):**
+
+```
+úlcera por presión estadio III/IV o unstageable adquirida en el ingreso
+        → PSI 03 (Pressure Ulcer Rate)                  ← MAYOR peso de numerador del compuesto: 0,3080
+        → PSI 90 (10 componentes: PSI 03,06,08,09,10,11,12,13,14,15)
+        → Total HAC Score  (= PSI 90 + SIR de infecciones NHSN)
+        → peor cuartil  ⇒  −1 % de TODO el pago Medicare del hospital
+```
+
+**La incontinencia es el factor de riesgo más directo de esa úlcera.** ⇒ 📌 **El caso de negocio de la
+continencia en EEUU no se argumenta con calidad de vida: se argumenta con el −1 %.**
+🔴 **Límites, declarados:** fuente **AHRQ** (primaria del indicador) + Leapfrog (secundaria);
+**el *FY2026 IPPS final rule* NO se leyó** (`cms.gov` = `connect_rejected` 403, 26.º pase); **el período de
+desempeño exacto del FY2026 NO está verificado**; una fuente secundaria sitúa el peso FINAL de PSI 03 en
+~0,22 y agrupa PSI 03+11+12+13 ≈ 79 % del peso total — **las dos cifras se publican porque no coinciden**.
+
+🥇🥇 **EL ABSORBEDOR PUBLICA, Y SÓLO SE VE EN EL CANAL DE CÓDIGO.** Tres artefactos del pagador, ninguno
+visible a `search/repositories`:
+[`CMSgov/ECTA`](https://github.com/CMSgov/ECTA) (`Pressure_Reducing_Support/templates/cqls/SupportSurfaceGroup.cql`,
+**push de ayer, SIN licencia**), [`HL7-DaVinci/CDS-Library`](https://github.com/HL7-DaVinci/CDS-Library)
+(`CRD-DTR/UrologicalSupplies/R4/files/UrologicalSuppliesPrepopulation-0.1.0.cql`, **sin licencia**) y
+[`mettlesolutions/coverage_determinations`](https://github.com/mettlesolutions/coverage_determinations)
+(**Apache-2.0**: NCD de **estimulación del nervio sacro para incontinencia urinaria**, **biofeedback** y
+**bolsas de drenaje urinario** — muerto desde 2019). ⇒ **`3043-R1` de `financial` se afina: el absorbedor
+publica su REGLA, en CQL, como fichero dentro de una guía, y casi siempre sin licencia.**
+
+🥇 **CANADÁ APARECE, Y `c45` LO HABÍA DECLARADO NO ENCONTRADO.**
+[`bcgov/moh-plr-fhir`](https://github.com/bcgov/moh-plr-fhir) (**Apache-2.0**, 6★, 2026-04-01), del
+**Ministerio de Sanidad de la Columbia Británica**, lleva una entrada de incontinencia en el sistema de
+códigos de su especificación FHIR del PLR. **Lo encontró `search/code`, no la búsqueda regional.**
+📌 **Lección de método: «región no encontrada» puede significar «canal equivocado».**
+
+**El dato público del plano es de esta región y es una ENCUESTA, no un challenge:** `NHANES 2021-2023`
+alimenta `subha-subbiah/OveractiveBladder_DeepLearningModels` (3 arquitecturas + SHAP) **y a un bootcamp
+español**. ⇒ ver `3046-R3` en `intel/trends.md`.
+
+🔴 **Huecos ESCRITOS, no silenciados:** `MDS 3.0 nursing home` = **0** — **la sección H (vejiga e intestino)
+del instrumento obligatorio de las residencias de EEUU no tiene NI UNA implementación abierta**, pese a ser
+el formulario que todas rellenan. `ICIQ questionnaire` = **0**. Y la **única** implementación permisiva de
+los instrumentos de la ICS (`mufflyt/urogynScorer`, MIT por bytes, 9 instrumentos, 11 tests) tiene **0★** y
+**20 meses sin push**: existe, nadie la usa, y **el suelo de ★ de este propio pase estuvo a punto de
+borrarla del informe** (`3046-R4`).
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -3109,6 +3162,49 @@ estudio que llegue con `P45-1` **ya alineado al vocabulario DFUC y a la cadena M
 **conformidad y patrón de oro a la vez** — y es el único sitio del plano donde esas dos cosas coinciden.
 🔴 **Hueco declarado:** no encontré **cifras de adopción 2026 para EMEA en conjunto**, sólo DACH/Nórdicos.
 🔴 `eur-lex` **rechazado por política de red (25.º pase consecutivo)**: las fechas son de fuente secundaria.
+
+
+#### Pase 2026-12-19 (`c46`) — plano de la **INCONTINENCIA**: 🥇🥇 **la región gobierna la NORMA por segundo pase consecutivo, pone el único dataset del plano, y aun así entrena sobre datos americanos**
+
+**Masa regional:** 66★ (openEHR 60 + hl7-be 2 + PFUS1 3 + ANS 1 + bootcamp 1) — **el 9,2 % de la masa
+estricta**, pero **el 100 % de los instrumentos normativos del plano**.
+
+🥇🥇 **LA NORMA ES DE AQUÍ, Y ES LA SEGUNDA VEZ SEGUIDA.** `c45` halló que el comité del Diabetic Foot Ulcer
+Challenge es británico. `c46` halla que **el ICIQ-UI SF publicado como arquetipo vive en
+[`openEHR/CKM-mirror`](https://github.com/openEHR/CKM-mirror) bajo el espacio `uk.org.clinicalmodels`**
+(⛔ **CC BY-SA 4.0** leído por bytes; la API decía `NOASSERTION`), y que **los dos únicos fiscalizadores que
+publican algo del plano son europeos**:
+- [`ansforge/IG-fhir-medicosocial-transfert-donnees-dui`](https://github.com/ansforge/IG-fhir-medicosocial-transfert-donnees-dui)
+  — **la Agence du Numérique en Santé francesa**, **MIT**, **push de ayer**, con
+  `TDDUIQuestionnaireSituationSSIADDefinition.fsh`: el cuestionario de situación del **SSIAD**
+  (servicio de enfermería a domicilio). **Es el equivalente francés de lo que `gematik` es para Alemania en
+  esta KB, y aparece por primera vez.**
+- [`hl7-be/patient-monitoring`](https://github.com/hl7-be/patient-monitoring) — **HL7 Bélgica**, licencia
+  **CC0 / FHIR de HL7** por bytes, con `example-incontinence-score.fsh`.
+
+🥇 **Y EL ÚNICO DATASET DEL PLANO TAMBIÉN ES DE AQUÍ:**
+[`dasolma/pfus1`](https://github.com/dasolma/pfus1) — **PFUS1, el primer dataset de segmentación de
+ecografía de suelo pélvico** (110 pacientes, 9 órganos), **financiado por MCIN/AEI (Agencia Estatal de
+Investigación, España)** y con autoría documentada en el propio repo (Solís-Martín, Sainz, Galán-Páez).
+⚠️ **Con la inversión de licencia del plano: datos CC BY en Zenodo, código SIN fichero de licencia.**
+
+🔴 **LA PARADOJA DE LA REGIÓN, MEDIDA:** teniendo norma y dataset propios, **el modelo que alguien de aquí
+entrena usa datos de EEUU**: [`isrodam/FemHealth-UI-ML-Classifier`](https://github.com/isrodam/FemHealth-UI-ML-Classifier)
+(bootcamp **Factoría F5**, España, afiliación documentada en el README) clasifica el tipo de incontinencia
+femenina **sobre NHANES 2021-2023**. ⇒ 📌 **No hay encuesta europea equivalente reutilizable en abierto, y
+eso es un hueco de DATO, no de modelo.**
+
+**Regulación (fuentes secundarias, «según se informa»):** 2026 es el año de **integrar AI Act ↔ MDR/IVDR ↔
+EHDS** para no duplicar la evaluación de conformidad; el **Digital Omnibus** podría alterar el tramo de alto
+riesgo de producto sanitario, con negociación hasta finales de 2026; **51 organismos notificados** bajo MDR,
+y la designación bajo AI Act exige competencias adicionales; el EHDS condiciona el acceso a categorías
+especiales de dato a entornos seguros que demuestren cumplimiento GDPR+AI Act; **sólo Alemania y, en menor
+medida, Francia tienen vía estructurada de reembolso**.
+
+🔴 **Huecos declarados:** **ningún** artefacto del plano hallado de **Alemania, Países Bajos, Nórdicos,
+Italia, Polonia ni Oriente Medio/África**. `gematik` —la agencia que esta KB cita desde `c32`— **no publica
+nada de continencia**. Y la búsqueda regional **no encontró a `ansforge` ni a `hl7-be`: los encontró
+`search/code`**.
 
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
@@ -4644,6 +4740,49 @@ alto impacto** convierte la **incertidumbre calibrada** del paso 2 del patrón (
 adorno técnico en **argumento de gestión de riesgo exigible**.
 🔴 **Hueco declarado:** no hay en este plano ni un activo colocable de **India, Japón, Australia ni
 Indonesia**, pese a ser los mayores estates de salud digital de la región en pases previos de esta KB.
+
+
+#### Pase 2026-12-19 (`c46`) — plano de la **INCONTINENCIA**: 🥇 **la región aporta la ÚNICA integración producto-plataforma del plano (pañal inteligente) y el ÚNICO campo de continencia dentro de una plataforma viva**
+
+**Masa regional:** ~14★ (`kegel-reminder` 6 + `HSoo0620` 2 + `bladder-diary` 2 + `CareLink-AI` 1 + resto 0)
+⇒ **menos del 2 % de la masa estricta**, pero con los dos activos más distintivos del plano.
+
+🥇 **EL PRODUCTO FÍSICO ENTRA EN EL SOFTWARE, Y SÓLO AQUÍ.**
+[`086635/CareLink-AI`](https://github.com/086635/CareLink-AI) (**MIT**, 1★, 2026-12-11) integra
+**pañal inteligente + IoT + Huawei Cloud** para cuidado de incontinencia en mayores. En Norteamérica y
+Europa el absorbente aparece **sólo como inventario** (`human-essentials`) o como **línea de cobertura**
+(`UrologicalSupplies.cql`); **aquí aparece como SENSOR.** 📌 **Es el único punto del plano donde el
+dispositivo y el registro clínico están en el mismo repo.**
+
+🥇 **Y EL ÚNICO CAMPO DE CONTINENCIA DENTRO DE UNA PLATAFORMA VERTICAL VIVA TAMBIÉN ES DE AQUÍ:**
+[`ohcnetwork/care`](https://github.com/ohcnetwork/care) (**MIT**, 434★, push de ayer, *Digital Public Good*,
+nacida en India) lleva **`bladder_drainage` como campo de la RONDA DIARIA de enfermería**
+(`care/facility/migrations/0456_dailyround_appetite_dailyround_bladder_drainage_and_more.py`).
+**OpenMRS core, bahmnicore, Medplum, OpenELIS, Frappe Health y openIMIS: 0 y 0.** OpenEMR lo tiene, pero en
+la **anamnesis**, no en el cuidado. ⇒ 📌 **Para un encargo de residencia o de hospitalización domiciliaria,
+CARE es el punto de partida —y además es MIT, así que el módulo no contamina el entregable.**
+
+**El canal de consumo de la región es chino y está sin licenciar:**
+[`num-scope/kegel-reminder`](https://github.com/num-scope/kegel-reminder) (**Apache-2.0**, 6★),
+[`Renee36/kegel-training-app`](https://github.com/Renee36/kegel-training-app) (sin licencia),
+[`ZerodLee/kegel-timer`](https://github.com/ZerodLee/kegel-timer) (MIT), más diarios miccionales infantiles
+en chino (`yararainbow/enuresis-tracker`, `neurosurgerylijinwei/voiding-diary`). **Corea aporta diarios
+(`younjungpark/bladder-diary`, Apache-2.0) y clasificación de uroflujometría (`HSoo0620`).**
+⚠️ **Colocación por SUJETO y por idioma documentado dentro del repo, nunca por geografía del propietario:
+`gh api users/{login}` sigue denegado (10.º pase).**
+
+**Regulación (secundaria):** **Corea — AI Basic Act**, con obligaciones de gestión de riesgo para sistemas
+de alto impacto incluida la sanidad; **Singapur** actualiza su guía en 2026 **asignando responsabilidad**
+más que aprobando producto; patchwork regional en evolución rápida; **46 %** de las organizaciones APAC
+arrancaron su programa de IA en los últimos 12 meses (HIMSS, 13 mercados) y **sólo ~30 %** de las PoC
+llegan a producción clínica (Roche).
+
+🔴 **Huecos declarados, por MEDICIÓN y no por silencio:** **Japón, Australia, Indonesia y Tailandia:
+ningún artefacto del plano encontrado** pese a que Japón y Corea son los dos mercados con más
+envejecimiento del mundo (hasta el 40 % de población ≥65 en 2050, según WEF). **India aparece sólo por
+CARE, no por un activo específico de continencia.** **Y no se encontró ni un activo del plano en japonés,
+coreano o indonesio** — la búsqueda en idioma de mercado se hizo en **español y portugués** (ver LATAM),
+**no en los idiomas de APAC: es ausencia de MEDICIÓN y se declara como tal.**
 
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
@@ -6349,6 +6488,50 @@ informe de dimensionamiento de mercado de IA sanitaria específico de LATAM** (`
 4. ⚠️ **Lo que no se puede prometer:** no hay substrato abierto nacional maduro (techo **1★**) y
    DATASUS no publica. **Un proyecto aquí construye su propia base**, y eso va en la estimación.
 
+
+
+#### Pase 2026-12-19 (`c46`) — plano de la **INCONTINENCIA**: 🥇 **la región tiene HARDWARE propio y ni un solo fichero de licencia, y la cabeza de su canal lingüístico la ocupa el ANUNCIANTE**
+
+**Masa regional:** **0★.** No es una errata: los artefactos existen, están vivos y **ninguno tiene una sola
+estrella**.
+
+🥇 **LO ÚNICO DEL PLANO QUE ES HARDWARE PROPIO —Y NO CONSUMO DE DATO AJENO— ES DE AQUÍ.**
+**LAPIS / UniLeão (Juazeiro do Norte, Ceará, Brasil)**, afiliación documentada en el nombre de la propia
+organización, publica **dos** artefactos complementarios:
+- [`lapis-unileao/dynapelve`](https://github.com/lapis-unileao/dynapelve) — **dinamómetro perineal de bajo
+  coste**, cuyo propósito declarado es *«democratizar a avaliação da força dos músculos»*.
+- [`lapis-unileao/velp`](https://github.com/lapis-unileao/velp) — *Virtual Elective Pelvic Trainer*,
+  **biofeedback gamificado** para que el tratamiento fisioterapéutico sea más accesible.
+
+🔴 **Y el problema que lo invalida hoy, dicho sin rodeos: NINGUNO DE LOS DOS TIENE FICHERO DE LICENCIA.**
+`ls-tree` sobre el árbol completo: nada. **No son adoptables**, por muy publicados que estén.
+**La acción obvia —pedirles que pongan licencia— es una acción hacia terceros, requiere aprobación de una
+persona, y nadie está mirando en directo: se DECLARA y NO SE TOMA.**
+
+🥇🥇 **EL CENSO EN IDIOMA DE MERCADO PAGA POR CUARTA VEZ EN LA FLOTA, PERO AQUÍ DESCUBRE OTRA COSA: LA
+CABEZA DEL CANAL ES PUBLICIDAD.** `incontinencia` = **21**, `incontinencia urinaria` = 12,
+`incontinência` = 13, `diario miccional` = **8**, `assoalho pelvico` = 3, `fralda geriatrica` = **1**.
+**Y los dos primeros resultados de `incontinencia` son repos de MARKETING DE AFILIADOS de un suplemento**
+(*«Uromexil Forte com 50 % de Desconto»*), con 1★ cada uno. ⇒ 📌 **En el rol-mapa de `3043-R1`, el
+ANUNCIANTE ocupa la CABEZA del canal lingüístico del mercado, mientras en inglés la cabeza es un banco de
+suministro con 602★. La misma condición, dos idiomas, dos roles distintos en la cabeza.**
+
+**El resto del canal, verificado:** `uroegin/avaliacao_uroegin` (*Diário Miccional — URO & GIN*, pt-BR, 0★),
+`thiago-fv-diniz/incontinencia(-urinaria)` (0★), `AnaClaudia1/fisioterapia-pélvica` (0★),
+`Mackiber-labs/vejiga-artificial` (**vejiga artificial implantable**, diseño conceptual, `NOASSERTION`) —
+⚠️ **este último SIN afiliación documentada ⇒ NO COLOCABLE en ninguna región, y así se escribe.**
+
+**Regulación (secundaria, «según se informa»):** **Colombia** — Ley 2015/2020 (historia clínica electrónica
+interoperable), Res. 866/2021, Res. 1888/2025 y **Res. 1644 de 2026** actualizando telesalud con
+lineamientos para plataformas de IA de apoyo clínico ⚠️ **(la fuente consultada estaba incompleta: hay que
+verificarlo contra el texto oficial antes de citarlo a un cliente)**. **Perú** se integró en 2026 a la red
+global de regulación de IA en salud de HealthAI. **CLIAS** publicó en junio-2026 una hoja de ruta regional
+de implementación de IA en salud para América Latina y el Caribe.
+
+🔴 **Huecos declarados:** **México, Argentina, Chile, Colombia y Perú: ningún artefacto del plano
+encontrado** en ocho consultas en español y portugués — **todo lo hallado es brasileño o ibérico**. Y
+`fralda geriatrica` = **1**, que además es un sistema de logística de un mayorista: **el producto que
+sostiene el cuidado de la continencia en la región no tiene software abierto.**
 
 ### La estructura de la oferta, medida con 15 consultas
 
@@ -9935,3 +10118,72 @@ Science/ThickenUp, Nutricia, Fresenius Kabi, Flavour Creations) **no devolvió u
 permisivo, mantenido y con tracción de ninguno de ellos.** **El marco IDDSI es global y su implementación
 abierta no existe en ninguna región** — lo más cercano es `rayc0/iddsi-open`, que **tiene 0★ y publica que
 su propio clasificador no es seguro.**
+
+---
+
+## Pase 2026-12-19 (`c46`) — lectura CRUZADA del plano de la **INCONTINENCIA**: cada región tiene UNA pieza y ninguna tiene dos
+
+### Oportunidades by region — el mapa de ROLES, que es lo que este plano enseña
+
+> Las cuatro secciones regionales de arriba llevan su `#### Pase 2026-12-19 (c46)` con el detalle.
+> Esto es la lectura cruzada, y se escribe **después** de las cuatro, nunca en su lugar.
+
+| región | lo ÚNICO que tiene y nadie más | lo que le FALTA | masa ★ |
+|---|---|---|---|
+| **North America** | **la cadena de pago** (`PSI 03 → PSI 90 → Total HAC Score → −1 %`) y **las reglas del pagador en CQL** | el instrumento clínico está a **0★ y 20 meses sin push**; `MDS 3.0` = **0** implementaciones | **~620** (86 %) |
+| **EMEA** | **la norma** (arquetipo ICIQ-UI SF, `uk.org.clinicalmodels`) y **el único dataset** (PFUS1, España) | **encuesta poblacional propia**: su bootcamp entrena sobre **NHANES** | ~66 (9 %) |
+| **APAC** | **el producto como SENSOR** (pañal inteligente, `CareLink-AI`) y **el único campo de continencia en una plataforma viva** (`CARE`, `bladder_drainage`) | norma, dataset y cadena de pago; **Japón y Australia sin un solo artefacto** | ~14 (2 %) |
+| **LATAM** | **hardware propio** (`dynapelve`, dinamómetro perineal de bajo coste) | **fichero de licencia** — literalmente; y la cabeza de su canal lingüístico es **publicidad de suplementos** | **0** |
+
+🥇🥇 **LA FRASE QUE RESUME EL PLANO, Y ES COMPROBABLE CELDA A CELDA: NINGUNA REGIÓN TIENE A LA VEZ NORMA,
+DATO, PRODUCTO Y PAGO.** `c44` concluyó algo parecido en deglución («ninguna región tiene a la vez código y
+cobertura»); aquí la fragmentación es **de cuatro piezas y cada una vive en un continente distinto**.
+📌 **La oportunidad de integración es exactamente ésa: la receta `P46-1` cose la pieza de EEUU (pago) con la
+de EMEA (norma) y la de APAC (producto), y la pieza que sobra es la de LATAM porque no tiene licencia.**
+
+### La estructura de la oferta, medida (no supuesta)
+
+| consulta | `total_count` | cabeza |
+|---|---|---|
+| `incontinence` | **82** | `rubyforgood/human-essentials` (602★, MIT) — **inventario de un banco de suministro** |
+| `incontinence in:name` | 42 | — |
+| `continence` | 25 | 0★ casi íntegro; un `Unlicense` que es un **bashrc de Kali Linux** |
+| `bladder diary` | 24 | `younjungpark/bladder-diary` (2★) — **22 de 24 a 0★** |
+| `voiding diary` | **8** | todo 0★ |
+| `pelvic floor` | 128 | `core-coach-pwa` (56★, sin licencia) |
+| `urodynamics` | 23 | 1★ máximo |
+| `uroflowmetry` | 27 | 2★ máximo |
+| `nocturia` | 19 | **0★ en los 8 primeros** |
+| `enuresis` | 10 | 1★ máximo |
+| `overactive bladder` | 10 | **0★ en los 8 primeros** |
+| `fecal incontinence` | **2** | uno es una broma escatológica |
+| `ICIQ questionnaire` / `MDS 3.0 nursing home` / `continence assessment` | **0 / 0 / 1** | — |
+| `incontinence agent` / `continence agent` / `incontinence LLM` / `continence mcp` / `bladder mcp server` | **0 / 0 / 0 / 0 / 0** | **no hay capa agéntica** |
+
+**Controles (deuda 9):** positivo `tutorial in:name` = 788.624, `awesome in:name` = 154.811;
+negativo `zzqxincontinence in:name` = 0. **El canal está vivo y sabe decir cero.**
+
+### Masa por ROL — la tabla que sustituye a «masa por licencia»
+
+| rol (`3043-R1`) | ★ | % masa estricta |
+|---|---|---|
+| **distribuidor** (banco de suministro, tercer sector) | **612** | **85,2 %** |
+| consumidor (apps de Kegel / diario) | 98 | 13,6 % |
+| normalizador (openEHR, HL7-BE, `urogynScorer`) | 62 | *contenedores* |
+| absorbedor (pagador: CMS, Da Vinci) | 14 | *contenedores* |
+| investigador (PheKB, PFUS1, LATAM) | 14 | 1,9 % |
+| fiscalizador (ANS Francia) | 1 | 0,1 % |
+| *(sujeto no clínico: mod de videojuego)* | *(31)* | *fuera del plano* |
+
+**Masa ampliada 801★ / estricta 718★** (la diferencia son los **7 CONTENEDORES**).
+**Licencia modal = NINGUNA (18 de 35), tercer pase consecutivo.**
+**Masa permisiva 622★ = 77,7 %… de la cual 602★ son UN repo.** 🔴 **Sin él: 20★ permisivos de 116★ = 17 %.
+Citar el 77,7 % sin decir eso sería mentir con una cifra verdadera.**
+
+### ⚠️ Marcado explícitamente como NO CITABLE en este pase
+
+- El **período de desempeño FY2026** del HACRP y el **peso final exacto** de `PSI 03` (dos fuentes dan
+  0,3080 de numerador y ~0,22 final; **`cms.gov` bloqueado**).
+- La **Res. 1644 de 2026** colombiana (fuente secundaria truncada).
+- Cualquier colocación regional por **geografía del propietario**: `users/{login}` denegado, 10.º pase.
+- Las cifras de adopción (NVIDIA 69/22, AMA 81 %, HIMSS 46 %, Roche 30 %): **todas secundarias**.

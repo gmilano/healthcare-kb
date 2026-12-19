@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -2801,3 +2801,50 @@ de la estadificación NPIAP** (`45-P4`, quinto intento consecutivo con el mismo 
 de afirmarlo** (reparación de `Trend 206`): cuerpos de norma `npiap`=9, `epuap`=22, `pppia`=5,
 `braden scale`=16, `wagner ulcer grade`=5; proveedores `smith-nephew`=45, `molnlycke`=14, `coloplast`=16,
 `convatec`=12. **Ninguno devuelve un repo permisivo, mantenido y con tracción.**
+
+---
+
+## Pase 2026-12-19 (`c46`) — plano de la **INCONTINENCIA**: los cimientos del plano no son repos, son **FICHEROS dentro de guías de implementación ajenas**
+
+**El hallazgo estructural de este pase para esta sección: 7 de las 35 filas on-plane son CONTENEDORES.**
+El artefacto reutilizable es un fichero dentro de un repo cuyo sujeto es otro, y por eso **toda consulta a
+nivel de repositorio mide CERO** donde `search/code` mide seis.
+
+### Base normativa / terminológica — lo que se puede reutilizar hoy
+
+| Repo (y fichero, si es contenedor) | Licencia (bytes) | Descripción | ★ | Push | Región |
+|---|---|---|---|---|---|
+| [mufflyt/urogynScorer](https://github.com/mufflyt/urogynScorer) | **MIT** (`LICENSE.md` ⇒ 1.020 B / `b854c0b41057`); API `NOASSERTION` | **La base del plano**: 9 instrumentos de la ICS en R (ICIQ-UI SF, IIQ-7, MISI, OAB-q SF, PFIQ-7, PISQ-12, PFDI, PGI-I, Sandvik), 11 ficheros de test, `R-CMD-check` | 0 | 2025-03-31 | North America |
+| [openEHR/CKM-mirror](https://github.com/openEHR/CKM-mirror) · `openEHR-EHR-OBSERVATION.iciq_ui_short.v0.adl` | ⛔ **CC BY-SA 4.0** | El ICIQ-UI SF como **arquetipo openEHR** (`uk.org.clinicalmodels`). Reutilizable como MODELO, con *share-alike* | 60 | 2026-12-15 | EMEA |
+| [HL7-DaVinci/CDS-Library](https://github.com/HL7-DaVinci/CDS-Library) · `CRD-DTR/UrologicalSupplies/R4/files/UrologicalSuppliesPrepopulation-0.1.0.cql` | **NINGUNA** | **La pre-autorización de suministros urológicos como CQL ejecutable** (CRD/DTR pagador↔proveedor) | 12 | 2024-11-18 | North America |
+| [CMSgov/ECTA](https://github.com/CMSgov/ECTA) · `Pressure_Reducing_Support/templates/cqls/SupportSurfaceGroup.cql` | **NINGUNA** | **CMS publicando sus propias plantillas de cobertura en CQL.** Push de ayer | 2 | 2026-12-18 | North America |
+| [mettlesolutions/coverage_determinations](https://github.com/mettlesolutions/coverage_determinations) | **Apache-2.0** | **Las NCD de CMS transcritas a CQL**: estimulación del nervio sacro para incontinencia urinaria, biofeedback, bolsas de drenaje urinario. **Permisivo y MUERTO (2019)** | 0 | 2019-02-01 | North America |
+| [PheMA/phekb-phenotypes](https://github.com/PheMA/phekb-phenotypes) · `phenotypes/1404.urinary-incontinence/cql/1404.urinary-incontinence.cql` | **NINGUNA** | **Fenotipo computable de incontinencia urinaria** (PheKB) en CQL + FHIR | 6 | 2022-09-28 | North America |
+| [ansforge/IG-fhir-medicosocial-transfert-donnees-dui](https://github.com/ansforge/IG-fhir-medicosocial-transfert-donnees-dui) | **MIT** | **La agencia nacional francesa (ANS)**: IG FHIR médico-social con `TDDUIQuestionnaireSituationSSIADDefinition.fsh` — el cuestionario de situación del **cuidado de enfermería a domicilio (SSIAD)**. Push de ayer | 1 | 2026-12-18 | EMEA |
+| [hl7-be/patient-monitoring](https://github.com/hl7-be/patient-monitoring) · `input/fsh/examples/other-quantitative/example-incontinence-score.fsh` | **CC0 / licencia FHIR de HL7** (bytes) | HL7 Bélgica: **el score de incontinencia como ejemplo FHIR normativo** | 2 | 2026-12-17 | EMEA |
+| [dasolma/pfus1](https://github.com/dasolma/pfus1) | **NINGUNA** en el código · **CC BY** en los datos (Zenodo `10.5281/zenodo.10800787`) | **PFUS1: el primer dataset de segmentación de ecografía de suelo pélvico** (110 pacientes, 9 órganos, FPN+ResNet50) | 3 | 2025-12-01 | EMEA |
+| [bcgov/moh-plr-fhir](https://github.com/bcgov/moh-plr-fhir) · `input/fsh/CodeSystems.fsh` | **Apache-2.0** | **Ministerio de Sanidad de la Columbia Británica (Canadá)**: especificación FHIR del PLR cuyo sistema de códigos incluye una entrada de incontinencia. 🥇 **Canadá aparece en este plano, y `c45` lo había declarado NO ENCONTRADO** | 6 | 2026-04-01 | North America |
+| [rubyforgood/human-essentials](https://github.com/rubyforgood/human-essentials) | **MIT** (1.080 B ⇒ 1.020 B / `b854c0b41057`) | **El cimiento real por masa**: gestión de inventario de bancos de pañal/incontinencia. Rails, vivo a diario | 602 | 2026-12-18 | North America |
+
+**11 filas, las 11 verificadas por bytes y por `ls-remote`. No hay filas de relleno.**
+🔴 **Sólo DOS son permisivas y están vivas** (`human-essentials`, `ansforge`); `urogynScorer` es permisivo y
+está **parado**; `mettlesolutions` es permisivo y está **muerto**; **cuatro no tienen licencia** y dos son
+**copyleft de contenido**.
+
+### La inversión de licencia que este plano exhibe, y que la flota no tenía censada
+
+`dasolma/pfus1` publica **el código SIN licencia y los datos CON ella (CC BY)**. `financial` 43 encontró
+`LICENSE-CODE` + `LICENSE-DATA` en el mismo repo; aquí la asimetría es **de signo contrario al habitual**:
+normalmente el código es permisivo y el dato está cerrado. 📌 **Regla de lectura: en un plano de
+investigación clínica sin challenge, el DATASET es el entregable y el código es el apéndice — y la licencia
+lo delata.**
+
+### Lo que se buscó y NO existe (hueco declarado, no silencio)
+
+| consulta | `total_count` | lectura |
+|---|---|---|
+| `ICIQ questionnaire` | **0** | el instrumento global de la ICS no tiene repo propio |
+| `MDS 3.0 nursing home` | **0** | **la sección H (vejiga e intestino) del instrumento obligatorio de las residencias de EEUU no tiene NI UNA implementación abierta** |
+| `continence assessment` | 1 (0★, web de una clínica) | — |
+| `fecal incontinence` | **2** (uno es una broma) | **la mitad fecal del plano está esencialmente vacía** |
+| `interRAI` | 143, **cabeza = `interrail`** (viaje en tren europeo) | el instrumento internacional de valoración en residencias es **ilegible por colisión de subcadena con la industria del turismo** |

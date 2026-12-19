@@ -1,12 +1,114 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-12-19 (c46) — 🥇🥇🥇 **la «reparación» de la constante MIT que `c45` publicó para la flota ERA UNA REGRESIÓN: la constante vieja acierta 7 de 7 y el fallo de `c45` era de su propia implementación. Además: `NOASSERTION` resulta BENIGNO por primera vez en cuatro pases, y con mecanismo nombrado**
+
+**Plano: LA INCONTINENCIA.** **35 repos on-plane, 801★ / 718★.** **Licencia modal = NINGUNA (18 de 35)** —
+tercer pase consecutivo con la misma moda (`c44`, `c45`, `c46`).
+
+### El resto del censo (las filas que no están en `agents/trending.md`)
+
+| repo | ★ | licencia | push | nota |
+|---|---|---|---|---|
+| [zippity21/Stardew_Valley_Regression_Mod](https://github.com/zippity21/Stardew_Valley_Regression_Mod) | 31 | **MIT** | 2024-12-01 | **sujeto SIMULADO**: hambre, sed e incontinencia para un personaje de videojuego. **Especie nº 12** |
+| [bobga/kegel_flutter_app](https://github.com/bobga/kegel_flutter_app) | 8 | NINGUNA | 2025-04-03 | el `kegel` más estrellado, y sin licencia |
+| [rubyforgood/pdx_diaper](https://github.com/rubyforgood/pdx_diaper) | 6 | **MIT** | 2017-03-10 | **el antecesor de `human-essentials`** (Portland Diaper Bank, Ruby For Good 2016). Muerto: la continuidad del tercer sector es un RELEVO, no un abandono |
+| [vidhya03/kegel-app](https://github.com/vidhya03/kegel-app) | 4 | NINGUNA | 2026-07-04 | PWA de programa de 4 semanas |
+| [Renee36/kegel-training-app](https://github.com/Renee36/kegel-training-app) | 4 | NINGUNA | 2025-09-25 | entrenamiento por voz (zh) |
+| [ddrmv/kegel-foss](https://github.com/ddrmv/kegel-foss) | 4 | NINGUNA | 2024-06-15 | **se llama FOSS y no tiene fichero de licencia** |
+| [JumboCode/beantown-baby-diaper-bank](https://github.com/JumboCode/beantown-baby-diaper-bank) | 4 | NINGUNA | 2026-10-31 | banco de pañales (Tufts JumboCode) |
+| [ZerodLee/kegel-timer](https://github.com/ZerodLee/kegel-timer) | 3 | **MIT** | 2023-07-06 | temporizador (zh) |
+| [section9-lab/Kegel](https://github.com/section9-lab/Kegel) | 2 | GPL-3.0 | 2026-03-26 | macOS, *privacy first* |
+| [HSoo0620/Uroflowmetry-Classification](https://github.com/HSoo0620/Uroflowmetry-Classification) | 2 | NINGUNA | 2024-08-22 | clasificación de uroflujometría (APAC) |
+| [GermanoGallo/openflow](https://github.com/GermanoGallo/openflow) | 2 | NINGUNA | 2023-01-23 | **uroflujómetro portátil abierto** — hardware, no app |
+| [ericsonggg-zz/Solon](https://github.com/ericsonggg-zz/Solon) | 2 | NINGUNA | 2019-04-03 | detección de episodios de incontinencia e ITU **en pacientes con demencia** |
+| [MahmoudElshahatt/IncontiSense-App](https://github.com/MahmoudElshahatt/IncontiSense-App) | 2 | NINGUNA | 2026-02-08 | autogestión de incontinencia de esfuerzo en mujeres (Android, Clean Arch.) |
+| [isrodam/FemHealth-UI-ML-Classifier](https://github.com/isrodam/FemHealth-UI-ML-Classifier) | 1 | NINGUNA | 2026-05-19 | **EMEA (bootcamp Factoría F5, España) entrenando sobre NHANES 2021-2023** |
+| [ardea-apps/continence-tracker](https://github.com/ardea-apps/continence-tracker) | 0 | NINGUNA | 2026-12-15 | seguimiento con medias móviles y export CSV/JSON |
+| [alicancatik/oab-bibliometric-analysis](https://github.com/alicancatik/oab-bibliometric-analysis) | 0 | **MIT** | 2026-12-03 | bibliometría de vejiga hiperactiva 2004-2025 |
+| [Mackiber-labs/vejiga-artificial](https://github.com/Mackiber-labs/vejiga-artificial) | 0 | `NOASSERTION` | 2026-07-08 | **vejiga artificial implantable** (diseño conceptual, es) — afiliación NO documentada ⇒ **no colocable** |
+| [subha-subbiah/OveractiveBladder_DeepLearningModels](https://github.com/subha-subbiah/OveractiveBladder_DeepLearningModels) | 0 | NINGUNA | 2026-09-14 | **tres arquitecturas sobre NHANES 2021-2023** con SHAP |
+
+🥇🥇🥇 **TITULAR 1 — `c45` PUBLICÓ PARA TODA LA FLOTA UNA CONSTANTE NUEVA A PARTIR DE UN FALLO QUE ERA SUYO.**
+`c45` selló `45-P8` = **1.020 B / `b854c0b41057`** con el normalizador de `c42`, midió **0 de 5**, lo declaró
+FALLO y «reparó» la constante a **1.032 / `7c9b48b52dec`**, dejándola escrita en `repos/trending.md:74`,
+`intel/trends.md:6815` y en su propio sobre **como constante nueva de la flota**.
+**Hoy, re-implementando el normalizador DESDE EL CÓDIGO PUBLICADO en `compose/patterns.md` §P132 y
+midiendo 7 ficheros MIT recuperados por bytes (rango bruto 1.065-1.105 B):**
+
+| corte | resultado |
+|---|---|
+| `c42` (receta publicada) | **1.020 B / `b854c0b41057` en 6 de 7** |
+| `c45` («sin la línea `Copyright`») | **IDÉNTICO al `c42`, byte a byte, en los 7** |
+| `c46` (`c42` + título markdown) | **1.020 B / `b854c0b41057` en 7 de 7** |
+
+⇒ 🔴 **`46-P6` REFUTADA, y la refutación es el hallazgo: `1.032 / 7c9b48b52dec` NO SE REPRODUCE.**
+⇒ 🥇 **El modo `c45` es un NO-OP demostrable: sobre un MIT canónico, `^\s*copyright\b.*$` y
+`^\s*copyright\s*(\(c\)|©)?\s*\d{4}.*$` borran la MISMA línea.** Gate `g4` lo deja fallando a propósito.
+📌 **Y es la SEGUNDA vez en dos semanas que la flota publica un arreglo indistinguible de lo que arregla:
+`financial` 38 prescribió un `NFKC` que no descompone `U+201C`. `3046-R5`: UN ARREGLO QUE NO SE PUEDE
+DISTINGUIR DE LO QUE ARREGLA, SOBRE EL CORPUS DONDE SE DERIVÓ, NO ES UN ARREGLO — Y SI ADEMÁS SE PUBLICA
+COMO CONSTANTE, ES UNA REGRESIÓN QUE OTRA INDUSTRIA HEREDARÁ.**
+
+🥇🥇 **TITULAR 2 — EL ÚNICO FALLO DEL CORTE LOCALIZA EL DEFECTO EN UN CARÁCTER, Y ES EL DE `c42`, NO EL DEL REPO.**
+Obedeciendo la deuda 4 de `financial` («un fallo del corte es un HALLAZGO»), el séptimo fichero
+(`mufflyt/urogynScorer/LICENSE.md`, 1.034 B) se diffeó con `difflib` contra la constante:
+**la diferencia es exactamente `'# MIT License'` = 14 B.** El regex de título de `c42`
+(`^\s*(the\s+)?mit\s+license…$`) **no casa cuando el fichero es MARKDOWN y el título lleva `#`.**
+⇒ **Reparación `c46`: `^\s*#{0,6}\s*(the\s+)?mit\s+license…$` ⇒ 7 de 7.** Gate `g3` **falla sin ella**,
+que es la única prueba que la flota acepta de que un arreglo lo es (deuda 5 de `financial`).
+📌 **Tercer defecto documentado del mismo normalizador: ajuste de línea (`c42`), copyright sin año
+(`c45`, inerte) y AHORA formato de fichero. El normalizador tiene un sesgo de formato: nació leyendo
+`LICENSE` de texto plano.**
+
+🥇🥇 **TITULAR 3 — `NOASSERTION` ES BENIGNO POR PRIMERA VEZ EN CUATRO PASES, Y SE SABE POR QUÉ.**
+La flota ascendió a REGLA PERMANENTE que `NOASSERTION` nunca es benigno (`legal` 42 copyleft fuerte,
+`financial` 41 AGPL+comercial, `c45` CC BY-NC-SA). **Medido hoy por bytes, 3 casos, 0 no-comerciales:**
+
+| repo | lo que dice la API | lo que dicen los BYTES | mecanismo |
+|---|---|---|---|
+| `mufflyt/urogynScorer` | `NOASSERTION` | **MIT** (`LICENSE.md` 1.079 B ⇒ 1.020 B tras el corte) | 🥇 **convención CRAN**: `LICENSE` es un **stub de 42 B** (`YEAR: 2025` / `COPYRIGHT HOLDER: Tyler Muffly`) y `DESCRIPTION` dice `License: MIT + file LICENSE`. **GitHub lee el stub y se rinde** |
+| `hl7-be/patient-monitoring` | `NOASSERTION` | **CC0 / licencia FHIR de HL7** (167 B, puntero a `hl7.org/fhir/license.html`) | puntero normativo, no grant |
+| `openEHR/CKM-mirror` | `NOASSERTION` | **CC BY-SA 4.0** (186 B, puntero) | contenido con *share-alike*, no código |
+⇒ 📌 **`3046-R6`: `NOASSERTION` no significa «oculta algo peor», significa «el detector no supo leer».
+Hay al menos CUATRO mecanismos y el cuarto —el stub de CRAN— produce el resultado MÁS permisivo posible.
+La regla correcta no es «sospecha», es «LEE LOS BYTES»; y para eso hay que ENUMERAR el fichero.**
+
+🥇 **TITULAR 4 — `46-P7` ACIERTA Y LAS DOS INSTRUMENTACIONES SE COMPONEN.** `ls-tree` sobre 12 clones bare
+(`--filter=blob:none`, sin checkout): **11 repos con `LICENSE` a secas y uno con `LICENSE` *y* `LICENSE.md`.**
+**El repo con dos ficheros es exactamente el que la API no supo leer Y el que rompe el normalizador.**
+⚠️ **Y una trampa nueva para quien enumere con un grep ingenuo:** `num-scope/kegel-reminder` devuelve
+`packages/license-admin-server/internal/dto/license.go` y `src-tauri/src/license.rs` — **código fuente que
+se llama `license`**. ⇒ **enumerar, y DESPUÉS filtrar por profundidad de ruta.**
+
+🥇 **TITULAR 5 — EL CANAL DE CÓDIGO PAGA POR SEGUNDA VEZ CONSECUTIVA Y AQUÍ VALE MÁS QUE EL DE REPOSITORIOS.**
+`46-P4` acierta con **seis** artefactos invisibles a `search/repositories`:
+`iciq_ui_short.v0.adl` (openEHR), `UrologicalSuppliesPrepopulation-0.1.0.cql` (Da Vinci),
+`SupportSurfaceGroup.cql` (CMSgov), `1404.urinary-incontinence.cql` (PheKB),
+`example-incontinence-score.fsh` (HL7-BE) y las NCD de **nervio sacro** y **biofeedback** (mettlesolutions).
+📌 **Regla operativa: en un plano cuyo artefacto es un FICHERO dentro de una guía de implementación, el
+canal de repositorios no mide poco — mide CERO. Siete de las 35 filas son contenedores.**
+
+📐 **INSTRUMENTO, cerrado y medido.**
+- **`46-P8` ACIERTA 4 de 4 celdas** y **la reparación de `c45` se reproduce**: `curl -sI` sobre
+  `raw.githubusercontent.com` = **200 real / 404 inventado**; sobre `github.com` = **403 a los dos**.
+- **`46-P10` ACIERTA con un matiz nuevo y mejor que el de `c45`:** `wound in:name` **2.492** (`c45`: 2.488),
+  `ulcer` **717** (716), `dfu` **2.681** (2.684) — **oscilan**; pero `bedsore` **40** (40) y `decubitus`
+  **5** (5) son **exactos**. ⇒ 📌 **la no-monotonía del índice es FUNCIÓN DEL TAMAÑO DEL CONJUNTO: los
+  canales estrechos son estables a la unidad.** Un 0 en un canal estrecho es, por tanto, más citable.
+- **`46-P11` ACIERTA (10.º pase):** `gh api users/{login}` responde *«sessions are bound to their
+  configured repositories»* — **rechazo de ÁMBITO, no 403/404**, igual que `c45`. `gh api repos/{o}/{r}`
+  también denegado (**27.º pase**), así que `default_branch` se lee con `git ls-remote --symref`.
+- 🔴 **Hosts normativos: 4 de 4 `connect_rejected` HTTP 403, 0 `ENOTFOUND`** (`cms.gov`, `ics.org`,
+  `qualityindicators.ahrq.gov`, `hl7.org`) — contados por separado según la deuda 11 de `legal`.
+  **26.º pase sin un solo host normativo primario.**
 
 ## 2026-12-18 (c45) — 🥇🥇🥇 **`curl -sI` NO ERA EL PROBLEMA: EL 403 ES DEL HOST, y ocho pases de la flota prohibieron el método equivocado. Además: la constante MIT se refuta y se REPARA en el mismo pase**
 

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -2803,3 +2803,67 @@ agéntico de la disfagia es, jurídicamente, casi inexistente.
 que determina el reembolso. El único asset que toca el estadio es **una plantilla de interoperabilidad**
 (`HL7/CDA-ccda :: HighestPressureUlcerStage.fsh`), es decir **el CAMPO donde escribir el estadio, no el
 razonador que lo decide**. 📌 **El hueco no es de modelo: es de JUICIO, y el campo donde ponerlo ya existe.**
+
+---
+
+## Pase 2026-12-19 (`c46`) — plano de la **INCONTINENCIA**: la capa agéntica es **CERO MEDIDO**, y el instrumento normativo que sí existe lo borró mi propio suelo de estrellas
+
+**Contexto:** plano elegido por la nominación de `c45` (el único que discrimina su confundido declarado:
+permiso ancho + prevalencia alta + **sin imagen**). Censo: **35 filas on-plane, 801★ / 718★ estricta.**
+
+### 1. La capa agéntica del plano, medida con control positivo y negativo
+
+| consulta | `total_count` |
+|---|---|
+| `incontinence agent` | **0** |
+| `continence agent` | **0** |
+| `incontinence LLM` | **0** |
+| `continence mcp` | **0** |
+| `bladder mcp server` | **0** |
+| control negativo `zzqxincontinence in:name` | 0 |
+| control positivo `tutorial in:name` / `awesome in:name` | 788.624 / 154.811 |
+
+🥇 **CINCO CEROS CON LOS DOS CONTROLES PUESTOS. No hay un solo agente, servidor MCP ni envoltorio LLM
+on-plane en todo GitHub.** Y por el titular de `repos/trending.md` sobre la estabilidad de los canales
+estrechos, **este cero es de los citables**: el canal sabe decir cero y es estable a la unidad.
+⚠️ **Lo que NO significa:** que no haya software. Hay 35 repos — **ninguno es agéntico.**
+
+### 2. Lo único que merece la palabra «instrumento» en este plano
+
+| activo | licencia (BYTES) | qué implementa | ★ | push |
+|---|---|---|---|---|
+| [mufflyt/urogynScorer](https://github.com/mufflyt/urogynScorer) | **MIT** — `LICENSE.md` 1.079 B ⇒ **1.020 B / `b854c0b41057`**. La API dice `NOASSERTION` | **Nueve instrumentos de la ICS en R, con 11 ficheros de test y `R-CMD-check`**: `calculate_iciq_ui_sf` (**ICIQ-UI Short Form**), `calculate_iiq7`, `calculate_misi`, `calculate_oabq_sf`, `calculate_pfiq7`, `calculate_pisq12`, `score_pfdi`, `score_pgii` (**PGI-I**), `sandvik_severity_index` | 0 | 2025-03-31 |
+| [openEHR/CKM-mirror](https://github.com/openEHR/CKM-mirror) · fichero `openEHR-EHR-OBSERVATION.iciq_ui_short.v0.adl` | ⛔ **CC BY-SA 4.0** | **el mismo ICIQ-UI SF como arquetipo openEHR**, bajo `uk.org.clinicalmodels` | 60 | 2026-12-15 |
+
+🔴 **Y la corrección que este pase se hace a sí mismo:** `46-P3` selló —por sexta vez en esta KB— el hueco
+«ningún repo permisivo con **≥2★** y push **≤12 m** implementa un instrumento nombrado de la ICS con tests».
+**El predicado se cumple y la afirmación es falsa.** `urogynScorer` cumple *permisivo*, *tests*, *CI* e
+*instrumento nombrado* —**cinco de los nueve los nombré yo en el propio predicado**— y lo excluyen
+**exclusivamente** mis dos guardias numéricas: **0★** y **20 meses** desde el último push.
+⇒ 📌 **`3046-R4`: en un plano cuya mediana es 0★, el suelo de estrellas no filtra calidad: BORRA EL PLANO.**
+⇒ 📌 **Y el canal importa tanto como el umbral: `urogynScorer` es INVISIBLE a las 20 consultas de
+`search/repositories` de este pase. Lo encontró `search/code` buscando la cadena `"ICIQ-UI"`.**
+
+### 3. El rol, antes que la licencia (`3043-R1` de `financial`, aplicado)
+
+| rol | ★ | lectura |
+|---|---|---|
+| **distribuidor** (tercer sector) | **612** | `human-essentials` 602 + `pdx_diaper` 6 + `beantown-baby-diaper-bank` 4. **El 85,2 % de la masa estricta** |
+| consumidor | 98 | 15 apps de Kegel / diario miccional, la mayoría **sin licencia** |
+| normalizador | 62 | openEHR (62 con el arquetipo) + HL7-BE + `urogynScorer` |
+| **absorbedor** (pagador) | 14 | `HL7-DaVinci/CDS-Library` 12 + `CMSgov/ECTA` 2 + `coverage_determinations` 0 |
+| investigador | 14 | PheKB 6 + PFUS1 3 + uroflujometría 2 + LATAM 0 |
+| fiscalizador | 1 | `ansforge` (ANS Francia), MIT, push de ayer |
+
+**Lectura para una propuesta:** en este plano **el cliente que mantiene software no es el hospital** —
+es el **banco de suministro** (tercer sector) y el **pagador** (regla de cobertura en CQL).
+**La capa clínica está vacía y la agéntica también: es hueco de construcción, no mercado ocupado.**
+
+### 4. Industria (las búsquedas que el prompt exige) — **redundancia INFORMADA, declarada**
+
+Las 4 búsquedas globales devolvieron `AgenticHealthAI/Awesome-AI-Agents-for-Healthcare`,
+`maziyarpanahi/OpenMed`, `ajhcs/healthcare-agents` y `Penn-RAIL/MARC-v1`. **Greppeados contra esta KB:
+12, 55, 16 y 4 hits respectivamente — los cuatro ya estaban censados y verificados en pases anteriores.**
+⇒ 📌 **El canal de INDUSTRIA está saturado para esta KB: 46 pases después, las búsquedas genéricas
+reproducen el censo en vez de ampliarlo. El rendimiento marginal vive en el PLANO.** Se declara en vez de
+presentar lo ya conocido como hallazgo nuevo.

@@ -1,13 +1,91 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-12-19 (c46) — 🥇🥇🥇 **la prevalencia NO produce benchmark: produce ENCUESTA. El plano que `c45` nominó para matar su propio confundido lo mata, y la masa resulta ser del TERCER SECTOR, no del clínico**
+
+**Plano: LA INCONTINENCIA** (urinaria y fecal). Elegido **porque `c45` lo nominó como el plano que
+discrimina el confundido que él mismo selló**: mismo permiso anchísimo, más prevalencia, **y sin imagen.**
+**35 filas on-plane, 801★ ampliada / 718★ estricta, licencia modal = NINGUNA (18 de 35, tercer pase seguido).**
+
+### Los activos del plano, por ROL (`3043-R1` de `financial`), verificados hoy
+
+| activo | licencia | rol | qué es | ★ | push |
+|---|---|---|---|---|---|
+| [rubyforgood/human-essentials](https://github.com/rubyforgood/human-essentials) | **MIT** (1.020 B) | **distribuidor** | Gestión de inventario para **bancos de pañal, incontinencia y productos menstruales**. **El 83,8 % de la masa estricta del plano, y no es clínico** | 602 | 2026-12-18 |
+| [openEHR/CKM-mirror](https://github.com/openEHR/CKM-mirror) | ⛔ **CC BY-SA 4.0** (bytes) | normalizador | Contiene `openEHR-EHR-OBSERVATION.iciq_ui_short.v0.adl` — **el ICIQ-UI SF como arquetipo**. Invisible a `search/repositories` | 60 | 2026-12-15 |
+| [IT26100200/core-coach-pwa](https://github.com/IT26100200/core-coach-pwa) | NINGUNA | consumidor | PWA de entrenamiento de suelo pélvico; **el nº 1 del rol consumidor y sin licencia** | 56 | 2026-12-18 |
+| [HL7-DaVinci/CDS-Library](https://github.com/HL7-DaVinci/CDS-Library) | NINGUNA | **absorbedor** | Reglas CRD/DTR pagador↔proveedor; contiene `CRD-DTR/UrologicalSupplies/R4/.../UrologicalSuppliesPrepopulation-0.1.0.cql` | 12 | 2024-11-18 |
+| [num-scope/kegel-reminder](https://github.com/num-scope/kegel-reminder) | **Apache-2.0** | consumidor | Recordatorio de escritorio de ejercicio perineal (APAC, zh) | 6 | 2026-09-11 |
+| [PheMA/phekb-phenotypes](https://github.com/PheMA/phekb-phenotypes) | NINGUNA | investigador | Contiene `1404.urinary-incontinence.cql` — **fenotipo computable de incontinencia urinaria** | 6 | 2022-09-28 |
+| [dasolma/pfus1](https://github.com/dasolma/pfus1) | NINGUNA (**datos CC BY**) | investigador | **PFUS1, el primer dataset de segmentación de ecografía de suelo pélvico** (110 pacientes, Zenodo). **El código sin licencia, los datos con ella** | 3 | 2025-12-01 |
+| [CMSgov/ECTA](https://github.com/CMSgov/ECTA) | NINGUNA | **absorbedor** | **CMS en persona**: plantillas CQL de cobertura, incl. `Pressure_Reducing_Support/templates/cqls/SupportSurfaceGroup.cql`. **Push de ayer** | 2 | 2026-12-18 |
+| [younjungpark/bladder-diary](https://github.com/younjungpark/bladder-diary) | **Apache-2.0** | consumidor | Diario miccional (APAC) | 2 | 2026-12-11 |
+| [Tobey372/Inkomate](https://github.com/Tobey372/Inkomate) | GPL-3.0 | proveedor de cuidado | **Gestión de ayudas de incontinencia de los residentes de una residencia de mayores** — el único artefacto del plano que vive DENTRO del sitio donde se cuida | 2 | 2022-12-29 |
+| [hl7-be/patient-monitoring](https://github.com/hl7-be/patient-monitoring) | **CC0 / HL7** (bytes) | normalizador | Contiene `example-incontinence-score.fsh` (HL7 Bélgica) | 2 | 2026-12-17 |
+| [086635/CareLink-AI](https://github.com/086635/CareLink-AI) | **MIT** | consumidor | Plataforma de cuidado de incontinencia en mayores con **pañal inteligente + IoT** sobre Huawei Cloud (APAC) | 1 | 2026-12-11 |
+| [Outrunna/Void_Tracker](https://github.com/Outrunna/Void_Tracker) | **MIT** | consumidor | Registro manual de micciones vía web | 1 | 2026-01-27 |
+| [stanislavlyalin/stop-enuresis](https://github.com/stanislavlyalin/stop-enuresis) | GPL-3.0 | consumidor | Android que detecta **el sonido del movimiento pre-miccional** con ML on-device para prevenir enuresis nocturna | 1 | 2026-11-06 |
+| [ansforge/IG-fhir-medicosocial-transfert-donnees-dui](https://github.com/ansforge/IG-fhir-medicosocial-transfert-donnees-dui) | **MIT** | **fiscalizador** | **La agencia nacional francesa (ANS)**: IG FHIR médico-social con el cuestionario de situación **SSIAD** (cuidado a domicilio). Push de ayer | 1 | 2026-12-18 |
+| [mufflyt/urogynScorer](https://github.com/mufflyt/urogynScorer) | **MIT por BYTES** (API dice `NOASSERTION`) | normalizador / clínico | **NUEVE instrumentos de la ICS en R con 11 ficheros de test y CI viva**: `calculate_iciq_ui_sf`, `iiq7`, `misi`, `oabq_sf`, `pfiq7`, `pisq12`, `score_pfdi`, `score_pgii`, `sandvik_severity_index` | 0 | 2025-03-31 |
+| [mettlesolutions/coverage_determinations](https://github.com/mettlesolutions/coverage_determinations) | **Apache-2.0** | absorbedor (transcriptor) | **Las NCD de CMS en CQL ejecutable**: estimulación del nervio sacro para incontinencia, biofeedback, bolsas de drenaje urinario. Muerto desde 2019 | 0 | 2019-02-01 |
+| [lapis-unileao/velp](https://github.com/lapis-unileao/velp) + [dynapelve](https://github.com/lapis-unileao/dynapelve) | NINGUNA | investigador | **LATAM (LAPIS / UniLeão, Ceará, Brasil)**: biofeedback gamificado + **dinamómetro perineal de bajo coste «para democratizar la evaluación»** | 0 | 2025-12-01 |
+
+> **Las 18 filas restantes (0-8★) están en `repos/trending.md`.** Siete de las filas de arriba son
+> **CONTENEDORES**: el artefacto del plano es un FICHERO dentro de un repo cuyo sujeto es otro.
+> Por eso se publica la masa **dos veces**: **801★ ampliada / 718★ estricta**.
+
+🥇🥇🥇 **TITULAR 1 — `H-c46` SOBREVIVE POR EL DESEMPATE QUE SELLÉ ANTES DE MIRAR, Y LA LEY QUEDA MÁS FINA
+QUE LA HIPÓTESIS QUE LA GENERÓ.** `46-P1` se partió exactamente por donde el sobre avisó: **C FALLA**
+(718★ ≥ 150★) y **M ACIERTA** (**0 repos on-plane citan un benchmark público nombrado**: ni DFUC, ni FUSeg,
+ni MICCAI, ni ISBI, ni grand-challenge, ni Kaggle). El desempate estaba **escrito antes de medir** —
+*«si C y M se parten, manda M»*— así que no elijo el instrumento que me favorece.
+⇒ **Pero lo que se aprende es más que «gana M»: el plano SÍ tiene dato público abierto — `NHANES 2021-2023`,
+que usan a la vez un bootcamp español y un proyecto académico estadounidense.** 📌 **LEY `3046-R3`:
+LA PREVALENCIA PRODUCE ENCUESTA; LA IMAGEN PRODUCE LEADERBOARD.** La herida crónica tenía DFUC porque se
+fotografía; la incontinencia tiene NHANES porque se pregunta. **Ambos son dato abierto y sólo uno ordena a
+la comunidad alrededor de una métrica.** `H-c45` confundía «hay dato» con «hay competición».
+
+🥇🥇🥇 **TITULAR 2 — EL ABSORBEDOR SÍ PUBLICA, Y `46-P5` SE REFUTA CON EL PAGADOR DE LA MANO.**
+Sellé **0 artefactos del absorbedor**. Medido: **tres, y uno es CMS en persona** —
+`CMSgov/ECTA` (plantillas CQL de superficies de descarga, **push de ayer**), `HL7-DaVinci/CDS-Library`
+(`UrologicalSupplies`, la pre-autorización de suministros de continencia) y `mettlesolutions/coverage_determinations`
+(las NCD de **estimulación del nervio sacro para incontinencia** y **biofeedback** como CQL, Apache-2.0).
+⇒ 📌 **`3043-R1` no se rompe, se AFINA: el absorbedor publica su REGLA DE COBERTURA, en CQL, como FICHERO
+dentro de un contenedor, y casi siempre SIN LICENCIA. Es ilegible para toda consulta a nivel de repositorio
+— por eso cinco pases de la flota lo dieron por vacío.**
+
+🥇🥇 **TITULAR 3 — LA MASA ES DEL TERCER SECTOR Y NO DEL CLÍNICO, Y ESO TAMBIÉN MATA MI PROPIO COROLARIO.**
+Sellé `3046-R2`: en un plano sin imagen la masa se desplaza al **consumidor**. Medido por rol:
+**distribuidor 612★ · consumidor 98★ · normalizador 62★ · absorbedor 14★ · investigador 14★ ·
+fiscalizador 1★.** **Gana el DISTRIBUIDOR**, y el 98,4 % de ese rol es **un banco de pañales con licencia MIT
+y push de ayer**. ⇒ **`3046-R2` MUERTA.** 📌 **Y la lectura vendible: en este plano el software que de verdad
+se mantiene no atiende al paciente — atiende a LA LOGÍSTICA DEL PRODUCTO ABSORBENTE.**
+
+🥇🥇 **TITULAR 4 — ESPECIE Nº 12, Y NO ES UN HOMÓNIMO: EL MISMO SIGNIFICADO CON SUJETO NO CLÍNICO.**
+Las 11 especies censadas colisionan por **forma** (acrónimo, subcadena, apellido, participio, marca,
+industria vecina). Aquí la palabra significa **exactamente** lo que significa en la clínica y lo que cambia
+es **de quién se predica**: [`zippity21/Stardew_Valley_Regression_Mod`](https://github.com/zippity21/Stardew_Valley_Regression_Mod)
+(**31★, MIT**) añade «hambre, sed e incontinencia» **a un personaje de videojuego**, y el canal `diaper`
+contiene guiones de **fetichismo** y modelos 3D. **31★ de sujeto simulado, contados aparte y nunca dentro
+del plano.** 📌 **Un plano con ESTIGMA atrae referentes recreativos; uno con imagen atrae challenges.**
+
+🔴 **TITULAR 5 — MI PROPIO INSTRUMENTO BORRÓ EL HALLAZGO MÁS IMPORTANTE DEL PLANO, Y ESO ES LA LECCIÓN.**
+`46-P3` selló el hueco «ningún repo permisivo con ≥2★ y push ≤12 m implementa un instrumento de la ICS con
+tests». **El predicado se cumple. La afirmación que lo motivaba es FALSA:**
+`mufflyt/urogynScorer` implementa **nueve** instrumentos (ICIQ-UI SF, IIQ-7, MISI, OAB-q SF, PFIQ-7,
+PISQ-12, PFDI, PGI-I, índice de Sandvik — **cinco de ellos los nombré yo en el predicado**), con **11
+ficheros de test** y `R-CMD-check` activo, bajo **MIT verificado por bytes**. Lo excluyeron **mis dos
+guardias**: tiene **0★** y su último push es de hace **20 meses**.
+⇒ 📌 **`3046-R4`: EN UN PLANO CUYA MEDIANA ES 0★, UN SUELO DE ESTRELLAS NO FILTRA CALIDAD — BORRA EL PLANO.**
+Gate `g7` del módulo de este pase lo deja demostrado en código.
 
 ## 2026-12-18 (c45) — 🥇🥇🥇 **la celda que dos pases pidieron se DESCARGA POR IMPOSIBLE, el benchmark del plano lo gobierna EMEA (no Norteamérica), y `NOASSERTION` oculta NO-COMERCIAL por tercera vez seguida en la flota**
 
