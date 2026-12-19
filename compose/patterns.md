@@ -5796,3 +5796,147 @@ su autotest, que es la tensión que `financial` 43 dejó sin resolver.
    sobre su propio corpus, es una regresión que otra industria heredará (`3046-R5`).
 5. **`NOASSERTION`: leer los bytes y ENUMERAR el fichero** — cuatro mecanismos, el cuarto benigno
    (`3046-R6`).
+
+---
+
+## Pase 2026-12-19 (`c47`) — recetas del plano de la **ADHERENCIA A LA MEDICACIÓN**
+
+> Numeración continúa desde `P132` (máximo previo de este fichero). Todo repo citado está
+> **verificado vivo** (54/54) y su licencia **leída por bytes**, no por la API.
+> ⚠️ Donde una receta usa un activo **no adoptable** se dice en la propia receta.
+
+## P133 — Agente de adherencia sobre un EHR ajeno, sin forkear nada y sin tocar PHI de más
+
+**Problema.** El cliente tiene EHR propio y quiere un agente que detecte abandono de tratamiento.
+
+**Montaje concreto.**
+1. **Capa de agente:** [`langcare/langcare-mcp-fhir`](https://github.com/langcare/langcare-mcp-fhir)
+   (**MIT**, 80★) — servidor **MCP** que ya trae
+   `cma/skills/medication-management/medication-adherence/SKILL.md`.
+2. **Sustrato:** el FHIR del cliente, o [`medplum/medplum`](https://github.com/medplum/medplum)
+   (Apache-2.0) si hay que levantarlo. Recursos: `MedicationRequest` + `MedicationDispense`.
+3. **Disparador:** suscripción FHIR sobre `MedicationDispense` — el evento útil es **la dispensación
+   que NO ocurrió**, así que el *hook* va sobre el vencimiento del `MedicationRequest`, no sobre el alta.
+4. **Vocabulario del porqué:** [`hl7-be/medication`](https://github.com/hl7-be/medication) (**CC0-1.0**),
+   `input/fsh/terminology/AdherenceStatusReason.fsh`. **Sin este paso el agente sabe QUE no se tomó y
+   no sabe POR QUÉ, que es lo único accionable.**
+5. **Cálculo:** [`famutimine/pdcscore`](https://github.com/famutimine/pdcscore) (**MIT**).
+
+**Por qué funciona.** El MCP evita escribir integración; la *skill* ya existe; el vocabulario belga es
+CC0 y por tanto se puede incrustar sin fricción legal.
+
+---
+
+## P134 — 🇩🇪 EMEA: empezar por el **documento legislado**, no por el EHR
+
+**Problema.** Encargo alemán de adherencia. El reflejo es integrarse con el EHR; es el camino largo.
+
+**Montaje concreto.**
+1. **Leer** el *Bundeseinheitlicher Medikationsplan* con
+   [`Utzel-Butzel/bmp-reader`](https://github.com/Utzel-Butzel/bmp-reader) (**MIT**, 1.056 B ⇒ 1.020).
+2. **En iOS**, [`mhocquel/swift-medikationsplan`](https://github.com/mhocquel/swift-medikationsplan)
+   (**MIT**) para parsear/serializar/transformar.
+3. **Escribir** el plan actualizado con
+   [`vivivanilla/medikationsplan-generator`](https://github.com/vivivanilla/medikationsplan-generator)
+   (Apache-2.0).
+4. **Perfilado FHIR**, si hace falta: [`BIH-CEI/MedikationsPlanOnFHIR`](https://github.com/BIH-CEI/MedikationsPlanOnFHIR)
+   y [`hl7germany/medikationsplanplusplus`](https://github.com/hl7germany/medikationsplanplusplus).
+   ⛔ **Los dos SIN licencia: léanse como especificación, NO se incorporen.**
+5. **Agente** encima: el de `P133`.
+
+**Por qué funciona.** El BMP es **obligatorio y portable entre proveedores**: el agente que lo lee
+funciona en cualquier consulta alemana sin negociar un solo contrato de integración. **Es el único
+cimiento del plano cubierto leer/escribir/serializar íntegramente bajo licencia permisiva (4 de 4).**
+
+---
+
+## P135 — 🇺🇸 North America: el encargo de pagador es **PDC**, y la métrica vale más que el modelo
+
+**Problema.** Un plan Medicare Advantage quiere subir su *Star Rating*.
+
+**Eslabón de pago, verificado este pase.** `PDC` → *Medication Adherence for Diabetes Medications* /
+*for Hypertension (RAS antagonists)* / *for Cholesterol (statins)* → **Star Ratings de Part D** →
+**Quality Bonus Payment**. **Según se informa** (AJMC, sept. 2026) las tres son de **peso TRIPLE** en
+2026. ⚠️ **Y según se informa (Becker's) pasan a peso SIMPLE con ajuste de riesgo en 2027**, cuyas
+*Star Ratings* se publicaron el **2026-10-08**. **No se pudo confirmar en documento primario de CMS
+(host bloqueado, 27.º pase). SE PUBLICAN LAS DOS CIFRAS Y NINGUNA SE DA POR CIERTA.**
+
+**Montaje concreto.**
+1. **Especificación de la medida:** [`CMSgov/qpp-measures-data`](https://github.com/CMSgov/qpp-measures-data)
+   (95★, push de ayer). ⛔ **`manifiesto-sin-grant`: `package.json` dice MIT, el árbol NO otorga nada.
+   ÚSESE COMO REFERENCIA, NO SE INCORPORE CÓDIGO.** Contiene literalmente
+   `Adherence to Antipsychotic Medications For Individuals with Schizophrenia` (NQF 1879, medida 383) y
+   `Sleep Apnea: Assessment of Adherence to Positive Airway Pressure Therapy` (medida 279).
+2. **Cálculo:** [`famutimine/pdcscore`](https://github.com/famutimine/pdcscore) (**MIT**, 0★) **o**
+   [`Usman9744/medication-adherence-dbt`](https://github.com/Usman9744/medication-adherence-dbt)
+   (dbt + DuckDB sobre *claims* de farmacia, push **2026-12-18**) ⛔ **sin licencia**.
+3. **Si el cliente está en OMOP:** [`OHDSI/DrugAdherence`](https://github.com/OHDSI/DrugAdherence) (Apache-2.0).
+4. ⛔ **NO usar [`ddediu/AdhereR`](https://github.com/ddediu/AdhereR)** pese a ser la referencia académica
+   (33★): `AdhereR/DESCRIPTION` dice **`License: GPL (>= 2)`**.
+
+**Por qué funciona.** El cliente no necesita un modelo predictivo: necesita **la métrica exacta con la que
+le pagan**, reproducible y auditable. **El activo que la calcula tiene 0★ — véase `3047-R4`.**
+
+---
+
+## P136 — 🇯🇵 APAC: el asidero es la **libreta de medicación**, y sólo se encuentra buscando en japonés
+
+**Montaje concreto.**
+1. [`oika/jahis-okusuri-unifier`](https://github.com/oika/jahis-okusuri-unifier) (**MIT**, 1.061 B ⇒ 1.020):
+   unifica CSV del **formato JAHIS de お薬手帳 electrónico**.
+2. Capa de consumo para validar flujo: [`wanderwildwood/fukuyaku`](https://github.com/wanderwildwood/fukuyaku)
+   (GPL-3.0, push **2026-12-18**) — ⚠️ **GPL: referencia de UX, no base de producto.**
+3. Agente encima: `P133`.
+
+**Por qué funciona.** Japón ya normalizó el documento; el formato JAHIS es el punto de interoperabilidad
+que el inglés no ve. 🥇 **Este patrón NO EXISTIRÍA sin el censo en idioma de mercado (`47-P12`).**
+
+---
+
+## P137 — 🌍 Salud pública: adherencia como **indicador de la OMS**, no como app
+
+**Montaje concreto.**
+1. [`WorldHealthOrganization/smart-hiv`](https://github.com/WorldHealthOrganization/smart-hiv):
+   `input/cql/HIVD12DTLogic.cql` (árbol de decisión) e `HIVIND29/32/33/34/54/55/57Logic.cql` (indicadores).
+   ⚠️ NOASSERTION, con `LICENSE.md` **y** `input/pagecontent/license.md`.
+2. Motor CQF + [`HL7/cqf-recommendations`](https://github.com/HL7/cqf-recommendations)
+   (`valueset-cpg-adherence-result.fsh`).
+3. Adaptación nacional ya hecha, como plantilla: [`IntelliSOFT-Consulting/HIV-FHIR-IG`](https://github.com/IntelliSOFT-Consulting/HIV-FHIR-IG)
+   (Kenia) y [`pmanko/et.fhir.hiv`](https://github.com/pmanko/et.fhir.hiv) (Etiopía).
+
+**Por qué funciona.** Un ministerio no compra una app: compra un indicador que puede reportar. La OMS ya
+escribió la lógica en CQL; el encargo es desplegarla, no derivarla.
+
+---
+
+## P138 — 🇧🇷 LATAM: **vDOT de tuberculosis**, la única obligación de salud pública automatizable del plano
+
+**Montaje concreto.**
+1. [`SergioRMSilva/Automatic-Therapeutic-Adherence-in-Tuberculosis-Through-Video-Directly-Observed-Therapy`](https://github.com/SergioRMSilva/Automatic-Therapeutic-Adherence-in-Tuberculosis-Through-Video-Directly-Observed-Therapy)
+   (**Apache-2.0**, push 2026-12-07): confirma la toma por vídeo con reconocimiento facial.
+2. Registro: **OpenMRS** (MPL-2.0), que es la plataforma real de los programas de TB en LMIC.
+3. Hardware asistivo, si el programa lo requiere: [`M-Luan-B-S/Smart_Pill_Box`](https://github.com/M-Luan-B-S/Smart_Pill_Box)
+   (**MIT**, ESP32 + FreeRTOS, Brasil).
+
+**Por qué funciona.** El DOT presencial es caro y el vDOT está aceptado por la OMS. Es el único punto del
+plano donde la adherencia **ya es una obligación con presupuesto**, y no hay que convencer a nadie de que
+importa. ⚠️ **El activo tiene 0★ y es de un repo personal: auditar antes de desplegar.**
+
+---
+
+## P139 — 🥇 La rebanada fotografiable: identificación de píldora, el ÚNICO punto del plano con benchmark público
+
+**Montaje concreto.**
+1. **Benchmark y dato:** **NIH `C3PI` / `RxImage`** de la NLM — citado **por bytes en el README** de
+   [`AdejareFasiku/medication-image-recognition`](https://github.com/AdejareFasiku/medication-image-recognition)
+   (**MIT**), que resuelve por *embeddings* CLIP + vecino más cercano.
+2. **Alternativa de arquitectura:** [`suneettipirneni/pill-identification`](https://github.com/suneettipirneni/pill-identification)
+   (*vision transformers*, cita **`ePillID`**) ⛔ sin licencia · y
+   [`malekmahmoudd/pharmavision-ai-that-sees-forbidden-drugs`](https://github.com/malekmahmoudd/pharmavision-ai-that-sees-forbidden-drugs)
+   (**MIT**, YOLOv11, cita Kaggle).
+3. **Enganche al plano:** la foto resuelve *«¿esto es lo que me recetaron?»*, que es un modo de fallo de
+   adherencia distinto del olvido — y el único que una cámara puede cerrar.
+
+**🔴 Advertencia que esta receta publica contra sí misma.** Es la celda con **benchmark** y es la celda con
+**menos masa**: **6★ de 506 del plano (1,2 %)**. Tener benchmark público **no** predice que haya
+comunidad. Véase `47-P1` en `intel/trends.md`.

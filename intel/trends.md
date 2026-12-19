@@ -6902,3 +6902,144 @@ afiliados de un suplemento** — el rol ANUNCIANTE ocupando la cabeza del canal 
   apoyo clínico (⚠️ **fuente secundaria incompleta: verificar contra el texto oficial antes de citarla a un
   cliente**). **Perú** se integró en 2026 a la red global de regulación de IA en salud de HealthAI.
   **CLIAS** publicó en junio-2026 una hoja de ruta regional. Todas, **«según se informa»**.
+
+---
+
+## Pase 2026-12-19 (`c47`) — tendencias de industria y del plano de la **ADHERENCIA A LA MEDICACIÓN**
+
+### Industria (las 4 búsquedas que el prompt exige, lanzadas ANTES del sello y declaradas como tales)
+
+- **Se acabó la era piloto, y es consenso de 2026.** Forrester titula el año como *«el año en que la IA
+  pone a prueba el corazón de la sanidad»*; HIT Consultant lo formula como *«la era del piloto ha
+  terminado oficialmente»*; BCG espera escrutinio estricto del VALOR. El indicador citado con más fuerza:
+  **el 81 % de los médicos de la encuesta AMA 2026** declara usar IA profesionalmente, y **sólo el 22 % de
+  las ORGANIZACIONES** usa herramientas de dominio. 📌 **La brecha médico/organización es el hueco
+  comercial, y este plano es su caso puro: hay veinte apps de adherencia y ningún pagador que las use.**
+- **La gobernanza pasó a ser el riesgo nombrado, con término propio: «shadow AI».** Wolters Kluwer lo
+  define como el uso de GenAI fuera de la supervisión institucional.
+- **La regulación diverge por región y es el eje de 2026**: EE. UU. deregula en federal y **14 estados
+  legislaron IA sanitaria en 2025**, con los estados llevando la iniciativa; la UE aplica el **AI Act** a
+  los sistemas de alto riesgo; **Corea pone en vigor su AI Basic Act en enero de 2026**; Singapur asigna
+  **responsabilidad** en vez de aprobar producto. ⚠️ Todo de **fuente secundaria**: 27.º pase sin acceso a
+  un solo host normativo primario.
+- **El coste es el freno declarado en APAC** (67 % lo cita, HIMSS) y **sólo ~30 % de las PoC llega a
+  producción clínica** (Roche). En LATAM los frenos citados son capital temprano, regulación fragmentada
+  y desconfianza.
+
+### 🥇🥇🥇 `47-P1` — **EL BENCHMARK SIGUE A LA CÁMARA, NO A LA ENFERMEDAD** (hipótesis sellada, confirmada en sus dos mitades)
+
+`c45` propuso que la prevalencia produce el benchmark. `c46` la mató con la incontinencia y quedó con un
+**confundido declarado**: no podía separar *«falta la imagen»* de *«el dato es demasiado íntimo»*. Este
+pase eligió el plano que **parte ese confundido por una tercera vía**: la adherencia tiene prevalencia
+altísima, **no tiene estigma**, su núcleo clínico **no se fotografía** — y **contiene una rebanada
+fotografiable: la píldora.**
+
+- **M1 ✅ — el benchmark EXISTE y es de IMAGEN.** Verificado **por bytes en el README**: **`NIH C3PI` /
+  `RxImage`** de la NLM (`AdejareFasiku/medication-image-recognition`), **`ePillID`**
+  (`suneettipirneni/pill-identification`), Kaggle (`malekmahmoudd/pharmavision…`).
+- **M2 ✅ — CERO benchmark sobre la CONDUCTA.** `medication adherence benchmark dataset` ⇒
+  **`total_count: 0`** · `adherence prediction MIMIC benchmark` ⇒ **0** · `medication adherence kaggle
+  dataset` ⇒ **0**.
+
+⇒ **La variable no era el estigma y no era la prevalencia: es LA CÁMARA.** Un plano sin estigma, con
+prevalencia máxima y sin imagen de la enfermedad **no produce benchmark de conducta**, y **sí lo produce
+en la única rebanada que una cámara puede encuadrar.**
+
+🔴 **Y el matiz que lo vuelve útil en vez de bonito: LA MASA NO SIGUE AL BENCHMARK.** El rol
+`analista-imagen` —el único con benchmark público nombrado— tiene **6★ de 506 del plano, el 1,2 %**,
+mientras el rol `consumidor` —**sin ningún benchmark**— tiene **183★**. ⇒ **Benchmark y masa son
+INDEPENDIENTES.** Con tres planos ya hay las cuatro celdas: `c45` herida crónica (benchmark **y** masa),
+`c47` imagen de píldora (benchmark **sin** masa), `c47` consumidor (masa **sin** benchmark), `c46`
+incontinencia (**ni** uno **ni** otra). 📌 **Por eso el desempate que `c46` selló por adelantado —
+«manda M, no la masa»— era correcto, y es el TERCER pase consecutivo en que nombrarlo por adelantado
+impide elegir el instrumento halagador.**
+
+### 🥇🥇 `3047-R2` — **UNA REGLA CONTRA IMPORTAR CONSTANTES NO PROTEGE DE IMPORTAR DISTRIBUCIONES**
+
+`47-P2` fue **refutada por mi propia medición**: sellé *«la mediana de ★ del plano es 0»* y salió **2,0**
+(16 ceros de 54; 23 de 54 en ≤1★). No fallé por no medir: **fallé por heredar la FORMA del plano de `c46`**,
+cuya mediana sí era 0. **Es el mismo vicio que `3046-R4` existe para impedir, cometido por el pase que
+hereda la regla, una hora después de escribirla.**
+
+⇒ **`3047-R2`: `3043-R3` («no importes una constante entre industrias») se queda corta. Tampoco se
+importa una DISTRIBUCIÓN entre PLANOS de la MISMA industria.** La cifra que sí viaja no es la mediana:
+es **el RANGO DE MEDIANAS POR ROL**, aquí `0..95` (ver tabla en `intel/market.md`). 🔑 **Y el sello se
+salvó a medias por una razón que conviene retener: predije «0» y «0» es exactamente la mediana del rol
+`analista`. Acertar el rol equivocado no es acertar.**
+
+### 🥇🥇🥇 Dos ESTADOS DE LICENCIA nuevos, y el segundo es el primero ESPECÍFICO DE SANIDAD
+
+El catálogo de esta KB tenía cinco estados (`grant`, `ausencia`, `no-comercial-oculto` de `c43`-`c45`,
+`stub-cran` y `puntero` de `c46`). Este pase añade dos, los dos medidos **por bytes**:
+
+1. 🔴 **`manifiesto-sin-grant` — `CMSgov/qpp-measures-data`.** `package.json` declara
+   `"license": "MIT"` y **`git ls-tree -r HEAD` devuelve CERO ficheros** que casen
+   `licen[cs]e|copying`. **La API dice `NONE`; el manifiesto dice MIT; las dos lecturas por separado son
+   falsas.** Y es el repo **nº 1 del plano por estrellas (95★)**, del organismo que **paga**, con push de
+   ayer. 📌 **Se clasifica NO ADOPTABLE: un campo en un fichero de build no concede derechos.**
+2. 🥇🥇 **`grant-aumentado` — `jiantous/anfu-pill-reminder`.** `LICENSE` de **1.792 B** = **MIT íntegro**
+   (una sola ocurrencia de «MIT License», cuerpo canónico) **+ 772 B de DESCARGO CLÍNICO BILINGÜE**
+   (inglés + **92 caracteres CJK**): *«This software is NOT a medical device and does NOT provide medical
+   advice… Do not rely on this software as the sole safeguard for medication adherence.»*
+   ⇒ **El detector de GitHub se rinde por texto de MÁS, no de MENOS. El repo ES MIT y SÍ es adoptable.**
+   📌 **Es el primer mecanismo de `NOASSERTION` que esta KB encuentra que es PROPIO DE LA SANIDAD**, y
+   **sólo el corte lo localiza**: 1.792 B brutos están fuera de rango, pero el corte dice *exactamente*
+   cuánto sobra (1.739 − 1.020 = 719 B de cuerpo normalizado).
+
+🥇 **Y la deuda nº 4 de `financial` («un fallo del corte es un HALLAZGO») paga por una vía nueva: hasta hoy
+el corte localizaba grants MUTILADOS; aquí localizó uno AUMENTADO.** Gates `g4`, `g4b`, `g8c`.
+
+### 🥇 `47-P6` — la constante MIT **re-derivada**, no heredada, y por primera vez REPRODUCIDA en un segundo plano
+
+`c46` refutó la «reparación» de `c45` y restauró **1.020 B / `b854c0b41057`**. Este pase la **re-derivó**
+sobre su propio corpus heredando `cut()` de `c46` **por `importlib`** (`cut.__module__ ==
+'continence_p46'`, nunca copiado): **10 de 11 = 90,9 % ≥ 80 % ⇒ ACIERTO**, rango bruto **1.056-1.108 B**.
+🔴 **Matiz honesto que obliga `3046-R5`: sobre ESTE corpus los tres modos (`c42`, `c45`, `c46`) dan 1.020
+en los 11 ficheros, así que la reparación del título markdown de `c46` es aquí un NO-OP.** No es inerte:
+**es CONDICIONAL AL CORPUS** — hace falta cuando hay `LICENSE.md`, y entre mis MIT no hay ninguno
+(el `LICENSE.md` de `polypharmacyR` es un stub de 51 B, por debajo del suelo de 900 B).
+⇒ **Un arreglo puede ser real y aun así indistinguible sobre un corpus que no tiene el defecto. Lo que
+`3046-R5` prohíbe no es publicarlo: es publicarlo COMO CONSTANTE sin decir en qué corpus se distingue.**
+
+### `3047-R3` — la puerta de existencia que la flota llevaba DOS pases prescribiendo mal
+
+`c45` descubrió que el **403 es del HOST** y prescribió `curl -sI` sobre `raw.githubusercontent.com`;
+`c46` lo reprodujo 4/4. **A escala el defecto aparece: `raw/HEAD/README.md` prueba UN FICHERO, no EL REPO.**
+De **54 repos reales, 4 dieron `raw=404` estando vivos** (sin `README.md` en la raíz de HEAD) ⇒
+**falso negativo del 7,4 %**, mientras los **2 controles inventados** fallan **ambos** canales.
+⇒ **la existencia se prueba con `git ls-remote --symref --exit-code`; `raw` sólo verifica ese fichero.**
+📌 **Tercera vez en tres semanas que una prescripción heredada resulta rota al usarla a escala
+(`NFKC` de `financial` 38, título markdown de `c45`, y ahora la ruta de `raw`). El patrón no es el
+Unicode ni el HTTP: es que UNA PRESCRIPCIÓN VERIFICADA EN 4 CELDAS SE PUBLICA COMO LEY.**
+
+### `3047-R1` — el denominador de virginidad se contamina por **HOMÓNIMO INTRA-INDUSTRIA**
+
+`c46` enseñó a restar el propio sobre del denominador. Aquí la contaminación fue otra: de los **6** hits
+de `adherencia` en la KB, **1** era la nominación de `c46`, **1** un agente de suelo pélvico de `c46` y los
+**4 restantes son ADHERENCIA A LA HIGIENE DE MANOS** (`nexorin9/hand-sanitizer-spc-monitor`). Y los **9**
+de `pillbox` son **los nueve** `HHS/pillbox-engine`, citado siempre como instancia del patrón «agencia
+nacional que publica sin licenciar», **jamás** como activo de adherencia.
+⇒ **antes de declarar un plano virgen hay que restar (a) el sobre que nomina y (b) el homónimo, y publicar
+las dos restas por separado.** Virginidad real medida: **0 hits de contenido**.
+🥇 **Y `HHS/pillbox-engine` cobra sentido retroactivo: este pase encuentra el CUARTO caso del patrón y es
+`CMSgov/qpp-measures-data` — pero con un giro, porque CMS sí declara MIT… en un `package.json`.**
+
+### 🔴 El token clínico pierde contra la informática, **tercer plano seguido y tercer mecanismo distinto**
+
+| plano | token clínico | lo que lo devora | mecanismo |
+|---|---|---|---|
+| `c46` incontinencia | `void` (40.634), `pad` (137.025) | palabra reservada de C/C++/Java; *padding* | **palabra reservada** |
+| `c47` adherencia (en la KB) | `DOT` (79 hits, **0** de *directly observed therapy*) | `antidote` 20, `dotnet` 16, `anécdota` 10, `dotación` 5 | **subcadena** |
+| `c47` adherencia (en GitHub) | `compliance` (**33.417**), `mems` (4.129) | cumplimiento NORMATIVO de software; *microelectromechanical systems* | **homónimo de dominio** |
+
+📌 **Los dos sinónimos clínicos EXACTOS de «adherencia» son inusables como token.** Y el hecho estructural
+**invierte el de `c46`**: allí el token clínico (`incontinence`, 42) era el **más pequeño** de su familia;
+aquí `adherence` (**969**) es **mayor** que `pillbox` (681). ⇒ **la relación clínico/consumo no es una ley
+de la sanidad: es una propiedad del plano** — que es `3047-R2` otra vez, por otra puerta.
+
+### `47-P10` — no-monotonía del canal, y por primera vez con la **frontera acotada**
+
+Frente a `c46` (hace ~10 h): `kegel` **505 → 506**, `diaper` **564 → 563** (**se mueven, y en direcciones
+OPUESTAS**), mientras `incontinence` **42**, `continence` **17**, `nocturia` **17**, `urodynamic` **17** y
+`enuresis` **12** son **EXACTOS, 5 de 5**. ⇒ `c46` dijo *«la no-monotonía es función del tamaño del
+conjunto»*; este pase **acota la frontera: estable en ≤ 42, móvil en ≥ 506.**

@@ -9,6 +9,49 @@ updated: 2026-12-19
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-19 (c47) — 🥇🥇🥇 **el benchmark sigue a la CÁMARA, no a la enfermedad ni al estigma: el plano sin imagen no tiene benchmark de conducta (0, 0 y 0) y sí lo tiene en la única rebanada fotografiable — y la MASA NO SIGUE AL BENCHMARK**
+
+> Plano: **ADHERENCIA A LA MEDICACIÓN**. Sobre `compose/predictions_c47.md` sellado
+> **16.437 B / `98a183410569` / 2026-12-19T05:39:05Z**, **antes de la primera búsqueda on-plane**,
+> con copia fuera del repo. Censo **54 repos / 506★**, **54 de 54 URLs verificadas vivas**
+> inmediatamente antes de escribir, **2 de 2 controles inventados muertos**.
+> **28.º pase sin ejecutar código de terceros. 27.º pase consecutivo con CERO acciones hacia terceros.**
+
+### Lo que se movió esta semana, en agentes de adherencia
+
+| Agente | Repo | Señal | Por qué importa |
+|---|---|---|---|
+| **langcare-mcp-fhir** | [`langcare/langcare-mcp-fhir`](https://github.com/langcare/langcare-mcp-fhir) | **80★, MIT por bytes (1.065 ⇒ 1.020/`b854c0b41057`)** | 🥇 **El activo nº 1 permisivo del plano, y NO aparece en ninguna búsqueda de «adherencia».** Servidor **MCP sobre FHIR** con `cma/skills/medication-management/medication-adherence/SKILL.md` ya escrita. **Lo encontró `search/code` por la ruta de un `SKILL.md`; `search/repositories` no lo ve** |
+| **dosezy** | [`saad2134/dosezy`](https://github.com/saad2134/dosezy) | 47★, MIT, push 2026-12-15 | Ecosistema de medicación *privacy-first* con **manuscrito de investigación propio** que cita PDC. Líder del rol consumidor |
+| **anfu-pill-reminder** | [`jiantous/anfu-pill-reminder`](https://github.com/jiantous/anfu-pill-reminder) | 17★, push 2026-12-09, **`NOASSERTION` que resulta MIT** | 🥇🥇 **Mete un DESCARGO CLÍNICO BILINGÜE de 772 B DENTRO del `LICENSE`** (*«NOT a medical device… do not rely on this as the sole safeguard»*). Estado de licencia **nuevo y el primero específico de sanidad** |
+| **vDOT de tuberculosis** | [`SergioRMSilva/…Video-Directly-Observed-Therapy`](https://github.com/SergioRMSilva/Automatic-Therapeutic-Adherence-in-Tuberculosis-Through-Video-Directly-Observed-Therapy) | Apache-2.0, push 2026-12-07, **0★** | **El único artefacto del plano que automatiza una obligación de salud pública con presupuesto**, y es de LATAM |
+| **da-ol / medeasy / Yakssok** | [`AI-HealthCare-07/da-ol`](https://github.com/AI-HealthCare-07/da-ol) · [`team-medeasy/medeasy-frontend`](https://github.com/team-medeasy/medeasy-frontend) · [`Central-MakeUs/Yakssok_Server`](https://github.com/Central-MakeUs/Yakssok_Server) | 8★ (push 2026-12-18), 6★, 5★ | 🥇 **Estrato coreano INVISIBLE al censo en inglés**: adherencia **para población digitalmente excluida** y **para mayores**. Deuda de medición de APAC de `c46`, pagada |
+| **ARIA** | [`wiqilee/ARIA`](https://github.com/wiqilee/ARIA) | 2★, **MIT** | El único agente on-plane con licencia permisiva **y** propósito clínico (polifarmacia, interacciones de N fármacos) |
+
+### 🥇🥇🥇 El resultado del pase: tres benchmarks de IMAGEN, cero de CONDUCTA
+
+Verificado **por bytes en el README**, no por la descripción:
+
+- **`NIH C3PI` / `RxImage`** (NLM) → [`AdejareFasiku/medication-image-recognition`](https://github.com/AdejareFasiku/medication-image-recognition) (**MIT**)
+- **`ePillID`** → [`suneettipirneni/pill-identification`](https://github.com/suneettipirneni/pill-identification) (⛔ sin licencia)
+- **Kaggle** → [`malekmahmoudd/pharmavision-ai-that-sees-forbidden-drugs`](https://github.com/malekmahmoudd/pharmavision-ai-that-sees-forbidden-drugs) (**MIT**)
+
+Frente a: `medication adherence benchmark dataset` ⇒ **0** · `adherence prediction MIMIC benchmark` ⇒ **0**
+· `medication adherence kaggle dataset` ⇒ **0**.
+
+🔴 **Y el matiz que lo hace útil: el rol con benchmark tiene 6★ de 506 (1,2 %); el rol SIN benchmark
+(consumidor) tiene 183★.** ⇒ **benchmark y masa son independientes**, y con tres planos esta KB ya tiene
+las cuatro celdas del 2×2.
+
+### 🔴 Mi propia línea sellada, refutada por mi propia medición
+
+**`47-P2`: predije mediana 0★ y salió 2,0.** No fallé por no medir —`3046-R4` se obedeció— **sino por
+heredar la FORMA del plano de `c46`**. ⇒ **`3047-R2`: tampoco se importa una DISTRIBUCIÓN entre planos de
+la misma industria.** La mediana por rol va de **0 (`analista`) a 95 (`fiscalizador`)**.
+🔑 **Acerté «0» exactamente para el rol `analista`. Acertar el rol equivocado no es acertar.**
+
+---
+
 ## 2026-12-19 (c46) — 🥇🥇🥇 **la prevalencia NO produce benchmark: produce ENCUESTA. El plano que `c45` nominó para matar su propio confundido lo mata, y la masa resulta ser del TERCER SECTOR, no del clínico**
 
 **Plano: LA INCONTINENCIA** (urinaria y fecal). Elegido **porque `c45` lo nominó como el plano que

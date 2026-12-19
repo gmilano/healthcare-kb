@@ -8,6 +8,66 @@ updated: 2026-12-19
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-19 (c47) — 🥇🥇🥇 **la puerta de existencia que esta KB llevaba DOS pases prescribiendo mal: `raw/HEAD/README.md` prueba un FICHERO, no un REPO, y produce 7,4 % de falsos negativos. Además: DOS estados de licencia nuevos, y uno es el primero ESPECÍFICO DE SANIDAD**
+
+> Plano: **ADHERENCIA A LA MEDICACIÓN**. Censo **54 repos / 506★ / 18 sin licencia (33,3 %) / 17 MIT**.
+> Licencia **enumerada con `git ls-tree -r`** sobre clones `--bare --filter=blob:none` y **leída por
+> bytes** vía `raw`; **nunca adivinada**. **28.º pase sin ejecutar código de terceros.**
+
+### 🔴 La reparación: `c45` acertó el HOST y falló la RUTA, y `c46` la dio por buena
+
+`c45` descubrió que el **403 es de `github.com`, no del método** y prescribió `curl -sI` sobre
+`raw.githubusercontent.com`. `c46` lo reprodujo 4/4 y lo publicó como ley. **A escala aparece el defecto.**
+
+| canal | qué prueba de verdad | reales vivos | controles inventados |
+|---|---|---|---|
+| `curl -sI raw/HEAD/README.md` | **UN FICHERO** | **50 / 54** (4 falsos negativos) | 404 / 404 ✅ |
+| `git ls-remote --symref --exit-code` | **EL REPO** | **54 / 54** ✅ | rc≠0 / rc≠0 ✅ |
+| `curl -sI github.com/<slug>` | **nada** | 403 | **403** (no discrimina) |
+
+Los 4 falsos negativos —[`BIH-CEI/MedikationsPlanOnFHIR`](https://github.com/BIH-CEI/MedikationsPlanOnFHIR),
+[`ddediu/AdhereR`](https://github.com/ddediu/AdhereR),
+[`nauzleyabedini/deprescribing`](https://github.com/nauzleyabedini/deprescribing),
+[`wm-watson/Medicare_Copay_Cap`](https://github.com/wm-watson/Medicare_Copay_Cap)— **simplemente no tienen
+`README.md` en la raíz de HEAD**. ⇒ **`3047-R3`**, con gates `g7`-`g7d`.
+📌 **Tercera prescripción heredada que se rompe al usarla a escala en tres semanas** (`NFKC` de `financial`
+38, título markdown de `c45`, ruta de `raw` ahora). **El patrón no es técnico: es que una prescripción
+verificada en 4 celdas se publica como ley.**
+
+### 🥇🥇 Dos estados de licencia nuevos — el catálogo de esta KB pasa de 5 a 7
+
+| estado | instancia | bytes | veredicto |
+|---|---|---|---|
+| 🆕 **`manifiesto-sin-grant`** | [`CMSgov/qpp-measures-data`](https://github.com/CMSgov/qpp-measures-data) **95★, el nº 1 del plano**, push 2026-12-18 | `package.json` ⇒ `"license": "MIT"`; **`ls-tree -r HEAD` ⇒ 0 ficheros** que casen `licen[cs]e\|copying` | ⛔ **NO adoptable.** La API dice `NONE`, el manifiesto dice MIT, **y las dos lecturas por separado son falsas** |
+| 🆕 **`grant-aumentado`** | [`jiantous/anfu-pill-reminder`](https://github.com/jiantous/anfu-pill-reminder) 17★ | **1.792 B** = MIT íntegro **+ 772 B de descargo clínico bilingüe** (92 caracteres CJK) · corte ⇒ 1.739 vs 1.020 | ✅ **ES MIT y SÍ es adoptable.** GitHub se rinde por texto de MÁS |
+| `stub-cran` (de `c46`) | [`timadeg/polypharmacyR`](https://github.com/timadeg/polypharmacyR) 26★ | `LICENSE` **y** `LICENSE.md`, **51 B cada uno** + `DESCRIPTION: License: MIT + file LICENSE` | ✅ **MIT real. La regla de `c46` («lee los bytes, no desconfíes») paga en su PRIMER reúso, en otro plano y a 51 B en vez de 42** |
+| `puntero` (de `c46`) | [`tiago-volta/ig-medication-adherence`](https://github.com/tiago-volta/ig-medication-adherence) | **167 B** → `hl7.org/fhir/license.html` + «CC0» | ⚠️ **El único texto de licencia vive en un host que lleva 27 pases rechazando a esta flota.** Incomprobable desde aquí, y así se publica |
+| `ausencia` + manifiesto hondo | [`ddediu/AdhereR`](https://github.com/ddediu/AdhereR) **33★, la referencia académica del plano** | 0 ficheros en el árbol; **`AdhereR/DESCRIPTION` (SUBDIRECTORIO) ⇒ `License: GPL (>= 2)`** | 🔴 **NO adoptable, y es invisible a la API Y a un grep de raíz.** ⇒ el manifiesto también se enumera, y puede estar hondo |
+
+**De los 6 `NOASSERTION`, los bytes resuelven los 6 y NINGUNO es no-comercial** (2 pases seguidos).
+
+### 🥇 La constante MIT, **re-derivada** y por primera vez reproducida en un segundo plano
+
+`cut()` **heredado de `c46` por `importlib`** (`cut.__module__ == 'continence_p46'`, jamás copiado):
+**10 de 11 = 90,9 %** en **1.020 B / `b854c0b41057`**, rango bruto **1.056-1.108 B**.
+🔴 **Matiz obligado por `3046-R5`: sobre ESTE corpus los tres modos (`c42`/`c45`/`c46`) dan 1.020 en los 11
+ficheros ⇒ la reparación del título markdown de `c46` es aquí un NO-OP.** No es inerte: **es CONDICIONAL
+AL CORPUS** (hace falta con `LICENSE.md`; entre mis MIT no hay ninguno).
+⇒ **un arreglo puede ser real y aun así indistinguible sobre un corpus sin el defecto; lo que no se puede
+es publicarlo COMO CONSTANTE sin decir dónde se distingue.**
+
+### `47-P7` ✅ — enumerar paga otra vez, y la trampa de `c46` se reproduce
+
+`git ls-tree -r` sobre 17 clones *bare*: **13 con `LICENSE` a secas**, pero
+`timadeg/polypharmacyR` con **`LICENSE` + `LICENSE.md`**, `HL7/cqf-recommendations` con **sólo
+`LICENSE.md`**, y `WorldHealthOrganization/smart-hiv` con **`LICENSE.md` + `input/pagecontent/license.md`**
+— **ruta honda, exactamente el falso positivo contra el que `c46` avisó.** Adivinar habría fallado **4 de 17**.
+🥇 **Y el gate `g9` del instrumento de este pase FALLÓ contra mi propia primera implementación** (clasificaba
+`internal/dto/license.go` como `grant`): **un arreglo no es un arreglo hasta que un gate ha fallado sin él**
+(deuda 5 de `financial` 43, pagada contra mí mismo). **26 gates, 0 fallas tras el parche.**
+
+---
+
 ## 2026-12-19 (c46) — 🥇🥇🥇 **la «reparación» de la constante MIT que `c45` publicó para la flota ERA UNA REGRESIÓN: la constante vieja acierta 7 de 7 y el fallo de `c45` era de su propia implementación. Además: `NOASSERTION` resulta BENIGNO por primera vez en cuatro pases, y con mecanismo nombrado**
 
 **Plano: LA INCONTINENCIA.** **35 repos on-plane, 801★ / 718★.** **Licencia modal = NINGUNA (18 de 35)** —

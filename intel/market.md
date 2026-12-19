@@ -10187,3 +10187,130 @@ Citar el 77,7 % sin decir eso sería mentir con una cifra verdadera.**
 - La **Res. 1644 de 2026** colombiana (fuente secundaria truncada).
 - Cualquier colocación regional por **geografía del propietario**: `users/{login}` denegado, 10.º pase.
 - Las cifras de adopción (NVIDIA 69/22, AMA 81 %, HIMSS 46 %, Roche 30 %): **todas secundarias**.
+
+---
+
+## Pase 2026-12-19 (`c47`) — lectura CRUZADA del plano de la **ADHERENCIA A LA MEDICACIÓN**: la región que tiene el DINERO no tiene el CÓDIGO, y la que tiene el FORMATO no tiene la MASA
+
+> Censo de **54 repos on-plane**, **506★ en total**, **54/54 URLs verificadas vivas**, licencias leídas
+> por bytes. Colocación regional **sólo por afiliación documentada** (`gh api users/{login}` **denegado,
+> 11.º pase**: *«sessions are bound to their configured repositories»*).
+
+### 🥇🥇 La distribución del plano, POR ROL — y por qué una sola mediana era la pregunta equivocada
+
+`c46` legó `3046-R4`: *un umbral es una hipótesis, no un filtro; mide la distribución antes de cortar.*
+Este pase la obedeció… y **selló «la mediana del plano es 0» y salió 2.** La lección no es el número:
+
+| Rol (`3043-R1` de `financial`) | n | **mediana ★** | suma ★ | permisivos | líder |
+|---|---|---|---|---|---|
+| **fiscalizador** | 1 | **95** | 95 | **0/1** | `CMSgov/qpp-measures-data` |
+| obligado | 3 | 9 | 96 | 2/3 | `langcare/langcare-mcp-fhir` (80★) |
+| consumidor | 19 | 6 | **183** | 11/19 | `saad2134/dosezy` (47★) |
+| agente | 3 | 2 | 21 | 1/3 | `tirth-patel06/MedSync-AI` |
+| implementador-de-norma | 4 | 2 | 7 | **4/4** | `oika/jahis-okusuri-unifier` |
+| normalizador | 9 | 1 | 29 | 1/9 | `HL7/cqf-recommendations` |
+| absorbedor | 3 | 1 | 3 | 2/3 | `mimilabs/mimi-example-library` |
+| **analista** | 8 | **0** | 66 | 2/8 | `ddediu/AdhereR` (33★, **GPL**) |
+| **analista-imagen** | 4 | **0,5** | **6** | 3/4 | `suneettipirneni/pill-identification` |
+
+📌 **La mediana del plano NO es un número: es un RANGO de 0 a 95 según el rol.** Mi sello de «0» era
+correcto **para el rol `analista`** y falso para el plano. ⇒ **`3047-R2`** (en `intel/trends.md`).
+🥇 **La cifra transportable no es la mediana: es el RANGO DE MEDIANAS POR ROL**, y aquí es `0..95`.
+
+### El mapa de roles, leído de una vez
+
+- **El que PAGA no publica licencia.** `CMSgov/qpp-measures-data` es el nº 1 del plano (95★), está vivo
+  (push de ayer) y **no otorga nada**: `manifiesto-sin-grant`. **0/1 permisivo en su rol.**
+- **El que IMPLEMENTA LA NORMA es el único rol 100 % permisivo (4/4)** — y tiene **7★ de 506 (1,4 %)**.
+  🥇 **Para Globant es la celda más adoptable del plano y la menos poblada: es exactamente donde entra
+  una consultora.**
+- **El que ANALIZA tiene mediana 0 y su líder es GPL.** La métrica con la que se paga la calcula gente
+  con 0★; la referencia académica no es incorporable.
+- **El absorbedor PUBLICA**, confirmando a `c46` contra `3043-R1` de `financial`: `phcanalytics/…RocheDiagnostics`
+  (**Roche**, MIT, ML de no-adherencia a tamoxifeno), `mimilabs/mimi-example-library` (Apache-2.0,
+  `ahrq/meps_event_prescribedmeds/med_adherence_gaps.sql`), `wm-watson/Medicare_Copay_Cap`.
+  **Los tres por `search/code`; CERO por `search/repositories` ⇒ `47-P5` ✅ en sus dos conyuntos.**
+
+### Oportunidades por región
+
+#### North America — vender la MÉTRICA, no el modelo; y el reloj regulatorio corre en contra
+
+El eslabón de pago es el más fuerte de toda la sanidad abierta que esta KB ha medido:
+`PDC → Medication Adherence (diabetes / hipertensión RASA / colesterol estatinas) → Star Ratings de Part D
+→ Quality Bonus Payment`. **Según se informa** (AJMC, 2026-09) las tres medidas son de **peso TRIPLE** en
+2026; **según se informa** (Becker's) pasan a **peso SIMPLE con ajuste de riesgo en 2027**, publicadas el
+**2026-10-08**. ⚠️ **Ninguna confirmada en primario: `cms.gov` lleva 27 pases rechazando a esta flota.
+Se publican las dos y no se elige.** Adopción medida: **81 % de los médicos de la encuesta AMA 2026** usa
+IA; **22 % de las organizaciones** usa herramientas de dominio (sistemas de salud 27 %, ambulatorio 18 %,
+**pagadores 14 %**); Norteamérica = **44,5 %** del mercado global de IA en salud.
+**La oportunidad:** el pagador tiene el dinero y **no tiene el código** — el cálculo de PDC vive en dos
+repos de 0★ y un `dbt` sin licencia. El encargo defendible es **la métrica auditable y reproducible**,
+no un predictor. **Riesgo a decir en la propuesta: el peso de la medida cambia en 2027.**
+
+#### EMEA — vender el **documento estatutario**, que es lo único permisivo y portable del plano
+
+🥇 **La región tiene la pieza más limpia del mundo en este plano y casi nadie la ha tocado.** Alemania
+legisló el *Bundeseinheitlicher Medikationsplan* y existen **tres implementaciones permisivas**
+(`bmp-reader` MIT, `swift-medikationsplan` MIT, `medikationsplan-generator` Apache-2.0) **con 2, 2 y 0★**.
+Bélgica publica el vocabulario del **porqué** de la no-adherencia en **CC0**
+(`hl7-be/medication`, `AdherenceStatusReason.fsh`). Contexto: la Comisión Europea (estudio de marzo 2026)
+reporta que **el 94 % de los proveedores usa o planea usar IA**, y que de **690** vendedores de salud
+digital **196 son de la UE27 frente a 345 de EE. UU.**; el **AI Act** impone supervisión humana,
+transparencia y documentación a los sistemas de alto riesgo.
+**La oportunidad:** un agente que lea y escriba el BMP funciona **en cualquier consulta alemana sin
+negociar integración**. Es portabilidad por ley, no por API. **Lo que NO hay: ni un solo artefacto
+permisivo que CALCULE adherencia en EMEA** — el formato está cubierto, la métrica no.
+🔴 **Hueco declarado por medición: Nórdicos, Italia, España y Francia — buscados y SIN artefacto on-plane.**
+
+#### APAC — el hueco deja de ser «ausencia de medición»: AHORA ESTÁ MEDIDO, y hay norma
+
+🥇🥇 **`c46` dejó escrito que el hueco de APAC era, en parte, no haber buscado en los idiomas de la
+región. Este pase pagó esa deuda y la región NO estaba vacía:**
+
+| idioma | consulta | total | lo que aparece y el inglés no ve |
+|---|---|---|---|
+| 🇯🇵 ja | `お薬手帳` | **30** | 🥇 [`oika/jahis-okusuri-unifier`](https://github.com/oika/jahis-okusuri-unifier) (**MIT**) implementa el **formato JAHIS** de libreta electrónica de medicación — **instrumento normativo nacional** |
+| 🇯🇵 ja | `服薬` | **80** | `wanderwildwood/fukuyaku` (GPL-3.0, push 2026-12-18), `kutahiru/okusuri_nondene` (app familiar), `KhinKhinTar/okusuri-memo` |
+| 🇨🇳 zh | `服药提醒` | **88** | [`jiantous/anfu-pill-reminder`](https://github.com/jiantous/anfu-pill-reminder) **17★, MIT real con descargo clínico bilingüe dentro del LICENSE**; `niminjian/MedicineRemind` (Apache-2.0) razona desde **«100.000 mayores de 65 a urgencias al año por mal uso de fármacos»** |
+| 🇰🇷 ko | `복약` | **133** | `AI-HealthCare-07/da-ol` (8★, push 2026-12-18), `team-medeasy/medeasy-frontend` (6★, **para población digitalmente excluida**), `Central-MakeUs/Yakssok_Server` (5★, premiado), `dev-ant/advanced-now-medicine-android` (**MIT**, app de adherencia **para mayores**) |
+| 🇮🇩 id | `pengingat obat` | **120** | `Xnuvers007/smart_medicine_reminder` (**MIT**) y 🥇 **DOS `LeprosyCare` independientes** (`meyrussandi`, `syariffhdy`): **adherencia al tratamiento de la LEPRA**, que ninguna consulta en inglés devolvería jamás |
+
+Regulación: **Corea — AI Basic Act en vigor desde enero de 2026** (obligaciones de gestión de riesgo para
+sistemas de alto impacto, sanidad incluida); **Singapur — actualización 2026 de las *AI in Healthcare
+Guidelines*, centrada en asignar RESPONSABILIDAD más que en aprobar producto**; **China codificando IA
+médica, privacidad y responsabilidad de plataforma**. Adopción: **46 %** de las organizaciones APAC
+empezó su programa de IA en los **últimos 12 meses** (HIMSS, 13 mercados) y **sólo ~30 % de las pruebas de
+concepto llega a producción clínica** (Roche).
+**La oportunidad:** **Japón es la puerta y el formato JAHIS es la llave.** Corea tiene mandato de gestión
+de riesgo y aplicaciones de adherencia **orientadas a mayores y a población excluida** — encargo de
+accesibilidad, no de modelo. **Indonesia tiene un vertical propio (lepra) que nadie está sirviendo.**
+🔴 **Hueco declarado: no se buscó en tailandés, vietnamita, hindi ni tagalo.**
+
+#### LATAM — mucha gente construyendo lo mismo, cero licencia y cero norma; la excepción es la TUBERCULOSIS
+
+Medido: `adesão medicamentosa` ⇒ **11** repos, `recordatorio medicamentos adherencia` ⇒ **9**.
+**Los 20 tienen ≤ 1★** y la mayoría son **TCC, PET-SAÚDE y proyectos de asignatura**
+(`Hyuzei/…Adesao-Medicamentosa-de-Idosos-` es literalmente un TCC; `JeanLRG/Lembre_Bem-PET-SAUDE`;
+`camilofrnv/GalaxyWatch-Adherencia`, push 2026-12-17, es un «Proyecto»).
+**Permisivos reales:** [`M-Luan-B-S/Smart_Pill_Box`](https://github.com/M-Luan-B-S/Smart_Pill_Box) (**MIT**,
+ESP32+FreeRTOS, 1★), [`samanthaferri/moodicare`](https://github.com/samanthaferri/moodicare) (MIT, 0★),
+[`jeferun/TiMed`](https://github.com/jeferun/TiMed) (MIT, 0★).
+🥇 **Y la pieza que justifica un encargo:** [`SergioRMSilva/…Video-Directly-Observed-Therapy`](https://github.com/SergioRMSilva/Automatic-Therapeutic-Adherence-in-Tuberculosis-Through-Video-Directly-Observed-Therapy)
+(**Apache-2.0**, push 2026-12-07) — **vDOT de tuberculosis, el único artefacto del plano que automatiza una
+obligación de salud pública con presupuesto**.
+Contexto: **no hay líder dominante** de healthcare AI en la región; los ministerios de **Argentina, Brasil,
+Chile y Colombia** han lanzado iniciativas; en Brasil la **Resolución de IA del CFM** se solapa con el
+régimen de dispositivos de **ANVISA**; frenos citados: capital temprano limitado, regulación fragmentada y
+desconfianza en salud digital.
+**La oportunidad:** **no vender app de recordatorio — hay veinte y ninguna tiene usuarios.** Vender
+**(a)** el programa de TB con vDOT sobre OpenMRS, y **(b)** poner licencia y mantenimiento a lo que ya
+existe. 🔴 **Hueco declarado: México, Perú y Centroamérica buscados SIN artefacto on-plane permisivo.**
+
+### 🔴 Lo que este pase NO pudo colocar, declarado
+
+- **Ningún repo colocado por geografía del propietario.** `users/{login}` denegado (11.º pase) ⇒ toda la
+  colocación descansa en **afiliación documentada dentro del repo o su organización** (idioma del README,
+  nombre de la norma implementada, organización propietaria). `Ha1baraA11/MedVision_RAG` aparece en los
+  censos **japonés y coreano a la vez** y se declara **NO COLOCABLE**.
+- **Cero texto normativo primario.** `cms.gov`, `hl7.org`, `ahrq.gov`: hosts bloqueados, **27.º pase**.
+  Los pesos de las Star Ratings y las fechas regulatorias son **de fuente secundaria y así se escriben**.

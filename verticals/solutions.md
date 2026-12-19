@@ -1877,3 +1877,39 @@ El proceso completo sólo existe en dos sitios: `Inkomate` (GPL-3.0, 2★, resid
 4. **Para EEUU, leer `UrologicalSuppliesPrepopulation-0.1.0.cql` antes de diseñar nada**: ahí está, en CQL,
    lo que el pagador pregunta para autorizar el suministro. Diseñar el formulario clínico **contra esa
    consulta** es lo que convierte una app en algo facturable.
+
+---
+
+## Pase 2026-12-19 (`c47`) — plano de la **ADHERENCIA A LA MEDICACIÓN**: la adherencia no es un módulo de ninguna plataforma, es un **FORMATO DE DOCUMENTO** en dos países y un **CAMPO** en todas las demás
+
+> `c46` midió que la continencia es una **CASILLA**, nunca un **PROCESO**. Este pase mide lo contrario y
+> es más accionable: **la adherencia sí tiene proceso, pero el proceso vive FUERA de la plataforma** —
+> en el plan de medicación legislado (DE, JP) o en el *pipeline* de *claims* del pagador (US), nunca en
+> el EHR.
+
+### Plataformas verticales reales sobre las que montar adherencia
+
+| Plataforma | Licencia | URL | Qué trae YA para adherencia | Qué hay que construir |
+|---|---|---|---|---|
+| **Medplum** | Apache-2.0 | [github](https://github.com/medplum/medplum) | FHIR R4 nativo con `MedicationRequest` / `MedicationStatement` / `MedicationDispense` y **suscripciones**: el *hook* de «no se dispensó» sale gratis | El cálculo de PDC y la política de intervención. Nada más |
+| **OpenMRS** | MPL-2.0 | [github](https://github.com/openmrs/openmrs-core) | Módulo de dispensación y el histórico de LMIC más grande del mundo; **es la plataforma del vDOT de tuberculosis** | Conector al cálculo de adherencia; OpenMRS no lo trae |
+| **WintEHR** | Apache-2.0 | [github](https://github.com/ultraub/WintEHR) | 🥇 **Ya incluye `examples/cql/MedicationAdherence.cql`** — llega con la medida escrita | Poco: es el único EHR abierto del censo que no parte de cero en este plano |
+| **`langcare/langcare-mcp-fhir`** | **MIT** (1.065 B ⇒ 1.020) | [github](https://github.com/langcare/langcare-mcp-fhir) | 🥇🥇 **Servidor MCP sobre FHIR con una *skill* de `medication-adherence` ya escrita** (80★). **No es un EHR: es la CAPA DE AGENTE que se enchufa a uno** | La integración con el EHR real del cliente y el juicio clínico. **Es el atajo más corto del plano** |
+| **OHDSI / OMOP CDM** | Apache-2.0 | [github](https://github.com/OHDSI/DrugAdherence) | `DrugAdherence`: exposición, adherencia y persistencia sobre el modelo común | Nada del cálculo; sí el ETL si el cliente no está en OMOP |
+| **Bundeseinheitlicher Medikationsplan (BMP)** 🇩🇪 | **MIT / Apache-2.0** (3 repos) | [bmp-reader](https://github.com/Utzel-Butzel/bmp-reader) · [swift-medikationsplan](https://github.com/mhocquel/swift-medikationsplan) · [generator](https://github.com/vivivanilla/medikationsplan-generator) | 🥇 **No es una plataforma: es el FORMATO ESTATUTARIO, y está cubierto leer/escribir/serializar bajo licencia permisiva** | La capa de agente encima. **En Alemania no se empieza por el EHR: se empieza por el BMP** |
+| **お薬手帳 / formato JAHIS** 🇯🇵 | **MIT** (1.061 B ⇒ 1.020) | [jahis-okusuri-unifier](https://github.com/oika/jahis-okusuri-unifier) | Unifica CSV del formato JAHIS de libreta electrónica de medicación | Todo lo demás. **Pero es el único asidero normativo de APAC en este plano, y sólo se ve buscando en japonés** |
+| **SMART Guidelines de la OMS** | NOASSERTION (`LICENSE.md`) | [smart-hiv](https://github.com/WorldHealthOrganization/smart-hiv) | **Lógica de adherencia en CQL** lista para motor CQF, con indicadores numerados | El despliegue. Es la vía para un encargo de ministerio, no de hospital |
+
+### 🔴 Lo que NO existe y se declara (nunca silencio)
+
+- 🔴 **Ninguna de las plataformas verticales abiertas del censo (`OpenMRS`, `Medplum`, `HAPI FHIR`,
+  `LibreHealth`, `Ottehr`) trae un MÓDULO de adherencia.** Lo más cercano es
+  `LibreHealthIO/lh-ehr`, que la menciona sólo dentro de `modules/MIPS/SQL/.../PQRS_direct_entry_table.php`
+  — es decir **como campo de un formulario de reporte a CMS**, no como proceso.
+- 🔴 **No hay ERP/CRM sanitario permisivo.** Se buscó explícitamente (`open source platform healthcare ERP
+  CRM MIT Apache`): **ERPNext es GPL-3.0** (dos fuentes secundarias se contradicen y la que dice MIT es un
+  sitio de *vendor*; **se publica la discrepancia, no se resuelve desde aquí**), LibreHealth es GPL-3.0/MPL-2.0,
+  Mirth es MPL. ⇒ **el patrón «Odoo» sigue sin trasladarse a salud, séptimo pase que lo confirma.**
+- 🔴 **Ninguna plataforma del censo implementa PDC.** Quien lo implementa son **dos repos de 0★**
+  (`famutimine/pdcscore` MIT, `EszopiCoder/PDC-Calc` GPL-3.0) y **un `dbt` publicado ayer**
+  (`Usman9744/medication-adherence-dbt`, **sin licencia**).

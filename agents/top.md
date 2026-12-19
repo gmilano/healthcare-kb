@@ -2867,3 +2867,47 @@ Las 4 búsquedas globales devolvieron `AgenticHealthAI/Awesome-AI-Agents-for-Hea
 ⇒ 📌 **El canal de INDUSTRIA está saturado para esta KB: 46 pases después, las búsquedas genéricas
 reproducen el censo en vez de ampliarlo. El rendimiento marginal vive en el PLANO.** Se declara en vez de
 presentar lo ya conocido como hallazgo nuevo.
+
+---
+
+## Pase 2026-12-19 (`c47`) — plano de la **ADHERENCIA A LA MEDICACIÓN**: la capa agéntica existe pero es de ESTUDIANTE, y el activo nº 1 del plano es un **servidor MCP** que nadie buscaría en este plano
+
+> Sobre `compose/predictions_c47.md` sellado **16.437 B / `98a183410569` / 2026-12-19T05:39:05Z**,
+> antes de la primera búsqueda on-plane. Censo de **54 repos**, **54 de 54 URLs verificadas vivas**
+> inmediatamente antes de escribir (y **2 de 2 controles inventados muertos**).
+> Licencia **enumerada con `git ls-tree`** sobre clones `--bare --filter=blob:none`, **nunca adivinada**,
+> y **leída por bytes** vía `raw.githubusercontent.com`. **Cero código de terceros ejecutado (28.º pase).**
+
+### Lo adoptable de verdad (permisivo, verificado por BYTES, no por la API)
+
+| Agente / activo | Licencia (por bytes) | Repo | ★ | Rol | Qué hace y por qué importa |
+|---|---|---|---|---|---|
+| [`langcare/langcare-mcp-fhir`](https://github.com/langcare/langcare-mcp-fhir) | **MIT** (1.065 B ⇒ 1.020/`b854c0b41057`) | langcare/langcare-mcp-fhir | **80** | obligado | **El activo nº 1 del plano por estrellas entre los permisivos, y no aparece en ninguna búsqueda de «adherencia».** Servidor **MCP sobre FHIR** con un paquete de *skills* clínicas, entre ellas `cma/skills/medication-management/medication-adherence/SKILL.md`. **Lo encontró `search/code`, no `search/repositories`.** Es la vía más corta para poner un agente de adherencia encima de un EHR sin forkear nada |
+| [`saad2134/dosezy`](https://github.com/saad2134/dosezy) | **MIT** (1.108 B ⇒ 1.020) | saad2134/dosezy | **47** | consumidor | Ecosistema de gestión de medicación *privacy-first*, vivo (push 2026-12-15). Lleva **manuscrito de investigación propio** (`research/Full_Paper_Manuscript.md`) que cita *Proportion of Days Covered*. El mejor punto de partida de la capa paciente |
+| [`wiqilee/ARIA`](https://github.com/wiqilee/ARIA) | **MIT** (1.065 B ⇒ 1.020) | wiqilee/ARIA | 2 | agente | Motor de razonamiento clínico para **polifarmacia**: detecta interacciones de N fármacos y predice riesgo. El único agente on-plane con licencia permisiva y propósito clínico explícito |
+| [`KayvanMazaheri/pillo-reminder`](https://github.com/KayvanMazaheri/pillo-reminder) | **MIT** (1.072 B ⇒ 1.020) | KayvanMazaheri/pillo-reminder | 19 | consumidor | Recordatorio de medicación mínimo y legible. Útil como *scaffold*, no como producto |
+| [`famutimine/pdcscore`](https://github.com/famutimine/pdcscore) | **MIT** (1.079 B ⇒ 1.020) | famutimine/pdcscore | **0** | analista | **Calcula el PDC**, la métrica exacta con la que CMS paga. **0★ y es la pieza más valiosa del plano para un encargo de pagador.** Véase `3047-R4` |
+| [`OHDSI/DrugAdherence`](https://github.com/OHDSI/DrugAdherence) | Apache-2.0 | OHDSI/DrugAdherence | 0 | analista | Paquete R sobre **OMOP CDM**: exposición, adherencia y persistencia. Es el camino canónico si el cliente ya está en OMOP |
+| [`SergioRMSilva/Automatic-Therapeutic-Adherence-in-Tuberculosis-Through-Video-Directly-Observed-Therapy`](https://github.com/SergioRMSilva/Automatic-Therapeutic-Adherence-in-Tuberculosis-Through-Video-Directly-Observed-Therapy) | Apache-2.0 | (ídem) | 0 | obligado | **vDOT** para tuberculosis con reconocimiento facial: confirma la toma por vídeo. **El único artefacto del plano que automatiza una obligación de salud pública**, y es de LATAM |
+| [`AdejareFasiku/medication-image-recognition`](https://github.com/AdejareFasiku/medication-image-recognition) | **MIT** (1.070 B ⇒ 1.020) | AdejareFasiku/medication-image-recognition | 0 | analista-imagen | Identificación de píldora por *embeddings* CLIP **sobre `NIH C3PI / RxImage`** — el benchmark público nombrado que `47-P1` predijo. Verificado por bytes en el README |
+
+### ⛔ Capa de corrección — lo que la API dice y los BYTES desmienten (en las DOS direcciones)
+
+| Activo | La API dice | Los bytes dicen | Consecuencia para Globant |
+|---|---|---|---|
+| [`CMSgov/qpp-measures-data`](https://github.com/CMSgov/qpp-measures-data) | `NONE` | **`package.json` declara `"license": "MIT"` y el árbol NO contiene NI UN fichero de licencia** (`ls-tree -r` ⇒ 0 hits sobre `licen[cs]e|copying`) | 🥇🥇 **QUINTO ESTADO DE LICENCIA DE ESTA KB: `manifiesto-sin-grant`.** Es el repo **nº 1 del plano por estrellas (95★)**, del organismo que **paga**, con push de ayer — y **se marca NO ADOPTABLE**: una declaración en un fichero de *build* no es una concesión de derechos. Úsese como **referencia de especificación**, nunca como código a incorporar |
+| [`jiantous/anfu-pill-reminder`](https://github.com/jiantous/anfu-pill-reminder) | `NOASSERTION` | **MIT ÍNTEGRO + 772 B de DESCARGO CLÍNICO BILINGÜE** dentro del propio `LICENSE` (1.792 B ⇒ 1.739 tras el corte; 92 caracteres CJK): *«This software is NOT a medical device… Do not rely on this software as the sole safeguard for medication adherence»* | 🥇🥇🥇 **SEXTO ESTADO: `grant-aumentado`, y el PRIMERO ESPECÍFICO DE SANIDAD.** El repo **ES MIT y SÍ es adoptable**. El detector de GitHub se rinde porque hay texto de más, no de menos. **El corte LOCALIZA el aumento**; un recuento bruto no puede |
+| [`timadeg/polypharmacyR`](https://github.com/timadeg/polypharmacyR) | `NOASSERTION` | `LICENSE` **y** `LICENSE.md`, **51 B cada uno**: `YEAR: 2025 / COPYRIGHT HOLDER: polypharmacyR authors`, con `DESCRIPTION: License: MIT + file LICENSE` | ✅ **`stub-cran` de `c46` REPRODUCIDO en otro plano**, a 51 B en vez de 42. **Es MIT y es adoptable.** La reparación nº 3 de `c46` («lee los bytes, no desconfíes») **paga en su primer reúso** |
+| [`ddediu/AdhereR`](https://github.com/ddediu/AdhereR) | `NONE` | **0 ficheros de licencia en el árbol**, pero `AdhereR/DESCRIPTION` (SUBDIRECTORIO) dice **`License: GPL (>= 2)`** | 🔴 **El paquete de adherencia MÁS CITADO que existe (33★, la referencia académica del plano) es GPL, NO permisivo ⇒ NO adoptable bajo el filtro de esta flota.** Y es invisible a la API **y** a un `grep` de raíz: **el manifiesto puede estar en un subdirectorio** |
+| [`tiago-volta/ig-medication-adherence`](https://github.com/tiago-volta/ig-medication-adherence) | `NOASSERTION` | **PUNTERO de 167 B** a `hl7.org/fhir/license.html` + «Creative Commons No Rights Reserved (CC0)», `Copyright (c) 2017, HL7` | ⚠️ `puntero` de `c46`, reproducido. **Matiz nuevo y feo: el único texto de licencia vive en un host que ha rechazado a esta flota 27 pases seguidos (`hl7.org` ⇒ 403).** La concesión es incomprobable desde aquí, y así se publica |
+
+### Lo que NO hay, medido y declarado (nunca silencio)
+
+- 🔴 **NO hay un solo agente de adherencia con ★ de dos cifras, licencia permisiva y propósito clínico.**
+  `wiqilee/ARIA` (MIT, clínico) tiene **2★**; `tirth-patel06/MedSync-AI` (19★, «asistente IA») **no tiene licencia**;
+  `nauzleyabedini/deprescribing` (agente embebido en EHR para desprescripción post-alta) tiene **0★ y 0 licencia**.
+- 🔴 **`search/repositories` NO ve el mejor activo del plano.** `langcare/langcare-mcp-fhir` (80★, MIT) no sale en
+  `medication adherence`, `pill reminder` ni `adherence medication R package`: **sólo en `search/code`**, por la ruta
+  de un `SKILL.md`. **Tercer pase consecutivo en que `search/code` paga** (`45-P5`, `46-P4`, `47-P4`).
+- 🔴 **La capa agéntica de desprescripción es íntegramente ESTUDIANTIL**: de los 10 primeros de `deprescribing`
+  (32 resultados totales), **8 tienen 0★** y dos son literalmente repos vacíos con el nombre de la tarea.

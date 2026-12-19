@@ -2848,3 +2848,62 @@ lo delata.**
 | `continence assessment` | 1 (0★, web de una clínica) | — |
 | `fecal incontinence` | **2** (uno es una broma) | **la mitad fecal del plano está esencialmente vacía** |
 | `interRAI` | 143, **cabeza = `interrail`** (viaje en tren europeo) | el instrumento internacional de valoración en residencias es **ilegible por colisión de subcadena con la industria del turismo** |
+
+---
+
+## Pase 2026-12-19 (`c47`) — plano de la **ADHERENCIA A LA MEDICACIÓN**: los cimientos del plano son **FORMATOS DE DOCUMENTO LEGISLADOS**, y el único rol 100 % permisivo es el que los implementa
+
+> `47-P7` ✅: el fichero de licencia se **ENUMERA** con `git ls-tree -r` sobre clones
+> `--bare --filter=blob:none` y **se filtra por profundidad de ruta DESPUÉS**. Adivinar habría
+> fallado en **4 de 17**. Bytes leídos por `raw.githubusercontent.com`; **28.º pase sin ejecutar
+> código de terceros**.
+
+### 🥇🥇 El hallazgo estructural: donde el Estado define un **DOCUMENTO**, aparece código permisivo; donde define un **RESULTADO**, aparece analítica sin licencia; donde no define nada, aparecen apps de 0★
+
+El plano se parte en tres según **qué** legisló el regulador, y la partición predice la licencia:
+
+| Qué legisló el Estado | Instancia | Qué código produce | Licencia modal |
+|---|---|---|---|
+| **Un FORMATO DE DOCUMENTO** | 🇩🇪 *Bundeseinheitlicher Medikationsplan* (BMP, plan de medicación unificado, con código de barras 2D) · 🇯🇵 formato **JAHIS** de お薬手帳 (*okusuri techō*, libreta de medicación) | parsers, lectores, generadores | **PERMISIVA — 4 de 4** |
+| **Un RESULTADO MEDIDO** | 🇺🇸 PDC → *Medication Adherence* de Part D → Star Ratings | calculadoras de métrica, pipelines de *claims* | **mezcla: MIT, GPL, NOASSERTION y AUSENCIA** |
+| **Nada** | recordatorio de pastillas en general | apps móviles | **AUSENCIA (18 de 54 del censo)** |
+
+### Cimientos del plano, verificados
+
+| Repo | Licencia (por bytes) | ★ | Región | Qué es y por qué es cimiento |
+|---|---|---|---|---|
+| [`Utzel-Butzel/bmp-reader`](https://github.com/Utzel-Butzel/bmp-reader) | **MIT** (1.056 B ⇒ 1.020/`b854c0b41057`) | 2 | EMEA | Lector del **Bundeseinheitlicher Medikationsplan** alemán. Es la puerta de entrada al plan de medicación **estatutario** de Alemania |
+| [`mhocquel/swift-medikationsplan`](https://github.com/mhocquel/swift-medikationsplan) | **MIT** (1.076 B ⇒ 1.020) | 2 | EMEA | Librería Swift para **parsear, serializar y transformar** planes de medicación alemanes. La pareja iOS del anterior |
+| [`vivivanilla/medikationsplan-generator`](https://github.com/vivivanilla/medikationsplan-generator) | Apache-2.0 | 0 | EMEA | **Generador** del BMP: cierra el ciclo leer/escribir. Con los dos de arriba, el formato alemán está cubierto de punta a punta bajo licencia permisiva |
+| [`oika/jahis-okusuri-unifier`](https://github.com/oika/jahis-okusuri-unifier) | **MIT** (1.061 B ⇒ 1.020) | 3 | APAC | 🥇 **Implementa la especificación JAHIS del お薬手帳 electrónico japonés.** **INVISIBLE AL CENSO EN INGLÉS** — es el hallazgo de `47-P12` y el primer instrumento normativo de APAC que esta KB consigue colocar |
+| [`hl7germany/medikationsplanplusplus`](https://github.com/hl7germany/medikationsplanplusplus) | ⛔ ninguna (0 ficheros en el árbol) | 2 | EMEA | Correcciones técnicas al *Medikationsplan Plus*. **Normativo y NO adoptable**: léase, no se incorpore |
+| [`hl7-be/medication`](https://github.com/hl7-be/medication) | **CC0-1.0** | 1 | EMEA | IG belga de medicación con `input/fsh/terminology/AdherenceStatusReason.fsh` — **el vocabulario de POR QUÉ no se toma el fármaco**, que es lo que un agente necesita para actuar y casi nadie modela |
+| [`HL7/cqf-recommendations`](https://github.com/HL7/cqf-recommendations) | NOASSERTION (`LICENSE.md`) | 20 | Global | Trae `valueset-cpg-adherence-result.fsh` y `valueset-cpg-compliance-result.fsh`: **el resultado de adherencia como tipo del estándar**, no como campo ad-hoc |
+| [`WorldHealthOrganization/smart-hiv`](https://github.com/WorldHealthOrganization/smart-hiv) | NOASSERTION (`LICENSE.md` **+** `input/pagecontent/license.md`) | 0 | Global | 🥇 **La OMS publica la lógica de adherencia en CQL** (`HIVD12DTLogic.cql`, `HIVIND29/32/33/34/54/55/57Logic.cql`). Push **de hoy**. Es el único cimiento del plano con alcance de salud pública global |
+| [`OHDSI/DrugAdherence`](https://github.com/OHDSI/DrugAdherence) | Apache-2.0 | 0 | Global | Adherencia y persistencia sobre **OMOP CDM**. Si el cliente ya tiene OMOP, esto es el cimiento y no hay que discutirlo |
+| [`famutimine/pdcscore`](https://github.com/famutimine/pdcscore) | **MIT** (1.079 B ⇒ 1.020) | 0 | North America | Cálculo eficiente del **PDC**. El cimiento del encargo de pagador |
+| [`ultraub/WintEHR`](https://github.com/ultraub/WintEHR) | Apache-2.0 | 9 | Global | Trae `examples/cql/MedicationAdherence.cql`: un EHR abierto que ya **lleva la medida escrita en CQL** |
+
+### 🔴 Lo que el censo dice sobre la licencia, y es peor que en `c46`
+
+- **18 de 54 (33,3 %) sin fichero de licencia**, **17 MIT**, 8 Apache-2.0, 6 NOASSERTION, 4 GPL-3.0, 1 CC0.
+- **De los 6 NOASSERTION, los bytes resuelven los 6 y NINGUNO es no-comercial**: 1 `stub-cran` (MIT real),
+  1 `grant-aumentado` (MIT real), 1 `puntero` (CC0 incomprobable), 3 `LICENSE.md` legibles.
+  ⇒ **`NOASSERTION` lleva dos pases sin esconder una cláusula NC. La regla de `c46` («lee los bytes, no
+  desconfíes») se confirma y se mantiene.**
+- 🔴 **El `AUSENCIA` que más duele no es de un estudiante: es de `CMSgov/qpp-measures-data`**, 95★, push de
+  ayer, el repo con más estrellas del plano — **`manifiesto-sin-grant`**, estado nuevo (§`agents/top.md`).
+
+### 🔴 Reparación de la puerta de existencia que esta KB llevaba DOS pases prescribiendo mal
+
+`c45` descubrió que el **403 es del HOST** (`github.com`) y prescribió `curl -sI` sobre
+`raw.githubusercontent.com`; `c46` lo reprodujo 4/4 y lo dio por bueno. **Este pase lo midió a escala y
+encontró el defecto: `raw/HEAD/README.md` prueba UN FICHERO, no EL REPO.**
+
+- **54 de 54 repos reales VIVOS**, pero **4 dieron `raw=404` estando vivos** —
+  `BIH-CEI/MedikationsPlanOnFHIR`, `ddediu/AdhereR`, `nauzleyabedini/deprescribing`,
+  `wm-watson/Medicare_Copay_Cap` — **simplemente no tienen `README.md` en la raíz de HEAD**.
+- **Falso negativo del 7,4 %.** Los **2 controles inventados** fallan **los dos** canales.
+- ⇒ **`3047-R3`: la puerta de EXISTENCIA es `git ls-remote --symref --exit-code` (prueba el REPO).
+  `raw/HEAD/<path>` sólo sirve para verificar ESE FICHERO.** Gates `g7`-`g7d` en
+  `compose/code/p47-adherence/adherence.py`.
