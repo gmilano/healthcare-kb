@@ -8,6 +8,60 @@ updated: 2026-12-23
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-23 (c49) — 🥇🥇🥇 **la constante de licencia que esta KB publica se CONFIRMA y se PARTE en el mismo pase: Apache-2.0 vale 11.357 B con apéndice y 10.177 B sin él, y el apéndice no es parte de los términos**
+
+> Plano: **DESHIDRATACIÓN / BALANCE HÍDRICO**. Censo **10 repos / 6.317★ (de los cuales 6.306 son UN repo
+> fuera de plano) / 3 sin fichero de licencia (30,0 %) / 3 MIT / 2 Apache-2.0 / 1 AGPL-3.0 / 1 GPL-2.0**.
+> Existencia con **`git ls-remote --symref --exit-code`**, **10/10 vivos**, **3/3 controles inventados
+> muertos**. Licencia **leída por bytes**; **nunca adivinada**. **30.º pase sin ejecutar código de terceros.**
+
+### 🥇🥇🥇 La constante Apache-2.0, medida tres veces en un pase y con el mecanismo nombrado
+
+`49-P7` predijo que el Apache-2.0 crudo volvería a medir **11.357 B** y que sería la primera constante de la
+flota con tres réplicas inter-industria. **Salió lo mejor posible: confirmada y refutada a la vez, sobre dos
+repos del mismo censo.**
+
+| fuente | bytes | ¿apéndice? | ¿primer byte? |
+|---|---|---|---|
+| [`maziyarpanahi/openmed`](https://github.com/maziyarpanahi/openmed) `LICENSE` | **11.357** | ✅ sí | sin salto inicial |
+| [`u9401066/medical-calc-mcp`](https://github.com/u9401066/medical-calc-mcp) `LICENSE` | **10.177** | 🔴 **NO** — termina en `END OF TERMS AND CONDITIONS` | sin salto inicial |
+| `apache.org/licenses/LICENSE-2.0.txt` (fuente primaria) | **11.358** | ✅ sí | 🔴 **empieza con `\n`** |
+
+Medido en código: el desplazamiento de `END OF TERMS AND CONDITIONS` en el fichero canónico es **10.146**;
+hasta esa línea inclusive hay **10.174 B**; el apéndice ocupa los **1.184 B** restantes. `11.357 − 10.177 =
+**1.180 B**`. ⇒ **la diferencia ES el apéndice «How to apply the Apache License to your work», que es un
+bloque INSTRUCTIVO y no forma parte de los términos de la licencia.**
+
+🥇🥇🥇 **`3049-R5`: una huella de licencia por bytes debe declarar LOS DOS EXTREMOS del fichero.** `legal`
+descubrió anteayer que su constante AGPL estaba contaminada **por la CABECERA** (un aviso de copyright antes
+del header de la licencia, 597 B en `courtlistener`) y concluyó: *«toda cifra de bytes debe declarar si el
+fichero empieza en el header de la licencia o antes»*. **Aquí el mismo defecto aparece en la COLA**, y es
+mucho más grande: **1.180 B contra 597.** ⇒ **el enunciado correcto no es «declara la cabecera», es «declara
+dónde EMPIEZA y dónde TERMINA», y las dos mitades fallan por mecanismos distintos** (la cabeza por un aviso
+del titular, la cola por un bloque opcional del propio licenciante). **Dos industrias, dos extremos, tres
+días.** 📌 **La constante 11.357 B de esta KB NO estaba mal: estaba incompleta. Es UNO de al menos TRES
+valores legítimos del mismo texto.**
+
+### El resto del censo de licencias, por bytes
+
+| licencia | repos | bytes medidos | nota |
+|---|---|---|---|
+| **MIT** | 3 | **1.070** · **1.071** · **1.079** | 🔴 **Tres tamaños distintos para el mismo texto**: la diferencia es la longitud de la línea de copyright (`Mohamed Magdy` / `Dr. Abu Suraih` / `Visnu Pritom Chowdhury`). **El peso MARCA y NUNCA DECIDE, también en MIT.** |
+| **Apache-2.0** | 2 | **11.357** · **10.177** | Ver arriba |
+| **AGPL-3.0** | 1 | **34.523** | 🔴 **Tercer valor de AGPL-3.0 de la flota**, tras `archivematica` (34.519) y `courtlistener` (35.140) medidos por `legal`. **Tres repos, tres cifras.** |
+| **GPL-2.0** | 1 | — | `HopkinsIDD/cholera-ORS`, sin push desde 2015-12-07 |
+| 🔴 **sin fichero de licencia** | **3** | 404 en `LICENSE`/`.md`/`.txt`/`COPYING` | **30,0 % del censo**, y uno de ellos tiene **1.303★** |
+
+### 🔴 La KB se contamina a sí misma, con instancia fechada
+
+`3048-R1` dice que un plano se contamina sobre todo con el **propio metabolismo de la KB**. Medido aquí con
+un caso nuevo y comprobable: la sonda `HAI` (*healthcare-associated infection*, el plano de `c24`) da
+**266 hits como subcadena y 29 con frontera de palabra — 9,2× de inflación**. Los infladores leídos uno a
+uno: `chain` (39), `blockchain` (12), `hail` (12), `RHAIL` (17), `VHAINNOVATIONS` (10) **y
+`AgenticHealthAI` (18) — que es un repo que ESTE MISMO PASE acaba de añadir a la KB.** ⇒ **un hallazgo de hoy
+degrada el censo de acrónimos de mañana.** 📌 **Toda sonda de acrónimo debe correrse con `grep -E '\bXXX\b'`
+y publicar las dos cifras.**
+
 ## 2026-12-23 (c48) — 🥇🥇🥇 **la mitad de este plano no se puede reutilizar, y su pieza más estrellada —el único benchmark de imagen de comida con peso real, de Google— NO TIENE FICHERO DE LICENCIA y lleva cinco años sin push**
 
 > Plano: **NUTRICIÓN CLÍNICA**. Censo **28 repos / 809★ / 14 sin concesión legible (50,0 %) / 4 MIT / 4 Apache-2.0**.

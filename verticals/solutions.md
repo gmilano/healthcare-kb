@@ -1956,3 +1956,26 @@ están medidos: **(a)** resucitar un formulario AGPL de 2020 — contaminando el
   contradicción de ERPNext**: una fuente de *vendor* lo da por MIT y Medevel lo da por **GPLv3**.
   **Esta KB ya lo midió como GPL-3.0 en `c47`; se publica la discrepancia y no se resuelve desde aquí.**
 - 🔴 **Ninguna plataforma del censo implementa GLIM.** Ni openMAXIMS, ni OpenEMR, ni Bahmni, ni CARE.
+
+## Pase 2026-12-23 (`c49`) — plano de la **DESHIDRATACIÓN**: ninguna plataforma vertical lo implementa, y en la única donde aparece la frase **es una FRASE DENTRO DE UN FIXTURE DE PRUEBA**
+
+> Medido con `search/code` acotado por `repo:` sobre las plataformas que esta KB ya recomienda.
+
+| Plataforma | Licencia | Sonda | Resultado medido | Veredicto |
+|---|---|---|---|---|
+| [openmrs/openmrs-core](https://github.com/openmrs/openmrs-core) | MPL-2.0 | `fluid balance` | **0 hits** | 🔴 No modela el plano |
+| [medplum/medplum](https://github.com/medplum/medplum) | Apache-2.0 | `osmolality` | **0 hits** | 🔴 No modela el plano |
+| [openemr/openemr](https://github.com/openemr/openemr) | GPL-3.0 | `intake output` | **5 hits**, y las cabezas son `REFERRAL_WORKFLOWS.md`, `notegen.php`, `InternalToCdaConverter.php`, un test de FHIR | 🔴 **Falsos positivos: «output» de un conversor CDA, no diuresis** |
+| [ohcnetwork/care](https://github.com/ohcnetwork/care) | MIT | `intake output` / `fluid` / `output_ml` / `intake_ml` | `output_ml`=**0**, `intake_ml`=**0**, `infusion_output`=**0**; `fluid`=**8**, y la única aparición clínica está en `care/fixtures/scripts/charting.py` (14.634 B, leído por bytes), línea 241 | 🥇🥇🥇 **La frase exacta es `"Identity band checked with parent. Feeding and fluid intake reviewed."` — una NOTA DE ENFERMERÍA DE EJEMPLO, dentro de un FIXTURE** |
+
+🥇🥇🥇 **`3049-R3` — el suelo de la escalera de no-implementación de esta KB, y es un peldaño nuevo.**
+`c46` midió que la continencia es una **CASILLA** y nunca un **PROCESO**. `c47` midió que la adherencia es
+un **CAMPO**. **`c49` mide el peldaño de abajo: el balance hídrico no es ni campo — es PROSA, y además
+prosa DE PRUEBA.** La plataforma no guarda mililitros en ninguna columna; sólo contiene *la frase* en una
+nota de enfermería de muestra. ⇒ **la escalera queda: PROCESO ▸ CAMPO ▸ CASILLA ▸ PROSA-EN-FIXTURE**, y este
+plano ocupa el último escalón. **Es dato duro para una conversación de alcance: no hay nada que extender,
+hay que crear la tabla.**
+
+🔧 **Consecuencia práctica, y es la buena noticia:** como ninguna plataforma lo modela, **no hay licencia
+vertical que herede**. La capa se puede construir como `Observation` FHIR propio **al lado** de cualquiera
+de las cuatro, sin tocar su GPL ni su MPL — exactamente el patrón `P140` que `c48` dejó escrito.

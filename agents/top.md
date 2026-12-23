@@ -2990,3 +2990,28 @@ prescripción verificada en pocas celdas.**
   `search/repositories`: vive dentro de un fichero de `ajhcs/healthcare-agents`.
 - 🔴 **Ningún cuerpo de norma del plano publica artefacto**: `ESPEN nutrition` = 2, `ASPEN nutrition` = 2,
   `BAPEN nutrition` = **0**, `FELANPE nutrition` = **0**, y los 4 hits son **0★ y sin licencia**.
+
+## Pase 2026-12-23 (`c49`) — plano de la **DESHIDRATACIÓN EN MAYORES / BALANCE HÍDRICO**: el instrumento del plano **existe, tiene tests y es Apache-2.0** — y vive dentro de una calculadora general por **segundo pase consecutivo**
+
+> Plano elegido **tras refutar en código la nominación de `c48`** (ver `intel/trends.md`, `3049-R1`).
+> Existencia: **10/10 vivos** con `git ls-remote --symref --exit-code`; **3/3 controles inventados muertos**.
+> Licencia **leída por bytes** vía `raw.githubusercontent.com`; **nunca por el badge de la API**.
+> **30.º pase sin ejecutar código de terceros** (leer bytes y rutas no es ejecutar).
+
+| Nombre | Licencia | Descripción | Stars | Último push | Región |
+|--------|----------|-------------|-------|-------------|--------|
+| [u9401066/medical-calc-mcp](https://github.com/u9401066/medical-calc-mcp) | Apache-2.0 (**10.177 B**, sin apéndice) | 🥇🥇🥇 **El instrumento del plano, y es el único activo adoptable.** Servidor MCP de 100 calculadoras clínicas: `serum_osmolality.py` (16.147 B), `free_water_deficit.py` (12.650 B), `corrected_sodium.py` (13.125 B), `osmolar_gap.py` (14.949 B) — **los cuatro con test propio**. No aparece en NINGUNA búsqueda de hidratación | 5 | 2026-12-23 | APAC |
+| [maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed) | Apache-2.0 (**11.357 B**, con apéndice) | NER clínico y de-identificación de PHI **local-first**, sin enviar nada fuera. El repo sanitario con más tracción medido este pase; **fuera de plano pero es la capa de privacidad que cualquier receta de este plano necesita** | 6306 | 2026-12-23 | Global |
+| [AgenticHealthAI/Awesome-AI-Agents-for-Healthcare](https://github.com/AgenticHealthAI/Awesome-AI-Agents-for-Healthcare) | 🔴 **SIN FICHERO DE LICENCIA** (404 en `LICENSE`/`.md`/`.txt`/`COPYING`) | Índice curado de agentes sanitarios (MARC v1, HealthAgentBench). **1.303★ y legalmente no reutilizable**: es para leer, no para incorporar | 1303 | 2026-10-02 | Global |
+| [visnuc/clinical-calculator](https://github.com/visnuc/clinical-calculator) | MIT (1.079 B) | Selección y cálculo automatizado de **fluidoterapia** en hipernatremia. El único repo con licencia permisiva de la sonda `hypernatremia` (25 hits) | 1 | 2026-01-14 | APAC |
+| [DxMaroAi/fluid-balance-chart](https://github.com/DxMaroAi/fluid-balance-chart) | MIT (1.070 B) | Hoja de balance hídrico de 24 h: ingesta oral e IV, orina, drenajes. **Único resultado de `fluid balance chart nursing` (1 hit) y empujado HOY** | 0 | 2026-12-23 | EMEA |
+| [abusuraihsakhri/serum-osmolality-calculator](https://github.com/abusuraihsakhri/serum-osmolality-calculator) | MIT (1.071 B) | Osmolalidad sérica estimada a partir de sodio, glucosa y urea/BUN. Uno de los **3 hits totales** de `serum osmolality` | 0 | 2026-10-13 | Global |
+| [fixourmachine/ORS-recipe](https://github.com/fixourmachine/ORS-recipe) | AGPL-3.0 (**34.523 B**) | PWA offline-first para escalar y adaptar recetas de **suero de rehidratación oral**. Copyleft fuerte ⇒ no incorporable a producto cerrado | 0 | 2026-12-11 | Global |
+| [ussyverse/orseraussy](https://github.com/ussyverse/orseraussy) | 🔴 **SIN FICHERO DE LICENCIA** | CLI en C para **triaje domiciliario de deshidratación** por osmolaridad de SRO. Es el único artefacto del plano que hace **triaje** | 0 | 2026-05-06 | Global |
+| [pocketrice/Droplet](https://github.com/pocketrice/Droplet) | 🔴 **SIN FICHERO DE LICENCIA** | ⚠️ **Es un MOCKUP declarado** («app mockup for OBW 2023 project»), no software. Único hit de `dehydration elderly` (1) y **el plano entero depende de él para tener sujeto anciano** | 2 | 2023-12-05 | North America |
+| [HopkinsIDD/cholera-ORS](https://github.com/HopkinsIDD/cholera-ORS) | GPL-2.0 | Vigilancia del cólera por **ventas de SRO**. Referencia histórica: **sin push desde 2015-12-07** | 0 | 2015-12-07 | North America |
+
+🔴 **Lectura honesta de la tabla: de diez filas, UNA es adoptable por un engagement** (`medical-calc-mcp`),
+**dos son infraestructura fuera de plano** (`openmed`, y el índice sin licencia), **tres no tienen fichero de
+licencia**, **una es copyleft fuerte**, **una lleva once años muerta** y **una es un mockup declarado**.
+**No se rellena: el plano es así, y el porqué está medido en `intel/market.md` — no hay obligado.**

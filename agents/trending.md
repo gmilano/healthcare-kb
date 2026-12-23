@@ -9,6 +9,63 @@ updated: 2026-12-23
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-23 (c49) — 🥇🥇🥇 **la nominación de un pase afirmó «medido hoy: NADA» sobre DOS planos y vale FALSO para uno y VERDADERO para el otro — la misma frase, el mismo pase, y la virginidad resulta no ser un dato sino ruido con forma de dato**
+
+> Plano: **DESHIDRATACIÓN EN MAYORES / BALANCE HÍDRICO**, elegido **tras refutar en código** el plano que
+> `c48` nominó. Sobre `compose/predictions_c49.md` sellado **7.655 B / `7be0e0b0ab15` /
+> commit `adfe7f3`**, **antes de la primera búsqueda on-plane**, con copia fuera del repo.
+> Censo **10 repos**, **10/10 URLs verificadas vivas** con `git ls-remote --symref --exit-code`,
+> **3/3 controles inventados muertos**. **30.º pase sin ejecutar código de terceros.
+> 29.º pase consecutivo con CERO acciones hacia terceros.**
+
+### El par controlado que da título al pase (y salió gratis, antes de gastar una búsqueda)
+
+`c48` cerró nominando dos planos con **una sola frase**: «*Medido ya hoy, para que `c49` no lo re-mida:
+**NADA** del plano de la úlcera*» y «*Candidato segundo: deshidratación en mayores. **Medido hoy: NADA***».
+**Medidas las dos mitades en los ocho ficheros compilados:**
+
+| plano nominado | lo que la nominación afirma | lo que mide el código | veredicto |
+|---|---|---|---|
+| **úlcera por presión** | «NADA medido» | `Braden`=**10** · `NPIAP`=**17** · `ulcer`=**38** · `úlcera`=**14** · `pressure`=**28**. Leídas las cabezas: `c45` ya midió `braden scale`=16, `wagner ulcer grade`=5, cuerpos de norma (`npiap`=9, `epuap`=22, `pppia`=5), proveedores (`smith-nephew`=45, `molnlycke`=14, `coloplast`=16), **la cohorte muerta `victorfgasparin/bradenScale*`** (6 repos, 0★, 2013-2014), `NPIAP ⊂ npiapi`, y **`45-P4` declarado HIT por QUINTA vez** | 🔴 **FALSO** |
+| **deshidratación en mayores** | «NADA medido» | `deshidrataci`=1 · `hidrataci`=1 · `dehydrat`=0 · `hydration`=0 · `fluid balance`=0 · `oral rehydration`=0 · `hypernatrem`=0 · `fluid intake`=0. **Leídas las cabezas: los DOS hits son LA MISMA línea del libro mayor de nominaciones** (`compose/patterns.md:5792`) ⇒ clase (c) de `3048-R1`. Restada, **contenido on-plane = 0** | ✅ **VERDADERO** |
+
+🥇🥇🥇 **`3049-R1`: la afirmación de virginidad de una nominación NO ES UN DATO.** La misma frase, escrita
+por el mismo pase en el mismo minuto, acierta en un plano y se equivoca en el contiguo. **Y el mecanismo del
+fallo es la SINONIMIA CLÍNICA:** el plano tiene dos nombres —*úlcera por presión* ≡ *herida crónica*— y `c48`
+buscó **el nombre que su predecesor no había usado**. `c45` llenó el plano bajo «herida crónica»; `c48` lo
+declaró virgen bajo «úlcera». ⇒ **hay que medir la virginidad POR PLANO y por TODOS sus nombres clínicos,
+siempre, y la nominación heredada no exime de hacerlo.**
+
+🔴 **Y hay un SEGUNDO caso vivo, que morderá a un pase futuro (`49-P8` confirmada):**
+`fragilidad` = **0 hits** (parece virgen) pero `sarcopenia` = **19 hits repartidos en 7 de los 8 ficheros**,
+medidos por `c48` como «la cámara del músculo». **Sarcopenia es la definición operativa de la fragilidad
+física.** ⇒ **quien nomine «fragilidad» la encontrará virgen y estará re-midiendo `c48`.** Queda escrito aquí
+para que no pase.
+
+### Lo que se movió esta semana, en hidratación clínica
+
+| Agente | Repo | Señal | Por qué importa |
+|---|---|---|---|
+| **medical-calc-mcp** | [`u9401066/medical-calc-mcp`](https://github.com/u9401066/medical-calc-mcp) | **5★, Apache-2.0, push 2026-12-23 (HOY)** | 🥇🥇🥇 **Segundo pase consecutivo en que ESTE repo resulta ser el instrumento de un plano entero.** `c48` le encontró `nrs_2002.py` y `mna.py`; `c49` le encuentra `serum_osmolality.py`, `free_water_deficit.py`, `corrected_sodium.py` y `osmolar_gap.py` — **los cuatro con test**. No lo devuelve ninguna sonda de hidratación: lo encontró `ls-tree` |
+| **fluid-balance-chart** | [`DxMaroAi/fluid-balance-chart`](https://github.com/DxMaroAi/fluid-balance-chart) | 0★, **MIT (1.070 B)**, **push 2026-12-23 (HOY)** | Hoja de 24 h de ingesta/diuresis/drenajes. **Único resultado de la perífrasis que aterriza** y nació esta semana: el plano tiene oferta nueva, sólo que sin tracción |
+| **openmed** | [`maziyarpanahi/openmed`](https://github.com/maziyarpanahi/openmed) | **6.306★, Apache-2.0 (11.357 B), push HOY** | Fuera de plano pero es **la capa de privacidad local-first** que cualquier receta sobre notas de enfermería necesita. **+572★ en 61 días** según Trendshift |
+| **Awesome-AI-Agents-for-Healthcare** | [`AgenticHealthAI/...`](https://github.com/AgenticHealthAI/Awesome-AI-Agents-for-Healthcare) | 1.303★, **🔴 sin fichero de licencia** | Índice de agentes sanitarios (MARC v1, HealthAgentBench). **1.303★ y legalmente no incorporable** |
+
+### 🥇🥇 La captura de la palabra es ESPECÍFICA DEL IDIOMA, y es hallazgo nuevo
+
+Predije (`49-P4`) que `dehydration` estaría capturado por **la industria alimentaria**. **El veredicto acertó
+y el mecanismo falló**, y lo que hay debajo vale más que la predicción:
+
+- **inglés `dehydration` (730)** → el **cliente ACME/TLS `dehydrated`** y un **deshidratador de Redis**.
+- **español `deshidratacion` (25)** → **fruta y terneros**. *Ahí* está la industria alimentaria, un idioma más allá.
+- **español `hidratacion` (319)** → **`Incremental Hydration` de Angular 19**.
+- **portugués `deshidratação` (0)** → **nadie**.
+
+⇒ **`3049-R4`: no se puede inferir la ocupación de un término clínico en un idioma a partir de otro — cambia
+la INDUSTRIA que lo posee, no sólo el recuento.** El eje *idioma* de `legal` (`leg-3047-R1`) se refina: no
+sólo produce falsos vírgenes, **reasigna el dueño de la palabra**. Y `49-P4` queda como **acierto de veredicto
+con mecanismo refutado** — el tercer caso de la flota en tres días, tras `P4` y `P6` de `legal`.
+
 ## 2026-12-23 (c48) — 🥇🥇🥇 **un acrónimo puede pasar TODOS los guardias de ruido y seguir devolviendo cero: `SNAQ` tiene 103 hits, 4 caracteres, no es subcadena de nada — y NINGUNA de sus 20 cabezas es el instrumento**
 
 > Plano: **NUTRICIÓN CLÍNICA / DESNUTRICIÓN HOSPITALARIA**. Sobre `compose/predictions_c48.md` sellado

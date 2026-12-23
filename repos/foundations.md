@@ -2973,3 +2973,44 @@ producía cero.
   saturado (`MUST` = 93.273) y la expansión está vacía.
 - 🔴 **`parenteral nutrition` = 29 repos en todo GitHub.** La terapia más cara y más peligrosa del plano
   —la que mata si la mezcla sale mal— tiene menos repos que cualquier librería de utilidades.
+
+## Pase 2026-12-23 (`c49`) — el substrato de la **DESHIDRATACIÓN / BALANCE HÍDRICO**: el plano no tiene cimientos propios, y **la palabra que lo nombra está ocupada por un cliente TLS**
+
+> Censo por sondas `search/repositories` con **lectura de cabezas en TODAS** (`3048-R2′`: prohibido
+> declarar un token limpio por su número). Licencia por bytes. **10/10 existencias verificadas, 3/3
+> controles negativos muertos.**
+
+### Las sondas, con su `total_count` y sus cabezas leídas una por una
+
+| sonda | `total_count` | on-plane en los 5 primeros | quién ocupa la palabra |
+|---|---|---|---|
+| `dehydration` | **730** | **0 / 5** | 🥇 **El cliente ACME/TLS `dehydrated`** (`letsencrypt-cloudflare-hook` 277★, `certbot-external-auth` 112★, `letsencrypt-manual-hook` 61★), un **módulo deshidratador de Redis** (64★) y una CLI de Ollama (116★) |
+| `fluid balance` | **114** | **0 / 5** | **Dinámica de fluidos computacional** (PINNs, 34★), un EMR de simulación y un protocolo blockchain |
+| `hidratacion` | **319** | **0 / 5** | 🥇 **`Incremental Hydration` de Angular 19** + apps de consumo para beber agua |
+| `deshidratacion` | **25** | **0 / 5** | 🥇 **Agro y veterinaria**: deshidratación de **frutas**, deshidratación de **terneros**, collar IoT para ganado |
+| `deshidratação` (pt) | **0** | — | **Nadie. Brasil no existe en este token.** |
+| `suero oral` | **3** | 1 / 3 | Dos son el mismo trabajo escolar de «suero de plátano» |
+| `hypernatremia` | **25** | 2 / 5 | Sonda limpia; techo **1★** |
+| `oral rehydration` | **6** | **5 / 5** | ✅ **Sonda limpia al 100 %**, y la de menor `total_count` del censo |
+| `serum osmolality` | **3** | **3 / 3** | ✅ Limpia; **las tres a 0★** |
+| `dehydration elderly` | **1** | 1 / 1 | Un **mockup** declarado |
+| `fluid balance chart nursing` | **1** | 1 / 1 | ✅ La perífrasis **RÉGIMEN + OBJETO**, empujada hoy |
+
+🥇🥇🥇 **`3049-R2` — tercera industria consecutiva en que el `total_count` alto mide CAPTURA y no cobertura.**
+`legal` lo enunció anteayer (`leg-3047-R4`: *273 repos : 0 útiles para `legal hold`, 3 repos : 1 útil para
+`ediscovery preservation`*). Aquí: **730 : 0**, **114 : 0**, **319 : 0** frente a **6 : 5**, **3 : 3**, **1 : 1**.
+⇒ **la regla se confirma fuera de su industria de origen y con seis puntos nuevos, y el número pequeño
+vuelve a ser la señal buena.**
+
+### Cimientos reales que existen (no son del plano, pero el plano se apoya en ellos)
+
+| Repo | Licencia | Descripción | Stars | Último push | Región |
+|------|----------|-------------|-------|-------------|--------|
+| [u9401066/medical-calc-mcp](https://github.com/u9401066/medical-calc-mcp) | Apache-2.0 (10.177 B) | **El único cimiento on-plane**: cuatro calculadoras hídricas con test, expuestas como herramientas MCP | 5 | 2026-12-23 | APAC |
+| [maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed) | Apache-2.0 (11.357 B) | NER clínico + de-identificación de PHI local-first; la capa que permite tocar notas de enfermería sin sacar datos | 6306 | 2026-12-23 | Global |
+| [medplum/medplum](https://github.com/medplum/medplum) | Apache-2.0 | Backend FHIR-native. 🔴 **`osmolality` = 0 hits en su código**: el substrato de interoperabilidad **no modela este plano** | — | — | Global |
+| [hapifhir/hapi-fhir](https://github.com/hapifhir/hapi-fhir) | Apache-2.0 | Servidor FHIR de referencia; el `Observation` de ingesta/diuresis hay que **definirlo**, no viene hecho | — | — | Global |
+| [visnuc/clinical-calculator](https://github.com/visnuc/clinical-calculator) | MIT (1.079 B) | Fluidoterapia en hipernatremia; permisivo y vivo, pero 1★ | 1 | 2026-01-14 | APAC |
+
+🔴 **No se alcanzan 5 cimientos ON-PLANE y se dice en vez de rellenar:** on-plane sólo hay **uno**
+(`medical-calc-mcp`). Las otras cuatro filas son substrato general sanitario, marcado como tal.

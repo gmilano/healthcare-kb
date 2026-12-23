@@ -1678,6 +1678,31 @@ regulación estatal acelerada, una orden ejecutiva de diciembre de 2025 que busc
 CMS actúa por **modelos de pago**, no por regulación directa — que es exactamente el canal por el que la
 desnutrición entra en este plano.
 
+
+#### Pase 2026-12-23 (`c49`) — plano de la **DESHIDRATACIÓN**: 🔴 **la penalización que este sobre dio por supuesta NO EXISTE, y se comprobó en el instrumento**
+
+**Lo medido.** `49-P2` predijo que la región engancharía el plano a una **medida de calidad con penalización
+en *long-term care***. **Medido: no hay ninguna medida de deshidratación.** CMS publicó la **v19.0 del MDS 3.0
+Quality Measures User's Manual el 2026-12-01, vigente 2027-01-01**, y lo que hace es **RETIRAR 14 medidas**
+(13 de vacunación + 1 de sujeción física), re-especificar *Falls with Major Injury* y actualizar los ficheros
+de ajuste de riesgo de cuatro medidas de larga estancia. **Ninguna menciona deshidratación.** El único
+mecanismo financiero del expediente es el **SNF Value-Based Purchasing**, y no cuelga de este plano.
+
+- 🥇 **Por eso el sujeto de la región es el anciano institucionalizado y el artefacto es un MOCKUP.** El único
+  hit de `dehydration elderly` en todo GitHub es [`pocketrice/Droplet`](https://github.com/pocketrice/Droplet)
+  (2★, **sin fichero de licencia**, sin push desde 2023-12-05) y **se declara a sí mismo «app mockup»**.
+  Con 2★, es el artefacto con más tracción que la región aporta al plano.
+- **La pieza histórica, y está muerta:** [`HopkinsIDD/cholera-ORS`](https://github.com/HopkinsIDD/cholera-ORS)
+  (GPL-2.0), vigilancia de cólera por ventas de SRO, **sin push desde 2015-12-07**.
+- 🔧 **Oportunidad real, y es de gobernanza, no de producto:** la región sí tiene el **marco de cumplimiento**
+  (AI Action Plan de julio de 2025 con ~90 recomendaciones; orden ejecutiva de diciembre de 2025 hacia un
+  estándar nacional «mínimamente gravoso»; guía FDA sobre software de dispositivo con IA **todavía sin
+  finalizar**). **Vender aquí es vender la TRAZA, no el cálculo** — y la traza es lo que un agente con
+  *event log* por decisión produce por construcción.
+- 📊 Contexto de adopción medido por terceros: **AMA 81 % de médicos** usando IA profesionalmente; Menlo
+  Ventures **22 %** de organizaciones con IA de dominio (**sistemas 27 %**, ambulatorio 18 %, pagadores 14 %);
+  Mordor sitúa el mercado norteamericano en **5,83 B USD (2025) → 23,07 B USD (2031)**.
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -3275,6 +3300,35 @@ sanitario y administración y **presencia limitada justamente en IA**. La OMS Eu
 de tres cuartas partes de los países de la UE ya usan diagnóstico asistido por IA**, con formación
 estructurada escasa. El AI Act es el motor regulatorio; el cuello de botella declarado es **gobernanza y
 plantilla**, no permiso.
+
+
+#### Pase 2026-12-23 (`c49`) — plano de la **DESHIDRATACIÓN**: 🥇🥇🥇 **la región escribió el deber de nutrición y BORRÓ el de hidratación entre el borrador y la publicación**
+
+**Lo medido.** El instrumento de la región es **NICE CG32, *Nutrition support for adults*** (publicada
+2006-02-22, última actualización 2017-08-04). Obliga a **cribar a TODO paciente ingresado al ingreso** y a
+**todo externo en su primera consulta**, repitiendo **semanalmente** en planta, y exige que **todo trust
+hospitalario de agudos emplee al menos 1 enfermera especialista en soporte nutricional**. **No existe una
+guía NICE de «nutrición e hidratación» para adultos hospitalizados.**
+
+- 🥇🥇🥇 **Y aquí está el hallazgo de la región:** **un borrador de 2005 de esa misma guía SÍ trataba la
+  hidratación** —sus apéndices recogían los factores a considerar antes de modificar los métodos de
+  *«nutrition and hydration»*— **y la versión publicada no la lleva como tema propio.** ⇒ **no es que el
+  regulador europeo no se haya ocupado del plano: es que se ocupó y lo RETIRÓ.** Es una ausencia **activa**,
+  no un hueco por descuido, y cambia por completo el argumento de venta: no se le puede decir al cliente
+  «esto aún no está regulado», hay que decirle «esto se desreguló».
+- **El artefacto de la región nació esta semana:**
+  [`DxMaroAi/fluid-balance-chart`](https://github.com/DxMaroAi/fluid-balance-chart) — **MIT (1.070 B leídos
+  por bytes), 0★, push 2026-12-23**. Hoja de 24 h de ingesta oral e IV, orina y drenajes. **Es el único
+  resultado de la perífrasis `fluid balance chart nursing` (1 hit) en todo GitHub.**
+- **Mercado y estructura, medidos por la Comisión:** el estudio de marzo de 2026 dice que **94 % de los
+  proveedores sanitarios usan o planean usar IA**, y mapea **690 proveedores de salud digital: 196 con sede en
+  la EU27 frente a 345 en EE. UU.** 🔴 **Los proveedores europeos están en health IT nuclear y administrativo,
+  y poco presentes en IA, genómica y biosensores.** La OMS añade que **~3/4 de los países de la UE** ya
+  declaran diagnóstico asistido por IA.
+- 🔧 **Oportunidad:** el cuello de botella declarado por las fuentes **no es el modelo, es la gobernanza, la
+  plantilla y la integración**, con *shadow AI* (herramientas no aprobadas ni validadas) citado explícitamente.
+  **El AI Act empuja al comprador hacia documentación, gestión de riesgo y supervisión humana** ⇒ lo vendible
+  es el expediente, y el plano de la hidratación es un buen primer caso porque **no hay nada que migrar**.
 
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
@@ -4886,6 +4940,37 @@ productividad de la IA agéntica que de la generativa sola, mientras Roche estim
 pruebas de concepto llegan a uso clínico vivo**. Regulación: la **Ley Básica de IA de Corea del Sur entró
 en vigor en enero de 2026** con deberes de gestión de riesgo sobre sistemas de alto impacto, incluida la
 sanidad; la actualización de 2026 de Singapur **regula quién responde, no qué producto se aprueba**.
+
+
+#### Pase 2026-12-23 (`c49`) — plano de la **DESHIDRATACIÓN**: la región es la única que pone una OBLIGACIÓN CON MULTA sobre el plano, y **el sujeto no es un paciente: es un TRABAJADOR**
+
+**Lo medido.** Japón **modificó la Ordenanza sobre Seguridad e Higiene Industrial** y la revisión **entró en
+vigor el 2025-06-01**: obliga a medidas de prevención del golpe de calor cuando se trabaja de forma
+prolongada **por encima de 31 °C o con WBGT ≥ 28**, **con sanciones por incumplimiento**. Obliga a **vigilar
+de forma continua temperatura y WBGT**, a **tener un sistema para que el trabajador notifique síntomas** y a
+**designar un responsable de notificación en cada centro**.
+
+- 🔴 **Pero la obligación NO prescribe hidratar.** Las fuentes son explícitas: *«las medidas concretas que el
+  empresario debe adoptar no están prescritas por la ley»*; la guía del MHLW habla de **acortar jornada y
+  asegurar descansos**, y **ninguna fuente consultada menciona un requisito de hidratación**. ⇒ **la única
+  norma con multa del plano regula el ENTORNO y el AVISO, no el líquido.**
+- 🥇 **Y la región tiene, a la vez, el único activo adoptable del plano entero:**
+  [`u9401066/medical-calc-mcp`](https://github.com/u9401066/medical-calc-mcp) — **Apache-2.0, 5★, push
+  2026-12-23**, con `serum_osmolality.py`, `free_water_deficit.py`, `corrected_sodium.py` y `osmolar_gap.py`,
+  **los cuatro con test**. También es de la región [`visnuc/clinical-calculator`](https://github.com/visnuc/clinical-calculator)
+  (**MIT, 1.079 B, 1★**), fluidoterapia en hipernatremia.
+- **Regulación de IA, por país:** **Corea del Sur — Ley Básica de IA en vigor desde enero de 2026**, con
+  deberes de gestión de riesgo sobre sistemas de alto impacto, sanidad incluida. **Singapur** asigna
+  **responsabilidad** en vez de aprobar producto. **China** codifica cada vez más IA médica, privacidad del
+  dato y responsabilidad de plataforma.
+- 📊 **Adopción, y la contradicción impresa sin resolver:** HIMSS APAC (200 respuestas, 13 mercados) ve que
+  **46 %** arrancó programas en los últimos 12 meses y **67 %** cita el **coste** como obstáculo principal;
+  IDC: **75 %** de los proveedores de Asia-Pacífico dicen que la IA agéntica rinde más que la GenAI; KPMG
+  señala el **cribado nacional de radiografía de tórax de Singapur** como despliegue a escala de sistema.
+  🔴 **Y Roche mide que sólo ~30 % de las pruebas de concepto de APAC llegan a uso clínico vivo.**
+- 🔧 **Oportunidad:** **el encargo japonés es de SEGURIDAD LABORAL, no clínico** — vigilancia de WBGT, canal de
+  aviso y registro de evidencia para el inspector. Es un comprador distinto (RR. HH. / prevención, no el
+  hospital) y **la obligación ya está vigente y sancionada**, que es más de lo que ofrece ninguna otra región.
 
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
@@ -6515,6 +6600,37 @@ Consejo Federal de Medicina sobre IA interactúa con las reglas de dispositivo d
 **sigue en evolución**. Los ministerios de **Argentina, Brasil, Chile y Colombia** han lanzado
 iniciativas de fomento. **No se encontró cifra de mercado ni tasa de adopción de 2026 para la región:
 hueco INFORMADO, no silencio.**
+
+
+#### Pase 2026-12-23 (`c49`) — plano de la **DESHIDRATACIÓN**: la línea declarada perdible del sobre **SE PERDIÓ**, y la palabra de la región está ocupada por la fruta y el ganado
+
+**Lo medido.** `49-P6` selló como **línea declarada perdible**: «≥1 artefacto on-plane de LATAM, y el
+mecanismo será salud pública / niño». **Se perdió la mitad que importaba y se dice sin maquillar.**
+
+- 🔴 **El mecanismo acertó, la propiedad no.** El sujeto del plano en la región **sí es el niño y sí es salud
+  pública**: el protocolo de **enfermedades diarreicas agudas de la Secretaría Municipal de Salud de Río de
+  Janeiro** (`PTC.DEA.005`, 05/2023, revisado 05/2025) tiene sección de terapia de rehidratación oral; una
+  revisión mexicana de 2026 en *Acta Médica Grupo Ángeles* usa la **clasificación de Dhaka**; el estándar
+  operativo es el **SRO de osmolaridad reducida de la OMS (75 mmol/L de sodio y glucosa, 245 mOsm/kg;
+  50 mL/kg en 4 h en deshidratación leve, 100 mL/kg en moderada, +10 mL/kg por deposición)**.
+  🔴 **Pero NINGUNO de esos instrumentos es una norma nacional de 2026, y NINGUNO de los repos del plano es de
+  la región.**
+- 🔴🔴 **La medición que más duele, y es de vocabulario:** **`deshidratação` en portugués da CERO repos.**
+  **Brasil no existe en este token.** Y en español, `deshidratacion` (25 hits) tiene las cinco cabezas
+  ocupadas por **deshidratación de frutas**, **deshidratación de terneros** y un **collar IoT para ganado**;
+  `hidratacion` (319) lo ocupan **Angular 19** y apps de beber agua. ⇒ **la región tiene la palabra del plano
+  repartida entre la agroindustria y la veterinaria, y cero código clínico humano.**
+- **Lo único próximo son dos repos, y ninguno es de aquí:**
+  [`fixourmachine/ORS-recipe`](https://github.com/fixourmachine/ORS-recipe) (**AGPL-3.0, 34.523 B**, PWA
+  offline-first para escalar recetas de SRO — **copyleft fuerte, no incorporable a producto cerrado**) y
+  [`ussyverse/orseraussy`](https://github.com/ussyverse/orseraussy) (**sin fichero de licencia**, CLI en C de
+  triaje domiciliario por osmolaridad). **`suero oral` da 3 hits y dos son el mismo trabajo escolar.**
+- 🔧 **Oportunidad, y hay que decirla como es:** la región tiene **el problema con la mayor carga de
+  enfermedad del plano y el menor acervo de código**. Lo que existe es **protocolo en PDF municipal**. Un
+  agente que convierta ese PDF en cálculo de volumen por peso y deposición —y que registre la evidencia— no
+  compite con nadie, **pero tampoco hereda nada**: se parte de cero, a propósito y no por no haber mirado.
+  Encaja con lo que midieron las fuentes regionales: **capital temprano limitado, regulación fragmentada y
+  falta de capacidad de cómputo**, con **CFM y ANVISA** como los dos cuerpos que de verdad deciden en Brasil.
 
 ## Gaps verificados — por función, no por silencio
 
@@ -10502,3 +10618,72 @@ clínico (EMEA) lo tiene **en AGPL y sin push desde 2020**.
 2. **Tamaño del mercado de IA sanitaria en NA**: una firma lo sitúa en **5,83 B USD (2025) → 7,33 B (2026)
    → 23,07 B (2031)**, mientras las cifras globales de IA agéntica sanitaria que esta KB ya tenía
    censadas difieren **por un factor de 2×** entre firmas. **Usar la dirección, no el punto.**
+
+## Pase 2026-12-23 (`c49`) — lectura CRUZADA del plano de la **DESHIDRATACIÓN / BALANCE HÍDRICO**: **cuatro regiones, cuatro sujetos distintos y CERO obligados** — y eso explica, por sí solo, por qué el plano no tiene código
+
+### 1. Las cuatro regiones eligen cuatro sujetos y ninguna repite
+
+| región | sujeto del plano | instrumento | ¿obliga a hidratar? |
+|---|---|---|---|
+| **North America** | **anciano institucionalizado** | MDS 3.0 QM Manual **v19.0** (2026-12-01, vigente 2027-01-01) | 🔴 **NO** — no existe medida de deshidratación; el manual **retira 14 medidas** |
+| **EMEA** | **adulto hospitalizado** (vía nutrición) | **NICE CG32** (2006, act. 2017-08-04) | 🔴 **NO** — y **el borrador de 2005 SÍ la trataba**: se retiró |
+| **APAC** | 🥇 **TRABAJADOR** | Ordenanza de Seguridad e Higiene Industrial de Japón, **vigente 2025-06-01, CON MULTA** | 🔴 **NO** — obliga a vigilar WBGT y a avisar; *«las medidas concretas no están prescritas por la ley»* |
+| **LATAM** | **NIÑO** | Protocolo **municipal** de Río (`PTC.DEA.005`) + SRO OMS | 🔴 **NO** — no hay norma nacional 2026 |
+
+🥇🥇🥇 **`49-P2` acierta el reparto de SUJETOS 4/4 —cuatro sujetos, cero solapamientos— y se refuta a sí misma
+en el DEBER: ni una sola de las cuatro regiones obliga a hidratar.** La predicción decía *«discrepan en el
+paciente, no en el deber»*; lo medido es **«discrepan en el paciente, y NO HAY deber en ninguna»**.
+
+### 2. 🥇🥇🥇 Y eso es la tesis del pase: **la pobreza de código la explica el OBLIGADO, no la cámara ni el dueño**
+
+El sobre selló un duelo entre `3048-R4` (*el aparato ya pagado produce el substrato*) y `H-c38` (*lo explica
+el dueño*). **El duelo no lo gana ninguna de las dos, y el falsador de `49-P3` se cumplió literalmente:**
+**los dos lados tienen el mismo perfil de titular.** El lado de laboratorio —que es el aparato ya pagado y ya
+reembolsado en cada EMR del mundo— produce `serum osmolality` = **3 repos, los tres a 0★**, dos de ellos del
+mismo autor. El lado de cabecera produce **1 mockup (2★, sin licencia)** y **1 hoja MIT de 0★**.
+**Ambos: estudiante. `3048-R4` acierta la DIRECCIÓN (el único artefacto con tests es de laboratorio) y no
+explica la MAGNITUD; `H-c38` explica por qué `medical-calc-mcp` es la excepción (un titular que mantiene 100
+calculadoras con tests) y no explica por qué el plano entero está vacío.**
+
+🔑 **Lo que sí lo explica está medido arriba y es la tercera variable, la que esta KB ya conocía y estos dos
+sobres habían dejado de mirar: NO HAY OBLIGADO.** `c16` lo nombró («obligado privado, fecha vencida»), `c24`
+y `c25` lo confirmaron como **quinta precondición**. Compárese con `c48`, el plano contiguo: allí la
+desnutrición **tiene** obligado —la **co-firma del médico** sobre el diagnóstico del dietista, con ROI en
+dólares— y por eso tiene agentes de CDI. **Aquí nadie está obligado a nada y el resultado es 0-2★,
+sin licencia y un mockup.** ⇒ **`3049-R6`: cuando un plano tiene aparato pagado (`3048-R4` satisfecha) y
+titulares capaces (`H-c38` satisfecha) y AUN ASÍ no tiene código, lo que falta es el DEBER. Las dos hipótesis
+recientes son necesarias y ninguna es suficiente.**
+
+### 3. Huecos verificados de este pase
+
+- **`3049-G1`** — **Ninguna fuente primaria normativa leída, 9.º pase de esta KB y declarado, no heredado.**
+  Toda cita (MDS 3.0 v19.0, NICE CG32 y su borrador de 2005, ordenanza japonesa y guía MHLW, `PTC.DEA.005`,
+  SRO de la OMS) es **extracto servido por el buscador** y está marcada así en cada punto.
+- **`3049-G2`** — **El dato que decide el titular de EMEA no está leído en la fuente:** que el borrador de 2005
+  de CG32 tratara la hidratación y la publicada no, viene de un fragmento. **Es la pieza más barata y más
+  urgente de cerrar del pase**, porque sobre ella descansa el argumento «se desreguló, no está sin regular».
+- **`3049-G3`** — **No se comprobó si existe medida de deshidratación en la lista completa de *Nursing Home
+  Compare*;** se comprobó que **el manual v19.0 no la menciona**. No es lo mismo y no se mezcla.
+- **`3049-G4`** — **Japón sin lengua original** (la ordenanza y la guía MHLW se leyeron en inglés). Mismo
+  hueco que `c44` midió para la disfagia, donde el artefacto sólo aparecía en japonés ⇒ **es probable que haya
+  activos de golpe de calor invisibles en inglés.**
+- **`3049-G5`** — **Cero fuentes primarias de LATAM**; el protocolo de Río se cita por su identificador, no por
+  su texto. **Quinto pase consecutivo de la flota con este hueco.**
+- **`3049-G6`** — **La muestra de 10 repos se eligió A MANO** a partir de 11 sondas. No es un censo exhaustivo
+  y no se presenta como tal.
+- **`3049-G7`** — **`nutrición parenteral` (29 repos, cabezas sin leer) sigue sin medir**, nominado por `c48`
+  y tampoco pagado aquí: este pase gastó su presupuesto en refutar la nominación principal.
+
+### 4. Nominación para `c50`, con su propia comprobación
+
+**Candidato PRIMERO: la ÚLCERA POR PRESIÓN — pero NO como plano virgen.** Está medido arriba que `c45` ya lo
+cubrió bajo «herida crónica». **Lo que queda abierto y es barato: `45-P4` lleva CINCO confirmaciones de que no
+hay estadificador NPIAP permisivo, vivo y con tests. `c50` debe intentar REFUTARLO con el canal que este pase
+estrenó —`ls-tree` sobre calculadoras generales, no sondas por nombre de plano— porque es exactamente el
+canal que encontró el instrumento en `c48` y en `c49`.** Comprobación: **mirar si `medical-calc-mcp` trae
+`braden.py` ANTES de censar nada.** Si lo trae, cinco pases de «no existe» eran un fallo de CANAL, no un
+hecho del mundo.
+**Candidato segundo: `fragilidad` / sarcopenia — y va con AVISO DE NO VIRGINIDAD ya escrito** (`49-P8`:
+`fragilidad`=0 pero `sarcopenia`=19 en 7 de 8 ficheros, medido por `c48`).
+**Medido ya aquí, para que `c50` no lo re-mida: `braden.py` NO se buscó en `medical-calc-mcp`. Se nombra sin
+medir y se dice.**

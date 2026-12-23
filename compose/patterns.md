@@ -6037,3 +6037,92 @@ licencia. ⇒ **la pieza más visible del plano no es entregable y el hospital n
 **Lo que el hospital sí pide —qué porcentaje de la bandeja se comió el paciente— no existe en ninguna
 licencia, en ninguna región y con ninguna tracción.** Si hay que construir algo nuevo en este plano,
 **es eso**, y conviene saber que se parte de cero a propósito y no por no haber mirado.
+
+## Pase 2026-12-23 (`c49`) — recetas del plano de la **DESHIDRATACIÓN / BALANCE HÍDRICO**
+
+> ⚠️ **Advertencia de alcance que precede a las cinco recetas:** este plano **no tiene obligado en ninguna de
+> las cuatro regiones** (medido en `intel/market.md`). Eso significa que **ninguna de estas recetas se vende
+> como cumplimiento**; se venden como **coste evitado** o, en APAC, como **seguridad laboral**. Decirlo antes
+> de la primera reunión ahorra el *pipeline* entero.
+
+## P147 — 🥇 El cálculo hídrico como herramienta MCP **al lado** del EMR, sin tocar su licencia
+
+**Hueco que cubre:** ninguna plataforma vertical modela el balance hídrico (`openmrs-core` `fluid balance`=0;
+`medplum` `osmolality`=0; `care` sólo tiene la frase en un fixture). **No hay nada que extender: hay que
+crear la tabla.**
+
+**Cableado concreto:**
+1. **Instrumento** — [`u9401066/medical-calc-mcp`](https://github.com/u9401066/medical-calc-mcp)
+   (**Apache-2.0, 10.177 B**). Ya trae `serum_osmolality.py` (16.147 B), `free_water_deficit.py` (12.650 B),
+   `corrected_sodium.py` (13.125 B) y `osmolar_gap.py` (14.949 B), **los cuatro con test propio**. Se monta
+   como servidor MCP; **no se forkea el EMR**.
+2. **Substrato** — `Observation` FHIR propio sobre [`medplum/medplum`](https://github.com/medplum/medplum)
+   (Apache-2.0) o [`hapifhir/hapi-fhir`](https://github.com/hapifhir/hapi-fhir) (Apache-2.0) para ingesta,
+   diuresis y drenajes. **Hay que definirlo: no viene hecho.**
+3. **Forma de la hoja** — copiar la estructura de 24 h de
+   [`DxMaroAi/fluid-balance-chart`](https://github.com/DxMaroAi/fluid-balance-chart) (**MIT, 1.070 B**): oral,
+   IV, orina, drenajes. **Es MIT: se puede incorporar tal cual.**
+4. **Privacidad** — [`maziyarpanahi/openmed`](https://github.com/maziyarpanahi/openmed) (**Apache-2.0,
+   11.357 B**) para de-identificar PHI **en local** antes de que ninguna nota de enfermería toque un LLM.
+
+**Evidencia que produce:** un *event log* por decisión (entrada, fórmula, versión del cálculo, salida), que es
+exactamente lo que el AI Act pide como documentación y lo que North America compra como traza.
+**Licencias: Apache-2.0 + MIT. Cero copyleft. Incorporable a producto cerrado.**
+
+## P148 — 🇺🇸 North America: **no vender cumplimiento, porque no lo hay** — vender el reingreso evitado
+
+**Lo medido:** el **MDS 3.0 QM Manual v19.0** (vigente 2027-01-01) **no tiene medida de deshidratación** y de
+hecho **retira 14 medidas**. ⇒ 🔴 **cualquier propuesta que prometa «cumplir la medida de deshidratación» es
+falsa.** El argumento verdadero es el **coste**: la deshidratación en residencias se manifiesta como
+**traslado a urgencias y reingreso**, y el reingreso **sí** está penalizado.
+**Cableado:** `P147` + regla de alerta sobre el `Observation` (balance negativo sostenido × días) + el
+*event log* como prueba para el inspector. **Comprador: el director de calidad de la cadena de residencias,
+no el CMIO.**
+
+## P149 — 🇬🇧 EMEA: enganchar a **NICE CG32**, que es el cribado que SÍ es obligatorio
+
+**Lo medido:** CG32 obliga a cribar **a todo ingresado al ingreso**, **a todo externo en primera consulta** y
+**semanalmente en planta**, y a tener **≥1 enfermera especialista en soporte nutricional por trust de agudos**.
+🥇 **La hidratación se cayó entre el borrador de 2005 y la publicación** ⇒ **la receta es añadir la columna
+hídrica al cribado nutricional que ya se hace por obligación**, no crear un cribado nuevo.
+**Cableado:** `nrs_2002.py` y `mna.py` de `medical-calc-mcp` (que `c48` ya documentó) **+** los cuatro cálculos
+hídricos del mismo repo, expuestos como **una sola herramienta MCP** al formulario de cribado existente.
+**Coste marginal casi nulo: es el mismo servidor, el mismo paciente y el mismo momento clínico.**
+
+## P150 — 🇯🇵 APAC: **el comprador no es el hospital, es prevención de riesgos laborales**
+
+**Lo medido:** la ordenanza japonesa vigente desde **2025-06-01** obliga, **con multa**, a vigilar
+**temperatura y WBGT** por encima de **31 °C / WBGT 28**, a tener **canal de notificación de síntomas** y a
+**designar un responsable por centro** — pero **no prescribe las medidas concretas**.
+**Cableado:** ingesta de WBGT (sensor o feed meteorológico) → umbral por puesto → **registro firmado de aviso y
+de descanso concedido** → informe para el inspector. El cálculo clínico (`free_water_deficit`,
+`corrected_sodium`) entra **sólo** en el triaje del caso sintomático, no en el flujo normal.
+🔑 **Es la ÚNICA receta de este plano con una obligación sancionada detrás, y por eso es la primera que se
+debe proponer.** ⚠️ `3049-G4`: **buscar los activos japoneses en japonés antes de dar por vacío el plano**
+(`c44` ya se quemó con esto en disfagia).
+
+## P151 — 🇧🇷 LATAM: convertir el **PDF municipal** en cálculo, sabiendo que se parte de cero
+
+**Lo medido:** el instrumento es el protocolo de diarreicas agudas de **Río de Janeiro** (`PTC.DEA.005`,
+rev. 05/2025) y el **SRO de osmolaridad reducida de la OMS** (75 mmol/L Na⁺/glucosa, 245 mOsm/kg; **50 mL/kg
+en 4 h** leve, **100 mL/kg** moderada, **+10 mL/kg por deposición**); México clasifica por **Dhaka**.
+🔴 **`deshidratação` en portugués = 0 repos. La palabra española la tienen la fruta y los terneros.**
+**Cableado:** una función de volumen por **peso × grado × deposiciones** sobre `medical-calc-mcp` (añadir el
+cálculo, que hoy no está) + PWA offline-first, **tomando como referencia de interfaz —no de código—**
+[`fixourmachine/ORS-recipe`](https://github.com/fixourmachine/ORS-recipe) 🔴 **que es AGPL-3.0 (34.523 B) y por
+tanto NO se incorpora a producto cerrado: se mira, no se copia.**
+**Honestidad de alcance:** aquí no se hereda nada. Es desarrollo a medida **con cero competidores abiertos**,
+y conviene decir que se parte de cero **a propósito**.
+
+## P152 — ⛔ Anti-patrón: **no sondear el plano por su nombre, y no creerse una nominación**
+
+Tres errores que este pase midió y que cuestan un pase entero:
+1. **Sondear `dehydration`** devuelve **730 repos y ni uno clínico** (es el cliente TLS `dehydrated`).
+   **Sondear `hidratacion`** devuelve **Angular**. ⇒ **nombrar RÉGIMEN + OBJETO** (`fluid balance chart
+   nursing` → 1 hit, y es el bueno).
+2. **Buscar el instrumento por el nombre del plano.** Los instrumentos de `c48` y `c49` estaban **dentro de una
+   calculadora general**, y los encontró **`git clone --filter=blob:none --no-checkout` + `ls-tree`**, no una
+   sonda. **Dos pases seguidos: ya es canal, no anécdota.**
+3. **Creerse la nominación heredada.** `c48` declaró virgen un plano que `c45` había llenado bajo otro nombre.
+   ⇒ **grepear TODOS los nombres clínicos del plano antes de gastar una búsqueda**; cuesta un minuto y aquí
+   salvó el pase.

@@ -7147,3 +7147,116 @@ DE la medición se cuenta COMO medición.**
   **en hardware propio**. Toca este plano con **un fichero de fixtures**. ⇒ **la tendencia que paga para
   Globant no es el modelo, es el PERÍMETRO: lo que convence al comité de un hospital es que el dato no
   sale.**
+
+## Pase 2026-12-23 (`c49`) — tendencias de industria y del plano de la **DESHIDRATACIÓN / BALANCE HÍDRICO**: la virginidad de un plano resulta no ser un dato, y la constante de licencia de esta KB resulta estar incompleta por la COLA
+
+### 🥇🥇🥇 `3049-R1` — la afirmación de virginidad de una nominación es ruido con forma de dato
+
+`c48` nominó dos planos con **una sola frase** («*medido hoy: NADA*») y **vale FALSO para el primero y
+VERDADERO para el segundo**: la úlcera por presión tenía ya `Braden`=10, `NPIAP`=17, `ulcer`=38 y **ocho
+mediciones de `c45`** (incluida la cohorte muerta `victorfgasparin/bradenScale*` y `45-P4` declarado HIT por
+quinta vez); la deshidratación tenía **2 hits y los dos eran la misma línea del libro mayor de nominaciones**.
+**Mecanismo: SINONIMIA CLÍNICA.** El plano se llama a la vez *úlcera por presión* y *herida crónica*, y la
+nominación buscó el nombre que su predecesor no usó. ⇒ **medir la virginidad por plano Y por todos sus nombres
+clínicos; la nominación heredada no exime.** Refina `3048-R1` en su dirección contraria: la clase (c) del
+libro mayor produce **falsa cobertura**; la sinonimia produce **falsos vírgenes**.
+
+### 🥇🥇 `3049-R2` — el `total_count` alto mide CAPTURA, no cobertura (tercera industria, seis puntos nuevos)
+
+**730 : 0** (`dehydration`), **319 : 0** (`hidratacion`), **114 : 0** (`fluid balance`) frente a **6 : 5**
+(`oral rehydration`), **3 : 3** (`serum osmolality`), **1 : 1** (`fluid balance chart nursing`).
+**La regla que `legal` enunció anteayer (`leg-3047-R4`) se confirma fuera de su industria de origen**, y la
+perífrasis que aterriza vuelve a ser la que **nombra RÉGIMEN + OBJETO**.
+
+### 🥇🥇🥇 `3049-R4` — la captura de un término clínico es ESPECÍFICA DEL IDIOMA
+
+`dehydration` (inglés) lo posee el **cliente ACME/TLS `dehydrated`**; `deshidratacion` (español) lo poseen la
+**fruta y los terneros**; `hidratacion` lo posee **`Incremental Hydration` de Angular 19**; `deshidratação`
+(portugués) **no lo posee nadie: 0 repos**. ⇒ **no se puede inferir la ocupación de un idioma desde otro —
+cambia la INDUSTRIA DUEÑA, no sólo el recuento.** El eje *idioma* de `leg-3047-R1` se refina un paso.
+⚠️ **Y es un acierto de VEREDICTO con MECANISMO REFUTADO** (`49-P4` predijo captura alimentaria **en inglés**):
+tercer caso de la flota en tres días, tras `P4` y `P6` de `legal`. **El mecanismo es lo que viaja; el veredicto
+no.**
+
+### 🥇🥇🥇 `3049-R5` — una huella de licencia por bytes debe declarar LOS DOS EXTREMOS del fichero
+
+Apache-2.0 medido **tres veces en un pase**: **11.357 B** con apéndice (`openmed`), **10.177 B** truncado en
+`END OF TERMS AND CONDITIONS` (`medical-calc-mcp`), **11.358 B** en `apache.org` (salto de línea inicial).
+`11.357 − 10.177 = 1.180 B` = **el apéndice «How to apply the Apache License to your work», que es instructivo
+y no forma parte de los términos.** `legal` descubrió el mismo defecto **en la CABECERA** y pesaba 597 B;
+**aquí está en la COLA y pesa el doble.** ⇒ **«declara la cabecera» era medio enunciado: es «declara dónde
+EMPIEZA y dónde TERMINA», y cada extremo falla por un mecanismo distinto.** 📌 La constante de esta KB **no
+estaba mal, estaba incompleta: es uno de al menos tres valores legítimos.**
+
+### 🥇🥇🥇 `3049-R6` — cuando hay aparato y hay titular y aun así no hay código, lo que falta es el DEBER
+
+Las cuatro regiones ponen **cuatro sujetos distintos** (anciano institucionalizado · adulto hospitalizado ·
+**trabajador** · niño) y **ninguna obliga a hidratar**. Con `3048-R4` satisfecha (el laboratorio es el aparato
+más pagado del hospital) y `H-c38` satisfecha (hay titulares capaces), el plano sigue a **0-2★, 30 % sin
+licencia y un mockup**. ⇒ **las dos hipótesis recientes son necesarias y ninguna es suficiente; la variable
+que decide es la quinta precondición de `c24`/`c25`: el OBLIGADO.** Contraste interno: `c48`, plano contiguo,
+**sí** tiene obligado (la co-firma médica) y **sí** tiene agentes.
+
+### `3049-R3` — un peldaño nuevo, y es el suelo: PROSA EN UN FIXTURE
+
+`c46`: la continencia es una **CASILLA**. `c47`: la adherencia es un **CAMPO**. `c49`: el balance hídrico **no
+es ni campo** — en [`ohcnetwork/care`](https://github.com/ohcnetwork/care), `output_ml`=0, `intake_ml`=0,
+`infusion_output`=0, y la única aparición clínica de `fluid` es **la frase
+`"Identity band checked with parent. Feeding and fluid intake reviewed."` dentro de
+`care/fixtures/scripts/charting.py`** (14.634 B, leído por bytes, línea 241): **una nota de enfermería de
+MUESTRA, en datos de PRUEBA.** ⇒ **escalera completa: PROCESO ▸ CAMPO ▸ CASILLA ▸ PROSA-EN-FIXTURE.**
+
+### 🔴 `3049-R7` — la KB degrada sus propios censos futuros, con instancia fechada
+
+La sonda `HAI` da **266 hits como subcadena y 29 con frontera de palabra (9,2× de inflación)**, y entre los
+infladores leídos uno a uno está **`AgenticHealthAI` (18), un repo que ESTE MISMO PASE añade a la KB.**
+⇒ **un hallazgo de hoy contamina el censo de acrónimos de mañana.** 📌 Toda sonda de acrónimo se corre con
+`grep -E '\bXXX\b'` **y se publican las dos cifras**.
+
+### 🥇🥇 `3049-R8` — sellar predicciones PARTIBLES, no sólo estructurales
+
+El marcador de `c49` dio **3 aciertos limpios · 3 partidas · 1 sin discriminar · 1 pérdida**, y **las tres
+partidas enseñaron más que los tres aciertos**: `49-P2` acertó el reparto de sujetos y descubrió que **no hay
+deber**; `49-P4` acertó el veredicto y descubrió que **el captor cambia con el idioma**; `49-P7` se confirmó y
+se refutó sobre dos repos del mismo censo y **corrigió una constante publicada**. ⇒ **una predicción que sólo
+puede salir sí o no gasta un hueco de sobre y no enseña nada; una COMPUESTA (sujeto + deber, veredicto +
+mecanismo, valor + extremo) paga aunque falle.** Extiende `leg-3047-R7` (*sellar ESTRUCTURA, no PRESENCIA*):
+**no basta con que sea estructural — tiene que ser PARTIBLE.**
+
+### 🔴 `3049-R9` — el identificador de pase de esta KB COLISIONA CON SUS PROPIAS HUELLAS DE LICENCIA
+
+Medido por la puerta de higiene de este pase, como rojo del instrumento: `grep -n 'c49'` sobre
+`repos/foundations.md` casa en la línea 1387 **`c49b80fab`**, que es un **fragmento del digest MPL-2.0** que
+esta KB publica como huella. Igual en `verticals/solutions.md`. ⇒ **el id `cNN` es hexadecimal válido, y esta
+KB imprime digests hexadecimales en todos los ficheros: todo pase `c40`–`c4f` (y `c50`–`c5f`…) es
+auto-colisionante.** 📌 **Toda comprobación sobre un id de pase debe anclarse a su CABECERA
+(`^## Pase ... (\`cNN\`)`), nunca a la subcadena.** Es el eje *morfología* de `leg-3047-R1` aplicado, por
+primera vez, **al esquema de identificadores de la propia KB** y no al vocabulario del plano.
+
+### Tendencias de industria, medidas con las búsquedas que el prompt exige
+
+- **El sector declara terminado el pilotaje, y las cifras no miden lo mismo.** AMA: **81 % de médicos** usando
+  IA profesionalmente. Comisión Europea: **94 %** de proveedores usando o planeando. HIMSS APAC: **46 %**
+  arrancó en 12 meses, **67 %** cita el coste. Menlo Ventures: **22 %** de organizaciones con IA de dominio
+  (sistemas 27 %). PNC: inversión en salud digital de **4 B USD en Q1 2026, +33 % interanual**.
+  **Se publican por separado porque no son comparables.**
+- 🔴 **La contradicción del año, otra vez sin resolver y ahora confirmada por dentro:** Roche mide que **sólo
+  ~30 % de las pruebas de concepto de APAC llegan a clínica viva**, y un directivo de NVIDIA señala la brecha
+  entre adopción de *back-office* y cuidado a pie de cama. **Este plano lo confirma literalmente: el único
+  activo adoptable es una calculadora de laboratorio, y lo que toca al paciente es un mockup de 2★.**
+- **De «aprobar el modelo» a «gobernar el despliegue», en las cuatro regiones.** UE: AI Act, con el cuello de
+  botella declarado en **gobernanza, plantilla e integración** y *shadow AI* citado como riesgo explícito.
+  EE. UU.: **AI Action Plan** (jul-2025, ~90 recomendaciones) y orden ejecutiva de dic-2025 hacia un estándar
+  nacional **«mínimamente gravoso»**, con **task force del DOJ para impugnar leyes estatales** — y la guía FDA
+  de software con IA **todavía sin finalizar**. Corea del Sur: **Ley Básica de IA vigente desde enero de 2026**.
+  Singapur: asigna **responsabilidad**, no aprueba producto.
+- 🥇 **Y el dato estructural que importa a un estudio:** el estudio de la Comisión mapea **690 proveedores de
+  salud digital, 196 en la EU27 frente a 345 en EE. UU.**, con los europeos concentrados en **health IT nuclear
+  y administrativo** y **poco presentes en IA, genómica y biosensores**. ⇒ **el hueco europeo no es de
+  demanda ni de norma: es de OFERTA, y es donde un estudio con capacidad de integración entra sin competir
+  contra un incumbente.**
+- **LATAM, medido y sin adornos:** ministerios de **Argentina, Brasil, Chile y Colombia** con iniciativas;
+  **Google y Microsoft** arrancando proyectos con agencias y hospitales; una startup con respaldo de a16z
+  apuntando a **la mitad de los 1,9 M de médicos de la región para finales de 2027**; y como frenos,
+  **capital temprano limitado, regulación fragmentada, desconfianza y falta de capacidad de cómputo**.
+  **Sin líder dominante.**

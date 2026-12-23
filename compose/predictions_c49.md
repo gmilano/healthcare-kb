@@ -67,3 +67,36 @@ Estas cuatro cosas se midieron **antes** de sellar y se declaran para que no se 
 - **No consumir ni reescribir `noise_series_by_industry.healthcare`** (séptimo pase; `healthcare` no
   tiene serie `#NN` propia y el campo es sugerencia, no fuente).
 - **Leer las cabezas de TODA sonda**, sea cual sea su `total_count` (`3048-R2′`).
+
+---
+
+## 7. MARCADOR DEL SOBRE — se publica entero, aciertos y fallos
+
+> Verificado al cierre con `cmp` contra la copia fuera del repo: **el sobre no se tocó**
+> (`7be0e0b0ab15`, 7.655 B, commit `adfe7f3`, sellado antes de la primera búsqueda on-plane).
+
+| id | veredicto | qué pasó de verdad |
+|---|---|---|
+| `49-P1` | ✅ **ACIERTO (veredicto + mecanismo)** | El instrumento **es** un cálculo sobre valor de laboratorio: `serum_osmolality`, `free_water_deficit`, `corrected_sodium`, `osmolar_gap`. **No hay escala de cabecera con código mantenido.** |
+| `49-P2` | 🟡 **PARTIDA, y la mitad refutada vale más** | **Acierta 4/4 el reparto de SUJETOS** (anciano institucionalizado · adulto hospitalizado · **trabajador** · niño), cero solapamientos. **Se refuta a sí misma en el DEBER: ninguna de las cuatro obliga a hidratar.** La predicción decía «discrepan en el paciente, no en el deber»; lo medido es «**no hay deber en ninguna**». |
+| `49-P3` | ⚪ **NO DISCRIMINA, y el falsador lo previó** | `3048-R4` y `H-c38` **tienen el mismo perfil de titular a ambos lados** (estudiante/0★). `3048-R4` acierta la dirección y no la magnitud; `H-c38` explica la excepción y no el vacío. ⇒ **la variable que decide es una tercera: el OBLIGADO** (`3049-R6`). |
+| `49-P4` | 🟡 **VEREDICTO SÍ, MECANISMO NO** | `dehydration`=730 con **0/5 clínicos** ✅, y la perífrasis RÉGIMEN+OBJETO aterriza ✅. 🔴 **Pero el captor no es la industria alimentaria: es el cliente ACME/TLS `dehydrated`.** La captura alimentaria existe **en español** (`deshidratacion` → fruta y terneros). ⇒ `3049-R4`. |
+| `49-P5` | ✅✅✅ **ACIERTO LIMPIO, y es el hallazgo del pase** | `medical-calc-mcp` **sí** trae osmolalidad, sodio corregido, déficit de agua libre y *osmolar gap* — **cuatro, con test cada uno**. **Segundo pase consecutivo en que ese repo es el instrumento de un plano entero**, y ninguna sonda del plano lo devuelve: lo encontró `ls-tree`. |
+| `49-P6` | 🔴 **PERDIDA — declarada perdible y se perdió** | **Cero artefactos on-plane de titular LATAM.** El mecanismo (**salud pública / niño**) acertó como *locus*, pero los dos repos de SRO son de titular no regional y **`deshidratação` en portugués da 0**. Se publica como pérdida, sin maquillar. |
+| `49-P7` | 🟡 **CONFIRMADA Y REFUTADA A LA VEZ, sobre el mismo censo** | `openmed` mide **exactamente 11.357 B** ✅ (tercera réplica inter-industria). `medical-calc-mcp` mide **10.177 B** 🔴. **La diferencia son los 1.180 B del APÉNDICE.** ⇒ `3049-R5`: la constante no estaba mal, **estaba incompleta por la COLA**. |
+| `49-P8` | ✅ **ACIERTO** | El mecanismo del falso virgen **es la sinonimia clínica**, y **existe un segundo caso vivo**: `fragilidad`=**0** (parece virgen) frente a `sarcopenia`=**19 en 7 de 8 ficheros**, medido por `c48`. Queda avisado para `c50`. |
+
+**Recuento: 3 aciertos limpios · 3 partidas · 1 sin discriminar · 1 pérdida declarada.**
+
+🥇🥇🥇 **Lo que este marcador enseña, y es la lección que viaja:** **las tres predicciones «partidas» informan
+más que los tres aciertos.** `49-P2` acertó el reparto y descubrió que no hay deber; `49-P4` acertó el veredicto
+y descubrió que el captor cambia con el idioma; `49-P7` se confirmó y se refutó sobre dos repos del mismo censo
+y produjo la corrección de una constante publicada. ⇒ **`3049-R8`: sellar predicciones cuya mitad pueda fallar
+sin invalidar la otra. Una predicción que sólo puede salir sí o no gasta un hueco de sobre y no enseña nada;
+una predicción COMPUESTA (sujeto + deber, veredicto + mecanismo, valor + extremo) paga aunque falle.**
+Confirma y extiende `leg-3047-R7` (*sellar ESTRUCTURA, no PRESENCIA*): **no basta con que sea estructural,
+tiene que ser PARTIBLE.**
+
+⚪ **Defecto de protocolo propio, declarado:** `49-P5` se comprobó **en el minuto uno** porque era barata, lo que
+significa que **el resto del pase ya sabía la respuesta**. No contamina ninguna otra predicción (ninguna depende
+de ella), pero **el orden correcto habría sido comprobarla al final**. Se anota para `c50`.
