@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -5940,3 +5940,100 @@ importa. ⚠️ **El activo tiene 0★ y es de un repo personal: auditar antes d
 **🔴 Advertencia que esta receta publica contra sí misma.** Es la celda con **benchmark** y es la celda con
 **menos masa**: **6★ de 506 del plano (1,2 %)**. Tener benchmark público **no** predice que haya
 comunidad. Véase `47-P1` en `intel/trends.md`.
+
+## Pase 2026-12-23 (`c48`) — recetas del plano de la **NUTRICIÓN CLÍNICA**
+
+> Todas las piezas están verificadas vivas con `git ls-remote --symref --exit-code` y su licencia leída
+> por bytes. Donde una pieza es copyleft o no tiene licencia, **se dice en la propia receta**.
+
+## P140 — 🥇 El cribado nutricional como herramienta MCP **al lado** del EMR, sin tocar su licencia
+
+**Problema:** un hospital quiere cribado nutricional al ingreso dentro de su EMR abierto. El único EMR
+abierto que lo trae de fábrica es [`IMS-MAXIMS/openMAXIMS`](https://github.com/IMS-MAXIMS/openMAXIMS),
+que es **AGPL-3.0 y lleva sin push desde 2020-07-31**: forkearlo contamina el entregable.
+
+**Receta:**
+1. **Motor de puntuación:** [`u9401066/medical-calc-mcp`](https://github.com/u9401066/medical-calc-mcp)
+   (**Apache-2.0**, push 2026-12-21). Expone `nrs_2002.py` (13.482 B) y `mna.py` (10.619 B) **como
+   herramientas MCP**, no como librería que haya que enlazar.
+2. **Puente al dato clínico:** [`healthchainai/HealthChain`](https://github.com/healthchainai/HealthChain)
+   (Apache-2.0) o [`medplum/medplum`](https://github.com/medplum/medplum) (Apache-2.0) para leer
+   `Observation` (peso, talla, pérdida de peso) y `Condition` por FHIR.
+3. **Cableado:** el agente llama a `nrs_2002` con los campos de FHIR; el resultado vuelve como
+   `Observation` con el código LOINC del cribado. **El EMR no se forkea: se le habla.**
+4. **Lo que NO hay y hay que escribir:** **GLIM, MUST, SGA y SNAQ no están entre las 100 calculadoras.**
+   Son cuatro ficheros en un patrón que ya existe 100 veces, en un repo Apache-2.0.
+
+**Evidencia que produce:** cada puntuación queda trazada al instrumento publicado y a la versión del
+fichero. **Por qué funciona:** la licencia del motor (Apache-2.0) no se pega al EMR porque no se enlaza.
+🔴 **Riesgo declarado:** el motor tiene **5★ y un solo mantenedor**. Es la pieza más valiosa del plano y
+también la más frágil: **vendorizar el commit, no seguir `HEAD`.**
+
+## P141 — 🇺🇸 North America: el encargo es **la CO-FIRMA**, y tiene ROI en dólares
+
+**Problema:** el dietista documenta desnutrición y **no mueve el DRG** hasta que un médico la confirma.
+
+**Receta:**
+1. Partir de [`ajhcs/healthcare-agents`](https://github.com/ajhcs/healthcare-agents) (58★,
+   **Apache-2.0**), fichero `agents/clinical-documentation-improvement-specialist.md` (32.506 B), que ya
+   trae la tabla de consultas: *«Malnutrition | Documented by dietitian but not confirmed by physician |
+   Query attending to confirm/specify severity per ASPEN/AND criteria»*.
+2. Alimentarlo con las notas de dietética vía FHIR `DocumentReference`.
+3. **Medir el delta de CC/MCC capturados** antes/después. Ésa es la cifra que firma el contrato.
+
+**Evidencia que produce:** una traza por consulta: qué criterio de ASPEN/AND la disparó y qué contestó el
+médico. 🥇 **Por qué es el mejor punto de entrada del plano:** es el único con ROI calculable el día uno.
+🔴 **Y es invisible al canal normal:** `malnutrition coding CDI DRG` = **0** en `search/repositories`.
+
+## P142 — 🇬🇧 EMEA: tomar **la forma del formulario**, no el código
+
+**Receta:** leer `Nursing/src/ims/nursing/forms/nutritionalriskassessment` de
+[`IMS-MAXIMS/openMAXIMS`](https://github.com/IMS-MAXIMS/openMAXIMS) **como documento de dominio**
+(qué campos pide el NHS, en qué orden, con qué umbrales) y reimplementarlo sobre el motor de **P140**.
+**No se forkea: es AGPL-3.0.** 🔴 **El hueco declarado y sin tocar: el `MUST`, instrumento estándar del
+Reino Unido, no está implementado en ningún artefacto abierto que este pase haya encontrado**, pese a que
+`Malnutrition Universal Screening Tool` devuelve **2 repositorios** y su acrónimo es inservible como sonda
+(**93.273 hits: es un verbo modal inglés**).
+
+## P143 — 🇯🇵 APAC: el único artefacto del plano que **PRESCRIBE**, y sólo se encuentra en japonés
+
+**Receta:** [`komachininnii/TNTCalculatorRazor`](https://github.com/komachininnii/TNTCalculatorRazor)
+(2★, **MIT**, 1.073 B, push 2026-04-09) calcula **energía, proteína y agua requeridas**
+(必要エネルギー/蛋白/水分). Todo lo demás del plano **criba** o **clasifica**; esto **prescribe**.
+Usarlo como referencia de fórmula y portarlo como calculadora MCP junto a las de **P140**, cerrando el
+ciclo cribado → diagnóstico → **prescripción**.
+🥇 **Lección de canal, reusable por toda la flota:** no sale en ninguna consulta en inglés. **Sólo con
+`栄養管理`** (68 hits). Segundo pase consecutivo en que el japonés paga un artefacto que el inglés no ve.
+
+## P144 — 🇧🇷 LATAM: partir del **REGISTRO POBLACIONAL**, no del hospital
+
+**Receta:** [`sustentarea/nutritional-status`](https://github.com/sustentarea/nutritional-status)
+(10★, **GPL-3.0**) ya parsea los microdatos del **SISVAN**, la vigilancia alimentaria y nutricional
+nacional de Brasil. Encima, un agente que responda preguntas de cobertura y tendencia por municipio.
+🔴 **GPL-3.0: el entregable que lo enlace queda copyleft.** Alternativa permisiva para el tramo infantil:
+[`malnou-org/malnou`](https://github.com/malnou-org/malnou) (**MIT**, 7★).
+🔴 **Hueco TOTAL y declarado: no hay un solo artefacto de desnutrición HOSPITALARIA DE ADULTOS en LATAM.**
+Todo el tier de la región es materno-infantil o poblacional. **Eso es la oportunidad, no el defecto.**
+
+## P145 — 🩻 La rebanada que de verdad tiene cámara: **sarcopenia por TC**, no la foto del plato
+
+**Receta:** [`qgking/MM-CL`](https://github.com/qgking/MM-CL) (18★, **Apache-2.0**) para cribado desde
+radiografía de cadera, con [`FintelmannLabDevelopmentTeam/MuscleReferenceValuesFHS`](https://github.com/FintelmannLabDevelopmentTeam/MuscleReferenceValuesFHS)
+(GPL-3.0, Framingham) como **denominador de referencia**, sobre un archivo DICOM
+[`dcm4che/dcm4chee-arc-light`](https://github.com/dcm4che/dcm4chee-arc-light) ya existente.
+🥇 **Por qué ésta y no la foto de la comida:** la TC **ya está hecha y ya está pagada** por otra
+indicación; la masa muscular se lee de un corte que el hospital ya tiene. **`dietary intake assessment
+image` = 0 repositorios**; `sarcopenia` = 324 con techo de 34★.
+🔴 **Pero el techo del tier (`fk128/sarcopenia-ai`, 34★) es `NOASSERTION`**: se usa como referencia de
+método, **no se incorpora**.
+
+## P146 — ⛔ Anti-patrón: **no construir el reconocedor de comida**
+
+**Lo medido, para que nadie lo repita:** el benchmark del plano es
+[`google-research-datasets/Nutrition5k`](https://github.com/google-research-datasets/Nutrition5k)
+(**424★ — el 52,4 % de las estrellas del plano entero**), y está **SIN FICHERO DE LICENCIA y sin push
+desde 2021-06-23**. Todo lo demás de esa rebanada son proyectos académicos con techo de **9★** y sin
+licencia. ⇒ **la pieza más visible del plano no es entregable y el hospital no pide lo que ella hace.**
+**Lo que el hospital sí pide —qué porcentaje de la bandeja se comió el paciente— no existe en ninguna
+licencia, en ninguna región y con ninguna tracción.** Si hay que construir algo nuevo en este plano,
+**es eso**, y conviene saber que se parte de cero a propósito y no por no haber mirado.

@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -1913,3 +1913,46 @@ El proceso completo sólo existe en dos sitios: `Inkomate` (GPL-3.0, 2★, resid
 - 🔴 **Ninguna plataforma del censo implementa PDC.** Quien lo implementa son **dos repos de 0★**
   (`famutimine/pdcscore` MIT, `EszopiCoder/PDC-Calc` GPL-3.0) y **un `dbt` publicado ayer**
   (`Usman9744/medication-adherence-dbt`, **sin licencia**).
+
+## Pase 2026-12-23 (`c48`) — plano de la **NUTRICIÓN CLÍNICA**: el «Odoo» de este plano **existe, es un FORMULARIO dentro del módulo de enfermería de otro, y lleva seis años muerto**
+
+> Censo de verticales hecho **antes** de afirmar hueco. Licencia por bytes, existencia por `git ls-remote`.
+
+### 🥇🥇 La vertical real del plano, y la encontró `search/code` por una RUTA
+
+`48-P9` predijo *«no hay Odoo de la nutrición clínica; el nivel de entrada lo ocupa un MÓDULO dentro
+del EMR de otro»*. **Confirmado, y con el fichero en la mano:**
+
+| Plataforma | Licencia | URL | Stack | Caso de uso | Región |
+|------------|----------|-----|-------|-------------|--------|
+| **openMAXIMS** | 🔴 **AGPL-3.0** | [`IMS-MAXIMS/openMAXIMS`](https://github.com/IMS-MAXIMS/openMAXIMS) | Java | 🥇 **PAS/EPR británico con `Nursing/.../forms/nutritionalriskassessment` y `domain/impl/Nutritional…` dentro del módulo de enfermería.** El único EMR abierto del censo con el cribado nutricional como formulario de primera clase — **y su último push es de 2020-07-31** | EMEA |
+| OpenEMR | GPL-3.0 | [`openemr/openemr`](https://github.com/openemr/openemr) | PHP + MySQL | EMR certificado ONC; la nutrición es **un campo de constantes**, no un proceso | Global |
+| Bahmni | MPL-2.0 | [`bahmni/bahmni-core`](https://github.com/bahmni/bahmni-core) | Java + OpenMRS + Odoo | Distribución hospitalaria; **su Odoo real es de inventario y farmacia**, no de dieta | Global |
+| CARE | MIT | [`ohcnetwork/care`](https://github.com/ohcnetwork/care) | Python/Django | Digital Public Good; capacidad hospitalaria. **Sin módulo nutricional** | APAC |
+| `medical-calc-mcp` | **Apache-2.0** | [`u9401066/medical-calc-mcp`](https://github.com/u9401066/medical-calc-mcp) | Python + MCP | 🥇 **No es una plataforma, es LA CAPA QUE LES FALTA A TODAS**: NRS-2002 y MNA como herramientas MCP, enchufables a cualquiera de las de arriba | APAC |
+
+🥇 **El hallazgo vendible: el formulario existe, está probado en el NHS, y está en AGPL-3.0 y muerto.**
+Quien quiera el cribado nutricional dentro de un EMR abierto tiene exactamente dos caminos, y ambos
+están medidos: **(a)** resucitar un formulario AGPL de 2020 — contaminando el entregable; **(b)** poner
+`medical-calc-mcp` (Apache-2.0, pusheado anteayer) **al lado** del EMR por MCP, sin tocar su licencia.
+**La opción (b) no existía la semana pasada.**
+
+### 🔴 Lo que NO existe y se declara (nunca silencio)
+
+- 🔴 **Ningún cuerpo de norma del plano publica software.** `ESPEN nutrition` = **2**,
+  `ASPEN nutrition` = **2**, `BAPEN nutrition` = **0**, `FELANPE nutrition` = **0**; los 4 hits tienen
+  **0★ y ninguno tiene licencia** ([`bio-hacking-tech/ESPEN`](https://github.com/bio-hacking-tech/ESPEN)
+  son pósters; [`LeahLou622/Nutrition_Needs_Calculator`](https://github.com/LeahLou622/Nutrition_Needs_Calculator)
+  implementa las guías de **ASPEN y AND** y no lleva licencia).
+  **Réplica exacta de `c44` con IDDSI/ASHA/ESSD. Novena confirmación.**
+- 🥇🥇 **Pero sus CRITERIOS sí circulan: la tabla de consultas de desnutrición de
+  [`ajhcs/healthcare-agents`](https://github.com/ajhcs/healthcare-agents) dice literalmente
+  «per ASPEN/AND criteria» y «per AHIMA-ACDIS guidance», bajo Apache-2.0.** ⇒ **la norma viaja sin su
+  autor**: la sociedad que no publica nada ve su criterio empaquetado, permisivo y reutilizable, dentro
+  del agente de otro. **Es el primer caso de esta KB en que el cuerpo de norma no concede y su contenido
+  igualmente llega al entregable.**
+- 🔴 **El patrón «Odoo» sigue sin trasladarse a salud, OCTAVO pase que lo confirma.** La búsqueda que el
+  prompt exige (`open source platform healthcare ERP CRM MIT Apache`) vuelve a devolver **la
+  contradicción de ERPNext**: una fuente de *vendor* lo da por MIT y Medevel lo da por **GPLv3**.
+  **Esta KB ya lo midió como GPL-3.0 en `c47`; se publica la discrepancia y no se resuelve desde aquí.**
+- 🔴 **Ninguna plataforma del censo implementa GLIM.** Ni openMAXIMS, ni OpenEMR, ni Bahmni, ni CARE.

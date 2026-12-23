@@ -1,13 +1,72 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-12-23 (c48) — 🥇🥇🥇 **un acrónimo puede pasar TODOS los guardias de ruido y seguir devolviendo cero: `SNAQ` tiene 103 hits, 4 caracteres, no es subcadena de nada — y NINGUNA de sus 20 cabezas es el instrumento**
+
+> Plano: **NUTRICIÓN CLÍNICA / DESNUTRICIÓN HOSPITALARIA**. Sobre `compose/predictions_c48.md` sellado
+> **13.454 B / `56189b6f9a5c` / 2026-12-23T02:38:34Z**, **antes de la primera búsqueda on-plane**,
+> con copia fuera del repo. Censo **28 repos / 809★**, **28 de 28 URLs verificadas vivas** con
+> `git ls-remote --symref --exit-code`, **3 de 3 controles negativos muertos**.
+> **29.º pase sin ejecutar código de terceros. 28.º pase consecutivo con CERO acciones hacia terceros.**
+
+### Lo que se movió esta semana, en nutrición clínica
+
+| Agente | Repo | Señal | Por qué importa |
+|---|---|---|---|
+| **medical-calc-mcp** | [`u9401066/medical-calc-mcp`](https://github.com/u9401066/medical-calc-mcp) | **5★, Apache-2.0, push 2026-12-21** | 🥇🥇🥇 **El activo nº 1 del plano y el hallazgo del pase.** 100 calculadoras clínicas en un servidor MCP; `nrs_2002.py` (13.482 B) y `mna.py` (10.619 B) son los dos instrumentos nutricionales. **No aparece en NINGUNA búsqueda de nutrición: lo encontró `search/code` con `path:`** |
+| **healthcare-agents** | [`ajhcs/healthcare-agents`](https://github.com/ajhcs/healthcare-agents) | 58★, Apache-2.0, **push 2026-12-12** | 🥇 51 agentes `SKILL.md` de administración sanitaria de EE. UU. **La desnutrición entra por el agente de MEJORA DE LA DOCUMENTACIÓN CLÍNICA (CDI), no por uno de nutrición** — con tabla de consultas al médico «per ASPEN/AND criteria» |
+| **openmed** | [`maziyarpanahi/openmed`](https://github.com/maziyarpanahi/openmed) | **6.304★, Apache-2.0, push 2026-12-22** | **El mayor activo sanitario permisivo nuevo que esta KB ha censado.** NER clínico y de-identificación PII HIPAA *local-first*. **Tocó el plano con UN fichero**: `tests/fixtures/clinical/nutrition_diet.jsonl` |
+| **Awesome-AI-Agents-for-Healthcare** | [`AgenticHealthAI/Awesome-AI-Agents-for-Healthcare`](https://github.com/AgenticHealthAI/Awesome-AI-Agents-for-Healthcare) | **1.303★ y 🔴 SIN FICHERO DE LICENCIA** | El índice agéntico sanitario de referencia de 2026 **no concede nada**. Reproduce el patrón «insignia sin licencia» por enésima vez |
+| **TNTCalculatorRazor** | [`komachininnii/TNTCalculatorRazor`](https://github.com/komachininnii/TNTCalculatorRazor) | 2★, **MIT**, push 2026-04-09 | 🥇 **El único artefacto del plano que calcula la PRESCRIPCIÓN** (energía/proteína/agua). **Invisible en inglés: sólo sale con `栄養管理`** |
+| **MM-CL** | [`qgking/MM-CL`](https://github.com/qgking/MM-CL) | 18★, Apache-2.0, push 2025-12-03 | Cribado de sarcopenia desde **radiografía de cadera**: la rebanada del plano que de verdad tiene cámara |
+
+### 🥇🥇🥇 `SNAQ`: el contraejemplo que mata a `44-R1` **y a mi propio refinamiento sellado**
+
+`44-R1` (de `financial`, anteayer) dice: *«nunca sondear un acrónimo regulatorio de menos de 5
+caracteres; sondear la EXPANSIÓN»*, y su mecanismo declarado es **RE-SEGMENTACIÓN** — `financial`
+examinó explícitamente la **rivalidad entre acrónimos** y **la descartó**.
+
+Este sobre selló, **antes de buscar**, el refinamiento `3048-R2`: *«el predictor no es la longitud,
+es si la cadena es SUBCADENA de una palabra común»*. **Mi propio censo lo refuta en el mismo pase.**
+
+| token | car. | `total_count` | ¿subcadena de palabra común? | cabezas on-plane |
+|---|---|---|---|---|
+| `MUST` | 4 | **93.273** | **es una palabra entera** (verbo modal) | 0 |
+| `MST` | 3 | 25.654 | sí | 0 |
+| `SGA` | 3 | 9.760 | sí | 0 |
+| `MNA` | 3 | 6.569 | sí | 0 |
+| `GLIM` | 4 | 6.482 | sí (`glimmer`, `glimpse`) | 0 |
+| `NRS` | 3 | 2.549 | sí | 0 |
+| **`SNAQ`** | **4** | **103** | 🔴 **NO** (`snack` lleva `ck`) | 🔴 **0 de 20** |
+
+**`SNAQ` pasa el filtro de longitud de `44-R1` y pasa mi filtro de subcadena, y aun así no devuelve
+NADA del plano.** Sus 103 hits son: un constructor de SQL (`snaql`, **138★**), **el método `SNaQ` de
+filogenética** (`PhyloNetworks`, 4 repos), **`snaQCs` de corrección de errores cuánticos**, y varios
+juegos de la serpiente (*Snake* → *Snaq*). ⇒ **el mecanismo que `financial` 44 DESCARTÓ —rivalidad
+entre acrónimos de ciencias distintas— es justamente el que opera aquí**, y no lo predice ni la
+longitud ni la subcadena.
+
+⇒ **`3048-R2` queda REFUTADA POR SU PROPIO PASE y se sustituye por `3048-R2′`: `total_count` no es un
+guardia. Ninguna función del token predice su contenido; la única prueba suficiente es LEER LAS CABEZAS.**
+🥇 **Y el corolario es contraintuitivo y caro: un conteo BAJO es MÁS peligroso que uno alto, porque
+parece una sonda limpia.** 93.273 se veta solo; 103 se publica como hallazgo.
+
+### 🔴 El mismo defecto, a escala de IDIOMA
+
+`c47` dejó escrito que la deuda de APAC eran `th`/`vi`/`hi`. Medido: **`th` (โภชนาการ) = 0**, pero
+**`hi` (पोषण) = 4** y **`vi` (dinh dưỡng) = 510**, el conteo **más alto de todas las lenguas del plano**,
+por encima del japonés (`栄養管理` = 68). **Y sus cabezas son listas de canales IPTV, una web de Mazda
+y análisis de nutrición del SUELO.** Una sola es nutricional y es de consumo. ⇒ **el idioma reproduce
+`3048-R2′` exactamente: el conteo más grande es el más vacío.** La deuda de `c47` estaba **mal
+diagnosticada en la cifra y bien en la sustancia**, que es una partida `C`-refutada / `M`-confirmada.
 
 ## 2026-12-19 (c47) — 🥇🥇🥇 **el benchmark sigue a la CÁMARA, no a la enfermedad ni al estigma: el plano sin imagen no tiene benchmark de conducta (0, 0 y 0) y sí lo tiene en la única rebanada fotografiable — y la MASA NO SIGUE AL BENCHMARK**
 

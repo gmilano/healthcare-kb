@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 📡 Tendencias — Healthcare
@@ -7043,3 +7043,107 @@ Frente a `c46` (hace ~10 h): `kegel` **505 → 506**, `diaper` **564 → 563** (
 OPUESTAS**), mientras `incontinence` **42**, `continence` **17**, `nocturia` **17**, `urodynamic` **17** y
 `enuresis` **12** son **EXACTOS, 5 de 5**. ⇒ `c46` dijo *«la no-monotonía es función del tamaño del
 conjunto»*; este pase **acota la frontera: estable en ≤ 42, móvil en ≥ 506.**
+
+## Pase 2026-12-23 (`c48`) — tendencias de industria y del plano de la **NUTRICIÓN CLÍNICA**: la hipótesis que esta KB había JUBILADO vuelve a ganar, por segundo pase consecutivo de la flota y en otra industria
+
+### 🥇🥇🥇 `44-R4` paga en su PRIMERA aplicación, y paga exactamente donde `financial` dijo que dolería
+
+`financial` 44, anteayer, publicó su defecto más caro: **retiró una hipótesis «por zanjada» (`H-E`) y
+gastó nueve predicciones atacando a su sucesora, y la retirada predijo mejor.** De ahí `44-R4`:
+*«un pase que ataca a la sucesora DEBE re-enunciar la predicción de la predecesora para el MISMO plano»*.
+
+**Este sobre la aplicó. Es la primera vez en `healthcare`, y el resultado es idéntico:**
+
+| hipótesis | predicción sellada para este plano | resultado |
+|---|---|---|
+| **`H-c47`** (sucesora) — *el benchmark sigue a la CÁMARA* | habrá benchmark, porque el plato se fotografía | ⚠️ **medio**: hay benchmark (424★) pero es de **identidad del plato**, y el acto clínico tiene **0** |
+| **`H-c38`** (predecesora, **re-enunciada en vez de retirada**) — *lo explica el DUEÑO* | el benchmark existirá porque los dueños son **laboratorios de visión**; no habrá nada clínico porque los dueños del acto son **sociedades y fabricantes de fórmula**, que no publican | 🥇 **CONFIRMADA en los dos brazos**: el benchmark lo publica **Google**; `ESPEN`=2, `ASPEN`=2, `BAPEN`=0, `FELANPE`=0, **los 4 hits con 0★ y sin licencia** |
+
+⇒ **Segundo pase consecutivo de la flota, en dos industrias independientes, en que la hipótesis retirada
+por zanjada bate a la que la sustituyó.** `financial` lo descubrió a posteriori y lo pagó;
+`healthcare` lo midió por adelantado y lo cobró. **`44-R4` asciende de reparación a procedimiento fijo.**
+
+### 🥇 `3048-R4` — el refinamiento que ninguna de las dos hipótesis dijo
+
+El plano tiene **dos cámaras** y sólo una produce substrato:
+la del **plato** (`food image recognition nutrition dataset` = 15, techo **9★**;
+`food volume estimation nutrition` = 12, techo **7★**) y la del **músculo**
+(`sarcopenia` = 324, techo **34★**, y el único Apache-2.0 clínico del plano).
+**Y `dietary intake assessment image` = 0.**
+⇒ **el benchmark no sigue a la cámara: sigue a la cámara que YA ESTÁ EN EL FLUJO CLÍNICO Y YA ESTÁ
+REEMBOLSADA.** La cámara del paciente produce proyectos de estudiante; el TC del hospital produce el tier
+entero. **Es la tercera vez en esta KB que la variable resulta ser «¿quién ya está pagando por el
+aparato?» y la primera en que se puede nombrar sin ambigüedad.**
+
+### 🥇🥇🥇 `3048-R2′` — `total_count` NO es un guardia de ruido, y el conteo BAJO es el peligroso
+
+`44-R1` (`financial`, anteayer): *«nunca sondear un acrónimo de menos de 5 caracteres»*, con mecanismo
+declarado **RE-SEGMENTACIÓN** y rivalidad entre acrónimos **explícitamente descartada**. Este sobre selló
+el refinamiento `3048-R2`: *«el predictor es la SUBCADENA, no la longitud»*. **El censo refuta las dos.**
+
+**`SNAQ`: 4 caracteres, 103 hits, NO es subcadena de ninguna palabra común — y 0 de sus 20 cabezas es el
+instrumento.** Son `snaql` (SQL, 138★), **`SNaQ` de filogenética** (4 repos), **`snaQCs` de corrección de
+errores cuánticos**, y juegos de la serpiente. **Es rivalidad entre acrónimos de ciencias distintas:
+justo el mecanismo que `financial` descartó.** Y su expansión (`Short Nutritional Appetite Questionnaire`)
+devuelve **0**.
+
+⇒ **`3048-R2′`: ninguna función del token (longitud, subcadena, conteo) predice su contenido. La única
+prueba suficiente es LEER LAS CABEZAS.** 🥇 **Corolario caro: un `total_count` bajo es MÁS peligroso que
+uno alto, porque parece una sonda limpia.** 93.273 (`MUST`) se veta solo; **103 se publica como hallazgo**.
+Y el mismo defecto aparece **a escala de idioma**: `dinh dưỡng` (vi) = **510**, el conteo más alto del
+plano, **por encima del japonés (68)**, y sus cabezas son **listas IPTV y nutrición del SUELO**.
+
+### 🥇🥇🥇 `3048-R3` — usar `search/code` no basta: hay que buscar la RUTA y TODAS LAS GRAFÍAS
+
+`c46` escribió **«`ICIQ questionnaire` = 0»** y **«la ÚNICA implementación permisiva de los instrumentos
+de la ICS es `mufflyt/urogynScorer`»** (`intel/market.md:1636-1637`), y se felicitó por haber usado el
+canal correcto: *«lo encontró `search/code` buscando la cadena `"ICIQ-UI"`»* (`agents/top.md:2845`).
+
+**Las dos afirmaciones son falsas.** `u9401066/medical-calc-mcp/src/domain/services/calculators/iciq_sf.py`
+existe, pesa **10.832 B** y es **Apache-2.0**. Descargado y contado por bytes: contiene **`ICIQ-SF` nueve
+veces y `ICIQ-UI` CERO veces.** **Es el mismo instrumento de la misma sociedad, con otro guion.**
+
+🥇 **Y el mismo repo rellena huecos declarados de TRES planos distintos de esta KB** —
+`iciq_sf.py` y `pop_q.py` (`c46`, incontinencia), `tug.py` (`c27`, rehabilitación), `nrs_2002.py` y
+`mna.py` (`c48`) — **y ningún pase lo vio, porque los 48 buscaron los instrumentos POR SU NOMBRE y este
+repo sólo es alcanzable por `path:`.** ⇒ **cuarta prescripción heredada que se rompe a escala en cuatro
+semanas** (`NFKC` de `financial` 38, título markdown de `c45`, ruta de `raw` de `c47`, grafía del acrónimo
+aquí). **El patrón no es el canal: es publicar como ley una prescripción verificada en pocas celdas.**
+
+### `3048-R1` — la virginidad de un plano se contamina sobre todo con el PROPIO METABOLISMO DE LA KB
+
+`3047-R1` manda restar **dos** clases (el sobre que nomina y el homónimo). **Aquí hicieron falta SEIS**,
+y la dominante es nueva: **el LIBRO MAYOR DE NOMINACIONES**. De las 21 líneas de `nutrici|nutrition` en
+los ocho ficheros, **7 son entradas de listas de planos pendientes** escritas por ocho pases que
+nominaron este plano y no lo ejecutaron (`c26`, `c27`, `c30`, `c37`, `c38`, `c40`, `c44`, `c47`), 4 son
+homónimo de **dieta de adelgazamiento**, 3 son el plano adyacente de `c44`, 2 son proveedores citados como
+**ausencia** en otro plano, 1 es `nutrición TFDA` dentro de una lista de herramientas, **y sólo 4 son
+contenido on-plane real — y esas 4 son UN SOLO repo.**
+🔴 **`c26` ya midió esto (9 apariciones, 7 de registro) y lo llamó «nominación de registro». En 22 pases
+la cifra pasó de 9 a 21 sin que el plano se tocara una sola vez.** ⇒ **un plano nominado repetidamente se
+vuelve indistinguible de uno tocado, por el mismo mecanismo que `3047-R1` describe: el texto que habla
+DE la medición se cuenta COMO medición.**
+
+### Tendencias de industria, medidas con las búsquedas que el prompt exige
+
+- **El pilotaje terminó, y es declaración de sector, no de un analista.** AMA: **81 % de médicos** usando
+  IA profesionalmente (más del doble que en su primera medición). Menlo Ventures: **22 %** de
+  organizaciones con IA de dominio implantada (×7 sobre 2024; sistemas 27 %, ambulatorio 18 %,
+  pagadores 14 %). Comisión Europea: **94 %** de proveedores usando o planeando IA. HIMSS APAC: **46 %**
+  arrancó programas en el último año, **67 %** cita el coste. **Las cuatro cifras apuntan en la misma
+  dirección y ninguna mide lo mismo: se publican por separado.**
+- 🔴 **Y la contradicción del año, impresa sin resolver:** Roche reporta que **sólo ~30 % de las pruebas
+  de concepto de APAC llegan a uso clínico vivo**, y un directivo de NVIDIA que 2026 **expuso la brecha
+  entre la adopción de *back-office* y el cuidado a pie de cama**. ⇒ **la adopción que se mide es
+  administrativa; el plano de este pase lo confirma por dentro** — el único agente permisivo del plano en
+  North America **no cuida a nadie: redacta consultas de codificación.**
+- **Gobernanza por encima de permiso, en las cuatro regiones.** UE: AI Act, con el cuello de botella
+  declarado en **plantilla y gobernanza**. Corea del Sur: **Ley Básica de IA en vigor desde enero de 2026**.
+  Singapur: actualización 2026 que **regula quién responde, no qué producto se aprueba**. EE. UU.:
+  **desregulación federal contra regulación estatal acelerada** y la guía de la FDA sobre software con IA
+  **todavía sin finalizar**. Brasil: resolución del CFM interactuando con **ANVISA**, marco en evolución.
+- 🔴 **`maziyarpanahi/openmed` (6.304★, Apache-2.0, push 2026-12-22) es el mayor activo sanitario
+  permisivo que esta KB ha censado**, y su tesis es *local-first*: NER clínico y de-identificación HIPAA
+  **en hardware propio**. Toca este plano con **un fichero de fixtures**. ⇒ **la tendencia que paga para
+  Globant no es el modelo, es el PERÍMETRO: lo que convence al comité de un hospital es que el dato no
+  sale.**

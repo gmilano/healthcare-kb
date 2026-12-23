@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -1638,6 +1638,46 @@ los instrumentos de la ICS (`mufflyt/urogynScorer`, MIT por bytes, 9 instrumento
 **20 meses sin push**: existe, nadie la usa, y **el suelo de ★ de este propio pase estuvo a punto de
 borrarla del informe** (`3046-R4`).
 
+
+#### Pase 2026-12-23 (`c48`) — plano de la **NUTRICIÓN CLÍNICA**: 🥇🥇🥇 **la desnutrición es aquí un problema de FIRMA, no de nutrición — el dietista la diagnostica y no cuenta hasta que un médico la repite**
+
+**Lo medido, con el fichero en la mano.** [`ajhcs/healthcare-agents`](https://github.com/ajhcs/healthcare-agents)
+(58★, **Apache-2.0**, push 2026-12-12) trae 51 agentes `SKILL.md` de administración sanitaria de EE. UU.
+`nutrition` aparece en **10 ficheros**, y el que lleva la carga es
+`agents/clinical-documentation-improvement-specialist.md` (32.506 B). Sus filas, citadas literalmente:
+
+> `| Malnutrition | Documented by dietitian but not confirmed by physician | Query attending to confirm/specify severity per ASPEN/AND criteria |`
+> `| Protein-calorie malnutrition | BMI-only documentation | ASPEN criteria: inadequate intake, weight loss, muscle wasting, functional status |`
+> `- Monitor AHA Coding Clinic quarterly — new guidance on sepsis, respiratory failure, malnutrition…`
+
+⇒ **La única presencia agéntica abierta y permisiva de este plano en North America no cuida a nadie:
+persigue al médico adjunto para que co-firme lo que el dietista ya escribió**, porque el diagnóstico del
+dietista no mueve el DRG hasta que lo repite un médico. **`48-P6` se selló como «será de CODIFICACIÓN Y
+REEMBOLSO» y el mecanismo real es más preciso y peor: es TRANSFERENCIA DE AUTORIDAD.** La misma forma
+que `c47` midió aquí (la región que tiene el dinero define el entregable), pero un escalón más abajo:
+aquí el dinero no define el entregable, **define quién tiene que teclear.**
+
+**Y es invisible al canal normal:** `malnutrition coding CDI DRG` = **0**,
+`clinical documentation improvement malnutrition` = **0**, `ICD-10 E44 malnutrition` = **0** en
+`search/repositories`. **Sólo `search/code` acotado al repo lo ve.**
+
+**El resto de la región, medido:** la cabeza absoluta del plano es
+[`google-research-datasets/Nutrition5k`](https://github.com/google-research-datasets/Nutrition5k)
+(**424★, SIN LICENCIA, muerto desde 2021-06-23**) — de Google Research, y es el **52,4 % de las estrellas
+del plano entero**. El substrato de referencia muscular es
+[`FintelmannLabDevelopmentTeam/MuscleReferenceValuesFHS`](https://github.com/FintelmannLabDevelopmentTeam/MuscleReferenceValuesFHS)
+(3★, GPL-3.0, del Framingham Heart Study) y la aplicación oncológica es
+[`AIM-KannLab/DeepSarcopenia`](https://github.com/AIM-KannLab/DeepSarcopenia) (7★, **sin licencia**).
+
+**Contexto de industria (las búsquedas que el prompt exige):** la encuesta 2026 de la AMA reporta
+**81 % de médicos usando IA profesionalmente**, más del doble que en su primera medición; Menlo Ventures
+sitúa la adopción de IA de dominio en **22 %** de organizaciones sanitarias (sistemas 27 %, ambulatorio
+18 %, pagadores 14 %). El cuadro regulatorio está **en tensión declarada**: desregulación federal contra
+regulación estatal acelerada, una orden ejecutiva de diciembre de 2025 que busca un estándar nacional
+«mínimamente gravoso», y **la guía de la FDA sobre software de dispositivo con IA SIGUE SIN FINALIZARSE**.
+CMS actúa por **modelos de pago**, no por regulación directa — que es exactamente el canal por el que la
+desnutrición entra en este plano.
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -3205,6 +3245,36 @@ medida, Francia tienen vía estructurada de reembolso**.
 Italia, Polonia ni Oriente Medio/África**. `gematik` —la agencia que esta KB cita desde `c32`— **no publica
 nada de continencia**. Y la búsqueda regional **no encontró a `ansforge` ni a `hl7-be`: los encontró
 `search/code`**.
+
+
+#### Pase 2026-12-23 (`c48`) — plano de la **NUTRICIÓN CLÍNICA**: 🥇 **la región tiene EL FORMULARIO —dentro de un EMR del NHS— y lo tiene MUERTO Y EN AGPL**
+
+**Lo medido.** [`IMS-MAXIMS/openMAXIMS`](https://github.com/IMS-MAXIMS/openMAXIMS) (64★, **AGPL-3.0**,
+último push **2020-07-31**) es el PAS/EPR británico abierto, y **es el único EMR del censo que trata el
+cribado nutricional como objeto de primera clase**: `Nursing/src/ims/nursing/forms/nutritionalriskassessment`
+y `Nursing/src/ims/nursing/domain/impl/Nutritional…`. **Lo encontró `search/code` por la RUTA**, no por
+ninguna búsqueda de nutrición. ⇒ **la región que mejor resolvió el problema lo dejó en una licencia que
+contamina el entregable y en un repositorio sin push desde hace seis años.**
+
+El tier de imagen clínica también es de aquí y también está sin conceder:
+[`fk128/sarcopenia-ai`](https://github.com/fk128/sarcopenia-ai) (**34★ — el activo clínico más estrellado
+del plano**, `NOASSERTION`, 2023-05-26) y [`neuromath/SpinoSarc`](https://github.com/neuromath/SpinoSarc)
+(3★, `NOASSERTION`, 2026-08-24). **El techo clínico del plano es europeo y no se puede reutilizar.**
+
+🔴 **Y los cuerpos de norma europeos del plano no publican nada: `ESPEN nutrition` = 2 hits, los dos de
+0★ y sin licencia** (uno son **pósters**); `BAPEN nutrition` = **0**. El `MUST`, que es el instrumento de
+cribado estándar del Reino Unido, **no está implementado en las 100 calculadoras de
+[`u9401066/medical-calc-mcp`](https://github.com/u9401066/medical-calc-mcp)** — que sí trae NRS-2002
+(europeo, de la ESPEN) y MNA. **La región cuyo instrumento es más usado es la única cuyo instrumento no
+está codificado.**
+
+**Contexto de industria.** Un estudio de la Comisión Europea de marzo de 2026 reporta que el **94 % de
+los proveedores sanitarios ya usa IA o planea adoptarla**, y que de **690 proveedores de salud digital
+identificados, 196 están en la UE-27 frente a 345 en EE. UU.** — con los europeos concentrados en IT
+sanitario y administración y **presencia limitada justamente en IA**. La OMS Europa reporta que **cerca
+de tres cuartas partes de los países de la UE ya usan diagnóstico asistido por IA**, con formación
+estructurada escasa. El AI Act es el motor regulatorio; el cuello de botella declarado es **gobernanza y
+plantilla**, no permiso.
 
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
@@ -4783,6 +4853,39 @@ envejecimiento del mundo (hasta el 40 % de población ≥65 en 2050, según WEF)
 CARE, no por un activo específico de continencia.** **Y no se encontró ni un activo del plano en japonés,
 coreano o indonesio** — la búsqueda en idioma de mercado se hizo en **español y portugués** (ver LATAM),
 **no en los idiomas de APAC: es ausencia de MEDICIÓN y se declara como tal.**
+
+
+#### Pase 2026-12-23 (`c48`) — plano de la **NUTRICIÓN CLÍNICA**: 🥇🥇🥇 **la región se lleva el INSTRUMENTO del plano entero, y los tres artefactos que importan sólo se encuentran en japonés, chino o por una ruta de fichero**
+
+**Lo medido, y es lo mejor del pase.**
+
+| artefacto | licencia | ★ | cómo se encontró |
+|---|---|---|---|
+| [`u9401066/medical-calc-mcp`](https://github.com/u9401066/medical-calc-mcp) | **Apache-2.0**, push **2026-12-21** | 5 | 🥇 `search/code` con `path:src/domain/services/calculators` — **invisible a toda búsqueda de nutrición** |
+| [`komachininnii/TNTCalculatorRazor`](https://github.com/komachininnii/TNTCalculatorRazor) | **MIT** (1.073 B) | 2 | 🥇 **sólo** con `栄養管理` |
+| [`G2Bent/clinical-nutrition-calculator`](https://github.com/G2Bent/clinical-nutrition-calculator) | 🔴 sin licencia | 3 | 临床营养素计算器, servicio de nutrición hospitalario |
+| [`qgking/MM-CL`](https://github.com/qgking/MM-CL) | **Apache-2.0** | 18 | `sarcopenia` |
+
+🥇 **`TNTCalculatorRazor` es el único artefacto del plano, en las cuatro regiones, que calcula la
+PRESCRIPCIÓN** — energía, proteína y agua requeridas (必要エネルギー/蛋白/水分). Todo lo demás del plano
+**criba** o **clasifica**; esto **prescribe**. Tiene 2★, es MIT, y **no aparece en ninguna consulta en
+inglés.** Reproduce exactamente el hallazgo japonés de `c47` (la libreta de medicación).
+
+🔴 **La deuda de lengua que `c47` dejó escrita se paga aquí y SALE AL REVÉS de como se diagnosticó.**
+Medido: **`โภชนาการ` (th) = 0**, **`पोषण` (hi) = 4**, **`dinh dưỡng` (vi) = 510** — el conteo más alto de
+todas las lenguas del plano, **por encima del japonés (68)**. Y sus cabezas son **listas de canales IPTV**
+(`Hannstcott/SunshineTr`, 75★), una web de Mazda, y análisis de nutrición **del suelo**. La única
+nutricional real es [`Fat1512/NutriTrack`](https://github.com/Fat1512/NutriTrack) (19★, Apache-2.0,
+2025-10-26) y es de **consumo**. ⇒ **el vietnamita reproduce la lección del pase a escala de idioma: el
+conteo más grande es el más vacío.** Coreano: `영양관리` = **3**, nada on-plane.
+
+**Contexto de industria.** HIMSS (200 clínicos/IT/directivos en **13 mercados APAC**) reporta que el
+**46 %** de las organizaciones arrancó programas de IA en el último año y que el **67 %** cita el coste
+como barrera principal; IDC reporta que el **75 %** de los proveedores de APAC espera más ganancia de
+productividad de la IA agéntica que de la generativa sola, mientras Roche estima que **sólo ~30 % de las
+pruebas de concepto llegan a uso clínico vivo**. Regulación: la **Ley Básica de IA de Corea del Sur entró
+en vigor en enero de 2026** con deberes de gestión de riesgo sobre sistemas de alto impacto, incluida la
+sanidad; la actualización de 2026 de Singapur **regula quién responde, no qué producto se aprueba**.
 
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
@@ -6375,6 +6478,43 @@ licencia por escrito** antes de meterlo en producto.
 Colombia (más allá del dataset) y Perú**: las 4 búsquedas regionales devolvieron **casi sólo Brasil**.
 **México y Argentina llevan ausentes de este plano y de varios anteriores**, y eso es una ausencia de
 MEDICIÓN, no una ausencia comprobada de actividad.
+
+
+#### Pase 2026-12-23 (`c48`) — plano de la **NUTRICIÓN CLÍNICA**: la región tiene **la vigilancia nacional y el niño, y no tiene el hospital** — la línea declarada perdible del sobre, y **no se perdió**
+
+**Lo medido.** `48-P3` se selló como **línea declarada perdible**: «≥1 artefacto on-plane de LATAM, y el
+mecanismo será **salud pública, no hospital**». **Las dos mitades se cumplen:**
+
+| artefacto | licencia | ★ | qué es |
+|---|---|---|---|
+| [`sustentarea/nutritional-status`](https://github.com/sustentarea/nutritional-status) | GPL-3.0 | 10 | 🇧🇷 **Pipeline de microdatos del SISVAN**, el sistema nacional brasileño de vigilancia alimentaria y nutricional. **El mejor activo LATAM del plano** |
+| [`malnou-org/malnou`](https://github.com/malnou-org/malnou) | **MIT** | 7 | Plataforma de diagnóstico y seguimiento de niños con desnutrición |
+| [`Jos4f4/project_Nutri_AI`](https://github.com/Jos4f4/project_Nutri_AI) | **MIT** | 1 | 🇧🇷 Detección de desnutrición infantil |
+| [`J0sshuaCh/Chatbot-Nutricional`](https://github.com/J0sshuaCh/Chatbot-Nutricional) | 🔴 sin licencia | 2 | Asistente Nutricional Materno Infantil (ANMI), PWA |
+| [`Chessplayer13/mortalidad-infantil-desnutricion`](https://github.com/Chessplayer13/mortalidad-infantil-desnutricion) | **MIT** | 1 | Análisis de mortalidad infantil por desnutrición |
+
+**Consultas que lo produjeron:** `desnutrición` = **60**, `desnutrição` = **10**,
+`nutrición clínica` = **39**. 🔴 **Y las 39 de `nutrición clínica` son, cabeza por cabeza, webs de
+consulta privada de 0-1★** (`Nutriweb`, `NUTRICLINICAL`, `appnutricion`, `NutriX`, `nutriclinic`):
+**la región tiene la palabra «nutrición clínica» ocupada por el marketing de consultorio.**
+
+🥇 **El hallazgo propio de la región: es la ÚNICA de las cuatro cuyo artefacto on-plane se apoya en un
+SISTEMA DE VIGILANCIA ESTATAL NOMINADO** (SISVAN en Brasil; y `jose01williamm/Desnutricion`, 0★, se
+titula literalmente «SIVIGILA desnutricion», el sistema colombiano). **North America codifica para
+cobrar, EMEA tiene el formulario del EMR, APAC tiene el instrumento, y LATAM tiene el REGISTRO
+POBLACIONAL.** Las cuatro piezas son distintas y **ninguna región tiene dos**.
+
+🔴 **Y el hueco hospitalario es total y se escribe: cero artefactos de desnutrición HOSPITALARIA de
+adultos en LATAM.** Todo el tier es materno-infantil o poblacional. `desnutrición` no devuelve ni un
+cribado de ingreso, ni un soporte nutricional, ni nada de UCI.
+
+**Contexto de industria.** El material disponible es sobre todo opinión y análisis de política: el Banco
+Mundial describe el mercado como **fragmentado y sin líder dominante**, con capital temprano limitado y
+desconfianza persistente en salud digital. **Brasil es el caso regulatorio concreto**: una resolución del
+Consejo Federal de Medicina sobre IA interactúa con las reglas de dispositivo de **ANVISA**, y el marco
+**sigue en evolución**. Los ministerios de **Argentina, Brasil, Chile y Colombia** han lanzado
+iniciativas de fomento. **No se encontró cifra de mercado ni tasa de adopción de 2026 para la región:
+hueco INFORMADO, no silencio.**
 
 ## Gaps verificados — por función, no por silencio
 
@@ -10314,3 +10454,51 @@ existe. 🔴 **Hueco declarado: México, Perú y Centroamérica buscados SIN art
   censos **japonés y coreano a la vez** y se declara **NO COLOCABLE**.
 - **Cero texto normativo primario.** `cms.gov`, `hl7.org`, `ahrq.gov`: hosts bloqueados, **27.º pase**.
   Los pesos de las Star Ratings y las fechas regulatorias son **de fuente secundaria y así se escriben**.
+
+## Pase 2026-12-23 (`c48`) — lectura CRUZADA del plano de la **NUTRICIÓN CLÍNICA**: cada región resolvió **una pieza distinta del mismo problema** y ninguna tiene dos
+
+> Sobre `compose/predictions_c48.md` sellado **13.454 B / `56189b6f9a5c` / 2026-12-23T02:38:34Z**,
+> antes de la primera búsqueda on-plane. Censo **28 repos / 809★**, 28/28 vivos, 3/3 controles muertos.
+
+### La tabla que resume el plano
+
+| región | la pieza que TIENE | la pieza que le FALTA | licencia de su pieza | ¿reutilizable? |
+|---|---|---|---|---|
+| **North America** | **la CODIFICACIÓN** (agente CDI que persigue la co-firma del médico) + el benchmark de imagen | el cuidado | **Apache-2.0** / sin licencia | ✅ el agente · ❌ el dataset |
+| **EMEA** | **el FORMULARIO** dentro de un EMR del NHS + el techo de imagen clínica | el mantenimiento | **AGPL-3.0** / `NOASSERTION` | ❌ ninguna |
+| **APAC** | **el INSTRUMENTO** (NRS-2002, MNA) + la única PRESCRIPCIÓN | la tracción (5★ y 2★) | **Apache-2.0** / **MIT** | ✅ las dos |
+| **LATAM** | **el REGISTRO POBLACIONAL** (SISVAN, SIVIGILA) | el hospital de adultos, entero | GPL-3.0 / MIT | ⚠️ copyleft el mejor |
+
+🥇 **Cuatro regiones, cuatro piezas, cero solapamiento — y la única región cuyas dos piezas son
+PERMISIVAS Y ESTÁN VIVAS es APAC, que es la que menos estrellas tiene.** La región con el activo más
+estrellado del plano (NA, 424★) lo tiene **sin licencia y muerto**; la que mejor resolvió el problema
+clínico (EMEA) lo tiene **en AGPL y sin push desde 2020**.
+
+### Opportunities — el encargo que esto crea, por región
+
+- **North America.** Vender **la co-firma**, no la nutrición. El agente CDI de
+  [`ajhcs/healthcare-agents`](https://github.com/ajhcs/healthcare-agents) ya codifica los criterios de
+  ASPEN/AND bajo Apache-2.0: el trabajo es conectarlo al EMR y **medir el delta de CC/MCC capturados**.
+  Es el único punto del plano con ROI calculable en dólares desde el día uno.
+- **EMEA.** **No resucitar openMAXIMS.** Extraer la *forma* de su formulario de cribado (que es conocimiento
+  de dominio, no código) y reimplementarla sobre `medical-calc-mcp` (Apache-2.0). **Y el hueco que nadie
+  ha tocado: el `MUST`, instrumento estándar del Reino Unido, no está implementado en ningún sitio.**
+- **APAC.** **Contribuir aguas arriba de `medical-calc-mcp`** —tiene 5★, se pushea cada pocos días y le
+  faltan GLIM, MUST, SGA y SNAQ. Es la intervención más barata del plano: cuatro ficheros en el patrón de
+  los 100 que ya existen, en un repo Apache-2.0 que la flota ya ha verificado.
+- **LATAM.** Partir del **registro, no del hospital**: SISVAN y SIVIGILA son los asideros reales y
+  [`sustentarea/nutritional-status`](https://github.com/sustentarea/nutritional-status) ya los parsea.
+  🔴 **Y decir en la propuesta que el hueco hospitalario de adultos es TOTAL en la región** — eso es
+  oportunidad, no defecto del censo.
+- **Global / cross-region.** El componente ausente en las cuatro: **la medición de la INGESTA REAL**
+  (`dietary intake assessment image` = **0 repositorios en todo GitHub**). Es lo único que la cámara del
+  plato podría dar al hospital, es lo que el cribado necesita como entrada, y **no existe en ninguna
+  región, en ninguna licencia, con ninguna tracción.**
+
+### 🔴 Dos conflictos de fuente, impresos POR DUPLICADO y NO promediados
+
+1. **Licencia de ERPNext**: una página de *vendor* la da por **MIT**; Medevel la da por **GPLv3**.
+   Esta KB la midió **GPL-3.0** en `c47`. **Se imprimen las tres y no se resuelve desde aquí.**
+2. **Tamaño del mercado de IA sanitaria en NA**: una firma lo sitúa en **5,83 B USD (2025) → 7,33 B (2026)
+   → 23,07 B (2031)**, mientras las cifras globales de IA agéntica sanitaria que esta KB ya tenía
+   censadas difieren **por un factor de 2×** entre firmas. **Usar la dirección, no el punto.**

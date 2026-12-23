@@ -1,12 +1,81 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-12-23 (c48) — 🥇🥇🥇 **la mitad de este plano no se puede reutilizar, y su pieza más estrellada —el único benchmark de imagen de comida con peso real, de Google— NO TIENE FICHERO DE LICENCIA y lleva cinco años sin push**
+
+> Plano: **NUTRICIÓN CLÍNICA**. Censo **28 repos / 809★ / 14 sin concesión legible (50,0 %) / 4 MIT / 4 Apache-2.0**.
+> Existencia probada con **`git ls-remote --symref --exit-code`** (`3047-R3`), **28/28 vivos**, **3/3 controles
+> inventados muertos**. Licencia **leída por bytes** vía `raw`; **nunca adivinada**.
+> **29.º pase sin ejecutar código de terceros.**
+
+### El censo, por ROL (medido en este plano; `3047-R2`: NO se importa ninguna distribución)
+
+| rol | n | ★ | mediana ★ | techo ★ | licencias |
+|---|---|---|---|---|---|
+| **instrumento** (cribado/prescripción) | 5 | **10** | **2** | **5** | 3 sin licencia · 1 Apache · 1 MIT |
+| **agente** | 5 | 69 | 3 | 58 | 3 sin licencia · 1 Apache · 1 `NOASSERTION` |
+| **imagen clínica** (sarcopenia por TC/Rx) | 5 | 65 | 7 | 34 | 2 `NOASSERTION` · 1 Apache · 1 sin licencia · 1 GPL |
+| **imagen de comida** | 3 | **437** | 7 | **424** | 2 sin licencia · 1 MIT |
+| **salud pública** | 5 | 111 | 8 | 85 | 2 GPL · 2 MIT · 1 CC-BY |
+| **vertical (EMR)** | 1 | 64 | 64 | 64 | 1 AGPL-3.0 |
+| **corpus/índice** | 2 | 30 | 15 | 20 | 2 sin licencia |
+| **consumo** | 2 | 23 | 11,5 | 19 | 1 Apache · 1 AGPL |
+
+**Mediana del plano entero: 6,5★** (`c47` fue 2,0 y `c46` fue 0 — **medida aquí, no heredada**).
+**Permisivo 8/28 = 28,6 %. Sin concesión legible 14/28 = 50,0 %, PEOR que el 33,3 % de `c47`.**
+
+🥇 **El dato estructural: el rol `imagen de comida` tiene 437★ de los 809 del plano (54,0 %) sobre
+TRES repos, y 424 de esos 437 son UNO SOLO** —
+[`google-research-datasets/Nutrition5k`](https://github.com/google-research-datasets/Nutrition5k),
+**424★, 🔴 SIN FICHERO DE LICENCIA, último push 2021-06-23.** El plano entero pesa menos que un
+dataset abandonado y no licenciado, y **el rol que le da nombre al plano —el instrumento— pesa DIEZ
+estrellas.**
+
+### Repos trending del plano, verificados
+
+| Repo | Licencia | ★ | Último push | Qué es |
+|---|---|---|---|---|
+| [`maziyarpanahi/openmed`](https://github.com/maziyarpanahi/openmed) | **Apache-2.0** | **6.304** | **2026-12-22** | NER clínico + de-identificación HIPAA *local-first*. **Industria, no plano**: lo toca con un único fichero de fixtures |
+| [`AgenticHealthAI/Awesome-AI-Agents-for-Healthcare`](https://github.com/AgenticHealthAI/Awesome-AI-Agents-for-Healthcare) | 🔴 **SIN LICENCIA** | **1.303** | 2026-10-02 | Índice agéntico sanitario de referencia. **1.303★ que no conceden nada** |
+| [`google-research-datasets/Nutrition5k`](https://github.com/google-research-datasets/Nutrition5k) | 🔴 **SIN LICENCIA** | 424 | **2021-06-23** | El benchmark de imagen de comida de Google. **Muerto y no licenciado** |
+| [`Welthungerhilfe/ChildGrowthMonitor`](https://github.com/Welthungerhilfe/ChildGrowthMonitor) | GPL-3.0 | 85 | 2025-05-05 | Antropometría infantil por imagen; el activo de salud pública más serio del plano |
+| [`IMS-MAXIMS/openMAXIMS`](https://github.com/IMS-MAXIMS/openMAXIMS) | **AGPL-3.0** | 64 | **2020-07-31** | EMR/PAS británico con **formularios `nutritionalriskassessment` en su módulo de enfermería**. Muerto desde 2020 |
+| [`ajhcs/healthcare-agents`](https://github.com/ajhcs/healthcare-agents) | **Apache-2.0** | 58 | 2026-12-12 | 51 agentes `SKILL.md`; el de CDI lleva la tabla de consultas de desnutrición |
+| [`fk128/sarcopenia-ai`](https://github.com/fk128/sarcopenia-ai) | `NOASSERTION` | 34 | 2023-05-26 | Estimación de masa muscular por corte de TC |
+| [`vinkius-labs/mcp-database`](https://github.com/vinkius-labs/mcp-database) | 🔴 **SIN LICENCIA** | 20 | 2026-10-09 | Índice de MCPs con ficha `nutritional-risk-screening-nrs-2002.md` |
+| [`qgking/MM-CL`](https://github.com/qgking/MM-CL) | **Apache-2.0** | 18 | 2025-12-03 | Sarcopenia desde radiografía de cadera |
+| [`sustentarea/nutritional-status`](https://github.com/sustentarea/nutritional-status) | GPL-3.0 | 10 | 2025-12-15 | 🇧🇷 Pipeline de microdatos **SISVAN**, la vigilancia nutricional nacional brasileña |
+| [`csinva/clinical-rule-development`](https://github.com/csinva/clinical-rule-development) | 🔴 **SIN LICENCIA** | 10 | 2025-07-14 | Corpus de reglas de decisión clínica; contiene el NRS-2002 en JSON |
+| [`WorldHealthOrganization/mnf-sdg-stunting-overweight`](https://github.com/WorldHealthOrganization/mnf-sdg-stunting-overweight) | CC-BY-4.0 | 8 | 2025-05-16 | Estimaciones conjuntas UNICEF-OMS-BM de desnutrición infantil |
+| [`u9401066/medical-calc-mcp`](https://github.com/u9401066/medical-calc-mcp) | **Apache-2.0** | 5 | **2026-12-21** | 🥇 **El instrumento del plano.** 100 calculadoras, 2 nutricionales |
+
+**Son 13 filas reales, todas verificadas vivas. Ninguna es cabecera ni ejemplo.**
+
+### 🔴 La constante MIT, re-derivada sobre el corpus PROPIO — y NO reproduce la publicada
+
+`3046-R5` exige decir **en qué corpus se distinguen los modos**, no sólo cuál gana. Hecho, con `n=5`
+ficheros `LICENSE` descargados por `raw` de los MIT de este plano:
+
+| normalización | moda | sha256_12 | reparto |
+|---|---|---|---|
+| A — quitar sólo la línea `Copyright (c)` | **1.036 B** | `508a77d2e7b5` | **4 de 5** |
+| B — quitar `Copyright (c)` **y** el título `MIT License` | **1.023 B** | `f9c4c77baa38` | **4 de 5** |
+| **constante publicada por esta KB** (`c46`/`c47`) | **1.020 B** | `b854c0b41057` | — |
+
+🔴 **Ninguna de las dos normalizaciones defendibles reproduce la constante publicada. El residuo es de
+3 BYTES contra la variante B.** Se publica la discrepancia **y no se resuelve desde aquí**: resolverla
+exige la normalización exacta que `c46` usó, que no está escrita en ningún sitio de esta KB.
+⇒ **deuda nº 1 para `c49`: la constante MIT de esta KB se cita en tres pases y su RECETA no está
+publicada, así que no es reproducible.** El outlier de los 5 es
+[`komachininnii/TNTCalculatorRazor`](https://github.com/komachininnii/TNTCalculatorRazor)
+(1.039 B bajo ambas normalizaciones): **su MIT no lleva línea de título.**
 
 ## 2026-12-19 (c47) — 🥇🥇🥇 **la puerta de existencia que esta KB llevaba DOS pases prescribiendo mal: `raw/HEAD/README.md` prueba un FICHERO, no un REPO, y produce 7,4 % de falsos negativos. Además: DOS estados de licencia nuevos, y uno es el primero ESPECÍFICO DE SANIDAD**
 

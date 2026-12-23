@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -2911,3 +2911,82 @@ presentar lo ya conocido como hallazgo nuevo.
   de un `SKILL.md`. **Tercer pase consecutivo en que `search/code` paga** (`45-P5`, `46-P4`, `47-P4`).
 - 🔴 **La capa agéntica de desprescripción es íntegramente ESTUDIANTIL**: de los 10 primeros de `deprescribing`
   (32 resultados totales), **8 tienen 0★** y dos son literalmente repos vacíos con el nombre de la tarea.
+
+## Pase 2026-12-23 (`c48`) — plano de la **NUTRICIÓN CLÍNICA / DESNUTRICIÓN HOSPITALARIA**: el instrumento del plano **SÍ existe, es Apache-2.0 y se pusheó anteayer** — y era invisible porque esta KB llevaba 48 pases buscando los instrumentos **por su nombre**
+
+> Sobre `compose/predictions_c48.md` sellado **13.454 B / `56189b6f9a5c` / 2026-12-23T02:38:34Z**,
+> **antes de la primera búsqueda on-plane**, con copia fuera del repo.
+> Censo **28 repos / 807★**, **28 de 28 verificadas vivas con `git ls-remote --symref --exit-code`**
+> (`3047-R3` aplicada, no `raw`), **3 controles negativos MUERTOS de 3**.
+> **29.º pase sin ejecutar código de terceros. 28.º pase consecutivo con CERO acciones hacia terceros.**
+> Octava nominación de este plano (`c26`, `c27`, `c30`, `c37`, `c38`, `c40`, `c44`, `c47`). **Primera ejecución.**
+
+### 🥇🥇🥇 El hallazgo: 100 calculadoras clínicas permisivas, dos de ellas de este plano, y ningún pase de esta KB las había visto
+
+| Nombre | Licencia | Descripción | Stars | Último push | Región |
+|--------|----------|-------------|-------|-------------|--------|
+| [`u9401066/medical-calc-mcp`](https://github.com/u9401066/medical-calc-mcp) | **Apache-2.0** | 🥇 **Servidor MCP con 100 calculadoras clínicas validadas**, de las que **`nrs_2002.py` (13.482 B) y `mna.py` (10.619 B)** son los dos instrumentos de cribado nutricional. Lleva `docs/BENCHMARK_COVERAGE_AUDIT.md` propio | 5 | **2026-12-21** | APAC |
+| [`ajhcs/healthcare-agents`](https://github.com/ajhcs/healthcare-agents) | **Apache-2.0** | 51 agentes `SKILL.md` de administración sanitaria de EE. UU.; **la desnutrición entra por `clinical-documentation-improvement-specialist.md`**, no por ningún agente de nutrición | 58 | **2026-12-12** | North America |
+| [`qgking/MM-CL`](https://github.com/qgking/MM-CL) | **Apache-2.0** | Aprendizaje contrastivo multimodal para **cribado de sarcopenia desde radiografía de cadera** + datos clínicos | 18 | 2025-12-03 | APAC |
+| [`komachininnii/TNTCalculatorRazor`](https://github.com/komachininnii/TNTCalculatorRazor) | **MIT** (1.073 B) | 🥇 **El único artefacto del plano que calcula la PRESCRIPCIÓN** (energía / proteína / agua requeridas). **Sólo se encuentra buscando `栄養管理` en japonés** | 2 | 2026-04-09 | APAC |
+| [`dungnotnull/clinical-nutrition-training-plan-agent-skill`](https://github.com/dungnotnull/clinical-nutrition-training-plan-agent-skill) | 🔴 **SIN FICHERO DE LICENCIA** | El techo del tier agéntico **específicamente nutricional**: un `SKILL.md` de plan nutricional y de entrenamiento | 4 | 2026-06-22 | Global |
+| [`Mdraugelis/healthcare-sim-sdk`](https://github.com/Mdraugelis/healthcare-sim-sdk) | `NOASSERTION` | SDK de simulación sanitaria con escenario `scenarios/malnutrition_prioritization/` (incluye `estimands.py`) | 3 | 2026-12-01 | North America |
+| [`fk128/sarcopenia-ai`](https://github.com/fk128/sarcopenia-ai) | `NOASSERTION` | **El activo clínico más estrellado del plano.** Estimación automática de masa muscular por corte de TC | 34 | 2023-05-26 | EMEA |
+| [`AIM-KannLab/DeepSarcopenia`](https://github.com/AIM-KannLab/DeepSarcopenia) | 🔴 **SIN LICENCIA** | Plataforma de evaluación de sarcopenia en cáncer de cabeza y cuello | 7 | 2023-08-24 | North America |
+| [`neuromath/SpinoSarc`](https://github.com/neuromath/SpinoSarc) | `NOASSERTION` | Herramienta de escritorio para análisis cuantitativo de musculatura paraespinal en RM lumbar | 3 | 2026-08-24 | EMEA |
+| [`G2Bent/clinical-nutrition-calculator`](https://github.com/G2Bent/clinical-nutrition-calculator) | 🔴 **SIN LICENCIA** | 临床营养素计算器 — calculadora de nutrientes **para el servicio de nutrición hospitalario**, 40 nutrientes y 250 alimentos | 3 | 2026-08-26 | APAC |
+| [`J0sshuaCh/Chatbot-Nutricional`](https://github.com/J0sshuaCh/Chatbot-Nutricional) | 🔴 **SIN LICENCIA** | Asistente Nutricional Materno Infantil (ANMI), PWA | 2 | 2026-07-13 | LATAM |
+| [`goldikolb/Pflegeheim_Ernaehrungsmanagement_Crew`](https://github.com/goldikolb/Pflegeheim_Ernaehrungsmanagement_Crew) | 🔴 **SIN LICENCIA** | Multiagente CrewAI enfermera+médico+dietista en residencia geriátrica. **Único activo on-plane que esta KB ya citaba** (desde `c15`) | 2 | 2024-05-19 | EMEA |
+
+**Son 12 filas reales. No hay fila de cabecera ni de ejemplo en esta tabla.**
+
+### 🥇🥇🥇 La reparación, y alcanza a TRES planos anteriores de esta KB
+
+`u9401066/medical-calc-mcp` no implementa sólo los dos instrumentos nutricionales. Enumerando
+`src/domain/services/calculators/` con `search/code` (100 ficheros) y **verificando cada uno por bytes**:
+
+| fichero | bytes | instrumento | plano de esta KB que lo declaró AUSENTE |
+|---|---|---|---|
+| `nrs_2002.py` | **13.482** | NRS-2002 (cribado de riesgo nutricional) | `c48` — este plano |
+| `mna.py` | **10.619** | Mini Nutritional Assessment | `c48` — este plano |
+| `iciq_sf.py` | **10.832** | **ICIQ-SF** | 🔴 **`c46` publicó «`ICIQ questionnaire` = 0»** |
+| `pop_q.py` | **11.326** | POP-Q (prolapso de órgano pélvico) | 🔴 `c46`, mismo plano |
+| `tug.py` | **10.502** | Timed Up and Go | 🔴 `c27` (rehabilitación) |
+
+🔴 **`c46` escribió dos afirmaciones y las dos son FALSAS:** «`ICIQ questionnaire` = **0**» y
+«la **única** implementación permisiva de los instrumentos de la ICS es `mufflyt/urogynScorer`»
+(`intel/market.md:1636-1637`). **Hay otra, es Apache-2.0, y está viva.**
+
+🥇🥇🥇 **Y la causa es exactamente de UNA LETRA.** `c46` se felicitó por haber usado el canal correcto:
+escribió que *«el canal importa tanto como el umbral: `urogynScorer` es INVISIBLE a las 20 consultas de
+`search/repositories`. Lo encontró `search/code` buscando la cadena `"ICIQ-UI"`»* (`agents/top.md:2845`).
+**Buscó la cadena `ICIQ-UI`. El fichero contiene `ICIQ-SF` NUEVE VECES y `ICIQ-UI` CERO VECES** —
+verificado por bytes sobre el fichero descargado. Es el mismo instrumento de la misma sociedad.
+⇒ **`3048-R3`: usar `search/code` NO basta. Hay que buscar (a) la RUTA además de la cadena, y
+(b) TODAS las grafías del instrumento.** Un acierto de canal publicado como ley volvió a romperse a
+escala — **cuarta vez en cuatro semanas** (`NFKC` de `financial` 38, título markdown de `c45`, ruta de
+`raw` de `c47`, y ahora la grafía del acrónimo). **El patrón no es el canal: es publicar como ley una
+prescripción verificada en pocas celdas.**
+
+### ⛔ Capa de corrección — lo que las búsquedas de «nutrición» devuelven y NO es de este plano
+
+| artefacto | ★ | por qué NO cuenta |
+|---|---|---|
+| [`zaiev/snaql`](https://github.com/zaiev/snaql) | 138 | constructor de consultas SQL. **Cabeza del token `SNAQ`** |
+| [`Dujltqzv/Some-Many-Books`](https://github.com/Dujltqzv/Some-Many-Books) | 27.695 | lista personal de libros en chino. **Casa con `栄養管理`** |
+| [`Hannstcott/SunshineTr`](https://github.com/Hannstcott/SunshineTr) | 75 | **lista de canales IPTV**. Casa con `dinh dưỡng` (vi) |
+| [`samertall/AgriEmpower`](https://github.com/samertall/AgriEmpower) · [`association-rosia/crop-yield-estimate`](https://github.com/association-rosia/crop-yield-estimate) | 62 · 14 | **agricultura**: casan con `malnutrition` por la descripción, no por el código |
+| [`Fat1512/NutriTrack`](https://github.com/Fat1512/NutriTrack) · [`chan-mai/Mecalo`](https://github.com/chan-mai/Mecalo) | 19 · 4 | seguimiento de dieta de **consumo** (Apache-2.0 y AGPL-3.0). Reales, pero no clínicos |
+
+### Lo que NO hay, medido y declarado (nunca silencio)
+
+- 🔴 **`GLIM` (el consenso mundial vigente de diagnóstico de desnutrición, 2018) NO está implementado
+  en ninguna de las 100 calculadoras**, y `Global Leadership Initiative on Malnutrition` devuelve
+  **0 repositorios en todo GitHub**. Tampoco `MUST`, ni `SGA`, ni `SNAQ`.
+- 🔴 **`dietary intake assessment image` = 0.** El acto clínico exacto —medir **qué porcentaje de la
+  bandeja se comió el paciente**— no tiene NI UN repositorio.
+- 🔴 **`malnutrition coding CDI DRG` = 0**, `clinical documentation improvement malnutrition` = **0**,
+  `ICD-10 E44 malnutrition` = **0**. El contenido de reembolso de NA **existe** y es invisible a
+  `search/repositories`: vive dentro de un fichero de `ajhcs/healthcare-agents`.
+- 🔴 **Ningún cuerpo de norma del plano publica artefacto**: `ESPEN nutrition` = 2, `ASPEN nutrition` = 2,
+  `BAPEN nutrition` = **0**, `FELANPE nutrition` = **0**, y los 4 hits son **0★ y sin licencia**.

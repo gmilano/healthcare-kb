@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -2907,3 +2907,69 @@ encontró el defecto: `raw/HEAD/README.md` prueba UN FICHERO, no EL REPO.**
 - ⇒ **`3047-R3`: la puerta de EXISTENCIA es `git ls-remote --symref --exit-code` (prueba el REPO).
   `raw/HEAD/<path>` sólo sirve para verificar ESE FICHERO.** Gates `g7`-`g7d` en
   `compose/code/p47-adherence/adherence.py`.
+
+## Pase 2026-12-23 (`c48`) — el substrato de la **NUTRICIÓN CLÍNICA**: el plano tiene **DOS cámaras**, y la que produce todo el código reutilizable **no apunta al plato**
+
+> Censo **28 repos / 809★**. Existencia por `git ls-remote --symref --exit-code` (**28/28**),
+> **3/3 controles inventados muertos**, licencia por bytes. **29.º pase sin ejecutar código de terceros.**
+
+### 🥇🥇 El hallazgo estructural: la cámara del paciente produce proyectos de estudiante; la cámara del hospital produce el único tier medible
+
+`c47` cerró con la hipótesis **`H-c47` — *el benchmark sigue a la CÁMARA*** y nominó este plano
+precisamente porque **la comida se fotografía**. El plano tiene cámara. Pero tiene **dos**, y sólo una
+produce substrato:
+
+| cámara | dónde está | consulta | repos | techo ★ | licencia del techo |
+|---|---|---|---|---|---|
+| **la del plato** (teléfono del paciente) | bolsillo | `food image recognition nutrition dataset` | **15** | **9** | sin licencia |
+| | | `food volume estimation nutrition` | **12** | **7** | MIT |
+| | | **`dietary intake assessment image`** | 🔴 **0** | — | — |
+| **la del músculo** (TC / Rx del hospital) | radiología | `sarcopenia` | **324** | **34** | `NOASSERTION` |
+
+⇒ **La cámara que importa ya estaba dentro del flujo clínico y ya estaba pagada.** La foto del plato
+produce 27 repos cuyo techo es 9★; el corte de TC produce el tier entero de imagen clínica del plano.
+**Y el acto clínico exacto —`dietary intake assessment image`, medir qué porcentaje de la bandeja se
+comió el paciente— tiene CERO repositorios**, pese a ser lo único que la cámara del plato podría hacer
+que el hospital necesita. ⇒ **`3048-R4`: el benchmark no sigue a la cámara, sigue a la cámara que YA
+ESTÁ EN EL FLUJO CLÍNICO Y YA ESTÁ REEMBOLSADA.**
+
+### Cimientos del plano, verificados
+
+| Repo | Licencia | Descripción | Stars | Último push | Región |
+|------|----------|-------------|-------|-------------|--------|
+| [`google-research-datasets/Nutrition5k`](https://github.com/google-research-datasets/Nutrition5k) | 🔴 **SIN FICHERO DE LICENCIA** | El dataset de referencia de estimación de nutrientes desde imagen de plato, de Google Research. **El 52,4 % de las estrellas del plano, y no concede nada** | 424 | **2021-06-23** | North America |
+| [`Welthungerhilfe/ChildGrowthMonitor`](https://github.com/Welthungerhilfe/ChildGrowthMonitor) | GPL-3.0 | Antropometría infantil por imagen móvil (talla/peso sin báscula) para cribado de desnutrición | 85 | 2025-05-05 | Global |
+| [`fk128/sarcopenia-ai`](https://github.com/fk128/sarcopenia-ai) | `NOASSERTION` | Estimación automática de masa muscular desde corte único de TC (Kanavati et al. 2020) | 34 | 2023-05-26 | EMEA |
+| [`qgking/MM-CL`](https://github.com/qgking/MM-CL) | **Apache-2.0** | 🥇 **El cimiento permisivo más fuerte del plano**: aprendizaje contrastivo multimodal, sarcopenia desde Rx de cadera + datos clínicos | 18 | 2025-12-03 | APAC |
+| [`sustentarea/nutritional-status`](https://github.com/sustentarea/nutritional-status) | GPL-3.0 | 🇧🇷 Pipeline de microdatos del **SISVAN**, el sistema nacional brasileño de vigilancia alimentaria y nutricional | 10 | 2025-12-15 | LATAM |
+| [`csinva/clinical-rule-development`](https://github.com/csinva/clinical-rule-development) | 🔴 **SIN LICENCIA** | Corpus de desarrollo y validación de reglas de decisión clínica; incluye `nutrition-risk-screening-2002-nrs-2002.json` | 10 | 2025-07-14 | North America |
+| [`WorldHealthOrganization/mnf-sdg-stunting-overweight`](https://github.com/WorldHealthOrganization/mnf-sdg-stunting-overweight) | CC-BY-4.0 | Estimaciones conjuntas UNICEF-OMS-Banco Mundial de desnutrición infantil (indicadores ODS) | 8 | 2025-05-16 | Global |
+| [`AIM-KannLab/DeepSarcopenia`](https://github.com/AIM-KannLab/DeepSarcopenia) | 🔴 **SIN LICENCIA** | Evaluación automatizada de sarcopenia en cáncer de cabeza y cuello | 7 | 2023-08-24 | North America |
+| [`AnuLikhithaImmadisetty/Food-Volume-And-Weight-Estimation`](https://github.com/AnuLikhithaImmadisetty/Food-Volume-And-Weight-Estimation) | **MIT** | El techo permisivo de la cámara del plato — y es un proyecto académico de 7★ | 7 | 2025-01-08 | APAC |
+| [`FintelmannLabDevelopmentTeam/MuscleReferenceValuesFHS`](https://github.com/FintelmannLabDevelopmentTeam/MuscleReferenceValuesFHS) | GPL-3.0 | **Valores de referencia de músculo** derivados del Framingham Heart Study: el denominador que la sarcopenia necesita | 3 | 2023-01-13 | North America |
+| [`neuromath/SpinoSarc`](https://github.com/neuromath/SpinoSarc) | `NOASSERTION` | Análisis cuantitativo de musculatura paraespinal y saco dural en RM lumbar | 3 | 2026-08-24 | EMEA |
+| [`vinkius-labs/mcp-database`](https://github.com/vinkius-labs/mcp-database) | 🔴 **SIN LICENCIA** | Índice abierto de servidores MCP; incluye ficha `mcps/nutritional-risk-screening-nrs-2002.md` | 20 | 2026-10-09 | Global |
+
+**Son 12 filas reales, verificadas vivas una por una. Ninguna fila es cabecera ni ejemplo.**
+
+### 🔴 La inversión que este plano exhibe y la flota no tenía censada
+
+En los 47 pases anteriores el patrón era: **el Estado define un deber ⇒ aparece código**. Aquí el deber
+existe en las cuatro regiones (toda guía de acreditación hospitalaria exige cribado nutricional al
+ingreso) **y el código del deber pesa 10★ en cinco repos**, mientras **437★ están en fotografiar comida,
+que no se lo exige nadie.** ⇒ **la masa del plano está donde está la NOVEDAD TÉCNICA, no donde está la
+obligación** — y es el inverso exacto de `c27` (rehabilitación), donde la obligación sin novedad
+producía cero.
+
+### Lo que se buscó y NO existe (hueco declarado, no silencio)
+
+- 🔴 **`Global Leadership Initiative on Malnutrition` = 0 repositorios.** El **criterio diagnóstico de
+  consenso mundial vigente** (GLIM, 2018) no tiene implementación abierta que lo nombre, y **no está
+  entre las 100 calculadoras de `medical-calc-mcp`**, que sí implementa NRS-2002 y MNA.
+- 🔴 **Expansiones de los instrumentos, medidas una a una:** `Malnutrition Universal Screening Tool` = **2**,
+  `Mini Nutritional Assessment` = **2**, `Subjective Global Assessment` = **3**,
+  `Nutritional Risk Screening` = **17**, `Short Nutritional Appetite Questionnaire` = **0**.
+  **El plano es inalcanzable por su vocabulario profesional en las DOS direcciones**: el acrónimo está
+  saturado (`MUST` = 93.273) y la expansión está vacía.
+- 🔴 **`parenteral nutrition` = 29 repos en todo GitHub.** La terapia más cara y más peligrosa del plano
+  —la que mata si la mezcla sale mal— tiene menos repos que cualquier librería de utilidades.
