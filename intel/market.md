@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🗺️ Mapa de mercado — Healthcare
@@ -1703,6 +1703,31 @@ mecanismo financiero del expediente es el **SNF Value-Based Purchasing**, y no c
   Ventures **22 %** de organizaciones con IA de dominio (**sistemas 27 %**, ambulatorio 18 %, pagadores 14 %);
   Mordor sitúa el mercado norteamericano en **5,83 B USD (2025) → 23,07 B USD (2031)**.
 
+#### Pase 2026-12-24 (`c50`) — plano de la **ÚLCERA / LESIÓN POR PRESIÓN**: 🥇🥇🥇 **la región tiene el obligado MÁS CARO que esta KB ha medido en 50 pases — y el plano sigue teniendo UN solo repo adoptable**
+
+- **El deber es financiero, nominal y está cuantificado.** Programa **HAC Reduction** de CMS: los
+  hospitales del **cuartil peor** sufren una reducción de **el 1 % de los ingresos totales de Medicare**.
+  La úlcera por presión entra por el compuesto **PSI 90**, concretamente **`PSI 03` — *Pressure Ulcer
+  Rate***. Un análisis vinculado a CMS cifra en **~24,96 % de los hospitales** los penalizados. La
+  metodología de **FY 2026** se publicó en **agosto de 2025**.
+- 🔑 **Y hay un instrumento NUEVO y electrónico:** la eCQM **`CMS826` «Hospital Harm – *Pressure Injury*»**,
+  con **`v3` para el año de medición 2026** (`v1` en 2025, `v2` intermedia) en eCQI, más un
+  **`Measure-CMS826HHPIFHIR.json`** en el registro FHIR. ⇒ **La región no pide un modelo: pide una MEDIDA
+  CALCULADA SOBRE EL EHR con su artefacto FHIR.**
+- ⚠️ **Corrección de este pase a su propio sobre:** `50-P4` dio por hecho que el obligado era
+  *«programa HAC + sección M del MDS 3.0»* como si fueran un solo sistema. **No lo son.** La **sección M**
+  es la de condición de la piel del **MDS 3.0 de residencias**, y **las penalizaciones hospitalarias de
+  arriba NO se calculan con datos del MDS.** Son **dos obligados en dos sistemas de pago distintos**
+  (agudos vs. larga estancia), y esta KB los había fundido en uno.
+- 🔴 **Un reclamo de proveedor que NO se pudo verificar y se marca:** una fuente comercial afirma una
+  penalización del **25 % del MBU** bajo el *Hospital IQR Program* desde **CY 2028**. **No se pudo
+  contrastar contra CMS. No se publica como dato** (`3050-G4`).
+- **Oportunidad — y es distinta de la que esta KB venía vendiendo.** Con un deber tan caro, la pregunta no
+  es *«¿por qué no hay código?»* sino *«¿dónde se descarga el deber?»*. **Se descarga DENTRO de Epic y
+  Oracle Health, que calculan la eCQM sobre su propio dato.** ⇒ **El encargo vendible no es un
+  estadificador: es la CAPA DE EVIDENCIA de `CMS826` — trazar por qué el numerador contó, reconciliar la
+  nota de enfermería con el estadio, y defenderlo en auditoría.** El modelo de imagen es la parte que ya
+  existe y no es la que se paga.
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -3330,6 +3355,31 @@ guía NICE de «nutrición e hidratación» para adultos hospitalizados.**
   **El AI Act empuja al comprador hacia documentación, gestión de riesgo y supervisión humana** ⇒ lo vendible
   es el expediente, y el plano de la hidratación es un buen primer caso porque **no hay nada que migrar**.
 
+#### Pase 2026-12-24 (`c50`) — plano de la **ÚLCERA / LESIÓN POR PRESIÓN**: 🥇🥇 **la región gobierna la NORMA del plano — y la norma se lee gratis y NO se puede reimprimir**
+
+- **La guía internacional es el cuerpo de norma del plano y EPUAP lo cogobierna:** *Prevention and
+  Treatment of Pressure Ulcers/Injuries: Clinical Practice Guideline*, **4.ª edición (2026)**, de
+  **EPUAP + NPIAP + PPPIA**, con **240+ expertos**, metodología **GRADE** y glosario fechado
+  **2026-09-01**. ⚠️ **Matiz honesto que esta KB debe anotar: la dirige la profesora Janet Cuddigan, que
+  es del NPIAP —norteamericano—, así que la región NO posee la norma: la COGOBIERNA.** El sobre
+  (`50-P10`) dijo «EMEA pone la norma» y la realidad es un comité tripartito.
+- 🔑 **El régimen de uso es el hallazgo:** descarga **gratuita**, y **reimprimir la guía completa o la
+  Quick Reference Guide NO está permitido**; sí está permitido **usar las declaraciones con su designación
+  de categoría**. ⇒ **Una norma de acceso abierto y reutilización prohibida.** Para un engagement:
+  **se puede citar el estadio, no empotrar el texto.**
+- **La guía ABANDONA el término por el que esta KB midió el plano durante 49 pases:** usa *«injury»* en vez
+  de *«ulcer»* *«por el creciente reconocimiento internacional»*.
+- **Contexto de adopción, medido:** el estudio de la Comisión Europea (marzo 2026) da **94 % de proveedores
+  usando o planeando IA** y proyecta diagnóstico por IA cerca del **80 % en 2029**; la OMS-Europa publica
+  en 2026 un informe de preparación (estrategias nacionales, gobernanza del dato, fuerza de trabajo) y
+  cerca de **tres cuartos de los países de la UE** ya declaran diagnóstico asistido por IA. El cuello de
+  botella declarado es **gobernanza, plantilla e integración**, con *shadow AI* como riesgo explícito.
+- **Oportunidad — el hueco es de OFERTA, y este plano lo enseña en bruto.** La Comisión mapea **690
+  proveedores de salud digital: 196 en la EU27 frente a 345 en EE. UU.**, con los europeos concentrados en
+  health IT nuclear y administrativo y **poco presentes en IA**. **En este plano la región aporta
+  exactamente DOS repos y ninguno llega a 2★** (`mahyarmohammadlou`, MIT 1.075 B; `ajlarasljanin`, sin
+  licencia). ⇒ **Quien ponga la implementación de referencia de la 4.ª edición —con la designación de
+  categoría citada y el texto NO empotrado— no compite contra nadie.**
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -4972,6 +5022,34 @@ de forma continua temperatura y WBGT**, a **tener un sistema para que el trabaja
   aviso y registro de evidencia para el inspector. Es un comprador distinto (RR. HH. / prevención, no el
   hospital) y **la obligación ya está vigente y sancionada**, que es más de lo que ofrece ninguna otra región.
 
+#### Pase 2026-12-24 (`c50`) — plano de la **ÚLCERA / LESIÓN POR PRESIÓN**: 🥇🥇🥇 **la región lleva 24 AÑOS con el deber pagado y es la que más código pone — todo a 0★ y casi todo SIN LICENCIA**
+
+- 🥇🥇🥇 **Japón tiene el deber financiero más antiguo del plano que esta KB haya medido en cualquier
+  industria: desde OCTUBRE DE 2002.** La tarifa recorta **50 yenes por paciente y día de hospitalización**
+  salvo que se cumplan ciertas condiciones, **la primera de ellas constituir un equipo especialista en
+  úlcera por presión con médicos Y enfermeras**. **El 99 % de los hospitales lo constituyó; sólo el 0,6 %
+  no cumplió el criterio.** En **2006** se añade un complemento de cuidado de alto riesgo que exige un
+  **gestor de úlceras por presión dedicado**.
+- 🔑 **Eso convierte a Japón en el mejor contraejemplo disponible contra `H-c49`:** si el obligado
+  explicase el código, **24 años de obligación con multa y un rol financiado en plantilla** deberían haber
+  producido una capa rica. **Produjeron `SuyamaCorporation/braden-pressure-ulcer-risk-assessment`: 0★ y SIN
+  FICHERO DE LICENCIA.** ⚠️ Las dos reglas de tarifa son **extracto de buscador vía estudios académicos**,
+  no texto primario del MHLW (`3050-G5`), y **se leyeron en inglés, no en japonés** — el mismo hueco que
+  `c49` declaró como `3049-G4`.
+- **La región pone MÁS código del plano que ninguna otra: 5 de 13 filas de la tabla** (`JH-Kxx` MIT 2★,
+  `Yinqilun` MIT 1★, `khairesachin101-Rock` MIT 1★, `FU-MedicalAI/PIID` 6★ sin licencia,
+  `xj61195008` sin licencia) — **y contiene el ÚNICO adoptable del plano entero** (`JH-Kxx`).
+- **Marco regulatorio de IA, medido:** **Ley Básica de IA de Corea del Sur en vigor desde enero de 2026**
+  con obligaciones de gestión de riesgo para sistemas de alto impacto, salud incluida; **Singapur** actualiza
+  en 2026 sus *AI in Healthcare Guidelines* **asignando responsabilidad más que aprobando producto**;
+  **China** codifica IA médica, privacidad del dato y responsabilidad de plataforma. **El miedo a la
+  responsabilidad aparece citado como barrera donde el marco no es claro.**
+- **Adopción:** HIMSS APAC (200 encuestados, 13 mercados) — **46 % arrancó en 12 meses**, **67 % cita el
+  coste** como barrera principal; IDC — **75 % de los proveedores dicen que la IA agéntica rinde más que la
+  GenAI**; y sólo **~30 % de las pruebas de concepto llegan a clínica viva**.
+- **Oportunidad:** **el comprador de este plano en Japón YA EXISTE Y TIENE NOMBRE: el gestor de úlceras por
+  presión exigido por la tarifa de 2006.** No hay que crear el presupuesto ni convencer al clínico: hay que
+  **darle el instrumento y la licencia que su código actual no tiene.**
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -6632,6 +6710,49 @@ mecanismo será salud pública / niño». **Se perdió la mitad que importaba y 
   Encaja con lo que midieron las fuentes regionales: **capital temprano limitado, regulación fragmentada y
   falta de capacidad de cómputo**, con **CFM y ANVISA** como los dos cuerpos que de verdad deciden en Brasil.
 
+#### Pase 2026-12-24 (`c50`) — plano de la **ÚLCERA / LESIÓN POR PRESIÓN**: 🥇🥇🥇 **la región pone el CÓDIGO PERMISIVO mejor colocado del plano, y es INVISIBLE a toda sonda en inglés**
+
+- 🥇🥇🥇 **Hallazgo central y es una inversión del reparto habitual de esta KB:** el plano tiene una capa de
+  código **en español y en portugués** que **no aparece en NINGUNA de las sondas inglesas**. Medido:
+  `úlcera por presión` → **7 repos**; `lesión por presión` → **6**; `escala de braden` → **6**;
+  `lesao por pressao` → **11**. **Intersección con los top-10 de `pressure ulcer` y `pressure injury`:
+  CERO.**
+- **Y uno de ellos es el mejor repo permisivo del plano en cualquier lengua romance:**
+  [`yamilemr/Inteligencia-Artificial-para-el-Analisis-de-Imagenes-de-Ulceras-por-Presion`](https://github.com/yamilemr/Inteligencia-Artificial-para-el-Analisis-de-Imagenes-de-Ulceras-por-Presion)
+  — **MIT (1.074 B, `726b671c89e7`)**, push **2026-09-01**. 🔴 **Pero a 1★**, así que **no salva `50-P4`.**
+- **Actividad fresca, medida:** `jmmasen/predi-udd` empujado **2026-12-23 (ayer)**;
+  `jgrcbc-byte/Ulceras-por-presion` el **2026-12-01**; `NmFuenzalida/lpp-predict` el **2026-11-27**;
+  `Lucasmrqpcl/sistema-ia-lesao-por-pressao1` el **2026-12-16**; `mariacguimaraes/pele-em-acao` el
+  **2026-12-15**. 🔴 **De todos ellos, NINGUNO tiene fichero de licencia.** ⇒ **la región es la más activa
+  del plano esta semana y la menos adoptable.**
+- **La norma existe en las dos jurisdicciones grandes y es RECIENTE:**
+  - **Chile — Minsal, norma técnica `NT234` con su *Pauta de Chequeo LPP*, PDF publicado en
+    DICIEMBRE DE 2026** (`minsal.cl/wp-content/uploads/2026/12/26.-NT234_PautaChequeoLPP.pdf`), para
+    establecimientos de atención cerrada, con **pesquisa precoz y notificación oportuna** como componentes
+    del plan. **Las LPP se declaran ahí la PRIMERA CAUSA de eventos adversos asociados a los cuidados.**
+  - **Brasil — ANVISA: `RDC nº 36/2013`** (Núcleos de Segurança do Paciente, que notifican incidentes al
+    **SNVS**) **+ `Nota Técnica GVIMS/GGTES nº 05/2023`** específica de prevención de lesión por presión,
+    que la propia ANVISA presenta como **indicador de calidad y evento adverso**. La evaluación nacional de
+    prácticas de seguridad incluye indicadores de **protocolo implantado de prevención de LP** y
+    **conformidad de la evaluación de riesgo**.
+- 🔴 **`3050-G8` — EL HUECO SE REFORMULA, Y ESTA VEZ NO ES UN FALLO DE INVESTIGACIÓN.** Esta KB lleva
+  **29 pases** declarando «cero fuentes primarias de LATAM». **Este pase localizó el documento chileno con
+  URL exacta y fecha (diciembre de 2026) y el brasileño con su identificador** — y **no pudo leerlos porque
+  la política de red de la sesión RECHAZA los hosts**: `www.minsal.cl` y `proqualis.fiocruz.br` devuelven
+  **`connect_rejected`, HTTP 403** por `curl`. ⇒ **No es que el texto primario no exista ni que no se
+  encuentre: está identificado, fechado y direccionado, y el ENTORNO lo rechaza.** **Se deja de contar como
+  deuda de investigación y pasa a contarse como restricción de entorno.**
+- **Contexto, medido:** Brasil **sin marco legal unificado de IA** (incertidumbre sobre responsabilidad),
+  con **CFM `2.454/2026`** sobre uso de IA por médicos y reparto a **ANVISA/ANPD** para validación y puesta
+  en mercado, más un plan nacional de IA de **4 años y 4.000 M USD**; **México — el IMSS crea una comisión
+  interna** de uso ético y seguro de IA; mercado LATAM de IA en salud estimado por IMARC en **0,59 B USD
+  (2025) → 4,43 B USD (2034)**; frenos: **capital temprano limitado, regulación fragmentada, desconfianza**.
+  **Sin líder dominante.**
+- **Oportunidad — y es la más limpia de las cuatro regiones.** **Hay deber (Chile lo publicó este mes,
+  Brasil lo tiene desde 2013), hay código local fresco, y el código NO TIENE LICENCIA.** ⇒ **El encargo es
+  de los baratos y de los que fijan posición: tomar la pauta `NT234` y la `NT 05/2023`, implementarlas sobre
+  el único permisivo que ya existe en español (`yamilemr`, MIT) y PONER LICENCIA donde hoy no la hay.**
+  **Es el único plano-región de este pase donde Globant puede ser el primero en publicar algo adoptable.**
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -10687,3 +10808,89 @@ hecho del mundo.
 `fragilidad`=0 pero `sarcopenia`=19 en 7 de 8 ficheros, medido por `c48`).
 **Medido ya aquí, para que `c50` no lo re-mida: `braden.py` NO se buscó en `medical-calc-mcp`. Se nombra sin
 medir y se dice.**
+
+## Pase 2026-12-24 (`c50`) — lectura CRUZADA del plano de la **ÚLCERA / LESIÓN POR PRESIÓN**: **el obligado más caro, más antiguo y mejor nombrado de esta KB produce UN repo adoptable — exactamente los mismos que un plano SIN obligado**
+
+### 1. Las cuatro regiones, puestas una al lado de la otra
+
+| Región | Qué pone | Instrumento | Repos del plano | Adoptables |
+|---|---|---|---|---|
+| **North America** | 🥇 **LA PENALIZACIÓN** | HAC / `PSI 03` → **1 % de ingresos Medicare**; eCQM **`CMS826v3`** | 2 | **0** |
+| **EMEA** | 🥇 **LA NORMA** (cogobernada) | Guía internacional **4.ª ed. 2026**, gratis y **no reimprimible** | 2 | **0** |
+| **APAC** | 🥇 **EL DEBER MÁS ANTIGUO Y EL CÓDIGO** | Tarifa japonesa **desde oct-2002**, −50 ¥/paciente/día | **5** | **1** |
+| **LATAM** | 🥇 **EL CÓDIGO LOCAL, SIN LICENCIA** | Minsal **`NT234`** (dic-2026); ANVISA **`NT 05/2023`** + `RDC 36/2013` | **~19** (es/pt) | **0** |
+
+### 2. 🥇🥇🥇 Y esa tabla REFUTA la tesis con la que `c49` cerró: **el obligado NO explica la pobreza de código**
+
+`c49` concluyó, con el plano de la deshidratación, que **«la pobreza de código la explica el OBLIGADO, no
+la cámara ni el dueño»**: aquel plano tenía **cuatro regiones, cuatro sujetos y CERO obligados**, y **1
+activo adoptable**. **`50-P4` puso esa tesis a prueba en su primera réplica eligiendo el plano contrario:**
+
+- **Este plano SÍ tiene obligado, y del caro:** EE. UU. retira **el 1 % de los ingresos de Medicare** al
+  cuartil peor (**~25 % de los hospitales** penalizados); **Japón lleva descontando desde 2002** y financia
+  un **rol dedicado** desde 2006; **Chile publicó su pauta este mismo mes**; **Brasil obliga a notificar
+  desde 2013**. **Es el obligado mejor nombrado que esta KB ha medido en 50 pases.**
+- **El listón sellado era ≥ 3 repos a la vez permisivos, ≥ 2★ y empujados en 12 meses.**
+- **Resultado medido, tras barrer `license:mit` y `license:apache-2.0` sobre los DOS términos más
+  `bedsore`: exactamente UNO** (`JH-Kxx/Ulcer-Prevention-AI-System`, MIT 1.065 B, 2★, 2026-06-11).
+- ⇒ 🥇🥇🥇 **`50-P4` REFUTADA, y con ella `H-c49`. Un plano con el obligado más caro del mundo y un plano
+  sin obligado ninguno producen EL MISMO NÚMERO DE ACTIVOS ADOPTABLES: UNO.** El obligado no era la
+  variable.
+
+### 3. 🥇🥇 Entonces, ¿qué sí lo explica? Lo que este pase puede sostener con lo medido
+
+**No se propone un eje nuevo para que el próximo pase lo herede sin probarlo** (`3049-R1`). Se deja lo que
+las mediciones de ESTE pase soportan, y nada más:
+
+1. **El deber se descarga DENTRO del sistema propietario.** `CMS826` es una **eCQM calculada sobre el EHR**:
+   el hospital la cumple porque **Epic u Oracle la computan**, no porque alguien publique un estadificador.
+   **Donde el deber es satisfecho por el incumbente, el tier abierto no tiene función que cumplir** — y eso
+   es compatible con que el deber sea carísimo.
+2. **El instrumento del plano es OBSERVACIONAL, no analítico.** Braden son **seis subescalas que un
+   profesional observa a pie de cama**; no hay analítica que la alimente. **Por eso el canal `ls-tree` sobre
+   calculadoras generales devolvió 0 rutas en 1.278 ficheros** (`3050-R1`).
+3. ⇒ **Las dos juntas predicen algo COMPROBABLE y por tanto refutable: un plano cuyo deber se cumple dentro
+   del EHR y cuyo instrumento es observacional tendrá tier abierto pobre AUNQUE el deber sea caro.**
+   **Se deja como hipótesis a probar, NO como conclusión de este pase.**
+
+### 4. Huecos verificados de este pase
+
+- **`3050-G1`** — **Ninguna fuente normativa primaria leída, 10.º pase consecutivo.** Toda cita (guía
+  internacional 4.ª ed., HAC/`PSI 03`, `CMS826v3`, tarifa japonesa de 2002 y complemento de 2006, `NT234`,
+  `NT 05/2023`, `RDC 36/2013`) es **extracto servido por el buscador** y va marcada así en cada punto.
+- **`3050-G2`** — **No se sondeó el plano bajo `norton`, `waterlow` ni `EMINA`** en las verticales: se midió
+  `braden` y sólo `braden`.
+- **`3050-G3`** — **De las 19 cabezas de la sonda sin comillas se descargaron 3.** El mecanismo del
+  sobreconteo queda probado; **el recuento exacto de falsos, no.**
+- **`3050-G4`** — **La penalización del «25 % del MBU bajo Hospital IQR desde CY 2028» es de fuente
+  comercial y NO se pudo contrastar contra CMS.** No se publica como dato.
+- **`3050-G5`** — **Las dos reglas de tarifa japonesas se leyeron en INGLÉS y por vía académica**, no en el
+  MHLW ni en japonés. Mismo hueco que `3049-G4`.
+- **`3050-G6`** — **La columna *Región* de `agents/top.md` se INFIERE** del nombre o afiliación del titular
+  cuando el repo no la declara. **Es inferencia, no medición.**
+- **`3050-G7`** — **La muestra de 13 repos se eligió A MANO** sobre 16 sondas. No es censo exhaustivo.
+- **`3050-G8`** — 🔴 **REFORMULADO, no heredado: el texto primario LATAM está identificado, fechado y
+  direccionado, y la política de red de la sesión RECHAZA los hosts** (`www.minsal.cl`,
+  `proqualis.fiocruz.br`: `connect_rejected` HTTP 403; `www.internationalguideline.com`: no resuelve).
+  **Deja de ser deuda de investigación y pasa a ser restricción de entorno.**
+- **`3050-G9`** — 🥇 **Y una observación sobre el propio instrumento, que `3046-G10` pedía contar:
+  `www.minsal.cl` devuelve `connect_rejected` HTTP 403 por `curl` y `ENOTFOUND` por `WebFetch`.
+  EL MISMO HOST, DOS CLASES DE ERROR DISTINTAS.** ⇒ **la clase de error no es una propiedad del host: es
+  una propiedad del instrumento, y esta KB no puede inferir existencia a partir de ella.**
+
+### 5. Nominación para `c51`, con su propia comprobación y SIN afirmar virginidad
+
+> `3049-R1`: la afirmación de virginidad de una nominación **no es un dato**. Así que aquí no se afirma.
+
+**Candidato PRIMERO: el plano de la CAÍDA DEL PACIENTE HOSPITALIZADO (*inpatient falls*).** Es el hermano
+exacto de este plano y por eso es el experimento correcto: **también está en `PSI 90`, también tiene eCQM de
+*Hospital Harm*, también tiene escala de cribado con nombre propio (Morse, STRATIFY) y también es
+observacional.** ⇒ **La hipótesis de la §3 predice tier abierto POBRE pese a deber caro. Si sale RICO, la
+hipótesis muere en su primera salida, que es lo que se busca.**
+**Comprobación que `c51` debe hacer ANTES de censar nada, y que este pase NO ha hecho y lo dice:**
+**medir `morse fall scale` y `"fall risk"` en los ocho ficheros compilados con `\b`, y correr las sondas
+ENTRE COMILLAS** (`3050-R6`) **para no heredar el sobreconteo que este pase acaba de descubrir.**
+**Medido ya aquí para que `c51` no lo re-mida: NADA. Ni `morse`, ni `STRATIFY`, ni `fall scale` se han
+sondeado en este pase. Se nombran sin medir y se dice.**
+**Candidato segundo: `nutrición parenteral`** (29 repos, cabezas sin leer) — **nominado por `c48`, no
+pagado por `c49` ni por `c50`. Tercera vez que se aplaza; si `c51` tampoco lo paga, conviene retirarlo.**

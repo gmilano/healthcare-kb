@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🧩 Patrones de composición — Healthcare
@@ -6126,3 +6126,89 @@ Tres errores que este pase midió y que cuestan un pase entero:
 3. **Creerse la nominación heredada.** `c48` declaró virgen un plano que `c45` había llenado bajo otro nombre.
    ⇒ **grepear TODOS los nombres clínicos del plano antes de gastar una búsqueda**; cuesta un minuto y aquí
    salvó el pase.
+
+## P153 — 🇺🇸 North America: no vendas un estadificador, vende **la capa de evidencia de `CMS826`**
+
+**Por qué.** Medido en `c50`: el deber de EE. UU. es **caro y electrónico** (HAC / `PSI 03` → **1 % de los
+ingresos Medicare**, ~25 % de hospitales penalizados; eCQM **`CMS826v3` «Hospital Harm – Pressure
+Injury»** para el año de medición 2026). **El hospital lo cumple porque Epic u Oracle calculan la medida
+sobre su propio dato** ⇒ **un modelo de estadificación no entra; la defensa de la cifra sí.**
+
+**Receta concreta.**
+1. **Ancla la especificación, no la reimplementes.** Parte del `Measure-CMS826HHPIFHIR.json` publicado en
+   el registro FHIR de eCQI (`packages2.fhir.org`). **Es el contrato del numerador y del denominador.**
+2. **Extrae el dato con lo que ya es permisivo.** `maziyarpanahi/openmed` (Apache-2.0, ~6.300★) hace **NER
+   clínico y de-identificación de PHI *local-first***: pásale la **nota de enfermería** y saca la mención
+   de estadio y de localización **sin sacar PHI de la red del hospital**.
+3. **Reconcilia nota ↔ estadio ↔ numerador.** Por cada caso que `CMS826` cuenta, produce el trío
+   *(nota que lo soporta, estadio NPIAP citado con su designación de categoría, instante de la
+   observación)*. **Ésta es la pieza que no existe en ningún repo medido.**
+4. **Cita la norma, no la empotres.** La guía internacional 4.ª ed. **prohíbe reimprimir** el texto y
+   **permite usar las declaraciones con su designación de categoría**: guarda **la designación y la
+   referencia**, nunca el párrafo.
+5. **Audita la licencia antes de incorporar nada** con `compose/code/c50-el-alcance-del-diff/`.
+
+**Lo que NO hay que hacer:** partir de `SOCR/PressureInjuryPrediction` (**LGPL-3.0**, 7.652 B) creyendo que
+es permisivo porque es universitario. **Es copyleft débil: enlazable, no incorporable.**
+
+## P154 — 🇯🇵 APAC: **el comprador ya existe, tiene nombre y está en plantilla desde 2006**
+
+**Por qué.** `c50` midió el deber financiero más antiguo del plano en cualquier industria de esta KB:
+**desde octubre de 2002** la tarifa japonesa descuenta **50 ¥ por paciente y día** salvo que exista un
+**equipo especialista en úlcera por presión con médicos y enfermeras** (**99 % de hospitales lo
+constituyó**), y **desde 2006** un complemento de alto riesgo exige un **gestor de úlceras por presión
+dedicado**. ⇒ **No hay que crear el presupuesto ni convencer al clínico: el rol está financiado.**
+
+**Receta concreta.**
+1. **Entra por el repo que ya hizo ese trabajo y es invisible:**
+   `SuyamaCorporation/braden-pressure-ulcer-risk-assessment`. 🔴 **No tiene fichero de licencia** ⇒
+   **el primer entregable del engagement es pedir licencia al titular**, no escribir código.
+2. **Busca en japonés o no encuentras nada.** La sonda **`褥瘡`** devuelve 3 repos y fue la única que lo
+   sacó; `braden in:name` (**1.397 repos**) **nunca** lo devuelve, en ningún orden.
+3. **Compón el instrumento con el único adoptable del plano:** `JH-Kxx/Ulcer-Prevention-AI-System`
+   (**MIT, 1.065 B, 2★**) para la predicción de riesgo, y **añádele los tests que no tiene** — es lo que
+   `45-P4` lleva seis pases señalando como ausente.
+4. **Entrega al rol, no al hospital:** el informe que el *gestor de úlceras por presión* necesita para
+   justificar el complemento de tarifa.
+
+## P155 — 🇨🇱🇧🇷 LATAM: **la pauta es de este mes, el código ya está escrito y le falta la licencia**
+
+**Por qué.** Es el único plano-región de `c50` donde **hay deber reciente, hay código local fresco y no hay
+nada adoptable** — así que es donde se fija posición más barato.
+
+**Receta concreta.**
+1. **Ancla normativo:** Chile, **Minsal `NT234` + Pauta de Chequeo LPP (PDF de diciembre de 2026)**, con
+   **pesquisa precoz y notificación oportuna**, y las **LPP declaradas primera causa de eventos adversos
+   asociados a los cuidados**. Brasil: **ANVISA `RDC 36/2013`** (los **NSP** notifican al **SNVS**) **+
+   `Nota Técnica GVIMS/GGTES nº 05/2023`**, con indicadores de **protocolo implantado** y **conformidad de
+   la evaluación de riesgo**. ⚠️ **Los dos PDF están identificados y fechados pero NO LEÍDOS: los hosts los
+   rechaza la red de la sesión (`3050-G8`). Léelos antes de construir.**
+2. **Base de código:** `yamilemr/Inteligencia-Artificial-para-el-Analisis-de-Imagenes-de-Ulceras-por-Presion`
+   (**MIT, 1.074 B, `726b671c89e7`**) — **el único permisivo del plano en español.**
+3. **Cosecha lo que se movió esta semana y PÍDELES LICENCIA:** `jmmasen/predi-udd` (2026-12-23),
+   `NmFuenzalida/lpp-predict` (2026-11-27), `Lucasmrqpcl/sistema-ia-lesao-por-pressao1` (2026-12-16),
+   `mariacguimaraes/pele-em-acao` (2026-12-15). 🔴 **Ninguno tiene fichero de licencia: ahí está el trabajo
+   de integración, y es jurídico antes que técnico.**
+4. **Salida:** la **pauta de chequeo `NT234` convertida en cálculo**, emitiendo la notificación que la
+   norma chilena pide y el indicador que la evaluación brasileña puntúa.
+
+## P156 — ⛔ Anti-patrón: **no confundas «la sonda devuelve cero» con «el artefacto no existe»**
+
+`c50` lo demostró tres veces en un pase y cada una por un mecanismo distinto:
+
+1. **El captor por apellido.** `braden in:name` = **1.397 repos**; **10/10 son el apellido Braden en los dos
+   órdenes** (estrellas y fecha). El Braden clínico del plano **está en el índice** —direccionado a pelo,
+   `total_count = 1`— **y ningún top-10 lo alcanza jamás.** ⇒ **una sonda cuyo término es un apellido común
+   mide el apellido.**
+2. **El captor por término obsoleto.** El NPIAP **renombró** la entidad de *ulcer* a *injury* en **2016** y
+   la 4.ª edición (2026) lo confirma. `pressure ulcer` y `pressure injury` devuelven **intersección 0/10**.
+   ⇒ **sondea SIEMPRE los dos términos, y el oficialmente correcto puede tener PEOR precisión** (3 de sus
+   10 cabezas son otras lesiones: renal aguda, craneal, exoesqueleto).
+3. **El sobreconteo del AND de tokens.** `pressure ulcer org:openmrs` = **19**;
+   `"pressure ulcer" org:openmrs` = **0**. ⇒ **pon COMILLAS o estás contando ficheros donde «presión» es
+   arterial y «úlcera» es péptica.**
+
+**Y el corolario de método, que es lo que esta KB debe llevarse:** antes de aplicar el canal `ls-tree` sobre
+calculadoras generales, **pregunta si el instrumento del plano se alimenta de una ANALÍTICA o de una
+OBSERVACIÓN.** Braden son **seis subescalas observadas a pie de cama**: por eso **1.278 ficheros de siete
+calculadoras devolvieron 0 rutas** (`3050-R1`). **El canal que funcionó en `c48` y `c49` no es general.**

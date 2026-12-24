@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🎯 Agentes AI — Healthcare
@@ -3015,3 +3015,39 @@ prescripción verificada en pocas celdas.**
 **dos son infraestructura fuera de plano** (`openmed`, y el índice sin licencia), **tres no tienen fichero de
 licencia**, **una es copyleft fuerte**, **una lleva once años muerta** y **una es un mockup declarado**.
 **No se rellena: el plano es así, y el porqué está medido en `intel/market.md` — no hay obligado.**
+
+## Pase 2026-12-24 (`c50`) — plano de la **ÚLCERA / LESIÓN POR PRESIÓN**: el plano con el OBLIGADO más antiguo, más caro y mejor nombrado de esta KB — y **un solo repo adoptable**, exactamente los mismos que la deshidratación, que no tiene obligado ninguno
+
+> Plano elegido **para REFUTAR `45-P4`** (cinco confirmaciones de que no hay estadificador NPIAP
+> permisivo, vivo y con tests), con el canal `ls-tree` que `c49` nominó. **El canal falló: ver `50-P1`.**
+> Existencia: **13/13 vivos** con `git ls-remote --symref --exit-code`; **3/3 controles inventados muertos**
+> (`npiap/braden-stager-official`, `epuap/pressure-injury-mcp`, `globant/upp-agent-c50`).
+> Licencia **leída por bytes** vía `raw.githubusercontent.com` en **6 grafías de raíz** (`LICENSE`,
+> `.md`, `.txt`, `COPYING`, `LICENCE`, `.rst`); **nunca por el badge de la API**.
+> **31.º pase sin ejecutar código de terceros** (leer bytes y rutas no es ejecutar).
+
+| Nombre | Licencia (bytes, sha256-12) | Descripción | Stars | Último push | Región |
+|--------|------------------------------|-------------|-------|-------------|--------|
+| [JH-Kxx/Ulcer-Prevention-AI-System](https://github.com/JH-Kxx/Ulcer-Prevention-AI-System) | MIT (**1.065 B**, `5ad8ceea8347`) | 🥇 **EL ÚNICO activo del plano que es a la vez permisivo, ≥2★ y empujado en 12 meses.** Sistema de prevención con predicción de riesgo. **Es el único que pasa el listón de `50-P4`, y por eso ese listón mató la hipótesis `H-c49`** | 2 | 2026-06-11 | APAC |
+| [yunvleetp/Pressure-Ulcer-Staging-pytorch](https://github.com/yunvleetp/Pressure-Ulcer-Staging-pytorch) | Apache-2.0 (**11.357 B**, `c71d239df917`) | 🥇🥇 **EL estadificador permisivo que `45-P4` lleva cinco pases declarando inexistente — y EXISTE.** Clasificación por estadios con PyTorch. 🔴 **No lo refuta del todo: 0★ y sin push desde 2023-06-12**, así que falla «vivo» y «con tests», no «permisivo». **`45-P4` sobrevive por los calificativos, no por el hecho** | 0 | 2023-06-12 | Global |
+| [SOCR/PressureInjuryPrediction](https://github.com/SOCR/PressureInjuryPrediction) | 🔶 LGPL-3.0 (**7.652 B**, `e3a994d82e64`) | Predicción de lesión por presión del *Statistics Online Computational Resource* (Univ. de Michigan). **El repo con más tracción del plano y es COPYLEFT débil** ⇒ enlazable, no incorporable sin ceder | 7 | 2022-02-23 | North America |
+| [FU-MedicalAI/PIID](https://github.com/FU-MedicalAI/PIID) | 🔴 **SIN FICHERO DE LICENCIA** (404 en las 6 grafías) | Dataset/modelo de imagen de lesión por presión (Univ. Fudan). **Segundo en tracción del plano y legalmente no reutilizable** | 6 | 2022-06-16 | APAC |
+| [VHAINNOVATIONS/GE-Pressure-Ulcer](https://github.com/VHAINNOVATIONS/GE-Pressure-Ulcer) | Apache-2.0 (**11.323 B**, `6dc0e068dcf3`) ⚠️ **variante** | Herramienta del *Veterans Health Administration* de EE. UU. **Sus TÉRMINOS son palabra-idénticos a la forma canónica (1.413 palabras), pero NO byte-idénticos: 10.144 B frente a 10.177 B.** Los 33 B son RE-FLUJO (espaciado) y el byte restante, apéndice. Es el caso que corrige la herramienta de flota — ver `compose/code/c50-el-alcance-del-diff/` | 4 | 2022-03-13 | North America |
+| [khairesachin101-Rock/smart-bedsore-monitoring](https://github.com/khairesachin101-Rock/smart-bedsore-monitoring) | MIT (**1.077 B**, `2323f238fb30`) | Monitorización por sensores de presión para prevención. Sonda `bedsore`, no aparece bajo `pressure ulcer` ni `pressure injury` | 1 | 2026-05-17 | APAC |
+| [Yinqilun/wSTP-wound-classification](https://github.com/Yinqilun/wSTP-wound-classification) | MIT (**1.066 B**, `797837d87b64`) | Clasificación de heridas. **Único resultado de `wound staging deep learning` (1 repo en todo GitHub)** | 1 | 2026-07-06 | APAC |
+| [mahyarmohammadlou/Pressure-Ulcer-Risk-Model](https://github.com/mahyarmohammadlou/Pressure-Ulcer-Risk-Model) | MIT (**1.075 B**, `c28548e92dbe`) | Modelo de riesgo. **El único repo con licencia permisiva que aparece a la vez en las sondas `braden scale` y `bedsore`** | 1 | 2025-10-01 | EMEA |
+| [yamilemr/Inteligencia-Artificial-para-el-Analisis-de-Imagenes-de-Ulceras-por-Presion](https://github.com/yamilemr/Inteligencia-Artificial-para-el-Analisis-de-Imagenes-de-Ulceras-por-Presion) | MIT (**1.074 B**, `726b671c89e7`) | 🥇 **El activo LATAM del plano, y es el repo permisivo mejor colocado en español.** Análisis de imágenes de UPP. **Invisible a TODA sonda en inglés** | 1 | 2026-09-01 | LATAM |
+| [Barlassen/Sorbed](https://github.com/Barlassen/Sorbed) | Apache-2.0 (**11.344 B**, `e3caa174e28d`) ⚠️ **variante** | Prevención de úlceras. 🔑 **El caso más instructivo de la flota: sus términos miden 10.177 B, EXACTAMENTE lo mismo que la forma canónica, y aun así 21 CARACTERES DIFIEREN.** La longitud en bytes coincide y el texto no | 1 | 2026-12-05 | Global |
+| [SuyamaCorporation/braden-pressure-ulcer-risk-assessment](https://github.com/SuyamaCorporation/braden-pressure-ulcer-risk-assessment) | 🔴 **SIN FICHERO DE LICENCIA** | 🥇🥇🥇 **La prueba del fallo de canal, y es demoledora: lleva `braden` EN EL NOMBRE y es INALCANZABLE.** Sólo apareció por la sonda japonesa **褥瘡**. Direccionado a pelo, `search/repositories` lo devuelve (`total_count=1`): **está en el índice y ninguna sonda por nombre llega a él** | 0 | 2026-11-21 | APAC |
+| [ajlarasljanin/pressure-ulcer-stage-classification-computer-vision](https://github.com/ajlarasljanin/pressure-ulcer-stage-classification-computer-vision) | 🔴 **SIN FICHERO DE LICENCIA** | Estadificación por visión por computador. **Apareció por la sonda `decubitus` (8 repos), no por las dos principales** | 0 | 2026-10-29 | EMEA |
+| [xj61195008/XGBoost-ML-for-predicting-ICU-pressure-injury](https://github.com/xj61195008/XGBoost-ML-for-predicting-ICU-pressure-injury) | 🔴 **SIN FICHERO DE LICENCIA** | Predicción en UCI con XGBoost. **Empujado el 2026-12-22, dos días antes de este pase: es el artefacto más fresco del plano** | 1 | 2026-12-22 | APAC |
+
+🔴 **Lectura honesta de la tabla, y es el titular del pase: de trece filas, UNA es adoptable por un
+engagement** (`JH-Kxx`, y con 2★). **Cuatro no tienen fichero de licencia (30,8 %)**, **una es copyleft
+débil**, **dos llevan más de tres años sin push** y **dos Apache-2.0 son variantes de la forma canónica.**
+**Es exactamente el mismo recuento de adoptables que midió `c49` para la deshidratación — un plano SIN
+obligado — y este plano tiene el obligado más caro de la KB. Ver `50-P4` en `intel/trends.md`.**
+
+⚠️ **Hueco declarado `3050-G6`: la columna *Región* se INFIERE** del nombre o la afiliación del titular
+cuando el repo no la declara (`JUNHYEOK`→APAC, `Yamile Montecinos`→LATAM, `Fudan`→APAC, `VHA`→North America,
+`Suyama`→APAC). **Es inferencia, no dato, y se marca como tal en vez de presentarse como medición.**

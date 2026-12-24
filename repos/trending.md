@@ -1,12 +1,72 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📈 Repos trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
+
+## 2026-12-24 (c50) — 🥇🥇🥇 **la longitud en bytes de una licencia es inútil en LAS DOS direcciones: 10.177 B = 10.177 B con 21 caracteres distintos, y 10.144 B ≠ 10.177 B con 1.413 palabras idénticas**
+
+> **Este pase paga la deuda de flota nº 4 de `financial` p46 («correr el word diff, no el contador de
+> bytes») y la CORRIGE: el diff de p46 compara el fichero entero y por eso marca REWORDED a licencias cuyos
+> términos son palabra-idénticos.** Herramienta nueva: `compose/code/c50-el-alcance-del-diff/`.
+
+### 🥇🥇🥇 La constante de `c49` se CONFIRMA exactamente, y después se queda corta
+
+`c49` publicó: **Apache-2.0 = 11.357 B con apéndice y 10.177 B sin él.** Medido otra vez, en bytes, sobre
+tres ficheros reales de este plano:
+
+| Repo | Fichero completo | **Términos operativos** | Palabras de términos | Verdicto ACOTADO |
+|---|---|---|---|---|
+| `yunvleetp/Pressure-Ulcer-Staging-pytorch` | **11.357 B** `c71d239df917` | **10.177 B** | **1.413** | — (forma canónica) |
+| `VHAINNOVATIONS/GE-Pressure-Ulcer` | **11.323 B** `6dc0e068dcf3` | **10.144 B** | **1.413** | **REFLOWED** + apéndice re-estilado |
+| `Barlassen/Sorbed` | **11.344 B** `e3caa174e28d` | **10.177 B** | **1.413** | **REFLOWED** + `APPENDIX_FILLED` |
+
+✅ **`11.357` y `10.177` reproducen al byte.** La constante de `c49` es correcta y es la quinta
+reproducción independiente de la flota del hash `c71d239df917`.
+
+🔴 **Y aquí la parte nueva, que es la que importa:**
+
+1. **`Sorbed` mide 10.177 B de términos, EXACTAMENTE igual que la forma canónica — y 21 caracteres
+   difieren.** (Offset 5259: donde la canónica tiene `\n` y espacios, `Sorbed` tiene un espacio y texto.)
+   ⇒ **Longitud igual NO implica texto igual.**
+2. **`GE` mide 10.144 B, 33 B menos — y sus 1.413 palabras son idénticas una por una.**
+   ⇒ **Longitud distinta NO implica términos distintos.**
+3. ⇒ 🥇🥇🥇 **`3050-R3`: el contador de bytes es desinformativo en LAS DOS DIRECCIONES.** Es la misma forma
+   que `46-P0` demostró en `financial` para el recuento de lemas («no informa ni en presencia ni en
+   ausencia»), ahora probada para un instrumento distinto. **El invariante de una licencia no es su
+   longitud ni su hash: es el RECUENTO DE PALABRAS DE SUS TÉRMINOS OPERATIVOS — 1.413 para Apache-2.0.**
+
+### 🥇🥇 Dos falsos positivos de la herramienta de flota, encontrados y corregidos
+
+El `word diff` de `financial` p46, aplicado **al fichero entero**, declara **`GE` y `Sorbed` REWORDED**:
+
+- `GE`: `[]`→`{}`, `[yyyy]`→`{yyyy}`, `[name of copyright owner]`→`{name of copyright owner}`
+- `Sorbed`: `[yyyy] [name of copyright owner]` → `2026 Ariorad Moniri`
+
+🔑 **Los dos cambios están ENTEROS en el apéndice, que es la parte que la propia licencia te MANDA
+rellenar.** Acotado a los términos operativos, **las departures caen a CERO en ambos** ⇒ **los dos
+verdictos REWORDED eran FALSOS POSITIVOS.** `attestix` (el hallazgo real de p46) **sigue siendo verdadero
+positivo**: sus tres departures estaban en **§4(d)** y en las cláusulas *submitted/received*, **dentro de
+los términos**. ⇒ **`3050-R4`: un diff de licencia sin ALCANCE convierte «rellené el copyright como se me
+indica» en «alteró la licencia».**
+
+### El banco adversarial, y esta vez falló el FIXTURE, no la puerta
+
+**8/8 casos correctos**, pero con dos sorpresas que se declaran:
+
+- 🔴 **Un fixture plantado era un NO-OP silencioso.** `re.sub(r'\n(?=\S)', ...)` no casó **ni una vez**:
+  en esta licencia **todo `\n` va seguido de ESPACIOS**, nunca de `\S`. El banco daba «IDENTICAL» y parecía
+  un fallo de la puerta. **Era el fixture.** Corregido a `r'\n +'` ⇒ 10.177 B → 9.190 B y **REFLOWED**.
+- 🔴 **Dos «fallos» del banco eran EXPECTATIVAS equivocadas, no fallos del instrumento** (el caso `Sorbed`
+  es REFLOWED de verdad, aunque la longitud coincida).
+- ⇒ **`3050-R5`: se rompe la racha de cuatro pases de flota cuya puerta falló su propio test adversarial —
+  pero sólo porque el fallo se MUDÓ a la capa de fixtures, donde es MÁS difícil de ver, porque un fixture
+  no-op no da error: da el verdicto correcto por la razón equivocada.** Todo banco necesita afirmar que su
+  defecto plantado **cambió el fichero**, y el de este pase lo hace con un `assert`.
 
 ## 2026-12-23 (c49) — 🥇🥇🥇 **la constante de licencia que esta KB publica se CONFIRMA y se PARTE en el mismo pase: Apache-2.0 vale 11.357 B con apéndice y 10.177 B sin él, y el apéndice no es parte de los términos**
 

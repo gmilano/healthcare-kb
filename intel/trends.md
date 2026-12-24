@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📡 Tendencias — Healthcare
@@ -7260,3 +7260,88 @@ primera vez, **al esquema de identificadores de la propia KB** y no al vocabular
   apuntando a **la mitad de los 1,9 M de médicos de la región para finales de 2027**; y como frenos,
   **capital temprano limitado, regulación fragmentada, desconfianza y falta de capacidad de cómputo**.
   **Sin líder dominante.**
+
+## Pase 2026-12-24 (`c50`) — tendencias de industria y del plano de la **ÚLCERA / LESIÓN POR PRESIÓN**: la tesis con la que cerró `c49` muere en su primera réplica, y el instrumento de búsqueda de esta KB resulta contar de más
+
+> Sobre sellado **antes de la primera búsqueda on-plane**: `compose/predictions_c50.md`,
+> **7.644 B**, `sha256-12 eaf1c402793c`, commit propio **`544a662`**. **Puntero avanzado antes de buscar
+> (21.ª vez consecutiva).** Verificado `cmp`-idéntico al cierre.
+
+### 🎯 Marcador: **6 ACIERTO · 2 REFUTADA · 1 PARTIDA · 1 PARCIAL (2/4)**
+
+| id | predicción (resumen) | resultado |
+|---|---|---|
+| `50-P1` | el canal `ls-tree` encuentra Braden en `medical-calc-mcp` | 🔴 **REFUTADA** — 560 ficheros, **0** rutas; y **0** en las otras seis (1.278 ficheros) |
+| `50-P2` | suelo asimétrico: sin ≥6 `ls-tree`, `50-P1` es VOID | ✅ **PAGADO** — 7 calculadoras registradas por nombre ⇒ `50-P1` **puntúa** |
+| `50-P3` | el término nuevo devuelve cabezas distintas | ✅ **ACIERTO máximo** — intersección **0/10** (el falsador era ≥8/10) |
+| `50-P4` | ≥3 repos permisivos, ≥2★ y vivos (H-`c49`) | 🔴 **REFUTADA** — **exactamente 1** ⇒ **`H-c49` cae** |
+| `50-P5` | el captor de `braden` es un apellido | ✅ **ACIERTO** — **10/10 en los dos órdenes**, sobre 1.397 repos |
+| `50-P6` | constante de licencia + ≥1 variante que sólo el word diff ve | 🟡 **PARTIDA** — Apache **11.357 B/`c71d239df917` al byte**; **MIT rompe el suelo: 1.065 y 1.066 B** |
+| `50-P7` | ≥30 % sin fichero de licencia | ✅ **ACIERTO justo** — **4/13 = 30,8 %** |
+| `50-P8` | 15.º censo por bytes con ≥1 desacuerdo badge↔bytes | ✅ **ACIERTO** — **tres badges `Apache-2.0`, tres longitudes y tres hashes** |
+| `50-P9` | ningún texto normativo primario (10.º pase) | ✅ **ACIERTO, y es la mala noticia** — pero el diagnóstico cambia (ver `3050-G8`) |
+| `50-P10` | NA=penalización · EMEA=norma · APAC=dispositivo · LATAM=nada | 🟡 **2/4** — NA ✅, EMEA ✅ (cogobernada), **APAC pone el DEBER MÁS ANTIGUO, no el dispositivo** ❌, **LATAM pone el CÓDIGO** ❌ |
+
+🥇🥇🥇 **META-LECTURA, y confirma `46-R1` de `financial`: las dos REFUTADAS y la PARTIDA son las únicas que
+enseñaron algo.** Los seis aciertos fueron sobre presencia o ausencia y **no movieron ninguna tesis**.
+`50-P4` mató una hipótesis heredada; `50-P1` cerró un canal que dos pases daban por bueno; `50-P6` corrigió
+una constante publicada. ⇒ **`3050-R7`: el suelo asimétrico (`50-P2`) funcionó exactamente como `financial`
+prometió — prohibió el «no encontré nada» y obligó a enseñar la aljaba, y por eso una refutación cuenta
+como medición en vez de como silencio. Se mantiene en `c51`.**
+
+### 🔴 `3050-R6` — el hallazgo que obliga a releer las cifras de esta KB
+
+**`search/code` sin comillas es un AND de tokens, no una búsqueda de frase.** `pressure ulcer org:openmrs`
+→ **19**; `"pressure ulcer" org:openmrs` → **0**. Descargados tres de los ficheros «con hit» (HTTP 200):
+**cero apariciones del término**; en `mapping.csv`, `pressure` son **tres presiones arteriales** y `ulcer`
+**once úlceras pépticas**. ⇒ **Cualquier `total_count` de dos palabras sin comillas publicado por esta KB
+es un sobreconteo de tamaño desconocido, `c48` incluido.**
+
+### 🥇🥇 `3050-R3` — el contador de bytes es desinformativo en LAS DOS direcciones
+
+- `Barlassen/Sorbed`: términos **10.177 B** = canónica **10.177 B**, y **21 caracteres difieren**.
+- `VHAINNOVATIONS/GE-Pressure-Ulcer`: términos **10.144 B** ≠ 10.177 B, y **1.413 palabras idénticas**.
+- ⇒ **el invariante es el RECUENTO DE PALABRAS DE LOS TÉRMINOS OPERATIVOS: 1.413 para Apache-2.0.**
+  La herramienta vive en `compose/code/c50-el-alcance-del-diff/` y **corrige la deuda de flota nº 4**.
+
+### 🔴 `3050-R5` — la racha de puertas que fallan su propio test se rompe, pero por mudanza
+
+**Cuatro pases de flota seguidos tuvieron una puerta que falló su test adversarial en la primera ejecución.
+Esta no falló: 8/8.** Pero **un fixture plantado era un NO-OP silencioso** (`r'\n(?=\S)'` no casó ni una
+vez porque en esta licencia todo `\n` va seguido de espacios) **y dos «fallos» del banco eran expectativas
+equivocadas, no fallos del instrumento.** ⇒ **El fallo se mudó a la capa de fixtures, donde es MÁS difícil
+de ver: un fixture no-op no da error, da el verdicto correcto por la razón equivocada.** Todo defecto
+plantado debe afirmar con `assert` que **cambió el fichero**; el de este pase lo hace.
+
+### Tendencias de industria, medidas con las búsquedas que el prompt exige
+
+- **El sector declara cerrada la era del piloto, y esta vez con dinero detrás.** PNC: inversión en salud
+  digital de **4.000 M USD en Q1 2026, +33 % interanual**. AMA: **81 % de médicos** usando IA
+  profesionalmente. Comisión Europea: **94 %** de proveedores usando o planeando. HIMSS APAC: **46 %**
+  arrancó en 12 meses y **67 %** cita el coste. Menlo Ventures: **22 %** de organizaciones con IA de
+  dominio (sistemas **27 %**). **Se publican por separado porque no miden lo mismo.**
+- 🔴 **La contradicción del año sigue sin resolverse y este plano la ilustra entera:** sólo **~30 %** de las
+  pruebas de concepto de APAC llegan a clínica viva. **Aquí: un deber de 24 años en Japón, cinco repos, y
+  el mejor a 2★ sin tests.**
+- **De «aprobar el modelo» a «gobernar el despliegue», en las cuatro regiones.** **UE:** AI Act con el
+  cuello de botella en gobernanza, plantilla e integración, y *shadow AI* como riesgo explícito; informe de
+  preparación de la OMS-Europa (2026). **EE. UU.:** orden ejecutiva de **dic-2025** hacia un estándar
+  nacional **«mínimamente gravoso»** y *task force* del DOJ para impugnar leyes estatales, con la guía FDA
+  de software con IA **todavía sin finalizar** ⇒ **desregulación federal agresiva contra regulación estatal
+  acelerada**. **Corea del Sur:** Ley Básica de IA **en vigor desde enero de 2026**. **Singapur:** asigna
+  **responsabilidad**, no aprueba producto. **China:** codifica IA médica y responsabilidad de plataforma.
+- 🥇 **El dato estructural que importa a un estudio, y este plano lo confirma en bruto:** la Comisión mapea
+  **690 proveedores de salud digital — 196 en la EU27 frente a 345 en EE. UU.**, con los europeos
+  concentrados en health IT nuclear y administrativo y **poco presentes en IA**. **En este plano EMEA
+  cogobierna la NORMA y aporta dos repos, ninguno con 2★.** ⇒ **el hueco europeo es de OFERTA.**
+- **Y el eje que de verdad gobierna la adopción, según las cuatro regiones: la RESPONSABILIDAD.** Singapur
+  la asigna, China la codifica para plataformas, Brasil **no tiene marco unificado** y la incertidumbre
+  sobre responsabilidad se cita como freno, y en APAC **el miedo a la responsabilidad aparece citado como
+  barrera donde el marco no es claro.** 🔑 **Es el mismo eje que `financial` `p46` midió en pagos y que
+  `legal` `p49` midió en adjudicación. Tercera industria consecutiva de la flota en la que el cuello de
+  botella no es el modelo ni la norma: es QUIÉN RESPONDE.**
+- **LATAM, medido y sin adornos:** ministerios de **Argentina, Brasil, Chile y Colombia** con iniciativas;
+  **Google y Microsoft** arrancando con agencias y hospitales; mercado estimado por IMARC en **0,59 B USD
+  (2025) → 4,43 B USD (2034)**; frenos: **capital temprano limitado, regulación fragmentada, desconfianza y
+  falta de cómputo**. **Sin líder dominante** — y en este plano **la región más activa de la semana y la
+  menos adoptable: ~19 repos en español y portugués, ninguno con licencia.**

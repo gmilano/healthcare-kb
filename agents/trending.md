@@ -1,13 +1,65 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📈 Agentes trending — Healthcare
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
+
+## 2026-12-24 (c50) — 🥇🥇🥇 **un repo puede llevar la palabra buscada EN SU PROPIO NOMBRE y ser inalcanzable: `braden in:name` devuelve 1.397 repos, el apellido gana en los dos órdenes, y el único Braden clínico del plano sólo aparece buscando en japonés**
+
+> Plano: **úlcera / lesión por presión.** Sobre sellado antes de buscar: `compose/predictions_c50.md`
+> (**7.644 B**, `sha256-12 eaf1c402793c`, commit propio `544a662`).
+
+### 🥇🥇🥇 El fallo de canal, demostrado en un solo repo
+
+`SuyamaCorporation/braden-pressure-ulcer-risk-assessment` **lleva `braden` en el nombre, es del plano, y
+ninguna sonda por nombre llega a él.** Medido:
+
+- `braden in:name` → **1.397 repos**. Ordenado **por estrellas**: 10/10 son el **apellido Braden**
+  (`braden-w/whispering` 289★ y **archivado**, `Braden1996`, `bradeneast`, `BradenEverson`, `braden-cloud`).
+  Ordenado **por fecha**: **otra vez 10/10 apellido**, todos a 0★.
+- ⇒ **El captor no se esquiva cambiando el orden.** El apellido es más numeroso que la escala clínica en
+  todo el índice, así que **ningún top-10 de esa sonda contiene jamás un Braden clínico.**
+- Direccionado a pelo (`repo:SuyamaCorporation/braden-pressure-ulcer-risk-assessment`),
+  `search/repositories` lo devuelve: **`total_count = 1`.** 🔑 **Está en el índice. Es direccionable sólo
+  si ya sabes su nombre.** Apareció por la sonda **`褥瘡`** (japonés), que da **3 repos**.
+- 🥇 **Y el captor de esa sonda japonesa es el más extremo medido por esta KB:**
+  `Dujltqzv/Some-Many-Books`, **27.779★**, una colección de libros que contiene la palabra.
+  **1 de 3 resultados concentra el 100 % de la masa de estrellas y no es del plano.**
+
+⇒ **`3050-R2`: «la sonda devuelve cero» y «el artefacto no existe» son afirmaciones distintas, y esta KB
+las ha venido confundiendo durante cinco pases** (`45-P4`). **Una sonda cuyo término es también un apellido
+común no mide el mundo: mide el apellido.**
+
+### 🥇🥇 La captura es específica del idioma — y esta vez el idioma capturado es el de la KB
+
+`c49` midió que la captura de palabra es específica del idioma. **`c50` lo reproduce dentro de casa:**
+`HAC` (*Hospital-Acquired Condition*, el programa que PENALIZA este plano en EE. UU.) da **503 hits como
+subcadena y 21 con frontera de palabra** en los ocho ficheros compilados. **482 de 503 = 95,8 % los captura
+el verbo español `hacer`** (`hace`, `hacia`, `hacen`). ⇒ **Un acrónimo clínico de tres letras es incensable
+en una KB escrita en español si no se ancla con `\b`.**
+
+### Lo que se movió esta semana, en lesión por presión
+
+- **`xj61195008/XGBoost-ML-for-predicting-ICU-pressure-injury`** — push **2026-12-22**, dos días antes de
+  este pase. **Sin fichero de licencia.** Es el artefacto más fresco del plano.
+- **`Barlassen/Sorbed`** — push **2026-12-05**, Apache-2.0 **11.344 B**. Variante.
+- **`naenalie/kasur-angin`** (MIT, 2026-12-13) — *«colchón de aire»* en indonesio. **Sexta lengua del plano**
+  y sólo aparece bajo `pressure injury license:mit`.
+- **`jmmasen/predi-udd`** — push **2026-12-23, ayer**, sonda `úlcera por presión`, 0★, sin licencia.
+- **`nisanuraltayy/tipeval-tr`** (MIT, 2026-12-05) — turco, séptima lengua.
+
+### ⛔ Capa de corrección — lo que el término NUEVO devuelve y NO es de este plano
+
+**El término oficialmente correcto tiene PEOR precisión que el obsoleto en la rodaja permisiva.** De las
+10 cabezas de `pressure injury`, **3 son otras lesiones**: `HST.953-AKI-Prediction` (lesión renal aguda),
+`TILTomorrow` (traumatismo craneal), `Cybathlon-2020-Powered-Exoskeleton-Race`. Y el **único** Apache-2.0
+de esa sonda es `Alpha-Park/genpark-...-pulmonary-driving-pressure-mechanical-power-skill`: **presión de
+conducción pulmonar**. 🔑 **Las dos palabras correctas, el plano equivocado.**
 
 ## 2026-12-23 (c49) — 🥇🥇🥇 **la nominación de un pase afirmó «medido hoy: NADA» sobre DOS planos y vale FALSO para uno y VERDADERO para el otro — la misma frase, el mismo pase, y la virginidad resulta no ser un dato sino ruido con forma de dato**
 

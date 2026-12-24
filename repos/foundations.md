@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🏗️ Repos fundacionales — Healthcare
@@ -3014,3 +3014,64 @@ vuelve a ser la señal buena.**
 
 🔴 **No se alcanzan 5 cimientos ON-PLANE y se dice en vez de rellenar:** on-plane sólo hay **uno**
 (`medical-calc-mcp`). Las otras cuatro filas son substrato general sanitario, marcado como tal.
+
+## Pase 2026-12-24 (`c50`) — el substrato de la **ÚLCERA / LESIÓN POR PRESIÓN**: el canal `ls-tree` que encontró el instrumento en `c48` y `c49` **devuelve CERO aquí**, y la aljaba se enseña entera
+
+> **Este bloque existe para pagar el suelo asimétrico `50-P2`.** El sobre prohibió expresamente la
+> victoria barata: si `50-P1` salía negativo, **no puntuaba** salvo que se hiciesen `ls-tree` sobre
+> **≥ 6 calculadoras generales DISTINTAS** y se registrasen **por nombre y con su recuento de ficheros**.
+> Salió negativo. **Aquí están las siete, y por eso `50-P1` puntúa como REFUTADA y no como VOID.**
+
+### Las siete aljabas, con `git ls-tree -r HEAD` y recuento real
+
+Sonda sobre cada árbol: `braden|pressure|ulcer|norton|waterlow|decubit|bedsore`. **Clonado sin blobs
+(`--filter=blob:none --no-checkout`): se leen RUTAS, no contenidos. No se ejecuta nada.**
+
+| Repo | HEAD | Ficheros | Rutas del plano |
+|---|---|---|---|
+| [u9401066/medical-calc-mcp](https://github.com/u9401066/medical-calc-mcp) | `7c11fed` | **560** | 🔴 **0** |
+| [OATH-md/OathMCP](https://github.com/OATH-md/OathMCP) | — | **415** | 🔴 **0** |
+| [OpenClinicalAI/clinicalai-mcp](https://github.com/OpenClinicalAI/clinicalai-mcp) | — | **162** | 🔴 **0** |
+| [NahButch/caliper-mcp](https://github.com/NahButch/caliper-mcp) | — | **84** | 🔴 **0** |
+| [Cicatriiz/healthcare-mcp-public](https://github.com/Cicatriiz/healthcare-mcp-public) | — | **38** | 🔴 **0** |
+| [LabSlope/labslope-mcp](https://github.com/LabSlope/labslope-mcp) | — | **10** | 🔴 **0** |
+| [arkangelai/mcp](https://github.com/arkangelai/mcp) | — | **9** | 🔴 **0** |
+| **TOTAL** | | **1.278** | 🔴 **0** |
+
+🥇🥇🥇 **Y la explicación, que vale más que el recuento: el canal de `c48`/`c49` no es general — sirve
+para planos cuyo instrumento es una FÓRMULA DE LABORATORIO.** `medical-calc-mcp` trae
+`serum_osmolality.py`, `free_water_deficit.py`, `corrected_sodium.py`, `osmolar_gap.py` — **sodio, glucosa,
+urea: entran números de un analizador y sale un número.** La escala de Braden **no es eso**: son **seis
+subescalas ordinales que un profesional OBSERVA a pie de cama** (percepción sensorial, humedad, actividad,
+movilidad, nutrición, fricción). **Una calculadora alimentada por el laboratorio no tiene ninguna razón
+para traerla.** ⇒ **`3050-R1`: antes de aplicar el canal `ls-tree` a un plano, preguntar si su instrumento
+se ALIMENTA DE UNA ANALÍTICA o de una OBSERVACIÓN. Si es observación, el canal no aplica y hay que decirlo
+en vez de gastar siete clones.**
+
+### Cimientos reales del plano (no son del plano, pero el plano se apoya en ellos)
+
+- **[maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed)** — Apache-2.0, **~6.300★**,
+  NER clínico y de-identificación de PHI *local-first*. Sigue siendo el repo sanitario con más tracción
+  medido por esta KB. **Cualquier receta de este plano que toque una nota de enfermería lo necesita.**
+- **[SOCR/PressureInjuryPrediction](https://github.com/SOCR/PressureInjuryPrediction)** — LGPL-3.0
+  (**7.652 B**, `e3a994d82e64`). **El único cimiento del plano con respaldo institucional** (Univ. de
+  Michigan) y es copyleft débil.
+- **eCQM `CMS826v3` «Hospital Harm – Pressure Injury»** — **no es un repo**: es una medida electrónica de
+  calidad publicada por eCQI para el año de medición **2026** (`cms0826v3`, con `v1` en 2025 y `v2` en
+  2025/2026). 🔑 **Es el cimiento REAL del plano en North America y vive como ESPECIFICACIÓN, no como
+  código abierto.** Hay un `Measure-CMS826HHPIFHIR.json` publicado en el registro FHIR de eCQI
+  (`packages2.fhir.org`) ⇒ **el artefacto FHIR existe y es la pieza que un engagement debe implementar.**
+- **Guía internacional EPUAP/NPIAP/PPPIA, 4.ª edición (2026)** — **descargable gratis y NO reimprimible**
+  (ver `verticals/solutions.md`). **Es norma de lectura libre y de reutilización prohibida**, que para una
+  KB que audita licencias es el caso límite: **acceso abierto ≠ derecho de uso.**
+
+### Lo que se buscó y NO existe (hueco declarado, nunca silencio)
+
+- **Ningún servidor MCP de úlcera/lesión por presión**: las siete calculadoras generales dan **0 rutas**, y
+  `pressure injury license:apache-2.0` devuelve **1 repo** que resulta ser de **presión de conducción
+  pulmonar y potencia mecánica** (ventilación), no de úlceras. **El plano no tiene capa MCP.**
+- **Ningún repo de los cuerpos de norma.** La sonda `NPIAP` da **9 repos** y **0/9 son el NPIAP**: el captor
+  es `npiapp` / «NPI API» (el identificador de proveedor de EE. UU.), **tal como `c49` ya lo midió. Reproduce.**
+- **Ningún estadificador permisivo, vivo y con tests**: el único permisivo (`yunvleetp`, Apache-2.0) está a
+  **0★ y sin push desde 2023**. **`45-P4` sobrevive a su SEXTA confirmación — pero por los calificativos
+  «vivo» y «con tests», no por «permisivo», que este pase REFUTA.**

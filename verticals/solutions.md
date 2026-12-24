@@ -1,7 +1,7 @@
 ---
 industry: healthcare
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🏭 Verticales de partida — Healthcare
@@ -1979,3 +1979,74 @@ hay que crear la tabla.**
 🔧 **Consecuencia práctica, y es la buena noticia:** como ninguna plataforma lo modela, **no hay licencia
 vertical que herede**. La capa se puede construir como `Observation` FHIR propio **al lado** de cualquiera
 de las cuatro, sin tocar su GPL ni su MPL — exactamente el patrón `P140` que `c48` dejó escrito.
+
+## Pase 2026-12-24 (`c50`) — plano de la **ÚLCERA / LESIÓN POR PRESIÓN**: las cuatro plataformas verticales de referencia implementan **CERO** del plano, y al medirlo se descubre que **el instrumento de búsqueda de esta KB cuenta de más**
+
+### 🔴 Lo que NO existe en las verticales, medido una por una
+
+Sonda `braden` acotada por organización, vía `search/code`:
+
+| Plataforma | Sonda | `total_count` |
+|---|---|---|
+| [openemr/openemr](https://github.com/openemr/openemr) | `braden repo:openemr/openemr` | 🔴 **0** |
+| [openmrs/openmrs-core](https://github.com/openmrs/openmrs-core) | `braden repo:openmrs/openmrs-core` | 🔴 **0** |
+| **toda** `org:openmrs` | `braden org:openmrs` | 🔴 **0** |
+| **toda** `org:bahmni` | `braden org:bahmni` | 🔴 **0** |
+| **toda** `org:LibreHealthIO` | `braden org:LibreHealthIO` | 🔴 **0** |
+
+⇒ **Ninguna de las cuatro plataformas EMR/HIS open source de referencia trae la escala de Braden.**
+**No hay «Odoo» de este plano, y esta vez no hay ni siquiera un formulario muerto dentro del módulo de
+enfermería de otro** — que es lo que `c48` encontró para la nutrición clínica.
+
+### 🥇🥇🥇 Y el hallazgo que sale de intentar medirlo: `search/code` SIN COMILLAS es un AND DE TOKENS
+
+La sonda `pressure ulcer org:openmrs` devolvió **`total_count = 19`** y parecía cobertura. **Leídas las
+cabezas y descargados los ficheros (HTTP 200, bytes reales), el término no está en ninguno:**
+
+| Fichero (rama por defecto) | Bytes | `pressure ulcer` | `pressure` | `ulcer` |
+|---|---|---|---|---|
+| `openmrs-contrib-omop-etl/concepts/mapping.csv` | 227.037 | 🔴 **0** | 3 | 11 |
+| `openmrs-module-referencedemodata/.../fixtures/devan-modi.json` | 18.159 | 🔴 **0** | — | — |
+| `openmrs-ngx-formentry/src/app/adult-1.4.json` | 271.060 | 🔴 **0** | — | — |
+
+**En `mapping.csv` las tres apariciones de `pressure` son `Elevated blood pressure`, `Increased blood
+pressure` y `Systolic blood pressure`; las once de `ulcer` son `Acute Gastric Ulcer`, `Peptic Ulcer of
+Stomach`… CERO co-ocurrencias.**
+
+**El contraste que lo prueba:**
+
+- `pressure ulcer org:openmrs` (sin comillas) → **19**
+- `"pressure ulcer" org:openmrs` (frase exacta) → 🔴 **0**
+
+⇒ 🥇🥇🥇 **`3050-R6`: `search/code` sin comillas no busca la FRASE, hace un AND de los TOKENS sobre el
+fichero entero. Un término clínico de dos palabras devuelve ficheros donde las dos palabras pertenecen a
+DOS ENFERMEDADES DISTINTAS — aquí «presión arterial» y «úlcera péptica».** 🔴 **Consecuencia retroactiva
+que esta KB debe asumir: `c48` encontró su vertical «por una RUTA» con este mismo instrumento, y CUALQUIER
+`total_count` de dos palabras sin comillas publicado por esta KB es un SOBRECONTEO de tamaño desconocido.
+Desde ahora, toda sonda de frase va ENTRE COMILLAS, y si se publica sin comillas se dice.**
+
+### La norma del plano existe, es gratis de leer y está PROHIBIDO reimprimirla
+
+- **Guía internacional EPUAP / NPIAP / PPPIA — *Prevention and Treatment of Pressure Ulcers/Injuries:
+  Clinical Practice Guideline*, 4.ª edición (2026)**, `internationalguideline.com`. Dirigida por la
+  profesora **Janet Cuddigan (NPIAP)**, **240+ expertos** en los paneles, metodología **GRADE**, glosario
+  fechado **2026-09-01**.
+- 🔑 **El régimen de uso es el caso límite para una KB que audita licencias: los documentos se
+  *«descargan gratis»* y *«no se permite reimprimir la guía completa ni la Quick Reference Guide»*, aunque
+  sí se permite *«usar las declaraciones de la guía con su designación de categoría»*.** ⇒ **Acceso abierto
+  y derecho de uso NO son lo mismo.** Una receta puede **citar el estadio**, no **empotrar el texto**.
+- ⚠️ **Y la guía confirma, desde el cuerpo de norma, el hallazgo que este pase selló antes de buscar:**
+  usa *«injury»* en lugar de *«ulcer»* porque *«el término "injury" se ha adoptado en lugar de "ulcer" por
+  el creciente reconocimiento internacional»*. **Esta KB lleva 49 pases midiendo el plano por el término
+  que el propio cuerpo de norma abandonó.** ⚠️ **Extracto de buscador, no texto primario** (`3050-G1`):
+  `www.internationalguideline.com` **no resuelve** desde esta sesión.
+- **La medida de EE. UU. también cambió de término:** la eCQM del plano se llama **«Hospital Harm –
+  Pressure *Injury*» (`CMS826`)**, con **`v3` para el año de medición 2026**. **El estadificador que un
+  engagement debe implementar es una ESPECIFICACIÓN eCQM + un `Measure-CMS826HHPIFHIR.json`, no un repo.**
+
+### ⛔ Lo que NO se pudo comprobar y se declara
+
+- **`3050-G2`** — **No se comprobó si Bahmni o LibreHealth traen el plano bajo OTRO nombre** (`norton`,
+  `waterlow`, `EMINA`). Se midió `braden` y sólo `braden`. **No es lo mismo y no se mezcla.**
+- **`3050-G3`** — **Las 19 cabezas de la sonda sin comillas no se leyeron todas**: se descargaron **3 de
+  19** y las tres dieron cero. **El mecanismo queda probado; el recuento exacto de falsos, no.**
