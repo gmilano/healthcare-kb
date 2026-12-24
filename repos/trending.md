@@ -8,6 +8,60 @@ updated: 2026-12-24
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-24 (c51) — 🥇🥇🥇 **el canal que esta KB lleva 51 pases usando NO VE el substrato: `search/repositories` dice 0 y `search/code` dice 545 sobre el MISMO identificador**
+
+> **Este pase paga la deuda de `c48`/`c49` (el instrumento vive DENTRO de un repo general) y la ABARATA:
+> donde `c48` hizo `ls-tree` a mano sobre 7 calculadoras, una sola consulta de `search/code` barre
+> GitHub entero.** Herramienta nueva: `compose/code/c51-el-locale-de-la-frontera/`.
+
+### 🥇🥇🥇 Una cifra contra otra, sobre el mismo token
+
+La medida que impone el deber de este plano en North America es **`CMS1017`** (*Hospital Harm – Falls with
+Injury*, `v2` para 2026, `v1` para 2025).
+
+| canal | consulta | resultado |
+|---|---|---|
+| `search/repositories` | `"CMS1017"` · `CMS1017` · `"Falls with Injury"` | 🔴 **0 · 0 · 0** |
+| **`search/code`** | `CMS1017` | ✅ **545 ficheros** |
+
+🔑 **`3051-R4`: `search/repositories` indexa nombre, descripción, README y *topics*. NO indexa el contenido
+de los ficheros.** ⇒ **Todo «este plano no tiene implementaciones» que esta KB haya publicado a partir de
+un IDENTIFICADOR DE NORMA medido con `search/repositories` es un artefacto del canal, no un hallazgo.**
+⚠️ **Deuda abierta que esto crea: `CMS826v3` (`c50`) y los demás ceros de identificador normativo están
+medidos por el canal ciego y HAY QUE RE-MEDIRLOS.**
+
+Y lo que el canal bueno encuentra es el substrato real: **`cqframework/*` publica el contenido oficial de
+eCQM en CC0-1.0 (dominio público, 7.048 B `a2010f343487`, byte-idéntico en 3 repos)**, `FHIR-IQ/openquality`
+lo envuelve en **MIT** (1.070 B, push **hoy**), `fhir4ds/fhir4ds` lo ejecuta en **AGPL-3.0** (12★, push hoy)
+y **`openemr/openemr` YA TRAE el fixture `CMS1017v2.json` de 2026.**
+
+### 🥇🥇🥇 La ley de los bytes, cerrada: 11.357 = 11.357, hash distinto, y la diferencia son CUATRO CARACTERES
+
+`c50` dejó dicho (`3050-R3`) que **el invariante es el recuento de PALABRAS de los términos operativos
+(1.413 para Apache-2.0)**, no el byte. Este pase lo prueba del modo más limpio posible:
+
+| repo | bytes | `sha256-12` | palabras de términos | veredicto |
+|---|---|---|---|---|
+| `scut-bds/PlantPre` | **11.357 B** | `c71d239df917` | **1.413** | forma canónica |
+| `projecttacoma/deqm-test-kit` | **11.357 B** | **`b40930bbcf80`** | **1.413** | **la MISMA licencia** |
+
+**`diff` completo entre las dos: 2 líneas, 4 caracteres.** `"[]"` → `"{}"` en el *boilerplate* del apéndice
+y `Copyright [yyyy] [name...]` → `Copyright {yyyy} {name...}`. ⇒ **el contador de bytes dice IDÉNTICAS, el
+hash dice DISTINTAS, y sólo el recuento de palabras de los términos acierta** — y lo que cambia **no está
+en la concesión, está en el apéndice.** `3050-R3` queda **confirmada y ascendida a regla de flota.**
+
+### El badge `Apache-2.0` de este censo abarca **63 bytes** y CINCO hashes
+
+**11.294** (`Bellese/Lenny`) · **11.313** (`GeoTecINIT`) · **11.347** (`SamuelAlexander`) · **11.357 ×2 con
+hashes distintos** (`scut-bds`, `projecttacoma`). **Cinco ficheros, cuatro longitudes, cinco hashes, un
+solo badge** ⇒ **el badge nombra una FAMILIA, nunca un FICHERO.** 16.º censo consecutivo con desacuerdo.
+
+### 🥇 Y la MIT rompe su suelo en LAS DOS direcciones, otra vez
+
+Predicho **1.065–1.079 B**. Medido: 1.068 · 1.070 · 1.072 · 1.073 · **1.074 dos veces con hashes
+distintos** (`915b880a5ce2` y `b7e094f824b9`) · 1.076 · **1.085** (`aspenbishop`, **POR ENCIMA**) ·
+**1.060 sin NINGÚN título** (`charchitd`, **POR DEBAJO**). **Ocho ficheros MIT, siete longitudes.**
+
 ## 2026-12-24 (c50) — 🥇🥇🥇 **la longitud en bytes de una licencia es inútil en LAS DOS direcciones: 10.177 B = 10.177 B con 21 caracteres distintos, y 10.144 B ≠ 10.177 B con 1.413 palabras idénticas**
 
 > **Este pase paga la deuda de flota nº 4 de `financial` p46 («correr el word diff, no el contador de

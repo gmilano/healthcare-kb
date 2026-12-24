@@ -2050,3 +2050,55 @@ Desde ahora, toda sonda de frase va ENTRE COMILLAS, y si se publica sin comillas
   `waterlow`, `EMINA`). Se midió `braden` y sólo `braden`. **No es lo mismo y no se mezcla.**
 - **`3050-G3`** — **Las 19 cabezas de la sonda sin comillas no se leyeron todas**: se descargaron **3 de
   19** y las tres dieron cero. **El mecanismo queda probado; el recuento exacto de falsos, no.**
+
+## Pase 2026-12-24 (`c51`) — plano de la **CAÍDA DEL PACIENTE HOSPITALIZADO**: el «Odoo» de este plano **existe, es OpenEMR, y YA TRAE LA MEDIDA DE 2026** — por primera vez en esta KB el vertical de entrada llega ANTES que la capa clínica
+
+> Licencia verificada por bytes. Rutas de fichero verificadas por `search/code`, no por lectura de README.
+
+### 🥇🥇🥇 El vertical ya implementó el deber, y se puede citar por RUTA DE FICHERO
+
+**`openemr/openemr`** (GPL-3.0, el EMR abierto más implantado del mundo, certificado ONC) devuelve
+**4 hits de `CMS1017`**, y las rutas dicen exactamente qué tiene:
+
+| Ruta dentro de `openemr/openemr` | Qué es |
+|---|---|
+| `tests/Tests/Isolated/Cqm/Parity/fixtures/2026/CMS1017v2.json` | 🥇 **La versión 2026 de la medida de caídas, como fixture de PARIDAD** |
+| `tests/Tests/Isolated/Cqm/Parity/fixtures/2025/CMS1017v1.json` | La versión 2025 de la misma medida |
+| `sql/8_4_1-to-8_5_0_upgrade.sql` · `sql/7_0_3-to-7_0_4_upgrade.sql` | La medida entra por **migración de esquema**, no por módulo |
+| `tests/Tests/Isolated/Cqm/Engine/MeasureObservationTest.php` | El motor de CQM que la evalúa |
+
+🔑 **Es la primera vez en 51 pases que el nivel de entrada de un plano NO va por detrás de la capa
+clínica: va por DELANTE.** El hospital que corre OpenEMR **ya puede reportar `CMS1017v2`**; lo que no
+tiene es nada que le diga a quién vigilar. ⚠️ **Y es GPL-3.0**, así que el nivel de entrada está ocupado
+por una pieza **no entregable cerrada** — mismo diagnóstico que `c30` para la denegación.
+
+### Las plataformas verticales de referencia, medidas contra este plano
+
+| Plataforma | Licencia | URL | ¿Trae el plano? | Región |
+|------------|----------|-----|-----------------|--------|
+| OpenEMR | GPL-3.0 | [openemr/openemr](https://github.com/openemr/openemr) | ✅ **SÍ: `CMS1017v2` (2026) + `v1` (2025) + motor CQM** | Global |
+| Medplum | Apache-2.0 | [medplum/medplum](https://github.com/medplum/medplum) | **0 hits de `CMS1017`** — es sustrato FHIR, no capa de medida | Global |
+| OpenMRS | MPL-2.0 | [openmrs/openmrs-core](https://github.com/openmrs/openmrs-core) | **0 hits** | Global |
+| Bahmni | MPL-2.0 | [bahmni/bahmni-core](https://github.com/bahmni/bahmni-core) | **0 hits** | Global |
+
+⚠️ **`3051-G8`: los tres ceros anteriores se midieron con `search/code` acotado por `repo:` sobre
+`CMS1017` ÚNICAMENTE.** No se sondeó `morse`, `fall risk` ni `queda` dentro de esas plataformas — es el
+mismo hueco que `c50` declaró en `3050-G2` y **sigue sin pagarse.**
+
+### 🥇🥇 La vertical de LATAM es un PDF institucional, y el código que lo implementa no tiene licencia
+
+Brasil es la única región que **audita la escala** (ver `intel/market.md`): la autoevaluación 2026 de
+Anvisa lleva **Indicador 7** (protocolo de prevención de caídas implantado) e **Indicador 15**
+(*conformidade da avaliação de risco de queda*). Los protocolos hospitalarios que lo cumplen se publican
+como **PDF por hospital universitario** (HC-UFTM v5 usa **la escala de Morse** para estratificar), y el
+código abierto que los implementa es:
+
+| Repo | Licencia (66 sondas) | Qué es | Stars |
+|---|---|---|---|
+| [pholiveira-dev/escala-enfermagem](https://github.com/pholiveira-dev/escala-enfermagem) | **SIN FICHERO** | 🥇 **Escala de Morse Y Braden en el mismo repo**: une este plano con el de `c50` | 0 |
+| [misael-mra/escalamorse-calculadora](https://github.com/misael-mra/escalamorse-calculadora) | **SIN FICHERO** | Calculadora de riesgo de quedas por escala de Morse | 0 |
+| [hudsonmafrajunior-commits/passocerto](https://github.com/hudsonmafrajunior-commits/passocerto) | **SIN FICHERO** | App de riesgo de caída en mayores | 0 |
+| [Stenishh/RiscoDeQueda](https://github.com/Stenishh/RiscoDeQueda) | **SIN FICHERO** | Códigos de una iniciación científica en e-health | 0 |
+
+🔑 **4/4 sin licencia, 4/4 a 0★.** **El código está exactamente donde la norma pide el instrumento, y es
+inadoptable por omisión de concesión** — reproduce al pie de la letra lo que `c50` midió para LATAM.

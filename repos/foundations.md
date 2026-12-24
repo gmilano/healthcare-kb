@@ -3075,3 +3075,74 @@ en vez de gastar siete clones.**
 - **Ningún estadificador permisivo, vivo y con tests**: el único permisivo (`yunvleetp`, Apache-2.0) está a
   **0★ y sin push desde 2023**. **`45-P4` sobrevive a su SEXTA confirmación — pero por los calificativos
   «vivo» y «con tests», no por «permisivo», que este pase REFUTA.**
+
+## Pase 2026-12-24 (`c51`) — el substrato de la **CAÍDA DEL PACIENTE HOSPITALIZADO**: 🥇🥇🥇 **`search/repositories` dice CERO y `search/code` dice 545 — el canal que esta KB lleva 51 pases usando NO VE el substrato de este plano**
+
+> Licencia **verificada por bytes**; existencia por `git ls-remote` (**29/29 vivas**).
+> **Control canónico en el lote** (`48-L3`: sin control, un *off-by-one* es invisible):
+> `TauricResearch/TradingAgents` y `yunvleetp/Pressure-Ulcer-Staging-pytorch` = **11.357 B
+> `c71d239df917`** los dos, **al byte**. 6.ª reproducción independiente de la flota. El contador es sano.
+
+### 🥇🥇🥇 El fallo de canal, medido en una sola cifra
+
+La medida que impone el deber en North America se llama **`CMS1017`** (*Hospital Harm – Falls with Injury*).
+
+| canal | consulta | resultado |
+|---|---|---|
+| `search/repositories` | `"CMS1017"` y `CMS1017` | 🔴 **0** |
+| `search/repositories` | `"Falls with Injury"` | 🔴 **0** |
+| **`search/code`** | `CMS1017` | ✅ **545 ficheros** |
+
+🔑 **`3051-R4`: `search/repositories` indexa nombre, descripción, README y *topics*; NO indexa el
+contenido de los ficheros.** Un artefacto normativo vive **dentro** de repos cuyo nombre no lo menciona, así
+que **toda estimación de «este plano no tiene implementaciones» hecha con `search/repositories` sobre un
+identificador de norma es un ARTEFACTO DEL CANAL.** Es la generalización —y el abaratamiento— del canal
+`ls-tree` que `c48` y `c49` usaron a mano: `search/code` hace lo mismo sobre todo GitHub en una consulta.
+⚠️ **Esto pone en duda los ceros de identificador normativo de pases anteriores** (`CMS826v3` en `c50`,
+`CMS0139`, etc.): **se midieron por el canal que no ve dentro de los ficheros.**
+
+### Quién implementa de verdad la medida del plano (`search/code`, agrupado por repo)
+
+| Repo | Licencia (bytes verificados) | Hits `CMS1017` | Qué es | Stars | Push | Región |
+|------|------------------------------|---------------|--------|-------|------|--------|
+| [fhir4ds/fhir4ds](https://github.com/fhir4ds/fhir4ds) | **AGPL-3.0** · 32.387 B `ce3fb82d9ee8` | **75** | Motor de medidas de calidad digitales sobre FHIR; trae `dqm/AGENTS.md` | 12 | **2026-12-24** | Global |
+| [cqframework/ecqm-content-qicore-2025](https://github.com/cqframework/ecqm-content-qicore-2025) | **CC0-1.0** · 7.048 B `a2010f343487` | **62** | 🥇 Contenido oficial de eCQM sobre QI-Core, **dominio público** | 3 | 2026-05-13 | North America |
+| [cqframework/dqm-content-cms-2025](https://github.com/cqframework/dqm-content-cms-2025) | **CC0-1.0** · 7.048 B `a2010f343487` | **23** | Borrador de las dQM digitales de CMS; **byte-idéntico al anterior** | 1 | 2026-12-10 | North America |
+| [projecttacoma/deqm-test-kit](https://github.com/projecttacoma/deqm-test-kit) | **Apache-2.0** · 11.357 B `b40930bbcf80` | **5** | Batería de tests de las operaciones DEQM | 0 | 2026-09-22 | North America |
+| [openemr/openemr](https://github.com/openemr/openemr) | GPL-3.0 | **4** | 🥇 **El EMR abierto más implantado del mundo YA trae la medida**: `tests/.../Cqm/Parity/fixtures/2026/CMS1017v2.json` y el `v1` de 2025, más dos `*_upgrade.sql` | — | — | Global |
+| [FHIR-IQ/openquality](https://github.com/FHIR-IQ/openquality) | **MIT** · 1.070 B `8d765026b0c8` | **4** | Registro abierto de medidas en CQL / SQL / SQL-on-FHIR | 5 | **2026-12-24** | North America |
+| [Bellese/Lenny](https://github.com/Bellese/Lenny) | **Apache-2.0** · 11.294 B `8cd3ca0b4715` | **4** | Estado de medidas de *connectathon* | 0 | — | North America |
+| [MeasureAuthoringTool/madie-cypress](https://github.com/MeasureAuthoringTool/madie-cypress) | **SIN FICHERO** (66 sondas) | **3** | Tests del *Measure Authoring Tool* **oficial**; sin concesión legible | 0 | — | North America |
+
+🔑 **Lectura vendible: el substrato del deber de este plano es PERMISIVO Y OFICIAL** — el contenido
+normativo es **CC0 (dominio público)** y hay un registro **MIT** vivo encima. **Lo que no existe es la capa
+clínica**, no la de cumplimiento.
+
+### La aljaba completa — `51-P2` exige enseñarla, con `total_count` y entre comillas
+
+| sonda (entre comillas) | `total_count` | captor / lectura |
+|---|---|---|
+| `"fall risk"` | **356** | cabeza = **obra de construcción** (43★); el nº 3 es **caída del CABELLO** (*hair fall*) |
+| `"fall prevention"` | **158** | techo **5★**; 9/10 sin licencia |
+| `"patient fall"` | **62** | todo **detección por visión**, nada de escala |
+| `"hendrich"` | **47** | 🔴 **10/10 el APELLIDO**; 8/10 de **un solo estudiante**. Réplica exacta de `50-P5` |
+| `"fall risk assessment"` | **38** | techo **3★**, el mejor sin push desde 2024 |
+| `"bed exit"` | **33** | el sustrato **físico** del plano, compartido con `c50` |
+| `"timed up and go"` | **18** | techo **4★**, sin push desde 2019 |
+| `"risco de queda"` | **17** | 🥇 **6/10 NO son clínicos**: queda de **energía**, de **debêntures**, de **raios**, de **pontos** |
+| `"escala de morse"` | **4** | 🥇 **4/4 brasileños · 4/4 a 0★ · 4/4 SIN LICENCIA** |
+| `"prevencion de caidas"` | **4** | — |
+| `"inpatient falls"` | **2** | 🔴 **el término clínico EXACTO del plano: dos repos, ambos 0★, ambos sin licencia** |
+| `"morse fall scale"` | **0** | 🔴 **el instrumento que nombra el plano no existe como repo** |
+| `"CMS1017"` / `"Falls with Injury"` | **0 / 0** | 🔴 y `search/code` da **545**. Ver `3051-R4` |
+
+**13 sondas entre comillas registradas con su `total_count` ⇒ `51-P2` PAGADO** (el suelo pedía ≥ 8).
+
+### ⛔ Lo que NO se pudo comprobar y se declara
+
+- **`3051-G2`** — **No se sondeó el plano bajo `Johns Hopkins Fall Risk`, `Schmid` ni `Tinetti`.** Se midió
+  Morse, STRATIFY y Hendrich. **No es lo mismo y no se mezcla.**
+- **`3051-G3`** — **De los 545 hits de `search/code` se leyeron 3 páginas (300).** El agrupado por repo es
+  de esa muestra; **la cola larga no está leída.**
+- **`3051-G7`** — **La muestra de 19 repos on-plane se eligió A MANO** sobre 16 sondas. **No es censo
+  exhaustivo.**

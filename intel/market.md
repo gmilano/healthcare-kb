@@ -1728,6 +1728,31 @@ mecanismo financiero del expediente es el **SNF Value-Based Purchasing**, y no c
   estadificador: es la CAPA DE EVIDENCIA de `CMS826` — trazar por qué el numerador contó, reconciliar la
   nota de enfermería con el estadio, y defenderlo en auditoría.** El modelo de imagen es la parte que ya
   existe y no es la que se paga.
+
+#### Pase 2026-12-24 (`c51`) — plano de la **CAÍDA DEL PACIENTE HOSPITALIZADO**: 🥇🥇🥇 **la región pone la PENALIZACIÓN y el calendario, y su medida es la ÚNICA del plano que existe como artefacto legible por máquina**
+
+- **El deber tiene nombre, versión y fecha: `CMS1017` — *Hospital Harm – Falls with Injury*.** eCQM de
+  hospitalización, **reportable desde enero de 2026**, **voluntaria** (el hospital elige 8 eCQM de una
+  lista y ésta está en ella), **riesgo-ajustada**, y **excluye del denominador la caída presente al
+  ingreso**. Versión vigente **`CMS1017v2`**; **`v3`** ya listada para 2027.
+- ⚠️ **`3051-G4`: que a partir de 2027 sea OBLIGATORIA para muchos hospitales, con efecto en *star
+  ratings* y en pago, es afirmación de FUENTE COMERCIAL (ECRI) y NO se contrastó contra la regla final
+  del IPPS FY 2027.** No se publica como dato.
+- 🥇 **Y es el único plano reciente de esta KB cuyo substrato de cumplimiento es PERMISIVO Y OFICIAL:**
+  `cqframework/ecqm-content-qicore-2025` y `cqframework/dqm-content-cms-2025` sirven el contenido en
+  **CC0-1.0** (dominio público, **7.048 B `a2010f343487`, byte-idénticos**), y encima hay un registro
+  **MIT** vivo (`FHIR-IQ/openquality`, 5★, push 2026-12-24) y un validador **Apache-2.0**
+  (`projecttacoma/deqm-test-kit`).
+- 🔑 **El encargo de la región NO es el predictor: es el REPORTE.** Ver `P157`.
+- **Contexto de adopción:** **AMA — 81 %** de médicos usando IA profesionalmente; **Menlo — 22 %** de
+  organizaciones con IA de dominio (**sistemas 27 %**, ambulatorio 18 %, pagadores 14 %); una estimación
+  sitúa a la región en el **44,5 %** del mercado global de IA sanitaria (2025).
+- **Y el marco se mueve en dos direcciones a la vez:** orden ejecutiva de **diciembre de 2025** hacia un
+  estándar nacional *«mínimamente gravoso»* y *task force* del DOJ para impugnar leyes estatales, con la
+  guía FDA de software con IA **aún sin finalizar** y la regla de sistema de calidad de dispositivos
+  **en vigor desde el 2 de febrero de 2026**. **Desregulación federal contra regulación estatal
+  acelerada** (Colorado AI Act como ejemplo).
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -3380,6 +3405,32 @@ guía NICE de «nutrición e hidratación» para adultos hospitalizados.**
   exactamente DOS repos y ninguno llega a 2★** (`mahyarmohammadlou`, MIT 1.075 B; `ajlarasljanin`, sin
   licencia). ⇒ **Quien ponga la implementación de referencia de la 4.ª edición —con la designación de
   categoría citada y el texto NO empotrado— no compite contra nadie.**
+
+#### Pase 2026-12-24 (`c51`) — plano de la **CAÍDA DEL PACIENTE HOSPITALIZADO**: 🥇🥇🥇 **la región gobierna la norma del plano Y LA USA PARA APAGAR EL ARTEFACTO — primera vez en esta KB que una guía JUBILA el instrumento de medida**
+
+- 🔴 **NICE `NG249` (2025), recomendación `1.2.1.1`: NO USAR herramientas de predicción de riesgo de caída
+  para predecir el riesgo de caer en el hospital** en pacientes ingresados. La `1.1.1` lo generaliza a
+  cualquier persona. **La base de evidencia citada es específicamente la Morse Fall Scale**, que un estudio
+  británico halló *«no satisfactoria para predecir caídas en el hospital»*.
+- **Lo que la guía manda EN SU LUGAR:** valoración multifactorial de factores **modificables** para **todo**
+  ingresado de **≥65**, y para **50–64 con ≥1 factor de riesgo**. ⇒ **sustituye la PUNTUACIÓN por la
+  PRECAUCIÓN UNIVERSAL.**
+- 🔑 **Consecuencia comercial directa, y es lo más vendible del pase:** en esta región **un predictor de
+  caídas es un PASIVO**, no un producto. Ver el anti-patrón `P159`.
+- 🥇 **La región tiene además el ÚNICO registro nacional continuo del plano en el mundo:** el **National
+  Audit of Inpatient Falls (NAIF)**, del Royal College of Physicians bajo el programa **FFFAP**, auditoría
+  web continua de Inglaterra y Gales sobre *acute*, salud mental, comunitarios y especializados. El informe
+  de **2025** cubrió **1.628 de 1.894 = 86 %** de las fracturas de fémur intrahospitalarias de 2024, y
+  **en 2026 amplió el alcance más allá de la fractura de cadera** a otras lesiones.
+- **Pero la oferta europea del plano es pobre y eso reproduce el hueco estructural:** la región aporta
+  **2 de los 4** activos permisivos y vivos (`TheodoreIoannidis/FallGuard` MIT 4★, `banzaicolo/Somnia`
+  MIT 2★) y **ninguno es de puntuación**: los dos son de **detección**. **La norma empujó y la oferta se
+  movió.**
+- **Contexto:** la Comisión proyecta el diagnóstico con IA **cerca del 80 % de adopción en 2029**; el
+  cuello de botella declarado es **gobernanza, plantilla e integración**, con el cumplimiento todavía
+  demostrado por **autoevaluación y expediente en papel**; el AI Act trata como alto riesgo buena parte de
+  la IA clínica vía MDR/IVDR.
+
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
   (MIT, 73 herramientas) ya resuelve ICD-10-CM/PCS, SNOMED CT, LOINC y fármacos TFDA. Es la base
@@ -5050,6 +5101,31 @@ de forma continua temperatura y WBGT**, a **tener un sistema para que el trabaja
 - **Oportunidad:** **el comprador de este plano en Japón YA EXISTE Y TIENE NOMBRE: el gestor de úlceras por
   presión exigido por la tarifa de 2006.** No hay que crear el presupuesto ni convencer al clínico: hay que
   **darle el instrumento y la licencia que su código actual no tiene.**
+
+#### Pase 2026-12-24 (`c51`) — plano de la **CAÍDA DEL PACIENTE HOSPITALIZADO**: 🔴 **la región pone NORMA, no DISPOSITIVO — y ahí muere un cuarto de `51-P10`**
+
+- 🔴 **La predicción del sobre falló aquí y se dice:** `51-P10` asignó a APAC **el dispositivo**
+  (sensor/cama). Lo medido es **una norma**: Australia (**ACSQHC**) publica *Preventing Falls and Harm from
+  Falls in Older People* — **guías para hospitales de 2025, con GRADE modificado** — e integra la acción
+  de prevención dentro de **Comprehensive Care, en los estándares NSQHS**. **No es dispositivo: es
+  estándar de acreditación.**
+- ⚠️ **`3051-G5`: de JAPÓN no se encontró NADA en este plano.** Ni tarifa, ni guía, ni consejo de calidad.
+  **Es un hueco de instrumento, no una ausencia medida**, y contrasta con `c50`, donde Japón puso el deber
+  más antiguo del plano de la úlcera (2002, complemento 2006). **Habría que sondear en japonés y contra el
+  MHLW / Japan Council for Quality Health Care.**
+- **Lo que la región sí aporta al código: la MASA de la capa agéntica, y es toda extrahospitalaria.**
+  De los **6** repos de `"fall risk" agent`, **4 son APAC por afiliación inferida** (`3051-G6`), techo
+  **1★**, y **ninguno sobre el paciente ingresado**: todos sobre el mayor en domicilio o residencia —
+  que es, precisamente, **el plano donde puntuar el riesgo NO está desaconsejado.**
+- **Contexto de adopción, y es el más agresivo de las cuatro regiones:** **IDC — 75 %** de proveedores
+  sanitarios de Asia/Pacífico espera **más productividad de la IA agéntica que de la GenAI sin agentes**;
+  **Bain — ~70 %** de consumidores encuestados ya usó IA para entender un diagnóstico o tratamiento;
+  **HIMSS** advierte que **la ambición y la adopción han superado la preparación organizativa**, y
+  **el coste** sigue citado como freno principal.
+- **Regulación:** el patrón regional es **de gobernanza digital general hacia controles clínicos
+  específicos de IA**; Singapur **asigna responsabilidad** y revisa sus guías de IA sanitaria; Corea del Sur
+  con **Ley Básica de IA en vigor desde enero de 2026**; China codifica responsabilidad de plataforma.
+
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
   que exige artefactos concretos: clasificación de riesgo por sistema, auditoría continua y registro
@@ -6753,6 +6829,38 @@ mecanismo será salud pública / niño». **Se perdió la mitad que importaba y 
   de los baratos y de los que fijan posición: tomar la pauta `NT234` y la `NT 05/2023`, implementarlas sobre
   el único permisivo que ya existe en español (`yamilemr`, MIT) y PONER LICENCIA donde hoy no la hay.**
   **Es el único plano-región de este pase donde Globant puede ser el primero en publicar algo adoptable.**
+
+#### Pase 2026-12-24 (`c51`) — plano de la **CAÍDA DEL PACIENTE HOSPITALIZADO**: 🥇🥇🥇 **la región AUDITA el mismo instrumento que EMEA acaba de jubilar, en el mismo año — y pone todo el código del plano, sin una sola licencia**
+
+- 🥇 **El deber es explícito, está fechado y es de 2026.** La autoevaluación **ANPSP 2026** de **Anvisa**
+  (versión para hospitales sin UTI) incluye **Indicador 7** — *protocolo implantado para prevención de
+  caídas* — e **Indicador 15** — ***conformidade da avaliação de risco de queda***. Se integra en el
+  **Plano Integrado para a Gestão Sanitária da Segurança dos Pacientes 2026-2030**, aprobado por
+  **Portaria MS/Anvisa nº 80, de 28 de enero de 2026**. El protocolo nacional de referencia procede de la
+  **Portaria nº 2.095/2013** (Ministério da Saúde / Anvisa / Fiocruz), dentro del PNSP, con **RDC nº
+  36/2013** como base legal citada por los protocolos hospitalarios.
+- 🥇🥇🥇 **Y AQUÍ ESTÁ LA DIVERGENCIA REGIONAL MÁS LIMPIA QUE ESTA KB HA MEDIDO:** los protocolos
+  hospitalarios brasileños **estratifican con la escala de Morse** (HC-UFTM v5, 2025: bajo / moderado /
+  elevado) y Anvisa **mide su conformidad como indicador**, mientras **NICE `NG249` `1.2.1.1` recomienda NO
+  usar esa clase de herramienta**. **Mismo instrumento, mismo año, dos regiones, signos opuestos.**
+  ⇒ **No cabe un producto único de caídas para EMEA y LATAM.** Ver `P158` frente a `P159`.
+- 🔴 **La región pone el CÓDIGO del plano y es inadoptable en bloque.** `"escala de morse"` ⇒ **4 repos,
+  4/4 brasileños, 4/4 a 0★, 4/4 SIN FICHERO DE LICENCIA** bajo 66 sondas. Uno de ellos,
+  `pholiveira-dev/escala-enfermagem`, **implementa Morse Y Braden en el mismo repo**, uniendo este plano
+  con el de `c50`. **Reproduce exactamente lo que `c50` midió para LATAM: la región escribe el código del
+  plano y no lo licencia.**
+- 🥇 **Y el término de la región es el más incensable que esta KB ha medido.** `"risco de queda"` ⇒ **17
+  repos**, de los que **6/10 cabezas NO son clínicas**: *queda de energia* (apagón), *queda de debêntures*
+  (caída de precio), *queda de raios*, *queda de pontos* (fútbol). Dentro de los ficheros de esta KB,
+  `queda` da **129 hits en 8/8** y el captor es doble: **110 del verbo español `quedar`** y **141
+  ocurrencias de `búsqueda`/`búsquedas`**, que es la palabra metodológica que esta KB más usa.
+  ⇒ **El plano es estructuralmente incensable en portugués aquí, y se declaró ANTES de medir la región.**
+- **Contexto:** Brasil publicó la **Resolución CFM nº 2.454/2026** sobre IA y protección de datos en
+  medicina, y avanza hacia un enfoque **basado en riesgo**; **Brasil (212) y México (126)** concentran el
+  grueso de registros regulatorios de IA de la región (~85 % entre cinco países, corte 03/07/2026);
+  **Perú** se sumó a la red global de regulación de IA en salud. Mercado de IA aplicada a servicios de
+  salud en LATAM: **~US$ 349 M en 2030** (Global Health Intelligence). **Sin líder dominante.**
+
 ## Gaps verificados — por función, no por silencio
 
 - **(a) No hay capa agéntica permisiva para ciclo de ingresos / denegación de claims.** Lo más cercano
@@ -10894,3 +11002,90 @@ ENTRE COMILLAS** (`3050-R6`) **para no heredar el sobreconteo que este pase acab
 sondeado en este pase. Se nombran sin medir y se dice.**
 **Candidato segundo: `nutrición parenteral`** (29 repos, cabezas sin leer) — **nominado por `c48`, no
 pagado por `c49` ni por `c50`. Tercera vez que se aplaza; si `c51` tampoco lo paga, conviene retirarlo.**
+
+## Pase 2026-12-24 (`c51`) — lectura CRUZADA del plano de la **CAÍDA DEL PACIENTE HOSPITALIZADO**: **el mismo instrumento está JUBILADO en una región y AUDITADO en otra, en el mismo año — y por primera vez en 51 pases el vacío de código es OBEDIENCIA, no desatención**
+
+> Sobre sellado antes de buscar: `compose/predictions_c51.md`, **9.447 B**, `sha256-12 4bedb4fc797b`,
+> commit propio **`cbfc71b`**. **Puntero avanzado antes de investigar (22.ª vez).**
+> **Marcador: 5 ACIERTO · 3 REFUTADA · 1 PARTIDA · 1 PARCIAL (3/4) · 1 PAGADO** (detalle en `intel/trends.md`).
+
+### 1. Las cuatro regiones, colocadas
+
+| región | qué pone | instrumento | ¿puede venderse un predictor? |
+|---|---|---|---|
+| **North America** | la **PENALIZACIÓN** y el calendario | `CMS1017v2`, eCQM reportable desde ene-2026, voluntaria | **No hace falta**: el encargo es el REPORTE |
+| **EMEA** | la **NORMA**, y la usa para **apagar** el artefacto | NICE `NG249` `1.2.1.1` + registro **NAIF** | 🔴 **NO — es un PASIVO** |
+| **APAC** | la **NORMA de acreditación** (no el dispositivo) | ACSQHC 2025 dentro de NSQHS *Comprehensive Care* | Sin señal; **Japón no medido** (`3051-G5`) |
+| **LATAM** | el **CÓDIGO** y el **INDICADOR** | Anvisa ANPSP 2026 **Ind. 7 y 15**, Portaria MS/Anvisa nº 80 | ✅ **SÍ — es el artefacto AUDITADO** |
+
+### 2. 🥇🥇🥇 La contradicción, que es el activo comercial del pase
+
+**NICE `NG249` rec. `1.2.1.1` (2025) recomienda NO USAR herramientas de predicción de riesgo de caída en
+hospitalizados**, con la **Morse Fall Scale** en su base de evidencia. **Anvisa, en su autoevaluación de
+2026, mide el Indicador 15 — *conformidade da avaliação de risco de queda* — y los protocolos brasileños lo
+implementan CON la escala de Morse.**
+
+⇒ **Un estudio no puede entregar un producto de caídas único a las dos regiones.** En EMEA la puntuación
+de riesgo es un pasivo clínico y regulatorio; en LATAM es la pieza que el regulador audita. **Es la
+divergencia regional más limpia que esta KB ha medido en 51 pases**, y tiene confirmación independiente en
+el código: `"escala de morse"` devuelve **4 repos y los 4 son brasileños**.
+
+### 3. 🥇🥇 Lo que esto le hace a la tesis acumulada de la KB
+
+1. 🔴 **`H-c50` CAE en su primera réplica.** `c50` cerró postulando que *un plano cuyo deber se cumple
+   dentro del EHR y cuyo instrumento es observacional tendrá tier abierto POBRE aunque el deber sea CARO*.
+   La caída cumple las tres condiciones y tiene **4** repos permisivos, ≥2★ y vivos (la úlcera tuvo **1**).
+   **Refutada.**
+2. 🔑 **Pero la refutación tiene FORMA, y la forma es el hallazgo:** los **4/4** son de **DETECCIÓN**
+   (colchón de presión, visión, salida de cama, panel de wearable) y **0/4** de **puntuación de riesgo**.
+   ⇒ **La hipótesis correcta no es sobre la RIQUEZA del tier, es sobre su UBICACIÓN: el tier abierto se
+   posa donde la norma PERMITE actuar, no donde el deber PAGA.**
+3. 🥇🥇🥇 **`3051-R2`, y corrige a la KB entera: un cero no es una oportunidad hasta comprobar que la norma
+   no jubiló el artefacto.** Esta KB lleva 51 pases leyendo «cero repos» como hueco explotable. **Aquí,
+   llenarlo en EMEA sería entregar algo que la guía de referencia desaconseja.** Tercera instancia de «la
+   norma prohíbe el acto» (tras `c14` y `c30`) y **la primera en que lo prohibido es el instrumento de
+   medida mismo.**
+
+### 4. Huecos verificados de este pase
+
+- **`3051-G1`** — **Ninguna fuente normativa primaria leída, 11.º pase consecutivo.** `NG249`, `CMS1017`,
+  NAIF, ACSQHC, Portaria nº 80 y RDC 36/2013 son **extractos servidos por el buscador** y van marcados así.
+  **`www.nice.org.uk` devuelve `getaddrinfo ENOTFOUND`**: restricción de red de la sesión, no deuda de
+  investigación (misma clase que `3050-G8`).
+- **`3051-G2`** — **No se sondeó el plano bajo `Johns Hopkins Fall Risk`, `Schmid` ni `Tinetti`.**
+- **`3051-G3`** — **De los 545 hits de `search/code` se leyeron 3 páginas (300).** La cola larga no está leída.
+- **`3051-G4`** — **La obligatoriedad de `CMS1017` desde 2027 y su efecto en pago son de fuente COMERCIAL
+  (ECRI) y no se contrastaron contra la regla final del IPPS FY 2027.** No se publica como dato.
+- **`3051-G5`** — 🔴 **De JAPÓN no se encontró nada en este plano**, en contraste con `c50`. Hueco de
+  instrumento: habría que sondear en japonés y contra el MHLW.
+- **`3051-G6`** — **La columna *Región* se INFIERE** del nombre o afiliación del titular. **Inferencia, no dato.**
+- **`3051-G7`** — **La muestra de 19 repos on-plane se eligió A MANO** sobre 16 sondas. No es censo exhaustivo.
+- **`3051-G8`** — **Los ceros de `CMS1017` en Medplum, OpenMRS y Bahmni se midieron SÓLO sobre ese token.**
+  No se sondeó `morse`, `fall risk` ni `queda` dentro de esas plataformas: **`3050-G2` sigue sin pagarse.**
+- **`3051-G9`** — 🥇 **Y una deuda que este pase CREA: `3051-R4` invalida el método con que se midieron los
+  ceros de identificador normativo de pases anteriores** (`CMS826v3` en `c50`, entre otros). **Se midieron
+  con `search/repositories`, que no ve dentro de los ficheros. Hay que re-medirlos con `search/code`.**
+
+### 5. Nominación para `c52`, con su propia comprobación y SIN afirmar virginidad
+
+> `3049-R1`: la afirmación de virginidad de una nominación **no es un dato**. Aquí no se afirma.
+
+**Candidato PRIMERO: re-medir los CEROS DE IDENTIFICADOR NORMATIVO de esta KB con `search/code`.** No es un
+plano nuevo: es **pagar la deuda que `3051-R4` acaba de abrir**, y es el trabajo de mayor valor disponible,
+porque **cada cero mal medido es una oportunidad que esta KB publicó y que puede no existir — o al revés,
+un substrato real que declaró ausente.** Empezar por `CMS826v3` (`c50`), que es el hermano exacto de
+`CMS1017`. **Predicción a sellar: al menos la MITAD de los ceros de identificador normativo publicados por
+esta KB dejan de ser cero bajo `search/code`.** Falsador: si menos de la mitad cambia, `3051-R4` es real
+pero marginal, y se dice.
+
+**Candidato segundo: el plano de la CONTENCIÓN FÍSICA / SUJECIÓN (*physical restraints*).** Es el vecino
+inmediato de la caída —se aplica para prevenirla—, **tiene el signo normativo INVERTIDO** (las normas la
+restringen activamente, no la piden) y **permite probar `3051-R2` en su forma fuerte**: si una norma que
+PROHÍBE un acto produce tier abierto cero, la regla predice correctamente; si produce tier de
+*documentación del acto*, la regla se afina. **Comprobación que `c52` debe hacer ANTES de censar:** correr
+`frontera.py` sobre `restraint`, `sujeción`, `contención` y `restrição` —**`contención` es sospechosa de
+ser contrónimo** (contención de costes, contención de daños)— y medir los captores antes de creerse
+cualquier recuento.
+
+**Candidato tercero: `nutrición parenteral`** (29 repos, cabezas sin leer) — **nominado por `c48`, no
+pagado por `c49`, `c50` ni `c51`. Cuarta vez que se aplaza: conviene RETIRARLO** salvo que `c52` lo pague.

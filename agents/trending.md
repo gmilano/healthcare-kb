@@ -9,6 +9,45 @@ updated: 2026-12-24
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-24 (c51) — 🥇🥇🥇 **la escala que da nombre al plano tiene CERO repos, 29.500 homónimos y una norma que RECOMIENDA NO USARLA: el vacío de la capa agéntica no es un hueco de mercado, es cumplimiento**
+
+> Plano: **caída del paciente hospitalizado.** Sobre sellado antes de buscar: `compose/predictions_c51.md`
+> (**9.447 B**, `sha256-12 4bedb4fc797b`, commit propio `cbfc71b`).
+
+### 🥇🥇🥇 Tres medidas que sólo juntas dicen algo
+
+| medida | valor |
+|---|---|
+| `"morse fall scale"` en `search/repositories` | **0 repos** |
+| `morse in:name` | **29.500 repos** — 10/10 por estrellas Y 10/10 por fecha son **código Morse, el apellido o una marca** (`nubank/morse`, Morse Micro, `trymorse`). **Cero clínicos en los dos órdenes** |
+| NICE **`NG249`** rec. **`1.2.1.1`** (2025) | **recomienda NO USAR herramientas de predicción de riesgo de caída en hospitalizados**, con la **Morse Fall Scale** en su base de evidencia |
+
+🔑 **El captor es 21,1x el de `braden` (1.397) que midió `c50`, y es de TRES especies a la vez** (el código,
+el apellido, dos marcas de producto) frente a la especie única del apellido Braden. **La escala clínica de
+Morse es inalcanzable por nombre en cualquier orden y a cualquier profundidad de top-N.**
+
+🔴 **Y la consecuencia comercial invierte el signo del cero.** `3051-R2`: **un cero no es una oportunidad
+hasta que se comprueba que la norma no jubiló el artefacto.** Llenar este hueco en EMEA sería entregar una
+herramienta que la guía de referencia desaconseja. **Los 4 activos permisivos y vivos del plano son TODOS
+de DETECCIÓN y NINGUNO de puntuación de riesgo: la oferta abierta ya se movió adonde la norma la empujó.**
+
+### 🥇🥇 La capa agéntica del plano, entera: 6 repos
+
+`"fall risk" agent` ⇒ **`total_count` = 6.** Techo **1★**. **4/6 sin fichero de licencia** bajo 66 sondas.
+**6/6 creados en 2026.** Y **0/6 sobre el paciente INGRESADO** — todas apuntan al mayor en domicilio o
+residencia, que es el plano que la norma SÍ permite puntuar.
+
+🔴 **`AgenticHealthAI/Awesome-AI-Agents-for-Healthcare`, 1.303★, la curación de agentes sanitarios con más
+tracción del mundo, NO TIENE FICHERO DE LICENCIA** bajo 22 grafías x 3 ramas. **Citable como índice,
+no incorporable.** Mismo defecto que esta KB lleva 51 pases encontrando en las cabezas de plano.
+
+### 🥇 El agéntico del plano que sí existe y no se puede tocar
+
+`blaigene/Proactive-Fall-Prevention-AI-Robotics` — **multi-agente CrewAI sobre el robot Temi**, el único
+montado sobre robot en todo el plano, **1★ y SIN LICENCIA**. Y `fhir4ds/fhir4ds` (12★, push **hoy**) trae
+un `dqm/AGENTS.md` dentro del motor de medidas digitales: **la capa agéntica real del plano no está en el
+agente clínico, está dentro del motor de CUMPLIMIENTO** — y es **AGPL-3.0**.
+
 ## 2026-12-24 (c50) — 🥇🥇🥇 **un repo puede llevar la palabra buscada EN SU PROPIO NOMBRE y ser inalcanzable: `braden in:name` devuelve 1.397 repos, el apellido gana en los dos órdenes, y el único Braden clínico del plano sólo aparece buscando en japonés**
 
 > Plano: **úlcera / lesión por presión.** Sobre sellado antes de buscar: `compose/predictions_c50.md`

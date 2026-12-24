@@ -3051,3 +3051,64 @@ obligado — y este plano tiene el obligado más caro de la KB. Ver `50-P4` en `
 ⚠️ **Hueco declarado `3050-G6`: la columna *Región* se INFIERE** del nombre o la afiliación del titular
 cuando el repo no la declara (`JUNHYEOK`→APAC, `Yamile Montecinos`→LATAM, `Fudan`→APAC, `VHA`→North America,
 `Suyama`→APAC). **Es inferencia, no dato, y se marca como tal en vez de presentarse como medición.**
+
+## Pase 2026-12-24 (`c51`) — plano de la **CAÍDA DEL PACIENTE HOSPITALIZADO**: la capa agéntica son **6 repos con techo de 1★**, y la escala que da nombre al plano **tiene CERO implementaciones y la norma líder RECOMIENDA NO USARLA**
+
+> Sobre sellado **antes de la primera búsqueda on-plane**: `compose/predictions_c51.md`
+> (**9.447 B**, `sha256-12 4bedb4fc797b`, commit propio `cbfc71b`).
+> Sondas **entre comillas** por `3050-R6`. Licencias **verificadas por bytes**; existencia por
+> `git ls-remote` (**29/29 vivas, 0 muertas**).
+
+### 🥇🥇🥇 El hallazgo que reordena el plano: el vacío NO es un hueco, es CUMPLIMIENTO
+
+- `"morse fall scale"` en `search/repositories` ⇒ **0 repos.** La escala que nombra el plano no tiene
+  **ninguna** implementación localizable como repositorio.
+- Y **NICE `NG249` (2025), recomendación `1.2.1.1`, RECOMIENDA NO USAR herramientas de predicción de
+  riesgo de caída en pacientes hospitalizados** (y `1.1.1` lo extiende a cualquier persona). La base de
+  evidencia citada es **específicamente la Morse Fall Scale**, que un estudio británico halló *«no
+  satisfactoria para predecir caídas en el hospital»*. En su lugar: tratar a **todo** ingresado de ≥65
+  (y de 50–64 con un factor de riesgo) como en riesgo.
+- ⇒ 🔑 **`3051-R2`: antes de vender un cero como oportunidad, hay que comprobar si la norma JUBILÓ el
+  artefacto.** Esta KB lleva 51 pases tratando «cero repos» como hueco explotable. **Aquí, llenarlo sería
+  entregar a un cliente de EMEA una herramienta que su guía de referencia desaconseja.** Es la tercera
+  instancia de «la norma prohíbe el ACTO» (tras `c14` y `c30`) y la primera en que lo prohibido es **el
+  instrumento de medida mismo**.
+- 🔴 **Y esto explica el censo entero:** los activos permisivos y vivos del plano son **TODOS de DETECCIÓN**
+  (sensor, visión, salida de cama) y **NINGUNO de PUNTUACIÓN DE RIESGO**. La oferta abierta se fue
+  exactamente adonde la norma la empujó.
+
+### La capa agéntica del plano, medida: 6 repos, techo 1★, 4/6 sin licencia, 0 sobre el ingresado
+
+Sonda `"fall risk" agent` ⇒ **`total_count` = 6**. Es el plano entero, no una muestra.
+
+| Nombre | Licencia (bytes) | Descripción | Stars | Último push | Región |
+|--------|------------------|-------------|-------|-------------|--------|
+| [s90d221/Steply](https://github.com/s90d221/Steply) | **SIN FICHERO** (66 sondas) | Agente de análisis postural para detección de riesgo de caída y recomendación de ejercicio en mayores | 1 | 2026-06-30 | APAC |
+| [prob-Avahh-real/sisfall](https://github.com/prob-Avahh-real/sisfall) | Apache-2.0 | Agente *local-first* de postura por cámara o IMU; prototipo | 0 | 2026-12-06 | Global |
+| [kansalgaurav1/ClearPath](https://github.com/kansalgaurav1/ClearPath) | MIT | Agente que avisa de obstáculos en el camino para reducir el riesgo de caída | 0 | 2026-09-14 | APAC |
+| [changliu1993-cl/PAFIR](https://github.com/changliu1993-cl/PAFIR) | **SIN FICHERO** (66 sondas) | Selección adaptativa multi-agente de *features* para prevención personalizada | 0 | 2026-04-18 | APAC |
+| [souravvirtual123/elderly-safety-monitor](https://github.com/souravvirtual123/elderly-safety-monitor) | **SIN FICHERO** (66 sondas) | Sistema multi-agente de monitorización de rutinas de residentes mayores | 0 | 2026-07-04 | APAC |
+| [sharana-sabesan09/pose-detection1](https://github.com/sharana-sabesan09/pose-detection1) | MIT | Detección de pose en tiempo real para corregir forma y marcar riesgo de lesión | 0 | 2026-04-26 | APAC |
+
+⚠️ **Las seis son COMUNITARIAS y NINGUNA es del ingresado**: todas apuntan al mayor en domicilio o
+residencia. **La capa agéntica del paciente hospitalizado es CERO**, y el plano tiene deber con dinero en
+dos regiones. ⚠️ **Hueco `3051-G6`: la columna *Región* se INFIERE** del nombre o afiliación del titular
+cuando el repo no la declara. **Es inferencia, no dato.**
+
+### 🥇🥇 Los activos permisivos, vivos y con tracción — y los cuatro son de DETECCIÓN o de MEDIDA, no de escala
+
+| Nombre | Licencia (bytes verificados) | Descripción | Stars | Último push | Región |
+|--------|------------------------------|-------------|-------|-------------|--------|
+| [FHIR-IQ/openquality](https://github.com/FHIR-IQ/openquality) | **MIT** · 1.070 B `8d765026b0c8` | 🥇 **Registro abierto de medidas de calidad sanitaria: publica en CQL, SQL o SQL-on-FHIR.** La pieza mejor colocada del plano para el deber de North America | 5 | **2026-12-24** | North America |
+| [and3rn3t/health](https://github.com/and3rn3t/health) | **MIT** · 1.073 B `8a3ee950beba` | VitalSense: *insights* de Apple Health con detección de riesgo de caída y panel para cuidadores | 5 | **2026-12-24** | North America |
+| [TheodoreIoannidis/FallGuard](https://github.com/TheodoreIoannidis/FallGuard) | **MIT** · 1.074 B `915b880a5ce2` | *Gateway* de backend para detección de caídas de paciente en tiempo real: vídeo por FastAPI + MediaPipe | 4 | 2026-08-26 | EMEA |
+| [banzaicolo/Somnia](https://github.com/banzaicolo/Somnia) | **MIT** · 1.076 B `4fe1b81d8bf7` | Colchón con sensor de presión *offline*: postura de sueño y **salida de cama**. Comparte sustrato físico con el plano de `c50` | 2 | 2026-10-18 | EMEA |
+
+### ⛔ Capa de corrección — filas que leen «permisivo» y NO lo son
+
+| Repo | Badge GitHub | Bytes medidos | Qué dice de verdad |
+|---|---|---|---|
+| [SagarBiswas-MultiHAT/FedUni-Clinical-EMR-Simulator](https://github.com/SagarBiswas-MultiHAT/FedUni-Clinical-EMR-Simulator) | `NOASSERTION` | 2.395 B `f0ab26ae8862` | 🥇🥇🥇 **«All Rights Reserved» + NO COMERCIAL que REUTILIZA las dos frases más reconocibles de la MIT.** Ver `3051-R3` |
+| [VinhTechiee/FOURUT_Worker_Health_Safety_Monitoring](https://github.com/VinhTechiee/FOURUT_Worker_Health_Safety_Monitoring) | `NOASSERTION` | 536 B `9d1e074b2740` | **«All rights reserved»**: prohíbe copiar, modificar y redistribuir sin permiso escrito. **Y es la CABEZA por estrellas de `"fall risk"` (43★)** — y además es de obra de construcción, no sanitario |
+| [AgenticHealthAI/Awesome-AI-Agents-for-Healthcare](https://github.com/AgenticHealthAI/Awesome-AI-Agents-for-Healthcare) | `NULL` | **SIN FICHERO** (66 sondas) | **1.303★ — la curación de agentes sanitarios con más tracción del mundo NO TIENE LICENCIA.** Citable como índice, **no incorporable** |
+| [blaigene/Proactive-Fall-Prevention-AI-Robotics](https://github.com/blaigene/Proactive-Fall-Prevention-AI-Robotics) | `NULL` | **SIN FICHERO** (66 sondas) | Multi-agente CrewAI de prevención de caídas sobre el robot Temi. **El único agéntico del plano montado sobre robot, y no se puede usar** |

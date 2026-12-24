@@ -7345,3 +7345,149 @@ plantado debe afirmar con `assert` que **cambió el fichero**; el de este pase l
   (2025) → 4,43 B USD (2034)**; frenos: **capital temprano limitado, regulación fragmentada, desconfianza y
   falta de cómputo**. **Sin líder dominante** — y en este plano **la región más activa de la semana y la
   menos adoptable: ~19 repos en español y portugués, ninguno con licencia.**
+
+## Pase 2026-12-24 (`c51`) — tendencias de industria y del plano de la **CAÍDA DEL PACIENTE HOSPITALIZADO**: la hipótesis con la que cerró `c50` muere en su primera réplica, el remedio que `c50` recetó reproduce la enfermedad que curaba, y un cero de esta KB resulta ser CUMPLIMIENTO y no hueco
+
+> Sobre sellado **antes de la primera búsqueda on-plane**: `compose/predictions_c51.md`,
+> **9.447 B**, `sha256-12 4bedb4fc797b`, commit propio **`cbfc71b`**. **Puntero avanzado antes de buscar
+> (22.ª vez consecutiva).** Verificado `cmp`-idéntico al cierre.
+
+### 🎯 Marcador: **5 ACIERTO · 3 REFUTADA · 1 PARTIDA · 1 PARCIAL (3/4) · 1 PAGADO**
+
+| id | predicción (resumen) | resultado |
+|---|---|---|
+| `51-P1` | `H-c50` predice tier POBRE: < 3 repos permisivos, ≥2★ y vivos | 🔴 **REFUTADA — son 4** ⇒ **`H-c50` CAE en su primera réplica** |
+| `51-P2` | suelo asimétrico: sin ≥8 sondas entre comillas registradas, `51-P1` es VOID | ✅ **PAGADO** — **13 sondas** con `total_count` ⇒ `51-P1` **puntúa** |
+| `51-P3` | sin comillas sobrecuenta ≥50 % respecto de entre comillas | ✅ **ACIERTO** — `fall risk` **824 vs 356 = +131,5 %** |
+| `51-P4` | ≥1 SEGUNDO término *del plano* con locale C ≥2× UTF-8 | 🔴 **REFUTADA** — en el vocabulario del plano **sólo `fall`** (17,0×); los demás ≈1,00 |
+| `51-P5` | el captor de `morse` no es clínico, ≥8/10 | ✅ **ACIERTO máximo** — **10/10 en los dos órdenes, sobre 29.500 repos** |
+| `51-P6` | constante Apache 11.357/10.177/1.413 + MIT 1.065–1.079 | 🟡 **PARTIDA** — Apache **al byte y 1.413 palabras**; **MIT rompe arriba (1.085) y abajo (1.060)** |
+| `51-P7` | ≥30 % de la capa censada sin fichero de licencia | ✅ **ACIERTO** — **7/19 = 36,8 %** |
+| `51-P8` | 16.º censo por bytes con ≥1 desacuerdo badge↔bytes | ✅ **ACIERTO** — **5 ficheros Apache, 4 longitudes, 5 hashes, 1 badge** |
+| `51-P9` | ningún texto normativo primario (11.º pase) | ✅ **ACIERTO, y es la mala noticia** — `www.nice.org.uk` **`ENOTFOUND`** |
+| `51-P10` | NA=penalización · EMEA=norma · APAC=dispositivo · LATAM=código | 🟡 **3/4** — NA ✅, EMEA ✅ (**y más fuerte: PROHÍBE**), LATAM ✅, **APAC pone NORMA, no dispositivo** ❌ |
+| `51-P11` | ≥1 medida legible por máquina **y CERO** implementaciones permisivas | 🔴 **REFUTADA** — **CC0, MIT y Apache**, halladas por un canal que esta KB nunca usó |
+
+🥇🥇🥇 **META-LECTURA, 5.º pase consecutivo de la flota: las tres REFUTADAS son las únicas que enseñaron
+algo.** `51-P1` mató una hipótesis de ayer; `51-P11` abrió un canal nuevo; `51-P4` **afinó una regla
+nacida en este mismo sobre**. Los cinco aciertos fueron sobre presencia, ausencia o constantes y **no
+movieron ninguna tesis.** ⇒ **El suelo asimétrico (`51-P2`) vuelve a funcionar: prohibió el «no encontré
+nada» y obligó a enseñar las 13 sondas. Se mantiene en `c52`.**
+
+### 🥇🥇🥇 `3051-R2` — un cero no es un hueco hasta que se comprueba que la norma no jubiló el artefacto
+
+- `"morse fall scale"` ⇒ **0 repos.** Durante 51 pases, esta KB habría leído ese cero como oportunidad.
+- **NICE `NG249` rec. `1.2.1.1` (2025) recomienda NO USAR herramientas de predicción de riesgo de caída en
+  hospitalizados**; `1.1.1` lo generaliza. La evidencia citada es **la Morse Fall Scale**. La guía manda
+  tratar a **todo** ingresado de ≥65 como en riesgo, es decir **sustituye la puntuación por la precaución
+  universal.**
+- ⇒ **El vacío de código no mide desatención: mide obediencia.** Y es **la tercera instancia de «la norma
+  prohíbe el acto»** (tras `c14`, donde la ley prohíbe el acto y no el dato, y `c30`, donde siete estados
+  prohíben que la máquina firme la denegación) **y la primera en que lo prohibido es el INSTRUMENTO DE
+  MEDIDA.**
+- 🔑 **Prueba independiente dentro del propio censo:** los **4** activos permisivos, vivos y con ≥2★ son
+  **4/4 de DETECCIÓN** (sensor de colchón, visión, salida de cama, panel de Apple Health) y **0/4 de
+  puntuación de riesgo.** La oferta abierta ya se movió adonde la norma la empuja, **sin que nadie la
+  coordinara.**
+
+### 🥇🥇🥇 `3051-R1` — la frontera de palabra es una propiedad del LOCALE, y el remedio de `c50` reproduce la enfermedad de `c50`
+
+`c50` halló que `HAC` era incensable sin `\b` (el verbo `hacer` capturaba el **95,8 %**) y **recetó `\b`.**
+Ejecutada esa receta sobre el término central de la nominación, en el locale real de esta sesión:
+
+| sonda | `LC_ALL=C` (locale de la sesión, `LANG` **vacío**) | `LC_ALL=C.UTF-8` | captor |
+|---|---|---|---|
+| `\bfall\b` | **51** hits en 7/8 ficheros | **3** en 1/8 | **`fallo` / `falla` / `falló`** |
+
+**48 de 51 = 94,1 % falsos.** Causa medida con un control de una línea: en locale C los bytes >0x7F no son
+alnum, así que **`\b` casa justo antes de la tilde** y la sonda, **que es PREFIJO de la palabra española**,
+casa dentro de ella.
+
+🔑 **Y la REFUTACIÓN de `51-P4` es lo que afina la regla.** Dentro del vocabulario del plano `fall` es el
+único corrupto ⇒ **el defecto NO es «el acento»**. Es:
+
+> **la sonda ASCII es PREFIJO de una palabra que continúa con un byte no-ASCII.**
+
+Clase medida fuera del vocabulario del plano, sobre los ocho ficheros compilados:
+
+| sonda | C | UTF-8 | ratio | captor |
+|---|---|---|---|---|
+| `fall` | 51 | 3 | **17,0×** | `fallo`, `falla`, `falló` |
+| `document` | 20 | 3 | **6,7×** | `documentación`, `documentada` |
+| `confirm` | 19 | 3 | **6,3×** | `confirma`, `confirmación` |
+| `public` | 157 | 58 | **2,7×** | `publica`, `publicó`, `publicación` |
+| `cost` · `complet` · `present` | 3 · 2 · 2 | **0 · 0 · 0** | **∞** | `coste`, `completó`, `presentó` |
+
+⇒ 🔴 **Siete de diez sondas inglesas corrompidas y tres con el 100 % de sus hits FALSOS. Esto NO es del
+plano de la caída: afecta a cualquier censo en inglés sobre la prosa española de esta KB, y `cost`,
+`document`, `confirm` y `public` aparecen en TODOS.** Es deuda de flota: `legal`, `financial` y
+`enterprise` también escriben en español. Instrumento: `compose/code/c51-el-locale-de-la-frontera/`,
+**8/8 verde**, que además **NOMBRA al captor** en vez de sólo contarlo.
+
+🟡 **Y rompe en las dos direcciones:** `\bcaída\b` da **11** en C y **12** en UTF-8 ⇒ **un recuento en
+locale C no es «inflado y corregible restando»: no guarda relación monótona con el verdadero.**
+
+### 🥇🥇 `3051-R3` — una licencia puede leer MIT por sus dos frases más citadas y no conceder NADA
+
+`SagarBiswas-MultiHAT/FedUni-Clinical-EMR-Simulator` (**24★**, badge **`NOASSERTION`**, 2.395 B
+`f0ab26ae8862`) abre con *«Permission is hereby granted to any person obtaining a copy of this software and
+associated documentation files (the "Software")»* — **el sintagma más reconocible de la MIT** — y entonces
+**invierte la concesión**: donde MIT dice *«to deal in the Software without restriction»*, ésta dice
+*«to inspect, review, evaluate, and test … exclusively for non-commercial purposes»*, bajo
+**«All Rights Reserved»**. Medido: **frase común más larga = 27 palabras** (la apertura de la garantía),
+**49,1 % de sus palabras existen en la MIT**, y la cláusula de garantía **NO es verbatim**.
+
+🔑 **Y el censo trae el fallo SIMÉTRICO en el mismo lote**, que es lo que lo convierte en regla:
+
+| repo | ¿título MIT? | ¿verbo de concesión? | verdad |
+|---|---|---|---|
+| `charchitd/Patient-Fall-detection-...` | 🔴 **NO** (1.060 B, sin título) | ✅ **SÍ** | **es MIT de verdad** |
+| `SagarBiswas-MultiHAT/FedUni-...` | 🔴 NO | 🔴 **NO** | **no concede nada** |
+| `cqframework/*` | 🔴 **NO** (7.048 B, deed CC0) | — | **CC0, dominio público** |
+
+⇒ **La escalera de TÍTULOS y el comparador de CLÁUSULAS fallan en direcciones OPUESTAS, y las dos fallas
+están en un solo censo de 19 repos.** El discriminante barato que acierta **10/10** es el **VERBO DE LA
+CONCESIÓN**: `to deal in the Software without restriction`. **Ni el título, ni el hash, ni los bytes.**
+
+### Tendencias de industria, medidas con las búsquedas que el prompt exige
+
+- **North America — la era del piloto se cierra y el deber de ESTE plano entra por calendario.**
+  `CMS1017` (*Hospital Harm – Falls with Injury*) **se puede reportar desde enero de 2026 y es
+  VOLUNTARIA**, camino de obligatoria bajo la regla **FY 2027** del IPPS. Riesgo-ajustada, excluye la caída
+  presente al ingreso. Adopción: **AMA, 81 % de médicos** usando IA profesionalmente; **Menlo, 22 %** de
+  organizaciones con IA de dominio (**sistemas 27 %**, ambulatorio 18 %, pagadores 14 %). ⚠️ **La fecha de
+  obligatoriedad y el efecto en pago proceden de fuente COMERCIAL (ECRI) y NO se contrastaron contra la
+  regla final del IPPS: ver `3051-G4`.**
+- 🔴 **EMEA — la región gobierna la norma del plano Y la usa para APAGAR el artefacto.** `NG249` (2025)
+  desaconseja la predicción de riesgo; el **National Audit of Inpatient Falls (NAIF)**, del RCP bajo el
+  programa FFFAP, audita Inglaterra y Gales de forma continua y **amplió su alcance en 2026 más allá de la
+  fractura de cadera**. El informe de 2025 cubrió **1.628 de 1.894 (86 %)** fracturas de fémur
+  intrahospitalarias de 2024. **Es el único registro nacional continuo del plano en el mundo.** Contexto:
+  Comisión Europea proyecta diagnóstico con IA **cerca del 80 % de adopción en 2029**; el cuello de
+  botella declarado es **gobernanza, plantilla e integración**, con el cumplimiento todavía demostrado por
+  **autoevaluación y expediente en papel**.
+- **APAC — pone NORMA, no dispositivo, y ahí falla un cuarto de `51-P10`.** Australia (**ACSQHC**) publica
+  *Preventing Falls and Harm from Falls in Older People*, **guías de 2025 con GRADE modificado**, e integra
+  la acción en **Comprehensive Care de los estándares NSQHS**. Adopción regional: **IDC, 75 %** de
+  proveedores espera más productividad de la IA agéntica que de la GenAI sin agentes; **Bain, ~70 %** de
+  consumidores ya usa IA para entender un diagnóstico; **HIMSS** advierte que la ambición supera la
+  preparación organizativa. ⚠️ **De Japón NO SE ENCONTRÓ NADA en este plano: ver `3051-G5`.**
+- 🥇 **LATAM — y es la región que CONTRADICE a EMEA en el mismo año.** La autoevaluación **ANPSP 2026** de
+  Anvisa (hospitales sin UTI) incluye **Indicador 7** (protocolo de prevención de caídas implantado) e
+  **Indicador 15** (*conformidade da avaliação de risco de queda*), dentro del **Plano Integrado
+  2026-2030** aprobado por **Portaria MS/Anvisa nº 80 de 28/01/2026**; el protocolo nacional de referencia
+  viene de la **Portaria nº 2.095/2013** (MS/Anvisa/Fiocruz) y los protocolos hospitalarios lo implementan
+  **con la escala de Morse** (HC-UFTM v5). Brasil además publicó la **Resolución CFM nº 2.454/2026** sobre
+  IA y protección de datos en medicina. Mercado: **IA en salud LATAM ~US$ 349 M en 2030** (Global Health
+  Intelligence); **Brasil (212) y México (126)** concentran el grueso de registros regulatorios.
+- 🥇🥇🥇 **LA LECTURA CRUZADA QUE IMPORTA A UN ESTUDIO: el MISMO instrumento está JUBILADO en EMEA y
+  AUDITADO EN LATAM, en el MISMO año.** NICE `1.2.1.1` dice que no se use; el Indicador 15 de Anvisa mide
+  su conformidad. ⇒ **No existe un producto de caídas único para las dos regiones: en EMEA la puntuación de
+  riesgo es un pasivo y en LATAM es el artefacto auditado.** Es la divergencia regional más limpia que
+  esta KB ha medido, y **explica por qué los 4 repos de `"escala de morse"` son 4/4 brasileños.**
+- **Y el eje que gobierna la adopción sigue siendo la RESPONSABILIDAD, 4.ª industria-pase consecutivo de
+  la flota.** EE. UU.: orden ejecutiva de **diciembre de 2025** hacia un estándar nacional *«mínimamente
+  gravoso»* y *task force* del DOJ contra leyes estatales, con la guía FDA de software con IA **aún sin
+  finalizar** y la regla de sistema de calidad de dispositivos **en vigor desde el 2 de febrero de 2026**
+  ⇒ **desregulación federal contra regulación estatal acelerada.** APAC: el miedo a la responsabilidad
+  aparece como barrera donde el marco no es claro. LATAM: Brasil avanza a un enfoque **basado en riesgo**.

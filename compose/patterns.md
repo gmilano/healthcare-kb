@@ -6212,3 +6212,118 @@ nada adoptable** — así que es donde se fija posición más barato.
 calculadoras generales, **pregunta si el instrumento del plano se alimenta de una ANALÍTICA o de una
 OBSERVACIÓN.** Braden son **seis subescalas observadas a pie de cama**: por eso **1.278 ficheros de siete
 calculadoras devolvieron 0 rutas** (`3050-R1`). **El canal que funcionó en `c48` y `c49` no es general.**
+
+## P157 — 🇺🇸 North America: no vendas un predictor de caídas, vende **el reporte de `CMS1017v2`**
+
+**Por qué.** El deber del plano es reportable desde **enero de 2026** y voluntario, camino de obligatorio
+bajo la regla FY 2027 (⚠️ fecha de fuente comercial, `3051-G4`). **La escala de riesgo NO es el entregable;
+la MEDIDA sí.**
+
+**Cómo se cablea, con licencias verificadas por bytes:**
+
+1. **Contenido normativo** — `cqframework/dqm-content-cms-2025` + `cqframework/ecqm-content-qicore-2025`,
+   **CC0-1.0** (7.048 B `a2010f343487`, byte-idénticos). **Dominio público: se puede incorporar sin
+   condiciones.** De aquí sale la definición de `CMS1017`.
+2. **Motor de evaluación** — dos opciones, y la licencia decide:
+   - `fhir4ds/fhir4ds` — **AGPL-3.0** (32.387 B `ce3fb82d9ee8`, 12★, push 2026-12-24). **El copyleft de red
+     cae sobre el servicio**: sólo si el entregable es del propio hospital.
+   - `FHIR-IQ/openquality` — **MIT** (1.070 B `8d765026b0c8`, 5★, push 2026-12-24). **Es la pieza
+     entregable cerrada.** Publica en CQL, SQL o SQL-on-FHIR.
+3. **Validación** — `projecttacoma/deqm-test-kit`, **Apache-2.0** (11.357 B `b40930bbcf80`). Batería de
+   tests de las operaciones DEQM, para probar el reporte antes de enviarlo.
+4. **Sistema de registro** — si el cliente corre `openemr/openemr`, **la medida YA ESTÁ**:
+   `tests/Tests/Isolated/Cqm/Parity/fixtures/2026/CMS1017v2.json`. **No se construye, se conecta.**
+
+**Qué evidencia produce.** El numerador y denominador de `CMS1017v2` trazables a datos de origen, que es
+exactamente lo que el pagador audita. **No produce una puntuación de riesgo, y eso es una ventaja (P159).**
+
+## P158 — 🇧🇷 LATAM: el **Indicador 15 de Anvisa** es el encargo, y el código que lo cumple existe sin licencia
+
+**Por qué.** La autoevaluación **ANPSP 2026** mide **Indicador 7** (protocolo implantado) e **Indicador 15**
+(*conformidade da avaliação de risco de queda*), dentro del Plano Integrado 2026-2030 (**Portaria MS/Anvisa
+nº 80 de 28/01/2026**). **Aquí la escala de Morse NO está jubilada: está auditada.**
+
+**Cómo se cablea.**
+
+1. **NO forkear** `pholiveira-dev/escala-enfermagem`, `misael-mra/escalamorse-calculadora`,
+   `hudsonmafrajunior-commits/passocerto` ni `Stenishh/RiscoDeQueda`: los cuatro están **SIN FICHERO DE
+   LICENCIA** bajo 66 sondas. **Son prueba de demanda, no sustrato.** Léelos como especificación de lo que
+   el personal de enfermería brasileño ya intentó automatizar.
+2. **Partir de `FHIR-IQ/openquality` (MIT)** y expresar el Indicador 15 como medida propia: la conformidad
+   es *«% de ingresados con evaluación de riesgo registrada en plazo»*, que es una medida de PROCESO,
+   más simple que `CMS1017`, que es de RESULTADO.
+3. **La estratificación de Morse** se toma del protocolo del hospital (HC-UFTM v5 y pares publican el
+   corte bajo/moderado/elevado en PDF), **no de un repo**.
+4. 🔑 **Y se declara al cliente que el artefacto es regional**: en EMEA esta misma pieza es un pasivo
+   (ver P159). **Un producto, dos regiones, no.**
+
+**Qué evidencia produce.** La ficha del Indicador 15 para el Núcleo de Segurança do Paciente.
+
+## P159 — 🇬🇧 EMEA: ⛔ **anti-patrón — no construyas el predictor que `NG249` desaconseja; construye la PRECAUCIÓN UNIVERSAL**
+
+**Por qué.** **NICE `NG249` rec. `1.2.1.1` (2025) recomienda NO USAR herramientas de predicción de riesgo
+de caída en pacientes hospitalizados**, con la **Morse Fall Scale** en su base de evidencia, y manda tratar
+a **todo** ingresado de ≥65 (y 50–64 con un factor) como en riesgo. **Entregar un predictor aquí es
+entregar un pasivo clínico y regulatorio.**
+
+**Qué construir en su lugar, y con qué:**
+
+1. **Cribado de FACTORES MODIFICABLES, no de riesgo global.** La guía pide valoración multifactorial: la
+   automatización vendible es **extraer los factores del propio EMR** (fármacos, delirio, continencia,
+   visión, marcha) y presentarlos, **sin agregar a un número**.
+2. **Detección, que es donde la oferta abierta ya se movió** — `TheodoreIoannidis/FallGuard` **MIT**
+   (1.074 B `915b880a5ce2`, vídeo por FastAPI + MediaPipe) y `banzaicolo/Somnia` **MIT**
+   (1.076 B `4fe1b81d8bf7`, colchón de presión con salida de cama, **y comparte sustrato con el plano de
+   `c50`: un solo sensor sirve a caída Y a úlcera**).
+3. **Medición contra el registro nacional** — el **NAIF** del RCP es el único registro continuo del plano
+   en el mundo y **amplió alcance en 2026**. El entregable es el *dataset proforma* del NAIF, cumplimentado
+   desde el EMR.
+
+**Qué evidencia produce.** Conformidad con `NG249` **por la vía que la guía sí bendice**, y datos de NAIF.
+
+## P160 — ⛔ Anti-patrón de método: **no midas un identificador de norma con `search/repositories`**
+
+**Qué hizo mal esta KB.** `"CMS1017"` ⇒ **0 repos**. `CMS1017` en **`search/code`** ⇒ **545 ficheros**.
+
+**La regla (`3051-R4`).** `search/repositories` indexa **nombre, descripción, README y topics**; **no indexa
+el contenido de los ficheros.** Un identificador normativo (`CMS1017`, `CMS826v3`, `RDC 36/2013`) vive
+**dentro** de repos cuyo nombre no lo menciona.
+
+**Receta.** Para cualquier token que sea un **identificador** y no un concepto:
+`gh api -X GET search/code -f q='<ID>'`, agrupar por `.repository.full_name`, **y sólo entonces** censar
+licencias por bytes. Y para cualquier token que sea un **nombre propio** (`morse`, `braden`, `hendrich`),
+comprobar primero el captor por `in:name` en **los dos órdenes** antes de creerse un top-N.
+
+## P161 — ⛔ Anti-patrón: **no cuentes nada con `\b` sin fijar el locale**
+
+**Qué pasó.** `c50` recetó `\b` contra la captura de `HAC` por `hacer`. Con `LANG` vacío (locale **C**),
+`\bfall\b` da **51** hits y **48 son `falló`/`falla`/`fallo`**: **94,1 % falsos.**
+
+**La regla (`3051-R1`).** La frontera de palabra es propiedad del **LOCALE**. El defecto se dispara cuando
+**la sonda ASCII es PREFIJO de una palabra que continúa con un byte no-ASCII**. Corrompe `cost`,
+`document`, `confirm`, `public`, `present`, `complet` — **tokens presentes en todos los censos de esta KB.**
+
+**Receta.** `LC_ALL=C.UTF-8` **siempre**, y mejor: `python3 -I compose/code/c51-el-locale-de-la-frontera/frontera.py <ficheros> --terms <sondas>`,
+que cuenta en los dos modos, marca `<-- CORRUPTA` y **nombra al captor**. Banco adversarial **8/8**.
+
+## P162 — ⛔ Anti-patrón: **el título de la licencia no concede, y la cláusula famosa tampoco — pregunta por el VERBO**
+
+**Los dos fallos, del mismo censo de 19 repos:**
+
+- `charchitd/Patient-Fall-detection-system-using-RPi`: **1.060 B, SIN título**, y es **MIT de verdad**.
+  Una escalera de títulos lo declara *sin licencia*. **Falso negativo.**
+- `SagarBiswas-MultiHAT/FedUni-Clinical-EMR-Simulator`: **24★**, badge `NOASSERTION`, reutiliza el sintagma
+  *«Permission is hereby granted to any person obtaining a copy … (the "Software")»* y **27 palabras**
+  literales de la garantía MIT (**49,1 %** de sus palabras existen en la MIT) — y concede
+  *«to inspect, review, evaluate, and test … non-commercial»* bajo **All Rights Reserved**.
+  Un comparador de cláusulas lo declara *MIT*. **Falso positivo.**
+
+**Receta (acierta 10/10).** Buscar el **verbo de la concesión**, no el nombre ni el parecido:
+
+```bash
+curl -s "https://raw.githubusercontent.com/$SLUG/HEAD/LICENSE" \
+  | grep -qF 'to deal in the Software without restriction' && echo PERMISIVA || echo "NO CONCEDE — LEER"
+```
+
+Y para Apache, el invariante no son los bytes: son **1.413 palabras de términos operativos** (`3050-R3`),
+porque **11.357 B = 11.357 B con hashes distintos y la diferencia son CUATRO caracteres del apéndice**.
