@@ -7491,3 +7491,154 @@ CONCESIÓN**: `to deal in the Software without restriction`. **Ni el título, ni
   finalizar** y la regla de sistema de calidad de dispositivos **en vigor desde el 2 de febrero de 2026**
   ⇒ **desregulación federal contra regulación estatal acelerada.** APAC: el miedo a la responsabilidad
   aparece como barrera donde el marco no es claro. LATAM: Brasil avanza a un enfoque **basado en riesgo**.
+
+## Pase 2026-12-24 (`c52`) — tendencias de industria y del plano de la **CONTENCIÓN FÍSICA / SUJECIÓN**: 🥇🥇🥇 **un corpus con gate de derechos VERDE y Source ID único resulta contener CUATRO actos distintos — la procedencia declarada no es procedencia, y es más peligrosa que la ausencia de licencia**
+
+> Sobre: `compose/predictions_c52.md` (**10.609 B**, `sha256-12 57bc32d9f3e8`, commit `c334533`, sellado y
+> **verificado en el remoto** antes de la primera sonda).
+
+### 🥇🥇🥇 El primer texto normativo PRIMARIO en 12 pases, y llega por el canal equivocado
+
+`52-P9` predijo —como viene haciendo la flota— que **no se leería ningún texto normativo primario**, y
+declaró por adelantado el fracaso de su propio instrumento. **Resultado: PARCIAL, y es el resultado más
+informativo del pase.**
+
+Dentro del repo MIT `kauesp0007/calculadoras-de-enfermagem`, en un directorio llamado literalmente
+**`LIVROS_PARA_O_AGENTE_LER`** («libros para que el agente lea»), hay un fichero de **22.259 B** con
+cabecera estructurada:
+
+```
+# Resolução COFEN nº 746/2024 — contenção mecânica
+- Source ID: `SRC-COFEN-746-2024`
+- Rights class: BRAZIL_OFFICIAL_ACT
+- License: Lei 9.610/1998 art. 8º, IV — ato oficial fora da proteção autoral
+- Rights gate: GREEN
+- Canonical URL: https://www.cofen.gov.br/resolucao-cofen-no-746-de-20-de-marco-de-2024/
+```
+
+Y el articulado **es genuino y está en tema**: *«Art. 1º A contenção mecânica de paciente será realizada
+quando for o único meio…»*, *«Art. 2º Todo paciente em contenção mecânica deve ser monitorado pela equipe
+de enfermagem…»*, con supervisión directa y mención al **Atendimento Pré-hospitalar Móvel**.
+🥇 **Es una norma que la búsqueda web de este pase NO encontró** (devolvió *«não encontrei nenhuma
+resolução do Cofen sobre contenção»*): **el canal de código encontró una norma que el canal web perdió.**
+
+### 🔴 Y entonces el fichero se rompe en la mano
+
+| medida sobre el fichero de `Source ID` ÚNICO | valor |
+|---|---|
+| ocurrencias de `Art. 1º` | **4** |
+| hits de materia ajena (`contrato inteligente`, `token`, `imóvel`, `BNI-SGR`, `preços`) | **12** |
+| host canónico `www.cofen.gov.br` | 🔴 **HTTP 403 — bloqueado en la capa de red de esta sesión** |
+
+El primer `Art. 1º` del fichero dice *«Instituir a política de preços dos serviços disponíveis no Banco
+de…»* y más abajo aparece un acta de sesión cerrada *«às 10 horas e 39 minutos»*. ⇒ **El fichero
+concatena al menos CUATRO actos oficiales distintos bajo UN solo `Source ID`, UNA sola `Canonical URL` y
+UN `Rights gate: GREEN`.**
+
+🔑 **`3052-R8`: UNA PROCEDENCIA DECLARADA NO ES PROCEDENCIA.** El gate estaba verde, la clase de derechos
+era correcta (`BRAZIL_OFFICIAL_ACT`, con la base legal citada — Lei 9.610/1998 art. 8º IV sí excluye los
+actos oficiales de la protección autoral), la URL canónica era la buena — **y el contenido no se
+corresponde con la etiqueta.** ⇒ **Esto es MÁS peligroso que un repo sin fichero de licencia: un agente
+que confía en el gate ingiere la norma equivocada con una cita de aspecto impecable.** El metadato
+impecable **suprime la verificación** que la ausencia de metadato habría provocado.
+⇒ **Veredicto honesto de `52-P9`: se leyó articulado primario por primera vez en 12 pases, pero desde un
+ESPEJO CONTAMINADO y con el host canónico en 403. Es texto de grado primario en contenedor de grado
+secundario, y así queda marcado en todo lo que de él se cita.**
+
+### 🥇🥇 `3052-R7` — el corolario útil, y paga una deuda de 39 pases de la flota
+
+**Cuando el host oficial es inalcanzable, el texto primario puede seguir siendo alcanzable como ESPEJO
+dentro de un repo open source.** El límite *«ningún texto primario»* que la flota arrastra —eur-lex 39
+pases, `law.go.kr`, y aquí `cofen.gov.br` en 403— **es un límite del CANAL (HTTP a hosts oficiales), no de
+la disponibilidad.** ⇒ **Antes de declarar un texto primario inalcanzable, sondear `search/code` por el
+identificador de la norma.** Con la advertencia de `3052-R8` pegada: **el espejo hay que verificarlo acto
+por acto.**
+
+### 🥇 El plano, medido: el cero SOBREVIVE al cambio de canal, y eso sí es obediencia
+
+`52-P1` **CONFIRMADA**: ningún repo del plano cumple a la vez permisivo + ≥ 2★ + push en 12 meses.
+De los **6** repos censados, **4 no tienen fichero de licencia en 22 grafías = 66,7 %** (`52-P7`
+confirmada y es **el porcentaje más alto que esta KB ha medido**: `c49` 30 % · `c50` 30,8 %). El único
+repo clínico con licencia es **GPL-3.0 y sin push desde 2021**. Y los captores de `"physical restraint"`
+incluyen **detección de secuestros** y **una simulación de cohetes** (*«designs free from physical
+restraints»*, uso figurado).
+
+🔴 **Pero aquí el cero no es un artefacto**, y se demostró con controles: `"restraint"` = **0** en toda la
+organización `cqframework` y en los cinco verticales de referencia, **mientras `"CMS826"` = 5 y
+`"patient"` = 4.464 en `openemr` en el mismo lote y con el mismo qualifier.** ⇒ **`3051-R2` se confirma en
+su forma fuerte — pero sólo porque el cero se comprobó DOS veces, en los dos canales.**
+
+### 🥇🥇🥇 La ley de este pase: **jubilar la MEDIDA no jubila el DEBER**
+
+North America está retirando la medición de la contención **en los dos niveles y en el mismo año**:
+**MDS 3.0 QM Manual v19.0** (publicado 2026-12-01, vigente 2027-01-01) **retira 14 medidas, 13 de
+vacunación y UNA de sujeción física de larga estancia**; y la **regla propuesta FY 2027 del IPF PPS**
+(2026-04-07) **propone eliminar `HBIPS-2` y `HBIPS-3`** para la determinación de pago **FY 2028**, con el
+endoso del CBE ya **retirado el 2026-03-31**. Y sin embargo **el derecho del residente a no ser sujetado
+por disciplina o conveniencia sigue vigente en `42 CFR § 483.10`.**
+⇒ **Se retira el ARTEFACTO, no la OBLIGACIÓN.** Es la misma ley que `financial` `pase 48` midió en otro
+sector (*«una exención sectorial no acorta un deber, lo sustituye por el que ya regía»*), **5.ª
+industria-pase consecutiva de la flota en que el eje es la RESPONSABILIDAD y no la capacidad.**
+🔧 **Consecuencia comercial, y es la inversión del encargo habitual:** en este plano **no hay número que
+calcular**. El producto no es el cálculo de una métrica, **es la EVIDENCIA de un derecho**.
+
+### Tendencias de industria, medidas con las búsquedas que el prompt exige
+
+- **La brecha ambiental/agéntica es ahora un número, y es grande.** Documentación ambiental: **62,6 % de
+  los hospitales Epic de EE. UU. (~1.744 de 2.785)** ya la han adoptado en alguna forma, y los agentes
+  ambientales son **el 46,0 % de la cuota de mercado de 2026**; el VA despliega su *Ambient AI Scribe* a
+  toda la red nacional. **Agéntico accionable: NVIDIA 2026 da 69 % usando GenAI contra sólo 22 % usando
+  agentes, y BCG mide 3 % de despliegue agéntico vivo** en flujo clínico u operativo. ⇒ **La barrera
+  declarada no es el modelo: es integración profunda, derechos de acceso y gobernanza.** ⚠️ Cifras de
+  blogs de proveedor y market-research, **inconsistentes entre sí**; no contrastadas contra fuente
+  primaria (`3052-G1`).
+- 🔴 **North America — la región RETIRA la medida del plano, en los dos niveles.** Detalle arriba. ⚠️ La
+  fecha de vigencia del manual MDS aparece como **enero de 2026 en unas fuentes y enero de 2027 en
+  otras**; se publica la segunda por ser la de los informes más recientes, **y se marca como no
+  contrastada contra el manual de CMS** (`3052-G2`). La eliminación de `HBIPS-2` es **PROPUESTA, no
+  final**: QualityNet sigue listándola bajo FY 2027.
+- **EMEA — la región pone la NORMA que RESTRINGE el acto, y pone el único RELOJ corto del mundo.**
+  NHS England publicó ***Identifying Restrictive Practice* (2025)**, que reconoce que la práctica
+  restrictiva **ocurre de formas que no siempre se registran como contención**. Irlanda (**HSE**) fija que
+  el periodo continuo de contención física **nunca debe superar los 30 minutos**. España (**Madrid**)
+  exige prescripción médica, límite temporal y revisión periódica, y la literatura de 2026 describe la
+  reducción de contenciones como **indicador de calidad y humanización**. ⚠️ **No se encontró ninguna guía
+  NICE ni norma paneuropea nueva de 2026 para este plano** (`3052-G3`).
+- **APAC — vuelve a poner NORMA y no dispositivo, 2.ª confirmación consecutiva, y aporta la única
+  PREVALENCIA.** Australia: la **Aged Care Act 2024** (en vigor desde 2025-07-01) regula las prácticas
+  restrictivas, con elementos de los *Quality of Care Principles* **cesando en diciembre de 2026**;
+  posición oficial: **último recurso**. Y el dato duro: **el uso de contención física afecta a casi 1 de
+  cada 5 residentes (19,8 %), el máximo desde el 4.º trimestre de 2022-23**, con el **Inspector-General of
+  Aged Care** sosteniendo que las nuevas Reglas **no van a cambiarlo**. Incidentes Prioridad 1 (incluido el
+  uso inapropiado de contención) **reportables a la ACQSC en 24 horas**. ⚠️ **De Japón NO SE ENCONTRÓ NADA
+  en este plano, 2.º pase consecutivo** (`3052-G4`, hereda `3051-G5`).
+- 🥇 **LATAM — la región CREA la medida que North America retira, en el mismo año.** **Nota Técnica
+  GVIMS/GGTES/DIRE5/ANVISA nº 07/2026, de 8 de octubre de 2026**, sobre prevención de óbito o lesión grave
+  asociados a la **contención física y al uso de barandillas de cama**, y define **indicadores de
+  monitoreo**: *taxa de utilização de contenção mecânica* y *percentual de adesão ao protocolo
+  institucional*. Debajo, **Resolución COFEN nº 746/2024** (texto leído, con la advertencia de `3052-R8`).
+  Y los protocolos hospitalarios fijan el reloj: **8 horas máximo por prescripción médica** (INTS), con
+  verificaciones **nunca superiores a 1 hora** (Sorocaba) o **cada 2 horas** (Instituto Nacional de
+  Cardiologia). ⚠️ No consta si la Nota Técnica es **vinculante u orientativa** (`3052-G5`).
+
+### 🥇🥇🥇 La lectura cruzada que importa a un estudio: **el reloj del mismo deber diverge 16 veces**
+
+| región | límite del deber | artefacto |
+|---|---|---|
+| **EMEA** (Irlanda) | **≤ 30 minutos** continuos | norma nacional |
+| **LATAM** (Brasil) | **≤ 8 horas** por prescripción | protocolo + indicador Anvisa |
+| **APAC** (Australia) | sin reloj; **24 h** para reportar el incidente | norma + prevalencia 19,8 % |
+| **North America** | sin reloj; **la medida se retira** | derecho residual `42 CFR § 483.10` |
+
+🔑 **`30 minutos` contra `8 horas` son 16x sobre LA MISMA obligación.** ⇒ **Un producto de temporización de
+contenciones NO PUEDE llevar un valor por defecto.** El umbral es el parámetro de configuración más
+sensible del plano, y equivocarlo no es un bug de UX: es documentar un incumplimiento.
+
+### 🥇 `3052-R5` — LATAM no «va por detrás»: es el CREADOR de la medida, 2 planos consecutivos
+
+`c51` midió: **EMEA jubila** el instrumento de la caída (`NG249`) / **LATAM lo audita** (Indicador 15 de
+Anvisa). `c52` mide: **North America retira** la medida de contención / **LATAM la crea** (NT 07/2026).
+⇒ **No hay una región que siempre jubile y otra que siempre audite: la divergencia es POR PLANO y la
+contraparte CAMBIA.** Lo constante en dos planos consecutivos es **LATAM como la región que publica el
+indicador**. Para un estudio, eso invierte el relato habitual: **en este plano LATAM es la región con el
+encargo más definido, no la rezagada.**

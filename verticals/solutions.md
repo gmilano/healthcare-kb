@@ -2102,3 +2102,47 @@ código abierto que los implementa es:
 
 🔑 **4/4 sin licencia, 4/4 a 0★.** **El código está exactamente donde la norma pide el instrumento, y es
 inadoptable por omisión de concesión** — reproduce al pie de la letra lo que `c50` midió para LATAM.
+
+## Pase 2026-12-24 (`c52`) — plano de la **CONTENCIÓN FÍSICA / SUJECIÓN**: las cinco plataformas de referencia implementan **CERO**, y esta vez el cero está medido en el canal que SÍ ve el contenido de los ficheros
+
+> `c51` midió los verticales con `search/repositories` y descubrió, el mismo pase, que ese canal **no
+> indexa el contenido**. Aquí se repite la medida **en `search/code`**, que es el canal correcto, **y con
+> controles de signo positivo en el mismo lote.**
+
+| Plataforma | `restraint` | `seclusion` | canal | veredicto |
+|---|---|---|---|---|
+| [openemr/openemr](https://github.com/openemr/openemr) | **0** | **0** | `search/code` | 🔴 no implementa el plano |
+| [openmrs/openmrs-core](https://github.com/openmrs/openmrs-core) | **0** | **0** | `search/code` | 🔴 no implementa el plano |
+| [bahmni/bahmni-core](https://github.com/bahmni/bahmni-core) | **0** | **0** | `search/code` | 🔴 no implementa el plano |
+| [medplum/medplum](https://github.com/medplum/medplum) | **0** | **0** | `search/code` | 🔴 no implementa el plano |
+| [ohcnetwork/care](https://github.com/ohcnetwork/care) | **0** | **0** | `search/code` | 🔴 no implementa el plano |
+| **CONTROL** `"CMS826" repo:openemr/openemr` | — | — | `search/code` | ✅ **5 ficheros** |
+| **CONTROL** `"patient" repo:openemr/openemr` | — | — | `search/code` | ✅ **4.464 ficheros** |
+
+🔑 **Los controles disparan en el mismo lote y con el mismo qualifier, así que los diez ceros son reales.**
+Sin ellos, un qualifier mal formado y un vertical que de verdad no implementa nada **se ven idénticos**.
+
+### 🔴 La inversión exacta respecto de `c51`, y es coherente
+
+`c51` tituló que *«el "Odoo" de este plano existe, es OpenEMR, y YA TRAE LA MEDIDA DE 2026»* — por primera
+vez el vertical llegaba **antes** que la capa clínica. **En el plano vecino, el mismo OpenEMR trae
+`CMS826` (úlcera) en sus scripts SQL de migración y CERO contención.** ⇒ **No es que OpenEMR vaya por
+delante o por detrás: OpenEMR implementa EXACTAMENTE las medidas que CMS mantiene vivas.** El vertical es
+un **espejo del calendario regulatorio**, no un indicador de madurez del producto.
+⇒ **`3052-R9`: para saber si un vertical sanitario cubrirá un plano, no se mira el vertical: se mira si la
+medida de calidad del plano sigue en el programa de reporte. OpenEMR es, en la práctica, un lector de la
+lista de eCQM vigentes.**
+
+### Lo que SÍ se puede customizar en este plano, y no es un EMR
+
+| Plataforma / pieza | Licencia (bytes) | Qué aporta al plano | Región |
+|---|---|---|---|
+| [cqframework/ecqm-content-*](https://github.com/cqframework) | CC0-1.0 (7.048 B) | **Dominio público.** El CQL de las medidas que SÍ siguen vivas (`CMS1017` caídas, `CMS826` úlcera). Para contención: **no hay nada que customizar, y ésa es la respuesta** | North America |
+| [kauesp0007/calculadoras-de-enfermagem](https://github.com/kauesp0007/calculadoras-de-enfermagem) | MIT (1.064 B) | 🥇 El vertical **real** de este plano en LATAM: escalas de enfermería en **43 locales** + un corpus normativo en `LIVROS_PARA_O_AGENTE_LER` con **gate de derechos declarado por fichero** | LATAM |
+| [NAM-Beyond/Decompte-isocon](https://github.com/NAM-Beyond/Decompte-isocon) | GPL-3.0 (35.149 B) | Contador de tiempo acumulado de aislamiento/contención en psiquiatría. **GPL-3.0: se puede desplegar, NO se puede incorporar a un producto cerrado** | EMEA |
+| [jim-mckeown/Patient-Bed-Exit-Alarm](https://github.com/jim-mckeown/Patient-Bed-Exit-Alarm) | MIT (1.068 B) | La **alternativa a la contención**: detección de salida de cama. 0★, pero permisiva y con push de 2026-11-11 | Global |
+
+⚠️ **Advertencia de adopción, y es la más importante de este pase:** el repo MIT de LATAM declara por
+fichero un `Rights gate: GREEN` y un `Source ID` único — **y el fichero que lo declara está contaminado
+con al menos CUATRO actos oficiales distintos.** Ver `intel/trends.md` (`3052-R8`). **Se puede partir de
+él, pero su corpus normativo NO se puede ingerir sin re-verificar cada acto contra su URL canónica.**

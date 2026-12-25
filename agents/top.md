@@ -3112,3 +3112,56 @@ cuando el repo no la declara. **Es inferencia, no dato.**
 | [VinhTechiee/FOURUT_Worker_Health_Safety_Monitoring](https://github.com/VinhTechiee/FOURUT_Worker_Health_Safety_Monitoring) | `NOASSERTION` | 536 B `9d1e074b2740` | **«All rights reserved»**: prohíbe copiar, modificar y redistribuir sin permiso escrito. **Y es la CABEZA por estrellas de `"fall risk"` (43★)** — y además es de obra de construcción, no sanitario |
 | [AgenticHealthAI/Awesome-AI-Agents-for-Healthcare](https://github.com/AgenticHealthAI/Awesome-AI-Agents-for-Healthcare) | `NULL` | **SIN FICHERO** (66 sondas) | **1.303★ — la curación de agentes sanitarios con más tracción del mundo NO TIENE LICENCIA.** Citable como índice, **no incorporable** |
 | [blaigene/Proactive-Fall-Prevention-AI-Robotics](https://github.com/blaigene/Proactive-Fall-Prevention-AI-Robotics) | `NULL` | **SIN FICHERO** (66 sondas) | Multi-agente CrewAI de prevención de caídas sobre el robot Temi. **El único agéntico del plano montado sobre robot, y no se puede usar** |
+
+## Pase 2026-12-24 (`c52`) — plano de la **CONTENCIÓN FÍSICA / SUJECIÓN**: 🥇🥇🥇 **un repo MIT de 0★, invisible a `search/repositories`, contiene la escala que `c51` declaró INEXISTENTE — en 43 locales — y además la norma de ESTE plano**
+
+> Sobre sellado antes de buscar: `compose/predictions_c52.md` (**10.609 B**, `sha256-12 57bc32d9f3e8`,
+> commit propio `c334533`, verificado en el remoto antes de la primera sonda).
+> Instrumento nuevo: `compose/code/c52-el-verbo-partido/` (banco adversarial **8/8** antes de usarse).
+
+### 🥇🥇🥇 El hallazgo que corrige DOS pases seguidos de esta KB
+
+`c51` publicó como titular que la **Morse Fall Scale** tiene *«CERO implementaciones»* y es
+*«inalcanzable por nombre en cualquier orden y a cualquier profundidad de top-N»*. **Medido aquí:**
+
+| canal | sonda | resultado |
+|---|---|---|
+| `search/repositories` | `"morse fall scale"` | **0** (lo que midió `c51`) |
+| **`search/code`** | `"escala de morse"` | ✅ **`kauesp0007/calculadoras-de-enfermagem :: morse.html`** |
+
+🔑 **La implementación existe, es MIT verificada por bytes (1.064 B), tiene push de 2026-10-27, y está
+internacionalizada en 43 directorios de locale** (`nl/`, `id/`, `ru/`, `it/`, `vi/`, `sv/`, `es/`, `pl/`,
+`ja/`…). Es **la Escala de Queda de Morse** con plan de cuidados **NANDA**, confirmado leyendo el `<title>`
+y las `meta` del propio fichero. **1.236 ficheros** del repo casan `morse`.
+⇒ 🔴 **El cero de `c51` era un artefacto del canal, no un hallazgo. Y la lectura que `c51` construyó
+encima —«el vacío es OBEDIENCIA, no hueco»— se apoyaba en un vacío QUE NO EXISTÍA.** La jubilación de
+`NG249` sigue siendo real; la inferencia *«por tanto no hay código»* era falsa.
+
+### Agentes y piezas verificadas en este pase
+
+Toda licencia **leída por bytes** y clasificada por **VERBO DE CONCESIÓN** (no por título, no por badge);
+existencia por `git ls-remote`; metadatos por `search/repositories` con qualifier `repo:`.
+
+| Nombre | Licencia (bytes) | Descripción | Stars | Último push | Región |
+|--------|------------------|-------------|-------|-------------|--------|
+| [kauesp0007/calculadoras-de-enfermagem](https://github.com/kauesp0007/calculadoras-de-enfermagem) | MIT (1.064 B) | 🥇 Calculadoras y escalas de enfermería en **43 locales**; trae **Morse** (`morse.html`) y un directorio **`LIVROS_PARA_O_AGENTE_LER`** con normas en Markdown + JSONL y **gate de derechos declarado** | 0 | 2026-10-27 | LATAM |
+| [hastimal/open-healthcare-agentic-platform](https://github.com/hastimal/open-healthcare-agentic-platform) | Apache-2.0 (11.357 B) | Plataforma agéntica sanitaria vendor-neutral: LangGraph + MCP + vLLM + OpenTelemetry, auto-hospedada | 3 | 2026-10-28 | Global |
+| [gw3d2un92-hub/Open-Source-Autonomous-Medical-Research-AI-Agent-Framework](https://github.com/gw3d2un92-hub/Open-Source-Autonomous-Medical-Research-AI-Agent-Framework) | MIT (1.060 B) | Agentes autónomos de investigación médica sobre PubMed: búsqueda, análisis y síntesis de evidencia | 0 | 2026-11-07 | Global |
+| [cqframework/ecqm-content-qicore-2025](https://github.com/cqframework/ecqm-content-qicore-2025) | CC0-1.0 (7.048 B) | 🥇 **El CQL autoritativo de las medidas eCQM de CMS**, incluido `CMS1017FHIRHHFI.cql` (caídas) y `CMS826FHIRHHPI.cql` (úlcera). **Dominio público** | 3 | 2026-05-13 | North America |
+| [jim-mckeown/Patient-Bed-Exit-Alarm](https://github.com/jim-mckeown/Patient-Bed-Exit-Alarm) | MIT (1.068 B) | Detección de salida de cama del paciente — la pieza adyacente al plano que SÍ es permisiva | 0 | 2026-11-11 | Global |
+| [JuneYaooo/awesome-medical-ai](https://github.com/JuneYaooo/awesome-medical-ai) | CC0-1.0 (6.555 B) | Lista curada de IA médica open source: LLMs, imagen, multi-agente, software clínico | 45 | 2026-12-23 | APAC |
+| [NAM-Beyond/Decompte-isocon](https://github.com/NAM-Beyond/Decompte-isocon) | GPL-3.0 (35.149 B) | 🔴 **El ÚNICO repo clínico del plano con licencia**: contador de tiempo acumulado de **aislamiento y contención** en psiquiatría. Copyleft fuerte, sin push desde 2021 | 1 | 2021-07-30 | EMEA |
+| [markin98/clinref](https://github.com/markin98/clinref) | 🔴 **SIN FICHERO** (22 grafías) | Referencia clínica rápida en portugués; trae `condutas/agitacao.md` con contención mecánica | 0 | 2026-12-21 | LATAM |
+| [UpaBrasicon/chefe-coruja](https://github.com/UpaBrasicon/chefe-coruja) | 🔴 **SIN FICHERO** (22 grafías) | App de enfermería con módulo de contención (`LACUNA-04-CONTENCAO-DIAGNOSTICO.md`) | 0 | 2026-11-25 | LATAM |
+
+**Son 9 filas reales y se dicen como tales.** No se rellena: el plano **no tiene** una capa agéntica de
+contención propiamente dicha, y eso se mide abajo, no se disimula aquí.
+
+### ⛔ Capa de corrección — una fila que ESTA KB publicó y que su propia sonda habría borrado
+
+[`SamuelSchmidgall/AgentClinic`](https://github.com/SamuelSchmidgall/AgentClinic) está catalogado en este
+fichero como **MIT**. Con la sonda de 4 grafías (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`)
+devuelve **ausencia**. Con las **22 grafías** aparece: sirve **`LICENSE.txt` = 1.074 B**, MIT genuina por
+verbo. ⇒ **La fila es CORRECTA; la sonda corta era la defectuosa.** Es la reproducción en `healthcare`
+del defecto que `financial` `48-L3` midió: **`raw` es CASE-SENSITIVE y una sonda corta MANUFACTURA
+ausencias.** Ninguna fila se retira por esto; se retira la sonda corta.

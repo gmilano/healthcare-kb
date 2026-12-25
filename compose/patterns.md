@@ -6327,3 +6327,98 @@ curl -s "https://raw.githubusercontent.com/$SLUG/HEAD/LICENSE" \
 
 Y para Apache, el invariante no son los bytes: son **1.413 palabras de términos operativos** (`3050-R3`),
 porque **11.357 B = 11.357 B con hashes distintos y la diferencia son CUATRO caracteres del apéndice**.
+
+## P163 — 🇧🇷 LATAM: el encargo del plano es el **Indicador de Anvisa NT 07/2026**, y el substrato es MIT
+
+**Receta, con repos nombrados.** Base: [`kauesp0007/calculadoras-de-enfermagem`](https://github.com/kauesp0007/calculadoras-de-enfermagem)
+(**MIT, 1.064 B verificada por bytes**, 43 locales, push 2026-10-27). Encima:
+[`hastimal/open-healthcare-agentic-platform`](https://github.com/hastimal/open-healthcare-agentic-platform)
+(**Apache-2.0, 11.357 B**) como orquestador LangGraph + MCP, y
+[`medplum/medplum`](https://github.com/medplum/medplum) (Apache-2.0) como backend FHIR.
+
+1. **Forkear sólo el subárbol de escalas** del repo MIT (`morse.html` y hermanos). **NO ingerir
+   `LIVROS_PARA_O_AGENTE_LER/` tal cual**: ver `P165`.
+2. **Modelar los dos indicadores de la NT 07/2026 como `Measure` + `MeasureReport` de FHIR R4**:
+   `taxa de utilização de contenção mecânica` (numerador: episodios de contención; denominador:
+   paciente-día) y `percentual de adesão ao protocolo institucional`.
+3. **Parametrizar el reloj, nunca fijarlo**: Brasil **8 h por prescripción**, verificación **1 h**
+   (Sorocaba) o **2 h** (INC). Un `ValueSet` de política institucional, no una constante en el código.
+4. **El agente no decide contener.** Observa el `MeasureReport`, detecta prescripciones vencidas y
+   verificaciones no registradas, y **emite la evidencia** para la autoevaluación ANPSP.
+
+**Por qué funciona aquí y no en otra región:** es la única región con **indicador publicado** (2026-10-08).
+En North America no hay indicador que calcular (ver `P164`).
+
+## P164 — 🇺🇸 North America: ⛔ **anti-patrón — no construyas el cálculo de una medida que CMS está retirando; construye la EVIDENCIA DEL DERECHO**
+
+**Medido:** el **MDS 3.0 QM Manual v19.0** retira la medida de sujeción física de larga estancia, y la
+regla **propuesta** FY 2027 del IPF PPS propone eliminar **`HBIPS-2`/`HBIPS-3`** (endoso CBE retirado el
+2026-03-31). **Y `"restraint"` = 0 en toda la organización `cqframework`**, que es donde vive el CQL
+autoritativo de los eCQM — con control positivo en el mismo lote (`"CMS826"` = 113 en esa organización).
+
+⛔ **No hay eCQM de contención que implementar, y no lo habrá.** Construir el cálculo es construir un
+informe que nadie va a pedir.
+✅ **Lo que sí sigue vigente es `42 CFR § 483.10`**: el derecho a no ser sujetado por disciplina o
+conveniencia. **Jubilar la medida no jubila el deber.** ⇒ El producto es un **expediente de evidencia**:
+orden médica, indicación, alternativas intentadas, intervalo de vigilancia, retirada. Stack:
+`cqframework/ecqm-content-qicore-2025` (**CC0-1.0, dominio público**) para las medidas que **sí** siguen
+vivas en el mismo paciente (`CMS1017` caídas, `CMS826` úlcera), y la contención como **narrativa
+estructurada** colgando del mismo encuentro FHIR.
+
+## P165 — ⛔ Anti-patrón: **un `Rights gate: GREEN` no es una licencia — verifica el ACTO, no la ETIQUETA**
+
+**Medido en este pase.** Un fichero llamado `SRC-COFEN-746-2024.md` declara `Source ID` único,
+`Rights class: BRAZIL_OFFICIAL_ACT`, base legal correcta (**Lei 9.610/1998 art. 8º, IV**), `Rights gate:
+GREEN` y la URL canónica buena. **Y contiene `Art. 1º` CUATRO veces y 12 hits de materia ajena** (política
+de precios de un banco de inmuebles, contratos inteligentes, tokens, un acta de sesión).
+
+⛔ **No ingieras un corpus normativo por su cabecera.** El metadato impecable **suprime la verificación**
+que la ausencia de metadato habría provocado — por eso es **más** peligroso que un repo sin licencia.
+✅ **Gate mínimo antes de ingerir, y son tres `grep`:** (1) contar `Art. 1º` — **> 1 ⇒ concatenación**;
+(2) medir materia ajena con un léxico del plano; (3) **resolver la URL canónica** y comparar. Si el host
+oficial responde **403** (aquí `www.cofen.gov.br`), el fichero **no se promueve a primario**: se cita como
+espejo y se marca.
+
+## P166 — 🔧 Patrón de método: **normaliza el espacio ANTES de casar el verbo de la concesión**
+
+**Medido:** `grep -ciE "to deal in the Software without restriction"` devuelve **0 sobre 4 de 4 licencias
+MIT genuinas y canónicas** (1.060 / 1.064 / 1.068 / 1.074 B), porque la plantilla de GitHub **parte la
+frase entre `to deal` y `in the Software`** en la columna 76.
+
+✅ **Receta:** `tr -s '[:space:]' ' ' < LICENSE | grep -ciE "to deal in the Software without restriction"`.
+Implementado con banco adversarial **8/8** en
+[`compose/code/c52-el-verbo-partido/verbo.py`](compose/code/c52-el-verbo-partido/verbo.py), que clasifica
+por **acto jurídico** (MIT / Apache-2.0 / CC0 / GPL / BSD) y **nombra el falso negativo cuando lo detecta**.
+⚠️ **Y no uses el recuento de bytes como test de identidad:** `MIT = 1.057 B + len(titular)`, verificado
+**6/6 con 3 predicciones**. El rango «1.065–1.079 B» que esta KB publicaba **lo viola su propia fila
+`mims-harvard/TxAgent` (1.115 B) por 36 B**.
+
+## P167 — ⛔ Anti-patrón: **no midas un plano con `search/code` sin leer las RUTAS, y excluye tu propio repo**
+
+**Medido:** de 5 identificadores normativos re-medidos, **3 devuelven ruido puro** — `PSI 03` es la entidad
+HTML `&psi;` (`pandoc/data/docbook-entities.txt`), `PSI90` es el ángulo de cabeceo **ψ = 90°**
+(`petibm-rollingpitching`), `CMS0139` es un registro **KEGG**. El contador decía 100 %; **las rutas dijeron
+40 %**.
+
+✅ **Dos reglas operativas:**
+1. **Clasifica por RUTA**: `.cql` / `.sql` ⇒ implementación; `.txt` / `.md` bajo `States/`, `code/`,
+   `cables/` ⇒ **volcado de ley o corpus NLP**, no implementación.
+2. **Excluye tu propio corpus**: `-repo:gmilano/healthcare-kb`. Medido: **9,1 % de contaminación propia en
+   `"CMS826v3"`** y ~0 % en una sonda común ⇒ **el sesgo es máximo justo en el identificador raro**, que es
+   el que importa.
+
+## P168 — 🌍 Patrón cross-región: **el reloj del MISMO deber diverge 16x — parametrízalo o no lo vendas**
+
+| región | límite | fuente |
+|---|---|---|
+| EMEA (Irlanda, HSE) | **≤ 30 min** continuos | política nacional |
+| LATAM (Brasil, INTS) | **≤ 8 h** por prescripción | protocolo asistencial |
+| APAC (Australia) | sin reloj; **24 h** para reportar | Aged Care Act 2024 / ACQSC |
+| North America | sin reloj; **medida en retirada** | `42 CFR § 483.10` (derecho residual) |
+
+✅ **Receta:** el umbral de contención es un **parámetro de despliegue por jurisdicción**, resuelto desde un
+`ValueSet` versionado, **nunca un valor por defecto en el código**. Un timer con el default irlandés
+aplicado en Brasil **genera alertas falsas durante 7,5 horas**; con el default brasileño en Irlanda
+**documenta 16 incumplimientos por episodio**. Base recomendada:
+[`cqframework/ecqm-content-qicore-2025`](https://github.com/cqframework/ecqm-content-qicore-2025)
+(**CC0-1.0**) para la mecánica `Measure`/`MeasureReport`, aunque la medida de contención no esté en él.

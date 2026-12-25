@@ -8,6 +8,69 @@ updated: 2026-12-24
 
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 
+## 2026-12-24 (c52) — 🥇🥇🥇 **la deuda que `c51` abrió se paga y sale CARA: cambiar `search/repositories` por `search/code` no arregla el cero, lo cambia por un CAPTOR — 3 de 5 identificadores normativos devuelven ruido puro**
+
+> `c51` nominó esto como *«el trabajo de mayor valor disponible»* y predijo que **≥ 50 %** de los ceros de
+> identificador normativo dejarían de ser cero. **Se ejecutó entero. `52-P3` sale FALSA, y la refutación es
+> el hallazgo.** Herramienta nueva: `compose/code/c52-el-verbo-partido/` (banco **8/8**).
+
+### 🥇🥇🥇 El contador dice 100 %; las cabezas dicen 40 %
+
+| identificador | `repositories` | `code` | cabeza real | ¿cambia? |
+|---|---|---|---|---|
+| `CMS826v3` | 0 | **30** | `cqframework/…/CMS826FHIRHHPI.cql` + `openemr/sql/*` | ✅ **el cero era FALSO** |
+| `CMS826` | 0 | **3.084** | `cqframework`, `fhir4ds`, `openemr` | ✅ |
+| `PSI 03` | 21 | 789 | 🔴 `pandoc/data/docbook-entities.txt` — **la entidad HTML `&psi;`** | 🔴 captor |
+| `PSI90` | 0 | 2.100 | 🔴 `petibm-rollingpitching/runs/…_psi90/` — **el ángulo ψ = 90°** | 🔴 captor |
+| `CMS0139` | 0 | 33 | 🔴 `KEGG-DATA/kegg/cms.txt` | 🔴 captor |
+
+**40 % < 50 % ⇒ `52-P3` FALSA.** 🔑 **`3052-R2`: los dos canales miden cosas distintas y NINGUNO mide la
+capa de implementación de una norma.** `search/repositories` no indexa contenido; `search/code`, sobre un
+identificador normativo, devuelve **el texto de la norma depositado en volcados legales** —
+`divegeek/utahcode`, `lexifina/lean-us-law`, `legalize-dev/legalize-es`, políticas de distritos escolares,
+cables de Wikileaks **y una ficha de hechizo de Pathfinder**. **El discriminante que sirve es la RUTA:
+`.cql` = implementación; `.txt`/`.md` = volcado de ley.**
+
+### 🥇🥇 Esta KB se cuenta a sí misma, y el sesgo es MÁXIMO donde la medida es más preciosa
+
+| sonda | total | `-repo:gmilano/healthcare-kb` | propios | contaminación |
+|---|---|---|---|---|
+| `"CMS826v3"` | 33 | 30 | 3 | **9,1 %** |
+| `"CMS1017"` | 549 | 545 | 3 | 0,7 % |
+| `"physical restraint"` | 22.048 | 22.048 | 0 | 0 % |
+
+🔑 **`3052-R3`: al publicar sus medidas en un repo público, esta KB se volvió término de su propia
+población. Un identificador RARO es el que más se contamina — exactamente el caso en que la medida
+importa.** Remedio obligatorio desde este pase: **`-repo:gmilano/healthcare-kb` en toda sonda de
+`search/code`.** ⚠️ **Límite honesto: `549 − 3 = 546` pero el qualifier da `545`. No cierra por 1 y no se
+fuerza** — es consistencia eventual del índice, y se dice.
+
+### 🥇 El hallazgo colateral que vale más que la deuda: el substrato ES CC0 y llevaba 52 pases ahí
+
+[`cqframework/ecqm-content-qicore-2025`](https://github.com/cqframework/ecqm-content-qicore-2025) ★3 ·
+[`cqframework/ecqm-content-cms-2025`](https://github.com/cqframework/ecqm-content-cms-2025) ★6 —
+**CC0-1.0, dominio público, LICENSE idéntico byte a byte (7.048 B, `sha256-12 a2010f343487`).** Contienen
+el **CQL autoritativo** de `CMS1017` (caídas, el cero de `c51`) y `CMS826` (úlcera, el cero de `c50`).
+⇒ **Los dos planos que esta KB declaró sin substrato tenían su substrato publicado en dominio público, y
+se encontró pagando una deuda de método, no buscando repos.**
+
+### 🔴 Dos formas físicas de CC0, y el verbo las reconcilia
+
+| fichero | bytes | 1.ª línea | clasificación por VERBO |
+|---|---|---|---|
+| `cqframework/…/LICENSE` | **7.048** | `Creative Commons Legal Code` | ✅ CC0 |
+| `JuneYaooo/awesome-medical-ai/LICENSE` | **6.555** | `CC0 1.0 Universal` | ✅ CC0 |
+
+**Δ = 493 B y primera línea distinta.** ⇒ **Ni los bytes ni el título identifican CC0; el acto jurídico
+(la renuncia) sí.** Es la confirmación en `healthcare` de la *ley de los N bytes* de `financial` `48-L7`.
+
+### `52-P8` FALSA — y se dice, aunque rompa una racha de 16 pases
+
+**11 repos con licencia leída por bytes y clasificada por verbo: CERO desacuerdos badge ↔ bytes.** El
+17.º censo consecutivo es **el primero sin un solo desacuerdo**. Causa probable, declarada como hipótesis
+y no como hallazgo: **este lote está dominado por plantillas canónicas** (MIT/Apache/CC0 sin modificar),
+mientras que los desacuerdos de pases anteriores salían de licencias compuestas o a medida.
+
 ## 2026-12-24 (c51) — 🥇🥇🥇 **el canal que esta KB lleva 51 pases usando NO VE el substrato: `search/repositories` dice 0 y `search/code` dice 545 sobre el MISMO identificador**
 
 > **Este pase paga la deuda de `c48`/`c49` (el instrumento vive DENTRO de un repo general) y la ABARATA:

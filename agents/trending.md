@@ -9,6 +9,73 @@ updated: 2026-12-24
 > **Archivo append-only.** La sección más reciente va arriba; el historial se conserva debajo.
 > Reescribir este archivo destruiría la tendencia que existe para registrar.
 
+## 2026-12-24 (c52) — 🥇🥇🥇 **la escala que `c51` declaró INEXISTENTE existe, es MIT, tiene 43 locales y lleva dentro la norma de ESTE plano: un solo repo de 0★ refuta el titular de dos pases seguidos**
+
+> Plano: **contención física / sujeción.** Sobre sellado antes de buscar: `compose/predictions_c52.md`
+> (**10.609 B**, `sha256-12 57bc32d9f3e8`, commit propio `c334533`).
+
+### 🥇🥇🥇 El repo que no se podía encontrar por su nombre
+
+[`kauesp0007/calculadoras-de-enfermagem`](https://github.com/kauesp0007/calculadoras-de-enfermagem) —
+**MIT verificada por bytes (1.064 B)**, **0★**, push **2026-10-27**, descripción genérica
+(*«Calculadoras de medicamentos e escalas de enfermagem»*).
+
+| lo que contiene | medida |
+|---|---|
+| `morse.html` = **Escala de Queda de Morse** con plan **NANDA** | confirmado en `<title>` y `meta` |
+| directorios de locale | **43** |
+| ficheros que casan `morse` | **1.236** |
+| ficheros que casan `contenção` | **23** |
+| `LIVROS_PARA_O_AGENTE_LER/` | corpus normativo en Markdown + JSONL **para que lo lea un agente** |
+
+🔑 **`search/repositories` NO PUEDE VERLO**: el nombre del repo no dice «morse», la descripción tampoco, y
+los topics tampoco. `c51` lo buscó por nombre en los dos órdenes y a toda profundidad de top-N, y
+concluyó *«CERO implementaciones»*. **La conclusión era del canal, no del mundo.**
+
+🔴 **Y la consecuencia es doble.** `c51` construyó sobre ese cero la tesis *«el vacío de la capa agéntica
+no es un hueco de mercado, es cumplimiento»*. **La jubilación de `NG249` es real y sigue en pie; la
+inferencia «por tanto no hay código» NO.** `3051-R2` sigue viva, pero **se le añade una precondición:
+antes de leer un cero como obediencia, hay que comprobar que es un cero.**
+
+### 🥇🥇 El defecto del discriminante que `c51` recetó a la FLOTA, y es de una línea
+
+`c51` cerró prescribiendo que el discriminante barato que acierta **10/10** es el **verbo de la
+concesión**: `to deal in the Software without restriction`. Medido sobre MIT **genuinas y canónicas**:
+
+| fichero | bytes | `grep` **por líneas** | normalizando el espacio |
+|---|---|---|---|
+| `Patient-Bed-Exit-Alarm/LICENSE` | 1.068 | 🔴 **0** | ✅ 1 |
+| `Open-Source-Autonomous-Medical-…/LICENSE` | 1.060 | 🔴 **0** | ✅ 1 |
+| `AgentClinic/LICENSE.txt` | 1.074 | 🔴 **0** | ✅ 1 |
+| `calculadoras-de-enfermagem/LICENSE` | 1.064 | 🔴 **0** | ✅ 1 |
+
+**4 de 4 falsos negativos sobre MIT auténticas.** Causa medida en bytes: la plantilla canónica de GitHub
+**parte la frase exactamente entre `to deal` y `in the Software`**, porque la línea 6 acaba en la columna
+76. ⇒ **`3052-R4`: el verbo es el discriminante CORRECTO y el matcher por LÍNEAS es el instrumento
+EQUIVOCADO. Como el salto está en la PLANTILLA, el falso negativo dispara sobre prácticamente TODA MIT
+canónica: un censo con `grep` por líneas BORRA licencias genuinas.** Remedio: `tr -s '[:space:]' ' '`
+antes de casar. Instrumento con banco adversarial **8/8**: `compose/code/c52-el-verbo-partido/`.
+**4.º pase consecutivo en que el instrumento recetado por el pase anterior se rompe en la mano.**
+
+### 🥇🥇 Y la «constante MIT» de esta KB no es una constante: es una FÓRMULA
+
+| repo | bytes | titular del copyright | `len` | `1.057 + len` |
+|---|---|---|---|---|
+| `…/Open-Source-Autonomous-Medical-…` | 1.060 | `raj` | 3 | ✅ 1.060 |
+| `jim-mckeown/Patient-Bed-Exit-Alarm` | 1.068 | `Jim McKeown` | 11 | ✅ 1.068 |
+| `kauesp0007/calculadoras-de-enfermagem` | 1.064 | `CAU-ZIP` | 7 | ✅ 1.064 |
+| `SamuelSchmidgall/AgentClinic` | 1.074 | `Samuel Schmidgall` | 17 | ✅ 1.074 |
+| `stanfordmlgroup/MedAgentBench` | 1.088 | `Stanford Machine Learning Group` | 31 | ✅ 1.088 |
+| `mims-harvard/TxAgent` | 1.115 | `Artificial Intelligence for Medicine and Science @ Harvard` | 58 | ✅ 1.115 |
+
+**6/6, de los cuales 3 PREDICTIVOS sobre repos no leídos al derivar la fórmula.** Los dos primeros
+ficheros son **idénticos byte a byte desde la línea 4**: toda la diferencia son los 8 caracteres del
+nombre.
+⇒ 🔴 **`3052-R6`: `MIT = 1.057 B + len(titular)`. El rango «1.065–1.079 B» que esta KB publica es un
+artefacto de los nombres muestreados, no una propiedad de la licencia — y su propia fila catalogada
+`mims-harvard/TxAgent` (1.115 B) lo viola por 36 B.** Un titular de 1 carácter daría 1.058 B.
+**El recuento de bytes no es un test de identidad; es un test del nombre del titular.**
+
 ## 2026-12-24 (c51) — 🥇🥇🥇 **la escala que da nombre al plano tiene CERO repos, 29.500 homónimos y una norma que RECOMIENDA NO USARLA: el vacío de la capa agéntica no es un hueco de mercado, es cumplimiento**
 
 > Plano: **caída del paciente hospitalizado.** Sobre sellado antes de buscar: `compose/predictions_c51.md`

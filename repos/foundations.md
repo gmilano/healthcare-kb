@@ -3146,3 +3146,95 @@ clínica**, no la de cumplimiento.
   de esa muestra; **la cola larga no está leída.**
 - **`3051-G7`** — **La muestra de 19 repos on-plane se eligió A MANO** sobre 16 sondas. **No es censo
   exhaustivo.**
+
+## Pase 2026-12-24 (`c52`) — el substrato de la **CONTENCIÓN FÍSICA / SUJECIÓN**: 🥇🥇🥇 **la deuda que `c51` abrió se paga y el resultado es PEOR que lo que `c51` esperaba: cambiar de canal no arregla el cero, lo cambia por un CAPTOR**
+
+### 🪃 La aljaba entera, con denominador visible (`52-P2`)
+
+`3050-R6`: **todas entre comillas.** 12 sondas distintas, `total_count` registrado por nombre.
+**Suelo cumplido: 12 ≥ 8**, así que `52-P1` puntúa en vez de declararse VOID.
+
+| sonda (`search/repositories`) | `total_count` |
+|---|---|
+| `"physical restraint"` | **5** |
+| `"physical restraints"` | **5** |
+| `"restraint reduction"` | **1** |
+| `"bed exit alarm"` | **2** |
+| `"seclusion and restraint"` | **0** |
+| `"chemical restraint"` | **0** |
+| `"patient restraint"` | **0** |
+| `"restraint free"` | **0** |
+| `"sujeción mecánica"` | **0** |
+| `"contención mecánica"` | **0** |
+| `"restrição física"` | **0** |
+| `"contenção mecânica"` | **0** |
+
+### 🥇🥇🥇 `52-P3` REFUTADA, y la refutación vale más que el acierto
+
+`c51` nominó como **trabajo de mayor valor disponible** re-medir con `search/code` los ceros de
+identificador normativo de esta KB, y predijo que **≥ 50 %** dejarían de ser cero. Denominador cerrado al
+sellar: **5 identificadores.** Medido en los **dos** canales y **leyendo las cabezas**, no sólo el contador:
+
+| identificador | `search/repositories` | `search/code` | cabezas reales | ¿cambia de verdad? |
+|---|---|---|---|---|
+| `CMS826v3` | 0 | **30** (ex-KB) | `cqframework/…/CMS826FHIRHHPI.cql`, `openemr/sql/*_upgrade.sql` | ✅ **SÍ — el cero era FALSO** |
+| `CMS826` | 0 | **3.084** | `cqframework`, `fhir4ds`, `openemr` | ✅ **SÍ** |
+| `PSI 03` | 21 | 789 | 🔴 `pandoc/data/docbook-entities.txt`, tablas de entidades HTML de PHP — **es la entidad `&psi;`** | 🔴 **NO: captor puro** |
+| `PSI90` | 0 | 2.100 | 🔴 `barbagroup/petibm-rollingpitching/runs/…_psi90/` — **es el ángulo de cabeceo ψ = 90°** | 🔴 **NO: captor puro** |
+| `CMS0139` | 0 | 33 | 🔴 `KEGG-DATA/kegg/cms.txt`, `users.txt`, clustering de ARN | 🔴 **NO: captor puro** |
+
+**2 de 5 = 40 % < 50 % ⇒ `52-P3` es FALSA.** Y la lectura ingenua —*«5/5 dejaron de ser cero, 100 %»*— es
+**exactamente lo que `3051-R4` habría producido**, y es errónea. **Leer las cabezas la bajó de 100 % a 40 %.**
+
+🔑 **`3052-R2`: cambiar `search/repositories` por `search/code` NO paga la deuda de `c51` — sustituye un
+SUBCONTEO por un CAPTOR.** Los dos canales miden cosas distintas y **ninguno mide la capa de
+implementación de una norma**: el primero no indexa contenido; el segundo, sobre un identificador
+normativo, devuelve mayoritariamente **el texto de la norma depositado en volcados legales**
+(`divegeek/utahcode`, `lexifina/lean-us-law`, `legalize-dev/legalize-es`, políticas de distritos
+escolares) **y hasta una ficha de rol de Pathfinder.** El discriminante que sí funciona es la **RUTA**:
+una implementación real de un eCQM vive en **`.cql`**; un volcado de ley vive en `.txt`/`.md`.
+
+### 🥇🥇 `3052-R3` — ESTA KB SE CUENTA A SÍ MISMA, y el sesgo es máximo donde más duele
+
+| sonda | total | con `-repo:gmilano/healthcare-kb` | **propios** | contaminación |
+|---|---|---|---|---|
+| `"CMS826v3"` | 33 | 30 | **3** | **9,1 %** |
+| `"CMS1017"` | 549 | 545 | **3** | 0,7 % |
+| `"physical restraint"` | 22.048 | 22.048 | 0 | 0 % |
+
+🔑 **Al publicar sus medidas en un repo público, esta KB se convirtió en término de su propia población.
+La contaminación es del 9,1 % en un identificador RARO y de ~0 % en uno común — es decir, es MÁXIMA
+exactamente donde la medida es más preciosa.** Remedio de una sola palabra: **`-repo:gmilano/healthcare-kb`
+en toda sonda de `search/code`**, desde este pase.
+⚠️ **Límite honesto:** `549 − 3 = 546`, pero el qualifier negativo devuelve **545**. **La aritmética no
+cierra por 1** y no se fuerza: es inconsistencia del índice (consistencia eventual), y se declara.
+Además, `c51` publicó **545** cuando la KB aún no había publicado el término: **aquel 545 era limpio, y el
+de hoy ya no lo sería sin el qualifier.**
+
+### El substrato REAL del plano, y es de dominio público
+
+| Repo | Licencia (bytes, verbo) | Descripción | Stars | Push | Región |
+|------|------------------------|-------------|-------|------|--------|
+| [cqframework/ecqm-content-qicore-2025](https://github.com/cqframework/ecqm-content-qicore-2025) | CC0-1.0 (7.048 B) | CQL autoritativo de los eCQM de CMS. **`restraint` = 0 en TODA la organización** | 3 | 2026-05-13 | North America |
+| [cqframework/ecqm-content-cms-2025](https://github.com/cqframework/ecqm-content-cms-2025) | CC0-1.0 (7.048 B) | Idem, línea CMS. **Mismo fichero de licencia byte a byte** (`a2010f343487`) | 6 | 2025-09-06 | North America |
+| [kauesp0007/calculadoras-de-enfermagem](https://github.com/kauesp0007/calculadoras-de-enfermagem) | MIT (1.064 B) | 43 locales; `morse.html`; **23 ficheros con `contenção`**, entre ellos el texto de **COFEN 746/2024** | 0 | 2026-10-27 | LATAM |
+| [Licitei/precedentes](https://github.com/Licitei/precedentes) | *(no censada por bytes en este pase — se dice)* | Volcado de precedentes de tribunales brasileños; trae `tribunais/CFM/pareceres/cfm-parecer-40-2003.md` | — | — | LATAM |
+
+🥇 **El substrato de la capa de medida de calidad lleva 52 pases existiendo en CC0 y esta KB lo declaró
+ausente dos pases seguidos.** `CMS1017` (caídas, `c51`) y `CMS826` (úlcera, `c50`) **tienen su CQL
+autoritativo publicado en dominio público** en `cqframework`. **Es el repo fundacional más adoptable que
+este KB ha encontrado para la capa de medida — y se encontró pagando una deuda, no buscando repos.**
+
+### 🔴 Y el cero de ESTE plano SOBREVIVE al cambio de canal
+
+| sonda | canal | resultado |
+|---|---|---|
+| `"restraint" org:cqframework` | `search/code` | **0** |
+| `"restraint" repo:openemr/openemr` | `search/code` | **0** |
+| `"restraint"` / `"seclusion"` en `openmrs-core`, `bahmni-core`, `medplum`, `care` | `search/code` | **0 / 0** |
+| **CONTROL** `"CMS826" repo:openemr/openemr` | `search/code` | ✅ **5** |
+| **CONTROL** `"patient" repo:openemr/openemr` | `search/code` | ✅ **4.464** |
+
+🔑 **Los controles disparan, así que el cero es REAL y no un fallo de qualifier** (`financial` `48-L3`:
+*un cero sin control en el lote es invisible*). ⇒ **`52-P5` CONFIRMADA: no existe implementación permisiva
+de la medida de contención, y no existe porque CMS la está RETIRANDO** (ver `intel/market.md`).

@@ -1753,6 +1753,39 @@ mecanismo financiero del expediente es el **SNF Value-Based Purchasing**, y no c
   **en vigor desde el 2 de febrero de 2026**. **Desregulación federal contra regulación estatal
   acelerada** (Colorado AI Act como ejemplo).
 
+
+#### Pase 2026-12-24 (`c52`) — plano de la **CONTENCIÓN FÍSICA / SUJECIÓN**: 🔴 **la región RETIRA la medida del plano en los DOS niveles y en el MISMO año — y el deber sobrevive a la medida**
+
+**Lo medido.** Dos retiradas simultáneas, una firme y otra propuesta:
+
+| nivel | instrumento | estado | fecha |
+|---|---|---|---|
+| Larga estancia | **MDS 3.0 QM Manual v19.0** retira **14 medidas**: 13 de vacunación + **1 de sujeción física** | **FIRME** | publicado 2026-12-01, vigente 2027-01-01 |
+| Psiquiátrico de agudos | **`HBIPS-2`** / `HBIPS-3` (*Hours of Physical Restraint Use*) | endoso CBE **retirado**; eliminación **PROPUESTA** para pago FY 2028 | endoso 2026-03-31; regla FY 2027 IPF PPS de 2026-04-07 |
+
+⚠️ **QualityNet SIGUE listando `HBIPS-2` bajo FY 2027**, lo que es coherente con una propuesta pendiente y
+no con una eliminación consumada. **No se leyó la regla final.**
+⚠️ La vigencia del manual MDS aparece como **enero 2026** en unas fuentes y **enero 2027** en otras; se
+publica la segunda y **se marca como no contrastada contra el manual de CMS** (`3052-G2`).
+
+🥇🥇🥇 **Y la consecuencia es la ley del pase: `42 CFR § 483.10` sigue dando al residente el derecho a no
+ser sujetado por disciplina o conveniencia.** ⇒ **Se retira el ARTEFACTO MEDIBLE, no la OBLIGACIÓN.**
+
+🔧 **Oportunidad, y es la inversión del encargo habitual.** `"restraint"` = **0** en toda la organización
+`cqframework` (control positivo en el mismo lote: `"CMS826"` = **113**), así que **no hay ni habrá eCQM de
+contención que implementar**. ⇒ **No se vende el cálculo de una métrica; se vende el EXPEDIENTE DE
+EVIDENCIA del derecho**: orden médica, indicación, alternativas intentadas, intervalo de vigilancia,
+retirada. Ver `P164`.
+🥇 **Y el activo que la región SÍ aporta es de dominio público y llevaba 52 pases sin catalogar:**
+[`cqframework/ecqm-content-qicore-2025`](https://github.com/cqframework/ecqm-content-qicore-2025) y
+[`ecqm-content-cms-2025`](https://github.com/cqframework/ecqm-content-cms-2025), **CC0-1.0 (7.048 B,
+`sha256-12 a2010f343487`, idéntico byte a byte en ambos)**, con el CQL autoritativo de `CMS1017` (caídas,
+el cero de `c51`) y `CMS826` (úlcera, el cero de `c50`).
+
+**El único repo que la región pone al plano:** [`mrbalikci/US-hospital-analysis`](https://github.com/mrbalikci/US-hospital-analysis)
+— análisis Tableau de *Hours of Physical Restraint Use*, es decir **de `HBIPS-2`**: **0★, SIN FICHERO DE
+LICENCIA en 22 grafías, sin push desde 2018-03-11.** Con 0★ es lo máximo que aporta North America.
+
 ### EMEA
 - **Anclar el agente en la especificación oficial alemana.** [gematik/api-erp](https://github.com/gematik/api-erp)
   y [gematik/api-ePA](https://github.com/gematik/api-ePA) son Apache-2.0 y oficiales. Generar el cliente
@@ -3430,6 +3463,41 @@ guía NICE de «nutrición e hidratación» para adultos hospitalizados.**
   cuello de botella declarado es **gobernanza, plantilla e integración**, con el cumplimiento todavía
   demostrado por **autoevaluación y expediente en papel**; el AI Act trata como alto riesgo buena parte de
   la IA clínica vía MDR/IVDR.
+
+
+#### Pase 2026-12-24 (`c52`) — plano de la **CONTENCIÓN FÍSICA / SUJECIÓN**: 🥇🥇 **la región pone la norma que RESTRINGE el acto y el único RELOJ CORTO del mundo — 30 minutos — y su código del plano es copyleft y está muerto**
+
+**Lo medido.** `52-P10` predijo que EMEA pondría la **NORMA**. ✅ **Confirmado**, y con tres capas:
+
+- **NHS England — *Identifying Restrictive Practice* (2025)**, adoptada por políticas de *trust* de 2026.
+  🥇 Su aportación conceptual es la más útil del plano: reconoce que **la práctica restrictiva ocurre de
+  formas que no siempre se registran como contención**. ⇒ **El problema de datos no es medir la
+  contención declarada, es que una parte no se declara.**
+- **Irlanda (HSE)** — el periodo continuo de contención física **nunca debe superar los 30 minutos**.
+  **Es el reloj más corto medido en cualquier región de este plano.**
+- **España (Madrid)** — prescripción médica, límite temporal y revisión periódica obligatorios; la
+  literatura de 2026 trata la reducción de contenciones como **indicador de calidad y humanización**.
+
+⚠️ **`3052-G3`: NO se encontró ninguna guía NICE ni norma paneuropea nueva de 2026 para este plano.** La
+búsqueda devolvió sobre todo política hospitalaria y literatura descriptiva. **Es un hueco declarado, no
+una cobertura.** `52-P9`: ningún texto normativo primario de esta región fue leído.
+
+🔴 **El código de la región, y es la fila más honesta del censo:**
+[`NAM-Beyond/Decompte-isocon`](https://github.com/NAM-Beyond/Decompte-isocon) — **el ÚNICO repo clínico del
+plano en todo GitHub con fichero de licencia**: contador de tiempo acumulado de **aislamiento y
+contención** en psiquiatría, de origen francés (*isolement/contention*). **GPL-3.0 verificada por bytes
+(35.149 B), 1★, sin push desde 2021-07-30.**
+⇒ **Copyleft fuerte: se puede desplegar, NO se puede incorporar a un producto cerrado.** Y la región que
+pone el reloj de 30 minutos **no pone ni un repo permisivo para cumplirlo.**
+
+🥇 **El captor léxico de la región, medido y nombrado:** las 180 coincidencias de `"sujeción mecánica"` en
+`search/code` son **al 100 % volcados del BOE español** (`legalize-dev/legalize-es`). ⇒ **El sustrato en
+castellano de este plano es NORMA ESPAÑOLA, no código latinoamericano** — lo contrario de lo que una sonda
+en español sugeriría, y la razón por la que la colocación regional se hace por afiliación documentada.
+
+🔧 **Oportunidad:** la región tiene **norma + reloj + ningún instrumento permisivo**. El encargo natural es
+el **temporizador de contención con umbral por jurisdicción** (`P168`) y, sobre todo, el problema que la
+propia NHS England nombra: **detectar la práctica restrictiva NO REGISTRADA COMO TAL.**
 
 ### APAC
 - **Terminología como columna vertebral.** [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP)
@@ -5125,6 +5193,37 @@ de forma continua temperatura y WBGT**, a **tener un sistema para que el trabaja
 - **Regulación:** el patrón regional es **de gobernanza digital general hacia controles clínicos
   específicos de IA**; Singapur **asigna responsabilidad** y revisa sus guías de IA sanitaria; Corea del Sur
   con **Ley Básica de IA en vigor desde enero de 2026**; China codifica responsabilidad de plataforma.
+
+
+#### Pase 2026-12-24 (`c52`) — plano de la **CONTENCIÓN FÍSICA / SUJECIÓN**: ✅ **la región vuelve a poner NORMA y no dispositivo (2.ª confirmación consecutiva), y es la ÚNICA que aporta una cifra de PREVALENCIA**
+
+**Lo medido.** `52-P10` heredó de `c51` el acierto *«APAC pone la NORMA, no el DISPOSITIVO»*. ✅ **Se
+confirma por segundo pase consecutivo.** Australia, otra vez, es toda la región:
+
+- **Aged Care Act 2024 (Cth)**, en vigor desde **2025-07-01**, regula el uso de prácticas restrictivas en
+  cuidado de mayores; elementos de los *Quality of Care Principles* vigentes **cesan en diciembre de 2026**.
+- Posición oficial del gobierno: las prácticas restrictivas sólo como **último recurso** para prevenir daño.
+- **Reporte obligatorio:** los incidentes **Prioridad 1** —que incluyen explícitamente el **uso inapropiado
+  de contención**— deben comunicarse a la **ACQSC en 24 horas** desde que el proveedor tiene conocimiento.
+  ⚠️ Este último dato procede de un blog de cumplimiento, **no de la norma** (`3052-G6`).
+
+🥇 **La cifra que ninguna otra región da:** el uso de contención física afecta a **casi 1 de cada 5
+residentes (19,8 %)**, **el máximo desde el 4.º trimestre de 2022-23**. Y el **Inspector-General of Aged
+Care** sostiene en su propia alegación que las nuevas Reglas **no van a cambiarlo de forma significativa**.
+🔑 **Es la única región del plano con DEBER + PREVALENCIA MEDIDA + CRÍTICA OFICIAL DE SU PROPIO REMEDIO.**
+Para un estudio eso es más accionable que una norma sola: **hay número de partida y hay un regulador que
+ya ha dicho en público que su instrumento no basta.**
+
+⚠️ **`3052-G4` (hereda `3051-G5`): de JAPÓN no se encontró NADA en este plano, 2.º pase consecutivo.** Ni
+norma, ni programa, ni repos. **Se declara como hueco medido, no como ausencia de interés:** Japón es el
+sistema con mayor proporción de población mayor del mundo y **sería el mercado natural del plano**. El
+siguiente intento debe ir contra fuentes del **MHLW** y la Ley del Seguro de Cuidados de Larga Duración,
+en japonés.
+
+**Código que la región pone al plano: ninguno.** La única pieza APAC del censo es
+[`JuneYaooo/awesome-medical-ai`](https://github.com/JuneYaooo/awesome-medical-ai) (**CC0-1.0, 6.555 B, 45★,
+push 2026-12-23**), que es **una lista curada, no un instrumento** — y se dice así en vez de contarla como
+cobertura.
 
 ### LATAM
 - **Convertir CFM 2.454/2026 en producto.** Es la única norma de la región que ya está **en vigor** y
@@ -6860,6 +6959,53 @@ mecanismo será salud pública / niño». **Se perdió la mitad que importaba y 
   grueso de registros regulatorios de IA de la región (~85 % entre cinco países, corte 03/07/2026);
   **Perú** se sumó a la red global de regulación de IA en salud. Mercado de IA aplicada a servicios de
   salud en LATAM: **~US$ 349 M en 2030** (Global Health Intelligence). **Sin líder dominante.**
+
+
+#### Pase 2026-12-24 (`c52`) — plano de la **CONTENCIÓN FÍSICA / SUJECIÓN**: 🥇🥇🥇 **la región CREA la medida que North America RETIRA, el mismo año — y pone TODO el código del plano, invisible a cualquier sonda en inglés**
+
+**Lo medido.** `52-P10` predijo que **LATAM pondría el CÓDIGO y sería invisible en inglés**. ✅ **3.ª
+réplica consecutiva, confirmada.**
+
+**La norma, y es de este trimestre:** **Nota Técnica GVIMS/GGTES/DIRE5/ANVISA nº 07/2026**, de
+**8 de octubre de 2026**, sobre prevención de **óbito o lesión grave** asociados a la **contención física y
+al uso inadecuado de barandillas de cama**. **Define indicadores de monitoreo**: *taxa de utilização de
+contenção mecânica* y *percentual de adesão ao protocolo institucional*. Debajo, la **Resolución COFEN nº
+746/2024** (2024-03-20), cuyo articulado se leyó: *«Art. 1º A contenção mecânica de paciente será
+realizada quando for o único meio…»*, con **supervisión directa** y mención al **Atendimento
+Pré-hospitalar Móvel**.
+⚠️ **El texto se leyó desde un ESPEJO CONTAMINADO** (`3052-R8`) y **el host canónico `www.cofen.gov.br`
+devolvió HTTP 403**. Es articulado de grado primario en contenedor de grado secundario.
+⚠️ **No consta si la Nota Técnica es VINCULANTE u ORIENTATIVA** (`3052-G5`). Es la pregunta que decide si
+el indicador es un encargo o una recomendación, y **no se resolvió**.
+
+**El reloj de la región, y choca de frente con EMEA:** **8 horas máximo por prescripción médica** (INTS),
+con verificación **no superior a 1 hora** (Sorocaba) o **cada 2 horas** (Instituto Nacional de Cardiologia);
+el HC-UFMG exige *«o menor período de tempo necessário»*. ⇒ **30 min (Irlanda) contra 8 h (Brasil) = 16x
+sobre el mismo deber.** Ver `P168`.
+
+🥇🥇🥇 **Y el repo que lo cambia todo:**
+[`kauesp0007/calculadoras-de-enfermagem`](https://github.com/kauesp0007/calculadoras-de-enfermagem) —
+**MIT verificada por bytes (1.064 B)**, **0★**, push **2026-10-27**, **43 directorios de locale**,
+**1.236 ficheros con `morse`**, **23 con `contenção`**, y un directorio llamado
+**`LIVROS_PARA_O_AGENTE_LER`** con normas en Markdown + JSONL y **gate de derechos declarado por fichero**.
+**Contiene la Escala de Queda de Morse que `c51` declaró INEXISTENTE** — y `search/repositories` no puede
+verlo porque ni el nombre ni la descripción ni los topics dicen «morse».
+⇒ **El código del plano en LATAM es real, es permisivo, está vivo, y esta KB lo declaró ausente dos pases
+seguidos por medir con el canal equivocado.**
+
+Acompañan, ambos **SIN FICHERO DE LICENCIA en 22 grafías**:
+[`markin98/clinref`](https://github.com/markin98/clinref) (`conteudo/condutas/agitacao.md`, push
+2026-12-21) y [`UpaBrasicon/chefe-coruja`](https://github.com/UpaBrasicon/chefe-coruja)
+(`docs/porta/LACUNA-04-CONTENCAO-DIAGNOSTICO.md`, push 2026-11-25).
+
+🥇 **El captor portugués, invertido respecto de la intuición:** `"restrição física"` (**862** hits) es
+**ruido de ingeniería** — `FDD-book`, redes neuronales informadas por física (`PINNeAPPle`), heurísticas de
+Goldratt. El término clínico real es **`"contenção mecânica"`** (**298** hits), y es el que devuelve
+hospitales y consejos profesionales. ⇒ **La traducción literal es el captor; el término clínico es el
+minoritario.** Quien cense este plano en portugués por la traducción literal mide ingeniería.
+
+🔧 **Oportunidad: es el encargo más definido de las cuatro regiones.** Hay **indicador publicado con
+fecha**, hay **protocolo nacional**, hay **reloj**, y hay **substrato MIT**. Receta en `P163`.
 
 ## Gaps verificados — por función, no por silencio
 
@@ -11089,3 +11235,117 @@ cualquier recuento.
 
 **Candidato tercero: `nutrición parenteral`** (29 repos, cabezas sin leer) — **nominado por `c48`, no
 pagado por `c49`, `c50` ni `c51`. Cuarta vez que se aplaza: conviene RETIRARLO** salvo que `c52` lo pague.
+
+## Pase 2026-12-24 (`c52`) — lectura CRUZADA del plano de la **CONTENCIÓN FÍSICA / SUJECIÓN**: **North America RETIRA la medida y LATAM la CREA el mismo año — y por primera vez en esta KB el cero de un plano se comprueba DOS veces y sobrevive**
+
+> Sobre: `compose/predictions_c52.md` (**10.609 B**, `sha256-12 57bc32d9f3e8`, commit propio `c334533`,
+> **verificado en el remoto antes de la primera sonda**). Instrumento: `compose/code/c52-el-verbo-partido/`
+> (banco adversarial **8/8**). Puntero de `rotation.json` **avanzado antes de investigar**.
+
+### 1. La ley del pase
+
+🥇🥇🥇 **JUBILAR LA MEDIDA NO JUBILA EL DEBER.** North America retira la medición de la contención en los
+dos niveles (MDS v19.0 **firme**; `HBIPS-2`/`HBIPS-3` **propuesta**, endoso CBE retirado 2026-03-31) y
+**`42 CFR § 483.10` sigue dando el derecho**. Se retira el **artefacto medible**, no la **obligación**.
+⇒ Es la misma ley que `financial` `pase 48` midió en otro sector; **5.ª industria-pase consecutiva de la
+flota en que el eje es la RESPONSABILIDAD y no la capacidad.**
+
+### 2. La divergencia regional, y es la más cara de ignorar
+
+| región | aporta | reloj | código permisivo |
+|---|---|---|---|
+| **North America** | **retira** la medida; deber residual | — | 🔴 0 (su único repo: 0★, sin licencia, 2018) |
+| **EMEA** | la **norma** que restringe + el problema de la práctica NO registrada | **≤ 30 min** | 🔴 0 (sólo GPL-3.0 muerto desde 2021) |
+| **APAC** | la **norma** + la única **prevalencia** (**19,8 %**) + crítica oficial del propio remedio | 24 h para reportar | 🔴 0 |
+| **LATAM** | **CREA** el indicador (**Anvisa NT 07/2026**, 2026-10-08) + protocolo + COFEN 746/2024 | **≤ 8 h** | ✅ **MIT, 43 locales, vivo** |
+
+🔑 **30 minutos contra 8 horas = 16x sobre el MISMO deber.** Un temporizador de contenciones **no puede
+llevar valor por defecto** (`P168`). Y **la única región con substrato permisivo es la única con indicador
+nuevo** — la oferta sigue al encargo, no al PIB.
+
+### 3. `3052-R5` — LATAM no es la rezagada: es la que PUBLICA EL INDICADOR, 2 planos consecutivos
+
+`c51`: **EMEA jubila** el instrumento de la caída / **LATAM lo audita**. `c52`: **North America retira** la
+medida de contención / **LATAM la crea**. ⇒ **La divergencia es POR PLANO y la contraparte CAMBIA; lo
+constante es LATAM como creador del indicador.** Para un *engagement*, eso invierte el relato por defecto.
+
+### 4. Lo que este pase corrige de sí mismo y de los anteriores
+
+- 🔴 **El titular de `c51` era un artefacto del canal.** La Morse Fall Scale **sí** tiene implementación
+  (MIT, 43 locales). La jubilación de `NG249` sigue en pie; la inferencia *«por tanto no hay código»* no.
+  ⇒ **`3051-R2` gana una precondición: antes de leer un cero como obediencia, comprobar que es un cero.**
+- 🔴 **`52-P3` FALSA (40 % < 50 %)** y la refutación es el hallazgo: `search/code` **no paga la deuda de
+  `c51`, sustituye un subconteo por un captor** (`3052-R2`). 3 de 5 identificadores son ruido puro.
+- 🔴 **`52-P8` FALSA**: 11 repos, **cero desacuerdos badge↔bytes**. Racha de 16 pases rota, y se dice.
+- ⚠️ **`52-P6` PARCIAL**: Apache-2.0 = **11.357 B exactos** ✅, pero la «constante MIT» **no existe**:
+  `MIT = 1.057 B + len(titular)`, **6/6 con 3 predicciones** (`3052-R6`).
+- ⚠️ **`52-P11` PARTIDA**: el verbo de la concesión es el discriminante correcto, pero **falla 4/4 con un
+  matcher por líneas** porque la plantilla parte la frase (`3052-R4`). Sub-cláusula ✅: la MIT contiene
+  `without restriction`, la palabra inglesa del plano.
+- ⚠️ **`52-P9` PARCIAL**: primer articulado primario en 12 pases, **desde un espejo contaminado con 4
+  actos** y con el host canónico en **403** (`3052-R8`).
+
+**SCORECARD: 6 HIT (`P1`,`P2`,`P4`,`P5`,`P7`,`P10`) · 2 REFUTADAS (`P3`,`P8`) · 3 PARCIALES
+(`P6`,`P9`,`P11`).** **5.º pase consecutivo de esta KB en que la línea REFUTADA produce el titular.**
+
+### 🪦 Gaps declarados por región — un hueco escrito vale más que un silencio
+
+- **`3052-G1`** — Cifras de adopción (62,6 % Epic ambiental; 22 % agentes NVIDIA; 3 % BCG; ~600 M US$) son
+  de **blogs de proveedor y market-research, mutuamente inconsistentes**. Sin contraste primario.
+- **`3052-G2`** — **Vigencia del MDS 3.0 QM Manual v19.0: enero 2026 vs enero 2027 según la fuente.** No
+  contrastado contra el manual de CMS. Afecta a la fecha exacta de la retirada firme.
+- **`3052-G3`** — **EMEA: no se encontró guía NICE ni norma paneuropea nueva de 2026** para este plano.
+- **`3052-G4`** — **APAC: de JAPÓN, NADA, 2.º pase consecutivo** (hereda `3051-G5`). Siguiente intento:
+  MHLW y Ley del Seguro de Cuidados de Larga Duración, **en japonés**.
+- **`3052-G5`** — **¿La Nota Técnica Anvisa 07/2026 es VINCULANTE u ORIENTATIVA?** Sin resolver. Decide si
+  el indicador es encargo o recomendación.
+- **`3052-G6`** — El plazo de **24 h** de reporte Prioridad 1 (APAC) procede de un blog de cumplimiento.
+- **`3052-G7`** — **`Licitei/precedentes` no fue censado por bytes.** Aparece como cabeza del canal de
+  código en portugués y **su licencia no se verificó**.
+- **`G66-7`** — **DEUDA DE EJECUCIÓN, 33.º pase consecutivo: nada desplegado ni probado contra un sistema
+  real.** Todo catalogado por bytes y metadatos.
+
+### 📋 Gap register — censos YA HECHOS para el próximo pase de healthcare (NO los repitáis)
+
+- `"physical restraint"` **5** · `"physical restraints"` **5** · `"restraint reduction"` **1** ·
+  `"bed exit alarm"` **2** · `"seclusion and restraint"` **0** · `"chemical restraint"` **0** ·
+  `"patient restraint"` **0** · `"restraint free"` **0** · `"sujeción mecánica"` **0** ·
+  `"contención mecánica"` **0** · `"restrição física"` **0** · `"contenção mecânica"` **0**
+  (todas `search/repositories`, entre comillas).
+- `search/code`: `"physical restraint"` **22.048** · `"chemical restraint"` **4.656** ·
+  `"seclusion and restraint"` **1.418** · `"restrição física"` **862** (🔴 captor de ingeniería) ·
+  `"contenção mecânica"` **298** (✅ clínico) · `"sujeción mecánica"` **180** (🔴 100 % BOE español).
+- **Verticales, canal código, con controles:** `restraint`/`seclusion` = **0/0** en `openemr`,
+  `openmrs-core`, `bahmni-core`, `medplum`, `care`.
+- **Tokens inusables de este plano:** `contención` **sola** (10/10 cabezas no clínicas: muro de contención,
+  contención de incidentes, contención de agentes, contención biológica y **contención emocional** —
+  🥇 **esta última es el ANTÓNIMO clínico del plano**, así que `c51` acertó al sospechar contrónimo y erró
+  el par: no es «costes/daños», es **«sujetar» contra «sostener emocionalmente»**); `restrição física`
+  (ingeniería); `PSI 03` (entidad HTML `&psi;`); `PSI90` (ángulo ψ=90°); `CMS0139` (registro KEGG);
+  `curl -sI` como verificador (**403 para todo, 14.º pase**).
+
+### 5. Nominación para `c53`, con su propia comprobación y SIN afirmar virginidad
+
+> `3049-R1`: la afirmación de virginidad de una nominación **no es un dato**. Aquí no se afirma.
+
+**Candidato PRIMERO: AUDITAR `cqframework` ENTERA COMO SUBSTRATO DE ESTA KB.** No es un plano: es
+**cosechar el activo que este pase descubrió**. Es **CC0-1.0 (dominio público)**, contiene el CQL
+autoritativo de los eCQM de CMS, y **esta KB lleva 52 pases declarando vacíos planos cuyo substrato está
+ahí**. **Predicción a sellar: ≥ 5 de los planos ya publicados por esta KB tienen su medida implementada en
+CQL dentro de `cqframework`.** Falsador: si son menos de 5, el hallazgo es local a caídas y úlcera y se
+dice. **Comprobación previa obligatoria:** listar `input/cql/*.cql` por repo con `search/code` **y
+`-repo:gmilano/healthcare-kb`** (`3052-R3`), clasificando por **RUTA** (`3052-R2`).
+
+**Candidato segundo: el plano del DELIRIUM / AGITACIÓN PSICOMOTORA.** Es el **antecedente clínico** de la
+contención —es lo que se contiene— y apareció **espontáneamente** en dos cabezas de este pase
+(`markin98/clinref :: condutas/agitacao.md`, `aldenirfilho/antigravity-consultas :: Delirium_UTI/`).
+**Permite probar `3052-R9` en su forma fuerte:** si el vertical sigue a la lista de eCQM vigentes, el
+delirium —que **sí** tiene instrumentos vivos (CAM-ICU, RASS)— debería mostrar cobertura en los verticales
+donde la contención mostró cero. **Comprobación que `c53` debe hacer ANTES de censar:** correr
+`frontera.py` sobre `delirium`, `agitación`, `agitação`, `RASS` y `CAM` —**`CAM` es sospechoso de ser
+inusable por longitud** (`44-R1`, el suelo de longitud de acrónimo) y **`RASS` de capturar apellidos**.
+
+**Candidato tercero: cerrar `3052-G4` (JAPÓN).** Dos pases consecutivos sin encontrar nada en el país con
+la población más envejecida del mundo **no es un dato sobre Japón, es un dato sobre la sonda**. Sondear
+MHLW en japonés (`身体拘束`). **Predicción a sellar: existe norma japonesa de contención física y el
+término `身体拘束` devuelve > 0 en `search/code`.** Es barato y, si sale, abre la región entera.
